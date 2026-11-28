@@ -19,7 +19,7 @@ source("R/site.R")
 project_tabs("powderhall", "map")
 ```
 
-The red line is the proposed path and the red dots are its entrances. Both the path and the blue routes to it are drawn wider where more **cycle commuters** a day would use them. The panel gives a rough estimate of everyone, on foot and by bike. Switch to see what changes if every driver who could cycle to work did. Read the [analysis](index.html) for how it works.
+The red line is the proposed path and the red dots are its entrances. Both the path and the blue routes to it are drawn wider where more **commuters**, cycling or walking, would use them each day. The panel gives a rough estimate of everyone, on foot and by bike. Switch to see what changes if every driver who could cycle to work did. Read the [analysis](index.html) for how it works.
 
 ```{r map-embed}
 #| echo: false

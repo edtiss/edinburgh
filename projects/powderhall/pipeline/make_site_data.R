@@ -48,34 +48,19 @@ write.csv(origins, file.path(out, "origins.csv"), row.names = FALSE)
 
 # 4. Map layers: path, ramps and the flow on approach roads (small links dropped)
 fl <- st_read(file.path(src, "path_flows.geojson"), quiet = TRUE)
-fl <- fl[fl$type != "road" | fl$bike >= 10 | fl$car_pool >= 20, ]
-fl$bike <- round(fl$bike); fl$car_pool <- round(fl$car_pool)
+fl <- fl[fl$type != "road" | fl$bike >= 10 | fl$car_pool >= 20 | fl$walk >= 10, ]
+fl$bike <- round(fl$bike); fl$car_pool <- round(fl$car_pool); fl$walk <- round(fl$walk)
 unlink(file.path(out, "flows.geojson"))
 st_write(fl, file.path(out, "flows.geojson"), quiet = TRUE, layer_options = "COORDINATE_PRECISION=5")
 file.copy(file.path(src, "corridor_clean.geojson"), file.path(out, "corridor.geojson"), overwrite = TRUE)
 rp <- read.csv(file.path(src, "ramps_clean.csv")); rp <- rp[rp$keep == "yes", c("name", "highway", "lon", "lat")]
 write.csv(rp, file.path(out, "ramps.csv"), row.names = FALSE)
 
-# 4b. Everyone else (model step 04): all cycling and people on foot, from hand counts,
+# 4b. Everyone else (model step 04): all cycling and people on foot, from hand counts, today and
+#     if drivers switched; the busiest stretch;
 #     the counts behind them, and how many people live near each entry (model step 05)
-for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv"))
+for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv", "path_busiest_stretch.csv"))
   if (file.exists(file.path(src, f))) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)
-
-# 4c. The "drivers switch" scenario, as the site shows it. Only car commutes that could be cycled
-#     switch to bikes: today's other cycling and people on foot stay as they are. (The model's own
-#     full take-up row scales everyone up, walkers included, so it is replaced here.)
-au <- read.csv(file.path(out, "path_users_all_purposes.csv"))
-i0 <- au$scenario == "current_cyclists_only"; i1 <- au$scenario == "theoretical_full_takeup"
-switched <- au$commute_cycle_trips_per_weekday[i1] - au$commute_cycle_trips_per_weekday[i0]
-site_au <- data.frame(
-  scenario = au$scenario[c(which(i0), which(i1))],
-  commute_cycle_trips = au$commute_cycle_trips_per_weekday[i0],
-  other_cycle_trips   = au$cyclists_per_day_all_purposes[i0] - au$commute_cycle_trips_per_weekday[i0],
-  switched_drivers    = c(0, switched),
-  on_foot             = au$walkers_runners_per_day[i0])
-site_au$cycle_trips <- with(site_au, commute_cycle_trips + other_cycle_trips + switched_drivers)
-site_au$all_trips   <- site_au$cycle_trips + site_au$on_foot
-write.csv(site_au, file.path(out, "path_users_site.csv"), row.names = FALSE)
 
 # 5. Thumbnail for the home page and the map call-out
 if (requireNamespace("ggplot2", quietly = TRUE)) {
@@ -93,7 +78,7 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 # 6. One file for the interactive map (maps/powderhall.json: copied into the built site)
 rd <- function(f) jsonlite::fromJSON(file.path(out, f), simplifyVector = FALSE)
 dir.create("maps", showWarnings = FALSE)
-au <- read.csv(file.path(out, "path_users_site.csv"))
+au <- read.csv(file.path(out, "path_users_all_purposes.csv"))
 jsonlite::write_json(list(
   summary = as.list(summary[2, , drop = FALSE]),
   users = lapply(seq_len(nrow(au)), \(i) as.list(au[i, ])),

@@ -1,14 +1,14 @@
-"entry","highway","lon","lat","people_10min_walk","people_10min_cycle","people_10min_walk_nearest_entry","people_10min_cycle_nearest_entry"
-"Chancelot Path","cycleway",-3.19284301599401,55.9703367016332,3855,76603,641,12002
-"Water of Leith Walkway","cycleway",-3.19003163265811,55.968593300207,2659,73215,423,709
-"Easter Road","tertiary",-3.17117967492111,55.9614168249597,16368,93251,10295,23779
-"Marionville Road","tertiary",-3.15852906900493,55.9579979219206,6525,74388,3208,7413
-"Broughton Road","secondary",-3.18810005579639,55.9670506593246,9193,88130,6132,19717
-"Warriston Path","cycleway",-3.19262551028766,55.9703322296316,3544,76467,2034,15263
-"Leith Walk","primary",-3.17970769271274,55.9620147490241,16617,98791,9194,21404
-"Restalrig Road South","tertiary",-3.15008248639216,55.9569121554496,8293,64641,5761,19669
-"Dryden Terrace","residential",-3.18335,55.96382,11707,94387,3704,6939
-"Lochend Butterfly Way","residential",-3.16472,55.95974,7773,77027,2643,4347
-"Lochend Park (via Lochend Park View)","service",-3.16238,55.9593,4886,71490,193,341
-"Meadowbank Terrace","tertiary",-3.15527,55.95537,6125,67533,2194,4214
-"Any entry (each person counted once)",NA,NA,NA,46422,135797,46422,135797
+"entry","highway","lon","lat","people_5min_walk","people_5min_cycle","people_5min_walk_nearest_entry","people_5min_cycle_nearest_entry"
+"Chancelot Path","cycleway",-3.19284301599401,55.9703367016332,304,13992,93,2876
+"Water of Leith Walkway","cycleway",-3.19003163265811,55.968593300207,0,10398,0,709
+"Easter Road","tertiary",-3.17117967492111,55.9614168249597,4017,31697,4017,13892
+"Marionville Road","tertiary",-3.15852906900493,55.9579979219206,1884,22188,1792,4397
+"Broughton Road","secondary",-3.18810005579639,55.9670506593246,1175,23478,1175,9893
+"Warriston Path","cycleway",-3.19262551028766,55.9703322296316,598,13948,505,5815
+"Leith Walk","primary",-3.17970769271274,55.9620147490241,4688,32588,4294,11223
+"Restalrig Road South","tertiary",-3.15008248639216,55.9569121554496,1360,16956,1360,9805
+"Dryden Terrace","residential",-3.18335,55.96382,2962,30464,2167,5180
+"Lochend Butterfly Way","residential",-3.16472,55.95974,1942,23949,1572,4531
+"Lochend Park (via Lochend Park View)","service",-3.16238,55.9593,1013,19854,193,341
+"Meadowbank Sports Centre","service",-3.15511,55.95648,393,11264,63,1767
+"Any entry (each person counted once)",NA,NA,NA,17231,70429,17231,70429

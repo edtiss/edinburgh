@@ -1,6 +1,6 @@
 ---
 title: "How many people would use the Powderhall path?"
-subtitle: "Roughly 8,500 trips a day on foot and by bike. About 10,800 if every driver who could cycle to work did."
+subtitle: "Roughly 8,300 trips a day on foot and by bike. About 9,900 if every driver who could cycle to work did."
 date: 2026-11-28
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
@@ -16,12 +16,13 @@ dir <- "projects/powderhall/data"
 sm   <- read_csv(file.path(dir, "summary.csv"), show_col_types = FALSE)
 det  <- read_csv(file.path(dir, "by_detour.csv"), show_col_types = FALSE)
 cc   <- read_csv(file.path(dir, "count_comparison.csv"), show_col_types = FALSE)
-u    <- read_csv(file.path(dir, "path_users_site.csv"), show_col_types = FALSE)
-now  <- u[u$scenario == "current_cyclists_only", ]; sw <- u[u$scenario == "theoretical_full_takeup", ]
+u    <- read_csv(file.path(dir, "path_users_all_purposes.csv"), show_col_types = FALSE)
+now  <- u[u$scenario == "today", ]; sw <- u[u$scenario == "drivers_switch", ]
+busy <- read_csv(file.path(dir, "path_busiest_stretch.csv"), show_col_types = FALSE)[1, ]
+near <- read_csv(file.path(dir, "entry_catchments.csv"), show_col_types = FALSE) |> filter(grepl("^Any", entry))
 commuters <- sm$existing_using_path[1]
 shore <- cc[grepl("Sandport", cc$site), ]
-fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ","))
-within10 <- det$existing_cyclists[det$detour_limit_pct == 10] / commuters
+fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
 # What the estimate covers. When the model changes, update this page's title and subtitle
 # above, this text, and the matching lines at the top of maps/powderhall.html.
 ```
@@ -35,43 +36,40 @@ project_tabs("powderhall", "analysis")
 ::: {.map-cta}
 [![](thumbnail.png){fig-alt="Map of the Powderhall path and the routes to it"}](map.html)
 
-**See it on the map.** The path, its entrances and the routes cycle commuters would take to reach it.<br/>
+**See it on the map.** The path, its entrances and the routes commuters would take to reach it.<br/>
 [Open the interactive map &rarr;](map.html){.btn}
 :::
 
 ::: findings
-<div class="blue"><b>`r fmt(now$all_trips)`</b><span>trips a day on foot and by bike (a rough estimate)</span></div>
-<div class="red"><b>`r fmt(now$on_foot)`</b><span>of them on foot</span></div>
-<div class="yellow"><b>`r fmt(sw$all_trips)`</b><span>if every driver who could cycle to work did</span></div>
+<div class="blue"><b>`r fmt(now$all_path_users_per_day)`</b><span>trips a day on foot and by bike (a rough estimate)</span></div>
+<div class="red"><b>`r fmt(now$on_foot_per_day)`</b><span>of them on foot</span></div>
+<div class="yellow"><b>`r fmt(sw$all_path_users_per_day)`</b><span>if every driver who could cycle to work did</span></div>
 :::
 
-The Powderhall line is a disused railway running from Restalrig Road South, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark's Park. The council wants to turn it into a path for walking and cycling, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. Here is one.
+The Powderhall line is a disused railway running from Restalrig Road South, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark's Park. About `r fmt(near$people_5min_walk, 1000)` people live within a five-minute walk of an entrance. The council wants to turn it into a path for walking and cycling, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. Here is one.
 
 ## Where the number comes from
 
-It starts with **cycle commuters**, the one group the census lets me map. About `r fmt(commuters, 10)` people who already cycle to work would find the path their safest route: `r fmt(now$commute_cycle_trips)` trips a day, there and back.
+It starts with **commuters**, the one group the census lets me map. About `r fmt(commuters, 10)` people who already cycle to work would find the path their safest route, and about `r fmt(now$walk_commute_trips_per_weekday / 2, 10)` who walk to work would find it their shortest. Going there and back, that is `r fmt(now$cycle_commute_trips_per_weekday)` trips a weekday by bike and `r fmt(now$walk_commute_trips_per_weekday)` on foot.
 
-Other cycling, such as shopping, school and leisure, is added by scaling that up by 1.3, based on bike counts on Leith Walk. People walking and running are added using the Water of Leith path by the bridge at the Shore (Sandport Place), in an area about as densely built as Powderhall. On one weekday in October 2024 the council counted `r fmt(shore$pedestrians, 1)` people on foot and `r fmt(shore$cyclists, 1)` on bikes there: `r round(shore$ratio, 1)` on foot for every cyclist.
+Commuters are only part of the story. Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by `r now$cycle_factor`, based on bike counts around Leith Walk. Everyone on foot, walking commuters included, is estimated from the Water of Leith path by the bridge at the Shore (Sandport Place), in an area about as densely built as Powderhall. On one weekday in October 2024 the council counted `r fmt(shore$pedestrians, 1)` people on foot and `r fmt(shore$cyclists, 1)` on bikes there: `r round(shore$ratio, 1)` on foot for every cyclist.
 
-The last step is drivers. If everyone who drives to work, lives within cycling distance (under 5.2 km) and would find the path their safest route switched to a bike, that adds `r fmt(sw$switched_drivers)` trips a day. Nothing else changes.
+The last step is drivers. If everyone who drives to work, lives within cycling distance (under 5.2 km) and would find the path their safest route switched to a bike, that adds about `r fmt(sw$cyclists_per_day - now$cyclists_per_day)` trips on an average day. Walking and other cycling stay as they are.
 
 ```{r users}
 #| renderings: [light, dark]
-#| fig-height: 3.6
-parts <- c("Cycle commuters", "Other cycling", "Drivers who switch", "On foot")
-d <- u |> mutate(scenario = if_else(scenario == "current_cyclists_only", "Today", "If drivers\nswitched")) |>
-  select(scenario, `Cycle commuters` = commute_cycle_trips, `Other cycling` = other_cycle_trips,
-         `Drivers who switch` = switched_drivers, `On foot` = on_foot) |>
-  pivot_longer(-scenario, names_to = "who", values_to = "n") |>
-  mutate(who = factor(who, rev(parts)), scenario = factor(scenario, c("If drivers\nswitched", "Today")))
+#| fig-height: 3.4
+parts <- c("By bike", "Drivers who switch", "On foot")
+d <- tibble(scenario = factor(c("Today", "If drivers\nswitched"), c("If drivers\nswitched", "Today")),
+            `By bike` = now$cyclists_per_day, `Drivers who switch` = c(0, sw$cyclists_per_day - now$cyclists_per_day),
+            `On foot` = now$on_foot_per_day) |>
+  pivot_longer(-scenario, names_to = "who", values_to = "n") |> mutate(who = factor(who, rev(parts)))
 tot <- d |> group_by(scenario) |> summarise(n = sum(n))
 p <- ggplot(d, aes(n, scenario, fill = who)) +
   geom_col(width = 0.6) +
   geom_text(data = tot, aes(n, scenario, label = fmt(n), fill = NULL), hjust = -0.2, size = label_size(), family = ed_font) +
-  scale_fill_manual(values = c("Cycle commuters" = jco_names[["navy"]], "Other cycling" = jco_names[["blue"]],
-                               "Drivers who switch" = jco_names[["yellow"]], "On foot" = jco_names[["red"]]), breaks = parts) +
+  scale_fill_manual(values = c("By bike" = jco_names[["blue"]], "Drivers who switch" = jco_names[["yellow"]], "On foot" = jco_names[["red"]]), breaks = parts) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
-  guides(fill = guide_legend(nrow = 2)) +
   labs(fill = NULL, title = "Most people on the path\nwould be walking", subtitle = "Trips a day on the Powderhall path (rough estimate)",
        caption = edtiss_caption("2022 census, DfT and council counts")) +
   theme_edtiss() +
@@ -83,17 +81,17 @@ edtiss_plot(p)
 
 For cycle commuters, using the path means little or no detour. More than nine in ten of those who would use it would ride less than a tenth further than their quickest route: at most 300 metres extra on a 3 km journey.
 
-Commuters would come from all over the east and north of the city, led by Broughton, Meadowbank and Abbeyhill, Restalrig and Leith.
+Cycle commuters would come from all over the east and north of the city, led by Broughton, Meadowbank and Abbeyhill, Leith and Easter Road.
 
 ## How much to trust it
 
-Treat these figures as showing the rough size of the thing. They are trips anywhere along the 3.6 km path, so no single spot would see all of them: the busiest stretch carries about six in ten of the cycle commuters. Even allowing for that, it is far busier than the bridge at the Shore, where `r fmt(shore$pedestrians + shore$cyclists, 1)` people were counted over 12 hours. The walking figure rests on that one day's count, and other Edinburgh paths have fewer walkers for each cyclist. Walkers are not routed by the model.
+Treat these figures as showing the rough size of the thing, and the upper end of it. They are trips anywhere along the 3.6 km path, so no single spot would see all of them. Even the busiest stretch, at about `r fmt(busy$cyclists + busy$on_foot)` a day, is around `r round((busy$cyclists + busy$on_foot) / (shore$pedestrians + shore$cyclists))` times the `r fmt(shore$pedestrians + shore$cyclists, 1)` people counted over 12 hours at the bridge at the Shore. That looks high, probably because the model sends every rider down their single best route and strongly favours the path. The walking figure also rests on that one day's count, and other Edinburgh paths have fewer walkers for each cyclist.
 
 ## How it's worked out
 
-I took the 2022 census journeys to work between small areas, updated to 2024 for the return to the office. Each area's commuters start and end at 10 random street points inside it. Every journey is routed by bike with and without the path, choosing the safest route, so busy roads count against a route and the path counts in its favour. A journey uses the path when the path is on that route. Cycle commutes up to 15 km are counted, and drivers' commutes up to 5.2 km.
+I took the 2022 census journeys to work between small areas, updated to 2024 for the return to the office. Each area's commuters start and end at 10 random street points inside it. Every journey is routed by bike with and without the path, choosing the safest route, so busy roads count against a route and the path counts in its favour. Walks to work are routed the shortest way. A journey uses the path when the path is on its route. Distances are straight lines: walks up to 4 km are counted, cycle commutes up to 15 km and drivers' commutes up to 5.2 km.
 
-The path is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, with about 150 metres of new path to the Chancelot and Warriston paths. It can be joined at either end and at entrances along the way, including Leith Walk, Easter Road and Broughton Road. Hills, junction delays and the quality of the entrances are not modelled, and short journeys inside one area are not counted.
+The path is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, with about 150 metres of new path to the Chancelot and Warriston paths. It can be joined at either end and at entrances along the way, including Leith Walk, Easter Road and Broughton Road. Hills, junction delays and the quality of the entrances are not modelled, and short cycle journeys inside one area are not counted.
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
