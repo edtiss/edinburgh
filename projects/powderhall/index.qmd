@@ -66,7 +66,7 @@ s <- sec |> mutate(section = paste(short(from), "to", short(to)), section = fact
 p <- ggplot(s, aes(total_potential, section)) +
   geom_col(fill = jco_names[["red"]], width = 0.7) +
   geom_text(aes(label = fmt(total_potential, 10)), hjust = -0.15, size = label_size(), family = ed_font) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.45))) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.6))) +
   labs(title = "Edinburgh's Powderhall path:\ncommuters by section", subtitle = "Potential commute trips a weekday", caption = edtiss_caption("2022 census, OpenStreetMap")) +
   theme_edtiss() + theme(axis.title = element_blank(), axis.line = element_blank(), axis.ticks = element_blank(), axis.text.x = element_blank(),
                          axis.text.y = element_text(size = ed_size$caption))
