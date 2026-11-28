@@ -78,7 +78,7 @@
     let current = null;
     function baseLayer(k) {
       const bm = BASEMAPS[k]; if (!bm.url) return null;
-      return baseLayers[k] || (baseLayers[k] = L.tileLayer(bm.url, { subdomains: bm.sub, maxZoom: 19, detectRetina: false, opacity: bm.opacity || 1, attribution: bm.attr, crossOrigin: true }));
+      return baseLayers[k] || (baseLayers[k] = L.tileLayer(bm.url, { subdomains: bm.sub, maxZoom: 19, detectRetina: false, opacity: bm.opacity || 1, attribution: bm.attr }));
     }
     function setBase(k) {
       id = k; const bm = BASEMAPS[k];
