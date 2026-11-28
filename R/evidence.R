@@ -42,10 +42,10 @@ evidence_cards <- function() {
          "Average daily count at the Omni Centre", "picardy", map = FALSE),
     card("Traffic", "86%",
          "86% of drivers commuting into a city-centre congestion zone could walk, cycle or take public transport.",
-         "About 12,200 drivers; 2022 census, at 2024 levels", "commuting", map = FALSE),
+         "About 12,200 drivers; 2022 census, at 2024 levels", "commuting"),
     card("Traffic", "41,000",
          "About 41,000 of Edinburgh's 87,000 car commutes could be made another way.",
-         "2022 census, at 2024 levels", "commuting", map = FALSE),
+         "2022 census, at 2024 levels", "commuting"),
     card("Cycle parking", n(demand),
          sprintf("%s people want a space in a cycle hangar, and %s spaces are filled.", n(demand), n(filled)),
          "Total demand and spaces filled, 2026. Some people are on more than one list", "hangars"))
