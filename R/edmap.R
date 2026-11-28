@@ -118,24 +118,24 @@ edmap_embed <- function(name, height = 760, fill = FALSE, root = "../..") {
 #   ), legend = list(list(colour = "#A73030", label = "Total demand")), areas = edmap_areas(wards)
 # ------------------------------------------------------------------------------
 edmap_layer <- function(lat, lon, r, fill, alpha = 0.8, stroke = NULL, dash = FALSE,
-                        html = NULL, tip = NULL) {
+                        html = NULL, tip = NULL, weight = NULL) {
   keep <- !is.na(lat) & !is.na(lon) & !is.na(r) & r > 0
   pick <- function(x) if (is.null(x)) NULL else I(as.character(x[keep]))
   list(lat = I(round(lat[keep], 5)), lon = I(round(lon[keep], 5)), r = I(round(r[keep], 1)),
-       fill = fill, alpha = alpha, stroke = stroke, dash = dash, html = pick(html), tip = pick(tip))
+       fill = fill, alpha = alpha, stroke = stroke, weight = weight, dash = dash, html = pick(html), tip = pick(tip))
 }
 
 edmap_bubbles_write <- function(name, sets, legend, title = NULL, lede = NULL, facts = NULL,
                                 note = NULL, source = NULL, views = NULL, areas = NULL,
                                 landmarks = NULL, rank = list(title = "Biggest places"),
-                                basemap = "light", sets_label = "Show", dir = "maps") {
+                                basemap = "light", sets_label = "Show", groups = NULL, groups_label = "Show", dir = "maps") {
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
   if (!is.null(landmarks))                                   # data.frame(name, lat, lon)
     landmarks <- unname(lapply(seq_len(nrow(landmarks)), function(i)
       list(landmarks$name[i], landmarks$lat[i], landmarks$lon[i])))
   cfg <- list(mode = "bubbles", title = title, lede = lede, facts = as.list(facts), note = note,
               source = source, views = views, areas = areas, landmarks = landmarks, rank = rank,
-              basemap = basemap, setsLabel = sets_label, legend = legend, sets = unname(sets))
+              basemap = basemap, setsLabel = sets_label, groups = groups, groupsLabel = groups_label, legend = legend, sets = unname(sets))
   cfg <- cfg[!vapply(cfg, is.null, logical(1))]
   jsonlite::write_json(cfg, file.path(dir, paste0(name, ".json")), auto_unbox = TRUE, digits = NA,
                        null = "null", na = "null")

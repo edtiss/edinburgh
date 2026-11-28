@@ -1,27 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/hangars/map.html</loc>
-    <lastmod>2026-11-28T13:51:20.473Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/powderhall/map.html</loc>
-    <lastmod>2026-11-28T13:51:20.475Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/about.html</loc>
-    <lastmod>2026-11-28T13:51:20.446Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/index.html</loc>
-    <lastmod>2026-11-28T13:51:20.470Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/powderhall/index.html</loc>
-    <lastmod>2026-11-28T13:51:20.475Z</lastmod>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/picardy/index.html</loc>
+    <lastmod>2026-11-28T13:35:29.647Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh-analysis/projects/hangars/index.html</loc>
-    <lastmod>2026-11-28T13:51:20.473Z</lastmod>
+    <lastmod>2026-11-28T13:33:48.240Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/about.html</loc>
+    <lastmod>2026-11-28T13:46:23.273Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/index.html</loc>
+    <lastmod>2026-11-28T13:40:28.317Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/hangars/map.html</loc>
+    <lastmod>2026-11-28T13:46:23.382Z</lastmod>
   </url>
 </urlset>

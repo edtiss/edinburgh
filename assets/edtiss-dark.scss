@@ -16,6 +16,8 @@ $code-block-bg: #181d22;
 
 /*-- scss:rules --*/
 .navbar { border-bottom: 1px solid #2a3138; }
+.navbar-brand .navbar-title { font-weight: 700; }
+@media (max-width: 575.98px) { .navbar-brand .navbar-title { font-size: clamp(14px, 4.1vw, 1.25rem); letter-spacing: -0.01em; } }
 .findings > div { border-top-color: #6aa8e8; }
 .findings > div.red { border-top-color: #ef6a4f; }
 .findings > div.yellow { border-top-color: #EFC000; }

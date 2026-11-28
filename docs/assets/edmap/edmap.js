@@ -109,7 +109,7 @@
     const areaLayer = L.layerGroup().addTo(map);
     for (const a of (cfg.areas || [])) {
       const rings = a.rings.map(r => r.map(([lo, la]) => [la, lo]));
-      L.polygon(rings, { pane: "edmapData", color: "#555", weight: 1.2, opacity: 0.55, fill: false, interactive: false }).addTo(areaLayer);
+      areaLayer.addLayer(L.polygon(rings, { pane: "edmapData", color: "#6b7580", weight: 1, opacity: 0.45, dashArray: "2,4", fill: false, interactive: false }));
     }
     for (const [nm, lat, lon] of (cfg.landmarks || []))
       L.circleMarker([lat, lon], { pane: "edmapData", radius: 3, color: "#444", weight: 1, fillColor: "#fff", fillOpacity: 1, interactive: false })
@@ -215,26 +215,29 @@
 
   /* ---- bubbles: circles at real ground size, several layers per view ------------- */
   function mountBubbles(root, cfg) {
-    const sets = cfg.sets;
-    const setBtns = '<div class="group"><span class="lab">' + esc(cfg.setsLabel || "Show") + '</span><div class="seg" data-k="set">' +
-      sets.map((s, i) => '<button data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(s.name) + "</button>").join("") + "</div></div>";
+    const sets = cfg.sets, groups = cfg.groups;
+    const seg = (k, lab, names, on) => '<div class="group"><span class="lab">' + esc(lab) + '</span><div class="seg" data-k="' + k + '">' +
+      names.map((n, i) => '<button data-v="' + i + '" aria-pressed="' + (i === on) + '">' + esc(n) + "</button>").join("") + "</div></div>";
+    const setBtns = groups
+      ? seg("group", cfg.groupsLabel || "Show", groups.map(g => g.name), 0) + seg("set", cfg.setsLabel || "Year", groups[0].sets.map(i => sets[i].name), 0)
+      : seg("set", cfg.setsLabel || "Show", sets.map(s => s.name), 0);
     const bounds = L.latLngBounds(sets[0].layers.flatMap(l => l.lat.map((la, i) => [la, l.lon[i]])));
     const S = shell(root, cfg, { controls: setBtns, bounds });
     const map = S.map, group = L.layerGroup().addTo(map), $ = S.q;
-    const st = { set: 0, sel: null };
+    const st = { set: 0, grp: 0, sel: null };
     let circles = [], ring = null;
     const MIN_PX = 3;
     const mpp = (lat, z) => 40075016.686 * Math.cos(lat * Math.PI / 180) / (256 * Math.pow(2, z));   // metres per pixel
     const effR = (r, lat) => Math.max(r, MIN_PX * mpp(lat, map.getZoom()));
 
     function legend() {
-      $(".legend").innerHTML = (cfg.legend || []).map(g => '<div><span class="sw" style="background:' + g.colour + (g.dash ? ";outline:1px dashed " + (g.stroke || g.colour) : "") + '"></span>' + esc(g.label) + "</div>").join("");
+      $(".legend").innerHTML = (sets[st.set].legend || cfg.legend || []).map(g => '<div><span class="sw" style="background:' + g.colour + (g.dash ? ";outline:1px dashed " + (g.stroke || g.colour) : "") + '"></span>' + esc(g.label) + "</div>").join("");
     }
     function build() {
       group.clearLayers(); circles = []; if (ring) { map.removeLayer(ring); ring = null; }
       sets[st.set].layers.forEach((l, li) => {
         for (let i = 0; i < l.lat.length; i++) {
-          const c = L.circle([l.lat[i], l.lon[i]], { pane: "edmapData", radius: effR(l.r[i], l.lat[i]), stroke: !!l.stroke, color: l.stroke || l.fill, weight: 1.4,
+          const c = L.circle([l.lat[i], l.lon[i]], { pane: "edmapData", radius: effR(l.r[i], l.lat[i]), stroke: !!l.stroke, color: l.stroke || l.fill, weight: l.weight || 1.4,
             dashArray: l.dash ? "4,4" : null, fillColor: l.fill, fillOpacity: l.alpha == null ? 0.8 : l.alpha });
           if (l.tip) c.bindTooltip(esc(l.tip[i]), { direction: "top", className: "edmap-tip", sticky: true });
           c.on("click", (e) => { L.DomEvent.stopPropagation(e); st.sel = { l: li, i }; detail(); mark(); });
@@ -252,13 +255,20 @@
     }
     function rank() {
       const R = sets[st.set].rank || [];
-      $(".rank").innerHTML = R.map((p, k) => '<li><button data-k="' + k + '"><span class="rk">' + (k + 1) + '</span><span class="nm">' + esc(p.label) + '</span><span class="pill">' + esc(p.tag) + "</span></button></li>").join("");
+      $(".rank").innerHTML = R.map((p, k) => '<li><button data-k="' + k + '"><span class="rk">' + (k + 1) + '</span><span class="nm">' + esc(p.label) + (p.sub ? '<small>' + esc(p.sub) + "</small>" : "") + '</span><span class="pill">' + esc(p.tag) + "</span></button></li>").join("");
+      const rt = $(".side h2"); if (rt && sets[st.set].rankTitle) rt.textContent = sets[st.set].rankTitle;
     }
     function refresh() { legend(); build(); rank(); detail(); }
     map.on("zoomend", () => { for (const c of circles) c.setRadius(effR(c._r, c._lat)); mark(); });
     map.on("click", () => { st.sel = null; detail(); mark(); });
-    $('.seg[data-k="set"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.set = Number(b.dataset.v); st.sel = null;
-      for (const x of b.parentNode.children) x.setAttribute("aria-pressed", x === b); refresh(); });
+    function pickSet(i) { st.set = i; st.sel = null; refresh();
+      const sb = $('.seg[data-k="set"]'); if (sb) [...sb.children].forEach((x, k) => x.setAttribute("aria-pressed", groups ? Number(x.dataset.v) === groups[st.grp].sets.indexOf(i) : Number(x.dataset.v) === i)); }
+    $('.seg[data-k="set"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pickSet(groups ? groups[st.grp].sets[Number(b.dataset.v)] : Number(b.dataset.v)); });
+    if (groups) $('.seg[data-k="group"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+      const prevYear = groups[st.grp].sets.indexOf(st.set); st.grp = Number(b.dataset.v);
+      [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+      const g = groups[st.grp]; $('.seg[data-k="set"]').innerHTML = g.sets.map((si, k) => '<button data-v="' + k + '" aria-pressed="false">' + esc(sets[si].name) + "</button>").join("");
+      pickSet(g.sets[Math.min(Math.max(prevYear, 0), g.sets.length - 1)]); });
     $(".rank").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const p = sets[st.set].rank[Number(b.dataset.k)];
       map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16), { animate: true });
       // select the smallest circle at that spot

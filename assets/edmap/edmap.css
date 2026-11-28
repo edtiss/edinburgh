@@ -23,7 +23,7 @@
 .edmap button:focus-visible, .edmap input:focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
 .edmap input[type=range] { width: 150px; accent-color: var(--cool); }
 .edmap .val { font-variant-numeric: tabular-nums; min-width: 5ch; }
-.edmap .main { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
+.edmap .main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
 .edmap .stage { position: relative; background: #e9e7e1; border-radius: 10px; overflow: hidden; height: 560px; isolation: isolate; }
 .edmap .lmap { position: absolute; inset: 0; font-family: var(--font); }
 .edmap .zoom button, .edmap .view { font: inherit; background: rgba(255,255,255,0.94); color: #1b2127; border: 1px solid #cfd5da; border-radius: 6px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
@@ -79,3 +79,9 @@
 /* page chrome in dark mode (follows the reader's system or the site's dark switch) */
 .edmap.ui-dark { --on-fg: #101316; --bg: transparent; --fg: #e8ecef; --muted: #98a4ae; --line: #2a3138; --panel: #181d22; --accent: #ef6a4f; --cool: #6aa8e8; color-scheme: dark; }
 body.ui-dark { background: #101316; }
+
+.edmap .nm small{display:block;color:var(--muted);font-size:11px;line-height:1.25}
+.edmap.bm-dark .nm small{color:var(--muted)}
+.edmap ol.rank button{align-items:center}
+
+.edmap ol.rank .nm{white-space:normal;overflow:visible;text-overflow:clip}

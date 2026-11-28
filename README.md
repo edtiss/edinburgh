@@ -1,4 +1,4 @@
-# Edinburgh Analysis
+# Edinburgh Data Insights
 
 Open data analysis for Edinburgh by **@edtiss**: buses, traffic, cycling, commuting, housing and more,
 with the R code behind every chart. Live site: <https://edtiss.github.io/edinburgh-analysis/>
@@ -35,8 +35,9 @@ Each time:
 ## Adding a project
 
 1. Make `projects/<name>/index.qmd` (copy an existing one). Put the front matter
-   (`title`, `subtitle`, `date`, `categories`, `image`, `description`) at the top: the home page builds its cards from it.
-2. Charts: `source("R/edtiss_style.R")` and use `theme_edtiss()`. Paths are from the site root, e.g. `projects/<name>/data/x.csv`.
+   (`title`, `subtitle`, `date`, `categories`, `image`, `description`) at the top, and add the project to the navbar in `_quarto.yml`.
+2. Charts: `source("R/edtiss_style.R")` and use `theme_edtiss()`. Show each chart with `edtiss_plot(p)` in a chunk with
+   `#| renderings: [light, dark]`, so it follows the site's light/dark switch. Paths are from the site root, e.g. `projects/<name>/data/x.csv`.
 3. Maps: `source("R/edmap.R")`, then `edmap_write("<name>", ...)` and `edmap_embed("<name>")`.
 4. Keep raw data out of the repo (see `.gitignore`); commit only the small tables a page reads. Never commit keys or `.secrets`.
 

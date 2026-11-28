@@ -1,7 +1,12 @@
-# One entry per live project; the home page and the Maps list are built from this.
+# One entry per live project. Not used by the home page any more (R/cards.R reads it if you bring the cards back).
 - slug: hangars
   title: "Cycle hangars"
   description: "Every cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones."
+  image: thumbnail.png
+  date: 2026-11-28
+- slug: picardy
+  title: "Leith Walk cycle lane counter"
+  description: "Cyclists per day on the Leith Walk lane at the Omni Centre since 2021: records and annual totals."
   image: thumbnail.png
   date: 2026-11-28
 

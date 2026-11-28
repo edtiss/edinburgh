@@ -9,7 +9,7 @@ project:
     - .nojekyll
 
 website:
-  title: "Edinburgh Analysis"
+  title: "Edinburgh Data Insights"
   description: "Open data analysis for Edinburgh: buses, traffic, cycling, housing and more, with the R code behind every chart. By @edtiss."
   site-url: "https://edtiss.github.io/edinburgh-analysis/"
   repo-url: "https://github.com/edtiss/edinburgh-analysis"
@@ -26,6 +26,8 @@ website:
             href: projects/hangars/index.qmd
           - text: "Interactive map"
             href: projects/hangars/map.qmd
+      - text: "Leith Walk cycle lane counter"
+        href: projects/picardy/index.qmd
       - text: "Powderhall path"
         menu:
           - text: "Analysis"
@@ -35,6 +37,9 @@ website:
       - href: about.qmd
         text: About
     right:
+      - icon: bluesky
+        href: "https://bsky.app/profile/edtiss.bsky.social"
+        aria-label: "@edtiss on Bluesky"
       - icon: github
         href: "https://github.com/edtiss/edinburgh-analysis"
         aria-label: Code on GitHub

@@ -3,9 +3,9 @@ title: "About"
 toc: false
 ---
 
-I'm Edward Tissiman (**@edtiss**). I live in Edinburgh and look at how the city works through its open data: buses, traffic, cycling, commuting, road safety and housing.
+I'm Edward Tissiman (**@edtiss**). I live in Edinburgh and dig through its open data: buses, cycling, roads, housing, commuting.
 
-The aim is simple: find where a small change would make the city work better, show the evidence plainly, and let anyone check it.
+The idea is simple. Find where a small change would make the city work better. Show the evidence plainly. Let anyone check it.
 
 ## How it's made
 
