@@ -1,12 +1,9 @@
 ---
-title: "Edinburgh Analysis"
-subtitle: "Edinburgh, from its own open data. Start with a map."
-page-layout: full
+title: "Edinburgh Data Insights"
+subtitle: "Edinburgh, from its own open data."
 toc: false
 ---
 
-```{r cards}
-#| output: asis
-source("R/cards.R")
-project_cards()
-```
+Maps and charts about how Edinburgh works: cycling, buses, roads, housing and commuting, built from public data.
+
+Every finding comes with the data and the R code behind it, so anyone can check it. Pick a project from the menu above, or read [more about the site](about.qmd).

@@ -17,6 +17,9 @@ d <- read_csv(file.path(dir, "picardy_counts.csv"), show_col_types = FALSE) |>
   mutate(year = year(date), doy = yday(date), date_2000 = `year<-`(date, 2000),
          weekend = wday(date, week_start = 1) > 5)
 fmt <- function(x) format(round(x), big.mark = ",")
+# "14 August 2026" with no leading zero; "%-d" only works on Linux/Mac, not Windows
+fdate <- function(x, weekday = FALSE)
+  paste(c(if (weekday) format(x, "%A"), as.integer(format(x, "%d")), format(x, "%B %Y")), collapse = " ")
 rec <- slice_max(d, count, n = 1)
 last <- max(d$date)
 m <- d |> group_by(year) |> summarise(mean = mean(count), days = n())
@@ -29,12 +32,12 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/are-edinburghs-cyclists-
 ```
 
 ::: findings
-<div class="red"><b>`r fmt(rec$count)`</b><span>cyclists on `r format(rec$date, "%A %-d %B %Y")`, the busiest day on record</span></div>
+<div class="red"><b>`r fmt(rec$count)`</b><span>cyclists on `r fdate(rec$date, weekday = TRUE)`, the busiest day on record</span></div>
 <div><b>`r fmt(m$mean[m$year == 2026])`</b><span>a day so far in 2026, up from `r fmt(m$mean[m$year == 2025])` in 2025</span></div>
 <div class="yellow"><b>`r round(m$mean[m$year == 2026] / m$mean[m$year == 2022], 1)`x</b><span>the daily average of 2022</span></div>
 :::
 
-The counter sits on the Leith Walk cycle lane outside the Omni Centre. Data runs from August 2021 to `r format(last, "%-d %B %Y")`. Some days are missing: the counter has gaps, and I've left them as gaps unless I say otherwise.
+The counter sits on the Leith Walk cycle lane outside the Omni Centre. Data runs from August 2021 to `r fdate(last)`. Some days are missing: the counter has gaps, and I've left them as gaps unless I say otherwise.
 
 ## Every year, every day
 
@@ -42,7 +45,8 @@ Each dot is a day. Winter is slow, summer is busy, and 2026 is well ahead.
 
 ```{r years}
 #| fig-height: 5
-ggplot(filter(d, year > 2021), aes(date_2000, count, colour = factor(year))) +
+#| renderings: [light, dark]
+p <- ggplot(filter(d, year > 2021), aes(date_2000, count, colour = factor(year))) +
   geom_point(alpha = 0.35, size = 1) +
   geom_smooth(span = 1.5, se = FALSE, linewidth = 1.3) +
   scale_colour_manual(values = jco[seq_along(unique(d$year[d$year > 2021]))], name = NULL) +
@@ -52,6 +56,7 @@ ggplot(filter(d, year > 2021), aes(date_2000, count, colour = factor(year))) +
        subtitle = "Daily counts, with a smoothed line for each year",
        caption = edtiss_caption("Cycling Scotland")) +
   theme_edtiss()
+edtiss_plot(p)
 ```
 
 ## How many in a year
@@ -60,6 +65,7 @@ Counter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missi
 
 ```{r annual}
 #| fig-height: 4.4
+#| renderings: [light, dark]
 set.seed(42)
 x <- tibble(date = seq(as.Date("2022-01-01"), as.Date("2025-12-31"), by = "day")) |>
   left_join(d |> select(date, count), by = "date") |>
@@ -68,7 +74,7 @@ im <- mice::complete(mice::mice(as.data.frame(select(x, count, doy, wd, mo, y)),
                                 method = "lasso.norm", seed = 42, printFlag = FALSE))$count
 annual <- x |> mutate(est = coalesce(count, im)) |> group_by(y) |>
   summarise(total = sum(est), missing = sum(is.na(count)), .groups = "drop") |> mutate(part = "Full year (estimated)")
-ggplot(annual, aes(factor(y), total)) +
+p <- ggplot(annual, aes(factor(y), total)) +
   geom_col(fill = jco_names[["blue"]], width = 0.7) +
   geom_text(aes(label = fmt(total)), vjust = -0.5, size = label_size(), family = ed_font) +
   scale_y_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.12))) +
@@ -76,6 +82,7 @@ ggplot(annual, aes(factor(y), total)) +
        subtitle = "Estimated cyclists a year, missing days imputed",
        caption = edtiss_caption("Cycling Scotland")) +
   theme_edtiss() + theme(axis.line.y = element_blank(), axis.ticks.y = element_blank(), axis.text.y = element_blank())
+edtiss_plot(p)
 ```
 
 2024 and 2025 were about the same: `r fmt(annual$total[annual$y == 2024])` and `r fmt(annual$total[annual$y == 2025])`. 2026 is not in this chart because the year isn't finished; it's in the daily chart above. Counter gaps, in days: `r paste(annual$y, annual$missing, sep = " = ", collapse = ", ")`.

@@ -10,6 +10,7 @@
 #   scale_*_jco_seq() / _heat() / _div()  ggplot scales
 #   edtiss_caption(src)   "Data: src; graph by @edtiss"
 #   save_edtiss(p, "name", height_in)     PNG 1400 px wide (+ SVG if svglite)
+#   edtiss_plot(p)        on the website: light and dark versions of a chart
 # Needs: ggplot2, scales; optional ragg, svglite, systemfonts.
 # @edtiss
 # ==============================================================================
@@ -111,6 +112,44 @@ theme_edtiss_void <- function() {
   theme_edtiss() +
     ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
                    axis.text = ggplot2::element_blank())
+}
+
+# ---- Dark mode (website only) ------------------------------------------------
+# The site has a light and a dark theme. On a web page, show a chart with
+#   edtiss_plot(p)                      in a chunk with  #| renderings: [light, dark]
+# It prints p as it is (white, the house style) and then a dark copy, and Quarto
+# shows whichever matches the reader's theme. The dark copy only recolours the
+# background, text and axes; data colours stay JCO. Anything you hid with
+# element_blank() stays hidden. Exports for Medium (save_edtiss) stay white.
+ed_dark <- list(bg = "#101316", ink = "#e8ecef", sub = "#a9b3bc",
+                cap = "#7f8a94", line = "#8f9aa4")
+
+edtiss_dark <- function(p) {
+  th <- tryCatch(p@theme, error = function(e) p$theme)
+  is_blank <- function(nm) any(grepl("element_blank", class(th[[nm]])))
+  el <- list(
+    plot.background   = ggplot2::element_rect(fill = ed_dark$bg, colour = NA),
+    panel.background  = ggplot2::element_rect(fill = ed_dark$bg, colour = NA),
+    legend.background = ggplot2::element_rect(fill = NA, colour = NA),
+    legend.key        = ggplot2::element_rect(fill = NA, colour = NA),
+    text          = ggplot2::element_text(colour = ed_dark$ink),
+    plot.subtitle = ggplot2::element_text(colour = ed_dark$sub),
+    plot.caption  = ggplot2::element_text(colour = ed_dark$cap),
+    axis.text     = ggplot2::element_text(colour = ed_dark$ink),
+    strip.text    = ggplot2::element_text(colour = ed_dark$ink),
+    axis.line     = ggplot2::element_line(colour = ed_dark$line),
+    axis.ticks    = ggplot2::element_line(colour = ed_dark$line))
+  el <- el[!vapply(names(el), is_blank, logical(1))]
+  # ggplot2 4.0+: default colour of labels etc. (geom_text with no colour set)
+  if (exists("element_geom", envir = asNamespace("ggplot2")))
+    el$geom <- ggplot2::element_geom(ink = ed_dark$ink, paper = ed_dark$bg)
+  p + do.call(ggplot2::theme, el)
+}
+
+edtiss_plot <- function(p) {
+  print(p)
+  print(edtiss_dark(p))
+  invisible(p)
 }
 
 # ---- Text --------------------------------------------------------------------

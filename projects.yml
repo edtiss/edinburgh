@@ -1,4 +1,4 @@
-# One entry per live project; the home page and the Maps list are built from this.
+# One entry per live project. Not used by the home page any more (R/cards.R reads it if you bring the cards back).
 - slug: hangars
   title: "Cycle hangars"
   description: "Every cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones."

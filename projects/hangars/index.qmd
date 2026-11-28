@@ -58,10 +58,11 @@ Spaces have grown a little. The queue has grown a lot.
 
 ```{r trend}
 #| fig-height: 4.6
+#| renderings: [light, dark]
 tr <- read_csv(file.path(dir, "trend.csv"), show_col_types = FALSE) |>
   filter(!is.na(Value), Metric %in% c("Spaces filled", "People on waiting list for a hangar")) |>
   mutate(Metric = recode(Metric, "People on waiting list for a hangar" = "People waiting"))
-ggplot(tr, aes(date, Value, colour = Metric)) +
+p <- ggplot(tr, aes(date, Value, colour = Metric)) +
   geom_line(linewidth = 1) + geom_point(size = 1.8) +
   scale_colour_manual(values = c("People waiting" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]])) +
   scale_y_continuous(labels = scales::comma) +
@@ -70,6 +71,7 @@ ggplot(tr, aes(date, Value, colour = Metric)) +
        subtitle = "People on a cycle hangar waiting list, and spaces filled, 2016 to 2026",
        caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
   theme_edtiss()
+edtiss_plot(p)
 ```
 
 ## Where the queues are
@@ -78,9 +80,10 @@ Three wards, Morningside, Leith Walk and Southside / Newington, hold more than h
 
 ```{r wards}
 #| fig-height: 5
-w <- hang |> group_by(Ward) |> summarise(waiting = tot(waiting_list_26), filled = tot(spaces_filled_26), .groups = "drop") |>
+#| renderings: [light, dark]
+w <-hang |> group_by(Ward) |> summarise(waiting = tot(waiting_list_26), filled = tot(spaces_filled_26), .groups = "drop") |>
   filter(waiting + filled > 0) |> arrange(waiting) |> mutate(Ward = factor(Ward, Ward))
-ggplot(w, aes(waiting, Ward)) +
+p <- ggplot(w, aes(waiting, Ward)) +
   geom_col(fill = jco_names[["red"]], width = 0.7) +
   geom_text(aes(label = fmt(waiting)), hjust = -0.2, size = label_size(), family = ed_font) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
@@ -89,6 +92,7 @@ ggplot(w, aes(waiting, Ward)) +
        caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
   theme_edtiss() +
   theme(axis.line = element_blank(), axis.ticks = element_blank(), axis.text.x = element_blank())
+edtiss_plot(p)
 ```
 
 ## Caveats

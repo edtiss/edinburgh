@@ -23,6 +23,8 @@ h1.title, .quarto-title h1 { letter-spacing: -0.015em; text-wrap: balance; }
 .quarto-title .subtitle, .lead { color: #5d6a75; }
 .navbar { border-bottom: 1px solid #e6e9ec; }
 .navbar-brand .navbar-title { font-weight: 700; }
+// Phones: shrink the site name with the screen so it fits instead of ending in "..."
+@media (max-width: 575.98px) { .navbar-brand .navbar-title { font-size: clamp(14px, 4.1vw, 1.25rem); letter-spacing: -0.01em; } }
 h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
 figure img, .figure img, p > img { border-radius: 4px; }
 

@@ -14,3 +14,5 @@ rsconnect/
 *.gpkg
 *.shp
 *.mp4
+
+**/*.quarto_ipynb
