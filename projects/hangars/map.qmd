@@ -29,10 +29,11 @@ The first view shows **total demand** at each hangar: everyone who has a space p
 
 ```{r map}
 #| output: false
-# colours: strong in light mode, with brighter twins for dark mode (edmap_layer's *_dark)
-cols <- list(demand = "#C62828", demand_dk = "#FF5C5C", filled = "#003C67", filled_dk = "#8CC8FF",
+# JCO colours (R/edtiss_style.R). Dark mode swaps in lighter JCO shades where the light-mode
+# one would vanish on the dark map (edmap_layer's *_dark): navy -> light blue, dark red -> red.
+cols <- list(demand = "#A73030", demand_dk = "#CD534C", filled = "#003C67", filled_dk = "#7AA6DC",
              edge = "#ffffff", edge_dk = "#1b1d20",
-             req = "#F2B705", req_dk = "#FFD23F", reqline = "#8A6500", reqline_dk = "#FFE9A0")
+             req = "#EFC000", reqline = "#8F7700")
 m_per <- 50 / 12          # metres of circle radius per person
 clean <- function(x) trimws(gsub("\\s+", " ", gsub("\\s*\\(CHP[^)]*\\)", "", x)))
 num <- function(x) format(round(x), big.mark = ",")
@@ -66,7 +67,7 @@ demand_set <- function(yr) {
        legend = list(list(colour = cols$demand, colourDark = cols$demand_dk, label = "Total demand (people with a space + people waiting)"),
                      list(colour = cols$filled, colourDark = cols$filled_dk, label = "Spaces filled")),
        layers = list(
-         edmap_layer(H$lat, H$lon, dem * m_per, cols$demand, 0.85, stroke = cols$edge, weight = 0.8, html = html, tip = tip,
+         edmap_layer(H$lat, H$lon, dem * m_per, cols$demand, 0.55, stroke = cols$edge, weight = 0.8, html = html, tip = tip,
                      fill_dark = cols$demand_dk, stroke_dark = cols$edge_dk),
          edmap_layer(H$lat, H$lon, fil * m_per, cols$filled, 1, html = html, tip = tip, fill_dark = cols$filled_dk)),
        rank = top_rank(H, dem, function(i) paste0(num(dem[i]), " / ", num(fil[i]))))
@@ -75,10 +76,9 @@ demand_set <- function(yr) {
 request_set <- function(yr) {
   n <- R[[paste0("Requests_", yr)]]
   list(name = paste0("20", yr), rankTitle = "Most requests for a new hangar",
-       legend = list(list(colour = cols$req, colourDark = cols$req_dk, label = "People asking for a hangar, pooled in 300 m cells",
-                          dash = TRUE, stroke = cols$reqline, strokeDark = cols$reqline_dk)),
-       layers = list(edmap_layer(R$lat, R$lon, 40 * sqrt(n), cols$req, 0.6, stroke = cols$reqline, dash = TRUE,
-                                 fill_dark = cols$req_dk, stroke_dark = cols$reqline_dk,
+       legend = list(list(colour = cols$req, label = "People asking for a hangar, pooled in 300 m cells",
+                          stroke = cols$reqline)),
+       layers = list(edmap_layer(R$lat, R$lon, 40 * sqrt(n), cols$req, 0.85, stroke = cols$reqline, weight = 1.2,
                                  html = pop(paste0("Near ", R$name), R$Ward, "<b>", num(n), "</b> ", ifelse(n == 1, "person has", "people have"), " asked for a hangar"),
                                  tip = paste0("Near ", R$name, ": ", num(n)))),
        rank = top_rank(R, n, function(i) paste0(num(n[i]), " asking")))

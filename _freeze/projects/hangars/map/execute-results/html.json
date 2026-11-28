@@ -1,5 +1,5 @@
 {
-  "hash": "eb81f55f7620d3e1e75bc19f051b2edd",
+  "hash": "c67f97a3b337bec43a39c7517ace2c23",
   "result": {
     "engine": "knitr",
     "markdown": "---\ntitle: \"Edinburgh cycle hangars: interactive map\"\ndescription: \"Every cycle hangar in Edinburgh: total demand, spaces filled, and where people are asking for new ones.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n<nav class=\"project-tabs\" aria-label=\"Project pages\"><a class=\"\" href=\"index.html\">Analysis</a><a class=\"active\" href=\"map.html\">Interactive map</a></nav>\n\nThe first view shows **total demand** at each hangar: everyone who has a space plus everyone on the waiting list. The red circle is total demand and the blue circle inside it is spaces filled, so the more red you can see, the further demand outstrips supply. *Requests for new hangars* shows where people are asking for a hangar that doesn't exist yet. Tap a circle for its numbers, or read the [analysis](index.html).\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<iframe src=\"../../maps/hangars.html?embed=1&amp;fill=1\" class=\"edmap-frame\" loading=\"lazy\" title=\"hangars\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n```\n\n:::\n:::\n\n",
