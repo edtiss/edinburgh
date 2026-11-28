@@ -18,63 +18,63 @@
     "href": "projects/picardy/index.html#every-year-every-day",
     "title": "Leith Walk cycle lane counter",
     "section": "Every year, every day",
-    "text": "Every year, every day\nEach dot is a day. Winter is slow, summer is busy, and 2026 is well ahead. Hover over the chart (or tap it on a phone) to see the count for any day.\n\n\nCyclists per day, Omni Centre cycle laneDaily counts, with a smoothed line for each year\n\n\npicardyChart = {\n  const parse = d3.utcParse(\"%Y-%m-%d\"), fday = d3.utcFormat(\"%A %-d %B %Y\");\n  const days = transpose(picardy_days).map(r =&gt; ({...r, x: parse(r.d2000), when: parse(r.date)}));\n  const lines = transpose(picardy_smooth).map(r =&gt; ({...r, x: parse(r.d2000)}));\n  // the width of the text column (Quarto's `width` is the whole window; using it also redraws on resize)\n  const box = document.querySelector(\".ojs-chart\");\n  const w = Math.min(width, box && box.clientWidth ? box.clientWidth : width);\n  const narrow = w &lt; 560;\n  return Plot.plot({\n    width: w, height: narrow ? 320 : 420, marginLeft: 46, marginRight: 8,\n    style: {fontFamily: \"Inter, system-ui, sans-serif\", fontSize: narrow ? \"11px\" : \"13px\", background: \"transparent\", overflow: \"visible\"},\n    x: {type: \"utc\", tickFormat: \"%b\", label: null, ticks: narrow ? d3.utcMonth.every(3) : d3.utcMonth.every(2)},\n    y: {grid: true, label: null, tickFormat: d =&gt; d.toLocaleString(\"en-GB\"), zero: true},\n    color: {domain: picardy_years, range: picardy_cols, legend: true},\n    marks: [\n      Plot.dot(days, {x: \"x\", y: \"count\", fill: \"year\", r: narrow ? 1.6 : 2.2, fillOpacity: 0.35}),\n      Plot.line(lines, {x: \"x\", y: \"fit\", stroke: \"year\", strokeWidth: 2.6, curve: \"natural\"}),\n      Plot.dot(days, Plot.pointer({x: \"x\", y: \"count\", fill: \"year\", r: 5, stroke: \"currentColor\", strokeWidth: 1.5})),\n      Plot.tip(days, Plot.pointer({x: \"x\", y: \"count\",\n        title: r =&gt; `${fday(r.when)}\\n${d3.format(\",\")(r.count)} cyclists`}))\n    ]\n  });\n}\n\n\n\n\n\n\n\nData: Cycling Scotland; graph by @edtiss"
+    "text": "Every year, every day\nEach dot is a day. Winter is slow, summer is busy, and 2026 is well ahead. Hover over the chart (or tap it on a phone) to see the count for any day.\n\n\nCyclists per day on the Leith Walk cycle lane, EdinburghDaily counts, with a smoothed line for each year\n\n\ntwinkle = (chart) =&gt; {\n  if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n  const dots = Array.from(chart.querySelectorAll('g[aria-label=\"dot\"] circle'));\n  if (!dots.length) return;\n  const timer = setInterval(() =&gt; {\n    if (chart.dataset.shown && !chart.isConnected) return clearInterval(timer);\n    if (chart.isConnected) chart.dataset.shown = 1;\n    if (document.hidden) return;\n    for (let i = 0; i &lt; 9; i++) {\n      const c = dots[Math.floor(Math.random() * dots.length)], r = +c.getAttribute(\"r\");\n      c.animate([{fillOpacity: 0.35, r: r + \"px\"}, {fillOpacity: 1, r: (r * 1.7) + \"px\", offset: 0.35}, {fillOpacity: 0.35, r: r + \"px\"}],\n                {duration: 900 + Math.random() * 900, easing: \"ease-in-out\"});\n    }\n  }, 110);\n  invalidation.then(() =&gt; clearInterval(timer));\n}\n\npicardyChart = {\n  const parse = d3.utcParse(\"%Y-%m-%d\"), fday = d3.utcFormat(\"%A %-d %B %Y\");\n  const days = transpose(picardy_days).map(r =&gt; ({...r, x: parse(r.d2000), when: parse(r.date)}));\n  const lines = transpose(picardy_smooth).map(r =&gt; ({...r, x: parse(r.d2000)}));\n  // the width of the text column (Quarto's `width` is the whole window; using it also redraws on resize)\n  const box = document.querySelector(\".ojs-chart\");\n  const w = Math.min(width, box && box.clientWidth ? box.clientWidth : width);\n  const narrow = w &lt; 560;\n  const chart = Plot.plot({\n    width: w, height: narrow ? 320 : 420, marginLeft: 46, marginRight: 8,\n    style: {fontFamily: \"Inter, system-ui, sans-serif\", fontSize: narrow ? \"11px\" : \"13px\", background: \"transparent\", overflow: \"visible\"},\n    x: {type: \"utc\", tickFormat: \"%b\", label: null, ticks: narrow ? d3.utcMonth.every(3) : d3.utcMonth.every(2)},\n    y: {grid: true, label: null, tickFormat: d =&gt; d.toLocaleString(\"en-GB\"), zero: true},\n    color: {domain: picardy_years, range: picardy_cols, legend: true},\n    marks: [\n      Plot.dot(days, {x: \"x\", y: \"count\", fill: \"year\", r: narrow ? 1.6 : 2.2, fillOpacity: 0.35}),\n      Plot.line(lines, {x: \"x\", y: \"fit\", stroke: \"year\", strokeWidth: 2.6, curve: \"natural\"}),\n      Plot.dot(days, Plot.pointer({x: \"x\", y: \"count\", fill: \"year\", r: 5, stroke: \"currentColor\", strokeWidth: 1.5})),\n      Plot.tip(days, Plot.pointer({x: \"x\", y: \"count\",\n        title: r =&gt; `${fday(r.when)}\\n${d3.format(\",\")(r.count)} cyclists`}))\n    ]\n  });\n  twinkle(chart);\n  return chart;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nData: Cycling Scotland; graph by @edtiss"
   },
   {
     "objectID": "projects/picardy/index.html#how-many-in-a-year",
     "href": "projects/picardy/index.html#how-many-in-a-year",
     "title": "Leith Walk cycle lane counter",
     "section": "How many in a year",
-    "text": "How many in a year\nCounter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the mice package, from day of year, day of week and year), so these totals are estimates.\n\nCycling on the lane doubled between 2022 and 2024Estimated cyclists a year, missing days imputed\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2024 and 2025 were about the same: 579,051 and 577,448. 2026 is not in this chart because the year isn’t finished; it’s in the daily chart above. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27.\n\n\n\n\n\n\nNoteData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nOpen code and data: the tables behind this page and the script that pulls them are in the GitHub repository."
+    "text": "How many in a year\nCounter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the mice package, from day of year, day of week and year), so these totals are estimates.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2024 and 2025 were about the same: 579,051 and 577,448. 2026 is not in this chart because the year isn’t finished; it’s in the daily chart above. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27.\n\n\n\n\n\n\nNoteData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nOpen code and data: the tables behind this page and the script that pulls them are in the GitHub repository."
   },
   {
     "objectID": "projects/junction-costs/index.html",
     "href": "projects/junction-costs/index.html",
     "title": "What road collisions cost Edinburgh",
     "section": "",
-    "text": "See every collision site on the map. Each junction and stretch of street, sized by what its collisions cost and coloured by who got hurt. Open the interactive map →\nThat cost is the Department for Transport’s own value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury, in 2024 prices."
+    "text": "See the junctions on the map. Each junction with a collision, sized by what its collisions cost and coloured by who got hurt. Open the interactive map →\nThat cost is the Department for Transport’s own value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury, in 2024 prices."
   },
   {
     "objectID": "projects/junction-costs/index.html#who-does-the-hurting",
     "href": "projects/junction-costs/index.html#who-does-the-hurting",
     "title": "What road collisions cost Edinburgh",
     "section": "Who does the hurting",
-    "text": "Who does the hurting\nAsk who was on the other side of every injury. By cost, it is drivers v cyclists: 82% v 2%.\n\nWho was on the other side, and who got hurtCost of injuries, 2021 to 2025"
+    "text": "Who does the hurting\nAsk who was on the other side of every injury. By cost, it is drivers v cyclists: 82% v 2%."
   },
   {
     "objectID": "projects/junction-costs/index.html#on-the-pavement-drivers-v-cyclists",
     "href": "projects/junction-costs/index.html#on-the-pavement-drivers-v-cyclists",
     "title": "What road collisions cost Edinburgh",
     "section": "On the pavement: drivers v cyclists",
-    "text": "On the pavement: drivers v cyclists\nPeople on foot are hurt by drivers, wherever they are. On the pavement it was 58 v 4. At crossings it was 113 v 1.\n\nPedestrians hit: drivers v cyclistsPedestrians hurt, 2021 to 2025"
+    "text": "On the pavement: drivers v cyclists\nPeople on foot are hurt by drivers, wherever they are. On the pavement it was 58 v 4. At crossings it was 113 v 1."
   },
   {
-    "objectID": "projects/junction-costs/index.html#the-costliest-places",
-    "href": "projects/junction-costs/index.html#the-costliest-places",
+    "objectID": "projects/junction-costs/index.html#the-costliest-junctions",
+    "href": "projects/junction-costs/index.html#the-costliest-junctions",
     "title": "What road collisions cost Edinburgh",
-    "section": "The costliest places",
-    "text": "The costliest places\nThese are the raw DfT figures, so a single death, at about £2.7 million, can put a place near the top.\n\nEdinburgh’s costliest junctions and streetsCost of collisions, 2021 to 2025"
+    "section": "The costliest junctions",
+    "text": "The costliest junctions\nThese are the raw DfT figures, so a single death, at about £2.7 million, can put a place near the top."
   },
   {
-    "objectID": "projects/junction-costs/index.html#the-most-dangerous-places",
-    "href": "projects/junction-costs/index.html#the-most-dangerous-places",
+    "objectID": "projects/junction-costs/index.html#the-most-dangerous-junctions",
+    "href": "projects/junction-costs/index.html#the-most-dangerous-junctions",
     "title": "What road collisions cost Edinburgh",
-    "section": "The most dangerous places",
-    "text": "The most dangerous places\nTo rank danger rather than cost, I adjust the figures: deadly and serious collisions count the same, because whether a serious crash proves fatal is largely chance.\n\nEdinburgh’s most dangerous junctions and streetsCollisions, 2021 to 2025, ranked on my adjusted basis"
+    "section": "The most dangerous junctions",
+    "text": "The most dangerous junctions\nTo rank danger rather than cost, I adjust the figures: deadly and serious collisions count the same, because whether a serious crash proves fatal is largely chance."
   },
   {
     "objectID": "projects/junction-costs/index.html#how-its-worked-out",
     "href": "projects/junction-costs/index.html#how-its-worked-out",
     "title": "What road collisions cost Edinburgh",
     "section": "How it’s worked out",
-    "text": "How it’s worked out\nCosts are the Department for Transport’s value for the severity the police recorded, in 2024 prices, with no adjustment. A collision’s cost is shared between the people hurt according to how badly each was injured. Each collision is placed at a mapped junction within 20 metres, or otherwise on the nearest stretch of street. Only the “most dangerous” ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes."
+    "text": "How it’s worked out\nCosts are the Department for Transport’s value for the severity the police recorded, in 2024 prices, with no adjustment. A collision’s cost is shared between the people hurt according to how badly each was injured. The junction rankings and map count collisions within 20 metres of a mapped junction; the headline totals count every collision. Only the “most dangerous” ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes."
   },
   {
     "objectID": "projects/junction-costs/index.html#caveats",
     "href": "projects/junction-costs/index.html#caveats",
     "title": "What road collisions cost Edinburgh",
     "section": "Caveats",
-    "text": "Caveats\nThis shows who was involved, not who was at fault. STATS19 only covers collisions reported to the police, and many walking and cycling injuries never are. Each place has only a handful of collisions, so small differences in rank mean little.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRoad casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025\nCollision values: Department for Transport, RAS4001 average value of prevention, 2024 prices\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page are in the GitHub repository."
+    "text": "Caveats\nThis shows who was involved, not who was at fault. STATS19 only covers collisions reported to the police, and many walking and cycling injuries never are. Each junction has only a handful of collisions, so small differences in rank mean little.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRoad casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025\nCollision values: Department for Transport, RAS4001 average value of prevention, 2024 prices\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page are in the GitHub repository."
   },
   {
     "objectID": "projects/hangars/index.html",
@@ -88,14 +88,14 @@
     "href": "projects/hangars/index.html#supply-and-demand-over-time",
     "title": "Edinburgh’s cycle storage challenge",
     "section": "Supply and demand over time",
-    "text": "Supply and demand over time\nSpaces have grown a little. Total demand, the people with a space plus the people waiting, has grown a lot.\n\nDemand has outgrown the hangarsTotal demand and spaces filled, 2016 to 2026"
+    "text": "Supply and demand over time\nSpaces have grown a little. Total demand, the people with a space plus the people waiting, has grown a lot."
   },
   {
     "objectID": "projects/hangars/index.html#where-the-demand-is",
     "href": "projects/hangars/index.html#where-the-demand-is",
     "title": "Edinburgh’s cycle storage challenge",
     "section": "Where the demand is",
-    "text": "Where the demand is\nThree wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the total demand, and more than half of the waiting list.\n\nMost of the demand is in a few inner wardsTotal demand and spaces filled by council ward, 2026"
+    "text": "Where the demand is\nThree wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the total demand, and more than half of the waiting list."
   },
   {
     "objectID": "projects/hangars/index.html#caveats",
@@ -109,7 +109,7 @@
     "href": "index.html",
     "title": "Edinburgh Data Arsenal",
     "section": "",
-    "text": "Safer streets58 v 4On Edinburgh's pavements, drivers hit 58 pedestrians and cyclists hit 4.Police-reported injuries, 2021 to 2025Copy quoteEvidenceMapData\nSafer streets£357mRoad collisions in Edinburgh cost £357 million in five years.All police-reported collisions, DfT values, 2021 to 2025Copy quoteEvidenceMapData\nWalking and cycling70,400About 70,400 people live within a five-minute cycle of the proposed Powderhall path.2022 censusCopy quoteEvidenceMapData\nWalking and cycling2.5xCycling on the Leith Walk lane is 2.5 times its 2022 level: 2,040 a day in 2026.Average daily count at the Omni CentreCopy quoteEvidenceData\nTraffic86%86% of drivers commuting into a city-centre congestion zone could walk, cycle or take public transport.About 12,200 drivers; 2022 census, at 2024 levelsCopy quoteEvidenceData\nTraffic41,000About 41,000 of Edinburgh's 87,000 car commutes could be made another way.2022 census, at 2024 levelsCopy quoteEvidenceData\nCycle parking6,1036,103 people want a space in a cycle hangar, and 1,461 spaces are filled.Total demand and spaces filled, 2026. Some people are on more than one listCopy quoteEvidenceMapData\n\nEvery figure comes from public data, with the R code behind it, so it stands up when someone challenges it. Use it freely with credit to @edtiss, and read more about the site."
+    "text": "Safer streets58 v 4On Edinburgh's pavements, drivers hit 58 pedestrians and cyclists hit 4.Police-reported injuries, 2021 to 2025EvidenceMapData\nSafer streets£357mRoad collisions in Edinburgh cost £357 million in five years.All police-reported collisions, DfT values, 2021 to 2025EvidenceMapData\nWalking and cycling70,400About 70,400 people live within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMapData\nWalking and cycling8,300An estimated 8,300 trips a day on foot and by bike would use the Powderhall path.A rough model estimate, at the upper endEvidenceMapData\nWalking and cycling2.5xCycling on the Leith Walk lane is 2.5 times its 2022 level: 2,040 a day in 2026.Average daily count at the Omni CentreEvidenceData\nTraffic86%86% of drivers commuting into a city-centre congestion zone could walk, cycle or take public transport.About 12,200 drivers; 2022 census, at 2024 levelsEvidenceData\nTraffic41,000About 41,000 of Edinburgh's 87,000 car commutes could be made another way.2022 census, at 2024 levelsEvidenceData\nCycle parking6,1036,103 people want a space in a cycle hangar, and 1,461 spaces are filled.Total demand and spaces filled, 2026. Some people are on more than one listEvidenceMapData\nEvery figure comes from public data, with the R code behind it, so anyone can check it. Reuse it with credit to @edtiss, and read more about the site."
   },
   {
     "objectID": "about.html",
@@ -158,7 +158,7 @@
     "href": "projects/junction-costs/map.html",
     "title": "Cost of collisions: interactive map",
     "section": "",
-    "text": "Every junction and stretch of street in Edinburgh where the police recorded an injury collision between 2021 and 2025. Circle size is what those collisions cost; colour shows who was mostly hurt. Tap a circle for its numbers, or read the analysis."
+    "text": "Edinburgh junctions where the police recorded an injury collision between 2021 and 2025. Circle size is what those collisions cost; colour shows who was mostly hurt. Tap a circle for its numbers, or read the analysis."
   },
   {
     "objectID": "projects/powderhall/index.html",

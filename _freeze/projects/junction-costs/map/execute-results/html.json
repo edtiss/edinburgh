@@ -1,8 +1,8 @@
 {
-  "hash": "b73423c11039fc9715b01d845d229158",
+  "hash": "a52f533b4673addf4dac0c79651c45e5",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: \"Cost of collisions: interactive map\"\ndescription: \"Every junction and stretch of street in Edinburgh with a police-reported injury collision, 2021 to 2025, sized by what those collisions cost.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEvery junction and stretch of street in Edinburgh where the police recorded an injury collision between 2021 and 2025. Circle size is what those collisions cost; colour shows who was mostly hurt. Tap a circle for its numbers, or read the [analysis](index.html).\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<iframe src=\"../../maps/junction-costs.html?embed=1&amp;fill=1\" class=\"edmap-frame\" loading=\"lazy\" title=\"junction-costs\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\ntitle: \"Cost of collisions: interactive map\"\ndescription: \"Edinburgh junctions with a police-reported injury collision, 2021 to 2025, sized by what those collisions cost.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEdinburgh junctions where the police recorded an injury collision between 2021 and 2025. Circle size is what those collisions cost; colour shows who was mostly hurt. Tap a circle for its numbers, or read the [analysis](index.html).\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<iframe src=\"../../maps/junction-costs.html?embed=1&amp;fill=1\" class=\"edmap-frame\" loading=\"lazy\" title=\"junction-costs\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n```\n\n:::\n:::\n\n",
     "supporting": [
       "map_files"
     ],
