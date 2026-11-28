@@ -1,6 +1,6 @@
 ---
 title: "Edinburgh Analysis"
-subtitle: "Open data on how the city moves, lives and works. Start with a map."
+subtitle: "Edinburgh, from its own open data. Start with a map."
 page-layout: full
 toc: false
 ---

@@ -1,10 +1,10 @@
 ---
-title: "Edinburgh wants far more cycle hangars than it has"
-subtitle: "Waiting lists for a secure bike hangar have grown from about 2,300 to 4,600 in two years, while the number of spaces filled has barely moved."
+title: "Edinburgh's cycle storage challenge"
+subtitle: "The waiting list for a bike hangar has doubled in two years. The hangars haven't."
 date: 2026-11-28
 categories: [Cycling, Housing, Map]
 image: thumbnail.png
-description: "Every cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones, from Freedom of Information data for 2024 to 2026."
+description: "Every cycle hangar in Edinburgh, who is queuing for one, and where people are asking for more. Freedom of Information data, 2024 to 2026."
 ---
 
 ```{r setup}
@@ -31,21 +31,28 @@ project_tabs("hangars", "analysis")
 ::: {.map-cta}
 [![](thumbnail.png){fig-alt="Preview of the hangars map"}](map.html)
 
-**See it on the map.** Every hangar and every request for a new one, by year, with the change between years.<br/>
+**Start with the map.** Every hangar, every queue, every request for a new one. Flip between years to see where it got worse.<br/>
 [Open the interactive map &rarr;](map.html){.btn}
 :::
 
 ::: findings
-<div class="red"><b>`r fmt(tot(hang$waiting_list_26))`</b><span>people on a hangar waiting list in 2026, up from `r fmt(tot(hang$waiting_list_24))` in 2024</span></div>
+<div class="red"><b>`r fmt(tot(hang$waiting_list_26))`</b><span>people queuing for a hangar space in 2026, up from `r fmt(tot(hang$waiting_list_24))` in 2024</span></div>
 <div><b>`r fmt(tot(hang$spaces_filled_26))`</b><span>spaces filled, up from `r fmt(tot(hang$spaces_filled_24))`</span></div>
-<div class="yellow"><b>`r fmt(tot(req$Requests_26))`</b><span>people have asked for a hangar where there isn't one</span></div>
+<div class="yellow"><b>`r fmt(tot(req$Requests_26))`</b><span>people asking for a hangar where there isn't one</span></div>
 :::
 
-A cycle hangar is a locked, on-street shed for people with nowhere to keep a bike at home. The council lists `r nrow(hang)` hangar locations, and most of them have a queue. This page maps where the queues are and where people are asking for new hangars, using figures released by the City of Edinburgh Council under Freedom of Information for September 2024, September 2025 and 2026.
+```{r elsewhere}
+#| output: asis
+elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage-challenge-f12c7adfc08b")
+```
+
+A cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has `r nrow(hang)` of them. Most have a queue.
+
+The numbers come from the City of Edinburgh Council under Freedom of Information, for September 2024, 2025 and 2026. Two years ago `r fmt(tot(hang$waiting_list_24))` people were waiting. Now it's `r fmt(tot(hang$waiting_list_26))`. Spaces filled have crept from `r fmt(tot(hang$spaces_filled_24))` to `r fmt(tot(hang$spaces_filled_26))`.
 
 ## Supply and demand over time
 
-Spaces have grown with the number of hangars, but the queue has grown much faster.
+Spaces have grown a little. The queue has grown a lot.
 
 ```{r trend}
 #| fig-height: 4.6
@@ -57,13 +64,15 @@ ggplot(tr, aes(date, Value, colour = Metric)) +
   scale_colour_manual(values = c("People waiting" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]])) +
   scale_y_continuous(labels = scales::comma) +
   scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
-  labs(title = "The waiting list has outgrown\nthe hangars",
+  labs(title = "The queue has outgrown\nthe hangars",
        subtitle = "People on a cycle hangar waiting list, and spaces filled, 2016 to 2026",
        caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
   theme_edtiss()
 ```
 
-## Where the waiting lists are
+## Where the queues are
+
+Three wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the waiting list.
 
 ```{r wards}
 #| fig-height: 5
@@ -82,7 +91,9 @@ ggplot(w, aes(waiting, Ward)) +
 
 ## Caveats
 
-Demand is spaces filled plus the waiting list. Someone can be on the waiting list for more than one hangar, so the true number of people is lower than the sum, and hangars close together share many of the same people. The original analysis adjusted for this by assuming overlap between nearby hangars; the adjusted totals are in the data tables (`*_adj` columns). Hangars are matched between years by location, because the council's lists carry no hangar ID that is stable across years.
+Demand here is spaces filled plus people waiting. Someone can be on the list for more than one hangar, so the real number of people is lower than the sum. Hangars close together share many of the same people. I adjusted for that by assuming some overlap between neighbours; the adjusted totals are in the data tables (the `*_adj` columns).
+
+The council's lists carry no hangar ID that stays the same between years, so I matched hangars by location.
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

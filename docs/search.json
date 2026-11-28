@@ -9,30 +9,30 @@
   {
     "objectID": "projects/hangars/index.html",
     "href": "projects/hangars/index.html",
-    "title": "Edinburgh wants far more cycle hangars than it has",
+    "title": "Edinburgh’s cycle storage challenge",
     "section": "",
-    "text": "AnalysisInteractive map\nA cycle hangar is a locked, on-street shed for people with nowhere to keep a bike at home. The council lists 263 hangar locations, and most of them have a queue. This page maps where the queues are and where people are asking for new hangars, using figures released by the City of Edinburgh Council under Freedom of Information for September 2024, September 2025 and 2026."
+    "text": "AnalysisInteractive map\nA cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has 263 of them. Most have a queue.\nThe numbers come from the City of Edinburgh Council under Freedom of Information, for September 2024, 2025 and 2026. Two years ago 2,307 people were waiting. Now it’s 4,642. Spaces filled have crept from 1,238 to 1,461."
   },
   {
     "objectID": "projects/hangars/index.html#supply-and-demand-over-time",
     "href": "projects/hangars/index.html#supply-and-demand-over-time",
-    "title": "Edinburgh wants far more cycle hangars than it has",
+    "title": "Edinburgh’s cycle storage challenge",
     "section": "Supply and demand over time",
-    "text": "Supply and demand over time\nSpaces have grown with the number of hangars, but the queue has grown much faster."
+    "text": "Supply and demand over time\nSpaces have grown a little. The queue has grown a lot."
   },
   {
-    "objectID": "projects/hangars/index.html#where-the-waiting-lists-are",
-    "href": "projects/hangars/index.html#where-the-waiting-lists-are",
-    "title": "Edinburgh wants far more cycle hangars than it has",
-    "section": "Where the waiting lists are",
-    "text": "Where the waiting lists are"
+    "objectID": "projects/hangars/index.html#where-the-queues-are",
+    "href": "projects/hangars/index.html#where-the-queues-are",
+    "title": "Edinburgh’s cycle storage challenge",
+    "section": "Where the queues are",
+    "text": "Where the queues are\nThree wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the waiting list."
   },
   {
     "objectID": "projects/hangars/index.html#caveats",
     "href": "projects/hangars/index.html#caveats",
-    "title": "Edinburgh wants far more cycle hangars than it has",
+    "title": "Edinburgh’s cycle storage challenge",
     "section": "Caveats",
-    "text": "Caveats\nDemand is spaces filled plus the waiting list. Someone can be on the waiting list for more than one hangar, so the true number of people is lower than the sum, and hangars close together share many of the same people. The original analysis adjusted for this by assuming overlap between nearby hangars; the adjusted totals are in the data tables (*_adj columns). Hangars are matched between years by location, because the council’s lists carry no hangar ID that is stable across years.\n\n\n\n\n\n\nData\n\n\n\n\nHangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)\nWard boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)\nMap background: © OpenStreetMap contributors, CyclOSM / CARTO\nOpen code and data: the tables behind this page and the script that builds them are in the GitHub repository."
+    "text": "Caveats\nDemand here is spaces filled plus people waiting. Someone can be on the list for more than one hangar, so the real number of people is lower than the sum. Hangars close together share many of the same people. I adjusted for that by assuming some overlap between neighbours; the adjusted totals are in the data tables (the *_adj columns).\nThe council’s lists carry no hangar ID that stays the same between years, so I matched hangars by location.\n\n\n\n\n\n\nData\n\n\n\n\nHangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)\nWard boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)\nMap background: © OpenStreetMap contributors, CyclOSM / CARTO\nOpen code and data: the tables behind this page and the script that builds them are in the GitHub repository."
   },
   {
     "objectID": "projects/hangars/map.html",
@@ -46,7 +46,7 @@
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh and look at how the city works through its open data: buses, traffic, cycling, commuting, road safety and housing.\nThe aim is simple: find where a small change would make the city work better, show the evidence plainly, and let anyone check it."
+    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh and dig through its open data: buses, cycling, roads, housing, commuting.\nThe idea is simple. Find where a small change would make the city work better. Show the evidence plainly. Let anyone check it."
   },
   {
     "objectID": "about.html#how-its-made",

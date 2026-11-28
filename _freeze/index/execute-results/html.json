@@ -1,9 +1,11 @@
 {
-  "hash": "fdd06146be70f77d8f43cbb425bea06d",
+  "hash": "64a21b0c47ba145d91410de5f08e29b0",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: \"Edinburgh Analysis\"\nsubtitle: \"Open data on how the city moves, lives and works. Start with a map.\"\npage-layout: full\ntoc: false\n---\n\n<div class=\"project-grid\"><div class=\"project-card\"><a href=\"projects/hangars/map.html\"><img src=\"projects/hangars/thumbnail.png\" alt=\"Cycle hangars map preview\"></a><div class=\"body\"><h3>Cycle hangars</h3><p>Every cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones.</p><div class=\"btns\"><a class=\"primary\" href=\"projects/hangars/map.html\">Interactive map</a><a href=\"projects/hangars/index.html\">Analysis</a></div></div></div></div>\n",
-    "supporting": [],
+    "markdown": "---\ntitle: \"Edinburgh Analysis\"\nsubtitle: \"Edinburgh, from its own open data. Start with a map.\"\npage-layout: full\ntoc: false\n---\n\n<div class=\"project-grid\"><div class=\"project-card\"><a href=\"projects/hangars/map.html\"><img src=\"projects/hangars/thumbnail.png\" alt=\"Cycle hangars map preview\"></a><div class=\"body\"><h3>Cycle hangars</h3><p>Every cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones.</p><div class=\"btns\"><a class=\"primary\" href=\"projects/hangars/map.html\">Interactive map</a><a href=\"projects/hangars/index.html\">Analysis</a></div></div></div></div>\n",
+    "supporting": [
+      "index_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],
