@@ -19,7 +19,7 @@ source("R/site.R")
 project_tabs("powderhall", "map")
 ```
 
-The red line is the proposed path and the red dots are its ramps. Blue lines are the routes cycle commuters would take to reach the path, drawn wider where more of them would use them. The panel gives a rough estimate of everyone using it, on foot and by bike, scaled up from the commuter model with hand counts. Use the switch to compare today's cyclists with a theoretical full take-up. Read the [analysis](index.html) for how it works.
+The red line is the proposed path and the red dots are its ramps. Blue lines are the routes cycle commuters would take to reach the path. Both the path and the routes are drawn wider where more commuters a day would use them. The panel gives a rough estimate of everyone using it, on foot and by bike, scaled up from the commuter model with hand counts. Use the switch to compare today's cyclists with a theoretical full take-up. Read the [analysis](index.html) for how it works.
 
 ```{r map-embed}
 #| echo: false
