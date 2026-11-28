@@ -1,0 +1,10 @@
+Since 2021, 1,248 police-reported collisions at Edinburgh junctions were worth £198.2m in DfT prevention values (2024 prices).
+Ten junctions account for £13.8m of that (7%), from 55 collisions, 32 of which killed or seriously injured someone.
+The costliest is Dalmeny Street / Easter Road / St Clair Street: £1.8m (9 collisions, 4 KSI). Mostly people cycling hit (78%).
+78% of the value at the top ten falls on people walking and cycling; turning vehicles feature in 44% of the collisions that hurt them.
+Method: DfT values in 2024 prices for every year (real terms). Fatal and serious collisions share one value, their average weighted by how often each happened in Edinburgh (£0.41m), because whether a serious crash proves fatal is largely chance, and one fatality at £2.7m would otherwise dominate a junction's total.
+Numbers at single junctions are small: the top ten had between 4 and 9 collisions each, so small differences in rank mean little.
+Against the city-wide trend (2010-2020 v 2021-2025), 0 junctions are clearly safer and 1 clearly worse.
+Fatal collisions at the top ten: Dalmeny Street / Easter Road / St Clair Street (1); Queensferry Street / Princes Street / Shandwick Place (1).
+This data shows which vehicles were present and what they were doing, not who was at fault.
+STATS19 only covers collisions reported to the police; many cycling injuries never are.

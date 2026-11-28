@@ -1,0 +1,11 @@
+rank,junction,collisions,ksi_recorded,ksi_adjusted,fatal,value_gbp,value_per_year_gbp,pedestrian_hit,cyclist_hit,motorcyclist,vehicles_only,turning_vehicle,in_dark,years_with_ksi,value_raw_gbp,rank_on_raw_values,description,lon,lat
+1,Dalmeny Street / Easter Road / St Clair Street,9,4,4,1,1789356,357920,11%,78%,11%,0%,11%,33%,2,3780943,1,Mostly people cycling hit (78%),-3.170495987357891,55.964429599527996
+2,South Bridge / Chambers Street / Infirmary Street,8,4,4,0,1757823,351613,25%,62%,0%,12%,88%,25%,4,1382148,14,Mostly people cycling hit (62%); turning vehicles in 88%,-3.1864804206353523,55.948004332853856
+3,Duddingston Park South / Newcraighall Road / Niddrie Mains Road,7,3,3,0,1349900,270017,0%,0%,0%,100%,57%,29%,2,1067409,15,Mostly vehicle-only crashes (100%); turning vehicles in 57%,-3.1141444873235384,55.933802999492
+4,Princes Street / Lothian Road,5,3,3,0,1286834,257402,60%,20%,0%,20%,60%,60%,3,1005813,16,Mostly people walking hit (60%); turning vehicles in 60%; 60% in the dark,-3.20710492072744,55.9502125329158
+5,Bank Street / George IV Bridge / Lawnmarket,5,3,3,0,1286834,257402,80%,20%,0%,0%,20%,0%,3,1005813,16,Mostly people walking hit (80%),-3.1926782873803403,55.94942729951544
+6,Albany Street / Broughton Street / Forth Street,5,3,3,0,1286834,257402,20%,40%,20%,20%,60%,40%,2,1005813,16,Most often people cycling hit (40%); turning vehicles in 60%; 40% in the dark,-3.1887285873400706,55.95761659952941
+7,Queensferry Street / Princes Street / Shandwick Place,4,3,3,1,1255301,251094,75%,0%,0%,25%,50%,0%,3,3343012,2,Mostly people walking hit (75%); turning vehicles in 50%,-3.2082818374950612,55.950120024709946
+8,Princes Street / South St David Street,4,3,3,0,1255301,251094,75%,25%,0%,0%,0%,25%,2,975015,19,Mostly people walking hit (75%),-3.193377787358825,55.95258359952052
+9,High Street / Niddry Street / North Bridge,4,3,3,0,1255301,251094,75%,0%,0%,25%,25%,75%,2,975015,19,Mostly people walking hit (75%); 75% in the dark,-3.1873838374704904,55.95018979962473
+10,Great Junction Street / Bonnington Road / Cables Wynd,4,3,3,0,1255301,251094,75%,25%,0%,0%,100%,50%,2,975015,19,Mostly people walking hit (75%); turning vehicles in 100%; 50% in the dark,-3.175589687359156,55.97288549953687

@@ -18,6 +18,7 @@ website:
   twitter-card: true
   page-navigation: true
   navbar:
+    collapse-below: xl          # menu button below 1200 px: six projects need the width
     left:
       # one menu per project, by name; add a block here when a project goes live
       - text: "Cycle hangars"
@@ -26,7 +27,7 @@ website:
             href: projects/hangars/index.qmd
           - text: "Interactive map"
             href: projects/hangars/map.qmd
-      - text: "Leith Walk cycle lane counter"
+      - text: "Leith Walk counter"
         href: projects/picardy/index.qmd
       - text: "Powderhall path"
         menu:
@@ -34,6 +35,14 @@ website:
             href: projects/powderhall/index.qmd
           - text: "Interactive map"
             href: projects/powderhall/map.qmd
+      - text: "Junction costs"
+        menu:
+          - text: "Analysis"
+            href: projects/junction-costs/index.qmd
+          - text: "Interactive map"
+            href: projects/junction-costs/map.qmd
+      - text: "Commuting"
+        href: projects/commuting/index.qmd
       - href: about.qmd
         text: About
     right:

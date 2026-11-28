@@ -1,0 +1,86 @@
+---
+title: "Edinburgh's costliest junctions: interactive map"
+description: "Every Edinburgh junction and street with a police-reported injury collision, 2021 to 2025, sized by what those collisions cost."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/site.R")
+library(tidyverse)
+dir <- "projects/junction-costs/data"
+jn <- read_csv(file.path(dir, "junction_costs.csv"), show_col_types = FALSE)
+sg <- read_csv(file.path(dir, "segment_costs.csv"), show_col_types = FALSE)
+```
+
+```{r tabs}
+#| echo: false
+#| output: asis
+project_tabs("junction-costs", "map")
+```
+
+Every junction and stretch of street in Edinburgh where the police recorded an injury collision between 2021 and 2025. Circle size is what those collisions were worth in DfT prevention values; colour shows who was mostly hurt. Tap a circle for its numbers, or read the [analysis](index.html).
+
+```{r map}
+#| output: false
+# JCO colours, as in the "who got hurt" chart: on foot red, on a bike yellow, in a vehicle blue
+cols <- list(foot = "#CD534C", bike = "#EFC000", vehicle = "#0073C2", vehicle_dk = "#7AA6DC")
+m <- function(x) ifelse(x >= 1e6, sprintf("£%.1fm", x / 1e6), sprintf("£%sk", format(round(x / 1e3), big.mark = ",")))
+pct <- function(x) paste0(round(100 * x), "%")
+r_m <- function(v) 0.09 * sqrt(v)          # circle radius in metres: £1.8m is about 120 m across
+who <- function(ped, cyc) case_when(ped >= cyc & ped > 0 ~ "foot", cyc > ped ~ "bike", TRUE ~ "vehicle")
+
+set_for <- function(d, name, label_col, rank_title) {
+  d <- d |> mutate(name = .data[[label_col]], v = value_ksi_basis_gbp,
+                   grp = who(pedestrian_hit, cyclist_hit)) |> filter(!is.na(v), v > 0)
+  html <- with(d, paste0("<strong>", name, "</strong><br/><b>", m(v), "</b> in collisions, 2021 to 2025<br/>",
+                         collisions, " collision", ifelse(collisions == 1, "", "s"), ", ",
+                         ksi_adjusted, " killed or seriously injured",
+                         ifelse(fatal > 0, paste0(" (", fatal, " fatal)"), ""), "<br/>",
+                         "Hit: ", pct(pedestrian_hit), " people walking, ", pct(cyclist_hit), " people cycling"))
+  d$html <- html
+  layer <- function(g, fill, fill_dark = NULL) {
+    x <- d[d$grp == g, ]
+    edmap_layer(x$lat, x$lon, r_m(x$v), fill, 0.8, stroke = "#ffffff", weight = 0.6, fill_dark = fill_dark,
+                stroke_dark = "#1b1d20", html = x$html, tip = paste0(x$name, ": ", m(x$v)))
+  }
+  top <- d |> arrange(desc(v)) |> slice_head(n = 15)
+  list(name = name, rankTitle = rank_title,
+       legend = list(list(colour = cols$foot, label = "Mostly people on foot hurt"),
+                     list(colour = cols$bike, label = "Mostly people on bikes hurt"),
+                     list(colour = cols$vehicle, colourDark = cols$vehicle_dk, label = "Mostly people in vehicles hurt")),
+       layers = list(layer("vehicle", cols$vehicle, cols$vehicle_dk), layer("bike", cols$bike), layer("foot", cols$foot)),
+       rank = lapply(seq_len(nrow(top)), function(i)
+         list(label = top$name[i], sub = paste0(top$collisions[i], " collisions, ", top$ksi_adjusted[i], " serious"),
+              tag = m(top$v[i]), lat = top$lat[i], lon = top$lon[i])))
+}
+
+edmap_bubbles_write(
+  "junction-costs",
+  sets = list(set_for(jn, "Junctions", "junction", "Costliest junctions"),
+              set_for(sg, "Streets between junctions", "street", "Costliest stretches of street")),
+  sets_label = "Show",
+  legend = list(),
+  title = "Edinburgh's costliest junctions",
+  lede = "Police-reported injury collisions, 2021 to 2025, valued with the Department for Transport's prevention values.",
+  facts = c("<b>£198.2m</b> in junction collisions since 2021",
+            "<b>1,248</b> collisions at junctions",
+            "<b>£1.8m</b> at Dalmeny St / Easter Rd, the costliest"),
+  views = list(list(label = "City centre", bbox = c(-3.225, 55.94, -3.165, 55.965)),
+               list(label = "Leith", bbox = c(-3.2, 55.955, -3.15, 55.98)),
+               list(label = "Whole city", bbox = "all")),
+  landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
+  rank = list(title = "Costliest junctions"),
+  note = "The map shows the 698 junctions in the analysis's junction table (1,043 of the 1,248 junction collisions). Circle area shows the value of the collisions there (DfT values, 2024 prices). Fatal and serious collisions share one value, their Edinburgh average, because whether a serious crash proves fatal is largely chance. The data shows who was hurt and which vehicles were involved, not who was at fault. It only covers collisions reported to the police. Numbers at a single junction are small, so small differences in rank mean little.",
+  source = "DfT STATS19 police-reported road casualties (OGL v3.0), 2021 to 2025; DfT RAS4001 prevention values"
+)
+```
+
+```{r map-embed}
+#| echo: false
+edmap_embed("junction-costs", fill = TRUE)
+```
