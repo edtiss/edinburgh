@@ -62,11 +62,29 @@ ojs_define(picardy_days = transmute(yd, year = as.character(year), d2000 = forma
 ```
 
 ::: {.ojs-chart}
-<div class="chart-head"><b>Cyclists per day, Omni Centre cycle lane</b><span>Daily counts, with a smoothed line for each year</span></div>
+<div class="chart-head"><b>Cyclists per day on the Leith Walk cycle lane, Edinburgh</b><span>Daily counts, with a smoothed line for each year</span></div>
 
 ```{ojs}
 //| label: years
 //| echo: false
+// a little sparkle: a few dots at a time flare to full strength, like stars
+twinkle = (chart) => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dots = Array.from(chart.querySelectorAll('g[aria-label="dot"] circle'));
+  if (!dots.length) return;
+  const timer = setInterval(() => {
+    if (chart.dataset.shown && !chart.isConnected) return clearInterval(timer);
+    if (chart.isConnected) chart.dataset.shown = 1;
+    if (document.hidden) return;
+    for (let i = 0; i < 9; i++) {
+      const c = dots[Math.floor(Math.random() * dots.length)], r = +c.getAttribute("r");
+      c.animate([{fillOpacity: 0.35, r: r + "px"}, {fillOpacity: 1, r: (r * 1.7) + "px", offset: 0.35}, {fillOpacity: 0.35, r: r + "px"}],
+                {duration: 900 + Math.random() * 900, easing: "ease-in-out"});
+    }
+  }, 110);
+  invalidation.then(() => clearInterval(timer));
+}
+
 picardyChart = {
   const parse = d3.utcParse("%Y-%m-%d"), fday = d3.utcFormat("%A %-d %B %Y");
   const days = transpose(picardy_days).map(r => ({...r, x: parse(r.d2000), when: parse(r.date)}));
@@ -75,7 +93,7 @@ picardyChart = {
   const box = document.querySelector(".ojs-chart");
   const w = Math.min(width, box && box.clientWidth ? box.clientWidth : width);
   const narrow = w < 560;
-  return Plot.plot({
+  const chart = Plot.plot({
     width: w, height: narrow ? 320 : 420, marginLeft: 46, marginRight: 8,
     style: {fontFamily: "Inter, system-ui, sans-serif", fontSize: narrow ? "11px" : "13px", background: "transparent", overflow: "visible"},
     x: {type: "utc", tickFormat: "%b", label: null, ticks: narrow ? d3.utcMonth.every(3) : d3.utcMonth.every(2)},
@@ -89,6 +107,8 @@ picardyChart = {
         title: r => `${fday(r.when)}\n${d3.format(",")(r.count)} cyclists`}))
     ]
   });
+  twinkle(chart);
+  return chart;
 }
 ```
 
@@ -98,8 +118,6 @@ picardyChart = {
 ## How many in a year
 
 Counter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the `mice` package, from day of year, day of week and year), so these totals are estimates.
-
-<div class="chart-head"><b>Cycling on the lane doubled between 2022 and 2024</b><span>Estimated cyclists a year, missing days imputed</span></div>
 
 ```{r annual}
 #| fig-height: 4.4
@@ -116,7 +134,9 @@ p <- ggplot(annual, aes(factor(y), total)) +
   geom_col(fill = jco_names[["blue"]], width = 0.7) +
   geom_text(aes(label = fmt(total)), vjust = -0.5, size = label_size(), family = ed_font) +
   scale_y_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.12))) +
-  labs(caption = edtiss_caption("Cycling Scotland")) +
+  labs(title = "Cycling on Edinburgh's Leith Walk\nlane doubled from 2022 to 2024",
+       subtitle = "Estimated cyclists a year, missing days imputed",
+       caption = edtiss_caption("Cycling Scotland")) +
   theme_edtiss() + theme(axis.line.y = element_blank(), axis.ticks.y = element_blank(), axis.text.y = element_blank())
 edtiss_plot(p)
 ```

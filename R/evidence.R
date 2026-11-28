@@ -1,5 +1,5 @@
 # ==============================================================================
-# evidence.R - the home page: one card per piece of evidence a campaigner can quote.
+# evidence.R - the home page: one card per headline figure.
 # Numbers are read from each project's data, so they update when the data does.
 # To add evidence, add one card() to the list in evidence_cards(). @edtiss
 # ==============================================================================
@@ -33,6 +33,9 @@ evidence_cards <- function() {
     card("Walking and cycling", n(near$people_5min_cycle, 100),
          sprintf("About %s people live within a five-minute cycle of the proposed Powderhall path.", n(near$people_5min_cycle, 100)),
          "2022 census", "powderhall"),
+    card("Walking and cycling", n(ph$all_path_users_per_day, 100),
+         sprintf("An estimated %s trips a day on foot and by bike would use the Powderhall path.", n(ph$all_path_users_per_day, 100)),
+         "A rough model estimate, at the upper end", "powderhall"),
     card("Walking and cycling", paste0(formatC(mean_of(yr) / mean_of("2022"), format = "f", digits = 1), "x"),
          sprintf("Cycling on the Leith Walk lane is %s times its 2022 level: %s a day in %s.",
                  formatC(mean_of(yr) / mean_of("2022"), format = "f", digits = 1), n(mean_of(yr), 10), yr),
@@ -52,27 +55,16 @@ evidence_cards <- function() {
 
   one <- function(x) {
     page <- paste0("projects/", x$slug, "/index.html")
-    quote <- paste0(x$claim, " (", x$note, ".) ", site, page)
     paste0(
       '<article class="evidence" data-topic="', x$topic, '">',
       '<span class="topic">', x$topic, "</span>",
       '<div class="figure">', x$figure, "</div>",
       '<p class="claim">', x$claim, "</p>",
       '<p class="basis">', x$note, "</p>",
-      '<div class="actions"><button type="button" class="copy" data-quote="', esc(quote), '">Copy quote</button>',
+      '<div class="actions">',
       '<a href="', page, '">Evidence</a>',
       if (x$map) paste0('<a href="projects/', x$slug, '/map.html">Map</a>') else "",
       '<a href="', repo, x$slug, '">Data</a></div></article>')
   }
-  cat('```{=html}\n<div class="evidence-grid">', paste(vapply(cards, one, ""), collapse = "\n"), '</div>\n',
-      '<script>
-(function () {
-  document.querySelectorAll(".evidence .copy").forEach(function (b) { b.addEventListener("click", function () {
-    var text = b.dataset.quote, done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy quote"; }, 1800); };
-    var fallback = function () { var a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select();
-      try { document.execCommand("copy"); done(); } catch (e) { window.prompt("Copy this quote", text); } a.remove(); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-  }); });
-})();
-</script>\n```\n', sep = "")
+  cat('```{=html}\n<div class="evidence-grid">', paste(vapply(cards, one, ""), collapse = "\n"), '</div>\n```\n', sep = "")
 }

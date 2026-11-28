@@ -15,7 +15,7 @@ source("R/places.R")
 library(tidyverse)
 dir <- "projects/junction-costs/data"
 tot <- read_csv(file.path(dir, "totals_all_collisions.csv"), show_col_types = FALSE)
-pl  <- collision_places(dir)
+pl  <- collision_places(dir) |> filter(type == "Junction")   # rankings zoom in on junctions
 src <- "police-reported collisions (STATS19)"
 gbpm <- function(x, d = 1) paste0("£", formatC(x / 1e6, format = "f", digits = d), "m")
 bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axis.line = element_blank(),
@@ -25,7 +25,7 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 ::: {.map-cta}
 [![](thumbnail.png){fig-alt="Map of Edinburgh's road collisions"}](map.html)
 
-**See every collision site on the map.** Each junction and stretch of street, sized by what its collisions cost and coloured by who got hurt.<br/>
+**See the junctions on the map.** Each junction with a collision, sized by what its collisions cost and coloured by who got hurt.<br/>
 [Open the interactive map &rarr;](map.html){.btn}
 :::
 
@@ -40,8 +40,6 @@ That cost is the Department for Transport's own value of preventing each collisi
 ## Who does the hurting
 
 Ask who was on the other side of every injury. By cost, it is drivers v cyclists: 82% v 2%.
-
-<div class="chart-head"><b>Who was on the other side, and who got hurt</b><span>Cost of injuries, 2021 to 2025</span></div>
 
 ```{r party}
 #| renderings: [light, dark]
@@ -59,15 +57,15 @@ p <- ggplot(h, aes(cost_gbp, other_party, fill = hurt)) +
   scale_fill_manual(values = hurt_cols, breaks = names(hurt_cols), name = "Hurt") +
   scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
   guides(fill = guide_legend(nrow = 2)) +
-  labs(caption = edtiss_caption(src)) + bar_theme()
+  labs(title = "Who was on the other side,\nand who got hurt, in Edinburgh",
+       subtitle = "Cost of injuries, 2021 to 2025",
+       caption = edtiss_caption(src)) + bar_theme()
 edtiss_plot(p)
 ```
 
 ## On the pavement: drivers v cyclists
 
 People on foot are hurt by drivers, wherever they are. On the pavement it was 58 v 4. At crossings it was 113 v 1.
-
-<div class="chart-head"><b>Pedestrians hit: drivers v cyclists</b><span>Pedestrians hurt, 2021 to 2025</span></div>
 
 ```{r places}
 #| renderings: [light, dark]
@@ -80,15 +78,15 @@ p <- ggplot(d, aes(n, place, fill = by)) +
   geom_text(aes(label = n), position = position_dodge(width = 0.75), hjust = -0.2, size = label_size(), family = ed_font) +
   scale_fill_manual(values = c(Drivers = jco_names[["blue"]], Cyclists = jco_names[["yellow"]]), breaks = c("Drivers", "Cyclists"), name = NULL) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
-  labs(caption = edtiss_caption(src)) + bar_theme()
+  labs(title = "Pedestrians hit in Edinburgh:\ndrivers v cyclists",
+       subtitle = "Pedestrians hurt, 2021 to 2025",
+       caption = edtiss_caption(src)) + bar_theme()
 edtiss_plot(p)
 ```
 
-## The costliest places
+## The costliest junctions
 
 These are the raw DfT figures, so a single death, at about £2.7 million, can put a place near the top.
-
-<div class="chart-head"><b>Edinburgh's costliest junctions and streets</b><span>Cost of collisions, 2021 to 2025</span></div>
 
 ```{r costliest}
 #| renderings: [light, dark]
@@ -97,16 +95,16 @@ c10 <- pl |> arrange(desc(cost_raw)) |> slice_head(n = 10) |> mutate(label = fct
 p <- ggplot(c10, aes(cost_raw, label)) +
   geom_col(fill = jco_names[["red"]], width = 0.7) +
   geom_text(aes(label = gbpm(cost_raw)), hjust = -0.15, size = label_size(), family = ed_font) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.25))) +
-  labs(caption = edtiss_caption(src)) + bar_theme()
+  scale_x_continuous(expand = expansion(mult = c(0, 0.4))) +
+  labs(title = "Edinburgh's costliest junctions",
+       subtitle = "Cost of collisions, 2021 to 2025",
+       caption = edtiss_caption(src)) + bar_theme()
 edtiss_plot(p)
 ```
 
-## The most dangerous places
+## The most dangerous junctions
 
 To rank danger rather than cost, I adjust the figures: deadly and serious collisions count the same, because whether a serious crash proves fatal is largely chance.
-
-<div class="chart-head"><b>Edinburgh's most dangerous junctions and streets</b><span>Collisions, 2021 to 2025, ranked on my adjusted basis</span></div>
 
 ```{r dangerous}
 #| renderings: [light, dark]
@@ -119,17 +117,19 @@ p <- ggplot(dd, aes(n, label, fill = kind)) +
   geom_text(data = d10, aes(collisions, label, label = collisions, fill = NULL), hjust = -0.3, size = label_size(), family = ed_font) +
   scale_fill_manual(values = c("Deadly or serious" = jco_names[["red"]], Minor = jco_names[["grey"]]), breaks = c("Deadly or serious", "Minor"), name = NULL) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
-  labs(caption = edtiss_caption(src)) + bar_theme()
+  labs(title = "Edinburgh's most dangerous\njunctions",
+       subtitle = "Collisions, 2021 to 2025, ranked on my adjusted basis",
+       caption = edtiss_caption(src)) + bar_theme()
 edtiss_plot(p)
 ```
 
 ## How it's worked out
 
-Costs are the Department for Transport's value for the severity the police recorded, in 2024 prices, with no adjustment. A collision's cost is shared between the people hurt according to how badly each was injured. Each collision is placed at a mapped junction within 20 metres, or otherwise on the nearest stretch of street. Only the "most dangerous" ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes.
+Costs are the Department for Transport's value for the severity the police recorded, in 2024 prices, with no adjustment. A collision's cost is shared between the people hurt according to how badly each was injured. The junction rankings and map count collisions within 20 metres of a mapped junction; the headline totals count every collision. Only the "most dangerous" ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes.
 
 ## Caveats
 
-This shows who was involved, not who was at fault. STATS19 only covers collisions reported to the police, and many walking and cycling injuries never are. Each place has only a handful of collisions, so small differences in rank mean little.
+This shows who was involved, not who was at fault. STATS19 only covers collisions reported to the police, and many walking and cycling injuries never are. Each junction has only a handful of collisions, so small differences in rank mean little.
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

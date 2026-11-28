@@ -1,6 +1,6 @@
 ---
 title: "Edinburgh Data Arsenal"
-subtitle: "Find the evidence. Quote it. Back your campaign for a better Edinburgh."
+subtitle: "Evidence to support campaigns in Edinburgh."
 toc: false
 execute:
   freeze: false
@@ -12,4 +12,4 @@ source("R/evidence.R")
 evidence_cards()
 ```
 
-Every figure comes from public data, with the R code behind it, so it stands up when someone challenges it. Use it freely with credit to @edtiss, and [read more about the site](about.qmd).
+Every figure comes from public data, with the R code behind it, so anyone can check it. Reuse it with credit to @edtiss, and [read more about the site](about.qmd).

@@ -39,14 +39,7 @@ local({
           legend.background = ggplot2::element_blank(), legend.key = ggplot2::element_blank())
         if (dark && grepl("article_3", name)) p <- p + ggplot2::theme(axis.text = ggplot2::element_text(colour = ink),
           axis.line.x = ggplot2::element_line(colour = "#a9b3bc"), axis.ticks.x = ggplot2::element_line(colour = "#a9b3bc"))
-        p <- p + ggplot2::labs(title = NULL, subtitle = NULL, caption = "Data from the census and Transport Scotland; graph by @edtiss") +
-          ggplot2::theme(plot.title = ggplot2::element_blank(), plot.subtitle = ggplot2::element_blank(),
-                         plot.caption = ggplot2::element_text(size = 11, hjust = 0, colour = if (dark) "#a9b3bc" else "grey30"), plot.caption.position = "plot")
-        height_in <- height_in - if (grepl("article_2", name)) 0.3 else if (grepl("article_1", name)) 0.35 else 0.5
-        p <- p + ggplot2::labs(title = NULL, subtitle = NULL, caption = "Data from the census and Transport Scotland; graph by @edtiss") +
-          ggplot2::theme(plot.title = ggplot2::element_blank(), plot.subtitle = ggplot2::element_blank(),
-                         plot.caption = ggplot2::element_text(size = 11, hjust = 0, colour = if (dark) "#a9b3bc" else "grey30"), plot.caption.position = "plot")
-        height_in <- height_in - if (grepl("article_2", name)) 0.3 else if (grepl("article_1", name)) 0.35 else 0.5
+        if (grepl("article_3", name)) p <- p + ggplot2::labs(title = "Share of Edinburgh car commute\ntraffic that is avoidable, by road")
         ggplot2::ggsave(file.path(out, paste0(name, "_", mode, ".png")), p, width = art_width_in, height = height_in,
                         dpi = art_png_px / art_width_in, device = ragg::agg_png, bg = bg)
       }, envir = env)
