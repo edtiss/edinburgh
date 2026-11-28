@@ -148,8 +148,35 @@ edchart_columns(c(annual$y, 2026), c(annual$total, total26), projected = c(rep(F
 
 2024 and 2025 were about the same: `r fmt(annual$total[annual$y == 2024])` and `r fmt(annual$total[annual$y == 2025])`. The 2026 figure, in yellow, is a projection: about `r fmt(total26)`. Counter gaps, in days: `r paste(annual$y, annual$missing, sep = " = ", collapse = ", ")`.
 
+## Floating bus stops
+
+```{r floating}
+fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
+# counted days from August 2021, with gaps in 2022 to 2025 filled as in the annual totals
+trips <- sum(d$count[d$year == 2021]) + sum(annual$total[annual$y %in% 2022:2025])
+per_day <- fs$bus_passengers_estimate / (as.numeric(as.Date("2025-12-31") - as.Date("2021-01-01")) + 1)
+```
+
+Next to the counter, the two southbound stops on Leith Street (JA and JB) are floating bus stops: passengers cross the cycle lane to get between the pavement and the bus.
+
+::: findings
+<div class="yellow"><b>`r fs$cyclist_pedestrian_within_100m`</b><span>pedestrians recorded by police as injured in a collision involving a cyclist within 100 metres of the stops, `r fs$from` to `r fs$to`</span></div>
+<div><b>`r round(trips / 1e6)` million</b><span>cycle trips, about, at the counter beside them from August 2021 to the end of 2025</span></div>
+<div><b>`r fs$bus_passengers_estimate / 1e6` million</b><span>bus passengers getting on or off there in `r fs$from` to `r fs$to`, by my rough estimate</span></div>
+:::
+
+Across Edinburgh over the same five years, motor vehicles hit and injured `r fs$pedestrians_hit_by_motor_vehicles_citywide` pedestrians.
+
+What this does and does not show:
+
+- The figures are police-reported injuries (STATS19). Falls, near misses and injuries nobody reported to the police are not in them. The nearest such collision on record is about `r fmt(round(fs$nearest_cyclist_pedestrian_m, -1))` metres from the stops.
+- It is about pedestrians hurt by cyclists only. Motor vehicles did injure pedestrians near these stops in the period.
+- The counter records everyone passing it, so not every trip passed these two stops.
+- The bus figure is an estimate, not a measurement. Lothian Buses refused my Freedom of Information request for passenger numbers at the stops. It assumes about `r fmt(round(per_day, -2))` people a day getting on or off across the two, a high figure chosen because this is a very busy stop.
+
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), `r format(min(d$date), "%B %Y")` to `r format(last, "%B %Y")`
+- Injuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org
 - Open code and data: the tables behind this page and the script that pulls them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/picardy).
 :::

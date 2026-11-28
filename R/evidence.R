@@ -20,6 +20,8 @@ evidence_cards <- function() {
   near <- csv("powderhall", "data", "entry_catchments.csv"); near <- near[grepl("^Any", near$entry), ]
   demand <- sum(hang$total_demand_26, na.rm = TRUE); filled <- sum(hang$spaces_filled_26, na.rm = TRUE)
 
+  stops <- csv("picardy", "data", "floating_stops.csv")
+
   # the commuting headline figures are fixed in the analysis repo
   card <- function(topic, figure, claim, note, slug, map = TRUE)
     list(topic = topic, figure = figure, claim = claim, note = note, slug = slug, map = map)
@@ -40,6 +42,9 @@ evidence_cards <- function() {
          sprintf("Cycling on the Leith Walk lane is %s times its 2022 level: %s a day in %s.",
                  formatC(mean_of(yr) / mean_of("2022"), format = "f", digits = 1), n(mean_of(yr), 10), yr),
          "Average daily count at the Omni Centre", "picardy", map = FALSE),
+    card("Walking and cycling", n(stops$cyclist_pedestrian_within_100m),
+         "Police recorded no pedestrians injured by cyclists at the floating bus stops on Leith Street.",
+         "Within 100 metres, 2021 to 2025", "picardy", map = FALSE),
     card("Traffic", "86%",
          "86% of drivers commuting into a city-centre congestion zone could walk, cycle or take public transport.",
          "About 12,200 drivers; 2022 census, at 2024 levels", "commuting"),
