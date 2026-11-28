@@ -30,14 +30,14 @@
   <div class="key"><i style="border-color:#EFC000;border-top-style:dashed"></i>Extension to the Chancelot/Warriston junction</div>
   <div class="key"><i style="border-color:#003C67"></i>Routes people would take to reach it (width = commuters a day)</div>
   <div class="note" id="note"></div></div>
-<div class="src">Flows: model by @edtiss from the 2022 census; map &copy; OpenStreetMap contributors &copy; CARTO</div></div>
+<div class="src">Flows: model by @edtiss from the 2022 census; map &copy; OpenStreetMap contributors</div></div>
 <script src="../assets/leaflet/leaflet.js"></script>
 <script>
 if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');
 var map = L.map('map', {zoomControl: false, preferCanvas: true}).setView([55.9635, -3.172], 14);
 L.control.zoom({position: 'bottomright'}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {subdomains: 'abcd', maxZoom: 19, detectRetina: false,
-  attribution: '&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {subdomains: 'abc', maxZoom: 19, detectRetina: false,
+  attribution: '&copy; OpenStreetMap contributors'}).addTo(map);
 var fmt = function (n) { return Math.round(n).toLocaleString('en-GB'); };
 var mode = 'now', D, flowLayer;
 function width(v) { return v <= 0 ? 0 : Math.max(1.2, Math.min(14, 1.2 + Math.sqrt(v) * 0.55)); }
