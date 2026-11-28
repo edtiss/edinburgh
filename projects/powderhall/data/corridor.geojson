@@ -1,0 +1,26 @@
+{
+"type": "FeatureCollection",
+"name": "corridor_clean",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1499321, 55.9567279 ], [ -3.1491859, 55.9566728 ], [ -3.1487258, 55.9566514 ], [ -3.1482952, 55.9566504 ], [ -3.1478437, 55.9566591 ], [ -3.1471686, 55.9566711 ], [ -3.1463197, 55.956695 ], [ -3.1459822, 55.9566924 ], [ -3.1454531, 55.9566786 ], [ -3.1450762, 55.9566683 ], [ -3.14472, 55.9566457 ], [ -3.1444477, 55.9566199 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1503635, 55.9567708 ], [ -3.1499321, 55.9567279 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1897006, 55.9681977 ], [ -3.1895379, 55.9680908 ], [ -3.1894564, 55.9680339 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1878073, 55.9669142 ], [ -3.1876673, 55.9668199 ], [ -3.1864549, 55.9659913 ], [ -3.1848523, 55.9648969 ], [ -3.1833476, 55.9638618 ], [ -3.1827727, 55.9634695 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1801515, 55.9620338 ], [ -3.1800473, 55.9620008 ], [ -3.1798985, 55.9619559 ], [ -3.1797357, 55.9619112 ], [ -3.1795698, 55.9618701 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1795698, 55.9618701 ], [ -3.1794585, 55.9618438 ], [ -3.1792716, 55.9618076 ], [ -3.178971, 55.9617528 ], [ -3.1786334, 55.9616982 ], [ -3.1782019, 55.9616495 ], [ -3.1777902, 55.9616184 ], [ -3.1773483, 55.9615983 ], [ -3.1745467, 55.9615745 ], [ -3.173033, 55.9615528 ], [ -3.1717077, 55.961483 ], [ -3.1712996, 55.96144 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1908133, 55.9689501 ], [ -3.1897006, 55.9681977 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.16998, 55.961147 ], [ -3.1698535, 55.9611157 ], [ -3.1681206, 55.9606283 ], [ -3.1655283, 55.9598499 ], [ -3.1643074, 55.9595482 ], [ -3.1628338, 55.9592556 ], [ -3.1618065, 55.9590082 ], [ -3.1602542, 55.958615 ], [ -3.1600744, 55.9585696 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1712996, 55.96144 ], [ -3.1710017, 55.9613869 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1564915, 55.957682 ], [ -3.1551661, 55.9574291 ], [ -3.1546329, 55.9573327 ], [ -3.1542202, 55.9572678 ], [ -3.1536327, 55.9571794 ], [ -3.1529158, 55.9570816 ], [ -3.1516533, 55.9569161 ], [ -3.1513466, 55.9568799 ], [ -3.1507427, 55.9568154 ], [ -3.1503635, 55.9567708 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1600744, 55.9585696 ], [ -3.1589394, 55.9582826 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1710017, 55.9613869 ], [ -3.1707983, 55.9613435 ], [ -3.1704934, 55.9612738 ], [ -3.16998, 55.961147 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1912013, 55.9692125 ], [ -3.190985, 55.9690662 ], [ -3.1908133, 55.9689501 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1876673, 55.9668199 ], [ -3.1874084, 55.966591 ], [ -3.1848912, 55.9648759 ], [ -3.1841107, 55.9643362 ], [ -3.1836037, 55.9639932 ], [ -3.1833476, 55.9638618 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1894564, 55.9680339 ], [ -3.1889992, 55.9677295 ], [ -3.1882755, 55.9672297 ], [ -3.1878073, 55.9669142 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1827727, 55.9634695 ], [ -3.1814601, 55.9625737 ], [ -3.1809775, 55.9623378 ], [ -3.1806224, 55.9621978 ], [ -3.1803259, 55.9620949 ], [ -3.1801515, 55.9620338 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1589394, 55.9582826 ], [ -3.1585867, 55.9581815 ], [ -3.1576391, 55.9579401 ], [ -3.1572599, 55.9578478 ], [ -3.1564915, 55.957682 ] ] } },
+{ "type": "Feature", "properties": { "part": "old railway" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1444477, 55.9566199 ], [ -3.1436375, 55.9565431 ] ] } },
+{ "type": "Feature", "properties": { "part": "extension to Chancelot/Warriston junction" }, "geometry": { "type": "LineString", "coordinates": [ [ -3.1912, 55.96921 ], [ -3.19274, 55.97027 ] ] } }
+]
+}

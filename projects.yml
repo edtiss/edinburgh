@@ -9,3 +9,9 @@
   description: "Cyclists per day on the Leith Walk lane at the Omni Centre since 2021: records and annual totals."
   image: thumbnail.png
   date: 2026-11-28
+
+- slug: powderhall
+  title: "Powderhall path"
+  description: "How many people would use the proposed Powderhall active travel path, and where they would come from."
+  image: thumbnail.png
+  date: 2026-11-28

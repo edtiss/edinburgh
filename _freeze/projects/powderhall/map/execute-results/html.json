@@ -1,0 +1,15 @@
+{
+  "hash": "cca83a24246d8bf3afbc53345075d93f",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Powderhall path: interactive map\"\ndescription: \"The proposed Powderhall path, its ramps, and the routes people would take to reach it.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n<nav class=\"project-tabs\" aria-label=\"Project pages\"><a class=\"\" href=\"index.html\">Analysis</a><a class=\"active\" href=\"map.html\">Interactive map</a></nav>\n\nThe red line is the old railway; the dashed yellow line is the extension to the Chancelot and Warriston junction; red dots are ramps. Blue lines are the routes people would take to reach the path, drawn wider where more commuters a day would use them. Use the switch to compare people who cycle now with a theoretical full take-up. Read the [analysis](index.html) for how it works.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -28,6 +28,12 @@ website:
             href: projects/hangars/map.qmd
       - text: "Leith Walk cycle lane counter"
         href: projects/picardy/index.qmd
+      - text: "Powderhall path"
+        menu:
+          - text: "Analysis"
+            href: projects/powderhall/index.qmd
+          - text: "Interactive map"
+            href: projects/powderhall/map.qmd
       - href: about.qmd
         text: About
     right:

@@ -1,0 +1,27 @@
+---
+title: "Powderhall path: interactive map"
+description: "The proposed Powderhall path, its ramps, and the routes people would take to reach it."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/site.R")
+```
+
+```{r tabs}
+#| echo: false
+#| output: asis
+project_tabs("powderhall", "map")
+```
+
+The red line is the old railway; the dashed yellow line is the extension to the Chancelot and Warriston junction; red dots are ramps. Blue lines are the routes people would take to reach the path, drawn wider where more commuters a day would use them. Use the switch to compare people who cycle now with a theoretical full take-up. Read the [analysis](index.html) for how it works.
+
+```{r map-embed}
+#| echo: false
+edmap_embed("powderhall", fill = TRUE)
+```
