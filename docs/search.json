@@ -28,6 +28,55 @@
     "text": "How many in a year\nCounter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the mice package, from day of year, day of week and year), so these totals are estimates.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n2024 and 2025 were about the same: 579,051 and 577,448. 2026 is not in this chart because the year isn’t finished; it’s in the daily chart above. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27.\n\n\n\n\n\n\nNoteData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nOpen code and data: the tables behind this page and the script that pulls them are in the GitHub repository."
   },
   {
+    "objectID": "projects/junction-costs/index.html",
+    "href": "projects/junction-costs/index.html",
+    "title": "Edinburgh’s costliest junctions",
+    "section": "",
+    "text": "AnalysisInteractive map\nSince 2021, 1,248 police-reported collisions at Edinburgh’s junctions were worth £198.2m. That is the Department for Transport’s own value of preventing them: medical care, lost output, and the human cost of a death or a life-changing injury, in 2024 prices.\nTen junctions account for £13.8m of it, from 55 collisions, 32 of which killed or seriously injured someone. 78% of the value at those ten falls on people walking and cycling."
+  },
+  {
+    "objectID": "projects/junction-costs/index.html#the-costliest-junctions",
+    "href": "projects/junction-costs/index.html#the-costliest-junctions",
+    "title": "Edinburgh’s costliest junctions",
+    "section": "The costliest junctions",
+    "text": "The costliest junctions\nThe top of the list is Dalmeny Street, Easter Road and St Clair Street: £1.8m, from nine collisions. Four killed or seriously injured someone, and in 78% of them the person hurt was on a bike. South Bridge and Chambers Street is close behind, and turning vehicles were involved in seven of its eight collisions.\n\nThese are totals, not rates. A busy junction sees more crashes partly because more people go through it, and I haven’t divided by traffic: the point is where the harm happens, and it hurts just as much at a busy junction. Each junction also has only a handful of collisions, so the order below the top two means little. Treat it as a list of places that need looking at, not a league table."
+  },
+  {
+    "objectID": "projects/junction-costs/index.html#who-does-the-hurting",
+    "href": "projects/junction-costs/index.html#who-does-the-hurting",
+    "title": "Edinburgh’s costliest junctions",
+    "section": "Who does the hurting",
+    "text": "Who does the hurting\nTurn the question round and ask who was on the other side. Since 2010, injuries in collisions with a car driver cost £1.2bn, two-thirds of the cost of every injury in Edinburgh. Injuries in collisions with a cyclist cost £22m: 1%."
+  },
+  {
+    "objectID": "projects/junction-costs/index.html#cyclists-on-pavements-arent-the-problem",
+    "href": "projects/junction-costs/index.html#cyclists-on-pavements-arent-the-problem",
+    "title": "Edinburgh’s costliest junctions",
+    "section": "Cyclists on pavements aren’t the problem",
+    "text": "Cyclists on pavements aren’t the problem\nPeople on foot are hurt by drivers, wherever they are. On the pavement, 58 pedestrians were hit by drivers between 2021 and 2025, and 4 by cyclists. Of those killed or seriously injured on the pavement, 21 were hit by drivers and 2 by cyclists. Drivers hit 95% of the pedestrians hurt across every kind of place.\n\nThe longer record says the same. Since 2010, 306 people were hit on the pavement by a driver and 12 by a cyclist. At crossings it was 538 and 28."
+  },
+  {
+    "objectID": "projects/junction-costs/index.html#minor-crashes-come-first",
+    "href": "projects/junction-costs/index.html#minor-crashes-come-first",
+    "title": "Edinburgh’s costliest junctions",
+    "section": "Minor crashes come first",
+    "text": "Minor crashes come first\nThe junctions that go on to have serious crashes are the ones that already have minor ones. Junctions with eight or more minor-injury crashes between 2010 and 2017 averaged 1.4 deadly or serious crashes over the next eight years. Junctions with one averaged 0.1. The warning is in the data before anyone is killed."
+  },
+  {
+    "objectID": "projects/junction-costs/index.html#how-its-worked-out",
+    "href": "projects/junction-costs/index.html#how-its-worked-out",
+    "title": "Edinburgh’s costliest junctions",
+    "section": "How it’s worked out",
+    "text": "How it’s worked out\nEvery collision gets the DfT’s value for its severity, in 2024 prices for every year. Fatal and serious collisions share one value, their average weighted by how often each happened in Edinburgh (£0.41m). Whether a serious crash proves fatal is largely chance, and a single death at £2.7m would otherwise swamp a junction’s total. The headline ranking covers 2021 to 2025; the charts on who does the hurting go back to 2010."
+  },
+  {
+    "objectID": "projects/junction-costs/index.html#caveats",
+    "href": "projects/junction-costs/index.html#caveats",
+    "title": "Edinburgh’s costliest junctions",
+    "section": "Caveats",
+    "text": "Caveats\nThis shows which vehicles were involved and what they were doing, not who was at fault. STATS19 only covers collisions reported to the police, and many cycling injuries never are. Numbers at single junctions are small: the top ten had between 4 and 9 collisions each.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRoad casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2010 to 2025\nCollision values: Department for Transport, RAS4001 average value of prevention, 2024 prices\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page are in the GitHub repository."
+  },
+  {
     "objectID": "projects/hangars/index.html",
     "href": "projects/hangars/index.html",
     "title": "Edinburgh’s cycle storage challenge",
@@ -56,6 +105,13 @@
     "text": "Caveats\nDemand here is spaces filled plus people waiting. Someone can be on the list for more than one hangar, so the real number of people is lower than the sum. Hangars close together share many of the same people. I adjusted for that by assuming some overlap between neighbours; the adjusted totals are in the data tables (the *_adj columns).\nThe council’s lists carry no hangar ID that stays the same between years, so I matched hangars by location.\n\n\n\n\n\n\nNoteData\n\n\n\n\nHangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)\nWard boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page and the script that builds them are in the GitHub repository."
   },
   {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Edinburgh Data Insights",
+    "section": "",
+    "text": "Maps and charts about how Edinburgh works: cycling, buses, roads, housing and commuting, built from public data.\nEvery finding comes with the data and the R code behind it, so anyone can check it. Pick a project from the menu above, or read more about the site."
+  },
+  {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
@@ -67,7 +123,7 @@
     "href": "about.html#how-its-made",
     "title": "About",
     "section": "How it’s made",
-    "text": "How it’s made\nEvery page is written in Quarto with R, from public data, and rebuilt from the full source on GitHub. The interactive maps use OpenStreetMap data via CARTO and CyclOSM background tiles."
+    "text": "How it’s made\nEvery page is written in Quarto with R, from public data, and rebuilt from the full source on GitHub. The interactive maps use Esri’s light and dark grey background maps, built from OpenStreetMap and other data."
   },
   {
     "objectID": "about.html#reuse",
@@ -77,11 +133,53 @@
     "text": "Reuse\nText and charts are CC BY 4.0: reuse them with credit to @edtiss. Code is MIT. Each dataset keeps its own licence, given on its page.\nSpotted a mistake or have an idea? Open an issue."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Edinburgh Data Insights",
+    "objectID": "projects/commuting/index.html",
+    "href": "projects/commuting/index.html",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
     "section": "",
-    "text": "Maps and charts about how Edinburgh works: cycling, buses, roads, housing and commuting, built from public data.\nEvery finding comes with the data and the R code behind it, so anyone can check it. Pick a project from the menu above, or read more about the site."
+    "text": "Also published\n\n\nRead the article on Medium\nOver in Glasgow, a debate has kicked off because people are starting to recognise the volume of city-centre traffic generated by neighbouring councils, even while those councils do not pay for the infrastructure that supports their residents’ commutes.\nYou could make the same assumption about Edinburgh; we’re all aware of the explosion of low density, car-dependent housing in Midlothian and other council areas, and the grinding congestion in the city centre and on arterial roads into the city. It’s their fault, right?\nThat assumption is only true to an extent. An analysis of commuting routes and numbers, drawn from the 2022 census and adjusted for the return to the office since then, finds something striking: 86% of the 12,200 car commutes into Edinburgh city centre can already be made by walking, cycling or public transport, and two in five of those drivers live inside the bypass.\nSo it’s not only Midlothian council to blame for when your bus is stuck in traffic."
+  },
+  {
+    "objectID": "projects/commuting/index.html#how-people-get-to-work-and-how-they-could",
+    "href": "projects/commuting/index.html#how-people-get-to-work-and-how-they-could",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
+    "section": "How people get to work, and how they could",
+    "text": "How people get to work, and how they could\nInside the bypass, most people already walk, cycle or take the bus. The car commuters who could switch are mostly here too: two-thirds of the avoidable car commutes start inside the bypass. From the Lothians, Fife and beyond, the car still dominates, and much of it has no alternative.\n\nOf the avoidable car commutes from inside the bypass, 74% could be cycled, 68% made by public transport and 25% walked. About 7,500 car commutes into Edinburgh could easily be walked."
+  },
+  {
+    "objectID": "projects/commuting/index.html#a-congestion-zone",
+    "href": "projects/commuting/index.html#a-congestion-zone",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
+    "section": "A congestion zone",
+    "text": "A congestion zone\nGiven so much of this traffic is generated by people with a ready alternative, and live within the council boundary, I think it would be justifiable to pair a stick with the existing carrots. A limited congestion zone, stretching from Stockbridge to the Meadows, from Haymarket to Leith Walk, could significantly reduce city centre congestion.\n12,200 drivers commute to workplaces inside that zone, and 86% of them could switch. 54% come from other councils, 39% from inside the bypass and 6% from the rest of Edinburgh. Most of the drivers from other councils, about three in four, could take a bus or a train."
+  },
+  {
+    "objectID": "projects/commuting/index.html#which-roads-the-traffic-is-on",
+    "href": "projects/commuting/index.html#which-roads-the-traffic-is-on",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
+    "section": "Which roads the traffic is on",
+    "text": "Which roads the traffic is on\nThe further out, the less of the traffic can switch. Into the city centre, 86% of commuter car traffic is avoidable. On the City Bypass it is 11%. Across all of Edinburgh’s main roads it is 26%: lower than the share of drivers, because long trips make up most of the miles."
+  },
+  {
+    "objectID": "projects/commuting/index.html#the-rest-is-harder",
+    "href": "projects/commuting/index.html#the-rest-is-harder",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
+    "section": "The rest is harder",
+    "text": "The rest is harder\nAnd that’s only 12,200 of the some 86,800 car commutes into Edinburgh. About 45,000 are unavoidable by my reckoning, 80% of them from other councils, and they tend to be the long ones using the Bypass, Queensferry Road, the A1, the A702.\nThe same data suggests that reducing car mileage in Edinburgh by 30%, as the council purports to do, is near impossible. Add existing park and ride, cycle and train, and five new park and ride sites, and about 22,000 car commutes still remain. Even with theoretical new tram lines, train stations, and P&Rs, I simply cannot find a way to displace most of these commutes."
+  },
+  {
+    "objectID": "projects/commuting/index.html#how-its-worked-out",
+    "href": "projects/commuting/index.html#how-its-worked-out",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
+    "section": "How it’s worked out",
+    "text": "How it’s worked out\nThe flows are the 2022 census journeys to work between small areas, brought up to 2024 for the return to the office by home council. People with no fixed workplace and people working from home are left out.\nA car commute counts as avoidable if it could be walked (2.2 km or less), cycled (5.2 km or less, the distance within which 70% of people who already walk or cycle to work travel), or if at least one in four motorised trips between the same two areas already go by public transport. Distances are straight lines between the centres of the areas. Road traffic is each commute routed along the main roads and measured in car-kilometres."
+  },
+  {
+    "objectID": "projects/commuting/index.html#caveats",
+    "href": "projects/commuting/index.html#caveats",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
+    "section": "Caveats",
+    "text": "Caveats\nStraight-line distances understate real journeys, and area centres hide where people actually live and work. The census was taken while home working was still high; the 2024 uplift is an estimate. Avoidable means an alternative exists, not that everyone would take it.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland, origin-destination flows between intermediate zones\nReturn to office and travel: Transport Scotland\nRoads: OS Open Roads; boundaries from the Scottish Government (OGL)\nOpen code and data: the tables behind this page are in the GitHub repository."
   },
   {
     "objectID": "projects/hangars/map.html",
@@ -89,6 +187,13 @@
     "title": "Edinburgh cycle hangars: interactive map",
     "section": "",
     "text": "AnalysisInteractive map\n\nThe first view shows total demand at each hangar: everyone who has a space plus everyone on the waiting list. The red circle is total demand and the blue circle inside it is spaces filled, so the more red you can see, the further demand outstrips supply. Requests for new hangars shows where people are asking for a hangar that doesn’t exist yet. Tap a circle for its numbers, or read the analysis."
+  },
+  {
+    "objectID": "projects/junction-costs/map.html",
+    "href": "projects/junction-costs/map.html",
+    "title": "Edinburgh’s costliest junctions: interactive map",
+    "section": "",
+    "text": "AnalysisInteractive map\n\nEvery junction and stretch of street in Edinburgh where the police recorded an injury collision between 2021 and 2025. Circle size is what those collisions were worth in DfT prevention values; colour shows who was mostly hurt. Tap a circle for its numbers, or read the analysis."
   },
   {
     "objectID": "projects/powderhall/index.html",

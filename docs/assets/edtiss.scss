@@ -98,3 +98,9 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .ojs-chart [aria-label="tip"] path { fill: var(--bs-body-bg); stroke: var(--bs-border-color); }
 .ojs-chart [aria-label="tip"] text { font-size: 13px; }
 .ojs-chart div[class$="-swatches"], .ojs-chart [class*="swatches"] { font-family: inherit; font-size: .9rem; }
+
+// Laptop widths: six project menus fit on one line without cutting off the site name
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .navbar .navbar-nav .nav-link { font-size: .88rem; padding-left: .45rem !important; padding-right: .45rem !important; white-space: nowrap; }
+  .navbar-brand .navbar-title { font-size: 1.05rem; }
+}
