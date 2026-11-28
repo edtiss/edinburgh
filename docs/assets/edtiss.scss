@@ -104,3 +104,21 @@ figure img, .figure img, p > img { border-radius: 4px; }
   .navbar .navbar-nav .nav-link { font-size: .88rem; padding-left: .45rem !important; padding-right: .45rem !important; white-space: nowrap; }
   .navbar-brand .navbar-title { font-size: 1.05rem; }
 }
+
+// Home page: the evidence finder (R/evidence.R)
+.finder { display: flex; flex-wrap: wrap; gap: 8px; margin: .2rem 0 1.2rem; }
+.finder button { border: 1px solid var(--bs-border-color); background: transparent; color: inherit; border-radius: 999px; padding: 6px 14px; font-weight: 500; font-size: .92rem; }
+.finder button[aria-pressed="true"] { background: #0073C2; border-color: #0073C2; color: #fff; }
+.evidence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-bottom: 1.6rem; }
+.evidence { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--bs-border-color); border-top: 4px solid #0073C2; border-radius: 10px; padding: 14px 16px; }
+.evidence[hidden] { display: none; }
+.evidence[data-topic="Safer streets"] { border-top-color: #CD534C; }
+.evidence[data-topic="Traffic"] { border-top-color: #EFC000; }
+.evidence[data-topic="Cycle parking"] { border-top-color: #003C67; }
+.evidence .topic { font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+.evidence .figure { font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.evidence p { margin: 0; }
+.evidence .claim { font-weight: 500; }
+.evidence .basis { font-size: .84rem; opacity: .7; }
+.evidence .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: auto; padding-top: 8px; font-size: .9rem; }
+.evidence .copy { background: #0073C2; color: #fff; border: 0; border-radius: 7px; padding: 5px 9px; font-weight: 600; }
