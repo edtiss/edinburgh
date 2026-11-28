@@ -48,6 +48,7 @@ The Powderhall line is a disused railway that runs from Marionville Road, behind
 The lower figure is the number of people who already cycle to work and whose safest route would use the path. The upper figure adds every car commuter with a cyclable distance, a trip under 5.2 km, whose safest cycle route would use the path, as if all of them switched. That is a ceiling, not a forecast. Real take-up will sit between the two.
 
 ```{r scenarios}
+#| renderings: [light, dark]
 #| fig-height: 3.6
 d <- tibble(
   scenario = factor(c("Current cycle\ncommuters only", "Full take-up of\ncyclable car trips"),
@@ -57,7 +58,7 @@ d <- tibble(
   pivot_longer(-scenario, names_to = "who", values_to = "n") |>
   mutate(who = factor(who, c("Would switch from the car", "Already cycle")))
 tot <- d |> group_by(scenario) |> summarise(n = sum(n))
-ggplot(d, aes(n, scenario, fill = who)) +
+p <- ggplot(d, aes(n, scenario, fill = who)) +
   geom_col(width = 0.6) +
   geom_text(data = tot, aes(n, scenario, label = fmt(n, 100), fill = NULL), hjust = -0.2, size = label_size(), family = ed_font) +
   scale_fill_manual(values = c("Already cycle" = jco_names[["blue"]], "Would switch from the car" = jco_names[["yellow"]]),
@@ -68,6 +69,7 @@ ggplot(d, aes(n, scenario, fill = who)) +
        caption = edtiss_caption("2022 census, OpenStreetMap")) +
   theme_edtiss() +
   theme(axis.title = element_blank(), axis.line = element_blank(), axis.ticks = element_blank(), axis.text.x = element_blank())
+edtiss_plot(p)
 ```
 
 Each commuter makes a trip there and back, so the daily trips on the path are about double: roughly `r fmt(2 * now, 50)` for current cyclists and `r fmt(2 * full, 50)` at full take-up.
@@ -77,12 +79,13 @@ Each commuter makes a trip there and back, so the daily trips on the path are ab
 The path is in the middle of Leith, Easter Road and Meadowbank, and that is where its users live.
 
 ```{r origins}
+#| renderings: [light, dark]
 #| fig-height: 5
 o <- orig |> mutate(total = existing + car_pool) |> slice_max(total, n = 10) |>
   select(name, `Already cycle` = existing, `Would switch from the car` = car_pool) |>
   pivot_longer(-name, names_to = "who", values_to = "n") |>
   mutate(name = fct_reorder(name, n, sum), who = factor(who, c("Would switch from the car", "Already cycle")))
-ggplot(o, aes(n, name, fill = who)) +
+p <- ggplot(o, aes(n, name, fill = who)) +
   geom_col(width = 0.7) +
   scale_fill_manual(values = c("Already cycle" = jco_names[["blue"]], "Would switch from the car" = jco_names[["yellow"]]),
                     breaks = c("Already cycle", "Would switch from the car")) +
@@ -91,6 +94,7 @@ ggplot(o, aes(n, name, fill = who)) +
        subtitle = "Commuters a day who would use the path, by home area (full take-up)",
        caption = edtiss_caption("2022 census, OpenStreetMap")) +
   theme_edtiss() + theme(axis.title = element_blank(), axis.line.y = element_blank(), axis.ticks.y = element_blank())
+edtiss_plot(p)
 ```
 
 ## A safer route, not a big detour
@@ -98,10 +102,11 @@ ggplot(o, aes(n, name, fill = who)) +
 The path only draws people who are already going that way. Nine in ten of the existing cyclists who would use it would add no more than 10% to their journey: people choose it for safety, not speed.
 
 ```{r detour}
+#| renderings: [light, dark]
 #| fig-height: 3.8
 dd <- det |> filter(detour_limit_pct <= 50) |>
   mutate(share = existing_cyclists / max(existing_cyclists))
-ggplot(dd, aes(detour_limit_pct, share)) +
+p <- ggplot(dd, aes(detour_limit_pct, share)) +
   geom_line(colour = jco_names[["blue"]], linewidth = 1.1) + geom_point(colour = jco_names[["blue"]], size = 2.2) +
   scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
   scale_x_continuous(breaks = c(0, 10, 25, 50), labels = function(x) paste0(x, "%")) +
@@ -110,6 +115,7 @@ ggplot(dd, aes(detour_limit_pct, share)) +
        x = "Extra distance compared with today's quickest route", y = NULL,
        caption = edtiss_caption("2022 census, OpenStreetMap")) +
   theme_edtiss()
+edtiss_plot(p)
 ```
 
 ## How the model works
