@@ -1,0 +1,136 @@
+# ==============================================================================
+# edtiss_style.R - one house style for every chart and map.
+#   source("edtiss_style.R")   # or copy next to your project's scripts
+#
+# It generalises scripts/R/theme_article.R (the Medium article look) so the same
+# rules apply to any project: Inter text, JCO colours, white background, no
+# gridlines, legend top-left, one chart width, one export size.
+#   theme_edtiss()        charts          theme_edtiss_void()  maps and waffles
+#   jco, jco_names        categorical     jco_seq(), jco_heat(), jco_div()   ramps
+#   scale_*_jco_seq() / _heat() / _div()  ggplot scales
+#   edtiss_caption(src)   "Data: src; graph by @edtiss"
+#   save_edtiss(p, "name", height_in)     PNG 1400 px wide (+ SVG if svglite)
+# Needs: ggplot2, scales; optional ragg, svglite, systemfonts.
+# @edtiss
+# ==============================================================================
+
+# ---- Font --------------------------------------------------------------------
+# Inter. Put the font files in <project>/fonts/Inter (Inter-Regular.ttf, -Bold,
+# -Italic, -BoldItalic). If they are missing the default sans font is used.
+ed_font <- ""
+local({
+  dir <- "fonts/Inter"
+  f <- function(s) file.path(dir, paste0("Inter-", s, ".ttf"))
+  if (requireNamespace("systemfonts", quietly = TRUE) && file.exists(f("Regular"))) {
+    nm <- "Inter (project)"
+    if (!nm %in% systemfonts::registry_fonts()$family)
+      systemfonts::register_font(nm, plain = f("Regular"), bold = f("Bold"),
+                                 italic = f("Italic"), bolditalic = f("BoldItalic"))
+    ed_font <<- nm
+  }
+})
+
+# ---- Sizes (points, at 6 in wide) -------------------------------------------
+ed_width_in <- 6
+ed_png_px   <- 1400
+ed_size <- list(title = 20, subtitle = 12, body = 13, axis = 12, label = 12,
+                small = 11, panel = 14)
+ed_grey <- "grey30"
+label_size <- function(what = "label") ed_size[[what]] / ggplot2::.pt   # geom_text mm
+
+# ---- Colour ------------------------------------------------------------------
+# JCO, written out so ggsci isn't needed. Same meaning every time.
+jco <- c("#0073C2", "#EFC000", "#868686", "#CD534C", "#7AA6DC",
+         "#003C67", "#8F7700", "#3B3B3B", "#A73030", "#4A6990")
+jco_names <- c(blue = jco[1], yellow = jco[2], grey = jco[3], red = jco[4],
+               light_blue = jco[5], navy = jco[6], olive = jco[7],
+               charcoal = jco[8], dark_red = jco[9], slate = jco[10])
+# Convention used in the published charts: red = harm / problem, blue = the
+# main or "good" series, yellow = a second series or a highlight, grey = other.
+
+# Sequential ramps built from JCO colours
+#   jco_seq   white -> light blue -> blue -> navy        (amounts, density)
+#   jco_heat  white -> yellow -> red -> dark red         (delay, harm, risk)
+#   jco_div   red <- white -> blue                       (above / below a mid-point)
+ed_ramps <- list(
+  seq  = c("#F4F8FD", jco[5], jco[1], jco[6]),
+  heat = c("#FFF8E0", jco[2], jco[4], jco[9]),
+  div  = c(jco[9], jco[4], "#F7F7F7", jco[5], jco[6])   # red, white mid, blue
+)
+jco_seq  <- function(n) grDevices::colorRampPalette(ed_ramps$seq)(n)
+jco_heat <- function(n) grDevices::colorRampPalette(ed_ramps$heat)(n)
+jco_div  <- function(n) grDevices::colorRampPalette(ed_ramps$div)(n)
+
+scale_fill_jco_seq     <- function(...) ggplot2::scale_fill_gradientn(colours = ed_ramps$seq, ...)
+scale_colour_jco_seq   <- function(...) ggplot2::scale_colour_gradientn(colours = ed_ramps$seq, ...)
+scale_fill_jco_heat    <- function(...) ggplot2::scale_fill_gradientn(colours = ed_ramps$heat, ...)
+scale_colour_jco_heat  <- function(...) ggplot2::scale_colour_gradientn(colours = ed_ramps$heat, ...)
+# diverging: set the middle with `midpoint` (default 0)
+scale_fill_jco_div <- function(midpoint = 0, ...)
+  ggplot2::scale_fill_gradientn(colours = ed_ramps$div, rescaler = function(x, to = c(0, 1), from = range(x, na.rm = TRUE))
+    scales::rescale_mid(x, to, from, mid = midpoint), ...)
+scale_colour_jco_div <- function(midpoint = 0, ...)
+  ggplot2::scale_colour_gradientn(colours = ed_ramps$div, rescaler = function(x, to = c(0, 1), from = range(x, na.rm = TRUE))
+    scales::rescale_mid(x, to, from, mid = midpoint), ...)
+# categorical: scale_*_manual(values = jco) or scale_fill_jco_cat()
+scale_fill_jco_cat   <- function(...) ggplot2::scale_fill_manual(values = jco, ...)
+scale_colour_jco_cat <- function(...) ggplot2::scale_colour_manual(values = jco, ...)
+
+# ---- Theme -------------------------------------------------------------------
+theme_edtiss <- function() {
+  th <- ggplot2::theme_classic(base_size = ed_size$body, base_family = ed_font) +
+    ggplot2::theme(
+      text          = ggplot2::element_text(colour = "black"),
+      plot.title    = ggplot2::element_text(size = ed_size$title, lineheight = 1.05,
+                                            margin = ggplot2::margin(b = 6)),
+      plot.subtitle = ggplot2::element_text(size = ed_size$subtitle, colour = ed_grey, lineheight = 1.0,
+                                            margin = ggplot2::margin(b = 8)),
+      plot.caption  = ggplot2::element_text(size = ed_size$small, colour = "grey50", hjust = 0,
+                                            margin = ggplot2::margin(t = 8)),
+      plot.title.position = "plot", plot.caption.position = "plot",
+      plot.margin   = ggplot2::margin(14, 16, 10, 14),
+      plot.background = ggplot2::element_rect(fill = "white", colour = NA),
+      legend.position = "top", legend.justification = "left",
+      legend.title  = ggplot2::element_text(size = ed_size$body),
+      legend.text   = ggplot2::element_text(size = ed_size$body),
+      legend.key.size = ggplot2::unit(0.42, "cm"),
+      legend.margin = ggplot2::margin(0, 0, 4, 0),
+      legend.box.spacing = ggplot2::unit(6, "pt"),
+      axis.text     = ggplot2::element_text(size = ed_size$axis, colour = "black"),
+      axis.title    = ggplot2::element_blank(),
+      strip.background = ggplot2::element_blank(),
+      strip.text    = ggplot2::element_text(size = ed_size$panel, face = "bold", hjust = 0,
+                                            margin = ggplot2::margin(4, 0, 4, 0))
+    )
+  # legend aligned to the plot edge, not the panel (ggplot2 3.5.0 and later)
+  if ("legend.location" %in% names(ggplot2::get_element_tree()))
+    th <- th + ggplot2::theme(legend.location = "plot")
+  th
+}
+theme_edtiss_void <- function() {
+  theme_edtiss() +
+    ggplot2::theme(axis.line = ggplot2::element_blank(), axis.ticks = ggplot2::element_blank(),
+                   axis.text = ggplot2::element_blank())
+}
+
+# ---- Text --------------------------------------------------------------------
+# Titles say the finding or ask the question in plain words; the subtitle says
+# only what a reader can't guess (measure, place, period).
+edtiss_caption <- function(src = NULL, extra = NULL) {
+  txt <- if (!is.null(src)) paste0("Data: ", src, "; graph by @edtiss") else "Graph by @edtiss"
+  paste0(c(extra, paste(strwrap(txt, width = 80), collapse = "\n")), collapse = "\n")
+}
+
+# ---- Saving ------------------------------------------------------------------
+save_edtiss <- function(p, name, height_in, dir = "outputs") {
+  dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+  png_file <- file.path(dir, paste0(name, ".png"))
+  dev <- if (requireNamespace("ragg", quietly = TRUE)) ragg::agg_png else "png"
+  ggplot2::ggsave(png_file, p, width = ed_width_in, height = height_in,
+                  dpi = ed_png_px / ed_width_in, device = dev, bg = "white")
+  if (requireNamespace("svglite", quietly = TRUE))
+    ggplot2::ggsave(file.path(dir, paste0(name, ".svg")), p, width = ed_width_in,
+                    height = height_in, device = svglite::svglite, bg = "white")
+  message("Saved ", png_file)
+  invisible(png_file)
+}

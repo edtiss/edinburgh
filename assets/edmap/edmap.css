@@ -1,0 +1,60 @@
+/* edmap: the @edtiss interactive map look. One map stage, a ranked list beside it,
+   plain controls above. Used by every map on the site (maps/*.html). */
+.edmap {
+  --bg: #ffffff; --fg: #1b2127; --muted: #5d6a75; --line: #d9dee3; --panel: #ffffff;
+  --accent: #CD534C; --cool: #0073C2; --stage: #14171c; --stage-fg: #cfd6dd;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--fg); background: var(--bg);
+  display: flex; flex-direction: column; gap: 14px; max-width: 1100px; margin: 0 auto;
+}
+.edmap.light { --stage: #f4f5f6; --stage-fg: #3b3b3b; }
+.edmap h1 { font-weight: 600; font-size: clamp(22px, 4vw, 30px); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.edmap .lede { margin: 4px 0 0; color: var(--muted); max-width: 68ch; }
+.edmap .facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; }
+.edmap .facts li { color: var(--muted); }
+.edmap .facts b { color: var(--fg); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+.edmap .controls { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+.edmap .group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.edmap .lab { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; margin-right: 4px; }
+.edmap .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
+.edmap .seg button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 0; padding: 6px 11px; cursor: pointer; border-right: 1px solid var(--line); }
+.edmap .seg button:last-child { border-right: 0; }
+.edmap .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.edmap button:focus-visible, .edmap input:focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
+.edmap input[type=range] { width: 150px; accent-color: var(--cool); }
+.edmap .val { font-variant-numeric: tabular-nums; min-width: 5ch; }
+.edmap .main { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
+.edmap .stage { position: relative; background: var(--stage); border-radius: 10px; overflow: hidden; height: 560px; touch-action: none; }
+.edmap canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.edmap canvas:active { cursor: grabbing; }
+.edmap .zoom { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.edmap .zoom button, .edmap .view { font: inherit; background: rgba(20,23,28,0.85); color: #cfd6dd; border: 1px solid #38414a; border-radius: 6px; cursor: pointer; }
+.edmap .zoom button { width: 32px; height: 32px; font-size: 18px; line-height: 1; }
+.edmap .views { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.edmap .view { padding: 6px 10px; font-size: 12px; }
+.edmap .legend { position: absolute; left: 10px; bottom: 10px; color: #cfd6dd; font-size: 11px; background: rgba(20,23,28,0.85); border: 1px solid #38414a; border-radius: 6px; padding: 7px 9px; }
+.edmap .legend .bar { height: 8px; width: 150px; border-radius: 4px; margin: 4px 0 2px; }
+.edmap .legend .ends { display: flex; justify-content: space-between; }
+.edmap .legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.edmap .tip { position: absolute; pointer-events: none; background: rgba(10,12,15,0.94); color: #e8ecef; border: 1px solid #38414a; border-radius: 6px; padding: 5px 8px; font-size: 12px; white-space: nowrap; display: none; font-variant-numeric: tabular-nums; }
+.edmap .side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.edmap .side h2 { font-size: 15px; margin: 0; font-weight: 600; }
+.edmap .detail { border-bottom: 1px solid var(--line); padding-bottom: 12px; min-height: 96px; }
+.edmap .detail .name { font-weight: 600; }
+.edmap .detail .big { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.edmap .detail .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.edmap .detail table { border-collapse: collapse; margin-top: 8px; width: 100%; font-variant-numeric: tabular-nums; }
+.edmap .detail td { padding: 1px 0; } .edmap .detail td:last-child { text-align: right; }
+.edmap .detail .none { color: var(--muted); }
+.edmap ol.rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 300px; overflow-y: auto; }
+.edmap ol.rank button { width: 100%; font: inherit; text-align: left; background: transparent; color: var(--fg); border: 0; border-radius: 6px; padding: 5px 6px; cursor: pointer; display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: baseline; }
+.edmap ol.rank button:hover, .edmap ol.rank button[aria-current="true"] { background: var(--line); }
+.edmap .rk { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.edmap .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.edmap .pill { font-size: 11px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.edmap .pill.hi { color: var(--accent); border-color: var(--accent); }
+.edmap .pill.lo { color: var(--cool); border-color: var(--cool); }
+.edmap .note { color: var(--muted); font-size: 12px; max-width: 90ch; margin: 0; }
+.edmap .note a { color: var(--fg); }
+.edmap .credit { color: var(--muted); font-size: 12px; margin: 0; }
+@media (max-width: 820px) { .edmap .main { grid-template-columns: minmax(0, 1fr); } .edmap .stage { height: 440px; } .edmap input[type=range] { width: 120px; } }

@@ -1,0 +1,18 @@
+---
+title: "About"
+toc: false
+---
+
+I'm Edward Tissiman (**@edtiss**). I live in Edinburgh and look at how the city works through its open data: buses, traffic, cycling, commuting, road safety and housing.
+
+The aim is simple: find where a small change would make the city work better, show the evidence plainly, and let anyone check it.
+
+## How it's made
+
+Every page is written in [Quarto](https://quarto.org) with R. The code for each chart is folded underneath it, and the full source is on [GitHub](https://github.com/edtiss/edinburgh-analysis). Charts follow one [house style](style.qmd), and the interactive maps use one small engine written for this site, so they need no map service or API key.
+
+## Reuse
+
+Text and charts are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse them with credit to @edtiss. Code is [MIT](https://github.com/edtiss/edinburgh-analysis/blob/main/LICENSE). Each dataset keeps its own licence, given on its page.
+
+Spotted a mistake or have an idea? [Open an issue](https://github.com/edtiss/edinburgh-analysis/issues).

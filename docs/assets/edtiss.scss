@@ -1,0 +1,48 @@
+/*-- scss:defaults --*/
+// @edtiss house style for the site: Inter, JCO colours, white, no clutter.
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+$body-color: #1b2127;
+$body-bg: #ffffff;
+$primary: #0073C2;          // JCO blue
+$secondary: #868686;        // JCO grey
+$danger: #CD534C;           // JCO red
+$warning: #EFC000;          // JCO yellow
+$link-color: #0073C2;
+$navbar-bg: #ffffff;
+$navbar-fg: #1b2127;
+$navbar-hl: #0073C2;
+$footer-bg: #ffffff;
+$headings-font-weight: 600;
+$font-size-root: 17px;
+$border-radius: 8px;
+$code-block-bg: #f6f7f8;
+
+/*-- scss:rules --*/
+h1.title, .quarto-title h1 { letter-spacing: -0.015em; text-wrap: balance; }
+.quarto-title .subtitle, .lead { color: #5d6a75; }
+.navbar { border-bottom: 1px solid #e6e9ec; }
+.navbar-brand .navbar-title { font-weight: 700; }
+h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
+figure img, .figure img, p > img { border-radius: 4px; }
+
+// Key findings strip at the top of a project page
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 1.2rem 0 1.6rem; }
+.findings > div { border-top: 3px solid $primary; padding-top: 8px; }
+.findings > div.red { border-top-color: $danger; }
+.findings > div.yellow { border-top-color: $warning; }
+.findings b { display: block; font-size: 1.6rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.findings span { color: #5d6a75; font-size: .92rem; }
+
+// Interactive maps (maps/*.html via edmap_embed)
+.edmap-frame { width: 100%; border: 0; display: block; }
+.edmap-open { font-size: .9rem; margin-top: .2rem; }
+.column-page .edmap-frame, .column-screen-inset .edmap-frame { margin: 0 auto; }
+
+// Project cards on the home page
+.quarto-grid-item .card-title { font-weight: 600; }
+.quarto-grid-item .card-img-top { object-fit: cover; object-position: top; }
+.listing-categories .listing-category { color: #0073C2; border-color: #cfe1f2; }
+
+// Data and code box at the end of each project
+.callout.sources { font-size: .93rem; }

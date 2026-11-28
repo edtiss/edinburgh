@@ -1,0 +1,16 @@
+# R
+.Rhistory
+.RData
+.RDataTmp
+.Rproj.user/
+# Quarto
+/.quarto/
+# Secrets and big raw data never go in this repo
+.secrets/
+.Renviron
+*.env
+rsconnect/
+**/raw/
+*.gpkg
+*.shp
+*.mp4

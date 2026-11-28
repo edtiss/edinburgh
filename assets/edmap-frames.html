@@ -1,0 +1,9 @@
+<script>
+// Embedded edmap maps report their height; size each frame to fit (no inner scrollbars).
+window.addEventListener("message", function (e) {
+  if (!e.data || typeof e.data.edmapHeight !== "number") return;
+  document.querySelectorAll("iframe.edmap-frame").forEach(function (f) {
+    if (f.contentWindow === e.source) f.style.height = (e.data.edmapHeight + 4) + "px";
+  });
+});
+</script>

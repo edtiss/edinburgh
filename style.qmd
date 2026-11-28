@@ -1,0 +1,50 @@
+---
+title: "House style"
+subtitle: "One look for every chart and map on this site."
+---
+
+Every chart here is drawn with [`R/edtiss_style.R`](https://github.com/edtiss/edinburgh-analysis/blob/main/R/edtiss_style.R), and every interactive map with [`R/edmap.R`](https://github.com/edtiss/edinburgh-analysis/blob/main/R/edmap.R). Copy them into any project.
+
+## Rules
+
+- **Titles say the finding** in plain words. Subtitles say only what a reader can't guess: the measure, the place, the period.
+- **Inter** for all text. White background, no gridlines, legend top left.
+- **JCO colours with fixed meanings:** red is harm or the problem, blue is the main or good series, yellow is a second series or highlight, grey is everything else.
+- One chart size: 6 inches wide, exported at 1,400 pixels, so text is the same size everywhere.
+- Every chart ends with its data source and *graph by @edtiss*.
+
+## Palettes
+
+![](images/demo_palettes.png){fig-alt="The JCO categorical colours and the three ramps: seq, heat and div."}
+
+`jco_seq` for amounts and density, `jco_heat` for delay, harm and risk, `jco_div` for above or below a mid-point.
+
+## Charts
+
+```r
+source("R/edtiss_style.R")
+ggplot(df, aes(x, y, fill = group)) +
+  geom_col() +
+  scale_fill_jco_cat() +
+  labs(title = "The finding, in plain words",
+       subtitle = "Measure, place, period",
+       caption = edtiss_caption("Source name")) +
+  theme_edtiss()
+save_edtiss(p, "my_chart", height_in = 5)
+```
+
+![](images/demo_bars.png){fig-alt="An example bar chart in the house style."}
+
+## Maps
+
+```r
+source("R/edmap.R")
+edmap_write("my-map", lat = d$lat, lon = d$lon,
+            values = list(Total = d$n), label = d$name,
+            title = "What the map shows",
+            value = list(label = "Requests", unit = "", ramp = "seq"),
+            source = "Source name")
+edmap_embed("my-map")   # inside a project page
+```
+
+Maps draw the data itself on a dark stage, with no street tiles: dots for places, shaded shapes for areas such as wards. Drag to pan, scroll or pinch to zoom, and tap a dot for its numbers.

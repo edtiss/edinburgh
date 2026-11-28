@@ -1,0 +1,65 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Edinburgh Analysis",
+    "section": "",
+    "text": "Each project starts with a question about Edinburgh, answers it with public data, and shows its working. Every chart has its R code underneath, and every dataset is credited, so you can check it, reuse it or take it further.\n\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "style.html",
+    "href": "style.html",
+    "title": "House style",
+    "section": "",
+    "text": "Every chart here is drawn with R/edtiss_style.R, and every interactive map with R/edmap.R. Copy them into any project."
+  },
+  {
+    "objectID": "style.html#rules",
+    "href": "style.html#rules",
+    "title": "House style",
+    "section": "Rules",
+    "text": "Rules\n\nTitles say the finding in plain words. Subtitles say only what a reader can’t guess: the measure, the place, the period.\nInter for all text. White background, no gridlines, legend top left.\nJCO colours with fixed meanings: red is harm or the problem, blue is the main or good series, yellow is a second series or highlight, grey is everything else.\nOne chart size: 6 inches wide, exported at 1,400 pixels, so text is the same size everywhere.\nEvery chart ends with its data source and graph by @edtiss."
+  },
+  {
+    "objectID": "style.html#palettes",
+    "href": "style.html#palettes",
+    "title": "House style",
+    "section": "Palettes",
+    "text": "Palettes\n\njco_seq for amounts and density, jco_heat for delay, harm and risk, jco_div for above or below a mid-point."
+  },
+  {
+    "objectID": "style.html#charts",
+    "href": "style.html#charts",
+    "title": "House style",
+    "section": "Charts",
+    "text": "Charts\nsource(\"R/edtiss_style.R\")\nggplot(df, aes(x, y, fill = group)) +\n  geom_col() +\n  scale_fill_jco_cat() +\n  labs(title = \"The finding, in plain words\",\n       subtitle = \"Measure, place, period\",\n       caption = edtiss_caption(\"Source name\")) +\n  theme_edtiss()\nsave_edtiss(p, \"my_chart\", height_in = 5)"
+  },
+  {
+    "objectID": "style.html#maps",
+    "href": "style.html#maps",
+    "title": "House style",
+    "section": "Maps",
+    "text": "Maps\nsource(\"R/edmap.R\")\nedmap_write(\"my-map\", lat = d$lat, lon = d$lon,\n            values = list(Total = d$n), label = d$name,\n            title = \"What the map shows\",\n            value = list(label = \"Requests\", unit = \"\", ramp = \"seq\"),\n            source = \"Source name\")\nedmap_embed(\"my-map\")   # inside a project page\nMaps draw the data itself on a dark stage, with no street tiles: dots for places, shaded shapes for areas such as wards. Drag to pan, scroll or pinch to zoom, and tap a dot for its numbers."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh and look at how the city works through its open data: buses, traffic, cycling, commuting, road safety and housing.\nThe aim is simple: find where a small change would make the city work better, show the evidence plainly, and let anyone check it."
+  },
+  {
+    "objectID": "about.html#how-its-made",
+    "href": "about.html#how-its-made",
+    "title": "About",
+    "section": "How it’s made",
+    "text": "How it’s made\nEvery page is written in Quarto with R. The code for each chart is folded underneath it, and the full source is on GitHub. Charts follow one house style, and the interactive maps use one small engine written for this site, so they need no map service or API key."
+  },
+  {
+    "objectID": "about.html#reuse",
+    "href": "about.html#reuse",
+    "title": "About",
+    "section": "Reuse",
+    "text": "Reuse\nText and charts are CC BY 4.0: reuse them with credit to @edtiss. Code is MIT. Each dataset keeps its own licence, given on its page.\nSpotted a mistake or have an idea? Open an issue."
+  }
+]
