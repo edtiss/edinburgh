@@ -1,0 +1,97 @@
+panel,area,mode,squares
+Could,From inside the bypass,Walk,67
+Could,From inside the bypass,Cycle,28
+Could,From inside the bypass,Public transport or cycle,19
+Could,From inside the bypass,"Bus, tram or subway",80
+Could,From inside the bypass,Train,1
+Could,From inside the bypass,Car,13
+Could,From the rest of Edinburgh,Walk,3
+Could,From the rest of Edinburgh,Cycle,4
+Could,From the rest of Edinburgh,Public transport or cycle,0
+Could,From the rest of Edinburgh,"Bus, tram or subway",7
+Could,From the rest of Edinburgh,Train,1
+Could,From the rest of Edinburgh,Car,7
+Could,From Midlothian,Walk,0
+Could,From Midlothian,Cycle,1
+Could,From Midlothian,Public transport or cycle,1
+Could,From Midlothian,"Bus, tram or subway",14
+Could,From Midlothian,Train,1
+Could,From Midlothian,Car,14
+Could,From West Lothian,Walk,0
+Could,From West Lothian,Cycle,1
+Could,From West Lothian,Public transport or cycle,0
+Could,From West Lothian,"Bus, tram or subway",5
+Could,From West Lothian,Train,6
+Could,From West Lothian,Car,17
+Could,From East Lothian,Walk,0
+Could,From East Lothian,Cycle,1
+Could,From East Lothian,Public transport or cycle,1
+Could,From East Lothian,"Bus, tram or subway",10
+Could,From East Lothian,Train,5
+Could,From East Lothian,Car,12
+Could,From Fife,Walk,0
+Could,From Fife,Cycle,0
+Could,From Fife,Public transport or cycle,0
+Could,From Fife,"Bus, tram or subway",4
+Could,From Fife,Train,6
+Could,From Fife,Car,12
+Could,From Falkirk,Walk,0
+Could,From Falkirk,Cycle,0
+Could,From Falkirk,"Bus, tram or subway",0
+Could,From Falkirk,Train,3
+Could,From Falkirk,Car,6
+Could,From the Scottish Borders,Walk,0
+Could,From the Scottish Borders,Cycle,0
+Could,From the Scottish Borders,"Bus, tram or subway",1
+Could,From the Scottish Borders,Train,1
+Could,From the Scottish Borders,Car,4
+Could,From the rest of Scotland,Walk,1
+Could,From the rest of Scotland,Cycle,0
+Could,From the rest of Scotland,"Bus, tram or subway",1
+Could,From the rest of Scotland,Train,7
+Could,From the rest of Scotland,Car,11
+Now,From inside the bypass,Walk,52
+Now,From inside the bypass,Cycle,17
+Now,From inside the bypass,"Bus, tram or subway",65
+Now,From inside the bypass,Train,1
+Now,From inside the bypass,Car,73
+Now,From the rest of Edinburgh,Walk,1
+Now,From the rest of Edinburgh,Cycle,1
+Now,From the rest of Edinburgh,"Bus, tram or subway",5
+Now,From the rest of Edinburgh,Train,1
+Now,From the rest of Edinburgh,Car,14
+Now,From Midlothian,Walk,0
+Now,From Midlothian,Cycle,1
+Now,From Midlothian,"Bus, tram or subway",8
+Now,From Midlothian,Train,1
+Now,From Midlothian,Car,21
+Now,From West Lothian,Walk,0
+Now,From West Lothian,Cycle,0
+Now,From West Lothian,"Bus, tram or subway",3
+Now,From West Lothian,Train,5
+Now,From West Lothian,Car,21
+Now,From East Lothian,Walk,0
+Now,From East Lothian,Cycle,1
+Now,From East Lothian,"Bus, tram or subway",6
+Now,From East Lothian,Train,3
+Now,From East Lothian,Car,19
+Now,From Fife,Walk,0
+Now,From Fife,Cycle,0
+Now,From Fife,"Bus, tram or subway",3
+Now,From Fife,Train,4
+Now,From Fife,Car,15
+Now,From Falkirk,Walk,0
+Now,From Falkirk,Cycle,0
+Now,From Falkirk,"Bus, tram or subway",0
+Now,From Falkirk,Train,2
+Now,From Falkirk,Car,7
+Now,From the Scottish Borders,Walk,0
+Now,From the Scottish Borders,Cycle,0
+Now,From the Scottish Borders,"Bus, tram or subway",1
+Now,From the Scottish Borders,Train,0
+Now,From the Scottish Borders,Car,5
+Now,From the rest of Scotland,Walk,1
+Now,From the rest of Scotland,Cycle,0
+Now,From the rest of Scotland,"Bus, tram or subway",1
+Now,From the rest of Scotland,Train,5
+Now,From the rest of Scotland,Car,13

@@ -18,6 +18,8 @@ dir <- "projects/junction-costs/data"
 tot <- read_csv(file.path(dir, "totals_all_collisions.csv"), show_col_types = FALSE)
 pl  <- collision_places(dir) |> filter(type == "Junction")   # rankings zoom in on junctions
 src <- "police-reported collisions (STATS19)"
+cost_party <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_types = FALSE)
+pct_of <- function(who) round(100 * sum(cost_party$cost_gbp[grepl(who, cost_party$other_party)]) / sum(cost_party$cost_gbp))
 gbpm <- function(x, d = 1) paste0("£", formatC(x / 1e6, format = "f", digits = d), "m")
 bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axis.line = element_blank(),
                                                axis.ticks = element_blank(), axis.text.x = element_blank())
@@ -38,9 +40,9 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 
 That cost is the Department for Transport's own value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury. These are its 2025 values, restated in 2027 prices.
 
-## Who does the hurting
+## Injury costs by other party
 
-Ask who was on the other side of every injury. By cost, it is drivers v cyclists: 82% v 2%.
+Ask who was on the other side of every injury. By cost, it is drivers v cyclists: `r pct_of("driver|Motorcyclist")`% v `r pct_of("^Cyclists")`%. Where no one else was involved, the cost counts against the vehicle the injured person was in or on.
 
 ```{r party}
 hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"]], "In a car" = jco_names[["blue"]],
@@ -53,71 +55,41 @@ edchart_bars(h$other_party, as.matrix(h[names(hurt_cols)]), colours = hurt_cols,
              subtitle = "Cost of injuries, 2021 to 2025, at 2027 prices", source = src)
 ```
 
-## On the pavement: drivers v cyclists
+## Pedestrian casualties: drivers v cyclists
 
 People on foot are hurt by drivers, wherever they are. On the pavement it was 58 v 4. At crossings it was 113 v 1.
 
 ```{r places}
-#| renderings: [light, dark]
-#| fig-height: 4.2
 pd <- read_csv(file.path(dir, "pedestrians_by_location.csv"), show_col_types = FALSE)
-d <- pd |> pivot_longer(c(drivers, cyclists), names_to = "by", values_to = "n") |>
-  mutate(by = factor(str_to_title(by), c("Cyclists", "Drivers")), place = factor(place, rev(pd$place)))
-p <- ggplot(d, aes(n, place, fill = by)) +
-  geom_col(position = position_dodge(width = 0.75), width = 0.7) +
-  geom_text(aes(label = n), position = position_dodge(width = 0.75), hjust = -0.2, size = label_size(), family = ed_font) +
-  scale_fill_manual(values = c(Drivers = jco_names[["blue"]], Cyclists = jco_names[["yellow"]]), breaks = c("Drivers", "Cyclists"), name = NULL) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
-  labs(title = "Pedestrians hit in Edinburgh:\ndrivers v cyclists",
-       subtitle = "Pedestrians hurt, 2021 to 2025",
-       caption = edtiss_caption(src)) + bar_theme()
-edtiss_plot(p)
+edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), colours = c(jco_names[["blue"]], jco_names[["yellow"]]),
+               title = "Pedestrians hit in Edinburgh: drivers v cyclists", subtitle = "Pedestrians hurt, by where they were, 2021 to 2025", source = src)
 ```
 
-## The costliest junctions
+## Costliest junctions
 
 These are the raw DfT figures, so a single death, at about £3 million, can put a place near the top.
 
 ```{r costliest}
-#| renderings: [light, dark]
-#| fig-height: 4.6
-c10 <- pl |> arrange(desc(cost_raw)) |> slice_head(n = 10) |> mutate(label = fct_rev(fct_inorder(make.unique(short))))
-p <- ggplot(c10, aes(cost_raw, label)) +
-  geom_col(fill = jco_names[["red"]], width = 0.7) +
-  geom_text(aes(label = gbpm(cost_raw)), hjust = -0.15, size = label_size(), family = ed_font) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.4))) +
-  labs(title = "Edinburgh's costliest junctions",
-       subtitle = "Cost of collisions, 2021 to 2025, at 2027 prices",
-       caption = edtiss_caption(src)) + bar_theme()
-edtiss_plot(p)
+c10 <- pl |> arrange(desc(cost_raw)) |> slice_head(n = 10)
+edchart_bars(c10$short, c10$cost_raw, format = gbpm, colours = jco_names[["red"]],
+             title = "Edinburgh's costliest junctions", subtitle = "Cost of collisions, 2021 to 2025, at 2027 prices", source = src)
 ```
 
-## The most dangerous junctions
+## Most dangerous junctions
 
 To rank danger rather than cost, I adjust the figures: deadly and serious collisions count the same, because whether a serious crash proves fatal is largely chance.
 
 ```{r dangerous}
-#| renderings: [light, dark]
-#| fig-height: 4.8
-d10 <- pl |> arrange(desc(adjusted), desc(collisions)) |> slice_head(n = 10) |> mutate(label = fct_rev(fct_inorder(make.unique(short))))
-dd <- d10 |> transmute(label, `Deadly or serious` = serious, Minor = collisions - serious) |>
-  pivot_longer(-label, names_to = "kind", values_to = "n") |> mutate(kind = factor(kind, c("Minor", "Deadly or serious")))
-p <- ggplot(dd, aes(n, label, fill = kind)) +
-  geom_col(width = 0.7) +
-  geom_text(data = d10, aes(collisions, label, label = collisions, fill = NULL), hjust = -0.3, size = label_size(), family = ed_font) +
-  scale_fill_manual(values = c("Deadly or serious" = jco_names[["red"]], Minor = jco_names[["grey"]]), breaks = c("Deadly or serious", "Minor"), name = NULL) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
-  labs(title = "Edinburgh's most dangerous\njunctions",
-       subtitle = "Collisions, 2021 to 2025, ranked on my adjusted basis",
-       caption = edtiss_caption(src)) + bar_theme()
-edtiss_plot(p)
+d10 <- pl |> arrange(desc(adjusted), desc(collisions)) |> slice_head(n = 10)
+edchart_bars(d10$short, cbind("Deadly or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(jco_names[["red"]], jco_names[["grey"]]),
+             title = "Edinburgh's most dangerous junctions", subtitle = "Collisions, 2021 to 2025, ranked on my adjusted basis", source = src)
 ```
 
-## How it's worked out
+## Method
 
-Costs are the Department for Transport's 2025 value for the severity the police recorded, with no adjustment for severity, raised to 2027 prices by the Treasury's forecast for inflation (the GDP deflator: 3.0% in 2026 and 2.2% in 2027, about 5.2% in all). A collision's cost is shared between the people hurt according to how badly each was injured. The junction rankings and map count collisions within 20 metres of a mapped junction; the headline totals count every collision. Only the "most dangerous" ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes.
+Costs are the Department for Transport's 2025 value for the severity the police recorded, with no adjustment for severity, raised to 2027 prices by the Treasury's forecast for inflation (the GDP deflator: 3.0% in 2026 and 2.2% in 2027, about 5.2% in all). A collision's cost is shared between the people hurt according to how badly each was injured. Each share counts against the other vehicle involved, or the vehicle the person was in or on if there was no other. The junction rankings and map count collisions within 20 metres of a mapped junction; the headline totals count every collision. Only the "most dangerous" ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes.
 
-## Caveats
+## Limitations
 
 This shows who was involved, not who was at fault. STATS19 only covers collisions reported to the police, and many walking and cycling injuries never are. Each junction has only a handful of collisions, so small differences in rank mean little.
 

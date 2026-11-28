@@ -11,6 +11,7 @@ description: "A rough estimate of how many people would walk, run and cycle on t
 #| include: false
 source("R/edtiss_style.R")
 source("R/site.R")
+source("R/edchart.R")
 library(tidyverse)
 dir <- "projects/powderhall/data"
 sm   <- read_csv(file.path(dir, "summary.csv"), show_col_types = FALSE)
@@ -44,7 +45,7 @@ fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", 
 
 The Powderhall line is a disused railway running from Restalrig Road South, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark's Park. The council wants to turn it into a path for walking and cycling, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. Here is one.
 
-## Where the number comes from
+## Components of the estimate
 
 It starts with **commuters**, the one group the census lets me map. About `r fmt(commuters, 10)` people who already cycle to work would find the path their safest route, and about `r fmt(now$walk_commute_trips_per_weekday / 2, 10)` who walk to work would find it their shortest. Going there and back, that is `r fmt(now$cycle_commute_trips_per_weekday)` trips a weekday by bike and `r fmt(now$walk_commute_trips_per_weekday)` on foot.
 
@@ -52,36 +53,28 @@ Commuters are only part of the story. Other cycling, such as shopping, school an
 
 That gives about `r fmt(now$cyclists_per_day)` trips a day by bike and `r fmt(now$on_foot_per_day)` on foot. If half the drivers with a short commute switched to walking or cycling, it would be about `r fmt(sw$all_path_users_per_day)` in all.
 
-## The busiest stretch
+## Commuter trips by section
 
 Between Leith Walk and Easter Road is where most commuters would be. The chart counts today's walking and cycling commuters, plus half the drivers who could walk or cycle.
 
 ```{r sections}
-#| renderings: [light, dark]
-#| fig-height: 5.2
 short <- function(x) x |> sub(" \\(.*\\)", "", x = _) |> sub("Chancelot Path / Warriston Path", "Warriston", x = _)
-s <- sec |> mutate(section = paste(short(from), "to", short(to)), section = factor(section, rev(section)))
-p <- ggplot(s, aes(total_potential, section)) +
-  geom_col(fill = jco_names[["red"]], width = 0.7) +
-  geom_text(aes(label = fmt(total_potential, 10)), hjust = -0.15, size = label_size(), family = ed_font) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.6))) +
-  labs(title = "Edinburgh's Powderhall path:\ncommuters by section", subtitle = "Potential commute trips a weekday", caption = edtiss_caption("2022 census, OpenStreetMap")) +
-  theme_edtiss() + theme(axis.title = element_blank(), axis.line = element_blank(), axis.ticks = element_blank(), axis.text.x = element_blank(),
-                         axis.text.y = element_text(size = ed_size$caption))
-edtiss_plot(p)
+edchart_bars(paste(short(sec$from), "to", short(sec$to)), sec$total_potential, format = function(v) fmt(v, 10), colours = jco_names[["red"]],
+             title = "Powderhall path, Edinburgh: potential commute trips by section", subtitle = "Trips a weekday, west to east",
+             source = "2022 census, OpenStreetMap")
 ```
 
-## Hardly out of the way
+## Detour
 
 For cycle commuters, using the path means little or no detour. More than nine in ten of those who would use it would ride less than a tenth further than their quickest route: at most 300 metres extra on a 3 km journey.
 
 Cycle commuters would come from all over the east and north of the city, led by Broughton, Meadowbank and Abbeyhill, Leith and Easter Road.
 
-## How much to trust it
+## Uncertainty
 
 Treat these figures as showing the rough size of the thing, and the upper end of it. They are trips anywhere along the 3.6 km path, so no single spot would see all of them. Even the busiest stretch, at about `r fmt(busy$cyclists + busy$on_foot)` a day, is around `r round((busy$cyclists + busy$on_foot) / (shore$pedestrians + shore$cyclists))` times the `r fmt(shore$pedestrians + shore$cyclists, 1)` people counted over 12 hours at the bridge at the Shore. That looks high, probably because the model sends every cyclist down their single best route and strongly favours the path. The walking figure also rests on that one day's count, and other Edinburgh paths have fewer walkers for each cyclist.
 
-## How it's worked out
+## Route model
 
 I took the 2022 census journeys to work between small areas, updated to 2024 for the return to the office. Each area's commuters start and end at 10 random street points inside it. Every journey is routed by bike with and without the path, choosing the safest route, so busy roads count against a route and the path counts in its favour. Walks to work are routed the shortest way. A journey uses the path when the path is on its route. Distances are straight lines: walks up to 4 km are counted, and cycle commutes up to 15 km. Half of the drivers who could switch are assumed to: those up to 2 km on foot, 2 to 5.2 km by bike.
 

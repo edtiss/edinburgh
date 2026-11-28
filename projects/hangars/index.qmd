@@ -12,6 +12,7 @@ description: "Every cycle hangar in Edinburgh, total demand against spaces fille
 source("R/edtiss_style.R")
 source("R/edmap.R")
 source("R/site.R")
+source("R/edchart.R")
 library(tidyverse)
 library(sf)
 dir <- "projects/hangars/data"
@@ -47,54 +48,33 @@ Demand for spaces in cycle hangars in Edinburgh is up `r round(100 * (tot(hang$t
 
 A cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has `r nrow(hang)` of them. Most have a queue. The numbers come from the City of Edinburgh Council under Freedom of Information, for September 2024, 2025 and 2026.
 
-## Supply and demand over time
+## Demand and supply over time
 
 Spaces have grown a little. Total demand, the people with a space plus the people waiting, has grown a lot.
 
 ```{r trend}
-#| fig-height: 4.6
-#| renderings: [light, dark]
 # the council's yearly log records total demand (spaces filled + waiting list)
 tr <- read_csv(file.path(dir, "trend.csv"), show_col_types = FALSE) |>
   filter(!is.na(Value), Metric %in% c("Spaces filled", "Total demand (spaces filled + waiting list)")) |>
   mutate(Metric = recode(Metric, "Total demand (spaces filled + waiting list)" = "Total demand"))
-p <- ggplot(tr, aes(date, Value, colour = Metric)) +
-  geom_line(linewidth = 1) + geom_point(size = 1.8) +
-  scale_colour_manual(values = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]), name = NULL) +
-  scale_y_continuous(labels = scales::comma) +
-  scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
-  labs(title = "Demand has outgrown\nEdinburgh's cycle hangars",
-       subtitle = "Total demand and spaces filled, 2016 to 2026",
-       caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
-  theme_edtiss()
-edtiss_plot(p)
+edchart_lines(tr$date, tr$Metric, tr$Value, colours = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]),
+              title = "Cycle hangar demand and spaces filled, Edinburgh", subtitle = "People, 2016 to 2026",
+              source = "City of Edinburgh Council (Freedom of Information)", years = seq(2018, 2026, 2))
 ```
 
-## Where the demand is
+## Demand by ward
 
 Three wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the total demand, and more than half of the waiting list.
 
 ```{r wards}
-#| fig-height: 5
-#| renderings: [light, dark]
-w <-hang |> group_by(Ward) |> summarise(demand = tot(total_demand_26), filled = tot(spaces_filled_26), .groups = "drop") |>
-  filter(demand > 0) |> arrange(demand) |> mutate(Ward = factor(Ward, Ward))
-p <- ggplot(w, aes(y = Ward)) +
-  geom_col(aes(x = demand, fill = "Total demand"), width = 0.7) +
-  geom_col(aes(x = filled, fill = "Spaces filled"), width = 0.7) +
-  geom_text(aes(x = demand, label = trimws(fmt(demand))), hjust = -0.15, size = label_size(), family = ed_font) +
-  scale_fill_manual(values = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]),
-                    breaks = c("Total demand", "Spaces filled"), name = NULL) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
-  labs(title = "Edinburgh's hangar demand is\nmostly in a few inner wards",
-       subtitle = "Total demand and spaces filled by council ward, 2026",
-       caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
-  theme_edtiss() +
-  theme(axis.line = element_blank(), axis.ticks = element_blank(), axis.text.x = element_blank())
-edtiss_plot(p)
+w <- hang |> group_by(Ward) |> summarise(demand = tot(total_demand_26), filled = tot(spaces_filled_26), .groups = "drop") |>
+  filter(demand > 0) |> arrange(desc(demand))
+edchart_bars(w$Ward, cbind("Spaces filled" = w$filled, "Waiting list" = w$demand - w$filled), colours = c(jco_names[["blue"]], jco_names[["red"]]),
+             title = "Cycle hangar demand by Edinburgh ward", subtitle = "Total demand (whole bar) and the spaces filled within it, 2026",
+             source = "City of Edinburgh Council (Freedom of Information)")
 ```
 
-## Caveats
+## Limitations
 
 Demand here is spaces filled plus people waiting. Someone can be on the list for more than one hangar, so the real number of people is lower than the sum. Hangars close together share many of the same people. I adjusted for that by assuming some overlap between neighbours; the adjusted totals are in the data tables (the `*_adj` columns).
 

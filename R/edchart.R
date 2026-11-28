@@ -1,50 +1,122 @@
 # ==============================================================================
-# edchart.R - charts drawn by the web page itself (HTML and CSS), not as pictures.
-# The text is the site's own font at fixed sizes, it stays sharp, it follows light
-# and dark mode, and it re-flows on a phone. Each chart is a self-contained card
-# (title, key, chart, source), so a screenshot of it stands alone when shared.
+# edchart.R - charts drawn by the web page itself (HTML, CSS and a little SVG), not
+# as pictures. The text is the site's own font at fixed sizes, it stays sharp, it
+# follows light and dark mode, and it re-flows on a phone. Each chart is a
+# self-contained card (title, key, chart, source), so a screenshot of it stands alone.
 #
-#   edchart_bars(c("A", "B"), c(10, 4), title = "...", subtitle = "...", source = "...")
-#     one bar per label; `value` can be a matrix (one column per series) to stack them
-#   edchart_columns(c("2022", "2023"), c(3, 5), ...)   upright columns, for years
+#   edchart_bars()     one bar per label; a matrix of values (one column per series) stacks them
+#   edchart_groups()   two or more bars side by side under each label
+#   edchart_columns()  upright columns, for years
+#   edchart_lines()    lines over time
+#   edchart_waffle()   blocks of squares, in panels
+#   edchart_svg()      a drawing made elsewhere (a map), in the same card
 # Colours are the JCO ones. Styles: assets/edtiss.scss (.edc). @edtiss
 # ==============================================================================
-.edc_esc <- function(x) gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE)
+.edc_esc <- function(x) gsub('"', "&quot;", gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE), fixed = TRUE)
 .edc_num <- function(x) trimws(format(round(x), big.mark = ",", scientific = FALSE))
 
-.edc_card <- function(title, subtitle, key, body, source, alt) {
+.edc_key <- function(labels, colours, title = NULL)
+  paste0('<ul class="edc-key">', if (!is.null(title)) paste0("<li>", .edc_esc(title), "</li>"),
+         paste0('<li><i style="background:', colours, '"></i>', .edc_esc(labels), "</li>", collapse = ""), "</ul>")
+
+.edc_card <- function(title, subtitle, key, body, source, alt)
   htmltools::HTML(paste0(
     '<figure class="edc" role="group" aria-label="', .edc_esc(alt), '">',
     '<figcaption><b class="edc-title">', .edc_esc(title), "</b>",
     if (!is.null(subtitle)) paste0('<span class="edc-sub">', .edc_esc(subtitle), "</span>"), "</figcaption>",
     key, body,
     '<div class="edc-src">', if (!is.null(source)) paste0("Data: ", .edc_esc(source), "; "), "graph by @edtiss</div></figure>"))
-}
 
+# value: vector, or matrix with series names. `labels_at_end` replaces the printed totals;
+# `top` fixes the full width (use 1 for shares); `key_order` / `key_labels` tidy the key
 edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, colours = "#CD534C",
-                         format = .edc_num, key_title = NULL) {
-  m <- as.matrix(value); total <- rowSums(m, na.rm = TRUE); top <- max(total)
+                         format = .edc_num, key_title = NULL, end = NULL, top = NULL, key = NULL) {
+  m <- as.matrix(value); total <- rowSums(m, na.rm = TRUE); if (is.null(top)) top <- max(total)
   series <- colnames(m); stacked <- ncol(m) > 1
   colours <- rep_len(unname(colours), ncol(m))
-  key <- if (stacked) paste0('<ul class="edc-key">', if (!is.null(key_title)) paste0("<li>", key_title, "</li>"),
-    paste0('<li><i style="background:', colours, '"></i>', .edc_esc(series), "</li>", collapse = ""), "</ul>")
+  if (is.null(end)) end <- vapply(total, format, "")
+  if (is.null(key) && stacked) key <- .edc_key(series, colours, key_title)
   rows <- vapply(seq_along(label), function(i) {
     seg <- paste0(vapply(seq_len(ncol(m)), function(j) {
       if (is.na(m[i, j]) || m[i, j] <= 0) return("")
-      tip <- paste0(label[i], if (stacked) paste0(", ", series[j]), ": ", format(m[i, j]))
-      sprintf('<i style="width:%.3f%%;background:%s" title="%s"></i>', 100 * m[i, j] / top, colours[j], .edc_esc(tip))
+      sprintf('<i style="flex:%.5f 0 0;background:%s"></i>', m[i, j] / total[i], colours[j])
     }, ""), collapse = "")
-    paste0('<li><span class="edc-lab">', .edc_esc(label[i]), '</span><span class="edc-track"><span class="edc-bar" style="--w:',
-           sprintf("%.3f", total[i] / top), '">', gsub("width:([0-9.]+)%", "flex:\\1 0 0", seg), "</span><span class=\"edc-val\">", format(total[i]), "</span></span></li>")
+    tip <- if (stacked) paste0(series, " ", vapply(m[i, ], format, ""), collapse = ", ") else end[i]
+    paste0('<li title="', .edc_esc(paste0(label[i], ": ", tip)), '"><span class="edc-lab">', .edc_esc(label[i]),
+           '</span><span class="edc-track"><span class="edc-bar" style="--w:', sprintf("%.4f", total[i] / top), '">', seg,
+           '</span><span class="edc-val">', end[i], "</span></span></li>")
   }, "")
   .edc_card(title, subtitle, key, paste0('<ol class="edc-bars">', paste(rows, collapse = ""), "</ol>"), source,
-            paste0(title, ". ", paste0(label, " ", vapply(total, format, ""), collapse = "; ")))
+            paste0(title, ". ", paste0(label, " ", end, collapse = "; ")))
 }
 
-edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL, colour = "#0073C2", format = .edc_num) {
-  cols <- paste0('<li><span class="edc-col"><span class="edc-val">', vapply(value, format, ""),
-                 '</span><i style="height:', sprintf("%.2f", 100 * value / max(value)), "%;background:", colour,
-                 '"></i></span><span class="edc-lab">', .edc_esc(label), "</span></li>", collapse = "")
-  .edc_card(title, subtitle, NULL, paste0('<ol class="edc-columns">', cols, "</ol>"), source,
-            paste0(title, ". ", paste0(label, " ", vapply(value, format, ""), collapse = "; ")))
+edchart_groups <- function(label, value, title, subtitle = NULL, source = NULL, colours, format = .edc_num) {
+  m <- as.matrix(value); top <- max(m); series <- colnames(m); colours <- rep_len(unname(colours), ncol(m))
+  rows <- vapply(seq_along(label), function(i) {
+    bars <- paste0(vapply(seq_len(ncol(m)), function(j) paste0(
+      '<span class="edc-track" title="', .edc_esc(paste0(label[i], ", ", series[j], ": ", format(m[i, j]))), '"><span class="edc-bar thin" style="--w:',
+      sprintf("%.4f", m[i, j] / top), ";background:", colours[j], '"></span><span class="edc-val">', format(m[i, j]), "</span></span>"), ""), collapse = "")
+    paste0('<li><span class="edc-lab">', .edc_esc(label[i]), '</span><span class="edc-group">', bars, "</span></li>")
+  }, "")
+  .edc_card(title, subtitle, .edc_key(series, colours), paste0('<ol class="edc-bars">', paste(rows, collapse = ""), "</ol>"), source,
+            paste0(title, ". ", paste0(label, ": ", apply(m, 1, function(r) paste(series, r, collapse = ", ")), collapse = "; ")))
 }
+
+# `projected`: logical, same length; those columns are drawn in yellow with a dashed edge
+edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL, colour = "#0073C2", format = .edc_num,
+                            projected = NULL, projected_label = "Projected", actual_label = "Counted, gaps filled", note = NULL) {
+  if (is.null(projected)) projected <- rep(FALSE, length(value))
+  cols <- paste0('<li><span class="edc-col"><span class="edc-val">', vapply(value, format, ""),
+                 '</span><i class="', ifelse(projected, "proj", ""), '" style="height:', sprintf("%.2f", 100 * value / max(value)), "%;background:",
+                 ifelse(projected, "#EFC000", colour), '"></i></span><span class="edc-lab">', .edc_esc(label), "</span></li>", collapse = "")
+  key <- if (any(projected)) .edc_key(c(actual_label, projected_label), c(colour, "#EFC000"))
+  .edc_card(title, subtitle, key, paste0('<ol class="edc-columns">', cols, "</ol>", if (!is.null(note)) paste0('<p class="edc-note">', .edc_esc(note), "</p>")), source,
+            paste0(title, ". ", paste0(label, " ", vapply(value, format, ""), ifelse(projected, " (projected)", ""), collapse = "; ")))
+}
+
+# x: Date; series: character; value: numeric. The last value of each line is printed beside it
+edchart_lines <- function(x, series, value, title, subtitle = NULL, source = NULL, colours, format = .edc_num,
+                          years = NULL, step = NULL) {
+  nm <- names(colours); top_raw <- max(value)
+  if (is.null(step)) step <- diff(pretty(c(0, top_raw), 4))[1]
+  top <- ceiling(top_raw / step) * step
+  num <- as.numeric(x); lo <- min(num); hi <- max(num)
+  fx <- function(v) 100 * (v - lo) / (hi - lo); fy <- function(v) 100 * (1 - v / top)
+  ticks <- seq(0, top, step)
+  if (is.null(years)) years <- pretty(as.numeric(format(x, "%Y")), 5)
+  yn <- as.numeric(as.Date(paste0(years, "-01-01"))); keep <- yn >= lo & yn <= hi
+  grid <- paste0('<span class="edc-gy" style="top:', sprintf("%.2f", fy(ticks)), '%"><em>', vapply(ticks, format, ""), "</em></span>", collapse = "")
+  xlab <- paste0('<span style="left:', sprintf("%.2f", fx(yn[keep])), '%">', years[keep], "</span>", collapse = "")
+  svg <- ""; dots <- ""
+  for (s in nm) {
+    i <- which(series == s); i <- i[order(num[i])]
+    svg <- paste0(svg, '<polyline points="', paste(sprintf("%.2f,%.2f", fx(num[i]), fy(value[i])), collapse = " "), '" style="stroke:', colours[[s]], '"/>')
+    dots <- paste0(dots, paste0('<i style="left:', sprintf("%.2f", fx(num[i])), "%;top:", sprintf("%.2f", fy(value[i])), "%;background:", colours[[s]],
+                                '" title="', s, " ", base::format(x[i], "%B %Y"), ": ", vapply(value[i], format, ""), '"></i>', collapse = ""),
+                   '<b style="top:', sprintf("%.2f", fy(value[i][length(i)])), "%;color:inherit", '">', format(value[i][length(i)]), "</b>")
+  }
+  body <- paste0('<div class="edc-lines"><div class="edc-plot">', grid,
+                 '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">', svg, "</svg>", dots, '</div><div class="edc-x">', xlab, "</div></div>")
+  .edc_card(title, subtitle, .edc_key(nm, unname(colours)), body, source,
+            paste0(title, ". ", paste0(nm, " ", vapply(nm, function(s) format(value[series == s][which.max(num[series == s])]), ""), " latest", collapse = "; ")))
+}
+
+# data: panel, area, mode, squares. `colours` named by mode; `split`: a mode drawn half and half
+edchart_waffle <- function(data, panels, colours, title, subtitle = NULL, source = NULL, split = list()) {
+  fill <- colours
+  for (s in names(split)) fill[[s]] <- paste0("linear-gradient(45deg,", split[[s]][1], " 50%,", split[[s]][2], " 50%)")
+  body <- paste0('<div class="edc-waffle">', paste0(vapply(panels, function(p) {
+    d <- data[data$panel == p, ]
+    blocks <- vapply(unique(data$area), function(a) {
+      e <- d[d$area == a, ]; e <- e[match(names(colours), e$mode, nomatch = 0), ]
+      sq <- paste0(rep(paste0('<i style="background:', unlist(fill[e$mode]), '" title="', e$mode, '"></i>'), e$squares), collapse = "")
+      paste0('<div class="edc-block"><span>', .edc_esc(a), "</span><div>", sq, "</div></div>")
+    }, "")
+    paste0('<section><b>', p, "</b>", paste(blocks, collapse = ""), "</section>")
+  }, ""), collapse = ""), "</div>")
+  .edc_card(title, subtitle, .edc_key(names(colours), unlist(fill[names(colours)])), body, source, title)
+}
+
+edchart_svg <- function(file, title, subtitle = NULL, source = NULL, key_labels = NULL, key_colours = NULL, key_title = NULL)
+  .edc_card(title, subtitle, if (!is.null(key_labels)) .edc_key(key_labels, key_colours, key_title),
+            paste(readLines(file, encoding = "UTF-8", warn = FALSE), collapse = ""), source, title)

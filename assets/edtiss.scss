@@ -156,3 +156,46 @@ figure img, .figure img, p > img { border-radius: 4px; }
   .edc-bars .edc-lab { text-align: left; margin-top: 8px; }
   .edc-columns .edc-val { font-size: .8rem; }
 }
+.edc-bar.thin { height: 13px; width: calc((100% - 4.8em) * var(--w)); }
+.edc-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.edc-columns i.proj { border: 2px dashed #8F7700; border-bottom: 0; box-sizing: border-box; }
+.edc-note { font-size: .82rem; opacity: .7; margin: 10px 0 0; }
+.edc-lines { padding: 6px 3.6em 0 3.4em; }
+.edc-plot { position: relative; height: 260px; }
+.edc-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.edc-plot polyline { fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.edc-plot > i { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; }
+.edc-plot > b { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); font-size: .85rem; font-weight: 600; }
+.edc-gy { position: absolute; left: 0; right: 0; border-top: 1px solid rgba(128,140,150,.25); }
+.edc-gy em { position: absolute; right: calc(100% + 8px); transform: translateY(-50%); font-style: normal; font-size: .8rem; opacity: .7; }
+.edc-x { position: relative; height: 1.8em; font-size: .8rem; opacity: .7; }
+.edc-x span { position: absolute; top: 8px; transform: translateX(-50%); }
+.edc-waffle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.edc-waffle section > b { display: block; font-size: 1rem; margin-bottom: 4px; }
+.edc-block { margin-bottom: 10px; }
+.edc-block span { display: block; font-size: .8rem; opacity: .75; margin-bottom: 3px; }
+.edc-block div { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 2px; }
+.edc-block i { aspect-ratio: 1; border-radius: 1px; }
+@media (max-width: 575.98px) { .edc-waffle { grid-template-columns: minmax(0, 1fr); gap: 6px; } .edc-plot { height: 210px; } }
+.edc-map { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; }
+.edc-map .land { fill: rgba(128,140,150,.10); stroke: rgba(128,140,150,.28); stroke-width: .6; }
+.edc-map circle { stroke: var(--bs-body-bg); stroke-width: .8; }
+.edc-map .b1 { fill: #A73030; } .edc-map .b2 { fill: #CD534C; } .edc-map .b3 { fill: #EFC000; }
+.edc-map .b4 { fill: #7AA6DC; } .edc-map .b5 { fill: #0073C2; } .edc-map .b6 { fill: #003C67; }
+.edc-map .zone { fill: none; stroke: var(--bs-body-color); stroke-width: 3.2; }
+.edc-map .labels line { stroke: rgba(128,140,150,.9); stroke-width: 1; }
+.edc-map .labels circle.pin { fill: var(--bs-body-color); stroke: none; }
+.edc-map .labels text { fill: var(--bs-body-color); font-size: 14px; }
+@media (max-width: 575.98px) { .edc-map .labels { display: none; } }
+// the interactive daily chart sits in the same kind of card
+.ojs-chart { border: 1px solid rgba(128,140,150,.28); border-radius: 12px; padding: 18px 20px 14px; }
+.ojs-chart .edc-title, .ojs-chart .edc-sub { margin-bottom: 4px; }
+@media (max-width: 575.98px) { .ojs-chart { padding: 14px 14px 12px; } }
+.edc { overflow: hidden; }
+.edc-columns li { min-width: 0; }
+@media (max-width: 575.98px) {
+  .edc-columns .edc-col { padding: 0 3px; font-size: .74rem; }
+  .edc-columns .edc-val { font-size: .74rem; }
+  .edc-columns .edc-lab { font-size: .8rem; }
+  .edc-map { width: 146%; max-width: none; margin-left: -23%; }
+}

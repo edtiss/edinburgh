@@ -81,14 +81,18 @@ local({
     left_join(veh %>% rename(other_ref = vehicle_reference), by = "collision_index", relationship = "many-to-many") %>%
     filter(!is.na(party), is.na(vehicle_reference) | other_ref != vehicle_reference)
   alone <- cas %>% filter(road_user != "Pedestrian", !cas_id %in% others$cas_id) %>%
-    mutate(party = if_else(collision_index %in% cas$collision_index[cas$road_user == "Pedestrian"], "Pedestrian", "No other party"))
+    # no other vehicle: if a pedestrian was hurt too, the pedestrian was the other party; otherwise (a solo
+    # crash, or a passenger hurt on board) the cost counts against the vehicle the person was in or on
+    left_join(veh, by = c("collision_index", "vehicle_reference")) %>%
+    mutate(party = if_else(collision_index %in% cas$collision_index[cas$road_user == "Pedestrian"], "Pedestrian",
+                           coalesce(party, "Other vehicle")))
   party <- bind_rows(hit_ped, others, alone) %>% group_by(cas_id) %>% mutate(cost = cost / n()) %>% ungroup()
   stopifnot(abs(sum(party$cost) - sum(cas$cost)) < 1)
 
   harm <- party %>%
     mutate(other_party = case_when(party == "Car driver" ~ "Car drivers", party == "Van/lorry driver" ~ "Van and lorry drivers",
                                    party == "Bus driver" ~ "Bus drivers", party == "Motorcyclist" ~ "Motorcyclists",
-                                   party == "Cyclist" ~ "Cyclists", party == "No other party" ~ "No one else", TRUE ~ "Others"),
+                                   party == "Cyclist" ~ "Cyclists", TRUE ~ "Others"),
            hurt = case_when(road_user == "Pedestrian" ~ "On foot", road_user == "Cyclist" ~ "On a bike",
                             road_user == "Car occupant" ~ "In a car", road_user == "Motorcyclist" ~ "On a motorbike", TRUE ~ "Others")) %>%
     group_by(other_party, hurt) %>% summarise(cost_gbp = round(sum(cost)), .groups = "drop")
