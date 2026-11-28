@@ -12,6 +12,7 @@ description: "What every police-reported collision in Edinburgh cost, 2021 to 20
 source("R/edtiss_style.R")
 source("R/site.R")
 source("R/places.R")
+source("R/edchart.R")
 library(tidyverse)
 dir <- "projects/junction-costs/data"
 tot <- read_csv(file.path(dir, "totals_all_collisions.csv"), show_col_types = FALSE)
@@ -42,25 +43,14 @@ That cost is the Department for Transport's own value of preventing each collisi
 Ask who was on the other side of every injury. By cost, it is drivers v cyclists: 82% v 2%.
 
 ```{r party}
-#| renderings: [light, dark]
-#| fig-height: 4.4
 hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"]], "In a car" = jco_names[["blue"]],
                "On a motorbike" = jco_names[["light_blue"]], "Others" = jco_names[["grey"]])
-h <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_types = FALSE)
-t1 <- h |> group_by(other_party) |> summarise(total = sum(cost_gbp)) |> arrange(other_party == "Others", desc(total))
-t1 <- bind_rows(filter(t1, other_party != "Others"), filter(t1, other_party == "Others"))
-h <- h |> mutate(other_party = factor(other_party, rev(t1$other_party)), hurt = factor(hurt, rev(names(hurt_cols))))
-p <- ggplot(h, aes(cost_gbp, other_party, fill = hurt)) +
-  geom_col(width = 0.72) +
-  geom_text(data = mutate(t1, other_party = factor(other_party, rev(t1$other_party))),
-            aes(total, other_party, label = gbpm(total, 0), fill = NULL), hjust = -0.15, size = label_size(), family = ed_font) +
-  scale_fill_manual(values = hurt_cols, breaks = names(hurt_cols), name = "Hurt") +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
-  guides(fill = guide_legend(nrow = 2)) +
-  labs(title = "Who was on the other side,\nand who got hurt, in Edinburgh",
-       subtitle = "Cost of injuries, 2021 to 2025, at 2027 prices",
-       caption = edtiss_caption(src)) + bar_theme()
-edtiss_plot(p)
+h <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_types = FALSE) |>
+  pivot_wider(names_from = hurt, values_from = cost_gbp, values_fill = 0)
+h <- h[order(h$other_party == "Others", -rowSums(h[names(hurt_cols)])), ]
+edchart_bars(h$other_party, as.matrix(h[names(hurt_cols)]), colours = hurt_cols, format = function(v) gbpm(v, 0), key_title = "Hurt:",
+             title = "Edinburgh road injuries: who was on the other side, and who got hurt",
+             subtitle = "Cost of injuries, 2021 to 2025, at 2027 prices", source = src)
 ```
 
 ## On the pavement: drivers v cyclists

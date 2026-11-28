@@ -127,3 +127,32 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .chart-head { margin: 1.4rem 0 .4rem; }
 .chart-head b { display: block; font-weight: 700; font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
 .chart-head span { display: block; color: #5d6a75; font-size: .95rem; }
+
+// Charts drawn by the page (R/edchart.R): one type scale for every chart
+.edc { border: 1px solid rgba(128,140,150,.28); border-radius: 12px; padding: 18px 20px 14px; margin: 1.4rem 0 1.8rem; font-variant-numeric: tabular-nums; }
+.edc figcaption { margin: 0 0 14px; text-align: left; color: inherit; }
+.edc-title { display: block; font-size: 1.15rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.edc-sub { display: block; font-size: .9rem; opacity: .7; margin-top: 2px; }
+.edc ol, .edc ul { list-style: none; margin: 0; padding: 0; }
+.edc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85rem; margin-bottom: 14px !important; }
+.edc-key li { display: flex; align-items: center; gap: 6px; }
+.edc-key i { width: 11px; height: 11px; border-radius: 3px; }
+.edc-bars { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 9px 12px; font-size: .9rem; }
+.edc-bars li { display: contents; }
+.edc-bars .edc-lab { text-align: right; align-self: center; line-height: 1.25; }
+.edc-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.edc-bar { display: flex; height: 20px; width: calc((100% - 4.8em) * var(--w)); min-width: 2px; border-radius: 3px; overflow: hidden; }
+.edc-bar i { display: block; height: 100%; }
+.edc-val { font-weight: 600; white-space: nowrap; }
+.edc-columns { display: flex; align-items: flex-end; }
+.edc-columns li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.edc-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; box-sizing: border-box; height: 230px; width: 100%; padding: 0 clamp(4px, 2%, 20px); border-bottom: 1px solid rgba(128,140,150,.45); font-size: .9rem; }
+.edc-col i { display: block; width: 100%; max-width: 96px; border-radius: 4px 4px 0 0; margin-top: 4px; flex: none; max-height: calc(100% - 1.8em); }
+.edc-columns .edc-lab { font-size: .9rem; }
+.edc-src { font-size: .78rem; opacity: .6; margin-top: 12px; }
+@media (max-width: 575.98px) {
+  .edc { padding: 14px 14px 12px; }
+  .edc-bars { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .edc-bars .edc-lab { text-align: left; margin-top: 8px; }
+  .edc-columns .edc-val { font-size: .8rem; }
+}
