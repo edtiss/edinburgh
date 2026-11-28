@@ -87,10 +87,10 @@ w <-hang |> group_by(Ward) |> summarise(demand = tot(total_demand_26), filled = 
 p <- ggplot(w, aes(y = Ward)) +
   geom_col(aes(x = demand, fill = "Total demand"), width = 0.7) +
   geom_col(aes(x = filled, fill = "Spaces filled"), width = 0.7) +
-  geom_text(aes(x = demand, label = paste0(trimws(fmt(demand)), " / ", trimws(fmt(filled)))), hjust = -0.1, size = label_size(), family = ed_font) +
+  geom_text(aes(x = demand, label = trimws(fmt(demand))), hjust = -0.15, size = label_size(), family = ed_font) +
   scale_fill_manual(values = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]),
                     breaks = c("Total demand", "Spaces filled"), name = NULL) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.5))) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
   labs(title = "Most of the demand is in a few\ninner wards",
        subtitle = "Total demand and spaces filled by council ward, 2026",
        caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +

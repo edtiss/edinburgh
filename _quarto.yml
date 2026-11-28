@@ -9,8 +9,8 @@ project:
     - .nojekyll
 
 website:
-  title: "Edinburgh Data Insights"
-  description: "Open data analysis for Edinburgh: buses, traffic, cycling, housing and more, with the R code behind every chart. By @edtiss."
+  title: "Edinburgh Data Arsenal"
+  description: "Data to arm campaigns across Edinburgh: roads, walking, cycling, housing, commuting and more, with the R code behind every chart. By @edtiss."
   site-url: "https://edtiss.github.io/edinburgh-analysis/"
   repo-url: "https://github.com/edtiss/edinburgh-analysis"
   repo-actions: [source, issue]

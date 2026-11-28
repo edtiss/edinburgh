@@ -1,9 +1,9 @@
 ---
-title: "Edinburgh Data Insights"
-subtitle: "Edinburgh, from its own open data."
+title: "Edinburgh Data Arsenal"
+subtitle: "The data to back your campaign for a better Edinburgh."
 toc: false
 ---
 
-Maps and charts about how Edinburgh works: cycling, buses, roads, housing and commuting, built from public data.
+Campaigning to change a street, a junction or a policy in Edinburgh? Take the numbers, maps and charts here and use them. They cover roads, walking, cycling, housing and commuting, all built from public data.
 
-Every finding comes with the data and the R code behind it, so anyone can check it. Pick a project from the menu above, or read [more about the site](about.qmd).
+Every finding comes with the data and the R code behind it, so it stands up when someone challenges it. Pick a project from the menu above, or read [more about the site](about.qmd).

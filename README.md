@@ -1,6 +1,6 @@
-# Edinburgh Data Insights
+# Edinburgh Data Arsenal
 
-Open data analysis for Edinburgh by **@edtiss**: buses, traffic, cycling, commuting, housing and more,
+Data to support campaigns across Edinburgh, by **@edtiss**: roads, walking, cycling, commuting, housing and more,
 with the R code behind every chart. Live site: <https://edtiss.github.io/edinburgh-analysis/>
 
 ## What's where

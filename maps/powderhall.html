@@ -35,9 +35,9 @@
 <div id="wrap"><div id="map"></div>
 <div class="panel"><h1 id="title"></h1>
   <div class="big" id="big">&nbsp;</div><div id="bigl"></div>
-  <div class="tog"><button id="b1" class="on">Current cyclists</button><button id="b2">Full take-up</button></div>
-  <div class="key"><i id="k-path"></i><span>The proposed Powderhall path (width = commuters a day)</span></div>
-  <div class="key"><b class="dot" id="k-ramp"></b>Ramps on and off the path</div>
+  <div class="tog"><button id="b1" class="on">Today</button><button id="b2">If drivers switched</button></div>
+  <div class="key"><i id="k-path"></i><span>The proposed Powderhall path (width = cycle commuters a day)</span></div>
+  <div class="key"><b class="dot" id="k-ramp"></b>Entrances to the path</div>
   <div class="key"><i id="k-flow"></i><span id="k-flow-t"></span></div>
   <div class="scope" id="scope"></div>
   <div class="note" id="note"></div></div>
@@ -47,9 +47,9 @@
 <script>
 // What the model covers. Change these lines when the model changes
 // (and see the matching lines at the top of projects/powderhall/index.qmd).
-var WHO = 'commuters';              // what the blue route lines and ramp numbers count
+var WHO = 'cycle commuters';       // what the line widths and entrance numbers count
 var TITLE = 'Powderhall path: who would use it';
-var SCOPE = '<b>Rough estimate.</b> The total for everyone scales up the commuter model using hand counts. The blue lines show cycle commuters only, from the 2022 census, starting at 10 points in each area.';
+var SCOPE = '<b>Rough estimate.</b> Line widths show cycle commuters only. The total also adds other cycling and people on foot, scaled from counts.';
 
 if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');
 document.getElementById('title').textContent = TITLE;
@@ -88,14 +88,14 @@ function draw() {
   }).addTo(map);
   if (rampLayer) rampLayer.eachLayer(function (m) { m.bringToFront(); });
   var s = D.summary, n = full ? s.commuters_per_day : s.existing_using_path;
-  var a = D.all_purposes.filter(function (x) { return x.scenario === (full ? 'theoretical_full_takeup' : 'current_cyclists_only'); })[0];
+  var a = D.users.filter(function (x) { return x.scenario === (full ? 'theoretical_full_takeup' : 'current_cyclists_only'); })[0];
   var round = function (v) { return fmt(Math.round(v / 100) * 100); };
-  document.getElementById('big').textContent = '~' + round(a.all_path_users_per_day);
-  document.getElementById('bigl').textContent = 'trips a day on foot and by bike' + (full ? ' if every car commuter with a cyclable distance cycled' : ', with today\'s cyclists')
-    + ': about ' + round(a.cyclists_per_day_all_purposes) + ' by bike and ' + round(a.walkers_runners_per_day) + ' on foot';
+  document.getElementById('big').textContent = '~' + round(a.all_trips);
+  document.getElementById('bigl').textContent = 'trips a day on foot and by bike' + (full ? ' if every driver who could cycle to work did' : '')
+    + ': about ' + round(a.on_foot) + ' on foot and ' + round(a.cycle_trips) + ' by bike';
   document.getElementById('note').textContent = (full
-    ? 'Theoretical ceiling, built on ' + fmt(n) + ' commuters a day: current cyclists plus car commuters with a cyclable distance (under 5.2 km).'
-    : 'Built on ' + fmt(n) + ' existing cycle commuters a day whose safest route uses the path.') + ' Tap a line for its flow.';
+    ? 'Only drivers\' commutes under 5.2 km switch; other trips stay as today.'
+    : 'Built on ' + fmt(n) + ' cycle commuters whose safest route is the path.') + ' Tap a line for its flow.';
   document.getElementById('b1').className = full ? '' : 'on'; document.getElementById('b2').className = full ? 'on' : '';
 }
 function paint() {          // colours for light or dark
@@ -104,7 +104,7 @@ function paint() {          // colours for light or dark
   document.getElementById('k-path').style.borderColor = C().path;
   document.getElementById('k-ramp').style.background = C().path;
   document.getElementById('k-flow').style.borderColor = C().flow;
-  document.getElementById('k-flow-t').textContent = 'Routes ' + WHO + ' would take to reach it (width = ' + WHO + ' a day)';
+  document.getElementById('k-flow-t').textContent = 'Routes cycle commuters would take to reach it';
   // the path is one line: the old railway and the short new link at its western end are drawn the same
   if (pathLayer) pathLayer.setStyle({color: C().path});
   if (rampLayer) rampLayer.eachLayer(function (m) { m.setStyle({fillColor: C().path, color: '#fff'}); });
@@ -117,7 +117,7 @@ fetch('powderhall.json').then(function (r) { return r.json(); }).then(function (
   var flowsOnPath = {}; d.flows.features.forEach(function (f) { if (f.properties.type === 'ramp') flowsOnPath[f.properties.name] = f.properties; });
   rampLayer = L.layerGroup().addTo(map);
   d.ramps.forEach(function (r) {
-    var p = flowsOnPath[r.name], txt = '<b>Ramp from ' + r.name + '</b>' + (p ? '<br>up to ' + fmt(p.bike) + ' current cycle ' + WHO + ' a day<br>up to ' + fmt(p.bike + p.car_pool) + ' with full take-up' : '');
+    var p = flowsOnPath[r.name], txt = '<b>Entrance: ' + r.name + '</b>' + (p ? '<br>up to ' + fmt(p.bike) + ' cycle commuters a day today<br>up to ' + fmt(p.bike + p.car_pool) + ' if drivers switched' : '');
     L.circleMarker([r.lat, r.lon], {radius: 7, color: '#fff', weight: 2, fillColor: C().path, fillOpacity: 1}).bindPopup(txt).addTo(rampLayer);
   });
   var narrow = window.innerWidth < 560;
