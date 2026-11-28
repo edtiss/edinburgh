@@ -56,7 +56,7 @@ ggplot(filter(d, year > 2021), aes(date_2000, count, colour = factor(year))) +
 
 ## How many in a year
 
-Counter gaps mean the raw totals undercount. I filled the missing days by multiple imputation (the `mice` package, from day of year, day of week and year), so the totals below are estimates.
+Counter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the `mice` package, from day of year, day of week and year), so those totals are estimates. 2026 isn't finished, so its bar is the cyclists actually counted so far.
 
 ```{r annual}
 #| fig-height: 4.4
@@ -67,18 +67,22 @@ x <- tibble(date = seq(as.Date("2022-01-01"), as.Date("2025-12-31"), by = "day")
 im <- mice::complete(mice::mice(as.data.frame(select(x, count, doy, wd, mo, y)),
                                 method = "lasso.norm", seed = 42, printFlag = FALSE))$count
 annual <- x |> mutate(est = coalesce(count, im)) |> group_by(y) |>
-  summarise(total = sum(est), missing = sum(is.na(count)))
-ggplot(annual, aes(factor(y), total)) +
-  geom_col(fill = jco_names[["blue"]], width = 0.7) +
+  summarise(total = sum(est), missing = sum(is.na(count)), .groups = "drop") |> mutate(part = "Full year (estimated)")
+y26 <- d |> filter(year == 2026)
+annual <- bind_rows(annual, tibble(y = 2026, total = sum(y26$count), missing = NA_integer_,
+                                   part = paste0("2026 so far, to ", format(last, "%-d %b"))))
+ggplot(annual, aes(factor(y), total, fill = part)) +
+  geom_col(width = 0.7) +
   geom_text(aes(label = fmt(total)), vjust = -0.5, size = label_size(), family = ed_font) +
+  scale_fill_manual(values = setNames(c(jco_names[["blue"]], jco_names[["yellow"]]), unique(annual$part)), name = NULL) +
   scale_y_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.12))) +
-  labs(title = "Cycling on the lane has levelled\noff, near 580,000 a year",
-       subtitle = "Estimated cyclists a year, with missing days imputed",
+  labs(title = "2026 has already beaten\nevery full year",
+       subtitle = "Cyclists a year on the lane",
        caption = edtiss_caption("Cycling Scotland")) +
   theme_edtiss() + theme(axis.line.y = element_blank(), axis.ticks.y = element_blank(), axis.text.y = element_blank())
 ```
 
-2024 and 2025 are about the same: `r fmt(annual$total[annual$y == 2024])` and `r fmt(annual$total[annual$y == 2025])`. The big jump came earlier, as the infrastructure on Leith Walk went in. Counter gaps, in days: `r paste(annual$y, annual$missing, sep = " = ", collapse = ", ")`.
+2024 and 2025 were about the same: `r fmt(annual$total[annual$y == 2024])` and `r fmt(annual$total[annual$y == 2025])`. 2026 has `r fmt(sum(y26$count))` counted in `r nrow(y26)` days, with the year still to finish. Counter gaps, in days: `r paste(annual$y[!is.na(annual$missing)], annual$missing[!is.na(annual$missing)], sep = " = ", collapse = ", ")`.
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
