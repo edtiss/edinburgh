@@ -25,14 +25,14 @@
     "href": "projects/picardy/index.html#how-many-in-a-year",
     "title": "Leith Walk cycle lane counter",
     "section": "How many in a year",
-    "text": "How many in a year\nCounter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the mice package, from day of year, day of week and year), so those totals are estimates. 2026 isn’t finished, so its bar is the cyclists actually counted so far.\n\n\n\n\n\n\n\n\n\n2024 and 2025 were about the same: 579,051 and 577,448. 2026 has 642,608 counted in 315 days, with the year still to finish. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27.\n\n\n\n\n\n\nData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nOpen code and data: the tables behind this page and the script that pulls them are in the GitHub repository."
+    "text": "How many in a year\nCounter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the mice package, from day of year, day of week and year), so these totals are estimates.\n\n\n\n\n\n\n\n\n\n2024 and 2025 were about the same: 579,051 and 577,448. 2026 is not in this chart because the year isn’t finished; it’s in the daily chart above. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27.\n\n\n\n\n\n\nData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nOpen code and data: the tables behind this page and the script that pulls them are in the GitHub repository."
   },
   {
     "objectID": "projects/hangars/map.html",
     "href": "projects/hangars/map.html",
     "title": "Edinburgh cycle hangars: interactive map",
     "section": "",
-    "text": "AnalysisInteractive map\n\nRed is the queue, navy is spaces filled. Switch to Requests to see where people are asking for a hangar that doesn’t exist, or Growth to see where the queue grew. Tap a circle for its numbers, or read the analysis."
+    "text": "AnalysisInteractive map\n\nThe first view adds up everyone who wants a hangar space and hasn’t got one: the waiting lists plus the requests for new hangars. Hangars shows each hangar’s queue, and Requests shows where people are asking for one that doesn’t exist. Tap a circle for its numbers, or read the analysis."
   },
   {
     "objectID": "projects/hangars/index.html",
