@@ -60,7 +60,7 @@ write.csv(rp, file.path(out, "ramps.csv"), row.names = FALSE)
 # 4b. Everyone else (model step 04): all cycling and people on foot, from hand counts, today and
 #     if drivers switched; the busiest stretch;
 #     the counts behind them, and how many people live near each entry (model step 05)
-for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv", "path_busiest_stretch.csv", "path_sections.csv", "catchment_comparison.csv"))
+for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv", "path_busiest_stretch.csv", "path_sections.csv"))
   if (file.exists(file.path(src, f))) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)
 
 # 5. Thumbnail for the home page and the map call-out

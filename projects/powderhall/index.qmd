@@ -1,6 +1,6 @@
 ---
 title: "How many people would use the Powderhall path?"
-subtitle: "About 70,400 people live within a five-minute cycle of it. It could carry roughly 3,800 trips a day on foot and by bike."
+subtitle: "About 70,400 people live within a five-minute cycle of it. It could carry roughly 8,300 trips a day on foot and by bike."
 date: 2026-11-28
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
@@ -22,9 +22,7 @@ busy <- read_csv(file.path(dir, "path_busiest_stretch.csv"), show_col_types = FA
 near <- read_csv(file.path(dir, "entry_catchments.csv"), show_col_types = FALSE) |> filter(grepl("^Any", entry))
 commuters <- sm$existing_using_path[1]
 shore <- cc[grepl("Sandport", cc$site), ]
-catch <- read_csv(file.path(dir, "catchment_comparison.csv"), show_col_types = FALSE)
 sec  <- read_csv(file.path(dir, "path_sections.csv"), show_col_types = FALSE)
-catch_water <- max(catch$people_5min_walk[!grepl("Powderhall", catch[[1]], ignore.case = TRUE)])
 fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
 # What the estimate covers. When the model changes, update this page's title and subtitle
 # above, this text, and the matching lines at the top of maps/powderhall.html.
@@ -50,7 +48,7 @@ The Powderhall line is a disused railway running from Restalrig Road South, behi
 
 It starts with **commuters**, the one group the census lets me map. About `r fmt(commuters, 10)` people who already cycle to work would find the path their safest route, and about `r fmt(now$walk_commute_trips_per_weekday / 2, 10)` who walk to work would find it their shortest. Going there and back, that is `r fmt(now$cycle_commute_trips_per_weekday)` trips a weekday by bike and `r fmt(now$walk_commute_trips_per_weekday)` on foot.
 
-Commuters are only part of the story. Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by `r now$cycle_factor`, based on bike counts around Leith Walk. People out walking or running are estimated from a count on the Water of Leith path by the bridge at the Shore (Sandport Place): `r fmt(shore$pedestrians, 1)` people on foot over 12 hours on one weekday in October 2024. That is adjusted for how many people live within a five-minute walk: about `r fmt(near$people_5min_walk)` along Powderhall against `r fmt(catch_water)` along the same length of the Water of Leith.
+Commuters are only part of the story. Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by `r now$cycle_factor`, based on bike counts around Leith Walk. People walking and running are estimated from the Water of Leith path by the bridge at the Shore (Sandport Place), in an area about as densely built as Powderhall. On one weekday in October 2024 the council counted `r fmt(shore$pedestrians, 1)` people on foot and `r fmt(shore$cyclists, 1)` on bikes there: `r round(shore$ratio, 1)` on foot for every cyclist.
 
 That gives about `r fmt(now$cyclists_per_day)` trips a day by bike and `r fmt(now$on_foot_per_day)` on foot. If half the drivers with a short commute switched to walking or cycling, it would be about `r fmt(sw$all_path_users_per_day)` in all.
 
@@ -81,7 +79,7 @@ Cycle commuters would come from all over the east and north of the city, led by 
 
 ## How much to trust it
 
-Treat these figures as showing the rough size of the thing. They are trips anywhere along the 3.6 km path, so no single spot would see all of them. The busiest stretch, at about `r fmt(busy$cyclists + busy$on_foot)` a day, is about twice the `r fmt(shore$pedestrians + shore$cyclists, 1)` people counted over 12 hours at the bridge at the Shore, mostly because the model sends every cyclist down their single best route and favours the path. The walking figure rests on one day's count: scaling by walkers per cyclist instead would put about `r fmt(now$on_foot_ratio_method)` people on foot.
+Treat these figures as showing the rough size of the thing, and the upper end of it. They are trips anywhere along the 3.6 km path, so no single spot would see all of them. Even the busiest stretch, at about `r fmt(busy$cyclists + busy$on_foot)` a day, is around `r round((busy$cyclists + busy$on_foot) / (shore$pedestrians + shore$cyclists))` times the `r fmt(shore$pedestrians + shore$cyclists, 1)` people counted over 12 hours at the bridge at the Shore. That looks high, probably because the model sends every cyclist down their single best route and strongly favours the path. The walking figure also rests on that one day's count, and other Edinburgh paths have fewer walkers for each cyclist.
 
 ## How it's worked out
 
