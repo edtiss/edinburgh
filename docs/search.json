@@ -9,37 +9,23 @@
   {
     "objectID": "projects/picardy/index.html",
     "href": "projects/picardy/index.html",
-    "title": "Are Edinburgh’s cyclists afraid of the dark?",
+    "title": "Leith Walk cycle lane counter",
     "section": "",
     "text": "Also published\n\n\nRead the article on Medium\n\n\nJoin the discussion on Bluesky\nThe counter sits on the Leith Walk cycle lane outside the Omni Centre. Data runs from August 2021 to 23 November 2026. Some days are missing: the counter has gaps, and I’ve left them as gaps unless I say otherwise."
   },
   {
     "objectID": "projects/picardy/index.html#every-year-every-day",
     "href": "projects/picardy/index.html#every-year-every-day",
-    "title": "Are Edinburgh’s cyclists afraid of the dark?",
+    "title": "Leith Walk cycle lane counter",
     "section": "Every year, every day",
     "text": "Every year, every day\nEach dot is a day. Winter is slow, summer is busy, and 2026 is well ahead."
   },
   {
     "objectID": "projects/picardy/index.html#how-many-in-a-year",
     "href": "projects/picardy/index.html#how-many-in-a-year",
-    "title": "Are Edinburgh’s cyclists afraid of the dark?",
+    "title": "Leith Walk cycle lane counter",
     "section": "How many in a year",
-    "text": "How many in a year\nCounter gaps mean the raw totals undercount. I filled the missing days by multiple imputation (the mice package, from day of year, day of week and year), so the totals below are estimates.\n\n\n\n\n\n\n\n\n\n2024 and 2025 are about the same: 579,051 and 577,448. The big jump came earlier, as the infrastructure on Leith Walk went in. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27."
-  },
-  {
-    "objectID": "projects/picardy/index.html#daylight",
-    "href": "projects/picardy/index.html#daylight",
-    "title": "Are Edinburgh’s cyclists afraid of the dark?",
-    "section": "Daylight",
-    "text": "Daylight\nIn 2025, short days are quiet days. Each dot here is a day, coloured by season.\n\n\n\n\n\n\n\n\n\nCaveat. Daylight and temperature rise and fall together, so this chart can’t separate being afraid of the dark from not liking the cold."
-  },
-  {
-    "objectID": "projects/picardy/index.html#rain-and-wind",
-    "href": "projects/picardy/index.html#rain-and-wind",
-    "title": "Are Edinburgh’s cyclists afraid of the dark?",
-    "section": "Rain and wind",
-    "text": "Rain and wind\nTaking out the seasonal pattern and the weekend, what is left is how the weather nudged a weekday up or down.\n\n\n\n\n\n\n\n\n\nA rainy weekday costs about 61 cyclists, out of an average of 1,702. Each extra km/h of peak wind costs about 5.3. The rain effect is small and uncertain; the interval nearly touches zero.\n\n\n\n\n\n\nData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nDaily weather for 2025 (rain, wind, temperature): Open-Meteo archive\nOpen code and data: the tables behind this page and the script that pulls them are in the GitHub repository."
+    "text": "How many in a year\nCounter gaps mean the raw totals undercount. I filled the missing days by multiple imputation (the mice package, from day of year, day of week and year), so the totals below are estimates.\n\n\n\n\n\n\n\n\n\n2024 and 2025 are about the same: 579,051 and 577,448. The big jump came earlier, as the infrastructure on Leith Walk went in. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27.\n\n\n\n\n\n\nData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nOpen code and data: the tables behind this page and the script that pulls them are in the GitHub repository."
   },
   {
     "objectID": "projects/hangars/map.html",

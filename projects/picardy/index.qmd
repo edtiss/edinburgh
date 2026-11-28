@@ -1,24 +1,21 @@
 ---
-title: "Are Edinburgh's cyclists afraid of the dark?"
-subtitle: "Cyclists counted per day on the Leith Walk lane at the Omni Centre, since 2021."
+title: "Leith Walk cycle lane counter"
+subtitle: "How many cyclists use the Leith Walk lane at the Omni Centre, every day since 2021."
 date: 2026-11-28
 categories: [Cycling, Counts]
 image: thumbnail.png
-description: "Daily cycle counts at Picardy Place since 2021: records, annual totals, and what rain, wind and daylight do to them."
+description: "Daily cycle counts on Leith Walk at Picardy Place since 2021: records and annual totals."
 ---
 
 ```{r setup}
 #| include: false
 source("R/edtiss_style.R")
 source("R/site.R")
-source("R/daylight.R")
 library(tidyverse)
-library(mgcv)
 dir <- "projects/picardy/data"
 d <- read_csv(file.path(dir, "picardy_counts.csv"), show_col_types = FALSE) |>
   mutate(year = year(date), doy = yday(date), date_2000 = `year<-`(date, 2000),
          weekend = wday(date, week_start = 1) > 5)
-w <- read_csv(file.path(dir, "weather_2025.csv"), show_col_types = FALSE)
 fmt <- function(x) format(round(x), big.mark = ",")
 rec <- slice_max(d, count, n = 1)
 last <- max(d$date)
@@ -83,60 +80,8 @@ ggplot(annual, aes(factor(y), total)) +
 
 2024 and 2025 are about the same: `r fmt(annual$total[annual$y == 2024])` and `r fmt(annual$total[annual$y == 2025])`. The big jump came earlier, as the infrastructure on Leith Walk went in. Counter gaps, in days: `r paste(annual$y, annual$missing, sep = " = ", collapse = ", ")`.
 
-## Daylight
-
-In 2025, short days are quiet days. Each dot here is a day, coloured by season.
-
-```{r daylight}
-#| fig-height: 5
-d25 <- d |> filter(year == 2025) |> left_join(w, by = "date") |>
-  mutate(daylight = daylight_hours(date), season = case_when(
-    month(date) %in% c(12, 1, 2) ~ "Winter", month(date) %in% 3:5 ~ "Spring",
-    month(date) %in% 6:8 ~ "Summer", TRUE ~ "Autumn") |> factor(c("Spring", "Summer", "Autumn", "Winter")))
-ggplot(d25, aes(daylight, count, colour = season)) +
-  geom_point(alpha = 0.55, size = 1.8) +
-  geom_smooth(aes(group = 1), method = "lm", colour = "black", fill = "grey85", linewidth = 0.9) +
-  scale_colour_manual(values = jco[1:4], name = NULL) +
-  scale_y_continuous(labels = scales::comma) +
-  labs(x = "Hours of daylight", title = "More daylight, more cyclists",
-       subtitle = "Cyclists per day against hours between sunrise and sunset, 2025",
-       caption = edtiss_caption("Cycling Scotland; sunrise and sunset calculated for Edinburgh")) +
-  theme_edtiss()
-```
-
-Caveat. Daylight and temperature rise and fall together, so this chart can't separate being afraid of the dark from not liking the cold.
-
-## Rain and wind
-
-Taking out the seasonal pattern and the weekend, what is left is how the weather nudged a weekday up or down.
-
-```{r weather}
-#| fig-height: 4.2
-d25 <- d25 |> mutate(rain = precip_mm > 1, xmas = date >= as.Date("2025-12-23") | date <= as.Date("2025-01-03"))
-g <- gam(count ~ s(doy, bs = "cc", k = 20) + weekend, data = d25, method = "REML")
-d25$resid <- d25$count - fitted(g)
-wk <- d25 |> filter(!weekend)
-fit <- lm(resid ~ rain + wind_max + xmas, data = wk)
-ci <- confint(fit)
-tab <- tibble(term = c("Rain day (over 1 mm)", "Wind: each extra km/h"),
-              est = coef(fit)[c("rainTRUE", "wind_max")],
-              lo = ci[c("rainTRUE", "wind_max"), 1], hi = ci[c("rainTRUE", "wind_max"), 2])
-ggplot(tab, aes(est, term, xmin = lo, xmax = hi)) +
-  geom_vline(xintercept = 0, linetype = "dashed", colour = "grey60") +
-  geom_errorbar(width = 0.15, colour = jco_names[["blue"]], linewidth = 0.9, orientation = "y") +
-  geom_point(size = 3.5, colour = jco_names[["blue"]]) +
-  labs(x = "Change in cyclists per weekday", y = NULL,
-       title = "Rain and wind cost a few\ncyclists a day",
-       subtitle = "Weekdays in 2025, seasonal pattern removed.\nBars show 95% intervals",
-       caption = edtiss_caption("Cycling Scotland; Open-Meteo")) +
-  theme_edtiss()
-```
-
-A rainy weekday costs about `r fmt(abs(coef(fit)["rainTRUE"]))` cyclists, out of an average of `r fmt(mean(wk$count[!wk$xmas]))`. Each extra km/h of peak wind costs about `r round(abs(coef(fit)["wind_max"]), 1)`. The rain effect is small and uncertain; the interval nearly touches zero.
-
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), `r format(min(d$date), "%B %Y")` to `r format(last, "%B %Y")`
-- Daily weather for 2025 (rain, wind, temperature): Open-Meteo archive
 - Open code and data: the tables behind this page and the script that pulls them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/picardy).
 :::

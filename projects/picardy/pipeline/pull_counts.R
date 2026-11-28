@@ -1,5 +1,5 @@
 # Pull daily cycle counts for Picardy Place (Omni Centre cycle lane) from Cycling Scotland's open data
-# and write projects/picardy/data/picardy_counts.csv. Weather comes from Open-Meteo (see index.qmd).
+# and write projects/picardy/data/picardy_counts.csv.
 library(httr); library(jsonlite); library(dplyr); library(lubridate)
 url <- paste0("https://api.usmart.ai/org/d1b773fa-d2bd-4830-b399-ecfd18e832f3/5421f510-69b1-4deb-a319-135289598388/",
               "latest/urql?limit(10000,0)&sort(-startTime)&eq(location,Edinburgh%2C%20Picardy%20Place)")
