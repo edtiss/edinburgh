@@ -70,12 +70,12 @@ print(table(ramps$highway))
 # 5. Map
 w <- leaflet(options = leafletOptions(preferCanvas = TRUE)) |>
   # Same keyless CARTO tiles your website's maps use, added by plain URL
-  addTiles(urlTemplate = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png",
-           attribution = "&copy; OpenStreetMap contributors &copy; CARTO",
-           options = tileOptions(subdomains = "abcd", maxZoom = 19), group = "Streets") |>
-  addTiles(urlTemplate = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png",
-           attribution = "&copy; OpenStreetMap contributors &copy; CARTO",
-           options = tileOptions(subdomains = "abcd", maxZoom = 19), group = "Light") |>
+  addTiles(urlTemplate = "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+           attribution = "&copy; OpenStreetMap contributors ",
+           options = tileOptions(subdomains = "abc", maxZoom = 19), group = "Streets") |>
+  addTiles(urlTemplate = "https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png",
+           attribution = "&copy; OpenStreetMap contributors ",
+           options = tileOptions(subdomains = "abc", maxZoom = 19), group = "Light") |>
   addLayersControl(baseGroups = c("Streets", "Light"), options = layersControlOptions(collapsed = FALSE)) |>
   addPolylines(data = paths, color = "#8a8a8a", weight = 2, label = ~paste(highway, name, osm_id)) |>
   addPolylines(data = corr[corr$part == "old railway", ], color = "#CD534C", weight = 5, label = "old railway") |>

@@ -38,8 +38,8 @@
   const OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
   const CARTO = OSM + ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
   const BASEMAPS = {
-    light:   { name: "Light",   dark: false, bg: "#e9e7e1", url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", sub: "abcd", attr: CARTO },
-    streets: { name: "Streets", dark: false, bg: "#e9e7e1", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", sub: "abcd", attr: CARTO },
+    light:   { name: "Light",   dark: false, bg: "#e9e7e1", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", sub: "abc", opacity: 0.45, attr: OSM },
+    streets: { name: "Streets", dark: false, bg: "#e9e7e1", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", sub: "abc", attr: OSM },
     cycling: { name: "Cycling", dark: false, bg: "#f1efe9", url: "https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png", sub: "abc", opacity: 0.6,
                attr: '<a href="https://www.cyclosm.org">CyclOSM</a> | ' + OSM },
     dark:    { name: "Dark",    dark: true,  bg: "#14171c", url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", sub: "abcd", attr: CARTO },

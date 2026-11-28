@@ -36,8 +36,8 @@ project_tabs("powderhall", "analysis")
 :::
 
 ::: findings
-<div class="blue"><b>`r fmt(now)`</b><span>existing cycle commuters a day would choose the path as their best route</span></div>
-<div class="yellow"><b>`r fmt(full)`</b><span>commuters a day if every car commuter with a cyclable distance cycled</span></div>
+<div class="blue"><b>`r fmt(now, 100)`</b><span>existing cycle commuters a day would choose the path as their best route</span></div>
+<div class="yellow"><b>`r fmt(full, 100)`</b><span>commuters a day if every car commuter with a cyclable distance cycled</span></div>
 <div><b>`r round(100 * now / sm$existing_cycle_commuters_in_area[1])`%</b><span>of cycle commuters near the path would use it</span></div>
 :::
 
@@ -59,11 +59,11 @@ d <- tibble(
 tot <- d |> group_by(scenario) |> summarise(n = sum(n))
 ggplot(d, aes(n, scenario, fill = who)) +
   geom_col(width = 0.6) +
-  geom_text(data = tot, aes(n, scenario, label = fmt(n), fill = NULL), hjust = -0.2, size = label_size(), family = ed_font) +
+  geom_text(data = tot, aes(n, scenario, label = fmt(n, 100), fill = NULL), hjust = -0.2, size = label_size(), family = ed_font) +
   scale_fill_manual(values = c("Already cycle" = jco_names[["blue"]], "Would switch from the car" = jco_names[["yellow"]]),
                     breaks = c("Already cycle", "Would switch from the car")) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
-  labs(title = "Between 700 and 1,800 commuters\na day on the path",
+  labs(fill = NULL, title = "Between 700 and 1,800 commuters\na day on the path",
        subtitle = "Commuters a day using the Powderhall path, 2024",
        caption = edtiss_caption("2022 census, OpenStreetMap")) +
   theme_edtiss() +
@@ -87,7 +87,7 @@ ggplot(o, aes(n, name, fill = who)) +
   scale_fill_manual(values = c("Already cycle" = jco_names[["blue"]], "Would switch from the car" = jco_names[["yellow"]]),
                     breaks = c("Already cycle", "Would switch from the car")) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.05))) +
-  labs(title = "Most users would come from\nten nearby neighbourhoods",
+  labs(fill = NULL, title = "Most users would come from\nten nearby neighbourhoods",
        subtitle = "Commuters a day who would use the path, by home area (full take-up)",
        caption = edtiss_caption("2022 census, OpenStreetMap")) +
   theme_edtiss() + theme(axis.title = element_blank(), axis.line.y = element_blank(), axis.ticks.y = element_blank())
