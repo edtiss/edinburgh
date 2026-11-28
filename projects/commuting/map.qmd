@@ -1,0 +1,26 @@
+---
+title: "Commuting into Edinburgh: interactive map"
+description: "Pick any area to see where people commute to and from in Edinburgh, and how they travel."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edmap.R")
+source("R/site.R")
+```
+
+```{r tabs}
+#| echo: false
+#| output: asis
+project_tabs("commuting", "map")
+```
+
+Pick an area, on the map or by name, to see where its **workers** live or where its **residents** work, and how they get there. It covers commutes to a workplace in Edinburgh, from the 2022 census adjusted to 2024. Read the [analysis](index.html) for who could switch from the car.
+
+```{r map-embed}
+#| echo: false
+edmap_embed("commuting", height = 820)
+```

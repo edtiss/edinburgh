@@ -42,7 +42,11 @@ website:
           - text: "Interactive map"
             href: projects/junction-costs/map.qmd
       - text: "Commuting"
-        href: projects/commuting/index.qmd
+        menu:
+          - text: "Analysis"
+            href: projects/commuting/index.qmd
+          - text: "Interactive map"
+            href: projects/commuting/map.qmd
       - href: about.qmd
         text: About
     right:

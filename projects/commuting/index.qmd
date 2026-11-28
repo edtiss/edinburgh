@@ -12,6 +12,12 @@ description: "Census 2022 car commuting into Edinburgh: who drives, who could sw
 source("R/site.R")
 ```
 
+```{r tabs}
+#| echo: false
+#| output: asis
+project_tabs("commuting", "analysis")
+```
+
 ```{r elsewhere}
 #| output: asis
 elsewhere(medium = "https://medium.com/@edward.tissiman/its-not-only-the-lothians-to-blame-for-edinburgh-s-congestion-cc3005071246")
