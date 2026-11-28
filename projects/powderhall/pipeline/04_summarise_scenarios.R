@@ -20,6 +20,16 @@ pool_total  <- sum(pool$car)
 pool_on     <- sum(pool$car[pool$uses_path])
 
 cal <- read.csv(file.path(d, "calibration_model.csv"))
+# Redo the counter check here without re-routing, if 03 saved the link flows. Change the point or radius to test it.
+counter_lonlat <- c(-3.1846, 55.9577); counter_radius_m <- 90
+bf <- file.path(d, "base_flow_links.csv")
+if (file.exists(bf)) {
+  b <- read.csv(bf)
+  dm <- sqrt(((b$lon - counter_lonlat[1]) * 62900)^2 + ((b$lat - counter_lonlat[2]) * 111320)^2)   # metres, near Edinburgh
+  near <- b[dm <= counter_radius_m, ]
+  cat("Links near the counter, busiest first:\n"); print(head(near[order(-near$flow), c("name", "flow")], 6))
+  cal$busiest_link_commuters <- max(near$flow); cal$modelled_counter_reading <- 2 * max(near$flow)
+}
 factor <- if (is.na(counter_daily)) NA_real_ else counter_daily / cal$modelled_counter_reading
 cat(sprintf("Census model puts %.0f commuters on the busiest link at the Leith Walk counter (a counter would read about %.0f a weekday).\n",
             cal$busiest_link_commuters, cal$modelled_counter_reading))
