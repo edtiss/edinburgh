@@ -1,9 +1,11 @@
 {
-  "hash": "cca83a24246d8bf3afbc53345075d93f",
+  "hash": "bd6d501704d997d2c849c1a1119bf77e",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: \"Powderhall path: interactive map\"\ndescription: \"The proposed Powderhall path, its ramps, and the routes people would take to reach it.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n<nav class=\"project-tabs\" aria-label=\"Project pages\"><a class=\"\" href=\"index.html\">Analysis</a><a class=\"active\" href=\"map.html\">Interactive map</a></nav>\n\nThe red line is the old railway; the dashed yellow line is the extension to the Chancelot and Warriston junction; red dots are ramps. Blue lines are the routes people would take to reach the path, drawn wider where more commuters a day would use them. Use the switch to compare people who cycle now with a theoretical full take-up. Read the [analysis](index.html) for how it works.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\ntitle: \"Powderhall path commuters: interactive map\"\ndescription: \"The proposed Powderhall path, its ramps, and the routes commuters would take to reach it.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n<nav class=\"project-tabs\" aria-label=\"Project pages\"><a class=\"\" href=\"index.html\">Analysis</a><a class=\"active\" href=\"map.html\">Interactive map</a></nav>\n\nThe red line is the proposed path and the red dots are its ramps. Blue lines are the routes commuters would take to reach the path, drawn wider where more commuters a day would use them. The model counts **commuters only** (journeys to work in the 2022 census), not shopping, school or leisure trips. Use the switch to compare people who cycle now with a theoretical full take-up. Read the [analysis](index.html) for how it works.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

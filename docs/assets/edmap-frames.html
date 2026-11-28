@@ -12,13 +12,17 @@
       if (e.data.edmapReady) send(f);
     });
   });
-  // follow the reader's system light/dark setting unless they've chosen with the site's switch
-  window.addEventListener("load", function () {
-    try {
-      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (dark && !localStorage.getItem("quarto-color-scheme") && window.quartoToggleColorScheme) window.quartoToggleColorScheme();
-    } catch (e) {}
-  });
+  // Quarto itself follows the reader's system light/dark setting (respect-user-color-scheme
+  // in _quarto.yml); the maps follow the page's class below. (An older workaround here
+  // toggled the page again on load, which flipped dark-mode readers back to light.)
+  // One-off clean-up for readers whose browser saved that wrong choice: forget it once, so
+  // from their next page on the site follows their system setting again.
+  try {
+    if (!localStorage.getItem("edtiss-scheme-reset-2026-11")) {
+      localStorage.removeItem("quarto-color-scheme");
+      localStorage.setItem("edtiss-scheme-reset-2026-11", "1");
+    }
+  } catch (e) {}
   new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
     .observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();
