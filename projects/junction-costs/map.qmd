@@ -75,7 +75,7 @@ edmap_bubbles_write(
                list(label = "Whole city", bbox = "all")),
   landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
   rank = list(title = "Costliest junctions"),
-  note = "The map shows the 698 junctions in the analysis's junction table (1,043 of the 1,248 junction collisions). Circle area shows the value of the collisions there (DfT values, 2024 prices). Fatal and serious collisions share one value, their Edinburgh average, because whether a serious crash proves fatal is largely chance. The data shows who was hurt and which vehicles were involved, not who was at fault. It only covers collisions reported to the police. Numbers at a single junction are small, so small differences in rank mean little.",
+  note = "The junctions view shows 1,043 of the 1,248 junction collisions: those within 20 m of a mapped junction, at 698 junctions. The other 205 were recorded by the police as at a junction but are further than that from one, so they appear in the streets view. Each collision is counted once, however many people were hurt. Circle area shows the value of the collisions there (DfT values, 2024 prices). Fatal and serious collisions share one value, their Edinburgh average, because whether a serious crash proves fatal is largely chance. The data shows who was hurt and which vehicles were involved, not who was at fault. It only covers collisions reported to the police. Numbers at a single junction are small, so small differences in rank mean little.",
   source = "DfT STATS19 police-reported road casualties (OGL v3.0), 2021 to 2025; DfT RAS4001 prevention values"
 )
 ```

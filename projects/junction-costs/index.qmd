@@ -71,7 +71,7 @@ The junctions that go on to have serious crashes are the ones that already have 
 
 ## How it's worked out
 
-Every collision gets the DfT's value for its severity, in 2024 prices for every year. Fatal and serious collisions share one value, their average weighted by how often each happened in Edinburgh (£0.41m). Whether a serious crash proves fatal is largely chance, and a single death at £2.7m would otherwise swamp a junction's total. The headline ranking covers 2021 to 2025; the charts on who does the hurting go back to 2010.
+Every collision gets the DfT's value for its severity, in 2024 prices for every year. Fatal and serious collisions share one value, their average weighted by how often each happened in Edinburgh (£0.41m). Whether a serious crash proves fatal is largely chance, and a single death at £2.7m would otherwise swamp a junction's total. A collision is counted once, however many people were hurt in it. For the junction ranking it is matched to a mapped junction within 20 metres, which covers 1,043 of the 1,248; the rest are in the citywide total but not pinned to a named junction. The headline ranking covers 2021 to 2025; the charts on who does the hurting go back to 2010.
 
 ## Caveats
 
