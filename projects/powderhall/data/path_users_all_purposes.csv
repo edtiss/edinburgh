@@ -1,3 +1,3 @@
-"scenario","switched_car_trips_per_weekday","cycle_commute_trips_per_weekday","cyclists_per_day","cyclists_low","cyclists_high","walk_commute_trips_per_weekday","on_foot_per_day","on_foot_low","on_foot_high","cycle_factor","walkers_per_cyclist","all_path_users_per_day"
-"today",0,1450.89942,1886.169246,1776.50252942129,2236.87488850905,707.91128,6446.47975853289,2192.55206768528,6446.47975853289,1.3,3.41776315789474,8332.64900453289
-"drivers_switch",2227.05754,1450.89942,3476.92463171429,3367.25791513558,3827.63027422334,707.91128,6446.47975853289,2192.55206768528,6446.47975853289,1.3,3.41776315789474,9923.40439024718
+"scenario","switched_car_trips_to_cycling_per_weekday","switched_car_trips_to_walking_per_weekday","cycle_commute_trips_per_weekday","cyclists_per_day","cyclists_low","cyclists_high","walk_commute_trips_per_weekday","on_foot_per_day","on_foot_low","on_foot_high","cycle_factor","walkers_per_cyclist","all_path_users_per_day"
+"today",0,0,1450.89942,1886.169246,1776.50252942129,2236.87488850905,685.57864,6446.47975853289,2192.55206768528,6446.47975853289,1.3,3.41776315789474,8332.64900453289
+"drivers_switch",2021.09066,161.29904,1450.89942,3329.80543171429,3220.13871513558,3680.51107422334,685.57864,6561.69335853289,2307.76566768528,6561.69335853289,1.3,3.41776315789474,9891.49879024718

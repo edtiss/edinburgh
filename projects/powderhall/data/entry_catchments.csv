@@ -1,7 +1,7 @@
 "entry","highway","lon","lat","people_5min_walk","people_5min_cycle","people_5min_walk_nearest_entry","people_5min_cycle_nearest_entry"
 "Chancelot Path","cycleway",-3.19284301599401,55.9703367016332,304,13992,93,2876
 "Water of Leith Walkway","cycleway",-3.19003163265811,55.968593300207,0,10398,0,709
-"Easter Road","tertiary",-3.17117967492111,55.9614168249597,4017,31697,4017,13892
+"Easter Road","tertiary",-3.17117967492111,55.9614168249597,4017,31697,3577,12679
 "Marionville Road","tertiary",-3.15852906900493,55.9579979219206,1884,22188,1792,4397
 "Broughton Road","secondary",-3.18810005579639,55.9670506593246,1175,23478,1175,9893
 "Warriston Path","cycleway",-3.19262551028766,55.9703322296316,598,13948,505,5815
@@ -11,4 +11,5 @@
 "Lochend Butterfly Way","residential",-3.16472,55.95974,1942,23949,1572,4531
 "Lochend Park (via Lochend Park View)","service",-3.16238,55.9593,1013,19854,193,341
 "Meadowbank Sports Centre","service",-3.15511,55.95648,393,11264,63,1767
+"Crawford Bridge (Albion Road)","path",-3.16855,55.96069,837,26847,440,1213
 "Any entry (each person counted once)",NA,NA,NA,17231,70429,17231,70429

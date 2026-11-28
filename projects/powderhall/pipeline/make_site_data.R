@@ -48,8 +48,8 @@ write.csv(origins, file.path(out, "origins.csv"), row.names = FALSE)
 
 # 4. Map layers: path, ramps and the flow on approach roads (small links dropped)
 fl <- st_read(file.path(src, "path_flows.geojson"), quiet = TRUE)
-fl <- fl[fl$type != "road" | fl$bike >= 10 | fl$car_pool >= 20 | fl$walk >= 10, ]
-fl$bike <- round(fl$bike); fl$car_pool <- round(fl$car_pool); fl$walk <- round(fl$walk)
+fl <- fl[fl$type != "road" | fl$bike >= 10 | fl$car_pool >= 20 | fl$walk >= 10 | fl$car_walk >= 10, ]
+fl$bike <- round(fl$bike); fl$car_pool <- round(fl$car_pool); fl$walk <- round(fl$walk); fl$car_walk <- round(fl$car_walk)
 unlink(file.path(out, "flows.geojson"))
 st_write(fl, file.path(out, "flows.geojson"), quiet = TRUE, layer_options = "COORDINATE_PRECISION=5")
 file.copy(file.path(src, "corridor_clean.geojson"), file.path(out, "corridor.geojson"), overwrite = TRUE)
