@@ -19,11 +19,11 @@ cfg <- list(
   ramp_kph    = 10,     # ramps down to the path
   ramp_snap_m = 80,     # a ramp must be within this of an existing road/path to connect to it
   cycle_max_km = 5.2,   # "cyclable" commute: straight line up to this (your handover)
-  cyclist_max_km = 10,  # existing cyclists are routed up to this straight-line distance
+  cyclist_max_km = 15,  # existing cyclists are routed up to this straight-line distance
   # Counter used to calibrate: Cycling Scotland's Leith Walk lane at the Omni Centre (the "Picardy Place" counter
   # on your site). Model links within calib_radius_m of this point on these roads are compared with it.
   calib_lonlat = c(-3.1846, 55.9577), calib_radius_m = 90, calib_roads = c("Leith Walk", "Picardy Place", "Leith Street"),
-  near_km     = 6,      # only pairs with an end within this of the path are routed
+  near_km     = 12,     # only pairs with an end within this of the path are routed
   uptake      = c(current_cyclists_only = 0, theoretical_full_takeup = 1)  # share of cyclable car commuters who switch
 )                                                                           # (full take-up = every one of them cycles)
 if (exists("PH_CFG")) cfg <- modifyList(cfg, PH_CFG)
@@ -34,14 +34,17 @@ dir.create(cache_dir, showWarnings = FALSE, recursive = TRUE)
 # effective speed: busy roads get a low number because they are stressful, not because they are slow.
 # The "time" columns below are therefore safety-weighted minutes, not real journey times.
 kph_tab <- c(cycleway = 18, path = 12, footway = 8, pedestrian = 8, track = 12, residential = 15,
-             living_street = 15, service = 14, unclassified = 15, tertiary = 14, secondary = 11,
-             primary = 9, trunk = 7)
+             living_street = 15, service = 14, unclassified = 15, tertiary = 14, secondary = 12,
+             primary = 11, trunk = 8)
+# A road with a cycle track or lane beside it (OSM cycleway=track/lane/separate...) is much safer than the
+# same road without one. Leith Walk, Picardy Place and Leith Street have them now.
+lane_kph  <- c(track = 17, separate = 17, lane = 13, shared_lane = 11, share_busway = 12, opposite_track = 17, opposite_lane = 13)
 
 # ---- 2. Road and path network -----------------------------------------------------------
 osm_tag <- function(x, k) str_match(x, paste0('"', k, '"=>"([^"]*)"'))[, 2]
 
 read_network <- function() {
-  f <- file.path(cache_dir, "network_lines.rds")
+  f <- file.path(cache_dir, "network_lines_v2.rds")
   if (file.exists(f)) return(readRDS(f))
   box <- st_as_text(st_as_sfc(st_bbox(cfg$box, crs = st_crs(4326))))
   hw  <- paste0("'", names(kph_tab), "'", collapse = ",")
@@ -56,16 +59,25 @@ read_network <- function() {
       add_osm_feature("highway", names(kph_tab))
     o <- osmdata_sf(q)$osm_lines
     x <- data.frame(osm_id = o$osm_id, name = o$name, highway = o$highway,
-                    other_tags = ifelse(!is.na(o$bicycle), paste0('"bicycle"=>"', o$bicycle, '"'), NA_character_),
+                    other_tags = paste0(ifelse(!is.na(o$bicycle), paste0('"bicycle"=>"', o$bicycle, '",'), ""),
+                                        ifelse("cycleway" %in% names(o) & !is.na(o[["cycleway"]]), paste0('"cycleway"=>"', o[["cycleway"]], '",'), ""),
+                                        ifelse("cycleway.left" %in% names(o) & !is.na(o[["cycleway.left"]]), paste0('"cycleway:left"=>"', o[["cycleway.left"]], '",'), ""),
+                                        ifelse("cycleway.right" %in% names(o) & !is.na(o[["cycleway.right"]]), paste0('"cycleway:right"=>"', o[["cycleway.right"]], '",'), "")),
                     geometry = st_geometry(o)) |> st_as_sf()
   }
   x$bicycle <- osm_tag(x$other_tags, "bicycle")
+  # cycle provision beside the road, from any of the OSM cycleway keys
+  cw <- do.call(cbind, lapply(c("cycleway", "cycleway:left", "cycleway:right", "cycleway:both"), \(k) osm_tag(x$other_tags, k)))
+  x$lane <- apply(cw, 1, \(r) { v <- r[!is.na(r) & r %in% names(lane_kph)]; if (length(v)) v[which.max(lane_kph[v])] else NA_character_ })
   x <- x[is.na(x$bicycle) | x$bicycle != "no", ]
   x <- st_cast(st_transform(x, 27700), "LINESTRING", warn = FALSE)
   # footways that allow bikes ride faster than ones that don't
   x$kph <- unname(kph_tab[x$highway])
   x$kph[x$highway == "footway" & x$bicycle %in% c("yes", "designated")] <- 14
   x$kph[x$highway == "path"    & x$bicycle %in% c("yes", "designated")] <- 15
+  has <- !is.na(x$lane) & x$highway %in% c("trunk", "primary", "secondary", "tertiary", "unclassified", "residential")
+  x$kph[has] <- pmax(x$kph[has], lane_kph[x$lane[has]])
+  message(sum(has), " road ways have a cycle track or lane tagged")
   x <- x[, c("osm_id", "name", "highway", "kph")]
   saveRDS(x, f); x
 }

@@ -3,7 +3,7 @@
 suppressPackageStartupMessages({library(dplyr); library(tibble)})
 d <- "E:/emtis/Documents/R code/powderhall/data"
 if (exists("PH_DIR")) d <- PH_DIR
-cycle_max_km <- 5.2; cyclist_max_km <- 10
+cycle_max_km <- 5.2; cyclist_max_km <- 15
 # Average weekday cyclists a day on the Leith Walk lane counter at the Omni Centre (Cycling Scotland data,
 # the same counter as the Picardy Place page on your site). Mean of the 262 weekdays of 2024, the year the
 # model's flows are uplifted to. Other years' weekday means: 2022 = 882, 2023 = 1,239, 2025 = 1,675.
