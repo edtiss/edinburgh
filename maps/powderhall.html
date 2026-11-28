@@ -57,7 +57,7 @@ function draw() {
     : 'existing cycle commuters a day would choose the path as their safest route (about ' + fmt(Math.round(2 * n / 10) * 10) + ' trips a day)';
   document.getElementById('note').textContent = full
     ? 'Theoretical ceiling: ' + fmt(s.existing_using_path) + ' current cyclists plus ' + fmt(s.car_commuters_using_path) + ' car commuters with a cyclable distance (under 5.2 km) whose safest route uses the path.'
-    : 'Out of ' + fmt(s.existing_cycle_commuters_in_area) + ' cycle commuters whose trips pass within 6 km of the path. Tap a line for its flow.';
+    : 'Out of ' + fmt(s.existing_cycle_commuters_in_area) + ' cycle commuters whose trips pass within 12 km of the path. Tap a line for its flow.';
   document.getElementById('b1').className = full ? '' : 'on'; document.getElementById('b2').className = full ? 'on' : '';
 }
 fetch('powderhall.json').then(function (r) { return r.json(); }).then(function (d) {
