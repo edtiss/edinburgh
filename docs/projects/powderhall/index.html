@@ -9,7 +9,7 @@
 <meta name="dcterms.date" content="2026-11-28">
 <meta name="description" content="A route-choice model of the proposed Powderhall active travel path: who would use it, where they come from, and how much detour they would accept.">
 
-<title>How many people would use the Powderhall path? – Edinburgh Analysis</title>
+<title>How many people would use the Powderhall path? – Edinburgh Data Insights</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5d22daa0c866f74d2dcebde2330cce2f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8bdf55c4e38859f025d9ad6fd6fabcd4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-5d22daa0c866f74d2dcebde2330cce2f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-838bf62d136db221f5f76c29c4439c1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-23b3cdcffba7ce7ebde7704d7f56dda1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-838bf62d136db221f5f76c29c4439c1f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
@@ -86,13 +86,13 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
-<meta property="og:title" content="How many people would use the Powderhall path? – Edinburgh Analysis">
+<meta property="og:title" content="How many people would use the Powderhall path? – Edinburgh Data Insights">
 <meta property="og:description" content="A route-choice model of the proposed Powderhall active travel path: who would use it, where they come from, and how much detour they would accept.">
 <meta property="og:image" content="https://edtiss.github.io/edinburgh-analysis/projects/powderhall/thumbnail.png">
-<meta property="og:site_name" content="Edinburgh Analysis">
+<meta property="og:site_name" content="Edinburgh Data Insights">
 <meta property="og:image:height" content="510">
 <meta property="og:image:width" content="900">
-<meta name="twitter:title" content="How many people would use the Powderhall path? – Edinburgh Analysis">
+<meta name="twitter:title" content="How many people would use the Powderhall path? – Edinburgh Data Insights">
 <meta name="twitter:description" content="A route-choice model of the proposed Powderhall active travel path: who would use it, where they come from, and how much detour they would accept.">
 <meta name="twitter:image" content="https://edtiss.github.io/edinburgh-analysis/projects/powderhall/thumbnail.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -286,7 +286,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Edinburgh Analysis</span>
+    <span class="navbar-title">Edinburgh Data Insights</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -309,6 +309,10 @@ ul.task-list li input[type="checkbox"] {
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/picardy/index.html"> 
+<span class="menu-text">Leith Walk cycle lane counter</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-powderhall-path" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Powderhall path</span>
@@ -330,6 +334,11 @@ ul.task-list li input[type="checkbox"] {
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://bsky.app/profile/edtiss.bsky.social"> <i class="bi bi-bluesky" role="img" aria-label="@edtiss on Bluesky">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/edtiss/edinburgh-analysis"> <i class="bi bi-github" role="img" aria-label="Code on GitHub">
 </i> 
@@ -423,11 +432,18 @@ ul.task-list li input[type="checkbox"] {
 <section id="the-two-numbers" class="level2">
 <h2 class="anchored" data-anchor-id="the-two-numbers">The two numbers</h2>
 <p>The lower figure is the number of people who already cycle to work and whose safest route would use the path. The upper figure adds every car commuter with a cyclable distance, a trip under 5.2 km, whose safest cycle route would use the path, as if all of them switched. That is a ceiling, not a forecast. Real take-up will sit between the two.</p>
-<div class="cell">
-<div class="cell-output-display">
+<div class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]">
+<div class="cell-output-display light-content">
 <div>
 <figure class="figure">
 <p><a href="index_files/figure-html/scenarios-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="index_files/figure-html/scenarios-1.png" class="img-fluid figure-img" width="1398"></a></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display dark-content">
+<div>
+<figure class="figure">
+<p><a href="index_files/figure-html/scenarios-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html/scenarios-2.png" class="img-fluid figure-img" width="1398"></a></p>
 </figure>
 </div>
 </div>
@@ -437,11 +453,18 @@ ul.task-list li input[type="checkbox"] {
 <section id="where-they-live" class="level2">
 <h2 class="anchored" data-anchor-id="where-they-live">Where they live</h2>
 <p>The path is in the middle of Leith, Easter Road and Meadowbank, and that is where its users live.</p>
-<div class="cell">
-<div class="cell-output-display">
+<div class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]">
+<div class="cell-output-display light-content">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/origins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="index_files/figure-html/origins-1.png" class="img-fluid figure-img" width="1398"></a></p>
+<p><a href="index_files/figure-html/origins-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="index_files/figure-html/origins-1.png" class="img-fluid figure-img" width="1398"></a></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display dark-content">
+<div>
+<figure class="figure">
+<p><a href="index_files/figure-html/origins-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="index_files/figure-html/origins-2.png" class="img-fluid figure-img" width="1398"></a></p>
 </figure>
 </div>
 </div>
@@ -450,11 +473,18 @@ ul.task-list li input[type="checkbox"] {
 <section id="a-safer-route-not-a-big-detour" class="level2">
 <h2 class="anchored" data-anchor-id="a-safer-route-not-a-big-detour">A safer route, not a big detour</h2>
 <p>The path only draws people who are already going that way. Nine in ten of the existing cyclists who would use it would add no more than 10% to their journey: people choose it for safety, not speed.</p>
-<div class="cell">
-<div class="cell-output-display">
+<div class="cell" data-renderings="[&quot;light&quot;,&quot;dark&quot;]">
+<div class="cell-output-display light-content">
 <div>
 <figure class="figure">
-<p><a href="index_files/figure-html/detour-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="index_files/figure-html/detour-1.png" class="img-fluid figure-img" width="1398"></a></p>
+<p><a href="index_files/figure-html/detour-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="index_files/figure-html/detour-1.png" class="img-fluid figure-img" width="1398"></a></p>
+</figure>
+</div>
+</div>
+<div class="cell-output-display dark-content">
+<div>
+<figure class="figure">
+<p><a href="index_files/figure-html/detour-2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="index_files/figure-html/detour-2.png" class="img-fluid figure-img" width="1398"></a></p>
 </figure>
 </div>
 </div>
