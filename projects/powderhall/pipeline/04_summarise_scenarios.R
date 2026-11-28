@@ -4,8 +4,10 @@ suppressPackageStartupMessages({library(dplyr); library(tibble)})
 d <- "E:/emtis/Documents/R code/powderhall/data"
 if (exists("PH_DIR")) d <- PH_DIR
 cycle_max_km <- 5.2; cyclist_max_km <- 10
-# Average weekday cyclists a day on the Leith Street counter (both directions). Put the number here:
-counter_daily <- NA
+# Average weekday cyclists a day on the Leith Walk lane counter at the Omni Centre (Cycling Scotland data,
+# the same counter as the Picardy Place page on your site). Mean of the 262 weekdays of 2024, the year the
+# model's flows are uplifted to. Other years' weekday means: 2022 = 882, 2023 = 1,239, 2025 = 1,675.
+counter_daily <- 1663
 uptake <- c(current_cyclists_only = 0, theoretical_full_takeup = 1)
 
 od   <- read.csv(file.path(d, "od_results.csv"))
@@ -19,7 +21,7 @@ pool_on     <- sum(pool$car[pool$uses_path])
 
 cal <- read.csv(file.path(d, "calibration_model.csv"))
 factor <- if (is.na(counter_daily)) NA_real_ else counter_daily / cal$modelled_counter_reading
-cat(sprintf("Census model puts %.0f commuters on the busiest Leith Street link (a counter would read about %.0f a weekday).\n",
+cat(sprintf("Census model puts %.0f commuters on the busiest link at the Leith Walk counter (a counter would read about %.0f a weekday).\n",
             cal$busiest_link_commuters, cal$modelled_counter_reading))
 cat(if (is.na(factor)) "No counter figure set yet, so no uplift is applied.\n" else sprintf("Counter average %.0f, so uplift factor = %.2f\n", counter_daily, factor))
 out <- tibble(scenario = names(uptake), uptake = uptake) |>

@@ -20,7 +20,9 @@ cfg <- list(
   ramp_snap_m = 80,     # a ramp must be within this of an existing road/path to connect to it
   cycle_max_km = 5.2,   # "cyclable" commute: straight line up to this (your handover)
   cyclist_max_km = 10,  # existing cyclists are routed up to this straight-line distance
-  calib_name  = "Leith Street",  # road used to calibrate against the cycle counter (see section 6)
+  # Counter used to calibrate: Cycling Scotland's Leith Walk lane at the Omni Centre (the "Picardy Place" counter
+  # on your site). Model links within calib_radius_m of this point on these roads are compared with it.
+  calib_lonlat = c(-3.1846, 55.9577), calib_radius_m = 90, calib_roads = c("Leith Walk", "Picardy Place", "Leith Street"),
   near_km     = 6,      # only pairs with an end within this of the path are routed
   uptake      = c(current_cyclists_only = 0, theoretical_full_takeup = 1)  # share of cyclable car commuters who switch
 )                                                                           # (full take-up = every one of them cycles)
@@ -209,11 +211,14 @@ close(pb)
 od <- bind_cols(od, bind_rows(res)) |>
   mutate(saved_min = time_base - time_with, detour_pct = 100 * (len_with / len_base - 1))
 
-# ---- 5b. Counter check: how many cyclists does the census model put on Leith Street? -------
+# ---- 5b. Counter check: how many cyclists does the census model put at the Leith Walk counter? ----
 # Edges are two-way, so this is commuters a day in both directions combined. A weekday counter sees each of
-# them twice (there and back), so the modelled counter reading is 2 x the busiest Leith Street link.
-cal_edges <- which(E(g0)$ename %in% cfg$calib_name)
-cal <- tibble(road = cfg$calib_name, links = length(cal_edges),
+# them twice (there and back), so the modelled counter reading is 2 x the busiest link at the counter.
+ep0  <- ends(g0, E(g0), names = TRUE)
+mid  <- (node_xy(ep0[, 1]) + node_xy(ep0[, 2])) / 2
+cxy0 <- st_coordinates(st_transform(st_sfc(st_point(cfg$calib_lonlat), crs = 4326), 27700))[1, 1:2]
+cal_edges <- which(E(g0)$ename %in% cfg$calib_roads & sqrt((mid[, 1] - cxy0[1])^2 + (mid[, 2] - cxy0[2])^2) <= cfg$calib_radius_m)
+cal <- tibble(counter = "Leith Walk at Picardy Place", links = length(cal_edges),
               busiest_link_commuters = if (length(cal_edges)) max(base_flow[cal_edges]) else NA_real_,
               modelled_counter_reading = 2 * busiest_link_commuters)
 print(cal)
