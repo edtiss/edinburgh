@@ -30,8 +30,8 @@ The first view shows **total demand** at each hangar: everyone who has a space p
 ```{r map}
 #| output: false
 # JCO colours (R/edtiss_style.R). Dark mode swaps in lighter JCO shades where the light-mode
-# one is too dark on the dark map (edmap_layer's *_dark): dark red -> red. Navy stays navy.
-cols <- list(demand = "#A73030", demand_dk = "#CD534C", filled = "#003C67", filled_dk = "#003C67",
+# one would vanish on the dark map (edmap_layer's *_dark): navy -> light blue, dark red -> red.
+cols <- list(demand = "#A73030", demand_dk = "#CD534C", filled = "#003C67", filled_dk = "#7AA6DC",
              edge = "#ffffff", edge_dk = "#1b1d20",
              req = "#EFC000", reqline = "#8F7700")
 m_per <- 50 / 12          # metres of circle radius per person
