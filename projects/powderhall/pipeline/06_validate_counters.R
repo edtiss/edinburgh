@@ -28,6 +28,8 @@ obs <- daily |> group_by(counter, kind) |>
   summarise(weekdays = n(), counted = mean(count), first = min(date), last = max(date), .groups = "drop")
 loc <- site |> group_by(counter) |> summarise(lon = mean(lon), lat = mean(lat), .groups = "drop")
 obs <- left_join(obs, loc, by = "counter")
+# Leith Walk: use the same point as the calibration in 03 (the lane, not the feed's junction coordinates)
+obs$lon[obs$kind == "calibration"] <- -3.1846; obs$lat[obs$kind == "calibration"] <- 55.9577
 
 fl <- read_csv(flow_file, show_col_types = FALSE)
 flp <- st_coordinates(st_transform(st_as_sf(fl, coords = c("lon", "lat"), crs = 4326), 27700))
