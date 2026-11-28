@@ -4,7 +4,7 @@
     "href": "projects/powderhall/map.html",
     "title": "Powderhall path: interactive map",
     "section": "",
-    "text": "AnalysisInteractive map\n\nThe red line is the proposed path and the red dots are its ramps. Blue lines are the routes cycle commuters would take to reach the path. Both the path and the routes are drawn wider where more commuters a day would use them. The panel gives a rough estimate of everyone using it, on foot and by bike, scaled up from the commuter model with hand counts. Use the switch to compare today’s cyclists with a theoretical full take-up. Read the analysis for how it works."
+    "text": "AnalysisInteractive map\n\nThe red line is the proposed path and the red dots are its entrances. Both the path and the blue routes to it are drawn wider where more cycle commuters a day would use them. The panel gives a rough estimate of everyone, on foot and by bike. Switch to see what changes if every driver who could cycle to work did. Read the analysis for how it works."
   },
   {
     "objectID": "projects/picardy/index.html",
@@ -32,49 +32,49 @@
     "href": "projects/junction-costs/index.html",
     "title": "Edinburgh’s costliest junctions",
     "section": "",
-    "text": "AnalysisInteractive map\nSince 2021, 1,248 police-reported collisions at Edinburgh’s junctions were worth £198.2m. That is the Department for Transport’s own value of preventing them: medical care, lost output, and the human cost of a death or a life-changing injury, in 2024 prices.\nTen junctions account for £13.8m of it, from 55 collisions, 32 of which killed or seriously injured someone. 78% of the value at those ten falls on people walking and cycling."
+    "text": "AnalysisInteractive map\nSince 2021, 1,248 police-reported collisions at Edinburgh’s junctions were worth £198.2m. That is the Department for Transport’s own value of preventing them: medical care, lost output, and the human cost of a death or a life-changing injury, in 2024 prices."
   },
   {
     "objectID": "projects/junction-costs/index.html#the-costliest-junctions",
     "href": "projects/junction-costs/index.html#the-costliest-junctions",
     "title": "Edinburgh’s costliest junctions",
     "section": "The costliest junctions",
-    "text": "The costliest junctions\nThe top of the list is Dalmeny Street, Easter Road and St Clair Street: £1.8m, from nine collisions. Four killed or seriously injured someone, and in 78% of them the person hurt was on a bike. South Bridge and Chambers Street is close behind, and turning vehicles were involved in seven of its eight collisions.\n\nThese are totals, not rates. A busy junction sees more crashes partly because more people go through it, and I haven’t divided by traffic: the point is where the harm happens, and it hurts just as much at a busy junction. Each junction also has only a handful of collisions, so the order below the top two means little. Treat it as a list of places that need looking at, not a league table."
+    "text": "The costliest junctions\nThe top of the list is Dalmeny Street, Easter Road and St Clair Street: £1.8m, from nine collisions. South Bridge and Chambers Street is close behind. Ten junctions account for £13.8m, and most of that falls on people walking and cycling.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nThese are totals, not rates: harm at a busy junction is still harm. Each junction has only a handful of collisions, so small differences in rank mean little. Treat it as a list of places that need looking at, not a league table."
   },
   {
     "objectID": "projects/junction-costs/index.html#who-does-the-hurting",
     "href": "projects/junction-costs/index.html#who-does-the-hurting",
     "title": "Edinburgh’s costliest junctions",
     "section": "Who does the hurting",
-    "text": "Who does the hurting\nTurn the question round and ask who was on the other side. Since 2010, injuries in collisions with a car driver cost £1.2bn, two-thirds of the cost of every injury in Edinburgh. Injuries in collisions with a cyclist cost £22m: 1%."
+    "text": "Who does the hurting\nAsk who was on the other side of every injury since 2010. By cost, it is drivers v cyclists: 83% v 1%."
   },
   {
-    "objectID": "projects/junction-costs/index.html#cyclists-on-pavements-arent-the-problem",
-    "href": "projects/junction-costs/index.html#cyclists-on-pavements-arent-the-problem",
+    "objectID": "projects/junction-costs/index.html#on-the-pavement-drivers-v-cyclists",
+    "href": "projects/junction-costs/index.html#on-the-pavement-drivers-v-cyclists",
     "title": "Edinburgh’s costliest junctions",
-    "section": "Cyclists on pavements aren’t the problem",
-    "text": "Cyclists on pavements aren’t the problem\nPeople on foot are hurt by drivers, wherever they are. On the pavement, 58 pedestrians were hit by drivers between 2021 and 2025, and 4 by cyclists. Of those killed or seriously injured on the pavement, 21 were hit by drivers and 2 by cyclists. Drivers hit 95% of the pedestrians hurt across every kind of place.\n\nThe longer record says the same. Since 2010, 306 people were hit on the pavement by a driver and 12 by a cyclist. At crossings it was 538 and 28."
+    "section": "On the pavement: drivers v cyclists",
+    "text": "On the pavement: drivers v cyclists\nPeople on foot are hurt by drivers, wherever they are. On the pavement, between 2021 and 2025, it was 58 v 4. At crossings it was 113 v 1. The longer record says the same: on the pavement since 2010, 306 v 12."
   },
   {
     "objectID": "projects/junction-costs/index.html#minor-crashes-come-first",
     "href": "projects/junction-costs/index.html#minor-crashes-come-first",
     "title": "Edinburgh’s costliest junctions",
     "section": "Minor crashes come first",
-    "text": "Minor crashes come first\nThe junctions that go on to have serious crashes are the ones that already have minor ones. Junctions with eight or more minor-injury crashes between 2010 and 2017 averaged 1.4 deadly or serious crashes over the next eight years. Junctions with one averaged 0.1. The warning is in the data before anyone is killed."
+    "text": "Minor crashes come first\nThe junctions that go on to have serious crashes are the ones that already have minor ones. Junctions with eight or more minor-injury crashes between 2010 and 2017 went on to average 1.4 deadly or serious crashes. Junctions with one averaged 0.1. The warning is in the data before anyone is killed."
   },
   {
     "objectID": "projects/junction-costs/index.html#how-its-worked-out",
     "href": "projects/junction-costs/index.html#how-its-worked-out",
     "title": "Edinburgh’s costliest junctions",
     "section": "How it’s worked out",
-    "text": "How it’s worked out\nEvery collision gets the DfT’s value for its severity, in 2024 prices for every year. Fatal and serious collisions share one value, their average weighted by how often each happened in Edinburgh (£0.41m). Whether a serious crash proves fatal is largely chance, and a single death at £2.7m would otherwise swamp a junction’s total. A collision is counted once, however many people were hurt in it. For the junction ranking it is matched to a mapped junction within 20 metres, which covers 1,043 of the 1,248; the rest are in the citywide total but not pinned to a named junction. The headline ranking covers 2021 to 2025; the charts on who does the hurting go back to 2010."
+    "text": "How it’s worked out\nEvery collision gets the DfT’s value for its severity, in 2024 prices. Fatal and serious collisions share one value, their Edinburgh average (£0.41m), because whether a serious crash proves fatal is largely chance. A collision is counted once, however many people were hurt. For the junction ranking it is matched to a mapped junction within 20 metres, which covers 1,043 of the 1,248; the rest are in the citywide total but not pinned to a named junction. Drivers means cars, vans, lorries, buses and motorbikes."
   },
   {
     "objectID": "projects/junction-costs/index.html#caveats",
     "href": "projects/junction-costs/index.html#caveats",
     "title": "Edinburgh’s costliest junctions",
     "section": "Caveats",
-    "text": "Caveats\nThis shows which vehicles were involved and what they were doing, not who was at fault. STATS19 only covers collisions reported to the police, and many cycling injuries never are. Numbers at single junctions are small: the top ten had between 4 and 9 collisions each.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRoad casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2010 to 2025\nCollision values: Department for Transport, RAS4001 average value of prevention, 2024 prices\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page are in the GitHub repository."
+    "text": "Caveats\nThis shows who was involved, not who was at fault. STATS19 only covers collisions reported to the police, and many cycling injuries never are. Numbers at single junctions are small.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRoad casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2010 to 2025\nCollision values: Department for Transport, RAS4001 average value of prevention, 2024 prices\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page are in the GitHub repository."
   },
   {
     "objectID": "projects/hangars/index.html",
@@ -107,16 +107,16 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Edinburgh Data Insights",
+    "title": "Edinburgh Data Arsenal",
     "section": "",
-    "text": "Maps and charts about how Edinburgh works: cycling, buses, roads, housing and commuting, built from public data.\nEvery finding comes with the data and the R code behind it, so anyone can check it. Pick a project from the menu above, or read more about the site."
+    "text": "Campaigning to change a street, a junction or a policy in Edinburgh? Take the numbers, maps and charts here and use them. They cover roads, walking, cycling, housing and commuting, all built from public data.\nEvery finding comes with the data and the R code behind it, so it stands up when someone challenges it. Pick a project from the menu above, or read more about the site."
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh and dig through its open data: buses, cycling, roads, housing, commuting.\nThe idea is simple. Find where a small change would make the city work better. Show the evidence plainly. Let anyone check it."
+    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh and dig through its open data: buses, cycling, roads, housing, commuting.\nThe Edinburgh Data Arsenal exists to give people the data to support campaigns across Edinburgh. Find where a change would make the city work better. Show the evidence plainly. Let anyone check it, and use it."
   },
   {
     "objectID": "about.html#how-its-made",
@@ -130,56 +130,21 @@
     "href": "about.html#reuse",
     "title": "About",
     "section": "Reuse",
-    "text": "Reuse\nText and charts are CC BY 4.0: reuse them with credit to @edtiss. Code is MIT. Each dataset keeps its own licence, given on its page.\nSpotted a mistake or have an idea? Open an issue."
+    "text": "Reuse\nText and charts are CC BY 4.0: put them in your campaign, with credit to @edtiss. Code is MIT. Each dataset keeps its own licence, given on its page.\nSpotted a mistake or have an idea? Open an issue."
   },
   {
     "objectID": "projects/commuting/index.html",
     "href": "projects/commuting/index.html",
     "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
     "section": "",
-    "text": "Also published\n\n\nRead the article on Medium\nOver in Glasgow, a debate has kicked off because people are starting to recognise the volume of city-centre traffic generated by neighbouring councils, even while those councils do not pay for the infrastructure that supports their residents’ commutes.\nYou could make the same assumption about Edinburgh; we’re all aware of the explosion of low density, car-dependent housing in Midlothian and other council areas, and the grinding congestion in the city centre and on arterial roads into the city. It’s their fault, right?\nThat assumption is only true to an extent. An analysis of commuting routes and numbers, drawn from the 2022 census and adjusted for the return to the office since then, finds something striking: 86% of the 12,200 car commutes into Edinburgh city centre can already be made by walking, cycling or public transport, and two in five of those drivers live inside the bypass.\nSo it’s not only Midlothian council to blame for when your bus is stuck in traffic."
+    "text": "Also published\n\n\nRead the article on Medium\nOver in Glasgow, a debate has kicked off because people are starting to recognise the volume of city-centre traffic generated by neighbouring councils, even while those councils do not pay for the infrastructure that supports their residents’ commutes.\nYou could make the same assumption about Edinburgh; we’re all aware of the explosion of low density, car-dependent housing in Midlothian and other council areas, and the grinding congestion in the city centre and on arterial roads into the city. It’s their fault, right?\nThat assumption is only true to an extent. A rudimentary analysis of commuting routes and numbers, drawn from the 2022 census and adjusted for changes in WFH trends since then, finds something striking: around 86% of the 12,000 car commutes into Edinburgh city centre can already be made by walking, cycling or public transport, and about two in five of those car commutes are made by people who live within the bypass loop.\nSo it’s not only Midlothian council to blame for when your bus is stuck in traffic.\nGiven so much of this traffic is generated by people with a ready alternative, and live within the council boundary, I think it would be justifiable to pair a stick with the existing carrots. A limited congestion zone, stretching from Stockbridge to the Meadows, from Haymarket to Leith Walk, could significantly reduce city centre congestion.\nAnd that’s only 12,000 of the some 87,000 car commutes into Edinburgh. Of the 41,000 avoidable ones, about 60% could be made by bus, 10% by train, 60% by bicycle, and 20% by foot. Yes, there are about 7,500 car commutes which could be easily walked.\nThe same data suggests that reducing car mileage in Edinburgh by 30%, as the council purports to do, is near impossible. About 45,000 car commutes are currently unavoidable, by my reckoning, and they tend to be the long ones using the Bypass, Queensferry Road, the A1, the A702. Even with theoretical new tram lines, train stations, and P&Rs, I simply cannot find a way to displace most of these commutes."
   },
   {
-    "objectID": "projects/commuting/index.html#how-people-get-to-work-and-how-they-could",
-    "href": "projects/commuting/index.html#how-people-get-to-work-and-how-they-could",
+    "objectID": "projects/commuting/index.html#notes",
+    "href": "projects/commuting/index.html#notes",
     "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
-    "section": "How people get to work, and how they could",
-    "text": "How people get to work, and how they could\nInside the bypass, most people already walk, cycle or take the bus. The car commuters who could switch are mostly here too: two-thirds of the avoidable car commutes start inside the bypass. From the Lothians, Fife and beyond, the car still dominates, and much of it has no alternative.\n\nOf the avoidable car commutes from inside the bypass, 74% could be cycled, 68% made by public transport and 25% walked. About 7,500 car commutes into Edinburgh could easily be walked."
-  },
-  {
-    "objectID": "projects/commuting/index.html#a-congestion-zone",
-    "href": "projects/commuting/index.html#a-congestion-zone",
-    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
-    "section": "A congestion zone",
-    "text": "A congestion zone\nGiven so much of this traffic is generated by people with a ready alternative, and live within the council boundary, I think it would be justifiable to pair a stick with the existing carrots. A limited congestion zone, stretching from Stockbridge to the Meadows, from Haymarket to Leith Walk, could significantly reduce city centre congestion.\n12,200 drivers commute to workplaces inside that zone, and 86% of them could switch. 54% come from other councils, 39% from inside the bypass and 6% from the rest of Edinburgh. Most of the drivers from other councils, about three in four, could take a bus or a train."
-  },
-  {
-    "objectID": "projects/commuting/index.html#which-roads-the-traffic-is-on",
-    "href": "projects/commuting/index.html#which-roads-the-traffic-is-on",
-    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
-    "section": "Which roads the traffic is on",
-    "text": "Which roads the traffic is on\nThe further out, the less of the traffic can switch. Into the city centre, 86% of commuter car traffic is avoidable. On the City Bypass it is 11%. Across all of Edinburgh’s main roads it is 26%: lower than the share of drivers, because long trips make up most of the miles."
-  },
-  {
-    "objectID": "projects/commuting/index.html#the-rest-is-harder",
-    "href": "projects/commuting/index.html#the-rest-is-harder",
-    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
-    "section": "The rest is harder",
-    "text": "The rest is harder\nAnd that’s only 12,200 of the some 86,800 car commutes into Edinburgh. About 45,000 are unavoidable by my reckoning, 80% of them from other councils, and they tend to be the long ones using the Bypass, Queensferry Road, the A1, the A702.\nThe same data suggests that reducing car mileage in Edinburgh by 30%, as the council purports to do, is near impossible. Add existing park and ride, cycle and train, and five new park and ride sites, and about 22,000 car commutes still remain. Even with theoretical new tram lines, train stations, and P&Rs, I simply cannot find a way to displace most of these commutes."
-  },
-  {
-    "objectID": "projects/commuting/index.html#how-its-worked-out",
-    "href": "projects/commuting/index.html#how-its-worked-out",
-    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
-    "section": "How it’s worked out",
-    "text": "How it’s worked out\nThe flows are the 2022 census journeys to work between small areas, brought up to 2024 for the return to the office by home council. People with no fixed workplace and people working from home are left out.\nA car commute counts as avoidable if it could be walked (2.2 km or less), cycled (5.2 km or less, the distance within which 70% of people who already walk or cycle to work travel), or if at least one in four motorised trips between the same two areas already go by public transport. Distances are straight lines between the centres of the areas. Road traffic is each commute routed along the main roads and measured in car-kilometres."
-  },
-  {
-    "objectID": "projects/commuting/index.html#caveats",
-    "href": "projects/commuting/index.html#caveats",
-    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
-    "section": "Caveats",
-    "text": "Caveats\nStraight-line distances understate real journeys, and area centres hide where people actually live and work. The census was taken while home working was still high; the 2024 uplift is an estimate. Avoidable means an alternative exists, not that everyone would take it.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland, origin-destination flows between intermediate zones\nReturn to office and travel: Transport Scotland\nRoads: OS Open Roads; boundaries from the Scottish Government (OGL)\nOpen code and data: the tables behind this page are in the GitHub repository."
+    "section": "Notes",
+    "text": "Notes\nThis data comes from the 2022 census: where people live, where they work, and how they get there. It covers everyone commuting into Edinburgh. I scaled it to 2024 using Transport Scotland’s return-to-office figures for each council.\nA car commute counts as avoidable if it’s within walking distance (70th percentile of current walked commutes), within cycling distance (again, 70th percentile), or on a route where at least one in four people already use public transport.\nEach car commute is routed along the quickest main-road route between home and work, using OpenStreetMap routing. The congestion zone covers the central areas where most car commuters could switch, with its edge drawn along main roads.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland; return to office: Transport Scotland\nRoads: OpenStreetMap and OS Open Roads; boundaries from the Scottish Government (OGL)\nOpen code: the script that draws these charts is in the GitHub repository."
   },
   {
     "objectID": "projects/hangars/map.html",
@@ -200,55 +165,34 @@
     "href": "projects/powderhall/index.html",
     "title": "How many people would use the Powderhall path?",
     "section": "",
-    "text": "AnalysisInteractive map\nThe Powderhall line is a disused railway that runs from Marionville Road, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark’s Park. The council wants to turn it into a walking and cycling path, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. This page gives one, from the census, a model of the routes cyclists choose, and counts of people on similar streets and paths."
+    "text": "AnalysisInteractive map\nThe Powderhall line is a disused railway running from Restalrig Road South, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark’s Park. The council wants to turn it into a path for walking and cycling, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. Here is one."
   },
   {
-    "objectID": "projects/powderhall/index.html#commuters-the-two-numbers",
-    "href": "projects/powderhall/index.html#commuters-the-two-numbers",
+    "objectID": "projects/powderhall/index.html#where-the-number-comes-from",
+    "href": "projects/powderhall/index.html#where-the-number-comes-from",
     "title": "How many people would use the Powderhall path?",
-    "section": "Commuters: the two numbers",
-    "text": "Commuters: the two numbers\nThe lower figure is the number of people who already cycle to work and whose safest route would use the path. The upper figure adds every car commuter with a cyclable distance, a trip under 5.2 km, whose safest cycle route would use the path, as if all of them switched. That is a ceiling, not a forecast. Real take-up will sit between the two.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEach commuter makes a trip there and back, so the daily commuter trips on the path are about double: roughly 1,400 for current cyclists and 3,650 at full take-up."
+    "section": "Where the number comes from",
+    "text": "Where the number comes from\nIt starts with cycle commuters, the one group the census lets me map. About 740 people who already cycle to work would find the path their safest route: 1,500 trips a day, there and back.\nOther cycling, such as shopping, school and leisure, is added by scaling that up by 1.3, based on bike counts on Leith Walk. People walking and running are added using the Water of Leith path by the bridge at the Shore (Sandport Place), in an area about as densely built as Powderhall. On one weekday in October 2024 the council counted 1,039 people on foot and 304 on bikes there: 3.4 on foot for every cyclist.\nThe last step is drivers. If everyone who drives to work, lives within cycling distance (under 5.2 km) and would find the path their safest route switched to a bike, that adds 2,300 trips a day. Nothing else changes."
   },
   {
-    "objectID": "projects/powderhall/index.html#everyone-else-walkers-runners-and-other-cycling",
-    "href": "projects/powderhall/index.html#everyone-else-walkers-runners-and-other-cycling",
+    "objectID": "projects/powderhall/index.html#hardly-out-of-the-way",
+    "href": "projects/powderhall/index.html#hardly-out-of-the-way",
     "title": "How many people would use the Powderhall path?",
-    "section": "Everyone else: walkers, runners and other cycling",
-    "text": "Everyone else: walkers, runners and other cycling\nCommuters are a small share of the people on a path like this. To add everyone else I used hand counts, not a model. The Department for Transport counted 1,336 cyclists a day on Leith Walk in 2024, where the model puts 986 commuter trips: all cycling is about 1.36 times the commute. On the Water of Leith path at Sandport Place, an area as densely built as Powderhall, the council counted 3.4 people on foot for every cyclist.\nPut together, that is about 1,900 cycle trips and 6,500 trips on foot a day with today’s cyclists: about 8,400 in all. Other paths have fewer walkers per cyclist, so the true figure could be as low as about 4,100. At full take-up it would be about 21,700, if walking grew in step with cycling."
+    "section": "Hardly out of the way",
+    "text": "Hardly out of the way\nFor cycle commuters, using the path means little or no detour. More than nine in ten of those who would use it would ride less than a tenth further than their quickest route: at most 300 metres extra on a 3 km journey.\nCommuters would come from all over the east and north of the city, led by Broughton, Meadowbank and Abbeyhill, Restalrig and Leith."
   },
   {
-    "objectID": "projects/powderhall/index.html#where-the-commuters-live",
-    "href": "projects/powderhall/index.html#where-the-commuters-live",
+    "objectID": "projects/powderhall/index.html#how-much-to-trust-it",
+    "href": "projects/powderhall/index.html#how-much-to-trust-it",
     "title": "How many people would use the Powderhall path?",
-    "section": "Where the commuters live",
-    "text": "Where the commuters live\nCommuters would come from a wide spread of neighbourhoods, many of them east of the centre. The ten biggest, led by Duddingston, Leith, Broughton and Easter Road, make up 46% of them at full take-up."
+    "section": "How much to trust it",
+    "text": "How much to trust it\nTreat these figures as showing the rough size of the thing. They are trips anywhere along the 3.6 km path, so no single spot would see all of them: the busiest stretch carries about six in ten of the cycle commuters. Even allowing for that, it is far busier than the bridge at the Shore, where 1,343 people were counted over 12 hours. The walking figure rests on that one day’s count, and other Edinburgh paths have fewer walkers for each cyclist. Walkers are not routed by the model."
   },
   {
-    "objectID": "projects/powderhall/index.html#a-safer-route-not-a-big-detour",
-    "href": "projects/powderhall/index.html#a-safer-route-not-a-big-detour",
+    "objectID": "projects/powderhall/index.html#how-its-worked-out",
+    "href": "projects/powderhall/index.html#how-its-worked-out",
     "title": "How many people would use the Powderhall path?",
-    "section": "A safer route, not a big detour",
-    "text": "A safer route, not a big detour\nThe path only draws people who are already going that way. Nine in ten of the existing cyclists who would use it would add no more than 10% to their journey: people choose it for safety, not speed."
-  },
-  {
-    "objectID": "projects/powderhall/index.html#how-the-model-works",
-    "href": "projects/powderhall/index.html#how-the-model-works",
-    "title": "How many people would use the Powderhall path?",
-    "section": "How the model works",
-    "text": "How the model works\nI took the 2022 census journey-to-work flows between intermediate zones, uplifted to 2024 by home council for the return to the office. I added the old line to the OpenStreetMap network as a path with the lowest cost of any route, against higher costs on roads that rise with traffic and road type, joined to the street network only at its two ends and at ramps from Leith Walk, Easter Road, Broughton Road, Marionville Road, Restalrig Road South, the Water of Leith Walkway and the Chancelot and Warriston paths. Roads with a cycle track or lane in OpenStreetMap, such as Leith Walk, are weighted as safe routes. The route is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, plus about 150 metres of new path to the junction of the Chancelot and Warriston paths.\nEach zone’s commuters start and end at 10 random street junctions inside it, weighted by street length, so trips spread over the zone instead of all leaving from its centre. Every pair of zones with an end within 12 km of the path was routed by bike twice, with and without the path, about 66,000 point pairs in all. Routes are chosen on a safety-weighted cost, so busy roads are costly and the path is cheap. A trip uses the path when the path is on its cheapest route. I counted existing cycle commuters for trips up to 15 km and car commuters for trips up to 5.2 km, the distance within which most Edinburgh commuters who cycle already do so."
-  },
-  {
-    "objectID": "projects/powderhall/index.html#checking-the-model-against-counts",
-    "href": "projects/powderhall/index.html#checking-the-model-against-counts",
-    "title": "How many people would use the Powderhall path?",
-    "section": "Checking the model against counts",
-    "text": "Checking the model against counts\nHand counts are the check, and the scale-up. On Leith Walk the model’s commuter trips are about three-quarters of the cyclists DfT counted, which is what you’d expect when the rest are shopping, school and leisure trips. On Lothian Road the factor is 1.54, which sets the high end of the cycling range. On Dalry Road the model finds far fewer than were counted (140 against 799): a commuter model misses a lot on some streets. Walkers per cyclist range from 1.2 to 3.4 on the four path counts; Sandport Place is the highest, chosen because it is most like Powderhall."
-  },
-  {
-    "objectID": "projects/powderhall/index.html#caveats",
-    "href": "projects/powderhall/index.html#caveats",
-    "title": "How many people would use the Powderhall path?",
-    "section": "Caveats",
-    "text": "Caveats\nThe weighting is an assumption: the path wins because it avoids busy roads, and a stronger preference for safe routes draws more people. Short trips within a single zone are not counted, which makes the totals conservative. Hills, junction delays and the quality of the ramps are not modelled. The figures for everyone, not just commuters, are rough: each street was counted on one day, and the walking ratio comes from another path. Full take-up is a theoretical ceiling, and assumes walking grows in step with cycling. The route is traced from the old railway in OpenStreetMap, not from a council design, so the real alignment may differ.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland, intermediate zone flows; boundaries from the Scottish Government (OGL)\nRoads and paths and the old railway line: © OpenStreetMap contributors (ODbL)\nCycle counts: Department for Transport road traffic statistics (Leith Walk 2024, Lothian Road and Dalry Road 2022); path counts: Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024) and NEAT Connections report (City of Edinburgh Council / Sustrans, 2021)\nStatus of the project: Edinburgh Liberal Democrats, September 2025; edi.bike, 20 April 2026; The Edinburgh Reporter, May 2024\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page and the scripts that build them are in the GitHub repository."
+    "section": "How it’s worked out",
+    "text": "How it’s worked out\nI took the 2022 census journeys to work between small areas, updated to 2024 for the return to the office. Each area’s commuters start and end at 10 random street points inside it. Every journey is routed by bike with and without the path, choosing the safest route, so busy roads count against a route and the path counts in its favour. A journey uses the path when the path is on that route. Cycle commutes up to 15 km are counted, and drivers’ commutes up to 5.2 km.\nThe path is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, with about 150 metres of new path to the Chancelot and Warriston paths. It can be joined at either end and at entrances along the way, including Leith Walk, Easter Road and Broughton Road. Hills, junction delays and the quality of the entrances are not modelled, and short journeys inside one area are not counted.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)\nRoads, paths and the old railway line: © OpenStreetMap contributors (ODbL)\nCounts: Department for Transport road traffic statistics (Leith Walk, 2024); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)\nStatus of the project: Edinburgh Liberal Democrats, September 2025; edi.bike, 20 April 2026; The Edinburgh Reporter, May 2024\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page and the scripts that build them are in the GitHub repository."
   }
 ]

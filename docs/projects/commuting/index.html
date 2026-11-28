@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-11-28">
-<meta name="description" content="Census 2022 car commuting into Edinburgh, brought up to 2024: who drives, who could switch, and which roads that traffic is on.">
+<meta name="description" content="Census 2022 car commuting into Edinburgh: who drives, who could switch, and which roads that traffic is on.">
 
-<title>It’s not only the Lothians to blame for Edinburgh’s congestion – Edinburgh Data Insights</title>
+<title>It’s not only the Lothians to blame for Edinburgh’s congestion – Edinburgh Data Arsenal</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -52,9 +52,6 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/bootstrap/bootstrap-ae93b08b260ff78adec658492284251c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-02c77af6cf717f3fcc339498a6d51f06.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../../site_libs/bootstrap/bootstrap-ae93b08b260ff78adec658492284251c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -85,14 +82,14 @@ ul.task-list li input[type="checkbox"] {
 <style>html{ scroll-behavior: smooth; }</style>
 
 
-<meta property="og:title" content="It’s not only the Lothians to blame for Edinburgh’s congestion – Edinburgh Data Insights">
-<meta property="og:description" content="Census 2022 car commuting into Edinburgh, brought up to 2024: who drives, who could switch, and which roads that traffic is on.">
+<meta property="og:title" content="It’s not only the Lothians to blame for Edinburgh’s congestion – Edinburgh Data Arsenal">
+<meta property="og:description" content="Census 2022 car commuting into Edinburgh: who drives, who could switch, and which roads that traffic is on.">
 <meta property="og:image" content="https://edtiss.github.io/edinburgh-analysis/projects/commuting/thumbnail.png">
-<meta property="og:site_name" content="Edinburgh Data Insights">
+<meta property="og:site_name" content="Edinburgh Data Arsenal">
 <meta property="og:image:height" content="506">
 <meta property="og:image:width" content="900">
-<meta name="twitter:title" content="It’s not only the Lothians to blame for Edinburgh’s congestion – Edinburgh Data Insights">
-<meta name="twitter:description" content="Census 2022 car commuting into Edinburgh, brought up to 2024: who drives, who could switch, and which roads that traffic is on.">
+<meta name="twitter:title" content="It’s not only the Lothians to blame for Edinburgh’s congestion – Edinburgh Data Arsenal">
+<meta name="twitter:description" content="Census 2022 car commuting into Edinburgh: who drives, who could switch, and which roads that traffic is on.">
 <meta name="twitter:image" content="https://edtiss.github.io/edinburgh-analysis/projects/commuting/thumbnail.png">
 <meta name="twitter:image-height" content="506">
 <meta name="twitter:image-width" content="900">
@@ -278,7 +275,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
-    <span class="navbar-title">Edinburgh Data Insights</span>
+    <span class="navbar-title">Edinburgh Data Arsenal</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -373,12 +370,7 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-people-get-to-work-and-how-they-could" id="toc-how-people-get-to-work-and-how-they-could" class="nav-link active" data-scroll-target="#how-people-get-to-work-and-how-they-could">How people get to work, and how they could</a></li>
-  <li><a href="#a-congestion-zone" id="toc-a-congestion-zone" class="nav-link" data-scroll-target="#a-congestion-zone">A congestion zone</a></li>
-  <li><a href="#which-roads-the-traffic-is-on" id="toc-which-roads-the-traffic-is-on" class="nav-link" data-scroll-target="#which-roads-the-traffic-is-on">Which roads the traffic is on</a></li>
-  <li><a href="#the-rest-is-harder" id="toc-the-rest-is-harder" class="nav-link" data-scroll-target="#the-rest-is-harder">The rest is harder</a></li>
-  <li><a href="#how-its-worked-out" id="toc-how-its-worked-out" class="nav-link" data-scroll-target="#how-its-worked-out">How it’s worked out</a></li>
-  <li><a href="#caveats" id="toc-caveats" class="nav-link" data-scroll-target="#caveats">Caveats</a></li>
+  <li><a href="#notes" id="toc-notes" class="nav-link active" data-scroll-target="#notes">Notes</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/edtiss/edinburgh-analysis/blob/main/projects/commuting/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/edtiss/edinburgh-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
@@ -389,7 +381,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">It’s not only the Lothians to blame for Edinburgh’s congestion</h1>
-<p class="subtitle lead">About 41,000 of the 86,800 car commutes into Edinburgh could already be made another way. Two-thirds of them start inside the bypass.</p>
+<p class="subtitle lead">Most car commutes into the city centre could already be made another way.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Commuting</div>
     <div class="quarto-category">Traffic</div>
@@ -399,7 +391,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Census 2022 car commuting into Edinburgh, brought up to 2024: who drives, who could switch, and which roads that traffic is on.
+    Census 2022 car commuting into Edinburgh: who drives, who could switch, and which roads that traffic is on.
   </div>
 </div>
 
@@ -430,55 +422,21 @@ ul.task-list li input[type="checkbox"] {
 </li>
 </ul>
 </aside>
-<div class="findings">
-<div class="red">
-<b>86,800</b><span>drivers commuting into Edinburgh in 2024</span>
-</div>
-<div>
-<b>41,000</b><span>of them could walk, cycle or take public transport instead</span>
-</div>
-<div class="yellow">
-<b>86%</b><span>of the 12,200 drivers into a city-centre congestion zone could switch</span>
-</div>
-</div>
 <p>Over in Glasgow, a debate has kicked off because people are starting to recognise the volume of city-centre traffic generated by neighbouring councils, even while those councils do not pay for the infrastructure that supports their residents’ commutes.</p>
 <p>You could make the same assumption about Edinburgh; we’re all aware of the explosion of low density, car-dependent housing in Midlothian and other council areas, and the grinding congestion in the city centre and on arterial roads into the city. It’s their fault, right?</p>
-<p>That assumption is only true to an extent. An analysis of commuting routes and numbers, drawn from the 2022 census and adjusted for the return to the office since then, finds something striking: 86% of the 12,200 car commutes into Edinburgh city centre can already be made by walking, cycling or public transport, and two in five of those drivers live inside the bypass.</p>
+<p>That assumption is only true to an extent. A rudimentary analysis of commuting routes and numbers, drawn from the 2022 census and adjusted for changes in WFH trends since then, finds something striking: around 86% of the 12,000 car commutes into Edinburgh city centre can already be made by walking, cycling or public transport, and about two in five of those car commutes are made by people who live within the bypass loop.</p>
+<p><img src="images/article_1_commuting_now_and_could_light.png" class="light-content img-fluid" alt="How people commute into Edinburgh by home area, now and if every avoidable car commute switched"> <img src="images/article_1_commuting_now_and_could_dark.png" class="dark-content img-fluid" alt="How people commute into Edinburgh by home area, now and if every avoidable car commute switched"></p>
 <p>So it’s not only Midlothian council to blame for when your bus is stuck in traffic.</p>
-<section id="how-people-get-to-work-and-how-they-could" class="level2">
-<h2 class="anchored" data-anchor-id="how-people-get-to-work-and-how-they-could">How people get to work, and how they could</h2>
-<p>Inside the bypass, most people already walk, cycle or take the bus. The car commuters who could switch are mostly here too: two-thirds of the avoidable car commutes start inside the bypass. From the Lothians, Fife and beyond, the car still dominates, and much of it has no alternative.</p>
-<p><a href="images/article_1_commuting_now_and_could.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/article_1_commuting_now_and_could.png" class="img-fluid" alt="Waffle charts of how people commute into Edinburgh by home area, now and if every avoidable car commute switched"></a></p>
-<p>Of the avoidable car commutes from inside the bypass, 74% could be cycled, 68% made by public transport and 25% walked. About 7,500 car commutes into Edinburgh could easily be walked.</p>
-<p><a href="images/extra_c_car_commuters_could_switch.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/extra_c_car_commuters_could_switch.png" class="img-fluid" alt="Squares of 500 car commuters by home area, split into could switch and no alternative"></a></p>
-</section>
-<section id="a-congestion-zone" class="level2">
-<h2 class="anchored" data-anchor-id="a-congestion-zone">A congestion zone</h2>
 <p>Given so much of this traffic is generated by people with a ready alternative, and live within the council boundary, I think it would be justifiable to pair a stick with the existing carrots. A limited congestion zone, stretching from Stockbridge to the Meadows, from Haymarket to Leith Walk, could significantly reduce city centre congestion.</p>
-<p>12,200 drivers commute to workplaces inside that zone, and 86% of them could switch. 54% come from other councils, 39% from inside the bypass and 6% from the rest of Edinburgh. Most of the drivers from other councils, about three in four, could take a bus or a train.</p>
-<p><a href="images/article_2_who_could_switch_map.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/article_2_who_could_switch_map.png" class="img-fluid" alt="Map of Edinburgh workplace areas as circles coloured by the share of car commuters who could switch, with the possible congestion zone outlined"></a></p>
-</section>
-<section id="which-roads-the-traffic-is-on" class="level2">
-<h2 class="anchored" data-anchor-id="which-roads-the-traffic-is-on">Which roads the traffic is on</h2>
-<p>The further out, the less of the traffic can switch. Into the city centre, 86% of commuter car traffic is avoidable. On the City Bypass it is 11%. Across all of Edinburgh’s main roads it is 26%: lower than the share of drivers, because long trips make up most of the miles.</p>
-<p><a href="images/article_3_avoidable_traffic_by_road.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/article_3_avoidable_traffic_by_road.png" class="img-fluid" alt="Bars of the share of car commuter traffic on each main road that could walk, cycle or take public transport, from 86% into the city centre to 11% on the City Bypass"></a></p>
-<p><a href="images/extra_b_who_drives_main_roads.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5"><img src="images/extra_b_who_drives_main_roads.png" class="img-fluid" alt="Share of each main road's commuter car traffic from outside Edinburgh"></a></p>
-</section>
-<section id="the-rest-is-harder" class="level2">
-<h2 class="anchored" data-anchor-id="the-rest-is-harder">The rest is harder</h2>
-<p>And that’s only 12,200 of the some 86,800 car commutes into Edinburgh. About 45,000 are unavoidable by my reckoning, 80% of them from other councils, and they tend to be the long ones using the Bypass, Queensferry Road, the A1, the A702.</p>
-<p>The same data suggests that reducing car mileage in Edinburgh by 30%, as the council purports to do, is near impossible. Add existing park and ride, cycle and train, and five new park and ride sites, and about 22,000 car commutes still remain. Even with theoretical new tram lines, train stations, and P&amp;Rs, I simply cannot find a way to displace most of these commutes.</p>
-<p><a href="images/extra_d_traffic_with_park_and_ride.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6"><img src="images/extra_d_traffic_with_park_and_ride.png" class="img-fluid" alt="Bars of car commuter traffic by road that could switch, adding existing park and ride, cycle and train, and five new park and ride sites"></a></p>
-<p><a href="images/extra_a_where_car_commuters_live.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7"><img src="images/extra_a_where_car_commuters_live.png" class="img-fluid" alt="Map of where Edinburgh's car commuters live"></a></p>
-</section>
-<section id="how-its-worked-out" class="level2">
-<h2 class="anchored" data-anchor-id="how-its-worked-out">How it’s worked out</h2>
-<p>The flows are the 2022 census journeys to work between small areas, brought up to 2024 for the return to the office by home council. People with no fixed workplace and people working from home are left out.</p>
-<p>A car commute counts as avoidable if it could be walked (2.2 km or less), cycled (5.2 km or less, the distance within which 70% of people who already walk or cycle to work travel), or if at least one in four motorised trips between the same two areas already go by public transport. Distances are straight lines between the centres of the areas. Road traffic is each commute routed along the main roads and measured in car-kilometres.</p>
-</section>
-<section id="caveats" class="level2">
-<h2 class="anchored" data-anchor-id="caveats">Caveats</h2>
-<p>Straight-line distances understate real journeys, and area centres hide where people actually live and work. The census was taken while home working was still high; the 2024 uplift is an estimate. Avoidable means an alternative exists, not that everyone would take it.</p>
+<p><img src="images/article_2_who_could_switch_map_light.png" class="light-content img-fluid" alt="Edinburgh workplace areas coloured by the share of car commuters who could switch, with the possible congestion zone"> <img src="images/article_2_who_could_switch_map_dark.png" class="dark-content img-fluid" alt="Edinburgh workplace areas coloured by the share of car commuters who could switch, with the possible congestion zone"></p>
+<p>And that’s only 12,000 of the some 87,000 car commutes into Edinburgh. Of the 41,000 avoidable ones, about 60% could be made by bus, 10% by train, 60% by bicycle, and 20% by foot. Yes, there are about 7,500 car commutes which could be easily walked.</p>
+<p>The same data suggests that reducing car mileage in Edinburgh by 30%, as the council purports to do, is near impossible. About 45,000 car commutes are currently unavoidable, by my reckoning, and they tend to be the long ones using the Bypass, Queensferry Road, the A1, the A702. Even with theoretical new tram lines, train stations, and P&amp;Rs, I simply cannot find a way to displace most of these commutes.</p>
+<p><img src="images/article_3_avoidable_traffic_by_road_light.png" class="light-content img-fluid" alt="Share of car commute traffic on each main road that is avoidable"> <img src="images/article_3_avoidable_traffic_by_road_dark.png" class="dark-content img-fluid" alt="Share of car commute traffic on each main road that is avoidable"></p>
+<section id="notes" class="level2">
+<h2 class="anchored" data-anchor-id="notes">Notes</h2>
+<p>This data comes from the 2022 census: where people live, where they work, and how they get there. It covers everyone commuting into Edinburgh. I scaled it to 2024 using Transport Scotland’s return-to-office figures for each council.</p>
+<p>A car commute counts as avoidable if it’s within walking distance (70th percentile of current walked commutes), within cycling distance (again, 70th percentile), or on a route where at least one in four people already use public transport.</p>
+<p>Each car commute is routed along the quickest main-road route between home and work, using OpenStreetMap routing. The congestion zone covers the central areas where most car commuters could switch, with its edge drawn along main roads.</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -490,10 +448,9 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Journey to work: 2022 Census, National Records of Scotland, origin-destination flows between intermediate zones</li>
-<li>Return to office and travel: Transport Scotland</li>
-<li>Roads: OS Open Roads; boundaries from the Scottish Government (OGL)</li>
-<li>Open code and data: the tables behind this page are in the <a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/commuting">GitHub repository</a>.</li>
+<li>Journey to work: 2022 Census, National Records of Scotland; return to office: Transport Scotland</li>
+<li>Roads: OpenStreetMap and OS Open Roads; boundaries from the Scottish Government (OGL)</li>
+<li>Open code: the script that draws these charts is in the <a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/commuting">GitHub repository</a>.</li>
 </ul>
 </div>
 </div>
@@ -987,38 +944,6 @@ ul.task-list li input[type="checkbox"] {
 </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 
