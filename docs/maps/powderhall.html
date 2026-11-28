@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Powderhall path: commuters who would use it</title>
+<title>Powderhall path: who would use it</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
@@ -45,11 +45,11 @@
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/edmap/edmap.js"></script>
 <script>
-// What the model covers. Change these lines when the model adds other trips
+// What the model covers. Change these lines when the model changes
 // (and see the matching lines at the top of projects/powderhall/index.qmd).
-var WHO = 'commuters';                                   // e.g. 'people'
-var TITLE = 'Powderhall path: commuters who would use it';
-var SCOPE = '<b>Commuters only.</b> Journeys to work from the 2022 census, routed from the centre of each area. Shopping, school and leisure trips are not counted yet.';
+var WHO = 'commuters';              // what the blue route lines and ramp numbers count
+var TITLE = 'Powderhall path: who would use it';
+var SCOPE = '<b>Rough estimate.</b> The total for everyone scales up the commuter model using hand counts. The blue lines show cycle commuters only, from the 2022 census, starting at 10 points in each area.';
 
 if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');
 document.getElementById('title').textContent = TITLE;
@@ -78,12 +78,14 @@ function draw() {
   }).addTo(map);
   flowLayer.bringToBack();
   var s = D.summary, n = full ? s.commuters_per_day : s.existing_using_path;
-  document.getElementById('big').textContent = '~' + fmt(Math.round(n / 10) * 10);
-  document.getElementById('bigl').textContent = full ? WHO + ' a day if every car commuter with a cyclable distance cycled (about ' + fmt(Math.round(2 * n / 10) * 10) + ' trips a day)'
-    : 'existing cycle ' + WHO + ' a day would choose the path as their safest route (about ' + fmt(Math.round(2 * n / 10) * 10) + ' trips a day)';
-  document.getElementById('note').textContent = full
-    ? 'Theoretical ceiling: ' + fmt(s.existing_using_path) + ' current cyclists plus ' + fmt(s.car_commuters_using_path) + ' car commuters with a cyclable distance (under 5.2 km) whose safest route uses the path.'
-    : 'Out of ' + fmt(s.existing_cycle_commuters_in_area) + ' cycle commuters whose trips pass within 12 km of the path. Tap a line for its flow.';
+  var a = D.all_purposes.filter(function (x) { return x.scenario === (full ? 'theoretical_full_takeup' : 'current_cyclists_only'); })[0];
+  var round = function (v) { return fmt(Math.round(v / 100) * 100); };
+  document.getElementById('big').textContent = '~' + round(a.all_path_users_per_day);
+  document.getElementById('bigl').textContent = 'trips a day on foot and by bike' + (full ? ' if every car commuter with a cyclable distance cycled' : ', with today\'s cyclists')
+    + ': about ' + round(a.cyclists_per_day_all_purposes) + ' by bike and ' + round(a.walkers_runners_per_day) + ' on foot';
+  document.getElementById('note').textContent = (full
+    ? 'Theoretical ceiling, built on ' + fmt(n) + ' commuters a day: current cyclists plus car commuters with a cyclable distance (under 5.2 km).'
+    : 'Built on ' + fmt(n) + ' existing cycle commuters a day whose safest route uses the path.') + ' Tap a line for its flow.';
   document.getElementById('b1').className = full ? '' : 'on'; document.getElementById('b2').className = full ? 'on' : '';
 }
 function paint() {          // colours for light or dark

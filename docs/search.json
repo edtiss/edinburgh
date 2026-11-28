@@ -2,9 +2,9 @@
   {
     "objectID": "projects/powderhall/map.html",
     "href": "projects/powderhall/map.html",
-    "title": "Powderhall path commuters: interactive map",
+    "title": "Powderhall path: interactive map",
     "section": "",
-    "text": "AnalysisInteractive map\n\nThe red line is the proposed path and the red dots are its ramps. Blue lines are the routes commuters would take to reach the path, drawn wider where more commuters a day would use them. The model counts commuters only (journeys to work in the 2022 census), not shopping, school or leisure trips. Use the switch to compare people who cycle now with a theoretical full take-up. Read the analysis for how it works."
+    "text": "AnalysisInteractive map\n\nThe red line is the proposed path and the red dots are its ramps. Blue lines are the routes cycle commuters would take to reach the path, drawn wider where more of them would use them. The panel gives a rough estimate of everyone using it, on foot and by bike, scaled up from the commuter model with hand counts. Use the switch to compare today’s cyclists with a theoretical full take-up. Read the analysis for how it works."
   },
   {
     "objectID": "projects/picardy/index.html",
@@ -198,50 +198,57 @@
   {
     "objectID": "projects/powderhall/index.html",
     "href": "projects/powderhall/index.html",
-    "title": "How many commuters would use the Powderhall path?",
+    "title": "How many people would use the Powderhall path?",
     "section": "",
-    "text": "AnalysisInteractive map\nThe Powderhall line is a disused railway that runs from Marionville Road, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark’s Park. The council wants to turn it into a walking and cycling path, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. This page gives one, from the census and a model of the routes cyclists choose."
+    "text": "AnalysisInteractive map\nThe Powderhall line is a disused railway that runs from Marionville Road, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark’s Park. The council wants to turn it into a walking and cycling path, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. This page gives one, from the census, a model of the routes cyclists choose, and counts of people on similar streets and paths."
   },
   {
-    "objectID": "projects/powderhall/index.html#the-two-numbers",
-    "href": "projects/powderhall/index.html#the-two-numbers",
-    "title": "How many commuters would use the Powderhall path?",
-    "section": "The two numbers",
-    "text": "The two numbers\nThe lower figure is the number of people who already cycle to work and whose safest route would use the path. The upper figure adds every car commuter with a cyclable distance, a trip under 5.2 km, whose safest cycle route would use the path, as if all of them switched. That is a ceiling, not a forecast. Real take-up will sit between the two.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEach commuter makes a trip there and back, so the daily trips on the path are about double: roughly 1,400 for current cyclists and 3,600 at full take-up."
+    "objectID": "projects/powderhall/index.html#commuters-the-two-numbers",
+    "href": "projects/powderhall/index.html#commuters-the-two-numbers",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Commuters: the two numbers",
+    "text": "Commuters: the two numbers\nThe lower figure is the number of people who already cycle to work and whose safest route would use the path. The upper figure adds every car commuter with a cyclable distance, a trip under 5.2 km, whose safest cycle route would use the path, as if all of them switched. That is a ceiling, not a forecast. Real take-up will sit between the two.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEach commuter makes a trip there and back, so the daily commuter trips on the path are about double: roughly 1,400 for current cyclists and 3,650 at full take-up."
   },
   {
-    "objectID": "projects/powderhall/index.html#where-they-live",
-    "href": "projects/powderhall/index.html#where-they-live",
-    "title": "How many commuters would use the Powderhall path?",
-    "section": "Where they live",
-    "text": "Where they live\nThe path is in the middle of Leith, Easter Road and Meadowbank, and that is where its users live."
+    "objectID": "projects/powderhall/index.html#everyone-else-walkers-runners-and-other-cycling",
+    "href": "projects/powderhall/index.html#everyone-else-walkers-runners-and-other-cycling",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Everyone else: walkers, runners and other cycling",
+    "text": "Everyone else: walkers, runners and other cycling\nCommuters are a small share of the people on a path like this. To add everyone else I used hand counts, not a model. The Department for Transport counted 1,336 cyclists a day on Leith Walk in 2024, where the model puts 986 commuter trips: all cycling is about 1.36 times the commute. On the Water of Leith path at Sandport Place, an area as densely built as Powderhall, the council counted 3.4 people on foot for every cyclist.\nPut together, that is about 1,900 cycle trips and 6,500 trips on foot a day with today’s cyclists: about 8,400 in all. Other paths have fewer walkers per cyclist, so the true figure could be as low as about 4,100. At full take-up it would be about 21,700, if walking grew in step with cycling."
+  },
+  {
+    "objectID": "projects/powderhall/index.html#where-the-commuters-live",
+    "href": "projects/powderhall/index.html#where-the-commuters-live",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Where the commuters live",
+    "text": "Where the commuters live\nCommuters would come from a wide spread of neighbourhoods, many of them east of the centre. The ten biggest, led by Duddingston, Leith, Broughton and Easter Road, make up 46% of them at full take-up."
   },
   {
     "objectID": "projects/powderhall/index.html#a-safer-route-not-a-big-detour",
     "href": "projects/powderhall/index.html#a-safer-route-not-a-big-detour",
-    "title": "How many commuters would use the Powderhall path?",
+    "title": "How many people would use the Powderhall path?",
     "section": "A safer route, not a big detour",
     "text": "A safer route, not a big detour\nThe path only draws people who are already going that way. Nine in ten of the existing cyclists who would use it would add no more than 10% to their journey: people choose it for safety, not speed."
   },
   {
     "objectID": "projects/powderhall/index.html#how-the-model-works",
     "href": "projects/powderhall/index.html#how-the-model-works",
-    "title": "How many commuters would use the Powderhall path?",
+    "title": "How many people would use the Powderhall path?",
     "section": "How the model works",
-    "text": "How the model works\nI took the 2022 census journey-to-work flows between intermediate zones, uplifted to 2024 by home council for the return to the office. I added the old line to the OpenStreetMap network as a path with the lowest cost of any route, against higher costs on roads that rise with traffic and road type, joined to the street network only at its two ends and at ramps from Leith Walk, Easter Road, Broughton Road, Marionville Road, Restalrig Road South, the Water of Leith Walkway and the Chancelot and Warriston paths. Roads with a cycle track or lane in OpenStreetMap, such as Leith Walk, are weighted as safe routes. The route is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, plus about 150 metres of new path to the junction of the Chancelot and Warriston paths.\nEvery pair of zones with an end within 12 km of the path was routed by bike twice, with and without the path. Routes are chosen on a safety-weighted cost, so busy roads are costly and the path is cheap. A trip uses the path when the path is on its cheapest route. I counted existing cycle commuters for trips up to 15 km and car commuters for trips up to 5.2 km, the distance within which most Edinburgh commuters who cycle already do so."
+    "text": "How the model works\nI took the 2022 census journey-to-work flows between intermediate zones, uplifted to 2024 by home council for the return to the office. I added the old line to the OpenStreetMap network as a path with the lowest cost of any route, against higher costs on roads that rise with traffic and road type, joined to the street network only at its two ends and at ramps from Leith Walk, Easter Road, Broughton Road, Marionville Road, Restalrig Road South, the Water of Leith Walkway and the Chancelot and Warriston paths. Roads with a cycle track or lane in OpenStreetMap, such as Leith Walk, are weighted as safe routes. The route is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, plus about 150 metres of new path to the junction of the Chancelot and Warriston paths.\nEach zone’s commuters start and end at 10 random street junctions inside it, weighted by street length, so trips spread over the zone instead of all leaving from its centre. Every pair of zones with an end within 12 km of the path was routed by bike twice, with and without the path, about 66,000 point pairs in all. Routes are chosen on a safety-weighted cost, so busy roads are costly and the path is cheap. A trip uses the path when the path is on its cheapest route. I counted existing cycle commuters for trips up to 15 km and car commuters for trips up to 5.2 km, the distance within which most Edinburgh commuters who cycle already do so."
   },
   {
-    "objectID": "projects/powderhall/index.html#checking-the-model-against-the-counter",
-    "href": "projects/powderhall/index.html#checking-the-model-against-the-counter",
-    "title": "How many commuters would use the Powderhall path?",
-    "section": "Checking the model against the counter",
-    "text": "Checking the model against the counter\nI tested the model against the cycle counter on the Leith Walk lane at the Omni Centre, which counts every cyclist and is shown on this site. The weekday average there in 2024 was 1,663 cyclists. The model, which only knows about commuters, puts about 1,700 on the busiest link at that spot once each commuter is counted both ways, so no uplift was needed. That is a close match for a model that ignores shopping, leisure and school trips, and one counter is a thin test: treat it as a sign the model is the right size, not as proof."
+    "objectID": "projects/powderhall/index.html#checking-the-model-against-counts",
+    "href": "projects/powderhall/index.html#checking-the-model-against-counts",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Checking the model against counts",
+    "text": "Checking the model against counts\nHand counts are the check, and the scale-up. On Leith Walk the model’s commuter trips are about three-quarters of the cyclists DfT counted, which is what you’d expect when the rest are shopping, school and leisure trips. On Lothian Road the factor is 1.54, which sets the high end of the cycling range. On Dalry Road the model finds far fewer than were counted (140 against 799): a commuter model misses a lot on some streets. Walkers per cyclist range from 1.2 to 3.4 on the four path counts; Sandport Place is the highest, chosen because it is most like Powderhall."
   },
   {
     "objectID": "projects/powderhall/index.html#caveats",
     "href": "projects/powderhall/index.html#caveats",
-    "title": "How many commuters would use the Powderhall path?",
+    "title": "How many people would use the Powderhall path?",
     "section": "Caveats",
-    "text": "Caveats\nThe weighting is an assumption: the path wins because it avoids busy roads, and a stronger preference for safe routes draws more people. Zones are routed centre to centre, so short trips within a single zone are not counted, which makes the totals conservative. Hills, junction delays and the quality of the ramps are not modelled. The model counts commuters only, so leisure, school and shopping trips would add to both figures. Full take-up is a theoretical ceiling. The route is traced from the old railway in OpenStreetMap, not from a council design, so the real alignment may differ.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland, intermediate zone flows; boundaries from the Scottish Government (OGL)\nRoads and paths and the old railway line: © OpenStreetMap contributors (ODbL)\nStatus of the project: Edinburgh Liberal Democrats, September 2025; edi.bike, 20 April 2026; The Edinburgh Reporter, May 2024\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page and the scripts that build them are in the GitHub repository."
+    "text": "Caveats\nThe weighting is an assumption: the path wins because it avoids busy roads, and a stronger preference for safe routes draws more people. Short trips within a single zone are not counted, which makes the totals conservative. Hills, junction delays and the quality of the ramps are not modelled. The figures for everyone, not just commuters, are rough: each street was counted on one day, and the walking ratio comes from another path. Full take-up is a theoretical ceiling, and assumes walking grows in step with cycling. The route is traced from the old railway in OpenStreetMap, not from a council design, so the real alignment may differ.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland, intermediate zone flows; boundaries from the Scottish Government (OGL)\nRoads and paths and the old railway line: © OpenStreetMap contributors (ODbL)\nCycle counts: Department for Transport road traffic statistics (Leith Walk 2024, Lothian Road and Dalry Road 2022); path counts: Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024) and NEAT Connections report (City of Edinburgh Council / Sustrans, 2021)\nStatus of the project: Edinburgh Liberal Democrats, September 2025; edi.bike, 20 April 2026; The Edinburgh Reporter, May 2024\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\nOpen code and data: the tables behind this page and the scripts that build them are in the GitHub repository."
   }
 ]
