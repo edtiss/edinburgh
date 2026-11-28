@@ -1,0 +1,42 @@
+# Every Monday: pull the latest Picardy Place counts, rebuild the site, commit docs/.
+name: Refresh Picardy Place counts
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::tidyverse
+            any::sf
+            any::mgcv
+            any::mice
+            any::httr
+            any::jsonlite
+            any::yaml
+            any::htmltools
+            any::knitr
+            any::rmarkdown
+            any::ragg
+            any::systemfonts
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Pull counts
+        run: Rscript projects/picardy/pipeline/pull_counts.R
+      - name: Render site
+        run: quarto render
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Weekly refresh of Picardy Place counts" && git push)
