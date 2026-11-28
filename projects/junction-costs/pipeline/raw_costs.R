@@ -3,7 +3,8 @@
 #   source("projects/junction-costs/pipeline/raw_costs.R")
 # Only reads the analysis repo (edtiss/stats19-edinburgh): its settings and helper functions
 # (setup.R sections 2 and 3) and its processed data. Writes to projects/junction-costs/data.
-# "Raw" = DfT's value for the severity the police recorded, with no adjustment. @edtiss
+# "Raw" = DfT's value for the severity the police recorded, with no adjustment.
+# All values are 2025 DfT figures restated in 2027 prices (see below). @edtiss
 local({
   suppressPackageStartupMessages({library(tidyverse); library(scales); library(ggsci)})
   src <- "E:/emtis/Documents/R code/on GitHub/STATS19"
@@ -16,6 +17,46 @@ local({
   feat <- ed$feat; cas_e <- ed$cas_e; veh_e <- ed$veh_e
   # the value functions look for `feat` and the settings where they were defined
   environment(average_values) <- environment(value_collisions) <- environment()
+
+  # Prices: DfT RAS4001 values for 2025 (per reported collision, published 24 September 2026),
+  # restated in 2027 prices with the GDP deflator (HM Treasury, October 2026 Budget update,
+  # calendar years: OBR forecasts of +2.9607% in 2026 and +2.1716% in 2027). These replace the
+  # analysis repo's 2024 values for the website only. Motorways are valued as non built-up roads,
+  # as in the analysis.
+  collision_values <- tibble::tribble(
+    ~severity, ~built_up,   ~value,
+    "Fatal",   TRUE,       2816025,
+    "Serious", TRUE,        325642,
+    "Slight",  TRUE,         31641,
+    "Fatal",   FALSE,      2986301,
+    "Serious", FALSE,       363703,
+    "Slight",  FALSE,        38882)
+  price_year <- 2027
+  price_uplift <- 1.029607158618887 * 1.021716351676928
+
+  # junction and street tables: same places and shares as the analysis, re-valued
+  suppressPackageStartupMessages(library(sf))
+  net <- readRDS(file_network)
+  all_c <- feat %>% filter(date >= recent_from, date <= recent_to, !is.na(easting), !is.na(northing)) %>%
+    value_collisions() %>% left_join(net$snap %>% select(collision_index, jid, seg_any), by = "collision_index")
+  at_j <- all_c$at_junction & !is.na(all_c$jid)
+  sums <- function(d, id) d %>% group_by(across(all_of(id))) %>%
+    summarise(n = n(), value_ksi_basis_gbp = round(sum(value)), value_raw_gbp = round(sum(value_raw)), .groups = "drop")
+  revalue <- function(file, new, xy) {
+    old_t <- read_csv(file.path(out, file), show_col_types = FALSE)
+    new$lon <- round(xy[, 1], 6); new$lat <- round(xy[, 2], 6)
+    m <- match(paste(round(old_t$lon, 6), round(old_t$lat, 6), old_t$collisions), paste(new$lon, new$lat, new$n))
+    stopifnot(!anyNA(m), !anyDuplicated(m), nrow(new) == nrow(old_t))
+    old_t$value_ksi_basis_gbp <- new$value_ksi_basis_gbp[m]; old_t$value_raw_gbp <- new$value_raw_gbp[m]
+    if ("value_ksi_basis_per_year_gbp" %in% names(old_t)) old_t$value_ksi_basis_per_year_gbp <- round(old_t$value_ksi_basis_gbp / 5)
+    write_csv(old_t, file.path(out, file))
+  }
+  js <- sums(all_c[at_j, ], "jid")
+  jx <- net$junctions[match(js$jid, net$junctions$jid), ]
+  revalue("junction_costs.csv", js, st_coordinates(st_transform(st_as_sf(st_drop_geometry(jx), coords = c("X", "Y"), crs = 27700), 4326)))
+  ss <- sums(all_c[!at_j & !is.na(all_c$seg_any), ], "seg_any")
+  sx <- net$segments[match(ss$seg_any, net$segments$seg_id), ]
+  revalue("segment_costs.csv", ss, st_coordinates(st_transform(st_point_on_surface(st_geometry(sx)), 4326)))
 
   coll <- feat %>% filter(date >= recent_from, date <= recent_to) %>% value_collisions()
   vals <- collision_values %>% mutate(value = value * price_uplift) %>% rename(cas_sev = severity, w = value)

@@ -29,7 +29,7 @@ evidence_cards <- function() {
          "Police-reported injuries, 2021 to 2025", "junction-costs"),
     card("Safer streets", paste0("\u00a3", n(tot$cost_raw_gbp / 1e6), "m"),
          sprintf("Road collisions in Edinburgh cost \u00a3%s million in five years.", n(tot$cost_raw_gbp / 1e6)),
-         "All police-reported collisions, DfT values, 2021 to 2025", "junction-costs"),
+         "All police-reported collisions, 2021 to 2025; DfT values in 2027 prices", "junction-costs"),
     card("Walking and cycling", n(near$people_5min_cycle, 100),
          sprintf("About %s people live within a five-minute cycle of the proposed Powderhall path.", n(near$people_5min_cycle, 100)),
          "2022 census", "powderhall"),

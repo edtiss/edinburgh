@@ -1,6 +1,6 @@
 ---
 title: "What road collisions cost Edinburgh"
-subtitle: "Police-reported collisions cost £357 million in five years. Drivers do most of the hurting."
+subtitle: "Police-reported collisions cost £389 million in five years, at 2027 prices. Drivers do most of the hurting."
 date: 2026-11-28
 categories: [Road safety, Walking, Cycling, Map]
 image: thumbnail.png
@@ -35,7 +35,7 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 <div class="yellow"><b>58 v 4</b><span>pedestrians hit on the pavement: drivers v cyclists</span></div>
 :::
 
-That cost is the Department for Transport's own value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury, in 2024 prices.
+That cost is the Department for Transport's own value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury. These are its 2025 values, restated in 2027 prices.
 
 ## Who does the hurting
 
@@ -58,7 +58,7 @@ p <- ggplot(h, aes(cost_gbp, other_party, fill = hurt)) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
   guides(fill = guide_legend(nrow = 2)) +
   labs(title = "Who was on the other side,\nand who got hurt, in Edinburgh",
-       subtitle = "Cost of injuries, 2021 to 2025",
+       subtitle = "Cost of injuries, 2021 to 2025, at 2027 prices",
        caption = edtiss_caption(src)) + bar_theme()
 edtiss_plot(p)
 ```
@@ -86,7 +86,7 @@ edtiss_plot(p)
 
 ## The costliest junctions
 
-These are the raw DfT figures, so a single death, at about £2.7 million, can put a place near the top.
+These are the raw DfT figures, so a single death, at about £3 million, can put a place near the top.
 
 ```{r costliest}
 #| renderings: [light, dark]
@@ -97,7 +97,7 @@ p <- ggplot(c10, aes(cost_raw, label)) +
   geom_text(aes(label = gbpm(cost_raw)), hjust = -0.15, size = label_size(), family = ed_font) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.4))) +
   labs(title = "Edinburgh's costliest junctions",
-       subtitle = "Cost of collisions, 2021 to 2025",
+       subtitle = "Cost of collisions, 2021 to 2025, at 2027 prices",
        caption = edtiss_caption(src)) + bar_theme()
 edtiss_plot(p)
 ```
@@ -125,7 +125,7 @@ edtiss_plot(p)
 
 ## How it's worked out
 
-Costs are the Department for Transport's value for the severity the police recorded, in 2024 prices, with no adjustment. A collision's cost is shared between the people hurt according to how badly each was injured. The junction rankings and map count collisions within 20 metres of a mapped junction; the headline totals count every collision. Only the "most dangerous" ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes.
+Costs are the Department for Transport's 2025 value for the severity the police recorded, with no adjustment for severity, raised to 2027 prices by the Treasury's forecast for inflation (the GDP deflator: 3.0% in 2026 and 2.2% in 2027, about 5.2% in all). A collision's cost is shared between the people hurt according to how badly each was injured. The junction rankings and map count collisions within 20 metres of a mapped junction; the headline totals count every collision. Only the "most dangerous" ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes.
 
 ## Caveats
 
@@ -134,7 +134,7 @@ This shows who was involved, not who was at fault. STATS19 only covers collision
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Road casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025
-- Collision values: Department for Transport, RAS4001 average value of prevention, 2024 prices
+- Collision values: Department for Transport, RAS4001 average value of prevention, 2025 prices (September 2026); inflation to 2027: HM Treasury GDP deflators, October 2026
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 - Open code and data: the tables behind this page are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/junction-costs).
 :::
