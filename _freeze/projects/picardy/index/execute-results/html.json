@@ -1,0 +1,17 @@
+{
+  "hash": "32e6765c4ea111829adeddb84fab0809",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Are Edinburgh's cyclists afraid of the dark?\"\nsubtitle: \"Cyclists counted per day on the Leith Walk lane at the Omni Centre, since 2021.\"\ndate: 2026-11-28\ncategories: [Cycling, Counts]\nimage: thumbnail.png\ndescription: \"Daily cycle counts at Picardy Place since 2021: records, annual totals, and what rain, wind and daylight do to them.\"\n---\n\n\n\n<aside class=\"elsewhere\"><b>Also published</b><ul><li><a href=\"https://medium.com/@edward.tissiman/are-edinburghs-cyclists-afraid-of-the-dark-9376fdbfd353\">Read the article on Medium</a></li><li><a href=\"https://bsky.app/profile/edtiss.bsky.social/post/3mu3cfsb7a22e\">Join the discussion on Bluesky</a></li></ul></aside>\n\n\n\n\n::: findings\n<div class=\"red\"><b>3,036</b><span>cyclists on Friday 14 August 2026, the busiest day on record</span></div>\n<div><b>2,040</b><span>a day so far in 2026, up from 1,582 in 2025</span></div>\n<div class=\"yellow\"><b>2.5x</b><span>the daily average of 2022</span></div>\n:::\n\nThe counter sits on the Leith Walk cycle lane outside the Omni Centre. Data runs from August 2021 to 23 November 2026. Some days are missing: the counter has gaps, and I've left them as gaps unless I say otherwise.\n\n## Every year, every day\n\nEach dot is a day. Winter is slow, summer is busy, and 2026 is well ahead.\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](index_files/figure-html/years-1.png){width=1398}\n:::\n:::\n\n\n\n\n## How many in a year\n\nCounter gaps mean the raw totals undercount. I filled the missing days by multiple imputation (the `mice` package, from day of year, day of week and year), so the totals below are estimates.\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](index_files/figure-html/annual-1.png){width=1398}\n:::\n:::\n\n\n\n\n2024 and 2025 are about the same: 579,051 and 577,448. The big jump came earlier, as the infrastructure on Leith Walk went in. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27.\n\n## Daylight\n\nIn 2025, short days are quiet days. Each dot here is a day, coloured by season.\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](index_files/figure-html/daylight-1.png){width=1398}\n:::\n:::\n\n\n\n\nCaveat. Daylight and temperature rise and fall together, so this chart can't separate being afraid of the dark from not liking the cold.\n\n## Rain and wind\n\nTaking out the seasonal pattern and the weekend, what is left is how the weather nudged a weekday up or down.\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n![](index_files/figure-html/weather-1.png){width=1398}\n:::\n:::\n\n\n\n\nA rainy weekday costs about 61 cyclists, out of an average of 1,702. Each extra km/h of peak wind costs about 5.3. The rain effect is small and uncertain; the interval nearly touches zero.\n\n::: {.callout-note .sources appearance=\"simple\"}\n## Data\n- Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\n- Daily weather for 2025 (rain, wind, temperature): Open-Meteo archive\n- Open code and data: the tables behind this page and the script that pulls them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/picardy).\n:::\n",
+    "supporting": [
+      "index_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

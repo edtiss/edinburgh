@@ -43,7 +43,9 @@ project_tabs("hangars", "analysis")
 
 ```{r elsewhere}
 #| output: asis
-elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage-challenge-f12c7adfc08b")
+elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage-challenge-f12c7adfc08b",
+          bluesky = "https://bsky.app/profile/edtiss.bsky.social/post/3muyj4rt5hs2u",
+          extra = list("The original analysis on RPubs" = "https://rpubs.com/edtiss/hangars"))
 ```
 
 A cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has `r nrow(hang)` of them. Most have a queue.

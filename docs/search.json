@@ -7,6 +7,48 @@
     "text": "Cycle hangars\n\n\nEvery cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones.\n\n\nInteractive mapAnalysis"
   },
   {
+    "objectID": "projects/picardy/index.html",
+    "href": "projects/picardy/index.html",
+    "title": "Are Edinburgh’s cyclists afraid of the dark?",
+    "section": "",
+    "text": "Also published\n\n\nRead the article on Medium\n\n\nJoin the discussion on Bluesky\nThe counter sits on the Leith Walk cycle lane outside the Omni Centre. Data runs from August 2021 to 23 November 2026. Some days are missing: the counter has gaps, and I’ve left them as gaps unless I say otherwise."
+  },
+  {
+    "objectID": "projects/picardy/index.html#every-year-every-day",
+    "href": "projects/picardy/index.html#every-year-every-day",
+    "title": "Are Edinburgh’s cyclists afraid of the dark?",
+    "section": "Every year, every day",
+    "text": "Every year, every day\nEach dot is a day. Winter is slow, summer is busy, and 2026 is well ahead."
+  },
+  {
+    "objectID": "projects/picardy/index.html#how-many-in-a-year",
+    "href": "projects/picardy/index.html#how-many-in-a-year",
+    "title": "Are Edinburgh’s cyclists afraid of the dark?",
+    "section": "How many in a year",
+    "text": "How many in a year\nCounter gaps mean the raw totals undercount. I filled the missing days by multiple imputation (the mice package, from day of year, day of week and year), so the totals below are estimates.\n\n\n\n\n\n\n\n\n\n2024 and 2025 are about the same: 579,051 and 577,448. The big jump came earlier, as the infrastructure on Leith Walk went in. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27."
+  },
+  {
+    "objectID": "projects/picardy/index.html#daylight",
+    "href": "projects/picardy/index.html#daylight",
+    "title": "Are Edinburgh’s cyclists afraid of the dark?",
+    "section": "Daylight",
+    "text": "Daylight\nIn 2025, short days are quiet days. Each dot here is a day, coloured by season.\n\n\n\n\n\n\n\n\n\nCaveat. Daylight and temperature rise and fall together, so this chart can’t separate being afraid of the dark from not liking the cold."
+  },
+  {
+    "objectID": "projects/picardy/index.html#rain-and-wind",
+    "href": "projects/picardy/index.html#rain-and-wind",
+    "title": "Are Edinburgh’s cyclists afraid of the dark?",
+    "section": "Rain and wind",
+    "text": "Rain and wind\nTaking out the seasonal pattern and the weekend, what is left is how the weather nudged a weekday up or down.\n\n\n\n\n\n\n\n\n\nA rainy weekday costs about 61 cyclists, out of an average of 1,702. Each extra km/h of peak wind costs about 5.3. The rain effect is small and uncertain; the interval nearly touches zero.\n\n\n\n\n\n\nData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nDaily weather for 2025 (rain, wind, temperature): Open-Meteo archive\nOpen code and data: the tables behind this page and the script that pulls them are in the GitHub repository."
+  },
+  {
+    "objectID": "projects/hangars/map.html",
+    "href": "projects/hangars/map.html",
+    "title": "Edinburgh cycle hangars: interactive map",
+    "section": "",
+    "text": "AnalysisInteractive map\n\nRed circles are hangars, sized by total demand (spaces filled plus people waiting); navy is spaces filled, so the red ring is the queue. Yellow dashed circles are requests for a new hangar. Tap anything for its numbers, or read the analysis."
+  },
+  {
     "objectID": "projects/hangars/index.html",
     "href": "projects/hangars/index.html",
     "title": "Edinburgh’s cycle storage challenge",
@@ -33,13 +75,6 @@
     "title": "Edinburgh’s cycle storage challenge",
     "section": "Caveats",
     "text": "Caveats\nDemand here is spaces filled plus people waiting. Someone can be on the list for more than one hangar, so the real number of people is lower than the sum. Hangars close together share many of the same people. I adjusted for that by assuming some overlap between neighbours; the adjusted totals are in the data tables (the *_adj columns).\nThe council’s lists carry no hangar ID that stays the same between years, so I matched hangars by location.\n\n\n\n\n\n\nData\n\n\n\n\nHangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)\nWard boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)\nMap background: © OpenStreetMap contributors, CyclOSM / CARTO\nOpen code and data: the tables behind this page and the script that builds them are in the GitHub repository."
-  },
-  {
-    "objectID": "projects/hangars/map.html",
-    "href": "projects/hangars/map.html",
-    "title": "Edinburgh cycle hangars: interactive map",
-    "section": "",
-    "text": "AnalysisInteractive map\n\nRed circles are hangars, sized by total demand (spaces filled plus people waiting); navy is spaces filled, so the red ring is the queue. Yellow dashed circles are requests for a new hangar. Tap anything for its numbers, or read the analysis."
   },
   {
     "objectID": "about.html",

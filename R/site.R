@@ -6,7 +6,8 @@
 #                                         the Bluesky thread and anywhere else it was picked up
 # Use inside an R chunk with `#| output: asis`. @edtiss
 # ==============================================================================
-project_tabs <- function(slug, active = c("analysis", "map")) {
+project_tabs <- function(slug, active = c("analysis", "map"), map = TRUE) {
+  if (!map) return(invisible())
   active <- match.arg(active)
   tab <- function(id, label, href) sprintf('<a class="%s" href="%s">%s</a>',
                                            if (id == active) "active" else "", href, label)

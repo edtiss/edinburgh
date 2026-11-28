@@ -26,9 +26,14 @@ website:
             href: projects/hangars/index.qmd
           - text: "Interactive map"
             href: projects/hangars/map.qmd
+      - text: "Leith Walk cycle lane counter"
+        href: projects/picardy/index.qmd
       - href: about.qmd
         text: About
     right:
+      - icon: bluesky
+        href: "https://bsky.app/profile/edtiss.bsky.social"
+        aria-label: "@edtiss on Bluesky"
       - icon: github
         href: "https://github.com/edtiss/edinburgh-analysis"
         aria-label: Code on GitHub
