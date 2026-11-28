@@ -1,13 +1,13 @@
 # Makes the small tables the Powderhall page and map read, from the routing outputs.
 # Run from the repository root after 03_route_with_and_without.R:
 #   source("projects/powderhall/pipeline/make_site_data.R")
-# Reads the big outputs in E:/emtis/Documents/R code/powderhall/data (not stored in the repo)
-# and the shared cache in the OD folder (zone names). Writes projects/powderhall/data/.
+# Reads the outputs of the model repo (edtiss/powderhall-model) in E:/emtis/Documents/R code/on GitHub/powderhall/data
+# and its inputs/shared_for_cycle_rail.rds (zone names). Writes projects/powderhall/data/.
 # @edtiss
 suppressPackageStartupMessages({library(sf); library(dplyr); library(tibble)})
 
-src  <- "E:/emtis/Documents/R code/powderhall/data"
-iz_f <- "E:/emtis/Documents/R code/OD/cache/shared_for_cycle_rail.rds"
+src  <- "E:/emtis/Documents/R code/on GitHub/powderhall/data"
+iz_f <- "E:/emtis/Documents/R code/on GitHub/powderhall/inputs/shared_for_cycle_rail.rds"
 out  <- "projects/powderhall/data"
 if (exists("PH_SRC")) src <- PH_SRC
 if (exists("PH_IZ"))  iz_f <- PH_IZ
@@ -56,6 +56,11 @@ file.copy(file.path(src, "corridor_clean.geojson"), file.path(out, "corridor.geo
 rp <- read.csv(file.path(src, "ramps_clean.csv")); rp <- rp[rp$keep == "yes", c("name", "highway", "lon", "lat")]
 write.csv(rp, file.path(out, "ramps.csv"), row.names = FALSE)
 
+# 4b. Everyone else (model step 04): all cycling and people on foot, from hand counts,
+#     the counts behind them, and how many people live near each entry (model step 05)
+for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv"))
+  if (file.exists(file.path(src, f))) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)
+
 # 5. Thumbnail for the home page and the map call-out
 if (requireNamespace("ggplot2", quietly = TRUE)) {
   library(ggplot2)
@@ -72,8 +77,11 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 # 6. One file for the interactive map (maps/powderhall.json: copied into the built site)
 rd <- function(f) jsonlite::fromJSON(file.path(out, f), simplifyVector = FALSE)
 dir.create("maps", showWarnings = FALSE)
+au <- read.csv(file.path(out, "path_users_all_purposes.csv"))
 jsonlite::write_json(list(
-  summary = as.list(summary[2, , drop = FALSE]), corridor = rd("corridor.geojson"), flows = rd("flows.geojson"),
+  summary = as.list(summary[2, , drop = FALSE]),
+  all_purposes = lapply(seq_len(nrow(au)), \(i) as.list(au[i, ])),
+  corridor = rd("corridor.geojson"), flows = rd("flows.geojson"),
   ramps = lapply(seq_len(nrow(rp)), \(i) as.list(rp[i, ]))),
   "maps/powderhall.json", auto_unbox = TRUE, digits = NA, null = "null")
 message("Wrote the site tables to ", out, " and maps/powderhall.json")
