@@ -4,3 +4,9 @@
   description: "Every cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones."
   image: thumbnail.png
   date: 2026-11-28
+
+- slug: powderhall
+  title: "Powderhall path"
+  description: "How many people would use the proposed Powderhall active travel path, and where they would come from."
+  image: thumbnail.png
+  date: 2026-11-28

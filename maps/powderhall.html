@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Powderhall path: who would use it</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<style>
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,sans-serif;color:#1b2127;background:#fff}
+  body.embed{background:transparent}
+  #wrap{position:relative;height:100%;min-height:480px}
+  #map{position:absolute;inset:0;background:#e9e7e1}
+  .panel{position:absolute;z-index:500;top:10px;left:10px;max-width:290px;background:rgba(255,255,255,.95);
+    border-radius:8px;padding:10px 12px;box-shadow:0 1px 6px rgba(0,0,0,.25);font-size:13px;line-height:1.35}
+  .panel h1{font-size:14px;margin:0 0 6px;font-weight:600}
+  .panel .big{font-size:26px;font-weight:600;line-height:1}
+  .tog{display:flex;gap:4px;margin:6px 0}
+  .tog button{flex:1;font:inherit;font-size:12px;padding:6px 6px;border:1px solid #ccc;background:#fff;border-radius:6px;cursor:pointer}
+  .tog button.on{background:#003C67;color:#fff;border-color:#003C67}
+  .key{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px}
+  .key i{display:inline-block;width:22px;height:0;border-top:4px solid}
+  .note{margin-top:6px;font-size:11px;color:#555}
+  .src{position:absolute;z-index:500;right:6px;bottom:4px;font-size:10px;background:rgba(255,255,255,.8);padding:1px 4px;border-radius:3px}
+  @media (max-width:560px){.panel{max-width:none;right:10px}}
+</style></head><body>
+<div id="wrap"><div id="map"></div>
+<div class="panel"><h1>Powderhall path: who would use it</h1>
+  <div class="big" id="big">&nbsp;</div><div id="bigl"></div>
+  <div class="tog"><button id="b1" class="on">Current cyclists</button><button id="b2">Full take-up</button></div>
+  <div class="key"><i style="border-color:#CD534C"></i>The new path (old railway line)</div>
+  <div class="key"><i style="border-color:#EFC000;border-top-style:dashed"></i>Extension to the Chancelot/Warriston junction</div>
+  <div class="key"><i style="border-color:#003C67"></i>Routes people would take to reach it (width = commuters a day)</div>
+  <div class="note" id="note"></div></div>
+<div class="src">Flows: model by @edtiss from the 2022 census; map &copy; OpenStreetMap contributors &copy; CARTO</div></div>
+<script src="../assets/leaflet/leaflet.js"></script>
+<script>
+if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');
+var map = L.map('map', {zoomControl: false, preferCanvas: true}).setView([55.9635, -3.172], 14);
+L.control.zoom({position: 'bottomright'}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png', {subdomains: 'abcd', maxZoom: 19, detectRetina: false,
+  attribution: '&copy; OpenStreetMap contributors &copy; CARTO'}).addTo(map);
+var fmt = function (n) { return Math.round(n).toLocaleString('en-GB'); };
+var mode = 'now', D, flowLayer;
+function width(v) { return v <= 0 ? 0 : Math.max(1.2, Math.min(14, 1.2 + Math.sqrt(v) * 0.55)); }
+function draw() {
+  if (flowLayer) map.removeLayer(flowLayer);
+  var full = mode === 'full';
+  flowLayer = L.geoJSON(D.flows, {
+    filter: function (f) { var v = f.properties.bike + (full ? f.properties.car_pool : 0); return f.properties.type !== 'path' && f.properties.type !== 'ramp' && v >= (full ? 10 : 5); },
+    style: function (f) { var v = f.properties.bike + (full ? f.properties.car_pool : 0); return {color: '#003C67', weight: width(v), opacity: 0.6, lineCap: 'butt', lineJoin: 'round'}; },
+    onEachFeature: function (f, l) { var v = f.properties.bike + (full ? f.properties.car_pool : 0);
+      l.bindTooltip((f.properties.name || 'Road or path') + ': ' + fmt(v) + ' commuters a day'); }
+  }).addTo(map);
+  flowLayer.bringToBack();
+  var s = D.summary, n = full ? s.commuters_per_day : s.existing_using_path;
+  document.getElementById('big').textContent = '~' + fmt(Math.round(n / 10) * 10);
+  document.getElementById('bigl').textContent = full ? 'commuters a day if every car commuter with a cyclable distance cycled (about ' + fmt(Math.round(2 * n / 10) * 10) + ' trips a day)'
+    : 'existing cycle commuters a day would choose the path as their safest route (about ' + fmt(Math.round(2 * n / 10) * 10) + ' trips a day)';
+  document.getElementById('note').textContent = full
+    ? 'Theoretical ceiling: ' + fmt(s.existing_using_path) + ' current cyclists plus ' + fmt(s.car_commuters_using_path) + ' car commuters with a cyclable distance (under 5.2 km) whose safest route uses the path.'
+    : 'Out of ' + fmt(s.existing_cycle_commuters_in_area) + ' cycle commuters whose trips pass within 6 km of the path. Tap a line for its flow.';
+  document.getElementById('b1').className = full ? '' : 'on'; document.getElementById('b2').className = full ? 'on' : '';
+}
+fetch('powderhall.json').then(function (r) { return r.json(); }).then(function (d) {
+  D = d;
+  L.geoJSON(d.corridor, {style: function (f) { return f.properties.part === 'old railway' ? {color: '#CD534C', weight: 5, opacity: 1} : {color: '#EFC000', weight: 5, opacity: 1, dashArray: '6 6'}; }})
+    .bindTooltip('The new path', {sticky: true}).addTo(map);
+  var flowsOnPath = {}; d.flows.features.forEach(function (f) { if (f.properties.type === 'ramp') flowsOnPath[f.properties.name] = f.properties; });
+  d.ramps.forEach(function (r) {
+    var p = flowsOnPath[r.name], txt = '<b>Ramp from ' + r.name + '</b>' + (p ? '<br>up to ' + fmt(p.bike) + ' current cyclists a day<br>up to ' + fmt(p.bike + p.car_pool) + ' with full take-up' : '');
+    L.circleMarker([r.lat, r.lon], {radius: 6, color: '#fff', weight: 2, fillColor: '#CD534C', fillOpacity: 1}).bindPopup(txt).addTo(map);
+  });
+  map.fitBounds(L.geoJSON(d.corridor).getBounds(), {paddingTopLeft: [300, 20], paddingBottomRight: [20, 20]});
+  draw();
+});
+document.getElementById('b1').onclick = function () { mode = 'now'; draw(); };
+document.getElementById('b2').onclick = function () { mode = 'full'; draw(); };
+if (window.parent !== window) window.parent.postMessage({edmapReady: true}, '*');
+</script></body></html>
