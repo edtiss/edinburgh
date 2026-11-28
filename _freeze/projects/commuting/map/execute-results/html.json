@@ -3,9 +3,7 @@
   "result": {
     "engine": "knitr",
     "markdown": "---\ntitle: \"Commuting into Edinburgh: interactive map\"\ndescription: \"Pick any area to see where people commute to and from in Edinburgh, and how they travel.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n\nPick an area, on the map or by name, to see where its **workers** live or where its **residents** work, and how they get there. It covers commutes to a workplace in Edinburgh, from the 2022 census adjusted to 2024. Read the [analysis](index.html) for who could switch from the car.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<iframe src=\"../../maps/commuting.html?embed=1\" class=\"edmap-frame\" loading=\"lazy\" title=\"commuting\" style=\"height:820px\"></iframe>\n<p class=\"edmap-open\">\n<a href=\"../../maps/commuting.html\">Open the map full screen</a>\n</p>\n```\n\n:::\n:::\n\n",
-    "supporting": [
-      "map_files"
-    ],
+    "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],
