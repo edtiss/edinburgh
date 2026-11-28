@@ -41,6 +41,7 @@
 
     // ---- markup -------------------------------------------------------------
     root.classList.add("edmap"); if (cfg.theme === "light") root.classList.add("light");
+    if (/[?&]fill=1/.test(location.search)) root.classList.add("fill");
     const head = embed ? "" :
       "<header><h1>" + esc(cfg.title) + "</h1>" + (cfg.lede ? '<p class="lede">' + cfg.lede + "</p>" : "") + "</header>" +
       (cfg.facts ? '<ul class="facts">' + cfg.facts.map(f => "<li>" + f + "</li>").join("") + "</ul>" : "");
@@ -218,7 +219,7 @@
   function mountBubbles(root, cfg) {
     const embed = /[?&]embed=1/.test(location.search) || cfg.embed;
     const sets = cfg.sets;
-    root.classList.add("edmap");
+    root.classList.add("edmap"); if (/[?&]fill=1/.test(location.search)) root.classList.add("fill");
     const head = embed ? "" :
       "<header><h1>" + esc(cfg.title) + "</h1>" + (cfg.lede ? '<p class="lede">' + cfg.lede + "</p>" : "") + "</header>" +
       (cfg.facts ? '<ul class="facts">' + cfg.facts.map(f => "<li>" + f + "</li>").join("") + "</ul>" : "");

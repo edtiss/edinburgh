@@ -11,6 +11,7 @@ description: "Every cycle hangar in Edinburgh, who is waiting for a space, and w
 #| include: false
 source("R/edtiss_style.R")
 source("R/edmap.R")
+source("R/site.R")
 library(tidyverse)
 library(sf)
 dir <- "projects/hangars/data"
@@ -19,6 +20,12 @@ req  <- read_csv(file.path(dir, "requests.csv"), show_col_types = FALSE)
 wards <- st_read(file.path(dir, "wards.geojson"), quiet = TRUE)
 tot <- function(x) sum(x, na.rm = TRUE)
 fmt <- function(x) format(round(x), big.mark = ",")
+```
+
+```{r tabs}
+#| echo: false
+#| output: asis
+project_tabs("hangars", "analysis")
 ```
 
 ::: findings
@@ -31,80 +38,11 @@ A cycle hangar is a locked, on-street shed for people with nowhere to keep a bik
 
 ## The map
 
-Each red circle is a hangar, sized by total demand (spaces filled plus people waiting). The navy circle inside it is the spaces already filled, so the red ring around it is the queue. Yellow dashed circles are postcodes where people have requested a new hangar. Switch years, or switch to *Change* to see where demand grew.
+::: {.map-card}
+[![](thumbnail.png){fig-alt="Map of Edinburgh's cycle hangars: red circles for demand, navy for spaces filled, yellow for requests for a new hangar."}](map.html)
 
-```{r map}
-#| output: false
-cols <- c(demand = "#A73030", filled = "#003C67", req = "#EFC000", reqline = "#8F7700", change = "#8F7700")
-m_per <- 50 / 12          # metres of circle radius per person, as in the original map
-
-popup <- function(ward, place, ...) paste0("<strong>", ward, "</strong><br/>", place, "<br/>", paste(..., sep = ""))
-
-year_set <- function(yr) {
-  d  <- hang; r <- req
-  dem <- d[[paste0("total_demand_", yr)]]; fil <- d[[paste0("spaces_filled_", yr)]]; wl <- d[[paste0("waiting_list_", yr)]]
-  rq  <- r[[paste0("Requests_", yr)]]
-  place_r <- if (yr == "26") r$postcode else r$Street
-  top <- d |> mutate(dem = dem, fil = fil, wl = wl) |> filter(!is.na(dem)) |> arrange(desc(wl)) |> slice_head(n = 15)
-  list(name = paste0("20", yr),
-       layers = list(
-         edmap_layer(d$lat, d$lon, dem * m_per, cols["demand"], 0.6,
-                     html = popup(d$Ward, d$Street, dem, " total demand (", fil, " spots taken + ", wl, " on the waiting list)"),
-                     tip = paste0(d$Street, ": ", wl, " waiting")),
-         edmap_layer(d$lat, d$lon, fil * m_per, cols["filled"], 1,
-                     html = popup(d$Ward, d$Street, fil, " spots taken<br/>", wl, " on the waiting list"),
-                     tip = paste0(d$Street, ": ", fil, " spots taken")),
-         edmap_layer(r$lat, r$lon, rq * 50 / 8, cols["req"], 0.4, stroke = cols["reqline"], dash = TRUE,
-                     html = popup(r$Ward, place_r, rq, " cyclists have requested a hangar"),
-                     tip = paste0(rq, " requests, ", place_r))),
-       rank = lapply(seq_len(nrow(top)), function(i)
-         list(label = top$Street[i], tag = paste0(top$wl[i], " waiting"), lat = top$lat[i], lon = top$lon[i])))
-}
-
-change_set <- function(from) {
-  d <- hang; r <- req
-  cd <- d$total_demand_26 - d[[paste0("total_demand_", from)]]
-  cr <- r$Requests_26 - r[[paste0("Requests_", from)]]
-  top <- d |> mutate(cd = cd) |> filter(!is.na(cd)) |> arrange(desc(cd)) |> slice_head(n = 15)
-  list(name = paste0("Change (26 v ", from, ")"),
-       layers = list(
-         edmap_layer(d$lat, d$lon, pmax(cd, 0) * 50 / 6, cols["change"], 0.5,
-                     html = popup(d$Ward, d$Street, "New demand for a spot in a hangar: ", cd),
-                     tip = paste0(d$Street, ": +", cd)),
-         edmap_layer(r$lat, r$lon, pmax(cr, 0) * 50 / 6, cols["change"], 0.5,
-                     html = popup(r$Ward, r$Street, "New requests for a hangar: ", cr),
-                     tip = paste0("+", cr, " requests"))),
-       rank = lapply(seq_len(nrow(top)), function(i)
-         list(label = top$Street[i], tag = paste0("+", top$cd[i]), lat = top$lat[i], lon = top$lon[i])))
-}
-
-edmap_bubbles_write(
-  "hangars",
-  sets = list(year_set("26"), year_set("25"), year_set("24"), change_set("25"), change_set("24")),
-  legend = list(list(colour = cols[["demand"]], label = "Total demand"),
-                list(colour = cols[["filled"]], label = "Spots taken"),
-                list(colour = cols[["req"]], label = "Requests for a new hangar", dash = TRUE, stroke = cols[["reqline"]]),
-                list(colour = cols[["change"]], label = "Increase between years")),
-  title = "Edinburgh cycle hangars",
-  lede = "Every cycle hangar in the city, who is waiting for a space, and where people are asking for new ones.",
-  views = list(list(label = "Inner city", bbox = c(-3.26, 55.925, -3.12, 55.98)),
-               list(label = "City centre", bbox = c(-3.235, 55.935, -3.165, 55.965)),
-               list(label = "Leith", bbox = c(-3.2, 55.96, -3.14, 55.99)),
-               list(label = "Whole city", bbox = "all")),
-  areas = edmap_areas(wards, name = "Ward_Name"),
-  landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
-  rank = list(title = "Longest waiting lists"),
-  sets_label = "View",
-  note = "Circle area shows people: a hangar's red circle is spaces filled plus waiting list. Where two hangars share a spot they are drawn on top of each other. Requests are raw counts of people asking for a new hangar, by postcode.",
-  source = "City of Edinburgh Council (Freedom of Information), 2024 to 2026; wards from City of Edinburgh Council; postcodes from ONS"
-)
-```
-
-```{r map-embed}
-#| echo: false
-#| column: page
-edmap_embed("hangars")
-```
+**[Explore the interactive map &rarr;](map.html)** Every hangar and every request for a new one, by year, with the change between years.
+:::
 
 ## Supply and demand over time
 

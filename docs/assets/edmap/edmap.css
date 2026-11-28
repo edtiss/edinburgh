@@ -59,3 +59,7 @@
 .edmap .credit { color: var(--muted); font-size: 12px; margin: 0; }
 @media (max-width: 820px) { .edmap .main { grid-template-columns: minmax(0, 1fr); } .edmap .stage { height: 440px; } .edmap input[type=range] { width: 120px; } }
 .edmap .pop{font-size:13px;line-height:1.45}.edmap .pop strong{font-weight:600}.edmap .legend>div{margin:2px 0}
+/* full-page map (map.qmd pages): the stage fills the window */
+.edmap.fill { gap: 10px; }
+.edmap.fill .stage { height: calc(100vh - 150px); min-height: 420px; }
+.edmap.fill ol.rank { max-height: calc(100vh - 420px); }

@@ -88,16 +88,17 @@ edmap_areas <- function(x, value = NULL, name = NULL, tolerance_m = 20) {
   })
 }
 
-# Drop a map into a Quarto page. height (px) is a starting guess: the frame then
-# grows or shrinks to fit the map (assets/edmap-frames.html).
-edmap_embed <- function(name, height = 760, root = "../..") {
-  src <- sprintf("%s/maps/%s.html?embed=1", root, name)
+# Drop a map into a Quarto page. fill = TRUE makes the map fill the window (use on a
+# page of its own, see projects/<name>/map.qmd); otherwise height (px) is a starting
+# guess and the frame grows or shrinks to fit the map (assets/edmap-frames.html).
+edmap_embed <- function(name, height = 760, fill = FALSE, root = "../..") {
+  q <- if (fill) "?embed=1&fill=1" else "?embed=1"
+  style <- if (fill) "height:calc(100vh - 130px);min-height:520px" else sprintf("height:%dpx", height)
   htmltools::tagList(
-    htmltools::tags$iframe(src = src, class = "edmap-frame", loading = "lazy",
-                           title = name, style = sprintf("height:%dpx", height)),
-    htmltools::tags$p(class = "edmap-open",
-                      htmltools::tags$a(href = sprintf("%s/maps/%s.html", root, name),
-                                        "Open the map full screen")))
+    htmltools::tags$iframe(src = sprintf("%s/maps/%s.html%s", root, name, q), class = "edmap-frame",
+                           loading = "lazy", title = name, style = style, `data-fill` = if (fill) "1"),
+    if (!fill) htmltools::tags$p(class = "edmap-open",
+                      htmltools::tags$a(href = sprintf("%s/maps/%s.html", root, name), "Open the map full screen")))
 }
 
 # ------------------------------------------------------------------------------

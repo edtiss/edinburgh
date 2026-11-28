@@ -46,3 +46,23 @@ figure img, .figure img, p > img { border-radius: 4px; }
 
 // Data and code box at the end of each project
 .callout.sources { font-size: .93rem; }
+
+// Analysis | Map tabs on every project page
+.project-tabs { display: flex; gap: 6px; margin: 0 0 1.4rem; border-bottom: 1px solid #e6e9ec; }
+.project-tabs a { padding: 8px 14px; border-radius: 8px 8px 0 0; color: #5d6a75; text-decoration: none; font-weight: 500; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.project-tabs a:hover { color: #0073C2; }
+.project-tabs a.active { color: #1b2127; border-bottom-color: #0073C2; font-weight: 600; }
+
+// Links out to the Medium article, Bluesky thread and other pick-up
+.elsewhere { border-left: 3px solid #0073C2; padding: 2px 0 2px 14px; margin: 1.2rem 0; background: transparent; }
+.elsewhere b { display: block; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: #5d6a75; }
+.elsewhere ul { margin: .2rem 0 0; padding-left: 1.1rem; }
+
+// Map pages: no title block, map fills the window
+.map-page .quarto-title-block, .map-page #title-block-header { display: none; }
+.map-page .edmap-frame { border-radius: 10px; }
+.map-intro { color: #5d6a75; max-width: 70ch; margin-bottom: .8rem; }
+
+.map-card { border: 1px solid #e6e9ec; border-radius: 10px; padding: 12px; margin: 1rem 0 1.4rem; }
+.map-card img { border-radius: 8px; width: 100%; display: block; margin-bottom: 8px; }
+.map-card p { margin: 0; }
