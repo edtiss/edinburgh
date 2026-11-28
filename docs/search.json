@@ -1,10 +1,94 @@
 [
   {
+    "objectID": "projects/hangars/map.html",
+    "href": "projects/hangars/map.html",
+    "title": "Edinburgh cycle hangars: interactive map",
+    "section": "",
+    "text": "AnalysisInteractive map\n\nRed circles are hangars, sized by total demand (spaces filled plus people waiting); navy is spaces filled, so the red ring is the queue. Yellow dashed circles are requests for a new hangar. Tap anything for its numbers, or read the analysis."
+  },
+  {
+    "objectID": "projects/powderhall/map.html",
+    "href": "projects/powderhall/map.html",
+    "title": "Powderhall path: interactive map",
+    "section": "",
+    "text": "AnalysisInteractive map\n\nThe red line is the old railway; the dashed yellow line is the extension to the Chancelot and Warriston junction; red dots are ramps. Blue lines are the routes people would take to reach the path, drawn wider where more commuters a day would use them. Use the switch to compare people who cycle now with a theoretical full take-up. Read the analysis for how it works."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh and look at how the city works through its open data: buses, traffic, cycling, commuting, road safety and housing.\nThe aim is simple: find where a small change would make the city work better, show the evidence plainly, and let anyone check it."
+  },
+  {
+    "objectID": "about.html#how-its-made",
+    "href": "about.html#how-its-made",
+    "title": "About",
+    "section": "How it’s made",
+    "text": "How it’s made\nEvery page is written in Quarto with R, from public data, and rebuilt from the full source on GitHub. The interactive maps use OpenStreetMap data via CARTO and CyclOSM background tiles."
+  },
+  {
+    "objectID": "about.html#reuse",
+    "href": "about.html#reuse",
+    "title": "About",
+    "section": "Reuse",
+    "text": "Reuse\nText and charts are CC BY 4.0: reuse them with credit to @edtiss. Code is MIT. Each dataset keeps its own licence, given on its page.\nSpotted a mistake or have an idea? Open an issue."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Edinburgh Analysis",
     "section": "",
     "text": "Cycle hangars\n\n\nEvery cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones.\n\n\nInteractive mapAnalysis"
+  },
+  {
+    "objectID": "projects/powderhall/index.html",
+    "href": "projects/powderhall/index.html",
+    "title": "How many people would use the Powderhall path?",
+    "section": "",
+    "text": "AnalysisInteractive map\nThe Powderhall line is a disused railway that runs from Marionville Road, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark’s Park. The council wants to turn it into a walking and cycling path, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. This page gives one, from the census and a model of the routes cyclists choose."
+  },
+  {
+    "objectID": "projects/powderhall/index.html#the-two-numbers",
+    "href": "projects/powderhall/index.html#the-two-numbers",
+    "title": "How many people would use the Powderhall path?",
+    "section": "The two numbers",
+    "text": "The two numbers\nThe lower figure is the number of people who already cycle to work and whose safest route would use the path. The upper figure adds every car commuter with a cyclable distance, a trip under 5.2 km, whose safest cycle route would use the path, as if all of them switched. That is a ceiling, not a forecast. Real take-up will sit between the two.\n\n\n\n\n\n\n\n\n\nEach commuter makes a trip there and back, so the daily trips on the path are about double: roughly 1,400 for current cyclists and 3,600 at full take-up."
+  },
+  {
+    "objectID": "projects/powderhall/index.html#where-they-live",
+    "href": "projects/powderhall/index.html#where-they-live",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Where they live",
+    "text": "Where they live\nThe path is in the middle of Leith, Easter Road and Meadowbank, and that is where its users live."
+  },
+  {
+    "objectID": "projects/powderhall/index.html#a-safer-route-not-a-big-detour",
+    "href": "projects/powderhall/index.html#a-safer-route-not-a-big-detour",
+    "title": "How many people would use the Powderhall path?",
+    "section": "A safer route, not a big detour",
+    "text": "A safer route, not a big detour\nThe path only draws people who are already going that way. Nine in ten of the existing cyclists who would use it would add no more than 10% to their journey: people choose it for safety, not speed."
+  },
+  {
+    "objectID": "projects/powderhall/index.html#how-the-model-works",
+    "href": "projects/powderhall/index.html#how-the-model-works",
+    "title": "How many people would use the Powderhall path?",
+    "section": "How the model works",
+    "text": "How the model works\nI took the 2022 census journey-to-work flows between intermediate zones, uplifted to 2024 by home council for the return to the office. I added the old line to the OpenStreetMap network as a path with the lowest cost of any route, against higher costs on roads that rise with traffic and road type, joined to the street network only at its two ends and at ramps from Leith Walk, Easter Road, Broughton Road, Marionville Road, Restalrig Road South, the Water of Leith Walkway and the Chancelot and Warriston paths. Roads with a cycle track or lane in OpenStreetMap, such as Leith Walk, are weighted as safe routes. The route is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, plus about 150 metres of new path to the junction of the Chancelot and Warriston paths.\nEvery pair of zones with an end within 12 km of the path was routed by bike twice, with and without the path. Routes are chosen on a safety-weighted cost, so busy roads are costly and the path is cheap. A trip uses the path when the path is on its cheapest route. I counted existing cycle commuters for trips up to 15 km and car commuters for trips up to 5.2 km, the distance within which most Edinburgh commuters who cycle already do so."
+  },
+  {
+    "objectID": "projects/powderhall/index.html#checking-the-model-against-the-counter",
+    "href": "projects/powderhall/index.html#checking-the-model-against-the-counter",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Checking the model against the counter",
+    "text": "Checking the model against the counter\nI tested the model against the cycle counter on the Leith Walk lane at the Omni Centre, which counts every cyclist and is shown on this site. The weekday average there in 2024 was 1,663 cyclists. The model, which only knows about commuters, puts about 1,700 on the busiest link at that spot once each commuter is counted both ways, so no uplift was needed. That is a close match for a model that ignores shopping, leisure and school trips, and one counter is a thin test: treat it as a sign the model is the right size, not as proof."
+  },
+  {
+    "objectID": "projects/powderhall/index.html#caveats",
+    "href": "projects/powderhall/index.html#caveats",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Caveats",
+    "text": "Caveats\nThe weighting is an assumption: the path wins because it avoids busy roads, and a stronger preference for safe routes draws more people. Zones are routed centre to centre, so short trips within a single zone are not counted, which makes the totals conservative. Hills, junction delays and the quality of the ramps are not modelled. The lower figure uses commuting only, so leisure, school and shopping trips would add to it. Full take-up is a theoretical ceiling. The route is traced from the old railway in OpenStreetMap, not from a council design, so the real alignment may differ.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland, intermediate zone flows; boundaries from the Scottish Government (OGL)\nRoads and paths and the old railway line: © OpenStreetMap contributors (ODbL)\nStatus of the project: Edinburgh Liberal Democrats, September 2025; edi.bike, 20 April 2026; The Edinburgh Reporter, May 2024\nMap background: © OpenStreetMap contributors, CARTO\nOpen code and data: the tables behind this page and the scripts that build them are in the GitHub repository."
   },
   {
     "objectID": "projects/hangars/index.html",
@@ -32,34 +116,6 @@
     "href": "projects/hangars/index.html#caveats",
     "title": "Edinburgh wants far more cycle hangars than it has",
     "section": "Caveats",
-    "text": "Caveats\nDemand is spaces filled plus the waiting list. Someone can be on the waiting list for more than one hangar, so the true number of people is lower than the sum, and hangars close together share many of the same people. The original analysis adjusted for this by assuming overlap between nearby hangars; the adjusted totals are in the data tables (*_adj columns). Hangars are matched between years by location, because the council’s lists carry no hangar ID that is stable across years.\n\n\n\n\n\n\nData\n\n\n\n\nHangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)\nWard boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)\nMap background: © OpenStreetMap contributors, CyclOSM / CARTO\nOpen code and data: the tables behind this page and the script that builds them are in the GitHub repository."
-  },
-  {
-    "objectID": "projects/hangars/map.html",
-    "href": "projects/hangars/map.html",
-    "title": "Edinburgh cycle hangars: interactive map",
-    "section": "",
-    "text": "AnalysisInteractive map\n\nRed circles are hangars, sized by total demand (spaces filled plus people waiting); navy is spaces filled, so the red ring is the queue. Yellow dashed circles are requests for a new hangar. Tap anything for its numbers, or read the analysis."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh and look at how the city works through its open data: buses, traffic, cycling, commuting, road safety and housing.\nThe aim is simple: find where a small change would make the city work better, show the evidence plainly, and let anyone check it."
-  },
-  {
-    "objectID": "about.html#how-its-made",
-    "href": "about.html#how-its-made",
-    "title": "About",
-    "section": "How it’s made",
-    "text": "How it’s made\nEvery page is written in Quarto with R, from public data, and rebuilt from the full source on GitHub. The interactive maps use OpenStreetMap data via CARTO and CyclOSM background tiles."
-  },
-  {
-    "objectID": "about.html#reuse",
-    "href": "about.html#reuse",
-    "title": "About",
-    "section": "Reuse",
-    "text": "Reuse\nText and charts are CC BY 4.0: reuse them with credit to @edtiss. Code is MIT. Each dataset keeps its own licence, given on its page.\nSpotted a mistake or have an idea? Open an issue."
+    "text": "Caveats\nDemand is spaces filled plus the waiting list. Someone can be on the waiting list for more than one hangar, so the true number of people is lower than the sum, and hangars close together share many of the same people. The original analysis adjusted for this by assuming overlap between nearby hangars; the adjusted totals are in the data tables (*_adj columns). Hangars are matched between years by location, because the council’s lists carry no hangar ID that is stable across years.\n\n\n\n\n\n\nNoteData\n\n\n\n\nHangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)\nWard boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)\nMap background: © OpenStreetMap contributors, CyclOSM / CARTO\nOpen code and data: the tables behind this page and the script that builds them are in the GitHub repository."
   }
 ]
