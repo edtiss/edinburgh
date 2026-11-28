@@ -1,0 +1,292 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commuting into Edinburgh: who travels where, and how</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="../assets/edmap/edmap.css">
+<style>
+  body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#101316}body.embed{padding:0;background:transparent}
+  .edmap select,.edmap input[type=search]{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;height:34px;box-sizing:border-box}
+  .edmap input[type=search]{width:240px;max-width:100%}
+  .edmap select:focus-visible,.edmap .bars button:focus-visible,.edmap .clear:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
+  .edmap .seg button:disabled{opacity:.4;cursor:default}
+  .edmap .bars{display:flex;flex-direction:column;gap:1px;margin-top:8px}
+  .edmap .bars button{display:grid;grid-template-columns:98px 1fr 38px;gap:8px;align-items:center;font:inherit;font-size:12px;color:var(--fg);background:transparent;border:0;border-radius:5px;padding:2px 4px;text-align:left;cursor:pointer}
+  .edmap .bars button:hover,.edmap .bars button[aria-pressed="true"]{background:var(--line)}
+  .edmap .bars i{display:block;height:9px;border-radius:3px;min-width:1px}
+  .edmap .bars span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .edmap .clear{font:inherit;font-size:12px;color:var(--cool);background:none;border:0;padding:0;margin-top:8px;cursor:pointer;text-decoration:underline}
+  .edmap ol.rank{max-height:260px}
+  .edmap .legend .keys{display:grid;grid-template-columns:auto auto;gap:1px 10px;margin-top:3px}
+  .edmap .legend .sw{height:4px;width:14px;border-radius:2px;vertical-align:2px}
+  @media (max-width:560px){.edmap .group.find,.edmap input[type=search]{width:100%}.edmap .legend{font-size:10px;padding:5px 7px}.edmap .view{padding:5px 8px;font-size:11px}.edmap .views{right:52px}}
+</style></head><body>
+<div id="map" class="edmap">
+  <header><h1>Commuting into Edinburgh</h1><p class="lede">Pick an area to see where its workers live, or where its residents work, and how they get there.</p></header>
+  <div class="controls">
+    <div class="group"><span class="lab">Show</span><div class="seg" id="dir">
+      <button data-v="work" aria-pressed="true">Who works here</button><button data-v="live" aria-pressed="false">Who lives here</button></div></div>
+    <div class="group"><label class="lab" for="mode">Travel</label><select id="mode"></select></div>
+    <div class="group find"><input type="search" id="find" list="areas" placeholder="Find an area, e.g. Leith or Dalkeith" aria-label="Find an area" autocomplete="off"><datalist id="areas"></datalist></div>
+  </div>
+  <div class="main"><div class="stage"><div class="lmap"></div><div class="views"></div><div class="legend"></div></div>
+    <aside class="side"><div class="detail" aria-live="polite">Loading…</div><h2></h2><ol class="rank"></ol></aside></div>
+  <p class="note">2022 Census, scaled to 2024 for the return to the office. Journeys to a workplace in Edinburgh only: home workers and people with no fixed workplace are left out. Lines join the centres of census areas (intermediate zones); they aren't the route taken. Routes with fewer than 5 people aren't drawn but still count in the totals. These are estimates, and small numbers are rough. Bus includes the tram.</p>
+  <p class="credit">Data: <a href="https://www.scotlandscensus.gov.uk/">Scotland's Census 2022</a> (National Records of Scotland, OGL), Transport Scotland; map by @edtiss</p>
+</div>
+<script src="../assets/leaflet/leaflet.js"></script>
+<script src="../assets/edmap/edmap.js"></script>
+<script>
+(function () {
+  "use strict";
+  // same order as projects/commuting/pipeline/make_map_data.R; JCO colours [light map, dark map]
+  var MODES = [
+    { key: "drive",     label: "Drive",         verb: "drive",                col: ["#CD534C", "#CD534C"] },
+    { key: "passenger", label: "Car passenger", verb: "go as a car passenger", col: ["#8F7700", "#B89B12"] },
+    { key: "bus",       label: "Bus or tram",   verb: "take the bus or tram",  col: ["#0073C2", "#2A93DA"] },
+    { key: "train",     label: "Train",         verb: "take the train",        col: ["#7AA6DC", "#B4D0F0"] },
+    { key: "walk",      label: "Walk",          verb: "walk",                  col: ["#003C67", "#F2F4F6"] },
+    { key: "cycle",     label: "Cycle",         verb: "cycle",                 col: ["#EFC000", "#EFC000"] },
+    { key: "other",     label: "Other",         verb: "travel another way",    col: ["#868686", "#868686"] }
+  ];
+  var K = MODES.length, MIN_LINE = 5, CITY = "City of Edinburgh";
+  var VIEWS = [["City centre", [[55.935, -3.235], [55.966, -3.165]]], ["Edinburgh", [[55.885, -3.40], [55.99, -3.09]]],
+               ["South east Scotland", [[55.70, -3.80], [56.20, -2.65]]]];
+  if (/[?&]embed=1/.test(location.search)) { document.body.classList.add("embed"); document.querySelector("header").remove(); }
+  var root = document.getElementById("map"), $ = function (s) { return root.querySelector(s); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var dark = (EdMap.urlTheme() || (EdMap.systemDark() ? "dark" : "light")) === "dark";
+
+  var el = $(".lmap");
+  var map = L.map(el, { zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 100, minZoom: 6, maxZoom: 17 });
+  L.control.zoom({ position: "topright" }).addTo(map);
+  map.attributionControl.setPrefix(false);
+  map.createPane("commute").style.zIndex = 450;
+  var canvas = L.canvas({ pane: "commute", tolerance: 6, padding: 0.3 });
+  var base = EdMap.plainBase(map, el);
+  var layer = L.layerGroup().addTo(map);
+  VIEWS.forEach(function (v) {
+    var b = document.createElement("button"); b.className = "view"; b.textContent = v[0];
+    b.onclick = function () { map.fitBounds(v[1]); }; $(".views").appendChild(b);
+  });
+  map.fitBounds(VIEWS[1][1]);
+
+  var A = [], F, N = 0, label = [], byWork = [], byHome = [], outlines = null, routes = {};
+  var st = { sel: -1, dir: "work", mode: -1 };
+
+  /* ---- numbers ------------------------------------------------------------- */
+  var val = function (row, mode) {                 // people on one home-work pair, one mode or all
+    if (mode >= 0) return F[row + 2 + mode] ;
+    var s = 0; for (var k = 0; k < K; k++) s += F[row + 2 + k]; return s;
+  };
+  var main = function (row) { var best = 0; for (var k = 1; k < K; k++) if (F[row + 2 + k] > F[row + 2 + best]) best = k; return best; };
+  var fmt = function (n) {                         // estimates, so rounded
+    if (n > 0 && n < MIN_LINE) return "under " + MIN_LINE;
+    var step = n >= 1000 ? 100 : n >= 100 ? 10 : 1;
+    return (Math.round(n / step) * step).toLocaleString("en-GB");
+  };
+  var rowsFor = function (i, dir) { return (dir === "work" ? byWork : byHome)[i] || []; };
+  var inCity = function (i) { return A[i].council === CITY; };
+  var other = function (row) { return st.dir === "work" ? F[row] : F[row + 1]; };   // the far end of a pair
+  function modeTotals(rows) {
+    var t = new Array(K).fill(0);
+    rows.forEach(function (r) { for (var k = 0; k < K; k++) t[k] += F[r + 2 + k]; });
+    return t;
+  }
+  function overview() {                            // commuters per area, nothing selected
+    var out = [];
+    for (var i = 0; i < N; i++) {
+      var v = rowsFor(i, st.dir).reduce(function (s, r) { return s + val(r, st.mode); }, 0);
+      if (v > 0) out.push({ i: i, v: v });
+    }
+    return out.sort(function (a, b) { return b.v - a.v; });
+  }
+  function partners() {                            // the far ends of the selected area's commutes
+    return rowsFor(st.sel, st.dir).map(function (r) { return { i: other(r), r: r, v: val(r, st.mode) }; })
+      .filter(function (p) { return p.v > 0; }).sort(function (a, b) { return b.v - a.v; });
+  }
+
+  /* ---- map ----------------------------------------------------------------- */
+  var tone = function (k) { return MODES[k].col[dark ? 1 : 0]; };
+  var allCol = function () { return dark ? "#7AA6DC" : "#003C67"; };
+  var zf = function () { return Math.min(1.7, Math.max(0.65, Math.pow(2, (map.getZoom() - 11.5) / 3))); };
+  function dot(i, r, opt, tip) {
+    var m = L.circleMarker([A[i].lat, A[i].lon], Object.assign({ renderer: canvas, pane: "commute", radius: r }, opt));
+    m.bindTooltip(tip, { direction: "top", offset: [0, -3], className: "edmap-tip" });
+    m.on("click", function (e) { L.DomEvent.stopPropagation(e); select(i, false); });
+    return m.addTo(layer);
+  }
+  function draw() {
+    layer.clearLayers(); routes = {};
+    var z = zf(), edge = dark ? "rgba(0,0,0,.55)" : "rgba(255,255,255,.85)";
+    if (st.sel < 0) {
+      var list = overview(), top = list.length ? list[0].v : 1;
+      list.slice().reverse().forEach(function (p) {
+        dot(p.i, (2 + 13 * Math.sqrt(p.v / top)) * z, { color: edge, weight: 0.8, fillColor: st.mode < 0 ? allCol() : tone(st.mode), fillOpacity: 0.82 },
+            esc(label[p.i]) + ": " + fmt(p.v));
+      });
+      return;
+    }
+    if (outlines && outlines[st.sel])
+      L.polygon(outlines[st.sel], { renderer: canvas, pane: "commute", color: dark ? "#fff" : "#1b2127", weight: 1.6, fillOpacity: 0.08, interactive: false }).addTo(layer);
+    var P = partners(), shown = {};
+    P.slice().reverse().forEach(function (p) {          // small routes first, big ones on top
+      if (p.i === st.sel || p.v < MIN_LINE) return;
+      var c = tone(st.mode < 0 ? main(p.r) : st.mode);
+      routes[p.i] = L.polyline([[A[p.i].lat, A[p.i].lon], [A[st.sel].lat, A[st.sel].lon]],
+          { renderer: canvas, pane: "commute", color: c, weight: Math.min(14, 0.6 + 0.75 * Math.sqrt(p.v)) * z, opacity: p.v < 12 ? 0.5 : 0.82 })
+        .bindTooltip(routeTip(p), { sticky: true, className: "edmap-tip" }).addTo(layer);
+      shown[p.i] = { p: p, c: c };
+    });
+    for (var i = 0; i < N; i++) if (i !== st.sel && !shown[i])      // every other area stays tappable
+      dot(i, 2.2 * z, { stroke: false, fillColor: dark ? "#8b949c" : "#6b7580", fillOpacity: 0.4 }, esc(label[i]));
+    Object.keys(shown).forEach(function (i) {
+      var s = shown[i]; dot(+i, Math.min(8, 2.4 + 0.35 * Math.sqrt(s.p.v)) * z, { color: edge, weight: 0.8, fillColor: s.c, fillOpacity: 1 }, routeTip(s.p));
+    });
+    dot(st.sel, 7 * z, { color: dark ? "#fff" : "#1b2127", weight: 3, fillColor: dark ? "#101316" : "#fff", fillOpacity: 1 }, esc(label[st.sel]));
+  }
+  function routeTip(p) {
+    var ends = st.dir === "work" ? [p.i, st.sel] : [st.sel, p.i];
+    var how = st.mode >= 0 ? " " + MODES[st.mode].verb : " commute; most " + MODES[main(p.r)].verb;
+    return esc(label[ends[0]]) + " → " + esc(label[ends[1]]) + "<br><b>" + fmt(p.v) + "</b>" + how;
+  }
+  function legend() {
+    var html;
+    if (st.mode >= 0) html = '<div><span class="sw" style="background:' + tone(st.mode) + '"></span>' + MODES[st.mode].label + "</div><div>" +
+        (st.sel < 0 ? "Bigger dot, more people" : "Thicker line, more people") + "</div>";
+    else if (st.sel < 0) html = "<div>Bigger dot, more people</div><div>Tap one</div>";
+    else html = '<div>Colour: most common way</div><div class="keys">' + MODES.filter(function (m) { return m.key !== "other"; }).map(function (m) {
+        return '<span><span class="sw" style="background:' + m.col[dark ? 1 : 0] + '"></span>' + m.label + "</span>"; }).join("") + "</div>";
+    $(".legend").innerHTML = html;
+  }
+
+  /* ---- panel --------------------------------------------------------------- */
+  function bars(t) {
+    var all = t.reduce(function (a, b) { return a + b; }, 0), max = Math.max.apply(null, t) || 1;
+    if (!all) return "";
+    return '<div class="bars" aria-label="How they travel">' + MODES.map(function (m, k) {
+      var pc = 100 * t[k] / all;
+      return '<button data-k="' + k + '" aria-pressed="' + (st.mode === k) + '" title="Show ' + m.label.toLowerCase() + ' only"><span>' + m.label +
+        '</span><span><i style="width:' + (100 * t[k] / max) + "%;background:" + tone(k) + '"></i></span><span>' + (pc > 0 && pc < 1 ? "<1" : Math.round(pc)) + "%</span></button>";
+    }).join("") + "</div>";
+  }
+  function panel() {
+    var way = st.mode < 0 ? "" : ", " + MODES[st.mode].label.toLowerCase(), rows, list, head, big, sub, title;
+    if (st.sel < 0) {
+      rows = []; for (var r = 0; r < F.length; r += K + 2) rows.push(r);
+      list = overview();
+      head = "All of Edinburgh"; sub = "commute to a workplace in Edinburgh";
+      big = rows.reduce(function (s, r) { return s + val(r, st.mode); }, 0);
+      title = (st.dir === "work" ? "Biggest workplace areas" : "Where most of them live") + way;
+    } else {
+      rows = rowsFor(st.sel, st.dir); list = partners();
+      head = esc(A[st.sel].name) + '<div class="sub">' + esc(A[st.sel].council) + "</div>";
+      sub = st.dir === "work" ? "commute here to work" : "live here and work in Edinburgh";
+      big = list.reduce(function (s, p) { return s + p.v; }, 0);
+      title = (st.dir === "work" ? "Where they live" : "Where they work") + way;
+    }
+    var how = st.mode < 0 ? sub : (st.sel < 0 ? MODES[st.mode].verb + " to a workplace in Edinburgh"
+      : st.dir === "work" ? MODES[st.mode].verb + " to work here" : "live here and " + MODES[st.mode].verb + " to work in Edinburgh");
+    $(".detail").innerHTML = '<div class="name">' + head + '</div><div class="big">' + (big ? fmt(big) : "0") + '</div><div class="sub">' + how + "</div>" +
+      bars(modeTotals(rows)) + (st.sel < 0 ? "" : '<button class="clear">Back to all of Edinburgh</button>');
+    $(".side h2").textContent = title;
+    $(".rank").innerHTML = list.slice(0, 20).map(function (p, n) {
+      var name = p.i === st.sel ? "Within the same area" : esc(A[p.i].name) + (inCity(p.i) ? "" : "<small>" + esc(A[p.i].council) + "</small>");
+      return '<li><button data-i="' + p.i + '"><span class="rk">' + (n + 1) + '</span><span class="nm">' + name + '</span><span class="pill">' + fmt(p.v) + "</span></button></li>";
+    }).join("") || "<li>Nobody in this group.</li>";
+  }
+
+  /* ---- actions ------------------------------------------------------------- */
+  function refresh() {
+    var cityOnly = st.sel >= 0 && !inCity(st.sel);     // outside the city there are only residents to show
+    if (cityOnly) st.dir = "live";
+    [].forEach.call($("#dir").children, function (b) {
+      b.setAttribute("aria-pressed", b.dataset.v === st.dir); b.disabled = cityOnly && b.dataset.v === "work";
+      b.title = b.disabled ? "Workplaces are only mapped inside Edinburgh" : "";
+      b.textContent = st.sel < 0 ? (b.dataset.v === "work" ? "Workplaces" : "Homes") : (b.dataset.v === "work" ? "Who works here" : "Who lives here");
+    });
+    $("#mode").value = st.mode;
+    panel(); legend(); draw();
+  }
+  function select(i, move) {
+    st.sel = i; $("#find").value = i < 0 ? "" : label[i]; refresh();
+    if (i >= 0 && move) {          // show the area and the places most of its commuters come from or go to
+      var P = partners(), all = P.reduce(function (s, p) { return s + p.v; }, 0), sum = 0, pts = [[A[i].lat, A[i].lon]];
+      for (var n = 0; n < P.length && sum < 0.75 * all; n++) { sum += P[n].v; pts.push([A[P[n].i].lat, A[P[n].i].lon]); }
+      map.fitBounds(pts, { padding: [36, 36], maxZoom: 13 });
+    }
+  }
+  function inside(ring, lat, lon) {
+    var hit = false;
+    for (var a = 0, b = ring.length - 1; a < ring.length; b = a++)
+      if ((ring[a][0] > lat) !== (ring[b][0] > lat) && lon < (ring[b][1] - ring[a][1]) * (lat - ring[a][0]) / (ring[b][0] - ring[a][0]) + ring[a][1]) hit = !hit;
+    return hit;
+  }
+  map.on("click", function (e) {      // a tap anywhere inside an area picks it
+    if (!outlines) return;
+    for (var i = 0; i < N; i++) if (outlines[i].some(function (r) { return inside(r, e.latlng.lat, e.latlng.lng); })) return select(i, false);
+  });
+  map.on("zoomend", function () { if (F) draw(); });
+  $("#dir").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || !F) return; st.dir = b.dataset.v; refresh(); });
+  $("#mode").addEventListener("change", function () { st.mode = +this.value; if (F) refresh(); });
+  $(".detail").addEventListener("click", function (e) {
+    if (e.target.closest(".clear")) { select(-1, false); map.fitBounds(VIEWS[1][1]); return; }
+    var b = e.target.closest(".bars button"); if (b) { st.mode = st.mode === +b.dataset.k ? -1 : +b.dataset.k; refresh(); }
+  });
+  $(".rank").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; var i = +b.dataset.i;
+    if (st.sel < 0) return select(i, true);
+    var to = [A[i].lat, A[i].lon];          // with an area picked, the list points out one route
+    if (!map.getBounds().pad(-0.05).contains(to)) map.fitBounds([to, [A[st.sel].lat, A[st.sel].lon]], { padding: [36, 36], maxZoom: 13 });
+    var line = routes[i]; if (line) setTimeout(function () { if (routes[i]) routes[i].openTooltip(routes[i].getCenter()); }, 350);
+    else L.popup({ closeButton: false }).setLatLng(to).setContent(esc(label[i])).openOn(map);
+    if (window.matchMedia("(max-width: 820px)").matches) $(".stage").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  function findArea(loose) {
+    var q = $("#find").value.trim().toLowerCase(); if (!q || !F) return;
+    var i = label.findIndex(function (l) { return l.toLowerCase() === q; });
+    if (i < 0 && loose) {          // Edinburgh areas first, then anywhere
+      var hits = label.map(function (l, n) { return n; }).filter(function (n) { return label[n].toLowerCase().indexOf(q) >= 0; });
+      hits.sort(function (a, b) { return inCity(b) - inCity(a); }); if (hits.length) i = hits[0];
+    }
+    if (i >= 0 && i !== st.sel) select(i, true);
+  }
+  $("#find").addEventListener("input", function () { findArea(false); });
+  $("#find").addEventListener("keydown", function (e) { if (e.key === "Enter") findArea(true); });
+  $("#find").addEventListener("change", function () { findArea(true); });
+
+  /* ---- light and dark: the reader's system setting, or the site's own switch */
+  function theme(t) {
+    dark = t === "dark";
+    root.classList.toggle("ui-dark", dark); root.classList.toggle("bm-dark", dark); document.body.classList.toggle("ui-dark", dark);
+    base.show(t); if (F) refresh();
+  }
+  theme(dark ? "dark" : "light");
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapTheme && !EdMap.urlTheme()) theme(e.data.edmapTheme); });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {
+    if (!EdMap.urlTheme() && !document.body.classList.contains("embed")) theme(e.matches ? "dark" : "light"); });
+  new ResizeObserver(function () { map.invalidateSize(); }).observe($(".stage"));
+
+  var get = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status + " " + u); return r.json(); }); };
+  get("commuting.json").then(function (d) {
+    N = d.areas.name.length;
+    for (var i = 0; i < N; i++) A.push({ name: d.areas.name[i], council: d.areas.council[i], lat: d.areas.lat[i], lon: d.areas.lon[i] });
+    var seen = {}; A.forEach(function (a) { seen[a.name] = (seen[a.name] || 0) + 1; });
+    label = A.map(function (a) { return seen[a.name] > 1 ? a.name + " (" + a.council + ")" : a.name; });
+    F = d.flows;                      // flat: home, work, then one number per mode
+    for (var r = 0; r < F.length; r += K + 2) { (byHome[F[r]] = byHome[F[r]] || []).push(r); (byWork[F[r + 1]] = byWork[F[r + 1]] || []).push(r); }
+    $("#mode").innerHTML = '<option value="-1">All ways</option>' + MODES.map(function (m, k) { return '<option value="' + k + '">' + m.label + "</option>"; }).join("");
+    $("#areas").innerHTML = A.map(function (a, i) { return i; }).sort(function (a, b) { return label[a].localeCompare(label[b]); })
+      .map(function (i) { return '<option value="' + esc(label[i]) + '">' + esc(A[i].council) + "</option>"; }).join("");
+    refresh();
+    return get("commuting-areas.json").then(function (o) { outlines = o; draw(); });
+  }).catch(function (err) { $(".detail").textContent = "Map data could not be loaded (" + err.message + ")."; console.error(err); });
+
+  // tell the page around an embedded map how tall it is, and ask for its light/dark setting
+  if (window.parent !== window) {
+    window.parent.postMessage({ edmapReady: true }, "*");
+    new ResizeObserver(function () { window.parent.postMessage({ edmapHeight: document.body.scrollHeight }, "*"); }).observe(document.body);
+  }
+})();
+</script></body></html>
