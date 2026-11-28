@@ -414,7 +414,10 @@ summary_year <- summary_year %>%
 current_year_point <- tibble(
   date = Sys.Date(),
   `Spaces filled` = sum(combined_data$spaces_filled_26, na.rm = TRUE),
-  `People on waiting list for a hangar` = sum(combined_data$waiting_list_26, na.rm = TRUE)
+  # summary_year.csv's "Demand" column (renamed above) is TOTAL demand -- spaces filled
+  # plus the waiting list (its 2024 and 2025 values match total_demand_24/25) -- so the
+  # new point must be total demand too, not the waiting list alone.
+  `People on waiting list for a hangar` = sum(combined_data$total_demand_26, na.rm = TRUE)
 )
 
 # Adjusted demand and requests never had historical columns in

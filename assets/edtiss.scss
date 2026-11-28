@@ -87,3 +87,14 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .project-card .btns { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
 .project-card .btns a { padding: 7px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; border: 1px solid #0073C2; color: #0073C2; }
 .project-card .btns a.primary { background: #0073C2; color: #fff; }
+
+// Interactive charts (Observable Plot, in {ojs} cells): title, subtitle and caption
+// in the same style as the ggplot images, and a tooltip that follows light/dark
+.ojs-chart { margin: 1rem 0 1.6rem; }
+.ojs-chart .ojs-title { font-weight: 700; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+.ojs-chart .ojs-sub { color: #5d6a75; margin-bottom: .4rem; }
+.ojs-chart .ojs-cap { color: #5d6a75; font-size: .8rem; text-align: right; margin-top: .2rem; }
+.ojs-chart svg { --plot-background: var(--bs-body-bg); }
+.ojs-chart [aria-label="tip"] path { fill: var(--bs-body-bg); stroke: var(--bs-border-color); }
+.ojs-chart [aria-label="tip"] text { font-size: 13px; }
+.ojs-chart div[class$="-swatches"], .ojs-chart [class*="swatches"] { font-family: inherit; font-size: .9rem; }

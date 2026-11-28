@@ -85,3 +85,7 @@ body.ui-dark { background: #101316; }
 .edmap ol.rank button{align-items:center}
 
 .edmap ol.rank .nm{white-space:normal;overflow:visible;text-overflow:clip}
+
+/* fallback tiles (only used if the Esri grey maps fail): plain OpenStreetMap, greyed out */
+.edmap-tiles-grey { filter: grayscale(1) contrast(.85) brightness(1.08); }
+.edmap-tiles-dark { filter: grayscale(1) invert(1) brightness(.75) contrast(.9); }

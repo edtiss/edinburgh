@@ -1,10 +1,10 @@
 ---
-title: "How many people would use the Powderhall path?"
+title: "How many commuters would use the Powderhall path?"
 subtitle: "About 700 existing cycle commuters a day would use the old Powderhall railway line as their safest route. If every car commuter with a cyclable distance cycled, it would be about 1,800."
 date: 2026-11-28
 categories: [Cycling, Map]
 image: thumbnail.png
-description: "A route-choice model of the proposed Powderhall active travel path: who would use it, where they come from, and how much detour they would accept."
+description: "A route-choice model of commuting on the proposed Powderhall active travel path: how many commuters would use it, where they come from, and how much detour they would accept."
 ---
 
 ```{r setup}
@@ -20,6 +20,11 @@ orig <- read_csv(file.path(dir, "origins.csv"), show_col_types = FALSE)
 now  <- sm$existing_using_path[1]
 full <- sm$commuters_per_day[2]
 fmt  <- function(x, to = 10) format(round(x / to) * to, big.mark = ",")
+# What the model covers. When the model changes (non-commuter trips, trips spread over
+# several points in each zone instead of its centre), update these two lines, the title
+# above, and the matching lines at the top of maps/powderhall.html.
+model_covers <- "**Commuters only.** These numbers count people travelling to work, from the 2022 census journey-to-work flows. Shopping, school, leisure and other trips are not in the model yet, so the real number of people using the path would be higher."
+model_points <- "Each area's trips start and end at the centre of that area."
 ```
 
 ```{r tabs}
@@ -31,7 +36,7 @@ project_tabs("powderhall", "analysis")
 ::: {.map-cta}
 [![](thumbnail.png){fig-alt="Map of the routes cyclists would take to reach the Powderhall path"}](map.html)
 
-**See it on the map.** The path, its ramps and the roads people would use to reach it, with a switch between current cyclists and full take-up.<br/>
+**See it on the map.** The path, its ramps and the roads commuters would use to reach it, with a switch between current cyclists and full take-up.<br/>
 [Open the interactive map &rarr;](map.html){.btn}
 :::
 
@@ -42,6 +47,11 @@ project_tabs("powderhall", "analysis")
 :::
 
 The Powderhall line is a disused railway that runs from Marionville Road, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark's Park. The council wants to turn it into a walking and cycling path, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. This page gives one, from the census and a model of the routes cyclists choose.
+
+::: {.callout-important appearance="simple"}
+## What this model counts
+`r model_covers` `r model_points`
+:::
 
 ## The two numbers
 
@@ -130,13 +140,13 @@ I tested the model against the cycle counter on the Leith Walk lane at the Omni 
 
 ## Caveats
 
-The weighting is an assumption: the path wins because it avoids busy roads, and a stronger preference for safe routes draws more people. Zones are routed centre to centre, so short trips within a single zone are not counted, which makes the totals conservative. Hills, junction delays and the quality of the ramps are not modelled. The lower figure uses commuting only, so leisure, school and shopping trips would add to it. Full take-up is a theoretical ceiling. The route is traced from the old railway in OpenStreetMap, not from a council design, so the real alignment may differ.
+The weighting is an assumption: the path wins because it avoids busy roads, and a stronger preference for safe routes draws more people. Zones are routed centre to centre, so short trips within a single zone are not counted, which makes the totals conservative. Hills, junction delays and the quality of the ramps are not modelled. The model counts commuters only, so leisure, school and shopping trips would add to both figures. Full take-up is a theoretical ceiling. The route is traced from the old railway in OpenStreetMap, not from a council design, so the real alignment may differ.
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Journey to work: 2022 Census, National Records of Scotland, intermediate zone flows; boundaries from the Scottish Government (OGL)
 - Roads and paths and the old railway line: © OpenStreetMap contributors (ODbL)
 - Status of the project: [Edinburgh Liberal Democrats, September 2025](https://www.edinburghlibdems.org/news/article/update-on-the-powderhall-railway-line-path); [edi.bike, 20 April 2026](https://buttondown.com/edi.bike/archive/issue-141-20th-apr-26/); [The Edinburgh Reporter, May 2024](https://theedinburghreporter.co.uk/2024/05/council-nearing-deal-on-powderhall-railway-line)
-- Map background: © OpenStreetMap contributors, CARTO
+- Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 - Open code and data: the tables behind this page and the scripts that build them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/powderhall).
 :::

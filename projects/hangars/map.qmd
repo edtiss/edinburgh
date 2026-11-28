@@ -1,6 +1,6 @@
 ---
 title: "Edinburgh cycle hangars: interactive map"
-description: "Every cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones."
+description: "Every cycle hangar in Edinburgh: total demand, spaces filled, and where people are asking for new ones."
 page-layout: full
 toc: false
 body-classes: map-page
@@ -25,15 +25,18 @@ wards <- st_read(file.path(dir, "wards.geojson"), quiet = TRUE)
 project_tabs("hangars", "map")
 ```
 
-The first view adds up everyone who wants a hangar space and hasn't got one: the waiting lists plus the requests for new hangars. *Hangars* shows each hangar's queue, and *Requests* shows where people are asking for one that doesn't exist. Tap a circle for its numbers, or read the [analysis](index.html).
+The first view shows **total demand** at each hangar: everyone who has a space plus everyone on the waiting list. The red circle is total demand and the blue circle inside it is spaces filled, so the more red you can see, the further demand outstrips supply. *Requests for new hangars* shows where people are asking for a hangar that doesn't exist yet. Tap a circle for its numbers, or read the [analysis](index.html).
 
 ```{r map}
 #| output: false
-cols <- c(demand = "#A73030", filled = "#003C67", req = "#EFC000", reqline = "#8F7700", grow = "#CD534C")
+# colours: strong in light mode, with brighter twins for dark mode (edmap_layer's *_dark)
+cols <- list(demand = "#C62828", demand_dk = "#FF5C5C", filled = "#003C67", filled_dk = "#8CC8FF",
+             edge = "#ffffff", edge_dk = "#1b1d20",
+             req = "#F2B705", req_dk = "#FFD23F", reqline = "#8A6500", reqline_dk = "#FFE9A0")
 m_per <- 50 / 12          # metres of circle radius per person
 clean <- function(x) trimws(gsub("\\s+", " ", gsub("\\s*\\(CHP[^)]*\\)", "", x)))
 num <- function(x) format(round(x), big.mark = ",")
-pop <- function(name, ward, ...) paste0("<strong>", name, "</strong><br/><span style='color:#5d6a75'>", ward, "</span><br/>", ...)
+pop <- function(name, ward, ...) paste0("<strong>", name, "</strong><br/><span style='opacity:.7'>", ward, "</span><br/>", ...)
 
 # one row per hangar location (several council records share a spot)
 H <- hang |> mutate(name = clean(Street), name = ifelse(grepl("^CHP", name), paste("Hangars", gsub(" \\+ CHP-", "/", name)), name)) |>
@@ -49,75 +52,59 @@ R <- req |> mutate(name = clean(Street), cy = floor(lat / 0.003), cx = floor(lon
             across(starts_with("Requests_"), ~ sum(.x, na.rm = TRUE)), .groups = "drop")
 
 top_rank <- function(df, val, tag, n = 15)
-  df |> mutate(v = val) |> filter(!is.na(v), v > 0) |> arrange(desc(v)) |> slice_head(n = n) |>
-  (\(t) lapply(seq_len(nrow(t)), function(i) list(label = t$name[i], sub = t$Ward[i], tag = tag(t$v[i]), lat = t$lat[i], lon = t$lon[i])))()
+  df |> mutate(v = val, i = row_number()) |> filter(!is.na(v), v > 0) |> arrange(desc(v)) |> slice_head(n = n) |>
+  (\(t) lapply(seq_len(nrow(t)), function(k) list(label = t$name[k], sub = t$Ward[k], tag = tag(t$i[k]), lat = t$lat[k], lon = t$lon[k])))()
 
-hangar_set <- function(yr) {
+# total demand (spaces filled + waiting list) with spaces filled drawn on top
+demand_set <- function(yr) {
   fil <- H[[paste0("spaces_filled_", yr)]]; wl <- H[[paste0("waiting_list_", yr)]]; dem <- H[[paste0("total_demand_", yr)]]
-  html <- pop(H$name, H$Ward, "<b>", num(wl), "</b> waiting<br/><b>", num(fil), "</b> spaces filled")
-  list(name = paste0("20", yr), rankTitle = "Longest waiting lists",
-       legend = list(list(colour = cols[["demand"]], label = "Waiting list (the red ring)"),
-                     list(colour = cols[["filled"]], label = "Spaces filled")),
+  per <- ifelse(!is.na(fil) & fil > 0, sprintf("<br/><b>%s</b> people for every space filled", formatC(dem / fil, format = "f", digits = 1)), "")
+  html <- pop(H$name, H$Ward, "<b>", num(dem), "</b> total demand<br/><b>", num(fil), "</b> spaces filled<br/>",
+              num(wl), " on the waiting list", per)
+  tip <- paste0(H$name, ": ", num(dem), " total demand, ", num(fil), " spaces filled")
+  list(name = paste0("20", yr), rankTitle = "Highest total demand (demand / spaces filled)",
+       legend = list(list(colour = cols$demand, colourDark = cols$demand_dk, label = "Total demand (people with a space + people waiting)"),
+                     list(colour = cols$filled, colourDark = cols$filled_dk, label = "Spaces filled")),
        layers = list(
-         edmap_layer(H$lat, H$lon, dem * m_per, cols["demand"], 0.55, stroke = "#ffffff", weight = 0.8, html = html,
-                     tip = paste0(H$name, ": ", num(wl), " waiting")),
-         edmap_layer(H$lat, H$lon, fil * m_per, cols["filled"], 0.95, html = html,
-                     tip = paste0(H$name, ": ", num(wl), " waiting"))),
-       rank = top_rank(H, wl, function(v) paste0(num(v), " waiting")))
+         edmap_layer(H$lat, H$lon, dem * m_per, cols$demand, 0.85, stroke = cols$edge, weight = 0.8, html = html, tip = tip,
+                     fill_dark = cols$demand_dk, stroke_dark = cols$edge_dk),
+         edmap_layer(H$lat, H$lon, fil * m_per, cols$filled, 1, html = html, tip = tip, fill_dark = cols$filled_dk)),
+       rank = top_rank(H, dem, function(i) paste0(num(dem[i]), " / ", num(fil[i]))))
 }
 
 request_set <- function(yr) {
   n <- R[[paste0("Requests_", yr)]]
   list(name = paste0("20", yr), rankTitle = "Most requests for a new hangar",
-       legend = list(list(colour = cols[["req"]], label = "People asking for a hangar, pooled in 300 m cells", dash = TRUE, stroke = cols[["reqline"]])),
-       layers = list(edmap_layer(R$lat, R$lon, 40 * sqrt(n), cols["req"], 0.45, stroke = cols[["reqline"]], dash = TRUE,
+       legend = list(list(colour = cols$req, colourDark = cols$req_dk, label = "People asking for a hangar, pooled in 300 m cells",
+                          dash = TRUE, stroke = cols$reqline, strokeDark = cols$reqline_dk)),
+       layers = list(edmap_layer(R$lat, R$lon, 40 * sqrt(n), cols$req, 0.6, stroke = cols$reqline, dash = TRUE,
+                                 fill_dark = cols$req_dk, stroke_dark = cols$reqline_dk,
                                  html = pop(paste0("Near ", R$name), R$Ward, "<b>", num(n), "</b> ", ifelse(n == 1, "person has", "people have"), " asked for a hangar"),
                                  tip = paste0("Near ", R$name, ": ", num(n)))),
-       rank = top_rank(R, n, function(v) paste0(num(v), " asking")))
+       rank = top_rank(R, n, function(i) paste0(num(n[i]), " asking")))
 }
-
-# unresolved demand: people on a waiting list plus people who have asked for a hangar, pooled in the same 300 m cells
-cellkey <- function(lat, lon) paste(floor(lat / 0.003), floor(lon / 0.005))
-unresolved_set <- function(yr) {
-  hw <- H |> transmute(key = cellkey(lat, lon), lat, lon, name, Ward, wait = coalesce(.data[[paste0("waiting_list_", yr)]], 0), ask = 0)
-  rr <- req |> transmute(key = cellkey(lat, lon), lat, lon, name = clean(Street), Ward, wait = 0, ask = coalesce(.data[[paste0("Requests_", yr)]], 0))
-  C <- bind_rows(hw, rr) |> mutate(n = wait + ask) |> group_by(key) |>
-    summarise(Ward = Ward[which.max(n)], name = name[which.max(n)], lat = weighted.mean(lat, n + 0.01), lon = weighted.mean(lon, n + 0.01),
-              wait = sum(wait), ask = sum(ask), n = wait + ask, .groups = "drop") |> filter(n > 0)
-  list(name = paste0("20", yr), rankTitle = "Most unresolved demand",
-       legend = list(list(colour = cols[["grow"]], label = "People waiting for a hangar + people asking for one")),
-       layers = list(edmap_layer(C$lat, C$lon, 35 * sqrt(C$n), cols["grow"], 0.6, stroke = "#ffffff", weight = 0.8,
-                                 html = pop(paste0("Near ", C$name), C$Ward, "<b>", num(C$n), "</b> people without a space<br/>",
-                                            num(C$wait), " on a waiting list<br/>", num(C$ask), " asking for a new hangar"),
-                                 tip = paste0("Near ", C$name, ": ", num(C$n)))),
-       rank = top_rank(C, C$n, function(v) num(v)))
-}
-
-w26 <- hang |> group_by(Ward) |> summarise(w = sum(waiting_list_26, na.rm = TRUE)) |> arrange(desc(w))
 
 edmap_bubbles_write(
   "hangars",
-  sets = list(unresolved_set("26"), unresolved_set("25"), unresolved_set("24"),
-              hangar_set("26"), hangar_set("25"), hangar_set("24"),
+  sets = list(demand_set("26"), demand_set("25"), demand_set("24"),
               request_set("26"), request_set("25"), request_set("24")),
-  groups = list(list(name = "Unresolved demand", sets = I(0:2)), list(name = "Hangars", sets = I(3:5)),
-                list(name = "Requests for new hangars", sets = I(6:8))),
+  groups = list(list(name = "Total demand and spaces filled", sets = I(0:2)),
+                list(name = "Requests for new hangars", sets = I(3:5))),
   groups_label = "Show", sets_label = "Year",
   legend = list(),
   title = "Edinburgh cycle hangars",
-  basemap = "cycling",
-  lede = "Every cycle hangar in the city, who is waiting for a space, and where people are asking for more.",
-  facts = c(sprintf("<b>%s</b> people waiting for a hangar space in 2026", num(sum(hang$waiting_list_26, na.rm = TRUE))),
-            sprintf("<b>%s</b> asking for a hangar where there isn't one", num(sum(req$Requests_26, na.rm = TRUE))),
-            sprintf("<b>%s</b> spaces filled", num(sum(hang$spaces_filled_26, na.rm = TRUE)))),
+  lede = "Every cycle hangar in the city: how many people want a space, how many spaces are filled, and where people are asking for more.",
+  facts = c(sprintf("<b>%s</b> total demand for hangar spaces in 2026", num(sum(hang$total_demand_26, na.rm = TRUE))),
+            sprintf("<b>%s</b> spaces filled", num(sum(hang$spaces_filled_26, na.rm = TRUE))),
+            sprintf("<b>%s</b> asking for a hangar where there isn't one", num(sum(req$Requests_26, na.rm = TRUE)))),
   views = list(list(label = "Inner city", bbox = c(-3.26, 55.925, -3.12, 55.98)),
                list(label = "City centre", bbox = c(-3.235, 55.935, -3.165, 55.965)),
                list(label = "Leith", bbox = c(-3.2, 55.96, -3.14, 55.99)),
                list(label = "Whole city", bbox = "all")),
   areas = edmap_areas(wards, name = "Ward_Name"),
   landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
-  rank = list(title = "Longest waiting lists"),
-  note = "Circle size shows people. A hangar's red circle is spaces filled plus the waiting list, so the ring around the navy centre is the queue. Hangars at the same spot are combined. Unresolved demand adds the waiting lists to the requests for new hangars, pooled in 300 m cells; some people will be in both counts. People can be on more than one waiting list, so the true number of people is lower than the sum.",
+  rank = list(title = "Highest total demand (demand / spaces filled)"),
+  note = "Circle size shows people. A hangar's red circle is its total demand: spaces filled plus the waiting list. The blue circle inside is spaces filled, so the red you can see is demand the hangar can't meet. The list shows total demand / spaces filled. Hangars at the same spot are combined. People can be on more than one waiting list, so the true number of people is lower than the sum.",
   source = "City of Edinburgh Council (Freedom of Information), 2024 to 2026; wards from City of Edinburgh Council; postcodes from ONS"
 )
 ```

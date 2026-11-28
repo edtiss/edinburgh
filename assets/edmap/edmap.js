@@ -32,19 +32,50 @@
     return r[i].map((v, j) => lerp(v, r[i + 1][j], f));
   }
 
-  /* ---- backgrounds ---------------------------------------------------------------
-   * cfg.basemap: "auto" (default: light, or dark when the reader's system is dark),
-   * "light", "streets", "cycling", "dark" or "none". Readers can switch on the page. */
+  /* ---- background ----------------------------------------------------------------
+   * One plain base map on every map: Esri's light grey map, or its dark grey map when the
+   * reader uses dark mode, with Esri's matching street-name layer on top. No picker.
+   * Keyless tiles checked in Nov 2026 (CARTO's free tiles now show "API key required", and
+   * OpenStreetMap's own server refuses some sites). If Esri's tiles fail to load, the map
+   * quietly switches to greyed-out OpenStreetMap tiles. cfg.basemap = "none" draws no tiles;
+   * any other value (older JSON files say "light", "cycling" ...) means the default. */
   const OSM = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-  const CARTO = OSM + ' &copy; <a href="https://carto.com/attributions">CARTO</a>';
+  const ESRI = "Tiles &copy; Esri, HERE, Garmin, " + OSM;
+  const ESRI_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_{v}/MapServer/tile/{z}/{y}/{x}";
   const BASEMAPS = {
-    light:   { name: "Light",   dark: false, bg: "#e9e7e1", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", sub: "abc", opacity: 0.45, attr: OSM },
-    streets: { name: "Streets", dark: false, bg: "#e9e7e1", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", sub: "abc", attr: OSM },
-    cycling: { name: "Cycling", dark: false, bg: "#f1efe9", url: "https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png", sub: "abc", opacity: 0.6,
-               attr: '<a href="https://www.cyclosm.org">CyclOSM</a> | ' + OSM },
-    dark:    { name: "Dark",    dark: true,  bg: "#14171c", url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", sub: "abcd", attr: CARTO },
-    none:    { name: "None",    dark: false, bg: "#f4f5f6", url: null, attr: "" }
+    light:      { dark: false, bg: "#e8e8e6", url: ESRI_URL.replace("{v}", "Light_Gray_Base"), labels: ESRI_URL.replace("{v}", "Light_Gray_Reference"),
+                  attr: ESRI, maxNative: 16, backup: "lightBackup" },
+    dark:       { dark: true,  bg: "#242424", url: ESRI_URL.replace("{v}", "Dark_Gray_Base"), labels: ESRI_URL.replace("{v}", "Dark_Gray_Reference"),
+                  attr: ESRI, maxNative: 16, backup: "darkBackup" },
+    lightBackup:{ dark: false, bg: "#e8e8e6", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attr: OSM, cls: "edmap-tiles-grey" },
+    darkBackup: { dark: true,  bg: "#242424", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", attr: OSM, cls: "edmap-tiles-dark" },
+    none:       { dark: false, bg: "#f4f5f6", url: null, attr: "" }
   };
+  // plainBase(map, el).show("light" | "dark" | "none"): puts the base map on a Leaflet map.
+  // Also used on its own by hand-built maps (maps/powderhall.html).
+  function plainBase(map, el) {
+    const layers = {}; let current = null, backup = false, want = "light";
+    function layer(k) {
+      const bm = BASEMAPS[k]; if (!bm.url) return null;
+      if (layers[k]) return layers[k];
+      const opt = { subdomains: bm.sub || "abc", maxZoom: 19, maxNativeZoom: bm.maxNative || 19, detectRetina: false };
+      const t = L.tileLayer(bm.url, Object.assign({ attribution: bm.attr, className: bm.cls || "" }, opt));
+      if (bm.backup) {               // several failed tiles and none loaded: use the backup tiles from now on
+        let ok = 0, bad = 0;
+        t.on("tileload", () => ok++);
+        t.on("tileerror", () => { if (++bad >= 4 && ok === 0 && !backup) { backup = true; show(want); } });
+      }
+      // street and place names drawn as a separate layer above the base
+      return (layers[k] = bm.labels ? L.layerGroup([t, L.tileLayer(bm.labels, opt)]) : t);
+    }
+    function show(k) {
+      want = BASEMAPS[k] ? k : "light"; const bm = BASEMAPS[want];
+      if (current) map.removeLayer(current);
+      current = layer(backup && bm.backup ? bm.backup : want); if (current) current.addTo(map);
+      if (el) el.style.background = bm.bg;
+    }
+    return { show };
+  }
   const systemDark = () => !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   const urlTheme = () => { const m = /[?&]theme=(dark|light)/.exec(location.search); return m ? m[1] : null; };
 
@@ -56,14 +87,11 @@
     const head = embed ? "" :
       "<header><h1>" + esc(cfg.title) + "</h1>" + (cfg.lede ? '<p class="lede">' + cfg.lede + "</p>" : "") + "</header>" +
       (cfg.facts && cfg.facts.length ? '<ul class="facts">' + cfg.facts.map(f => "<li>" + f + "</li>").join("") + "</ul>" : "");
-    const order = cfg.basemaps || ["light", "streets", "cycling", "dark"];
-    let want = cfg.basemap || "auto"; const auto = want === "auto" || !BASEMAPS[want];
+    const noTiles = cfg.basemap === "none";
     const initialDark = (urlTheme() || (systemDark() ? "dark" : "light")) === "dark";
-    let id = auto ? (initialDark ? "dark" : "light") : want;
-    const bmBtns = '<div class="group"><span class="lab">Background</span><div class="seg" data-k="basemap">' +
-      order.map(k => '<button data-v="' + k + '" aria-pressed="' + (k === id) + '">' + BASEMAPS[k].name + "</button>").join("") + "</div></div>";
+    let id = noTiles ? "none" : (initialDark ? "dark" : "light");
     const views = (cfg.views || [{ label: "Fit all", bbox: "all" }]).map((v, i) => '<button class="view" data-view="' + i + '">' + esc(v.label) + "</button>").join("");
-    root.innerHTML = head + '<div class="controls">' + extra.controls + bmBtns + "</div>" +
+    root.innerHTML = head + '<div class="controls">' + extra.controls + "</div>" +
       '<div class="main"><div class="stage"><div class="lmap"></div><div class="views">' + views + '</div><div class="legend"></div></div>' +
       '<aside class="side"><div class="detail"></div><h2>' + esc((cfg.rank && cfg.rank.title) || "Top places") + '</h2><ol class="rank"></ol></aside></div>' +
       (cfg.note ? '<p class="note">' + cfg.note + "</p>" : "") +
@@ -74,25 +102,14 @@
     L.control.zoom({ position: "topright" }).addTo(map);
     map.attributionControl.setPrefix(false);
     map.createPane("edmapData").style.zIndex = 450;
-    const baseLayers = {};
-    let current = null;
-    function baseLayer(k) {
-      const bm = BASEMAPS[k]; if (!bm.url) return null;
-      return baseLayers[k] || (baseLayers[k] = L.tileLayer(bm.url, { subdomains: bm.sub, maxZoom: 19, detectRetina: false, opacity: bm.opacity || 1, attribution: bm.attr }));
-    }
+    const base = plainBase(map, el);
     function setBase(k) {
-      id = k; const bm = BASEMAPS[k];
-      if (current) map.removeLayer(current);
-      current = baseLayer(k); if (current) current.addTo(map);
-      el.style.background = bm.bg; root.classList.toggle("bm-dark", bm.dark);
-      root.querySelectorAll('[data-k="basemap"] button').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === k));
-      if (extra.onBase) extra.onBase();
+      id = k; base.show(k); root.classList.toggle("bm-dark", BASEMAPS[k].dark);
     }
-    function setTheme(t) {          // the page chrome follows the system, or the site's own switch
+    function setTheme(t) {          // the map follows the reader's system setting, or the site's own switch
       root.classList.toggle("ui-dark", t === "dark"); document.body.classList.toggle("ui-dark", t === "dark");
-      if (auto) setBase(t === "dark" ? "dark" : "light");
+      if (!noTiles) setBase(t === "dark" ? "dark" : "light");
     }
-    root.querySelector('[data-k="basemap"]').addEventListener("click", e => { const b = e.target.closest("button"); if (b) setBase(b.dataset.v); });
     window.addEventListener("message", e => { if (e.data && e.data.edmapTheme && !urlTheme()) setTheme(e.data.edmapTheme); });
     if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { if (!urlTheme() && !/[?&]embed=1/.test(location.search)) setTheme(e.matches ? "dark" : "light"); });
     root.classList.toggle("ui-dark", initialDark); document.body.classList.toggle("ui-dark", initialDark);
@@ -230,15 +247,19 @@
     const mpp = (lat, z) => 40075016.686 * Math.cos(lat * Math.PI / 180) / (256 * Math.pow(2, z));   // metres per pixel
     const effR = (r, lat) => Math.max(r, MIN_PX * mpp(lat, map.getZoom()));
 
+    // colours can have a dark-mode twin: fillDark, strokeDark, colourDark
+    const tc = (o, k) => (S.isDark() && o[k + "Dark"]) || o[k];
     function legend() {
-      $(".legend").innerHTML = (sets[st.set].legend || cfg.legend || []).map(g => '<div><span class="sw" style="background:' + g.colour + (g.dash ? ";outline:1px dashed " + (g.stroke || g.colour) : "") + '"></span>' + esc(g.label) + "</div>").join("");
+      $(".legend").innerHTML = (sets[st.set].legend || cfg.legend || []).map(g => { const c = tc(g, "colour");
+        return '<div><span class="sw" style="background:' + c + (g.dash ? ";outline:1px dashed " + (tc(g, "stroke") || c) : "") + '"></span>' + esc(g.label) + "</div>"; }).join("");
     }
     function build() {
       group.clearLayers(); circles = []; if (ring) { map.removeLayer(ring); ring = null; }
       sets[st.set].layers.forEach((l, li) => {
+        const fill = tc(l, "fill"), stroke = tc(l, "stroke");
         for (let i = 0; i < l.lat.length; i++) {
-          const c = L.circle([l.lat[i], l.lon[i]], { pane: "edmapData", radius: effR(l.r[i], l.lat[i]), stroke: !!l.stroke, color: l.stroke || l.fill, weight: l.weight || 1.4,
-            dashArray: l.dash ? "4,4" : null, fillColor: l.fill, fillOpacity: l.alpha == null ? 0.8 : l.alpha });
+          const c = L.circle([l.lat[i], l.lon[i]], { pane: "edmapData", radius: effR(l.r[i], l.lat[i]), stroke: !!stroke, color: stroke || fill, weight: l.weight || 1.4,
+            dashArray: l.dash ? "4,4" : null, fillColor: fill, fillOpacity: l.alpha == null ? 0.8 : l.alpha });
           if (l.tip) c.bindTooltip(esc(l.tip[i]), { direction: "top", className: "edmap-tip", sticky: true });
           c.on("click", (e) => { L.DomEvent.stopPropagation(e); st.sel = { l: li, i }; detail(); mark(); });
           c._r = l.r[i]; c._lat = l.lat[i]; group.addLayer(c); circles.push(c);
@@ -276,7 +297,11 @@
       L2.forEach((l, li) => l.lat.forEach((la, i) => { const d = Math.pow(la - p.lat, 2) + Math.pow(l.lon[i] - p.lon, 2);
         if (d < best - 1e-14 || (Math.abs(d - best) < 1e-14 && st.sel && l.r[i] < L2[st.sel.l].r[st.sel.i])) { best = d; st.sel = { l: li, i }; } }));
       detail(); mark(); });
-    S.onBase = null; refresh();
+    refresh();
+    // light/dark switch: redraw with that mode's colours, keeping the selection
+    let wasDark = S.isDark();
+    new MutationObserver(() => { if (S.isDark() !== wasDark) { wasDark = S.isDark(); legend(); build(); mark(); } })
+      .observe(root, { attributes: true, attributeFilter: ["class"] });
   }
 
   function mount(root, cfg) { (cfg.mode === "bubbles" ? mountBubbles : mountDots)(root, cfg); }
@@ -286,5 +311,5 @@
       .then(cfg => { if (cfg.title && !document.title) document.title = cfg.title; mount(el, cfg); })
       .catch(err => { el.textContent = "Map data could not be loaded (" + err.message + ")."; console.error(err); });
   }
-  window.EdMap = { mount, load, RAMPS, BASEMAPS };
+  window.EdMap = { mount, load, RAMPS, BASEMAPS, plainBase, systemDark, urlTheme };
 })();

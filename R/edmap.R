@@ -2,7 +2,7 @@
 # edmap.R - write an interactive @edtiss map from R.
 #
 # Every map on the site uses one engine (assets/edmap/edmap.js): a dark stage,
-# dots sized and coloured by a value, a ranked list beside it, no map tiles.
+# dots sized and coloured by a value, a ranked list beside it, on a plain base map.
 # From R you only hand over the numbers; this writes two files:
 #   maps/<name>.json   the data and settings
 #   maps/<name>.html   a page that draws it (open it via the site, or embed it)
@@ -21,15 +21,16 @@
 # value$ramp is one of the JCO ramps: "heat" (harm, delay), "seq" (amounts),
 # "div" (above / below a mid-point). Areas (wards, zones) go in with
 # edmap_areas(sf_object, value = "col", name = "col").
-# basemap = "light" (default), "streets", "cycling", "dark" or "none": the map background.
-# Readers can switch between them on the page. Needs: jsonlite; sf only for edmap_areas().
+# basemap = "auto" (default) draws one plain base map, light or dark to match the
+# reader's setting (Esri grey tiles, OpenStreetMap as a fallback); "none" draws no tiles.
+# There is no background picker for readers. Needs: jsonlite; sf only for edmap_areas().
 # ==============================================================================
 
 edmap_write <- function(name, lat, lon, values, label = NULL, share = NULL,
                         title = NULL, lede = NULL, facts = NULL, note = NULL, source = NULL,
                         value = list(), share_opts = NULL, filter = NULL, views = NULL,
                         landmarks = NULL, rank = list(title = "Top places", n = 15),
-                        areas = NULL, basemap = "light", sets_label = "Show", size = NULL,
+                        areas = NULL, basemap = "auto", sets_label = "Show", size = NULL,
                         dir = "maps") {
   stopifnot(length(lat) == length(lon), is.list(values), !is.null(names(values)))
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
@@ -116,19 +117,23 @@ edmap_embed <- function(name, height = 760, fill = FALSE, root = "../..") {
 #            edmap_layer(lat, lon, r_m2, fill = "#003C67", alpha = 1, html = popup_html2)),
 #          rank = list(list(label = "Street", tag = "120", lat = .., lon = ..)))
 #   ), legend = list(list(colour = "#A73030", label = "Total demand")), areas = edmap_areas(wards)
+#
+# fill_dark / stroke_dark (and colourDark in a legend item) replace the colours when
+# the reader is in dark mode, so circles stay strong on the dark base map.
 # ------------------------------------------------------------------------------
 edmap_layer <- function(lat, lon, r, fill, alpha = 0.8, stroke = NULL, dash = FALSE,
-                        html = NULL, tip = NULL, weight = NULL) {
+                        html = NULL, tip = NULL, weight = NULL, fill_dark = NULL, stroke_dark = NULL) {
   keep <- !is.na(lat) & !is.na(lon) & !is.na(r) & r > 0
   pick <- function(x) if (is.null(x)) NULL else I(as.character(x[keep]))
   list(lat = I(round(lat[keep], 5)), lon = I(round(lon[keep], 5)), r = I(round(r[keep], 1)),
-       fill = fill, alpha = alpha, stroke = stroke, weight = weight, dash = dash, html = pick(html), tip = pick(tip))
+       fill = unname(fill), fillDark = unname(fill_dark), alpha = alpha, stroke = unname(stroke), strokeDark = unname(stroke_dark),
+       weight = weight, dash = dash, html = pick(html), tip = pick(tip))
 }
 
 edmap_bubbles_write <- function(name, sets, legend, title = NULL, lede = NULL, facts = NULL,
                                 note = NULL, source = NULL, views = NULL, areas = NULL,
                                 landmarks = NULL, rank = list(title = "Biggest places"),
-                                basemap = "light", sets_label = "Show", groups = NULL, groups_label = "Show", dir = "maps") {
+                                basemap = "auto", sets_label = "Show", groups = NULL, groups_label = "Show", dir = "maps") {
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
   if (!is.null(landmarks))                                   # data.frame(name, lat, lon)
     landmarks <- unname(lapply(seq_len(nrow(landmarks)), function(i)

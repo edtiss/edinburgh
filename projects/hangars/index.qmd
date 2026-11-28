@@ -4,7 +4,7 @@ subtitle: "The waiting list for a bike hangar has doubled in two years. The hang
 date: 2026-11-28
 categories: [Cycling, Housing, Map]
 image: thumbnail.png
-description: "Every cycle hangar in Edinburgh, who is queuing for one, and where people are asking for more. Freedom of Information data, 2024 to 2026."
+description: "Every cycle hangar in Edinburgh, total demand against spaces filled, and where people are asking for more. Freedom of Information data, 2024 to 2026."
 ---
 
 ```{r setup}
@@ -31,12 +31,12 @@ project_tabs("hangars", "analysis")
 ::: {.map-cta}
 [![](thumbnail.png){fig-alt="Preview of the hangars map"}](map.html)
 
-**Start with the map.** Every hangar, every queue, every request for a new one. Flip between years to see where it got worse.<br/>
+**Start with the map.** Every hangar, its total demand against the spaces filled, and every request for a new one. Flip between years to see where it got worse.<br/>
 [Open the interactive map &rarr;](map.html){.btn}
 :::
 
 ::: findings
-<div class="red"><b>`r fmt(tot(hang$waiting_list_26))`</b><span>people queuing for a hangar space in 2026, up from `r fmt(tot(hang$waiting_list_24))` in 2024</span></div>
+<div class="red"><b>`r fmt(tot(hang$total_demand_26))`</b><span>total demand for hangar spaces in 2026 (people with a space or waiting for one), up from `r fmt(tot(hang$total_demand_24))` in 2024</span></div>
 <div><b>`r fmt(tot(hang$spaces_filled_26))`</b><span>spaces filled, up from `r fmt(tot(hang$spaces_filled_24))`</span></div>
 <div class="yellow"><b>`r fmt(tot(req$Requests_26))`</b><span>people asking for a hangar where there isn't one</span></div>
 :::
@@ -54,41 +54,45 @@ A cycle hangar is a locked shed on the street, for people with nowhere to keep a
 
 ## Supply and demand over time
 
-Spaces have grown a little. The queue has grown a lot.
+Spaces have grown a little. Total demand, the people with a space plus the people waiting, has grown a lot.
 
 ```{r trend}
 #| fig-height: 4.6
 #| renderings: [light, dark]
+# the council's yearly log records total demand (spaces filled + waiting list)
 tr <- read_csv(file.path(dir, "trend.csv"), show_col_types = FALSE) |>
-  filter(!is.na(Value), Metric %in% c("Spaces filled", "People on waiting list for a hangar")) |>
-  mutate(Metric = recode(Metric, "People on waiting list for a hangar" = "People waiting"))
+  filter(!is.na(Value), Metric %in% c("Spaces filled", "Total demand (spaces filled + waiting list)")) |>
+  mutate(Metric = recode(Metric, "Total demand (spaces filled + waiting list)" = "Total demand"))
 p <- ggplot(tr, aes(date, Value, colour = Metric)) +
   geom_line(linewidth = 1) + geom_point(size = 1.8) +
-  scale_colour_manual(values = c("People waiting" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]])) +
+  scale_colour_manual(values = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]), name = NULL) +
   scale_y_continuous(labels = scales::comma) +
   scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
-  labs(title = "The queue has outgrown\nthe hangars",
-       subtitle = "People on a cycle hangar waiting list, and spaces filled, 2016 to 2026",
+  labs(title = "Demand has outgrown\nthe hangars",
+       subtitle = "Total demand and spaces filled, 2016 to 2026",
        caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
   theme_edtiss()
 edtiss_plot(p)
 ```
 
-## Where the queues are
+## Where the demand is
 
-Three wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the waiting list.
+Three wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the total demand, and more than half of the waiting list.
 
 ```{r wards}
 #| fig-height: 5
 #| renderings: [light, dark]
-w <-hang |> group_by(Ward) |> summarise(waiting = tot(waiting_list_26), filled = tot(spaces_filled_26), .groups = "drop") |>
-  filter(waiting + filled > 0) |> arrange(waiting) |> mutate(Ward = factor(Ward, Ward))
-p <- ggplot(w, aes(waiting, Ward)) +
-  geom_col(fill = jco_names[["red"]], width = 0.7) +
-  geom_text(aes(label = fmt(waiting)), hjust = -0.2, size = label_size(), family = ed_font) +
-  scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
-  labs(title = "Most of the queue is in a few\ninner wards",
-       subtitle = "People on a hangar waiting list by council ward, 2026",
+w <-hang |> group_by(Ward) |> summarise(demand = tot(total_demand_26), filled = tot(spaces_filled_26), .groups = "drop") |>
+  filter(demand > 0) |> arrange(demand) |> mutate(Ward = factor(Ward, Ward))
+p <- ggplot(w, aes(y = Ward)) +
+  geom_col(aes(x = demand, fill = "Total demand"), width = 0.7) +
+  geom_col(aes(x = filled, fill = "Spaces filled"), width = 0.7) +
+  geom_text(aes(x = demand, label = paste0(trimws(fmt(demand)), " / ", trimws(fmt(filled)))), hjust = -0.1, size = label_size(), family = ed_font) +
+  scale_fill_manual(values = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]),
+                    breaks = c("Total demand", "Spaces filled"), name = NULL) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.5))) +
+  labs(title = "Most of the demand is in a few\ninner wards",
+       subtitle = "Total demand and spaces filled by council ward, 2026",
        caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
   theme_edtiss() +
   theme(axis.line = element_blank(), axis.ticks = element_blank(), axis.text.x = element_blank())
@@ -105,6 +109,6 @@ The council's lists carry no hangar ID that stays the same between years, so I m
 ## Data
 - Hangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)
 - Ward boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)
-- Map background: © OpenStreetMap contributors, CyclOSM / CARTO
+- Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 - Open code and data: the tables behind this page and the script that builds them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/hangars).
 :::
