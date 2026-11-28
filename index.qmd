@@ -1,9 +1,15 @@
 ---
 title: "Edinburgh Data Arsenal"
-subtitle: "The data to back your campaign for a better Edinburgh."
+subtitle: "Find the evidence. Quote it. Back your campaign for a better Edinburgh."
 toc: false
+execute:
+  freeze: false
 ---
 
-Campaigning to change a street, a junction or a policy in Edinburgh? Take the numbers, maps and charts here and use them. They cover roads, walking, cycling, housing and commuting, all built from public data.
+```{r evidence}
+#| output: asis
+source("R/evidence.R")
+evidence_cards()
+```
 
-Every finding comes with the data and the R code behind it, so it stands up when someone challenges it. Pick a project from the menu above, or read [more about the site](about.qmd).
+Every figure comes from public data, with the R code behind it, so it stands up when someone challenges it. Use it freely with credit to @edtiss, and [read more about the site](about.qmd).
