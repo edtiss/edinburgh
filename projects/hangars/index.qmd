@@ -48,9 +48,9 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage
           extra = list("The original analysis on RPubs" = "https://rpubs.com/edtiss/hangars"))
 ```
 
-A cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has `r nrow(hang)` of them. Most have a queue.
+Demand for spaces in cycle hangars in Edinburgh is up `r round(100 * (tot(hang$total_demand_26) / tot(hang$total_demand_25) - 1))`% in the last 12 months, from `r fmt(tot(hang$total_demand_25))` to `r fmt(tot(hang$total_demand_26))` people either in a hangar or waiting for one. The council provides `r fmt(tot(hang$spaces_filled_26))` spaces.
 
-The numbers come from the City of Edinburgh Council under Freedom of Information, for September 2024, 2025 and 2026. Two years ago `r fmt(tot(hang$waiting_list_24))` people were waiting. Now it's `r fmt(tot(hang$waiting_list_26))`. Spaces filled have crept from `r fmt(tot(hang$spaces_filled_24))` to `r fmt(tot(hang$spaces_filled_26))`.
+A cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has `r nrow(hang)` of them. Most have a queue. The numbers come from the City of Edinburgh Council under Freedom of Information, for September 2024, 2025 and 2026.
 
 ## Supply and demand over time
 

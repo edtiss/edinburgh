@@ -32,14 +32,14 @@
     "href": "projects/hangars/map.html",
     "title": "Edinburgh cycle hangars: interactive map",
     "section": "",
-    "text": "AnalysisInteractive map\n\nRed circles are hangars, sized by total demand (spaces filled plus people waiting); navy is spaces filled, so the red ring is the queue. Yellow dashed circles are requests for a new hangar. Tap anything for its numbers, or read the analysis."
+    "text": "AnalysisInteractive map\n\nRed is the queue, navy is spaces filled. Switch to Requests to see where people are asking for a hangar that doesn’t exist, or Growth to see where the queue grew. Tap a circle for its numbers, or read the analysis."
   },
   {
     "objectID": "projects/hangars/index.html",
     "href": "projects/hangars/index.html",
     "title": "Edinburgh’s cycle storage challenge",
     "section": "",
-    "text": "AnalysisInteractive map\nA cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has 263 of them. Most have a queue.\nThe numbers come from the City of Edinburgh Council under Freedom of Information, for September 2024, 2025 and 2026. Two years ago 2,307 people were waiting. Now it’s 4,642. Spaces filled have crept from 1,238 to 1,461."
+    "text": "AnalysisInteractive map\nDemand for spaces in cycle hangars in Edinburgh is up 49% in the last 12 months, from 4,093 to 6,103 people either in a hangar or waiting for one. The council provides 1,461 spaces.\nA cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has 263 of them. Most have a queue. The numbers come from the City of Edinburgh Council under Freedom of Information, for September 2024, 2025 and 2026."
   },
   {
     "objectID": "projects/hangars/index.html#supply-and-demand-over-time",
