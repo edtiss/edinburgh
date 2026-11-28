@@ -2,14 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://edtiss.github.io/edinburgh-analysis/index.html</loc>
-    <lastmod>2026-11-28T10:23:05.081Z</lastmod>
+    <lastmod>2026-11-28T10:31:44.037Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/hangars/index.html</loc>
+    <lastmod>2026-11-28T10:31:44.274Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh-analysis/style.html</loc>
-    <lastmod>2026-11-28T10:23:05.084Z</lastmod>
+    <lastmod>2026-11-28T10:31:44.039Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh-analysis/about.html</loc>
-    <lastmod>2026-11-28T10:23:05.080Z</lastmod>
+    <lastmod>2026-11-28T10:31:44.038Z</lastmod>
   </url>
 </urlset>

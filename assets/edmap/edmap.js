@@ -209,11 +209,131 @@
     refresh();
   }
 
+  /* ---- bubbles mode ------------------------------------------------------------
+   * For maps where each place has circles drawn at real ground size (metres), several
+   * layers per view: e.g. hangars (total demand behind, spaces filled in front, requests
+   * dashed). cfg.mode = "bubbles"; cfg.sets = [{name, layers:[{lat, lon, r, fill, alpha,
+   * stroke, dash, html}], rank:[{label, tag, lat, lon, html}]}]; cfg.legend = [{colour, label, dash}].
+   */
+  function mountBubbles(root, cfg) {
+    const embed = /[?&]embed=1/.test(location.search) || cfg.embed;
+    const sets = cfg.sets;
+    root.classList.add("edmap");
+    const head = embed ? "" :
+      "<header><h1>" + esc(cfg.title) + "</h1>" + (cfg.lede ? '<p class="lede">' + cfg.lede + "</p>" : "") + "</header>" +
+      (cfg.facts ? '<ul class="facts">' + cfg.facts.map(f => "<li>" + f + "</li>").join("") + "</ul>" : "");
+    const setBtns = '<div class="group"><span class="lab">' + esc(cfg.setsLabel || "Show") + '</span><div class="seg" data-k="set">' +
+      sets.map((s, i) => '<button data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(s.name) + "</button>").join("") + "</div></div>";
+    const views = (cfg.views || [{ label: "Fit all", bbox: "all" }]).map((v, i) => '<button class="view" data-view="' + i + '">' + esc(v.label) + "</button>").join("");
+    root.innerHTML = head + '<div class="controls">' + setBtns + "</div>" +
+      '<div class="main"><div class="stage"><canvas aria-label="' + esc(cfg.title || "Map") + '. Use the list to browse the biggest places."></canvas>' +
+      '<div class="views">' + views + '</div><div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button></div>' +
+      '<div class="legend"></div><div class="tip"></div></div>' +
+      '<aside class="side"><div class="detail"></div><h2>' + esc((cfg.rank && cfg.rank.title) || "Biggest places") + '</h2><ol class="rank"></ol></aside></div>' +
+      (cfg.note ? '<p class="note">' + cfg.note + "</p>" : "") +
+      '<p class="credit">' + (cfg.source ? "Data: " + cfg.source + "; " : "") + "map by @edtiss</p>";
+    const $ = (s) => root.querySelector(s);
+    const cv = $("canvas"), ctx = cv.getContext("2d"), stage = $(".stage"), tip = $(".tip");
+    const all = sets.flatMap(s => s.layers.flatMap(l => l.lat.map((la, i) => [la, l.lon[i]])));
+    const LAT0 = all.reduce((a, p) => a + p[0], 0) / all.length, LON0 = all.reduce((a, p) => a + p[1], 0) / all.length;
+    const KX = 111320 * Math.cos(LAT0 * Math.PI / 180), KY = 110574;
+    const px = (lon) => (lon - LON0) * KX, py = (lat) => (LAT0 - lat) * KY;
+    for (const s of sets) for (const l of s.layers) { l.x = l.lon.map(px); l.y = l.lat.map(py); }
+    const areas = (cfg.areas || []).map(a => ({ name: a.name, rings: a.rings.map(r => r.map(([lo, la]) => [px(lo), py(la)])) }));
+    const st = { set: 0, sel: null, hover: null, cx: 0, cy: 0, k: 0.1 };
+    let W = 0, H = 0, dpr = 1;
+    const sx = (x) => W / 2 + (x - st.cx) * st.k, sy = (y) => H / 2 + (y - st.cy) * st.k;
+    const rpx = (m) => Math.max(2.5, m * st.k);
+    const dark = cfg.theme !== "light";
+
+    function draw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = getComputedStyle(stage).backgroundColor; ctx.fillRect(0, 0, W, H);
+      ctx.lineWidth = 1; ctx.strokeStyle = dark ? "#3a434c" : "#c9ced3";
+      for (const a of areas) { ctx.beginPath(); for (const r of a.rings) r.forEach(([x, y], j) => j ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))); ctx.stroke(); }
+      ctx.font = "11px Inter, system-ui, sans-serif"; ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillStyle = dark ? "#6f7b86" : "#8a949d";
+      if (cfg.areaLabels !== false) for (const a of areas) { if (!a.name) continue; let sxs = 0, sys = 0, n = 0; for (const [x, y] of a.rings[0]) { sxs += x; sys += y; n++; }
+        const x = sx(sxs / n), y = sy(sys / n); if (x > 0 && y > 0 && x < W && y < H && st.k > 0.04) ctx.fillText(a.name, x, y); }
+      ctx.textAlign = "start";
+      for (const l of sets[st.set].layers) {
+        for (let i = 0; i < l.lat.length; i++) {
+          const x = sx(l.x[i]), y = sy(l.y[i]), r = rpx(l.r[i]); if (x < -r || y < -r || x > W + r || y > H + r) continue;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832);
+          ctx.globalAlpha = l.alpha == null ? 0.8 : l.alpha; ctx.fillStyle = l.fill; ctx.fill(); ctx.globalAlpha = 1;
+          if (l.stroke) { ctx.setLineDash(l.dash ? [4, 4] : []); ctx.strokeStyle = l.stroke; ctx.lineWidth = 1.2; ctx.stroke(); ctx.setLineDash([]); }
+        }
+      }
+      for (const h of [st.sel, st.hover]) { if (!h) continue; const l = sets[st.set].layers[h.l];
+        ctx.beginPath(); ctx.arc(sx(l.x[h.i]), sy(l.y[h.i]), rpx(l.r[h.i]) + 3, 0, 6.2832);
+        ctx.strokeStyle = dark ? "#ffffff" : "#1b2127"; ctx.lineWidth = h === st.sel ? 2 : 1; ctx.stroke(); }
+      ctx.font = "11px Inter, system-ui, sans-serif"; ctx.fillStyle = dark ? "#9aa6b1" : "#5d6a75"; ctx.textBaseline = "middle";
+      for (const [nm, lat, lon] of (cfg.landmarks || [])) { const x = sx(px(lon)), y = sy(py(lat)); if (x < 0 || y < 0 || x > W || y > H) continue; ctx.fillRect(x - 1.5, y - 1.5, 3, 3); ctx.fillText(nm, x + 7, y); }
+    }
+    function legend() {
+      $(".legend").innerHTML = (cfg.legend || []).map(g => '<div><span class="sw" style="background:' + g.colour + (g.dash ? ";outline:1px dashed " + g.stroke : "") + '"></span>' + esc(g.label) + "</div>").join("");
+    }
+    function pick(mx, my) {   // the smallest circle under the pointer wins, so inner circles stay clickable
+      let best = null, br = Infinity; const L = sets[st.set].layers;
+      for (let li = 0; li < L.length; li++) { const l = L[li];
+        for (let i = 0; i < l.lat.length; i++) { const dx = sx(l.x[i]) - mx, dy = sy(l.y[i]) - my, r = rpx(l.r[i]) + 3;
+          if (dx * dx + dy * dy <= r * r && r < br) { br = r; best = { l: li, i }; } } }
+      return best;
+    }
+    const htmlOf = (h) => sets[st.set].layers[h.l].html[h.i];
+    function detail() {
+      $(".detail").innerHTML = st.sel ? '<div class="pop">' + htmlOf(st.sel) + "</div>" : '<div class="none">Tap a circle or a name in the list to see its numbers.</div>';
+    }
+    function rank() {
+      const R = sets[st.set].rank || [];
+      $(".rank").innerHTML = R.map((p, k) => '<li><button data-k="' + k + '"><span class="rk">' + (k + 1) + '</span><span class="nm">' + esc(p.label) + '</span><span class="pill">' + esc(p.tag) + "</span></button></li>").join("");
+    }
+    function refresh() { legend(); rank(); detail(); draw(); }
+    function fit(b) { const w = Math.max(1, b.x1 - b.x0), h = Math.max(1, b.y1 - b.y0); st.k = Math.min(W / w, H / h) * 0.92; st.cx = (b.x0 + b.x1) / 2; st.cy = (b.y0 + b.y1) / 2; draw(); }
+    function fitView(v) {
+      if (!v || v.bbox === "all" || !v.bbox) { const xs = [], ys = []; for (const l of sets[0].layers) { xs.push(...l.x); ys.push(...l.y); }
+        return fit({ x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }); }
+      const [w, s, e, n] = v.bbox; fit({ x0: px(w), x1: px(e), y0: py(n), y1: py(s) });
+    }
+    function zoomAt(f, mx, my) { const k2 = Math.max(st.k0 / 8, Math.min(st.k0 * 80, st.k * f));
+      const wx = st.cx + (mx - W / 2) / st.k, wy = st.cy + (my - H / 2) / st.k; st.k = k2; st.cx = wx - (mx - W / 2) / st.k; st.cy = wy - (my - H / 2) / st.k; draw(); }
+    function resize() { dpr = Math.min(2, window.devicePixelRatio || 1); W = stage.clientWidth; H = stage.clientHeight; cv.width = W * dpr; cv.height = H * dpr; draw(); }
+    const ptrs = new Map(); let moved = 0, lastDist = 0;
+    cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.offsetX, e.offsetY]); moved = 0;
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; lastDist = Math.hypot(a[0] - b[0], a[1] - b[1]); } });
+    cv.addEventListener("pointermove", e => {
+      const prev = ptrs.get(e.pointerId);
+      if (!prev) { const h = pick(e.offsetX, e.offsetY); if ((h && h.l) !== (st.hover && st.hover.l) || (h && h.i) !== (st.hover && st.hover.i)) { st.hover = h; draw(); }
+        if (h) { tip.style.display = "block"; tip.innerHTML = sets[st.set].layers[h.l].tip ? esc(sets[st.set].layers[h.l].tip[h.i]) : "";
+          if (!tip.innerHTML) tip.style.display = "none"; tip.style.left = Math.min(W - 230, e.offsetX + 12) + "px"; tip.style.top = Math.max(4, e.offsetY - 30) + "px"; }
+        else tip.style.display = "none"; return; }
+      ptrs.set(e.pointerId, [e.offsetX, e.offsetY]);
+      if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (lastDist) zoomAt(d / lastDist, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); lastDist = d; moved += 5; return; }
+      const dx = e.offsetX - prev[0], dy = e.offsetY - prev[1]; moved += Math.abs(dx) + Math.abs(dy); st.cx -= dx / st.k; st.cy -= dy / st.k; draw();
+    });
+    cv.addEventListener("pointerup", e => { const was = ptrs.has(e.pointerId); ptrs.delete(e.pointerId); lastDist = 0;
+      if (was && ptrs.size === 0 && moved < 6) { st.sel = pick(e.offsetX, e.offsetY); refresh(); } });
+    cv.addEventListener("pointerleave", () => { tip.style.display = "none"; st.hover = null; draw(); });
+    cv.addEventListener("wheel", e => { e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.25 : 0.8, e.offsetX, e.offsetY); }, { passive: false });
+    root.querySelectorAll("[data-z]").forEach(b => b.onclick = () => zoomAt(b.dataset.z === "in" ? 1.4 : 1 / 1.4, W / 2, H / 2));
+    root.querySelectorAll("[data-view]").forEach(b => b.onclick = () => fitView(cfg.views[Number(b.dataset.view)]));
+    root.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; st.set = Number(b.dataset.v); st.sel = null; st.hover = null;
+      for (const x of b.parentNode.children) x.setAttribute("aria-pressed", x === b); refresh(); });
+    $(".rank").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const p = sets[st.set].rank[Number(b.dataset.k)];
+      st.cx = px(p.lon); st.cy = py(p.lat); if (st.k < st.k0 * 4) st.k = st.k0 * 4;
+      // select the layer/circle that this list entry points at
+      st.sel = null; const L = sets[st.set].layers; let bd = 1e18;
+      for (let li = 0; li < L.length; li++) for (let i = 0; i < L[li].lat.length; i++) { const d = (L[li].x[i] - px(p.lon)) ** 2 + (L[li].y[i] - py(p.lat)) ** 2;
+        if (d < bd - 1e-6 || (Math.abs(d - bd) < 1e-6 && L[li].r[i] < L[st.sel.l].r[st.sel.i])) { bd = d; st.sel = { l: li, i }; } }
+      refresh(); });
+    resize(); fitView(null); st.k0 = st.k; fitView((cfg.views || [])[0]);
+    new ResizeObserver(resize).observe(stage); refresh();
+  }
+
   function load(sel, url) {
     const el = typeof sel === "string" ? document.querySelector(sel) : sel;
     return fetch(url).then(r => { if (!r.ok) throw new Error(r.status + " " + url); return r.json(); })
-      .then(cfg => { if (cfg.title && !document.title) document.title = cfg.title; mount(el, cfg); })
+      .then(cfg => { if (cfg.title && !document.title) document.title = cfg.title; (cfg.mode === "bubbles" ? mountBubbles : mount)(el, cfg); })
       .catch(err => { el.textContent = "Map data could not be loaded (" + err.message + ")."; });
   }
-  window.EdMap = { mount, load, RAMPS };
+  window.EdMap = { mount, mountBubbles, load, RAMPS };
 })();

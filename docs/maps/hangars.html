@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edinburgh cycle hangars</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/edmap/edmap.css">
+<style>body{margin:0;padding:20px 16px 28px;background:#fff}body.embed{padding:0}</style>
+</head><body><div id="map"></div>
+<script src="../assets/edmap/edmap.js"></script>
+<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');
+EdMap.load('#map', 'hangars.json');
+// tell the page around an embedded map how tall it is
+if (window.parent !== window) new ResizeObserver(function () {
+  window.parent.postMessage({ edmapHeight: document.documentElement.scrollHeight }, '*');
+}).observe(document.body);</script>
+</body></html>

@@ -48,6 +48,11 @@ edmap_write <- function(name, lat, lon, values, label = NULL, share = NULL,
   cfg <- cfg[!vapply(cfg, is.null, logical(1))]
   json <- file.path(dir, paste0(name, ".json"))
   jsonlite::write_json(cfg, json, auto_unbox = TRUE, digits = NA, null = "null", na = "null")
+  edmap_page(name, title, dir)
+}
+
+# The small HTML page that loads the engine and draws maps/<name>.json
+edmap_page <- function(name, title, dir = "maps") {
   html <- file.path(dir, paste0(name, ".html"))
   writeLines(c(
     "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
@@ -66,7 +71,7 @@ edmap_write <- function(name, lat, lon, values, label = NULL, share = NULL,
     "  window.parent.postMessage({ edmapHeight: document.documentElement.scrollHeight }, '*');",
     "}).observe(document.body);</script>",
     "</body></html>"), html)
-  message("Wrote ", json, " and ", html)
+  message("Wrote ", file.path(dir, paste0(name, ".json")), " and ", html)
   invisible(html)
 }
 
@@ -93,4 +98,41 @@ edmap_embed <- function(name, height = 760, root = "../..") {
     htmltools::tags$p(class = "edmap-open",
                       htmltools::tags$a(href = sprintf("%s/maps/%s.html", root, name),
                                         "Open the map full screen")))
+}
+
+# ------------------------------------------------------------------------------
+# edmap_bubbles_write(): circles drawn at real ground size (metres), several layers
+# per view, e.g. hangars: demand behind, spaces filled in front, requests dashed.
+#
+#   sets = list(
+#     list(name = "2026",
+#          layers = list(
+#            edmap_layer(lat, lon, r_m, fill = "#A73030", alpha = .6, html = popup_html),
+#            edmap_layer(lat, lon, r_m2, fill = "#003C67", alpha = 1, html = popup_html2)),
+#          rank = list(list(label = "Street", tag = "120", lat = .., lon = ..)))
+#   ), legend = list(list(colour = "#A73030", label = "Total demand")), areas = edmap_areas(wards)
+# ------------------------------------------------------------------------------
+edmap_layer <- function(lat, lon, r, fill, alpha = 0.8, stroke = NULL, dash = FALSE,
+                        html = NULL, tip = NULL) {
+  keep <- !is.na(lat) & !is.na(lon) & !is.na(r) & r > 0
+  pick <- function(x) if (is.null(x)) NULL else I(as.character(x[keep]))
+  list(lat = I(round(lat[keep], 5)), lon = I(round(lon[keep], 5)), r = I(round(r[keep], 1)),
+       fill = fill, alpha = alpha, stroke = stroke, dash = dash, html = pick(html), tip = pick(tip))
+}
+
+edmap_bubbles_write <- function(name, sets, legend, title = NULL, lede = NULL, facts = NULL,
+                                note = NULL, source = NULL, views = NULL, areas = NULL,
+                                landmarks = NULL, rank = list(title = "Biggest places"),
+                                sets_label = "Show", dir = "maps") {
+  dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+  if (!is.null(landmarks))                                   # data.frame(name, lat, lon)
+    landmarks <- unname(lapply(seq_len(nrow(landmarks)), function(i)
+      list(landmarks$name[i], landmarks$lat[i], landmarks$lon[i])))
+  cfg <- list(mode = "bubbles", title = title, lede = lede, facts = as.list(facts), note = note,
+              source = source, views = views, areas = areas, landmarks = landmarks, rank = rank,
+              setsLabel = sets_label, legend = legend, sets = unname(sets))
+  cfg <- cfg[!vapply(cfg, is.null, logical(1))]
+  jsonlite::write_json(cfg, file.path(dir, paste0(name, ".json")), auto_unbox = TRUE, digits = NA,
+                       null = "null", na = "null")
+  edmap_page(name, title, dir)
 }

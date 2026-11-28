@@ -15,5 +15,3 @@ toc: false
 ---
 
 Each project starts with a question about Edinburgh, answers it with public data, and shows its working. Every chart has its R code underneath, and every dataset is credited, so you can check it, reuse it or take it further.
-
-*The first projects are being prepared and will appear here as they're published.*

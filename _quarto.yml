@@ -1,5 +1,6 @@
 project:
   type: website
+  post-render: R/post-render.R
   output-dir: docs            # GitHub Pages serves this folder from the main branch
   execute-dir: project        # R code runs from the site root, so paths are "projects/...", "R/..."
   resources:

@@ -1,0 +1,1448 @@
+postcode,Street,Ward,lat,lon,Requests_24,Requests_25,Requests_26
+EH1 1AD,George IV Bridge,City Centre,55.94914,-3.192816,1,1,0
+EH1 1HD,Brighton Street,City Centre,55.946569,-3.189122,1,1,3
+EH1 1LT,Infirmary Street,City Centre,55.948,-3.186,1,1,1
+EH1 1QR,Blair Street,City Centre,55.949098,-3.187758,1,1,1
+EH1 2DY,Cambusnethan St,City Centre,55.947931,-3.205225,2,2,0
+EH1 2EU,King's Stables Road,City Centre,55.949,-3.205,3,3,0
+EH1 2LU,Mound Place,City Centre,55.949715,-3.195464,1,0,0
+EH1 2QH,Forrest Road,City Centre,55.946269,-3.191291,1,1,0
+EH1 3JR,Broughton Street,NA,NA,NA,2,1,0
+EH1 3NT,Gayfield Square,City Centre,55.959424,-3.186649,5,3,1
+EH1 3PG,Dublin Street,City Centre,55.956399,-3.192867,1,2,0
+EH1 3QP,Albany St,City Centre,55.957703,-3.190857,2,0,0
+EH1 3RL,Broughton Place,City Centre,55.958385,-3.189052,1,1,1
+EH1 3RN,Hart Street,City Centre,55.958275,-3.18844,1,1,1
+EH10 4AA,Falcon Road West,Morningside,55.929196,-3.208949,1,1,1
+EH10 4AE,Falcon Court,Morningside,55.928945,-3.207036,2,2,0
+EH10 4AX,Morningside Road,Morningside,55.929444,-3.209293,2,5,0
+EH10 4BR,Greenhill Place,Morningside,55.934287,-3.203825,2,4,4
+EH10 4BS,Greenhill Terrace,Morningside,55.935574,-3.203593,1,1,2
+EH10 4DE,Bruntsfield Place,Morningside,55.93522,-3.210401,2,5,0
+EH10 4ED,Forbes Road,Morningside,55.935767,-3.207681,5,5,3
+EH10 4EX,Bruntsfield Terrace,Morningside,55.936828,-3.206785,6,5,5
+EH10 4HP,Barclay Terrace,City Centre,55.939596,-3.204168,1,1,1
+EH10 4HT,Gillespie Crescent,City Centre,55.940639,-3.204806,6,8,1
+EH10 4JH,Admiral Terrace,Morningside,55.938404,-3.208179,1,1,1
+EH10 4JJ,Westhall Gardens,Morningside,55.9384,-3.207699,1,1,0
+EH10 4JL,Leamington Terrace,Morningside,55.938899,-3.208146,8,8,0
+EH10 4LP,Viewforth Square,Morningside,55.938901,-3.209732,2,2,1
+EH10 4LU,Montpelier Park,Morningside,55.936279999999996,-3.210338,4,4,0
+EH10 4LY,Montpelier,Morningside,55.936791,-3.210482,5,5,0
+EH10 4NP,Merchiston Place,Morningside,55.935883,-3.210534,1,1,1
+EH10 4NT,Merchiston Avenue,Morningside,55.934437,-3.211433,1,2,0
+EH10 4PE,Merchiston Mews,Morningside,55.93874,-3.216082,1,2,2
+EH10 4QE,Springvalley Gardens,Morningside,55.92866,-3.211349,2,2,0
+EH10 4QR,Steel's Place,Morningside,55.928533,-3.208736,2,2,1
+EH10 4QX,Jordan Lane,Morningside,55.927351,-3.208251,4,5,0
+EH10 4RS,Egypt Mews,Morningside,55.926368,-3.200267,2,1,1
+EH10 4RT,Newcraighall Rd,Morningside,55.930738,-3.208293,1,1,0
+EH10 4SL,Braid Avenue,Morningside,55.926562,-3.203473,1,1,0
+EH10 5AH,Merchiston Crescent,Morningside,55.933837,-3.215785,3,3,0
+EH10 5BT,Colinton Road,Morningside,55.929848,-3.22563,2,2,0
+EH10 5HH,Millar Crescent,Morningside,55.927376,-3.211485,4,5,4
+EH10 5HZ,Belhaven Terrace,Morningside,55.924886,-3.210431,3,3,4
+EH10 5JU,Plewlands Terrace,Morningside,55.923588,-3.220809,2,2,0
+EH10 5LA,Morningside Gardens,Morningside,55.922838,-3.221313,2,2,0
+EH10 5LY,Morningside Drive,Morningside,55.9245,-3.210435,2,4,3
+EH10 5QE,Comiston Road,Morningside,55.924791,-3.21006,3,3,1
+EH10 6AD,Braid Road,Morningside,55.923987,-3.209555,2,2,0
+EH11 1AA,Gibson Terrace,Fountainbridge / Craiglockhart,55.940562,-3.21686,2,2,0
+EH11 1AB,Dundee Street,Fountainbridge / Craiglockhart,55.941992,-3.214565,2,1,1
+EH11 1BZ,Fowler Terrace,Fountainbridge / Craiglockhart,55.939573,-3.219967,3,3,0
+EH11 1DL,Dundonald St,Fountainbridge / Craiglockhart,55.939547,-3.220766,1,1,0
+EH11 1EG,Harrison Road,Fountainbridge / Craiglockhart,55.936795,-3.226443,4,2,0
+EH11 1EP,Watson Crescent,Fountainbridge / Craiglockhart,55.937235,-3.222871,4,5,0
+EH11 1HL,Polwarth Crescent,Morningside,55.938668,-3.217953,3,3,0
+EH11 1JG,Dorset Place,Morningside,55.93873,-3.217074,3,3,0
+EH11 1JJ,Horne Terrace,Morningside,55.939674,-3.21435,1,2,0
+EH11 1JS,Polwarth Gardens,Morningside,55.937324,-3.217511,2,2,0
+EH11 1LP,Hermand Crescent,Fountainbridge / Craiglockhart,55.933134,-3.234075,1,1,0
+EH11 1LU,Polwarth Terrace,Morningside,55.933983,-3.223697,1,2,0
+EH11 1NP,Ogilvie Terrace,Fountainbridge / Craiglockhart,55.932459,-3.226978,1,4,0
+EH11 1NX,Slateford Road,Fountainbridge / Craiglockhart,55.936597,-3.227413,1,1,0
+EH11 1PS,Robertson Avenue,Sighthill / Gorgie,55.934496,-3.23439,6,7,0
+EH11 1QE,Shandon Crescent,Fountainbridge / Craiglockhart,55.933953,-3.232068,4,4,1
+EH11 1QH,Shandon Street,Fountainbridge / Craiglockhart,55.933689,-3.231579,3,2,3
+EH11 1RE,Ashley Terrace,Fountainbridge / Craiglockhart,55.933273,-3.229997,8,9,0
+EH11 1RH,Cowan Road,Fountainbridge / Craiglockhart,55.931807,-3.229295,4,5,3
+EH11 1SB,Harrison Gardens,Fountainbridge / Craiglockhart,55.935304,-3.227244,14,10,1
+EH11 1SP,Hollybank Terrance,Fountainbridge / Craiglockhart,55.932654,-3.230778,1,0,1
+EH11 1TE,Gorgie Road,Sighthill / Gorgie,55.938284,-3.230268,4,5,0
+EH11 2AD,Orwell Place,Sighthill / Gorgie,55.943069,-3.218809,6,8,1
+EH11 2AG,Caledonian Crescent,Sighthill / Gorgie,55.942464,-3.219273,7,7,3
+EH11 2BW,Breadalbane Terrace,Sighthill / Gorgie,55.944357,-3.215954,1,2,2
+EH11 2DT,Orwell Terrace,Sighthill / Gorgie,55.941721,-3.21989,1,1,1
+EH11 2EH,Downfield Place,Sighthill / Gorgie,55.941495,-3.22371,3,4,0
+EH11 2HA,Water St,Sighthill / Gorgie,55.942916,-3.222666,2,1,0
+EH11 2HG,Duff Street,Sighthill / Gorgie,55.943231,-3.224373,1,1,0
+EH11 2HX,Springwell Place,Sighthill / Gorgie,55.942452,-3.22414,4,5,1
+EH11 2JL,Ardmillan terrace,Sighthill / Gorgie,55.938042,-3.226706,2,0,0
+EH11 2JP,Angle Park Terrace,Fountainbridge / Craiglockhart,55.937385,-3.225837,2,4,2
+EH11 2JY,Henderson Terrace,Sighthill / Gorgie,55.938916999999996,-3.224493,1,1,1
+EH11 2LG,Murieston Crescent,Sighthill / Gorgie,55.940519,-3.225136,5,5,1
+EH11 2LH,Murieston Terrace,Sighthill / Gorgie,55.940078,-3.22613,1,1,1
+EH11 2ND,McNeil street,Sighthill / Gorgie,55.939678,-3.230406,1,1,0
+EH11 2QB,Westfield Road,Sighthill / Gorgie,55.939321,-3.241535,1,1,1
+EH11 2QY,Westfield Street,Sighthill / Gorgie,55.937219,-3.238831,1,1,0
+EH11 2RZ,Balgreen Road,Sighthill / Gorgie,55.934301,-3.245733,1,1,0
+EH11 3PW,Saughton Mains St,Sighthill / Gorgie,55.92823,-3.268362,1,1,0
+EH11 3QY,Saughton Mains Dr,Sighthill / Gorgie,55.93062,-3.265671,1,1,0
+EH11 3SY,West Fairfield,Sighthill / Gorgie,55.92571,-3.274761,1,0,0
+EH12 5BA,Douglas Crescent,City Centre,55.949756,-3.220623,5,7,5
+EH12 5BD,Magdala Crescent,City Centre,55.948113,-3.223262,2,2,2
+EH12 5BS,Glencairn Crescent,City Centre,55.948685,-3.21902,7,3,1
+EH12 5BU,Eglinton Crescent,City Centre,55.94753,-3.223131,9,10,0
+EH12 5ED,Grove St,City Centre,55.946642,-3.21657,5,0,0
+EH12 5EH,Lansdowne Crescent,City Centre,55.94696,-3.218839,3,3,1
+EH12 5EL,Grosvenor Crescent,City Centre,55.947648,-3.219404,2,3,3
+EH12 5EZ,Haymarket Terrace,City Centre,55.945485,-3.220025,2,1,0
+EH12 5HJ,Devon Place,City Centre,55.945201,-3.22514,2,1,1
+EH12 5LB,Coates Gardens,City Centre,55.94656,-3.221243,1,3,0
+EH12 5NG,Rosefield Ave,Corstorphine / Murrayfield,55.945397,-3.234241,3,3,0
+EH12 5PA,Roseburn Avenue,Corstorphine / Murrayfield,55.943946,-3.237429,1,0,0
+EH12 5SQ,Saughtonhall Drive,Corstorphine / Murrayfield,55.944235,-3.251448,1,1,1
+EH12 6AA,Murrayfield Place,Corstorphine / Murrayfield,55.946458,-3.235956,3,3,3
+EH12 6AQ,Coltbridge Millside,Corstorphine / Murrayfield,55.949038,-3.232291,1,1,0
+EH12 6AU,Murrayfield Avenue,Corstorphine / Murrayfield,55.947198,-3.236524,1,1,0
+EH12 7SQ,Glen St,Corstorphine / Murrayfield,55.941432,-3.282867,2,2,0
+EH12 7UZ,Mayfield Place,Corstorphine / Murrayfield,55.943038,-3.287435,1,0,0
+EH12 8RA,Hillwood Place,Corstorphine / Murrayfield,55.945666,-3.281822,1,1,0
+EH12 8XB,Bughtlin Gardens,Drum Brae / Gyle,55.951977,-3.309705,1,1,1
+EH12 8YN,Featherhall Ave,Drum Brae / Gyle,55.956102,-3.306336,1,1,0
+EH12 9BA,Kirkwood Pl,Drum Brae / Gyle,55.933752,-3.287816,2,0,0
+EH13 0JS,St Bernard's Row,Colinton / Fairmilehead,55.907741,-3.257151,9,0,2
+EH13 0LF,Bridge Road,Colinton / Fairmilehead,55.90762,-3.255804,1,1,0
+EH13 0LT,Langton Rd,Colinton / Fairmilehead,55.909255,-3.269806,1,1,0
+EH13 9EP,Firrhill Drive,Colinton / Fairmilehead,55.912435,-3.230089,1,2,0
+EH13 9HS,Harrington Gardens,Colinton / Fairmilehead,55.911505,-3.221453,1,0,0
+EH14 1AF,Perth St,Fountainbridge / Craiglockhart,55.925887,-3.234484,1,0,0
+EH14 1AN,Meggetland Terrace,Fountainbridge / Craiglockhart,55.927444,-3.229717,1,0,0
+EH14 1LB,Allan Street,Fountainbridge / Craiglockhart,55.925206,-3.245074,1,0,0
+EH14 1NN,Appin Terrace,Fountainbridge / Craiglockhart,55.932199,-3.23587,1,2,2
+EH14 1NR,Moat Drive,Fountainbridge / Craiglockhart,55.93281,-3.238546,2,3,2
+EH14 1QH,Hutchison Rd,Fountainbridge / Craiglockhart,55.928861,-3.241717,1,2,1
+EH14 1QN,Hutchison House,Fountainbridge / Craiglockhart,55.929515,-3.24097,1,0,0
+EH14 1SX,Chester St,Fountainbridge / Craiglockhart,55.929193,-3.251492,1,1,0
+EH14 1XG,North Meggetland,Fountainbridge / Craiglockhart,55.928255,-3.231327,3,3,0
+EH15 1DB,Bridge Street,Portobello / Craigmillar,55.956325,-3.115425,2,0,2
+EH15 1HH,Promenade Path,Portobello / Craigmillar,55.95499,-3.110961,1,0,0
+EH15 1HJ,Figgate St,Portobello / Craigmillar,55.955657,-3.112747,2,0,0
+EH15 1HZ,Mentone Avenue,Portobello / Craigmillar,55.954283,-3.113636,1,2,3
+EH15 1JA,Ramsay Place,Portobello / Craigmillar,55.954148000000004,-3.114657,2,1,2
+EH15 1LH,Brighton Place,Portobello / Craigmillar,55.952461,-3.114449,1,2,2
+EH15 1LW,Lee Crescent,Portobello / Craigmillar,55.951716,-3.114299,1,1,2
+EH15 1UD,Westbank Place,Portobello / Craigmillar,55.95675,-3.119986,1,1,2
+EH15 2DR,Jameson Pl,Portobello / Craigmillar,55.95045,-3.103245,3,3,0
+EH15 2EG,John's Place,Portobello / Craigmillar,55.952104,-3.10523,1,1,0
+EH15 2ET,Joppa Road,Portobello / Craigmillar,55.949105,-3.098051,1,3,2
+EH15 2PL,Echline Rigg,Portobello / Craigmillar,55.946873,-3.079989,1,1,0
+EH15 3BR,Bailie Place,Portobello / Craigmillar,55.943256,-3.111863,1,1,1
+EH15 3RN,South Sloan St,Portobello / Craigmillar,55.937402,-3.114384,1,1,0
+EH16 4GZ,Maurice Pl,Portobello / Craigmillar,55.929498,-3.127826,1,1,0
+EH16 4PZ,Colliesdene Grove,Portobello / Craigmillar,55.934938,-3.126399,2,0,0
+EH16 5AA,Salisbury Road,Southside / Newington,55.938213,-3.175931,2,2,2
+EH16 5AD,Dalkeith Road,Southside / Newington,55.938214,-3.173962,6,7,0
+EH16 5BL,Parkside Terrace,Southside / Newington,55.940825,-3.175273,3,3,0
+EH16 5QJ,Halmyre St,Southside / Newington,55.924435,-3.16972,5,6,0
+EH16 5XJ,East Parkside,Southside / Newington,55.94149,-3.17342,4,4,1
+EH16 5XX,Craigend Park,Liberton / Gilmerton,55.918927,-3.151585,1,1,0
+EH16 6FH,Sovereign Court,Liberton / Gilmerton,55.905918,-3.15667,1,1,0
+EH16 6HZ,Kirk St,Liberton / Gilmerton,55.914212,-3.161796,1,1,0
+EH16 6RX,Kirkgate,Liberton / Gilmerton,55.912837,-3.162843,1,0,0
+EH16 6YL,Double Hedges Park,Liberton / Gilmerton,55.919928,-3.162672,1,0,0
+EH17 7TA,Greenpark,Liberton / Gilmerton,55.91503,-3.147517,1,1,1
+EH17 8QX,Newton St,Liberton / Gilmerton,55.903398,-3.137321,2,1,0
+EH2 1DJ,Hanover Street,City Centre,55.954647,-3.197458,1,2,0
+EH2 4DF,Charlotte Square,City Centre,55.951148,-3.208896,2,2,0
+EH3 5AE,Clarence Street,Inverleith,55.959159,-3.205622,1,1,0
+EH3 5BB,Henderson Row,Inverleith,55.959733,-3.205688,6,9,1
+EH3 5BG,East Suffold Road,Inverleith,55.959329,-3.202888,1,0,0
+EH3 5BN,Saxe Coburg Street,Inverleith,55.96011,-3.206677,2,0,1
+EH3 5BS,Dean Bank Lane,Inverleith,55.959142,-3.208217,7,7,7
+EH3 5DX,Brandon Street,Inverleith,55.96127,-3.201058,1,1,0
+EH3 5EN,Logan Street,Inverleith,55.961142,-3.197542,1,1,2
+EH3 5ET,Eyre Crescent,Inverleith,55.961368,-3.200244,6,6,6
+EH3 5HD,Canon St,Inverleith,55.962032,-3.1994,1,2,0
+EH3 5JF,Rintoul Place,Inverleith,55.961485,-3.210324,1,1,1
+EH3 5JU,Eildon Street,Inverleith,55.966192,-3.202331,3,3,3
+EH3 5LG,Warriston Road,Leith Walk,55.963176,-3.199083,3,3,0
+EH3 5LL,Boat Green,Leith Walk,55.964151,-3.198633,4,6,7
+EH3 5LP,Inverleith Row,Inverleith,55.964675,-3.20299,1,1,0
+EH3 5NH,Warriston Grove,Inverleith,55.967919,-3.204789,1,1,1
+EH3 5QR,Montague Stree,Inverleith,55.970039,-3.207595,3,0,0
+EH3 5QS,Royston Terrace,Inverleith,55.970374,-3.207365,5,5,1
+EH3 6AP,Great Stuart Street,City Centre,55.953995,-3.209914,1,1,0
+EH3 6AQ,Glengoyle Road,City Centre,55.952579,-3.20955,1,0,0
+EH3 6BQ,Moray Place,City Centre,55.95421,-3.207214,3,2,0
+EH3 6DH,Wemyss Place,City Centre,55.954105,-3.205994,1,1,1
+EH3 6EE,Gloucester Place,City Centre,55.956334,-3.20688,1,1,0
+EH3 6EN,Heriot Row,City Centre,55.955449,-3.202784,1,0,0
+EH3 6EZ,India Street,City Centre,55.955185,-3.205867,3,3,0
+EH3 6HQ,James Court,City Centre,55.956,-3.204,3,3,0
+EH3 6JX,Abercromby Place,City Centre,55.956577,-3.193946,2,1,0
+EH3 6LX,London Street,City Centre,55.95903,-3.191186,1,1,0
+EH3 6ND,Bellevue Crescent,City Centre,55.959942,-3.192608,2,2,0
+EH3 6NG,Cornwallis Place,City Centre,55.96108,-3.194773,1,0,2
+EH3 6NR,Drummond Place,City Centre,55.958352,-3.193472,3,3,0
+EH3 6NW,Dublin Meuse,City Centre,55.957315,-3.194769,1,1,1
+EH3 6NX,Barony Street,City Centre,55.957776,-3.191644,6,6,2
+EH3 6PP,Scotland Street,City Centre,55.959,-3.194,5,4,5
+EH3 6QH,Great King Street,City Centre,55.958202,-3.198673,1,1,0
+EH3 6RA,Cumberland Street,City Centre,55.958297,-3.20095,2,5,1
+EH3 6RH,Fettes Row,City Centre,55.958969,-3.201179,3,3,0
+EH3 6TQ,Saunders Street,Inverleith,55.957351,-3.208577,1,0,0
+EH3 6TS,MacLeod St,City Centre,55.955648,-3.21083,1,0,0
+EH3 7AF,Coates Crescent,City Centre,55.948,-3.213,1,1,0
+EH3 7DD,Manor Place,City Centre,55.947938,-3.214641,3,4,0
+EH3 7LJ,William Street,City Centre,55.948611,-3.213766,1,2,1
+EH3 7NF,North Fort St,City Centre,55.95,-3.213,4,0,0
+EH3 7QA,MacDonald Road,City Centre,55.951,-3.214,1,1,0
+EH3 7QG,Drumsheugh Gardens,City Centre,55.951098,-3.213075,1,1,0
+EH3 7RY,Rothesay Terrace,City Centre,55.95075,-3.218284,1,1,2
+EH3 7SG,Rothesay Mews,City Centre,55.950614,-3.219273,1,1,1
+EH3 7SL,Rothesay Place,City Centre,55.95072,-3.21673,1,1,1
+EH3 8AG,Morrison Street,City Centre,55.945981,-3.21253,1,1,1
+EH3 8BZ,Gardner's Crescent,City Centre,55.945662,-3.210327,6,9,0
+EH3 9AF,Bread Street,City Centre,55.945666,-3.204418,1,1,0
+EH3 9AP,Grindlay Street,City Centre,55.94672,-3.205059,1,1,2
+EH3 9AU,Lauriston Place,NA,NA,NA,3,4,0
+EH3 9DJ,Lauriston Street,City Centre,55.945131,-3.201247,4,3,0
+EH3 9DT,Spittal Street,City Centre,55.946293,-3.202772,2,3,2
+EH3 9EU,Keir Street,City Centre,55.945694,-3.196925,1,2,2
+EH3 9JA,Lauriston Park,City Centre,55.943582,-3.200639,2,2,2
+EH3 9JZ,Drumdryan Street,City Centre,55.942648,-3.202403,3,3,5
+EH3 9LG,Leven Street,City Centre,55.94168,-3.203126,1,0,0
+EH3 9LP,Valleyfield Street,City Centre,55.941446,-3.202414,5,8,6
+EH3 9LT,Leven Terrace,City Centre,55.942048,-3.201296,7,6,6
+EH3 9NE,Gilmore Place,City Centre,55.941685,-3.204439,1,2,0
+EH3 9NN,Upper Gilmore Terrace,City Centre,55.940196,-3.207771,1,1,1
+EH3 9QS,Lochrin Place,City Centre,55.942624,-3.205234,2,5,1
+EH4 1AP,Comely Bank Street,Inverleith,55.959058,-3.219506,1,2,0
+EH4 1AS,Comely Bank Terrace,Inverleith,55.958472,-3.218799,1,1,0
+EH4 1AW,Comely Bank Road,Inverleith,55.95932,-3.219403,12,11,1
+EH4 1AY,Comely Bank Grove,Inverleith,55.957619,-3.219686,3,5,0
+EH4 1BL,Learmonth Grove,Inverleith,55.95884,-3.221566,6,3,1
+EH4 1BT,Learmonth Avenue,Inverleith,55.956984,-3.221171,2,4,1
+EH4 1BY,Learmonth Park,Inverleith,55.958296,-3.22118,4,6,6
+EH4 1DD,Learmonth Crescent,Inverleith,55.957522,-3.223142,2,3,1
+EH4 1DT,Comely Bank Place,Inverleith,55.958746,-3.216598,2,4,1
+EH4 1DY,Comely Bank Row,Inverleith,55.958279,-3.216567,1,1,0
+EH4 1EL,Comely Bank Avenue,Inverleith,55.959066,-3.218674,7,8,0
+EH4 1EY,South Learmonth Gardens,Inverleith,55.956277,-3.217097,1,2,1
+EH4 1HA,Learmonth Gardens,Inverleith,55.95677,-3.220524,3,3,0
+EH4 1HG,Raeburn Place,Inverleith,55.959,-3.215,1,3,0
+EH4 1JA,Cheyne Street,Inverleith,55.958426,-3.212503,1,1,1
+EH4 1JL,Dean Park Street,Inverleith,55.959036,-3.215373,21,22,0
+EH4 1LR,Deanhaugh Street,Inverleith,55.958725,-3.209549,1,2,1
+EH4 1ND,Dean Terrace,Inverleith,55.957554,-3.209881,1,1,1
+EH4 1PH,Dean Park Lane,Inverleith,55.956565,-3.215408,2,0,4
+EH4 1PT,Clarendon Crescent,Inverleith,55.954399,-3.214523,1,3,1
+EH4 1PX,Oxford Terrace,Inverleith,55.955729,-3.215414,1,1,1
+EH4 1PY,Lennox Street,Inverleith,55.955758,-3.214358,2,2,0
+EH4 1QD,Eton Terrace,Inverleith,55.954912,-3.213514,5,4,3
+EH4 1TE,North Werber Place,Inverleith,55.966552,-3.22857,1,2,2
+EH4 2TE,Ferry Road,Inverleith,55.965703,-3.260168,1,2,0
+EH4 3AA,Buckingham Terrace,Inverleith,55.954508,-3.216208,9,12,0
+EH4 3AN,Belgrave Place,Inverleith,55.954183,-3.22001,2,1,1
+EH4 3BL,Belford Road,Inverleith,55.951847,-3.216381,3,3,3
+EH4 4GJ,Ferry Gait Drive,Almond,55.967154,-3.260599,1,1,1
+EH4 7NJ,Parkgrove Terrace,Drum Brae / Gyle,55.958808,-3.291707,1,1,0
+EH5 1AH,Granton Road,Forth,55.978268,-3.216842,6,6,0
+EH5 1ER,Lower Granton Road,Forth,55.980134,-3.215696,5,6,0
+EH5 1LX,Wardieburn St W,Forth,55.976245,-3.228829,1,2,0
+EH5 1NF,Pilton Drive North,Forth,55.976222,-3.230174,1,1,0
+EH5 2ES,West Winnelstrae,Forth,55.970078,-3.226422,3,3,3
+EH5 2QG,East Pilton Farm Pl,Forth,55.972252,-3.22694,3,3,1
+EH5 3BN,Starbank Road,Forth,55.980118,-3.198614,4,4,1
+EH5 3DJ,East Trinity Road,Forth,55.977341,-3.199618,1,1,1
+EH5 3ED,Trinity Crescent,Forth,55.979964,-3.205292,4,8,9
+EH5 3EG,York Road,Forth,55.979222,-3.203987,1,1,1
+EH5 3LN,Cargil Terrace,Forth,55.974623,-3.212016,2,2,0
+EH5 3LP,Netherby Road,Forth,55.976754,-3.211891,2,1,0
+EH5 3NR,South Trinity Road,Forth,55.971495,-3.207544,1,2,2
+EH5 3NY,Denham Green Avenue,Forth,55.973153,-3.207964,1,1,0
+EH5 3PH,Darnell Road,Forth,55.973447,-3.210954,3,4,0
+EH5 3QN,Rosebank Grove,Forth,55.971722,-3.213672,1,2,3
+EH6 4AG,Largo Place,Leith,55.974825,-3.180102,2,2,2
+EH6 4BL,Bonnington Grove,Leith Walk,55.972622,-3.190498,1,2,0
+EH6 4DR,Lindsay Road,Leith,55.978926,-3.186221,6,5,0
+EH6 4DU,Bathfield,Leith,55.978891,-3.184345,1,1,0
+EH6 4HU,North Junction St,Leith,55.978134,-3.185427,1,0,3
+EH6 4JA,Annfield St,Forth,55.980054,-3.192281,1,1,0
+EH6 4JB,Great Michael Square,Forth,55.979447,-3.191862,5,0,0
+EH6 4JP,Jessfield Terrace,Forth,55.978977,-3.192184,3,4,0
+EH6 4NH,Willowbrae Ave,Forth,55.979829,-3.194149,1,1,1
+EH6 4PR,Dudley Gardens,Forth,55.976835,-3.188817,1,1,0
+EH6 4QR,New John's Place,Forth,55.974038,-3.194067,1,2,0
+EH6 4SS,Chancelot Terrace,Leith Walk,55.972925,-3.19453,2,2,2
+EH6 4TG,Newhaven Rd,Leith,55.982852,-3.193871,2,0,0
+EH6 4TJ,Grandfield,Forth,55.975057,-3.198922,4,4,1
+EH6 5AA,Leith Walk Crown St,Leith,55.970188,-3.172655,1,0,0
+EH6 5AD,Stead's Place,Leith Walk,55.968422,-3.175053,3,2,0
+EH6 5AH,Pilrig Street,Leith Walk,55.964372,-3.178502,1,2,0
+EH6 5BS,North Pilrig Heights,Leith Walk,55.967034,-3.187651,1,0,0
+EH6 5BY,Balfour Street,Leith Walk,55.965668,-3.176443,11,12,0
+EH6 5DE,Springfield Street,Leith Walk,55.96914,-3.176997,1,1,0
+EH6 5EE,Springfield Lane,Leith Walk,55.967132,-3.175606,1,0,0
+EH6 5ES,New Orchardfield,Leith Walk,55.966965,-3.176066,1,1,0
+EH6 5FH,Ashley Place,Leith Walk,55.969915,-3.184279,1,1,1
+EH6 5HU,Pirrie Street,Leith,55.971274,-3.173745,9,8,1
+EH6 5NG,Stanwell Street,Leith,55.97,-3.178,2,2,0
+EH6 5SD,Springfield,Leith Walk,55.968398,-3.178432,1,1,1
+EH6 6AF,Constitution Street,Leith,55.971353,-3.171072,4,3,1
+EH6 6BS,Henderson Street,Leith,55.97202,-3.172694,5,5,0
+EH6 6BU,Yardheads,Leith,55.972832,-3.17419,2,1,1
+EH6 6EP,Sandport Street,Leith,55.97637,-3.171704,6,6,8
+EH6 6HH,Couper Street,Leith,55.976203,-3.177019,1,1,1
+EH6 6JA,Commercial Street,Leith,55.976315,-3.170869,1,2,0
+EH6 6JU,North Leith Mill,Leith,55.977127,-3.179018,1,2,1
+EH6 6PP,Bernard Street,Leith,55.976014,-3.167495,9,5,0
+EH6 6QA,Rennie's Isle,Leith,55.978428,-3.170709,13,13,7
+EH6 6QN,Shore,Leith,55.976961,-3.169122,1,1,3
+EH6 6RD,Burgess Street,Leith,55.975124,-3.1704,2,3,2
+EH6 6SA,Maritime Street,Leith,55.97436,-3.168551,1,0,0
+EH6 6TG,Taylor Gardens,Leith,55.973801,-3.176677,1,1,0
+EH6 6TJ,Mill Lane,Leith,55.974291,-3.175969,2,3,5
+EH6 7AR,Mitchell Street,Leith,55.974,-3.165,1,2,0
+EH6 7BZ,Tower St,Leith,55.978248,-3.16867,1,1,0
+EH6 7ED,Johnson Terrace,Leith,55.972304,-3.168408,1,0,1
+EH6 7EQ,Wellington Place,Leith,55.971,-3.17,3,5,5
+EH6 7JB,Salamander Place,Leith,55.974472,-3.161423,4,3,0
+EH6 7NY,Restalrig Road,Leith,55.96662,-3.155597,2,3,0
+EH6 7PT,Prospect Bank Place,Leith,55.967298,-3.153182,1,1,0
+EH6 7QR,Leith Links Place,Leith,55.97112,-3.156724,4,0,0
+EH6 8AA,East Hermitage Place,Leith,55.969318,-3.162967,2,2,0
+EH6 8AN,Rosevale Terrace,Leith,55.968489,-3.162221,1,1,1
+EH6 8AX,Noble Place,Leith,55.968994,-3.161115,1,1,1
+EH6 8BR,Lochend Road,Leith Walk,55.968351,-3.166463,1,2,0
+EH6 8DY,Hermitage Park Lea,Leith,55.965308,-3.16227,2,2,3
+EH6 8ER,Ryehill Gardens,Leith,55.967143,-3.159185,1,1,0
+EH6 8ET,Ryehill Grove,Leith,55.96627,-3.159383,1,1,1
+EH6 8EY,Hermitage Park,Leith,55.966052,-3.160562,2,3,0
+EH6 8HW,Duncan Place,Leith,55.969,-3.168,3,0,0
+EH6 8LU,Crown Street,Leith,55.969467,-3.171864,2,3,3
+EH6 8NT,Smithfield Street,Leith Walk,55.967325,-3.173257,3,6,2
+EH6 8PF,Dalmeny Street,Leith Walk,55.965201,-3.175661,8,12,2
+EH6 8PH,Sloan Street,Leith Walk,55.96523,-3.173354,10,0,3
+EH6 8PU,Thorntree Street,Leith Walk,55.967904,-3.171049,5,6,3
+EH6 8QH,Dickson Street,Leith Walk,55.965252,-3.171945,2,5,2
+EH6 8RB,Buchanan Street,Leith Walk,55.964499000000004,-3.175578,1,1,0
+EH6 8RH,Iona Street,Leith Walk,55.963328,-3.173024,4,6,0
+EH7 4AE,Haddington Place,City Centre,55.959442,-3.183782,1,0,0
+EH7 4AN,Annandale Street,Leith Walk,55.960233,-3.183969,3,4,0
+EH7 4AU,Hopetoun Crescent,Leith Walk,55.961919,-3.184327,1,0,0
+EH7 4BS,Bellevue Place,Leith Walk,55.960759,-3.191704,2,2,2
+EH7 4BT,Melgund Terrace,Leith Walk,55.962,-3.191,1,2,0
+EH7 4BX,Bellevue Street,Leith Walk,55.962358,-3.190808,2,4,5
+EH7 4EB,Broughton Road,Leith Walk,55.962923,-3.195535,2,4,0
+EH7 4EY,Logie Green Road,Leith Walk,55.964305,-3.195722,4,4,0
+EH7 4FR,Rodney St,Inverleith,55.961656,-3.196457,1,0,1
+EH7 4GA,Powderhall Rigg,Leith Walk,55.966981,-3.191318,2,2,0
+EH7 4HT,East Claremont Street,Leith Walk,55.961755,-3.192744,4,7,1
+EH7 4JB,Dunedin Street,Leith Walk,55.965547,-3.190906,1,4,3
+EH7 4PY,Spey Street,Leith Walk,55.963735,-3.179332,2,1,0
+EH7 4RF,Hawthornden Place,Leith Walk,55.964991,-3.181405,1,0,1
+EH7 5AP,London Road,Leith Walk,55.957745,-3.17151,1,5,1
+EH7 5AX,Alva St,Leith Walk,55.958136,-3.170032,1,0,0
+EH7 5BG,Regent Place,Leith Walk,55.958065,-3.169036,1,1,2
+EH7 5BH,Montgomery Street,Leith Walk,55.959728,-3.181677,8,16,0
+EH7 5DJ,Montrose Terrace,Craigentinny / Duddingston,55.95722,-3.170901,1,1,2
+EH7 5DY,Hillside Crescent,Leith Walk,55.958235,-3.180366,2,1,0
+EH7 5EG,Brunton Place,Leith Walk,55.958,-3.175,5,5,1
+EH7 5EH,Brunton Terrace,Leith Walk,55.958311,-3.173401,6,6,9
+EH7 5GU,Brunswick St,Leith Walk,55.96101,-3.17305,7,11,0
+EH7 5HG,Murano Place,Leith Walk,55.961907,-3.177899,1,2,1
+EH7 5NN,Elgin Terrace,Leith Walk,55.959271,-3.172613,1,4,3
+EH7 5NP,Albion Gardens,Leith Walk,55.960297,-3.164811,2,2,1
+EH7 5PG,Brunton Gardens,Leith Walk,55.960352,-3.174231,1,0,0
+EH7 5PR,Bothwell Street,Leith Walk,55.96008,-3.170699,2,2,1
+EH7 5TE,Lower London Road,Craigentinny / Duddingston,55.956603,-3.164763,3,5,1
+EH7 5TF,Moray Park Terrace,Craigentinny / Duddingston,55.958827,-3.163469,1,2,0
+EH7 5TX,Marionville Road,Craigentinny / Duddingston,55.957098,-3.162905,2,2,0
+EH7 5UE,Dalgety Avenue,Craigentinny / Duddingston,55.957813,-3.162366,6,7,5
+EH7 5YG,Allanfield,Leith Walk,55.96142,-3.175305,4,4,5
+EH7 6AF,Wishaw Terrace,Craigentinny / Duddingston,55.957017,-3.161061,2,2,2
+EH7 6FY,Restalrig Drive,Craigentinny / Duddingston,55.959768,-3.149354,3,4,1
+EH7 6NH,Loganlea Loan,Craigentinny / Duddingston,55.957994,-3.14118,1,2,2
+EH7 6PB,Loganlea Place,Craigentinny / Duddingston,55.958011,-3.144112,1,1,0
+EH7 6TF,India Pl,Craigentinny / Duddingston,55.957293,-3.124486,1,0,0
+EH8 7AD,Wolseley Place (London Road),Craigentinny / Duddingston,55.954851,-3.150553,1,0,1
+EH8 7AF,Parsons Green Terrace,Craigentinny / Duddingston,55.954936,-3.152045,1,0,0
+EH8 7AH,Meadowbank Crescent,Craigentinny / Duddingston,55.955,-3.155,3,5,4
+EH8 7AP,Meadowbank Avenue,Craigentinny / Duddingston,55.954924,-3.155216,1,2,2
+EH8 7AR,Meadowbank Terrace,Craigentinny / Duddingston,55.95508,-3.155893,2,2,2
+EH8 7DD,Abercorn Road,Craigentinny / Duddingston,55.953999,-3.148478,2,3,1
+EH8 7ES,Piershill Terrace,Craigentinny / Duddingston,55.954602,-3.146398,4,5,2
+EH8 7HD,Kenmure Avenue,Craigentinny / Duddingston,55.953387,-3.148604,1,1,1
+EH8 7PH,Northfield Broadway,Craigentinny / Duddingston,55.949159,-3.136517,1,1,1
+EH8 8BL,Lochend Close,City Centre,55.952,-3.178,1,1,1
+EH8 8DY,Abbeyhill Cres,City Centre,55.953572,-3.174667,2,2,1
+EH8 8EJ,Abbey St,Craigentinny / Duddingston,55.956304,-3.17185,1,1,0
+EH8 8EP,Waverley Park Terrace,Craigentinny / Duddingston,55.954356,-3.166939,3,3,4
+EH8 8ER,Waverley Park,Craigentinny / Duddingston,55.954263,-3.167381,3,3,1
+EH8 8EY,Springbank Gardens,Craigentinny / Duddingston,55.955308,-3.166983,1,0,0
+EH8 8EZ,Milton Street,Craigentinny / Duddingston,55.955014,-3.167583,5,6,1
+EH8 8FA,Summer Bank,City Centre,55.951092,-3.179941,9,8,0
+EH8 8HQ,Tytler Gardens,Craigentinny / Duddingston,55.954672,-3.169575,2,4,4
+EH8 9BH,Nicolson St,Southside / Newington,55.946214,-3.185845,2,2,0
+EH8 9HD,East Crosscauseway,Southside / Newington,55.94397,-3.18283,2,1,0
+EH8 9HR,Gilmour's Entry,Southside / Newington,55.945091,-3.182222,1,1,1
+EH8 9JN,Buccleuch Street,Southside / Newington,55.943441,-3.184543,3,3,1
+EH8 9JS,Buccleuch Place,Southside / Newington,55.943272,-3.185354,2,2,0
+EH8 9NA,Hope Park Crescent,Southside / Newington,55.94107,-3.182518,1,1,2
+EH8 9NB,Buccleuch Terrace,Southside / Newington,55.941314,-3.182445,1,1,1
+EH8 9NU,Bernard Terrace,Southside / Newington,55.941254,-3.180218,1,1,1
+EH8 9PD,Lutton Place,Southside / Newington,55.940466,-3.179326,3,5,3
+EH8 9QA,East Preston Street,Southside / Newington,55.93937,-3.178992,2,3,1
+EH8 9QF,South Oxford Street,Southside / Newington,55.939004,-3.176867,6,7,9
+EH8 9RQ,Pleasance,Southside / Newington,55.945369,-3.181239,1,1,0
+EH8 9SS,Richmond Place,Southside / Newington,55.946314,-3.182934,1,1,0
+EH9 1AJ,Thirlestane Lane,Morningside,55.934966,-3.195874,1,1,1
+EH9 1BB,Strathern Road,Morningside,55.934335,-3.200705,1,1,0
+EH9 1BH,Spottiswoode Road,Morningside,55.936066,-3.1954920000000002,2,3,2
+EH9 1DN,Warrender Park Road,Morningside,55.937979,-3.198368,10,11,0
+EH9 1EJ,Marchmont Street,Morningside,55.938188,-3.20092,2,1,0
+EH9 1JJ,Argyle Place,Morningside,55.938421,-3.191706,1,2,1
+EH9 1JX,Fingal Place,Southside / Newington,55.9394,-3.19084,1,0,0
+EH9 1JY,Argyle Park Terrace,Morningside,55.939547,-3.192381,2,2,2
+EH9 1LE,Sciennes Road,Southside / Newington,55.938322,-3.190758,3,4,0
+EH9 1LS,Gladstone Terrace,Southside / Newington,55.938749,-3.185749,2,3,3
+EH9 1LW,Millerfield Place,Southside / Newington,55.939116,-3.187661,3,3,3
+EH9 1NN,Sciennes House Place,Southside / Newington,55.937831,-3.182051,1,1,1
+EH9 1NP,Sciennes Hill Place,Southside / Newington,55.937293,-3.181954,1,1,1
+EH9 1NQ,Lord Russell Place,Southside / Newington,55.93931,-3.182384,1,1,0
+EH9 1NR,Sciennes Gardens,Southside / Newington,55.937183,-3.183071,1,1,1
+EH9 1NY,Tarvit St,Southside / Newington,55.937606,-3.185854,3,0,0
+EH9 1PA,Livingstone Place,Southside / Newington,55.938446,-3.18636,4,4,0
+EH9 1PH,Causewayside,Southside / Newington,55.936,-3.179,2,2,2
+EH9 1QT,West Nicolson St,Southside / Newington,55.937828,-3.179617,1,2,0
+EH9 1RP,Dryden St,Southside / Newington,55.937138,-3.172824,5,10,0
+EH9 1SS,Ratcliffe Terrace,Southside / Newington,55.934,-3.179,4,4,0
+EH9 2DF,Mentone Terrace,Southside / Newington,55.930752,-3.175352,8,8,6
+EH9 2DZ,Grange Loan,Southside / Newington,55.931035,-3.190807,11,9,0
+EH9 2ET,Blackford Avenue,Southside / Newington,55.930493,-3.190118,3,3,0
+EH9 2JP,Findhorn Place,Southside / Newington,55.935556,-3.181277,2,2,0
+EH9 2JT,Shandon Area (Alderbank Terrace),Southside / Newington,55.93539,-3.183641,2,0,0
+EH9 2LH,Fountainhall Road,Southside / Newington,55.930842,-3.183742,3,4,0
+EH9 2NG,Mayfield Road,Southside / Newington,55.932524,-3.176959,1,1,0
+EH9 3EN,West Powburn,Southside / Newington,55.92929,-3.178861,3,0,3
+EH9 3HZ,Watertoun Road,Southside / Newington,55.926776,-3.18237,1,1,1
+EH1 1DH,Jeffrey Street,City Centre,55.951151,-3.185435,0,1,0
+EH1 1NB,Blackfriars Street,City Centre,55.949658,-3.185614,0,1,0
+EH1 2AW,Huntingdon Pl,City Centre,55.947605,-3.194406,0,1,0
+EH1 2DH,Lothian Road,City Centre,55.948,-3.207,0,1,0
+EH1 2EQ,Cornwall Street,City Centre,55.947013,-3.203563,0,1,1
+EH1 2HJ,Grassmarket,City Centre,55.947521,-3.194756,0,2,1
+EH1 2LP,North Bank Street,City Centre,55.949801,-3.193993,0,1,1
+EH1 3AT,Leith Street,City Centre,55.95405,-3.187638,0,1,2
+EH1 3NR,Gayfield Street,City Centre,55.959064,-3.18675,0,2,2
+EH1 3PY,Albany Street,City Centre,55.95679,-3.192415,0,3,1
+EH10 4AH,Falcon Road,Morningside,55.929699,-3.207108,0,5,0
+EH10 4JD,Viewforth,Morningside,55.936894,-3.208244,0,1,0
+EH10 4PY,Springvalley Terrace,Morningside,55.929624,-3.211107,0,1,0
+EH10 5JB,Balcarres Street,Morningside,55.92535,-3.21171,0,2,1
+EH11 1FE,E Werberside,Fountainbridge / Craiglockhart,55.93556,-3.228725,0,1,0
+EH11 1JH,Thistle Place,Morningside,55.939318,-3.214836,0,3,6
+EH11 1QZ,Hermand Terrace,Fountainbridge / Craiglockhart,55.932498,-3.234759,0,2,4
+EH11 1UJ,Stewart Terrace,Sighthill / Gorgie,55.934737,-3.232829,0,1,0
+EH11 2AA,Dalry Road,Sighthill / Gorgie,55.943847,-3.218468,0,1,0
+EH11 2AP,Caledonian Place,Sighthill / Gorgie,55.94299,-3.217865,0,1,2
+EH11 2DA,Caledonian Road,Sighthill / Gorgie,55.943986,-3.217111,0,1,2
+EH11 2HD,Cathcart Place,Sighthill / Gorgie,55.942618,-3.222768,0,1,1
+EH11 2JL,Ardmillan Terrace,Sighthill / Gorgie,55.938042,-3.226706,0,3,0
+EH11 3BP,Whitson Road,Sighthill / Gorgie,55.937572,-3.25189,0,1,0
+EH11 4JY,Calder Court,Pentland Hills,55.921387,-3.292158,0,1,1
+EH11 4PY,Sighthill Drive,Sighthill / Gorgie,55.918234,-3.286005,0,1,0
+EH12 5AD,Balbirnie Place,City Centre,55.947375,-3.216578,0,1,0
+EH12 5ED,Grosvenor Street,City Centre,55.946642,-3.21657,0,1,0
+EH12 5NW,Roseburn Street,Corstorphine / Murrayfield,55.945182,-3.23417,0,1,0
+EH12 5NY,Roseburn Crescent,Corstorphine / Murrayfield,55.944542,-3.237112,0,1,0
+EH12 8DR,Craigmount Ave N,Drum Brae / Gyle,55.94684,-3.29464,0,1,0
+EH12 9AA,Forrester Park Avenue,Drum Brae / Gyle,55.933458,-3.286701,0,1,0
+EH13 0JS,St Leonards Street,Colinton / Fairmilehead,55.907741,-3.257151,0,9,2
+EH14 2BT,Longstone Grove,Sighthill / Gorgie,55.923662,-3.2625,0,1,1
+EH14 2JS,Kingsknowe Court,Sighthill / Gorgie,55.919096,-3.267008,0,1,0
+EH14 2PE,Murrayburn Grove,Pentland Hills,55.919528,-3.278223,0,1,0
+EH14 2TA,Walkers Court,Pentland Hills,55.916245,-3.276819,0,1,1
+EH14 3HW,Barn Park,Pentland Hills,55.911762,-3.279311,0,1,0
+EH14 3JS,Dundas St,Pentland Hills,55.914194,-3.282736,0,1,0
+EH15 1AY,Rosefield Street,Portobello / Craigmillar,55.953202,-3.117961,0,1,1
+EH15 1BE,Adelphi Place,Portobello / Craigmillar,55.953175,-3.118874,0,2,0
+EH15 1EB,Seafield Road East,Portobello / Craigmillar,55.957967,-3.122584,0,5,5
+EH15 1HH,Promenade,Portobello / Craigmillar,55.95499,-3.110961,0,1,0
+EH15 1HY,Wilson's Park,Portobello / Craigmillar,55.954511,-3.112217,0,2,2
+EH15 2AA,Windsor Place,Portobello / Craigmillar,55.951535,-3.112452,0,1,1
+EH15 2EN,Morton Street,Portobello / Craigmillar,55.949657,-3.099475,0,1,0
+EH15 2ES,Esplanade Terrace,Portobello / Craigmillar,55.949435,-3.097147,0,1,1
+EH15 2JE,Coillesdene Grove,Portobello / Craigmillar,55.947923,-3.094382,0,1,1
+EH15 3FA,St. Mary's Street,Portobello / Craigmillar,55.941073,-3.114314,0,1,0
+EH15 3HH,Newhaven Main St,Portobello / Craigmillar,55.93395,-3.112315,0,2,0
+EH16 4AQ,Hay Avenue,Portobello / Craigmillar,55.935041,-3.123009,0,1,0
+EH16 4BB,Peffer Place,Portobello / Craigmillar,55.935312,-3.139537,0,1,1
+EH16 4PZ,Colliesdene House,Portobello / Craigmillar,55.934938,-3.126399,0,1,0
+EH16 4TW,Great Junction St,Portobello / Craigmillar,55.930996,-3.119226,0,2,0
+EH16 5DA,Kilmaurs Road,Southside / Newington,55.935096,-3.166344,0,1,1
+EH16 5ET,Clearburn Gardens,Southside / Newington,55.932509,-3.159671,0,1,2
+EH16 5PQ,Crawfurd Road,Southside / Newington,55.931143,-3.169186,0,2,1
+EH2 1DF,Thistle Street,City Centre,55.954615,-3.196271,0,1,0
+EH2 2NH,Rose Street,City Centre,55.952547,-3.199075,0,1,0
+EH2 4PH,Alva Street,City Centre,55.950437,-3.209915,0,1,2
+EH3 5AU,Hamilton Place,Inverleith,55.958282,-3.207966,0,1,0
+EH3 5DP,Perth Street,Inverleith,55.960661,-3.202674,0,2,1
+EH3 5DZ,Brandon Terrace,Inverleith,55.961894,-3.200645,0,1,1
+EH3 5JG,Hughes Close,Inverleith,55.961426,-3.210835,0,1,0
+EH3 5NS,Inverleith Terrace,Inverleith,55.963684,-3.203184,0,1,1
+EH3 5QP,Goldenacre Terrace,Inverleith,55.969989,-3.207065,0,1,1
+EH3 5QT,Monmouth Terrace,Inverleith,55.970913,-3.207334,0,1,1
+EH3 6PZ,Royal Crescent,City Centre,55.95971,-3.196141,0,1,0
+EH3 6TD,Howe Street,City Centre,55.95575,-3.202345,0,1,0
+EH3 7EN,Chester Street Mews,City Centre,55.95,-3.218,0,1,0
+EH3 7HA,Melville Street,City Centre,55.94996,-3.212703,0,1,0
+EH3 8AA,Grove Street,Fountainbridge / Craiglockhart,55.943426,-3.211074,0,3,0
+EH3 8AU,Upper Grove Place,Fountainbridge / Craiglockhart,55.943923,-3.212594,0,1,1
+EH3 9HP,Panmure Place,City Centre,55.942903,-3.200186,0,1,1
+EH3 9HW,Brougham Place,City Centre,55.9426,-3.200865,0,1,0
+EH3 9JY,Tarvit Street,City Centre,55.942114,-3.201922,0,5,4
+EH3 9LL,Glengyle Terrace,City Centre,55.941026,-3.202865,0,1,0
+EH4 1NF,Leslie Place,Inverleith,55.95769,-3.210686,0,3,0
+EH4 1QH,Fettes Rise,Inverleith,55.967262,-3.223081,0,1,1
+EH4 1RP,Rocheid Park,Inverleith,55.967164,-3.225705,0,1,1
+EH4 2GA,Orchard Brae Avenue,Inverleith,55.955003,-3.23067,0,1,0
+EH4 3AG,Belgrave Crescent Lane,Inverleith,55.954346,-3.217853,0,1,1
+EH4 5EJ,Marine Drive,Almond,55.976511,-3.255023,0,1,0
+EH5 1BJ,Granton Crescent,Forth,55.978859,-3.224969,0,1,0
+EH5 1FE,West Granton Road,Forth,55.976265,-3.250944,0,2,0
+EH5 1LP,Crewe Road North,Forth,55.975646,-3.239242,0,1,0
+EH5 3AA,Chancelot Grove,Inverleith,55.972046,-3.197146,0,1,1
+EH5 3AT,Clark Avenue,Forth,55.972385,-3.202877,0,1,0
+EH5 3PY,Trinity Way,Forth,55.974776,-3.205643,0,1,1
+EH6 4AY,Portland Street,Leith,55.97601,-3.183952,0,3,1
+EH6 4BR,Newhaven Road,Leith Walk,55.973559,-3.188412,0,2,0
+EH6 4DF,Trafalgar Street,Leith Walk,55.974101,-3.185352,0,1,0
+EH6 4EX,North Fort Street,Leith,55.975123,-3.183669,0,7,0
+EH6 4HU,North Hillhousefield,Leith,55.978134,-3.185427,0,5,3
+EH6 4ND,Craighall Road,Forth,55.979807,-3.197418,0,1,0
+EH6 4TH,Grandville,Forth,55.975828,-3.197215,0,1,1
+EH6 5AA,Leith Walk,Leith,55.970188,-3.172655,0,2,0
+EH6 5BE,Bonnington Road,Leith Walk,55.969358,-3.184214,0,1,0
+EH6 5BZ,Arthur Street,Leith Walk,55.965859,-3.177122,0,1,0
+EH6 5DN,Balfour Place,Leith Walk,55.967132,-3.178378,0,5,0
+EH6 5EG,Springfield Buildings,Leith Walk,55.967195,-3.175576,0,1,1
+EH6 5RF,Pilrig House Close,Leith Walk,55.969444,-3.181861,0,1,2
+EH6 6AE,Duke Street,Leith,55.970872,-3.171554,0,1,0
+EH6 6AT,Queen Charlotte Street,Leith,55.973646,-3.168962,0,2,0
+EH6 6BD,Coatfield lane,NA,NA,NA,0,1,0
+EH6 6ER,Sheriff Bank,Leith,55.974811,-3.175006,0,1,2
+EH6 6EY,Dock Street,Leith,55.977,-3.174,0,1,0
+EH6 6LU,Dock Place,Leith,55.977168,-3.17186,0,2,3
+EH6 6QH,Timber Bush,Leith,55.977,-3.168,0,3,2
+EH6 6RB,Waters' Cl,Leith,55.975315,-3.170266,0,2,5
+EH6 7HR,Salamander Street,Leith,55.975179,-3.163526,0,2,2
+EH6 7JG,Links Gardens,Leith,55.971844,-3.160912,0,1,0
+EH6 7QH,Pirniefield Bank,Leith,55.967775,-3.149255,0,1,1
+EH6 8AW,Firecrest Cruik,Leith,55.968928,-3.162411,0,1,0
+EH6 8DU,Hermitage Park Grove,Leith,55.965334,-3.160509,0,2,2
+EH6 8HP,Duke St,Leith,55.970238,-3.169227,0,3,0
+EH6 8HT,Easter Road,Leith Walk,55.968428,-3.167731,0,29,0
+EH6 8PH,Smith's Place,Leith Walk,55.96523,-3.173354,0,10,3
+EH7 4DX,Rodney Street,Leith Walk,55.961984,-3.195154,0,2,3
+EH7 4DY,Heriothill Terrace,Leith Walk,55.962435,-3.194895,0,1,0
+EH7 4FR,Rodney Place,Inverleith,55.961656,-3.196457,0,1,1
+EH7 4GH,Hopetoun Street,Leith Walk,55.962,-3.186,0,1,0
+EH7 4GT,McDonald Road,Leith Walk,55.961768,-3.182108,0,1,0
+EH7 4HX,Claremont Crescent,Leith Walk,55.96391,-3.191945,0,2,2
+EH7 4LT,"Croall Place, Leith Walk",Leith Walk,55.961746,-3.180633,0,1,1
+EH7 4PL,Spey Terrace,Leith Walk,55.964471,-3.181341,0,6,0
+EH7 5AU,Maryfield Place,Leith Walk,55.958,-3.17,0,1,0
+EH7 5HB,Hillside Street,Leith Walk,55.958874,-3.178367,0,2,1
+EH7 5JR,Windsor Street,Leith Walk,55.958376,-3.182533,0,1,1
+EH7 5PZ,Albion Place,Leith Walk,55.962301,-3.165784,0,1,0
+EH7 5UH,Dalgety Road,Craigentinny / Duddingston,55.958606,-3.161204,0,1,1
+EH7 5UL,Dalgety Street,Craigentinny / Duddingston,55.957841,-3.161342,0,1,0
+EH7 6DY,Restalrig Road South,Craigentinny / Duddingston,55.962905,-3.154108,0,1,0
+EH8 7BJ,Piersfield Terrace,Craigentinny / Duddingston,55.955095,-3.141768,0,1,0
+EH8 7RF,Northfield Drive,Craigentinny / Duddingston,55.949677,-3.130014,0,1,0
+EH8 8DL,Calton Road,City Centre,55.953,-3.181,0,1,0
+EH8 9QS,Montague Street,Southside / Newington,55.942337,-3.179706,0,5,1
+EH8 9RF,Hermits Croft,Southside / Newington,55.942484,-3.176636,0,1,1
+EH8 9RJ,Parkside Street,Southside / Newington,55.941704,-3.177349,0,1,2
+EH8 9XL,Gilroy Road,Southside / Newington,55.94474,-3.182165,0,1,0
+EH9 1AL,Thirlestane Road,Morningside,55.935276,-3.195387,0,3,0
+EH9 1AQ,Marchmont Road,Morningside,55.935105,-3.194534,0,1,0
+EH9 1BN,Arden Street,Morningside,55.936776,-3.19641,0,2,0
+EH9 1JH,Roseneath Street,Morningside,55.938307,-3.192359,0,2,1
+EH9 1JN,Roseneath Terrace,Morningside,55.938741,-3.192084,0,1,0
+EH9 1LH,Sylvan Place,Southside / Newington,55.93882,-3.19039,0,1,1
+EH9 1LZ,Moncrieff Terrace,Southside / Newington,55.93924,-3.184143,0,1,0
+EH9 1UE,Lauderdale Road,Southside / Newington,55.936789,-3.187654,0,1,0
+EH9 2HZ,Dun-ard Garden,Southside / Newington,55.93,-3.191,0,1,1
+EH9 2JT,Shaftesbury Park,Southside / Newington,55.93539,-3.183641,0,3,0
+EH9 3EN,West Preston St,Southside / Newington,55.92929,-3.178861,0,6,3
+EH1 1DR,EH1 1DR,City Centre,55.950934,-3.184676,0,0,1
+EH1 1EJ,EH1 1EJ,City Centre,55.94801,-3.19152,0,0,1
+EH1 1NL,EH1 1NL,City Centre,55.949654,-3.185085,0,0,1
+EH1 1SU,EH1 1SU,City Centre,55.950378,-3.183602,0,0,1
+EH1 2BW,EH1 2BW,City Centre,55.948904,-3.209595,0,0,1
+EH1 2HD,EH1 2HD,City Centre,55.947,-3.195,0,0,1
+EH1 2JR,EH1 2JR,City Centre,55.948,-3.196,0,0,1
+EH1 2JY,EH1 2JY,City Centre,55.947172,-3.199149,0,0,3
+EH1 2NX,EH1 2NX,City Centre,55.949594,-3.193127,0,0,1
+EH1 2PB,EH1 2PB,City Centre,55.949379,-3.194028,0,0,3
+EH1 3NE,EH1 3NE,City Centre,55.958265,-3.185653,0,0,1
+EH1 3NH,EH1 3NH,City Centre,55.958018,-3.185181,0,0,1
+EH1 3NX,EH1 3NX,City Centre,55.959723,-3.185441,0,0,1
+EH1 3PA,EH1 3PA,City Centre,55.959208,-3.184947,0,0,1
+EH1 3PP,EH1 3PP,City Centre,55.956284,-3.193552,0,0,1
+EH1 3QH,EH1 3QH,City Centre,55.957393,-3.191424,0,0,3
+EH1 3RJ,EH1 3RJ,City Centre,55.958063,-3.188962,0,0,3
+EH1 3RX,EH1 3RX,City Centre,55.958808,-3.189065,0,0,1
+EH10 4AD,EH10 4AD,Morningside,55.929364,-3.207625,0,0,1
+EH10 4AF,EH10 4AF,Morningside,55.92849,-3.207689,0,0,2
+EH10 4AP,EH10 4AP,Morningside,55.930635,-3.205101,0,0,1
+EH10 4AS,EH10 4AS,Morningside,55.929701,-3.205956,0,0,6
+EH10 4AY,EH10 4AY,Morningside,55.930547,-3.209487,0,0,2
+EH10 4AZ,EH10 4AZ,Morningside,55.931713,-3.209668,0,0,1
+EH10 4BD,EH10 4BD,Morningside,55.932003,-3.20942,0,0,1
+EH10 4DB,EH10 4DB,Morningside,55.933728,-3.210419,0,0,1
+EH10 4DG,EH10 4DG,Morningside,55.935722,-3.209568,0,0,1
+EH10 4EP,EH10 4EP,Morningside,55.936571,-3.209131,0,0,1
+EH10 4EQ,EH10 4EQ,Morningside,55.936743,-3.207183,0,0,3
+EH10 4ES,EH10 4ES,Morningside,55.937199,-3.207389,0,0,1
+EH10 4ET,EH10 4ET,Morningside,55.937484,-3.207654,0,0,1
+EH10 4EW,EH10 4EW,Morningside,55.936872,-3.209556,0,0,1
+EH10 4EY,EH10 4EY,Morningside,55.935692,-3.207086,0,0,6
+EH10 4EZ,EH10 4EZ,Morningside,55.93604,-3.203882,0,0,2
+EH10 4FD,EH10 4FD,Southside / Newington,55.931306,-3.204069,0,0,1
+EH10 4FF,EH10 4FF,Morningside,55.938321,-3.208978,0,0,1
+EH10 4HJ,EH10 4HJ,City Centre,55.939424,-3.204961,0,0,2
+EH10 4HR,EH10 4HR,City Centre,55.93993,-3.203776,0,0,1
+EH10 4HS,EH10 4HS,City Centre,55.940854,-3.203917,0,0,2
+EH10 4HU,EH10 4HU,City Centre,55.940429,-3.206286,0,0,5
+EH10 4HX,EH10 4HX,City Centre,55.940086,-3.207079,0,0,2
+EH10 4JQ,EH10 4JQ,Morningside,55.937778,-3.207952,0,0,1
+EH10 4JU,EH10 4JU,Morningside,55.937943,-3.206676,0,0,7
+EH10 4JW,EH10 4JW,City Centre,55.94059,-3.209736,0,0,1
+EH10 4LW,EH10 4LW,Morningside,55.939361,-3.21053,0,0,3
+EH10 4LZ,EH10 4LZ,Morningside,55.937296,-3.209425,0,0,2
+EH10 4NA,EH10 4NA,Morningside,55.937545,-3.209657,0,0,3
+EH10 4NG,EH10 4NG,Morningside,55.937739,-3.212785,0,0,2
+EH10 4NH,EH10 4NH,Morningside,55.936842,-3.2117,0,0,3
+EH10 4NQ,EH10 4NQ,Morningside,55.937188,-3.212294,0,0,1
+EH10 4NR,EH10 4NR,Morningside,55.935432,-3.210345,0,0,1
+EH10 4PA,EH10 4PA,Morningside,55.938084,-3.216974,0,0,3
+EH10 4QD,EH10 4QD,Morningside,55.928835,-3.210938,0,0,1
+EH10 4QF,EH10 4QF,Morningside,55.928403,-3.210973,0,0,3
+EH10 4QG,EH10 4QG,Morningside,55.928694,-3.210598,0,0,1
+EH10 4QH,EH10 4QH,Morningside,55.927803,-3.209802,0,0,1
+EH10 4QL,EH10 4QL,Morningside,55.927005,-3.209505,0,0,1
+EH10 4QS,EH10 4QS,Morningside,55.928192,-3.208646,0,0,2
+EH10 4QT,EH10 4QT,Morningside,55.928044,-3.209073,0,0,1
+EH10 4QY,EH10 4QY,Morningside,55.92744,-3.207502,0,0,4
+EH10 4RB,EH10 4RB,Morningside,55.927108,-3.208356,0,0,1
+EH10 4SR,EH10 4SR,Morningside,55.925906,-3.203533,0,0,1
+EH10 5AJ,EH10 5AJ,Morningside,55.934381,-3.2152250000000002,0,0,1
+EH10 5AL,EH10 5AL,Morningside,55.934626,-3.214096,0,0,2
+EH10 5EN,EH10 5EN,Morningside,55.932259,-3.214519,0,0,2
+EH10 5HJ,EH10 5HJ,Morningside,55.926828,-3.211276,0,0,1
+EH10 5HQ,EH10 5HQ,Morningside,55.92702,-3.211794,0,0,1
+EH10 5HT,EH10 5HT,Morningside,55.926435,-3.211008,0,0,1
+EH10 5JE,EH10 5JE,Morningside,55.925468,-3.214693,0,0,1
+EH10 5JG,EH10 5JG,Morningside,55.924905,-3.217617,0,0,2
+EH10 5JX,EH10 5JX,Morningside,55.923305,-3.22128,0,0,2
+EH10 5LE,EH10 5LE,Morningside,55.922704,-3.223037,0,0,2
+EH10 5LJ,EH10 5LJ,Morningside,55.923372,-3.222706,0,0,1
+EH10 5LW,EH10 5LW,Morningside,55.924671,-3.22398,0,0,1
+EH10 5LZ,EH10 5LZ,Morningside,55.923952,-3.211234,0,0,1
+EH10 5NN,EH10 5NN,Morningside,55.922169,-3.219852,0,0,1
+EH10 5PA,EH10 5PA,Morningside,55.922637,-3.211641,0,0,1
+EH10 5QL,EH10 5QL,Morningside,55.921872,-3.211729,0,0,1
+EH10 5UN,EH10 5UN,Morningside,55.925148,-3.223914,0,0,1
+EH10 6AB,EH10 6AB,Morningside,55.923885,-3.21001,0,0,1
+EH10 6AL,EH10 6AL,Morningside,55.922943,-3.209714,0,0,2
+EH10 6AU,EH10 6AU,Morningside,55.92117,-3.210971,0,0,1
+EH10 6HA,EH10 6HA,Morningside,55.915479,-3.213082,0,0,1
+EH11 1AT,EH11 1AT,Fountainbridge / Craiglockhart,55.939917,-3.217,0,0,3
+EH11 1BP,EH11 1BP,Fountainbridge / Craiglockhart,55.940043,-3.218765,0,0,1
+EH11 1BQ,EH11 1BQ,Fountainbridge / Craiglockhart,55.937227,-3.224404,0,0,1
+EH11 1BT,EH11 1BT,Fountainbridge / Craiglockhart,55.938804,-3.21871,0,0,2
+EH11 1DA,EH11 1DA,Fountainbridge / Craiglockhart,55.939066,-3.21947,0,0,4
+EH11 1DP,EH11 1DP,Fountainbridge / Craiglockhart,55.938616,-3.223122,0,0,1
+EH11 1DU,EH11 1DU,Fountainbridge / Craiglockhart,55.937605,-3.22269,0,0,2
+EH11 1EQ,EH11 1EQ,Fountainbridge / Craiglockhart,55.935607,-3.226646,0,0,2
+EH11 1ET,EH11 1ET,Fountainbridge / Craiglockhart,55.937636,-3.222307,0,0,1
+EH11 1EX,EH11 1EX,Fountainbridge / Craiglockhart,55.937506,-3.221839,0,0,2
+EH11 1EZ,EH11 1EZ,Fountainbridge / Craiglockhart,55.938057,-3.22064,0,0,4
+EH11 1HB,EH11 1HB,Fountainbridge / Craiglockhart,55.938546,-3.219342,0,0,2
+EH11 1HD,EH11 1HD,Fountainbridge / Craiglockhart,55.938712,-3.218899,0,0,1
+EH11 1HE,EH11 1HE,Fountainbridge / Craiglockhart,55.938979,-3.219116,0,0,2
+EH11 1HN,EH11 1HN,Morningside,55.938105,-3.217567,0,0,2
+EH11 1HR,EH11 1HR,Morningside,55.937903,-3.218057,0,0,3
+EH11 1HT,EH11 1HT,Morningside,55.93831,-3.218694,0,0,1
+EH11 1JD,EH11 1JD,Morningside,55.937208,-3.220164,0,0,1
+EH11 1JL,EH11 1JL,Morningside,55.939888,-3.214517,0,0,1
+EH11 1JN,EH11 1JN,Morningside,55.939622,-3.214077,0,0,1
+EH11 1JP,EH11 1JP,Morningside,55.939075,-3.216685,0,0,3
+EH11 1JQ,EH11 1JQ,Morningside,55.93939,-3.215814,0,0,6
+EH11 1JW,EH11 1JW,Morningside,55.939969,-3.213543,0,0,1
+EH11 1LA,EH11 1LA,Morningside,55.936851,-3.219033,0,0,1
+EH11 1LB,EH11 1LB,Morningside,55.936693,-3.21954,0,0,1
+EH11 1LG,EH11 1LG,Morningside,55.93624,-3.221767,0,0,1
+EH11 1LN,EH11 1LN,Morningside,55.93691,-3.217594,0,0,1
+EH11 1LT,EH11 1LT,Fountainbridge / Craiglockhart,55.934883,-3.225358,0,0,1
+EH11 1LW,EH11 1LW,Morningside,55.93745,-3.216538,0,0,3
+EH11 1ND,EH11 1ND,Morningside,55.936369,-3.217753,0,0,1
+EH11 1NJ,EH11 1NJ,Morningside,55.932297,-3.225164,0,0,1
+EH11 1NS,EH11 1NS,Fountainbridge / Craiglockhart,55.933615,-3.228151,0,0,4
+EH11 1NW,EH11 1NW,Morningside,55.930348,-3.226015,0,0,1
+EH11 1PT,EH11 1PT,Sighthill / Gorgie,55.93509,-3.235178,0,0,7
+EH11 1QF,EH11 1QF,Fountainbridge / Craiglockhart,55.932253,-3.23315,0,0,3
+EH11 1RJ,EH11 1RJ,Fountainbridge / Craiglockhart,55.931213,-3.230111,0,0,3
+EH11 1RQ,EH11 1RQ,Fountainbridge / Craiglockhart,55.932191,-3.228618,0,0,2
+EH11 1RT,EH11 1RT,Fountainbridge / Craiglockhart,55.932256,-3.227468,0,0,1
+EH11 1RX,EH11 1RX,Fountainbridge / Craiglockhart,55.933096,-3.228807,0,0,6
+EH11 1SG,EH11 1SG,Fountainbridge / Craiglockhart,55.934069,-3.22863,0,0,7
+EH11 1SJ,EH11 1SJ,Fountainbridge / Craiglockhart,55.933202,-3.229019,0,0,2
+EH11 1SQ,EH11 1SQ,Fountainbridge / Craiglockhart,55.933523,-3.229285,0,0,3
+EH11 1SS,EH11 1SS,Fountainbridge / Craiglockhart,55.932088,-3.231752,0,0,1
+EH11 1SX,EH11 1SX,Fountainbridge / Craiglockhart,55.931145,-3.231691,0,0,1
+EH11 1TH,EH11 1TH,Sighthill / Gorgie,55.937878,-3.23136,0,0,1
+EH11 1TU,EH11 1TU,Sighthill / Gorgie,55.937053,-3.234792,0,0,1
+EH11 1UF,EH11 1UF,Sighthill / Gorgie,55.936315,-3.233103,0,0,1
+EH11 1UP,EH11 1UP,Sighthill / Gorgie,55.936202,-3.233596,0,0,1
+EH11 2AF,EH11 2AF,Sighthill / Gorgie,55.942689,-3.219248,0,0,8
+EH11 2AH,EH11 2AH,Sighthill / Gorgie,55.942285,-3.218275,0,0,1
+EH11 2AL,EH11 2AL,Sighthill / Gorgie,55.942648,-3.217101,0,0,4
+EH11 2AW,EH11 2AW,Sighthill / Gorgie,55.943167,-3.21731,0,0,2
+EH11 2DB,EH11 2DB,Sighthill / Gorgie,55.943557,-3.215993,0,0,1
+EH11 2DE,EH11 2DE,Sighthill / Gorgie,55.943251,-3.216928,0,0,1
+EH11 2DG,EH11 2DG,Sighthill / Gorgie,55.943843,-3.217956,0,0,1
+EH11 2DW,EH11 2DW,Sighthill / Gorgie,55.943708,-3.219809,0,0,1
+EH11 2DX,EH11 2DX,Sighthill / Gorgie,55.94253,-3.219884,0,0,1
+EH11 2DY,EH11 2DY,Sighthill / Gorgie,55.942134,-3.22088,0,0,1
+EH11 2EJ,EH11 2EJ,Sighthill / Gorgie,55.941854,-3.224618,0,0,1
+EH11 2EN,EH11 2EN,Sighthill / Gorgie,55.941511,-3.224767,0,0,4
+EH11 2HL,EH11 2HL,Sighthill / Gorgie,55.943231,-3.225286,0,0,1
+EH11 2HR,EH11 2HR,Sighthill / Gorgie,55.942663,-3.225524,0,0,1
+EH11 2HZ,EH11 2HZ,Sighthill / Gorgie,55.942303,-3.223767,0,0,6
+EH11 2JG,EH11 2JG,Sighthill / Gorgie,55.93994,-3.22555,0,0,2
+EH11 2JN,EH11 2JN,Sighthill / Gorgie,55.93874,-3.22604,0,0,1
+EH11 2JT,EH11 2JT,Fountainbridge / Craiglockhart,55.938038,-3.225266,0,0,1
+EH11 2JU,EH11 2JU,Sighthill / Gorgie,55.938424,-3.225278,0,0,1
+EH11 2JW,EH11 2JW,Sighthill / Gorgie,55.937822,-3.226219,0,0,4
+EH11 2LA,EH11 2LA,Sighthill / Gorgie,55.938586,-3.228837,0,0,1
+EH11 2LJ,EH11 2LJ,Sighthill / Gorgie,55.940781,-3.225944,0,0,5
+EH11 2LL,EH11 2LL,Sighthill / Gorgie,55.940779,-3.227049,0,0,1
+EH11 2LQ,EH11 2LQ,Sighthill / Gorgie,55.940378,-3.225724,0,0,2
+EH11 2NE,EH11 2NE,Sighthill / Gorgie,55.939088,-3.228981,0,0,1
+EH11 2NP,EH11 2NP,Sighthill / Gorgie,55.938542,-3.230565,0,0,2
+EH11 2PD,EH11 2PD,Sighthill / Gorgie,55.93835,-3.234481,0,0,1
+EH11 2PN,EH11 2PN,Sighthill / Gorgie,55.937645,-3.234058,0,0,1
+EH11 2PQ,EH11 2PQ,Sighthill / Gorgie,55.938035,-3.235447,0,0,4
+EH11 2RA,EH11 2RA,Sighthill / Gorgie,55.937113,-3.237739,0,0,1
+EH11 2TB,EH11 2TB,Sighthill / Gorgie,55.94428,-3.220995,0,0,1
+EH11 3BL,EH11 3BL,Sighthill / Gorgie,55.93568,-3.25503,0,0,1
+EH11 3BR,EH11 3BR,Sighthill / Gorgie,55.937044,-3.254402,0,0,1
+EH11 3HG,EH11 3HG,Sighthill / Gorgie,55.930795,-3.264444,0,0,1
+EH11 3LE,EH11 3LE,Sighthill / Gorgie,55.930137,-3.254963,0,0,1
+EH11 3PN,EH11 3PN,Sighthill / Gorgie,55.928638,-3.267991,0,0,1
+EH11 4QA,EH11 4QA,Sighthill / Gorgie,55.9186,-3.287985,0,0,1
+EH12 0BB,EH12 0BB,Almond,55.94944,-3.331847,0,0,1
+EH12 5BB,EH12 5BB,City Centre,55.948852,-3.222132,0,0,11
+EH12 5BT,EH12 5BT,City Centre,55.947927,-3.220214,0,0,2
+EH12 5BY,EH12 5BY,City Centre,55.947946,-3.221991,0,0,2
+EH12 5DD,EH12 5DD,City Centre,55.948791,-3.221041,0,0,2
+EH12 5DH,EH12 5DH,City Centre,55.949244,-3.219726,0,0,6
+EH12 5EG,EH12 5EG,City Centre,55.94659,-3.217369,0,0,2
+EH12 5EQ,EH12 5EQ,City Centre,55.947705,-3.217244,0,0,3
+EH12 5JF,EH12 5JF,City Centre,55.944712,-3.22996,0,0,1
+EH12 5JL,EH12 5JL,City Centre,55.943883,-3.227548,0,0,1
+EH12 5JZ,EH12 5JZ,City Centre,55.946079,-3.219899,0,0,1
+EH12 5LE,EH12 5LE,City Centre,55.947224,-3.221296,0,0,3
+EH12 5LQ,EH12 5LQ,City Centre,55.94611,-3.22219,0,0,1
+EH12 5NJ,EH12 5NJ,Corstorphine / Murrayfield,55.945518,-3.23559,0,0,1
+EH12 5NL,EH12 5NL,Corstorphine / Murrayfield,55.945251,-3.235341,0,0,1
+EH12 5NU,EH12 5NU,Corstorphine / Murrayfield,55.944958,-3.236789,0,0,1
+EH12 5PG,EH12 5PG,Corstorphine / Murrayfield,55.944324,-3.233758,0,0,1
+EH12 5PN,EH12 5PN,Corstorphine / Murrayfield,55.943876,-3.235457,0,0,1
+EH12 5PR,EH12 5PR,Corstorphine / Murrayfield,55.944492,-3.234948,0,0,1
+EH12 5PT,EH12 5PT,Corstorphine / Murrayfield,55.943616,-3.238891,0,0,1
+EH12 5XQ,EH12 5XQ,Corstorphine / Murrayfield,55.938747,-3.25212,0,0,1
+EH12 6AP,EH12 6AP,Corstorphine / Murrayfield,55.946935,-3.234161,0,0,1
+EH12 6AX,EH12 6AX,Corstorphine / Murrayfield,55.947014,-3.237847,0,0,1
+EH12 6XQ,EH12 6XQ,Corstorphine / Murrayfield,55.943102,-3.280424,0,0,1
+EH12 7ES,EH12 7ES,Corstorphine / Murrayfield,55.936335,-3.271781,0,0,1
+EH12 7TR,EH12 7TR,Corstorphine / Murrayfield,55.941508,-3.28588,0,0,1
+EH12 7UP,EH12 7UP,Corstorphine / Murrayfield,55.941248,-3.287584,0,0,1
+EH12 9AN,EH12 9AN,Drum Brae / Gyle,55.932502,-3.281852,0,0,1
+EH12 9AQ,EH12 9AQ,Drum Brae / Gyle,55.932576,-3.28592,0,0,2
+EH13 0LQ,EH13 0LQ,Colinton / Fairmilehead,55.907319,-3.256803,0,0,1
+EH13 9DG,EH13 9DG,Colinton / Fairmilehead,55.908644,-3.233553,0,0,1
+EH13 9ES,EH13 9ES,Colinton / Fairmilehead,55.913267,-3.22506,0,0,3
+EH14 1NS,EH14 1NS,Fountainbridge / Craiglockhart,55.933428,-3.239655,0,0,1
+EH14 1NT,EH14 1NT,Fountainbridge / Craiglockhart,55.933092,-3.240924,0,0,1
+EH14 1NU,EH14 1NU,Fountainbridge / Craiglockhart,55.93244,-3.238679,0,0,1
+EH14 1NW,EH14 1NW,Fountainbridge / Craiglockhart,55.93233,-3.236306,0,0,1
+EH14 1RE,EH14 1RE,Fountainbridge / Craiglockhart,55.931273,-3.243107,0,0,1
+EH14 1XJ,EH14 1XJ,Fountainbridge / Craiglockhart,55.929202,-3.234546,0,0,3
+EH14 2JT,EH14 2JT,Sighthill / Gorgie,55.919363,-3.267256,0,0,1
+EH14 2PG,EH14 2PG,Pentland Hills,55.919364,-3.279322,0,0,1
+EH14 3HX,EH14 3HX,Pentland Hills,55.911173,-3.278956,0,0,1
+EH14 3JP,EH14 3JP,Pentland Hills,55.914138,-3.283341,0,0,1
+EH14 5BQ,EH14 5BQ,Pentland Hills,55.907212,-3.276202,0,0,1
+EH15 1AT,EH15 1AT,Portobello / Craigmillar,55.953073,-3.116324,0,0,3
+EH15 1BG,EH15 1BG,Portobello / Craigmillar,55.954023,-3.117553,0,0,3
+EH15 1BS,EH15 1BS,Portobello / Craigmillar,55.954975,-3.116555,0,0,1
+EH15 1BW,EH15 1BW,Portobello / Craigmillar,55.954731,-3.119242,0,0,2
+EH15 1DA,EH15 1DA,Portobello / Craigmillar,55.955111,-3.117488,0,0,1
+EH15 1DL,EH15 1DL,Portobello / Craigmillar,55.955296,-3.122843,0,0,8
+EH15 1DP,EH15 1DP,Portobello / Craigmillar,55.955359,-3.118856,0,0,1
+EH15 1EU,EH15 1EU,Portobello / Craigmillar,55.952325,-3.11358,0,0,1
+EH15 1JE,EH15 1JE,Portobello / Craigmillar,55.953958,-3.113851,0,0,1
+EH15 1LZ,EH15 1LZ,Portobello / Craigmillar,55.94979,-3.119592,0,0,1
+EH15 2AE,EH15 2AE,Portobello / Craigmillar,55.950676,-3.112107,0,0,1
+EH15 2AX,EH15 2AX,Portobello / Craigmillar,55.953193,-3.111923,0,0,1
+EH15 2BR,EH15 2BR,Portobello / Craigmillar,55.952064,-3.107663,0,0,1
+EH15 2EL,EH15 2EL,Portobello / Craigmillar,55.950468,-3.100267,0,0,1
+EH15 2HB,EH15 2HB,Portobello / Craigmillar,55.948764,-3.097704,0,0,2
+EH15 2HN,EH15 2HN,Portobello / Craigmillar,55.948858,-3.099373,0,0,2
+EH15 2LX,EH15 2LX,Portobello / Craigmillar,55.948444,-3.094397,0,0,1
+EH15 2NX,EH15 2NX,Portobello / Craigmillar,55.943928,-3.09294,0,0,1
+EH15 3NW,EH15 3NW,Portobello / Craigmillar,55.937888,-3.12711,0,0,1
+EH16 4AB,EH16 4AB,Portobello / Craigmillar,55.931274,-3.145677,0,0,1
+EH16 4JJ,EH16 4JJ,Portobello / Craigmillar,55.927453,-3.123525,0,0,1
+EH16 4RW,EH16 4RW,Portobello / Craigmillar,55.934145,-3.123719,0,0,1
+EH16 5AH,EH16 5AH,Southside / Newington,55.935434,-3.168707,0,0,1
+EH16 5BN,EH16 5BN,Southside / Newington,55.94046,-3.175919,0,0,2
+EH16 5BP,EH16 5BP,Southside / Newington,55.940434,-3.176734,0,0,2
+EH16 5BS,EH16 5BS,Southside / Newington,55.938667,-3.174472,0,0,1
+EH16 5BW,EH16 5BW,Southside / Newington,55.940584,-3.176099,0,0,1
+EH16 5BY,EH16 5BY,Southside / Newington,55.934485,-3.16735,0,0,1
+EH16 5DS,EH16 5DS,Southside / Newington,55.933634,-3.16614,0,0,1
+EH16 5EE,EH16 5EE,Southside / Newington,55.934044,-3.162614,0,0,1
+EH16 5ER,EH16 5ER,Southside / Newington,55.932702,-3.161053,0,0,1
+EH16 5EY,EH16 5EY,Southside / Newington,55.932062,-3.157481,0,0,1
+EH16 5HH,EH16 5HH,Southside / Newington,55.935156,-3.167626,0,0,1
+EH16 5HQ,EH16 5HQ,Southside / Newington,55.934813,-3.167776,0,0,2
+EH16 5JS,EH16 5JS,Southside / Newington,55.93248,-3.164664,0,0,4
+EH16 5JT,EH16 5JT,Southside / Newington,55.931884,-3.163958,0,0,1
+EH16 5NL,EH16 5NL,Southside / Newington,55.92758,-3.172536,0,0,1
+EH16 5XN,EH16 5XN,Southside / Newington,55.941757,-3.172708,0,0,3
+EH16 5XP,EH16 5XP,Southside / Newington,55.941953,-3.174779,0,0,1
+EH16 5XR,EH16 5XR,Southside / Newington,55.941478,-3.174701,0,0,1
+EH16 5XW,EH16 5XW,Southside / Newington,55.941586,-3.175553,0,0,3
+EH16 5XY,EH16 5XY,Liberton / Gilmerton,55.918342,-3.15264,0,0,1
+EH16 6BP,EH16 6BP,Liberton / Gilmerton,55.916182,-3.1568,0,0,1
+EH16 6YN,EH16 6YN,Liberton / Gilmerton,55.919112,-3.161479,0,0,1
+EH17 7TB,EH17 7TB,Liberton / Gilmerton,55.914299,-3.147736,0,0,1
+EH17 8JR,EH17 8JR,Liberton / Gilmerton,55.906935,-3.145375,0,0,1
+EH2 1DR,EH2 1DR,City Centre,55.954478,-3.198093,0,0,1
+EH2 1DY,EH2 1DY,City Centre,55.954052,-3.199522,0,0,1
+EH2 1EE,EH2 1EE,City Centre,55.95403,-3.197297,0,0,1
+EH2 1EP,EH2 1EP,City Centre,55.953407,-3.200339,0,0,1
+EH2 1EX,EH2 1EX,City Centre,55.953416,-3.20112,0,0,1
+EH2 1JX,EH2 1JX,City Centre,55.954,-3.2,0,0,1
+EH2 2ER,EH2 2ER,City Centre,55.952008,-3.198161,0,0,1
+EH2 4HQ,EH2 4HQ,City Centre,55.952421,-3.20639,0,0,2
+EH2 4LS,EH2 4LS,City Centre,55.951526,-3.205081,0,0,1
+EH21 8QY,EH21 8QY,Portobello / Craigmillar,55.936003,-3.086954,0,0,1
+EH3 5AD,EH3 5AD,Inverleith,55.958468,-3.20464,0,0,1
+EH3 5AF,EH3 5AF,Inverleith,55.959047,-3.206003,0,0,1
+EH3 5AJ,EH3 5AJ,Inverleith,55.958111,-3.207063,0,0,1
+EH3 5AQ,EH3 5AQ,Inverleith,55.958189,-3.205608,0,0,1
+EH3 5AZ,EH3 5AZ,Inverleith,55.959127,-3.207031,0,0,1
+EH3 5BJ,EH3 5BJ,Inverleith,55.960055,-3.205906,0,0,4
+EH3 5DN,EH3 5DN,Inverleith,55.960392,-3.203514,0,0,1
+EH3 5DQ,EH3 5DQ,Inverleith,55.959976,-3.201066,0,0,1
+EH3 5DS,EH3 5DS,Inverleith,55.96066,-3.201856,0,0,3
+EH3 5DU,EH3 5DU,Inverleith,55.960843,-3.201542,0,0,1
+EH3 5DW,EH3 5DW,Inverleith,55.960744,-3.203397,0,0,1
+EH3 5EA,EH3 5EA,Inverleith,55.962134,-3.200028,0,0,2
+EH3 5EJ,EH3 5EJ,Inverleith,55.961609,-3.197673,0,0,1
+EH3 5EX,EH3 5EX,Inverleith,55.961522,-3.198279,0,0,1
+EH3 5HE,EH3 5HE,Inverleith,55.961986,-3.198598,0,0,2
+EH3 5JN,EH3 5JN,Inverleith,55.962046,-3.205376,0,0,2
+EH3 5LH,EH3 5LH,Leith Walk,55.962731,-3.198669,0,0,1
+EH3 5LN,EH3 5LN,Leith Walk,55.963681,-3.197993,0,0,2
+EH3 5LT,EH3 5LT,Inverleith,55.965928,-3.203526,0,0,2
+EH3 5LU,EH3 5LU,Inverleith,55.966886,-3.201985,0,0,2
+EH3 5QN,EH3 5QN,Inverleith,55.96954,-3.206298,0,0,1
+EH3 5QU,EH3 5QU,Inverleith,55.970677,-3.207599,0,0,6
+EH3 6DS,EH3 6DS,City Centre,55.955234,-3.207246,0,0,2
+EH3 6EF,EH3 6EF,City Centre,55.956789,-3.207246,0,0,1
+EH3 6HA,EH3 6HA,City Centre,55.955228,-3.2051,0,0,1
+EH3 6HB,EH3 6HB,City Centre,55.955802,-3.206158,0,0,2
+EH3 6LB,EH3 6LB,City Centre,55.956957,-3.194614,0,0,1
+EH3 6LF,EH3 6LF,City Centre,55.957078,-3.196027,0,0,1
+EH3 6LG,EH3 6LG,City Centre,55.956981,-3.196713,0,0,1
+EH3 6LJ,EH3 6LJ,City Centre,55.957674,-3.195677,0,0,1
+EH3 6NA,EH3 6NA,City Centre,55.959249,-3.192682,0,0,1
+EH3 6NE,EH3 6NE,City Centre,55.960557,-3.194004,0,0,2
+EH3 6NF,EH3 6NF,City Centre,55.960912,-3.194416,0,0,1
+EH3 6NL,EH3 6NL,City Centre,55.957266,-3.19331,0,0,1
+EH3 6NN,EH3 6NN,City Centre,55.957268,-3.194079,0,0,1
+EH3 6NP,EH3 6NP,City Centre,55.957884,-3.194402,0,0,1
+EH3 6NQ,EH3 6NQ,City Centre,55.961042,-3.194964,0,0,8
+EH3 6NY,EH3 6NY,City Centre,55.958063,-3.191701,0,0,4
+EH3 6PL,EH3 6PL,City Centre,55.95866,-3.196941,0,0,2
+EH3 6PU,EH3 6PU,City Centre,55.959912,-3.194673,0,0,1
+EH3 6QA,EH3 6QA,City Centre,55.959426,-3.197638,0,0,1
+EH3 6QQ,EH3 6QQ,City Centre,55.957275,-3.198852,0,0,1
+EH3 6QY,EH3 6QY,City Centre,55.957887,-3.200729,0,0,1
+EH3 6RB,EH3 6RB,City Centre,55.957945,-3.201678,0,0,1
+EH3 6RD,EH3 6RD,City Centre,55.958115,-3.202066,0,0,2
+EH3 6RG,EH3 6RG,City Centre,55.958536,-3.201374,0,0,2
+EH3 6RN,EH3 6RN,City Centre,55.9572,-3.201925,0,0,1
+EH3 6RY,EH3 6RY,City Centre,55.959346,-3.196562,0,0,1
+EH3 6SE,EH3 6SE,City Centre,55.959246,-3.199474,0,0,4
+EH3 6SU,EH3 6SU,City Centre,55.957995,-3.205218,0,0,1
+EH3 6TF,EH3 6TF,City Centre,55.956731,-3.202119,0,0,1
+EH3 6TL,EH3 6TL,City Centre,55.956298,-3.204156,0,0,1
+EH3 7AA,EH3 7AA,City Centre,55.947,-3.215,0,0,1
+EH3 7AT,EH3 7AT,City Centre,55.948912,-3.212334,0,0,1
+EH3 7DH,EH3 7DH,City Centre,55.948149,-3.214119,0,0,1
+EH3 7EB,EH3 7EB,City Centre,55.949398,-3.216,0,0,4
+EH3 7EH,EH3 7EH,City Centre,55.949938,-3.21765,0,0,1
+EH3 7JD,EH3 7JD,NA,NA,NA,0,0,1
+EH3 7JY,EH3 7JY,City Centre,55.949027,-3.212562,0,0,1
+EH3 7NG,EH3 7NG,City Centre,55.949597,-3.212195,0,0,1
+EH3 7NS,EH3 7NS,City Centre,55.950668,-3.211091,0,0,2
+EH3 7QJ,EH3 7QJ,City Centre,55.950611,-3.214164,0,0,1
+EH3 7RF,EH3 7RF,City Centre,55.950187,-3.216263,0,0,1
+EH3 7RN,EH3 7RN,City Centre,55.951304,-3.213994,0,0,2
+EH3 7TN,EH3 7TN,City Centre,55.95245,-3.210747,0,0,1
+EH3 8AF,EH3 8AF,City Centre,55.945,-3.212,0,0,1
+EH3 8AP,EH3 8AP,Fountainbridge / Craiglockhart,55.943127,-3.21132,0,0,1
+EH3 8AT,EH3 8AT,Fountainbridge / Craiglockhart,55.943832,-3.211791,0,0,1
+EH3 8AX,EH3 8AX,Fountainbridge / Craiglockhart,55.943752,-3.213485,0,0,3
+EH3 8AY,EH3 8AY,Fountainbridge / Craiglockhart,55.944164,-3.212714,0,0,2
+EH3 8BB,EH3 8BB,City Centre,55.945609,-3.212947,0,0,1
+EH3 8DE,EH3 8DE,City Centre,55.945256,-3.209561,0,0,6
+EH3 8DF,EH3 8DF,City Centre,55.944495,-3.209234,0,0,2
+EH3 8DT,EH3 8DT,City Centre,55.946375,-3.215473,0,0,1
+EH3 8EF,EH3 8EF,City Centre,55.946436,-3.212929,0,0,2
+EH3 8EY,EH3 8EY,NA,NA,NA,0,0,1
+EH3 9AL,EH3 9AL,City Centre,55.945972,-3.204364,0,0,1
+EH3 9BH,EH3 9BH,City Centre,55.94541,-3.203914,0,0,1
+EH3 9DD,EH3 9DD,City Centre,55.945446,-3.205756,0,0,1
+EH3 9DE,EH3 9DE,City Centre,55.94547,-3.19964,0,0,1
+EH3 9DQ,EH3 9DQ,City Centre,55.945288,-3.200756,0,0,3
+EH3 9DX,EH3 9DX,City Centre,55.946056,-3.203114,0,0,1
+EH3 9DY,EH3 9DY,City Centre,55.946149,-3.203665,0,0,5
+EH3 9EY,EH3 9EY,City Centre,55.945129,-3.195835,0,0,1
+EH3 9EZ,EH3 9EZ,City Centre,55.945138,-3.196732,0,0,1
+EH3 9FR,EH3 9FR,Fountainbridge / Craiglockhart,55.942358,-3.209648,0,0,1
+EH3 9HX,EH3 9HX,City Centre,55.944549,-3.20187,0,0,2
+EH3 9JB,EH3 9JB,City Centre,55.944328,-3.201511,0,0,1
+EH3 9JE,EH3 9JE,City Centre,55.9435,-3.201793,0,0,1
+EH3 9JF,EH3 9JF,City Centre,55.94391,-3.201946,0,0,2
+EH3 9JJ,EH3 9JJ,City Centre,55.943198,-3.200355,0,0,2
+EH3 9JU,EH3 9JU,City Centre,55.942726,-3.201749,0,0,1
+EH3 9JX,EH3 9JX,City Centre,55.942273,-3.201207,0,0,1
+EH3 9LN,EH3 9LN,City Centre,55.941099,-3.201811,0,0,1
+EH3 9LR,EH3 9LR,City Centre,55.941759,-3.20236,0,0,1
+EH3 9LS,EH3 9LS,City Centre,55.941793,-3.20164,0,0,3
+EH3 9NP,EH3 9NP,City Centre,55.940552,-3.20903,0,0,1
+EH3 9NU,EH3 9NU,City Centre,55.940711,-3.209388,0,0,1
+EH3 9PP,EH3 9PP,Morningside,55.939912,-3.21106,0,0,1
+EH3 9PW,EH3 9PW,Morningside,55.939269,-3.212561,0,0,4
+EH3 9QT,EH3 9QT,City Centre,55.942384,-3.204621,0,0,1
+EH3 9QX,EH3 9QX,City Centre,55.942445,-3.203966,0,0,1
+EH3 9QY,EH3 9QY,City Centre,55.942714,-3.204309,0,0,3
+EH30 9AQ,EH30 9AQ,Almond,55.98156,-3.379893,0,0,1
+EH30 9HN,EH30 9HN,Almond,55.989882,-3.394636,0,0,1
+EH30 9PR,EH30 9PR,Almond,55.990753,-3.397056,0,0,1
+EH30 9XN,EH30 9XN,Almond,55.988162,-3.410684,0,0,1
+EH4 1AT,EH4 1AT,Inverleith,55.957805,-3.21809,0,0,1
+EH4 1AZ,EH4 1AZ,Inverleith,55.957958,-3.219872,0,0,1
+EH4 1BB,EH4 1BB,Inverleith,55.958418,-3.219711,0,0,4
+EH4 1BH,EH4 1BH,Inverleith,55.958914,-3.222257,0,0,1
+EH4 1BN,EH4 1BN,Inverleith,55.958686,-3.22084,0,0,1
+EH4 1BS,EH4 1BS,Inverleith,55.957419,-3.220784,0,0,1
+EH4 1BU,EH4 1BU,Inverleith,55.958,-3.222,0,0,2
+EH4 1BW,EH4 1BW,Inverleith,55.958,-3.221,0,0,3
+EH4 1BZ,EH4 1BZ,Inverleith,55.958421,-3.222145,0,0,1
+EH4 1DA,EH4 1DA,Inverleith,55.957805,-3.221742,0,0,2
+EH4 1DB,EH4 1DB,Inverleith,55.957843,-3.222464,0,0,1
+EH4 1DE,EH4 1DE,Inverleith,55.957849,-3.223649,0,0,2
+EH4 1DG,EH4 1DG,Inverleith,55.958653,-3.222329,0,0,1
+EH4 1DS,EH4 1DS,Inverleith,55.959192,-3.215923,0,0,6
+EH4 1EA,EH4 1EA,Inverleith,55.957673,-3.216035,0,0,3
+EH4 1EJ,EH4 1EJ,Inverleith,55.959362,-3.217882,0,0,4
+EH4 1EP,EH4 1EP,Inverleith,55.958,-3.218,0,0,4
+EH4 1ER,EH4 1ER,Inverleith,55.958193,-3.217061,0,0,1
+EH4 1ES,EH4 1ES,Inverleith,55.957869,-3.217131,0,0,4
+EH4 1ET,EH4 1ET,Inverleith,55.957244,-3.216778,0,0,1
+EH4 1EU,EH4 1EU,Inverleith,55.956851,-3.216426,0,0,1
+EH4 1EW,EH4 1EW,Inverleith,55.958841,-3.217834,0,0,1
+EH4 1EZ,EH4 1EZ,Inverleith,55.956184,-3.219416,0,0,3
+EH4 1HB,EH4 1HB,Inverleith,55.956841,-3.219277,0,0,4
+EH4 1HD,EH4 1HD,Inverleith,55.956938,-3.217662,0,0,1
+EH4 1HE,EH4 1HE,Inverleith,55.95746,-3.217598,0,0,1
+EH4 1HL,EH4 1HL,Inverleith,55.959246,-3.212336,0,0,1
+EH4 1HT,EH4 1HT,Inverleith,55.957025,-3.222438,0,0,1
+EH4 1HW,EH4 1HW,Inverleith,55.959583,-3.21004,0,0,1
+EH4 1JH,EH4 1JH,Inverleith,55.958994,-3.214139,0,0,2
+EH4 1JP,EH4 1JP,Inverleith,55.958283,-3.215238,0,0,16
+EH4 1JS,EH4 1JS,Inverleith,55.95819,-3.214642,0,0,3
+EH4 1JT,EH4 1JT,Inverleith,55.957871,-3.215112,0,0,1
+EH4 1JU,EH4 1JU,Inverleith,55.957,-3.215,0,0,2
+EH4 1JW,EH4 1JW,Inverleith,55.958794,-3.215295,0,0,2
+EH4 1LY,EH4 1LY,Inverleith,55.958079,-3.209465,0,0,1
+EH4 1NG,EH4 1NG,Inverleith,55.957983,-3.210102,0,0,1
+EH4 1NQ,EH4 1NQ,Inverleith,55.958104,-3.210571,0,0,2
+EH4 1NR,EH4 1NR,Inverleith,55.957756,-3.213075,0,0,1
+EH4 1PG,EH4 1PG,Inverleith,55.955566,-3.219076,0,0,1
+EH4 1PJ,EH4 1PJ,Inverleith,55.956573,-3.212749,0,0,1
+EH4 1PU,EH4 1PU,Inverleith,55.955137,-3.215283,0,0,6
+EH4 1PZ,EH4 1PZ,Inverleith,55.955198,-3.214612,0,0,1
+EH4 1QB,EH4 1QB,Inverleith,55.955342,-3.21364,0,0,1
+EH4 1SB,EH4 1SB,Inverleith,55.967768,-3.228224,0,0,1
+EH4 2DL,EH4 2DL,Inverleith,55.958444,-3.227928,0,0,1
+EH4 2HW,EH4 2HW,Inverleith,55.956129,-3.224043,0,0,1
+EH4 2TZ,EH4 2TZ,Inverleith,55.96683,-3.249214,0,0,1
+EH4 3AD,EH4 3AD,Inverleith,55.954894,-3.217229,0,0,4
+EH4 3AE,EH4 3AE,Inverleith,55.95481,-3.218444,0,0,1
+EH4 3AF,EH4 3AF,Inverleith,55.954801,-3.219341,0,0,5
+EH4 3AP,EH4 3AP,Inverleith,55.954726,-3.220347,0,0,2
+EH4 3AW,EH4 3AW,Inverleith,55.954261,-3.219356,0,0,1
+EH4 4FJ,EH4 4FJ,Almond,55.970368,-3.254167,0,0,1
+EH4 4RJ,EH4 4RJ,Almond,55.96883,-3.261936,0,0,1
+EH4 5QA,EH4 5QA,Almond,55.965213,-3.262363,0,0,1
+EH4 6JE,EH4 6JE,Almond,55.973322,-3.294835,0,0,1
+EH4 7RJ,EH4 7RJ,Drum Brae / Gyle,55.958587,-3.293077,0,0,1
+EH4 8FD,EH4 8FD,Almond,55.95619,-3.312713,0,0,1
+EH4 8HJ,EH4 8HJ,Drum Brae / Gyle,55.956432,-3.30063,0,0,1
+EH4 8HW,EH4 8HW,Drum Brae / Gyle,55.954068,-3.302376,0,0,1
+EH5 1BD,EH5 1BD,Forth,55.978202,-3.222705,0,0,1
+EH5 1EB,EH5 1EB,Forth,55.977226,-3.227786,0,0,2
+EH5 1EJ,EH5 1EJ,Forth,55.978652,-3.227992,0,0,1
+EH5 1ES,EH5 1ES,Forth,55.979738,-3.216359,0,0,1
+EH5 1ET,EH5 1ET,Forth,55.97992,-3.217086,0,0,2
+EH5 1EX,EH5 1EX,Forth,55.979993,-3.21962,0,0,3
+EH5 1EY,EH5 1EY,Forth,55.980369,-3.221508,0,0,1
+EH5 1FD,EH5 1FD,Forth,55.976135,-3.253969,0,0,1
+EH5 1FH,EH5 1FH,Forth,55.977513,-3.252811,0,0,2
+EH5 1HW,EH5 1HW,Forth,55.97977,-3.230335,0,0,1
+EH5 1HZ,EH5 1HZ,Forth,55.977231,-3.238059,0,0,1
+EH5 1NG,EH5 1NG,Forth,55.976412,-3.231014,0,0,1
+EH5 2BH,EH5 2BH,Forth,55.976338,-3.221252,0,0,1
+EH5 2ET,EH5 2ET,Forth,55.970557,-3.226133,0,0,1
+EH5 2GB,EH5 2GB,Forth,55.97183,-3.227216,0,0,1
+EH5 2GE,EH5 2GE,Forth,55.971244,-3.228398,0,0,2
+EH5 2GF,EH5 2GF,Forth,55.972027,-3.225635,0,0,1
+EH5 2GJ,EH5 2GJ,Forth,55.972887,-3.22406,0,0,1
+EH5 2NE,EH5 2NE,Forth,55.97036,-3.236814,0,0,1
+EH5 2QN,EH5 2QN,Forth,55.972554,-3.227735,0,0,2
+EH5 2QT,EH5 2QT,Forth,55.972439,-3.228965,0,0,1
+EH5 3AU,EH5 3AU,Forth,55.972794,-3.202473,0,0,1
+EH5 3BW,EH5 3BW,Forth,55.980092,-3.199526,0,0,1
+EH5 3BY,EH5 3BY,Forth,55.979845,-3.202692,0,0,4
+EH5 3DQ,EH5 3DQ,Forth,55.97666,-3.200318,0,0,1
+EH5 3EE,EH5 3EE,Forth,55.97975,-3.204179,0,0,2
+EH5 3EL,EH5 3EL,Forth,55.976209,-3.201473,0,0,1
+EH5 3LX,EH5 3LX,Forth,55.976796,-3.211251,0,0,1
+EH5 3NB,EH5 3NB,Forth,55.974799,-3.210548,0,0,1
+EH5 3ND,EH5 3ND,Forth,55.974406,-3.210311,0,0,3
+EH5 3NJ,EH5 3NJ,Forth,55.976171,-3.215398,0,0,5
+EH5 3NL,EH5 3NL,Forth,55.976977,-3.215696,0,0,3
+EH5 3NZ,EH5 3NZ,Forth,55.973346,-3.206688,0,0,1
+EH5 3PJ,EH5 3PJ,Forth,55.973841,-3.211094,0,0,1
+EH5 3PL,EH5 3PL,Forth,55.973914,-3.210071,0,0,4
+EH5 3PQ,EH5 3PQ,Forth,55.973565,-3.209996,0,0,2
+EH5 3RS,EH5 3RS,Forth,55.9801,-3.20972,0,0,4
+EH5 3RU,EH5 3RU,Forth,55.979975,-3.207792,0,0,1
+EH6 4AD,EH6 4AD,Leith,55.975142,-3.179887,0,0,1
+EH6 4AF,EH6 4AF,Leith,55.975028,-3.180525,0,0,1
+EH6 4BB,EH6 4BB,Leith,55.977249,-3.182227,0,0,1
+EH6 4BU,EH6 4BU,Leith Walk,55.972959,-3.18732,0,0,1
+EH6 4BW,EH6 4BW,Leith Walk,55.972609,-3.189136,0,0,2
+EH6 4DH,EH6 4DH,Leith Walk,55.974111,-3.186121,0,0,1
+EH6 4DS,EH6 4DS,Leith,55.978897,-3.185531,0,0,4
+EH6 4DT,EH6 4DT,Leith,55.978906,-3.184634,0,0,1
+EH6 4EA,EH6 4EA,Leith,55.977,-3.185,0,0,1
+EH6 4ED,EH6 4ED,Leith,55.978466,-3.185518,0,0,4
+EH6 4EP,EH6 4EP,Leith,55.978721,-3.183282,0,0,2
+EH6 4HB,EH6 4HB,Leith,55.975516,-3.184834,0,0,3
+EH6 4HD,EH6 4HD,Leith,55.976,-3.185,0,0,1
+EH6 4HE,EH6 4HE,Leith,55.975483,-3.185538,0,0,3
+EH6 4HL,EH6 4HL,Leith,55.978853,-3.186411,0,0,1
+EH6 4HN,EH6 4HN,Leith,55.978411,-3.186542,0,0,2
+EH6 4HW,EH6 4HW,Leith,55.977543,-3.186226,0,0,2
+EH6 4JG,EH6 4JG,Forth,55.979613,-3.187668,0,0,1
+EH6 4JJ,EH6 4JJ,Forth,55.979565,-3.189862,0,0,1
+EH6 4JR,EH6 4JR,Forth,55.979263,-3.192337,0,0,4
+EH6 4NA,EH6 4NA,Forth,55.98023,-3.194546,0,0,1
+EH6 4PY,EH6 4PY,Forth,55.976081,-3.190621,0,0,1
+EH6 4RU,EH6 4RU,Forth,55.97669,-3.197306,0,0,2
+EH6 4SB,EH6 4SB,Forth,55.977249,-3.196137,0,0,1
+EH6 4ST,EH6 4ST,Leith Walk,55.972761,-3.19571,0,0,1
+EH6 4SX,EH6 4SX,Leith,55.977877,-3.181365,0,0,1
+EH6 4TD,EH6 4TD,Forth,55.980424,-3.196812,0,0,1
+EH6 4TL,EH6 4TL,Forth,55.975417,-3.197875,0,0,3
+EH6 5AG,EH6 5AG,Leith Walk,55.963654,-3.178448,0,0,2
+EH6 5AN,EH6 5AN,Leith Walk,55.965145,-3.179407,0,0,1
+EH6 5AP,EH6 5AP,Leith Walk,55.966168,-3.178653,0,0,1
+EH6 5BU,EH6 5BU,Leith Walk,55.965014,-3.177112,0,0,1
+EH6 5BX,EH6 5BX,Leith Walk,55.965586,-3.176505,0,0,1
+EH6 5DF,EH6 5DF,Leith Walk,55.965386,-3.178629,0,0,1
+EH6 5DG,EH6 5DG,Leith Walk,55.966218,-3.177149,0,0,2
+EH6 5DL,EH6 5DL,Leith Walk,55.967044,-3.178215,0,0,1
+EH6 5DW,EH6 5DW,Leith Walk,55.967621,-3.179851,0,0,11
+EH6 5DY,EH6 5DY,Leith Walk,55.968308,-3.175722,0,0,2
+EH6 5EF,EH6 5EF,Leith Walk,55.967919,-3.176162,0,0,1
+EH6 5ER,EH6 5ER,Leith Walk,55.967131,-3.177561,0,0,10
+EH6 5ET,EH6 5ET,Leith Walk,55.967084,-3.176854,0,0,1
+EH6 5EY,EH6 5EY,Leith,55.970697,-3.17291,0,0,6
+EH6 5FQ,EH6 5FQ,Leith Walk,55.969636,-3.178151,0,0,3
+EH6 5FS,EH6 5FS,NA,NA,NA,0,0,3
+EH6 5GB,EH6 5GB,Leith Walk,55.970567,-3.184092,0,0,1
+EH6 5HB,EH6 5HB,Leith,55.96948,-3.17337,0,0,1
+EH6 5HX,EH6 5HX,Leith,55.970975,-3.172999,0,0,1
+EH6 5HY,EH6 5HY,Leith,55.97135,-3.17418,0,0,10
+EH6 5JQ,EH6 5JQ,Leith,55.971476,-3.176956,0,0,1
+EH6 5LD,EH6 5LD,Leith,55.972437,-3.174403,0,0,1
+EH6 5LN,EH6 5LN,NA,NA,NA,0,0,1
+EH6 5PU,EH6 5PU,Leith Walk,55.969334,-3.184854,0,0,1
+EH6 5PX,EH6 5PX,Leith Walk,55.969676,-3.184832,0,0,1
+EH6 5QB,EH6 5QB,Leith Walk,55.970851,-3.186903,0,0,2
+EH6 5QD,EH6 5QD,Leith Walk,55.971006,-3.187549,0,0,1
+EH6 5SF,EH6 5SF,Leith Walk,55.967677,-3.177722,0,0,1
+EH6 5TE,EH6 5TE,Leith Walk,55.970596,-3.190068,0,0,3
+EH6 6AR,EH6 6AR,Leith,55.98,-3.175,0,0,1
+EH6 6AX,EH6 6AX,Leith,55.973902,-3.168473,0,0,1
+EH6 6BE,EH6 6BE,Leith,55.972745,-3.170184,0,0,3
+EH6 6BT,EH6 6BT,Leith,55.972043,-3.17316,0,0,5
+EH6 6DB,EH6 6DB,Leith,55.97301,-3.172564,0,0,2
+EH6 6DE,EH6 6DE,Leith,55.973258,-3.172988,0,0,2
+EH6 6DS,EH6 6DS,Leith,55.973098,-3.170916,0,0,1
+EH6 6DY,EH6 6DY,Leith,55.975332,-3.175951,0,0,1
+EH6 6EA,EH6 6EA,Leith,55.975761,-3.172326,0,0,2
+EH6 6ED,EH6 6ED,Leith,55.974631,-3.172228,0,0,1
+EH6 6ES,EH6 6ES,Leith,55.975108,-3.174021,0,0,1
+EH6 6EX,EH6 6EX,Leith,55.975692,-3.173975,0,0,1
+EH6 6HF,EH6 6HF,Leith,55.975958,-3.176101,0,0,1
+EH6 6HP,EH6 6HP,Leith,55.976666,-3.179293,0,0,1
+EH6 6HR,EH6 6HR,Leith,55.976938,-3.180006,0,0,1
+EH6 6HS,EH6 6HS,Leith,55.977269,-3.180144,0,0,2
+EH6 6HT,EH6 6HT,Leith,55.978,-3.18,0,0,1
+EH6 6HU,EH6 6HU,Leith,55.976691,-3.174774,0,0,1
+EH6 6JP,EH6 6JP,Leith,55.976572,-3.177784,0,0,1
+EH6 6JX,EH6 6JX,Leith,55.977127,-3.179018,0,0,2
+EH6 6JY,EH6 6JY,Leith,55.977,-3.179,0,0,1
+EH6 6LS,EH6 6LS,Leith,55.977451,-3.17515,0,0,1
+EH6 6LT,EH6 6LT,Leith,55.977451,-3.17515,0,0,1
+EH6 6PL,EH6 6PL,Leith,55.977306,-3.170594,0,0,5
+EH6 6PR,EH6 6PR,Leith,55.976191,-3.16875,0,0,2
+EH6 6PW,EH6 6PW,Leith,55.975306,-3.167345,0,0,2
+EH6 6QB,EH6 6QB,Leith,55.977945,-3.171431,0,0,6
+EH6 6QR,EH6 6QR,Leith,55.976924,-3.168243,0,0,1
+EH6 6SB,EH6 6SB,Leith,55.974518,-3.16894,0,0,4
+EH6 6SG,EH6 6SG,Leith,55.975641,-3.168948,0,0,1
+EH6 6SH,EH6 6SH,Leith,55.975782,-3.168273,0,0,2
+EH6 6SL,EH6 6SL,Leith,55.976007,-3.169241,0,0,1
+EH6 6SW,EH6 6SW,Leith,55.974842,-3.17076,0,0,1
+EH6 6SZ,EH6 6SZ,Leith,55.974928,-3.16953,0,0,1
+EH6 7AB,EH6 7AB,Leith,55.971118,-3.170263,0,0,1
+EH6 7AD,EH6 7AD,Leith,55.971675,-3.169367,0,0,5
+EH6 7AE,EH6 7AE,Leith,55.972962,-3.168188,0,0,1
+EH6 7BD,EH6 7BD,Leith,55.974277,-3.16592,0,0,3
+EH6 7BF,EH6 7BF,Leith,55.978287,-3.166234,0,0,1
+EH6 7BH,EH6 7BH,Leith,55.97459,-3.165058,0,0,1
+EH6 7BX,EH6 7BX,Leith,55.977182,-3.166632,0,0,2
+EH6 7DY,EH6 7DY,Leith,55.972966,-3.160499,0,0,2
+EH6 7EX,EH6 7EX,Leith,55.973382,-3.167432,0,0,1
+EH6 7JH,EH6 7JH,Leith,55.972057,-3.162184,0,0,2
+EH6 7JW,EH6 7JW,Leith,55.973,-3.162,0,0,2
+EH6 7JZ,EH6 7JZ,Leith,55.974489,-3.159629,0,0,2
+EH6 7PX,EH6 7PX,Leith,55.966917,-3.152802,0,0,1
+EH6 7QQ,EH6 7QQ,Leith,55.968295,-3.148501,0,0,2
+EH6 8AB,EH6 8AB,Leith,55.969436,-3.161945,0,0,2
+EH6 8AD,EH6 8AD,Leith,55.969571,-3.160908,0,0,1
+EH6 8BB,EH6 8BB,Leith,55.969326,-3.159218,0,0,2
+EH6 8BD,EH6 8BD,Leith,55.96898,-3.158823,0,0,1
+EH6 8BE,EH6 8BE,Leith,55.968284,-3.158306,0,0,2
+EH6 8BX,EH6 8BX,Leith,55.965044,-3.162631,0,0,2
+EH6 8DJ,EH6 8DJ,Leith,55.968135,-3.164582,0,0,1
+EH6 8DS,EH6 8DS,Leith,55.96854,-3.164705,0,0,1
+EH6 8ED,EH6 8ED,Leith,55.968408,-3.161306,0,0,1
+EH6 8EH,EH6 8EH,Leith,55.967665,-3.161956,0,0,1
+EH6 8EJ,EH6 8EJ,Leith,55.967949,-3.160443,0,0,1
+EH6 8EL,EH6 8EL,Leith,55.967719,-3.160115,0,0,1
+EH6 8ES,EH6 8ES,Leith,55.966986,-3.159677,0,0,1
+EH6 8HB,EH6 8HB,Leith,55.965851,-3.162831,0,0,2
+EH6 8HD,EH6 8HD,Leith,55.966,-3.163,0,0,1
+EH6 8HL,EH6 8HL,Leith,55.969609,-3.169208,0,0,3
+EH6 8HN,EH6 8HN,Leith,55.969537,-3.168341,0,0,1
+EH6 8JG,EH6 8JG,Leith Walk,55.966854,-3.169846,0,0,1
+EH6 8JJ,EH6 8JJ,Leith Walk,55.965393,-3.168521,0,0,2
+EH6 8JS,EH6 8JS,Leith Walk,55.966036,-3.16894,0,0,2
+EH6 8JT,EH6 8JT,Leith Walk,55.965199,-3.170005,0,0,1
+EH6 8JU,EH6 8JU,Leith Walk,55.964722,-3.170102,0,0,4
+EH6 8JW,EH6 8JW,Leith Walk,55.967431,-3.168646,0,0,1
+EH6 8JY,EH6 8JY,Leith Walk,55.964986,-3.168733,0,0,1
+EH6 8JZ,EH6 8JZ,Leith Walk,55.964054,-3.169506,0,0,1
+EH6 8LE,EH6 8LE,Leith Walk,55.962749,-3.170604,0,0,3
+EH6 8LF,EH6 8LF,Leith Walk,55.962915,-3.171153,0,0,2
+EH6 8LH,EH6 8LH,Leith Walk,55.966085,-3.170384,0,0,2
+EH6 8NY,EH6 8NY,Leith Walk,55.966156,-3.175176,0,0,1
+EH6 8PB,EH6 8PB,Leith Walk,55.965546,-3.175062,0,0,3
+EH6 8PG,EH6 8PG,Leith Walk,55.965075,-3.174567,0,0,3
+EH6 8PJ,EH6 8PJ,Leith Walk,55.965672,-3.173207,0,0,2
+EH6 8PQ,EH6 8PQ,Leith Walk,55.96493,-3.173729,0,0,9
+EH6 8PS,EH6 8PS,Leith Walk,55.967862,-3.170582,0,0,1
+EH6 8PW,EH6 8PW,Leith Walk,55.964788,-3.172588,0,0,2
+EH6 8PY,EH6 8PY,Leith Walk,55.967363,-3.170134,0,0,4
+EH6 8PZ,EH6 8PZ,Leith Walk,55.96741,-3.17092,0,0,1
+EH6 8QA,EH6 8QA,Leith Walk,55.967062,-3.170622,0,0,1
+EH6 8QB,EH6 8QB,Leith Walk,55.966647,-3.170849,0,0,3
+EH6 8RD,EH6 8RD,Leith Walk,55.964162,-3.176045,0,0,2
+EH6 8RP,EH6 8RP,Leith Walk,55.963577,-3.171414,0,0,1
+EH6 8RQ,EH6 8RQ,Leith Walk,55.964102,-3.173896,0,0,5
+EH6 8RR,EH6 8RR,Leith Walk,55.96387,-3.171807,0,0,5
+EH6 8SA,EH6 8SA,Leith Walk,55.964698,-3.176398,0,0,1
+EH6 8SF,EH6 8SF,Leith Walk,55.963625,-3.176814,0,0,2
+EH6 8SG,EH6 8SG,Leith Walk,55.963969,-3.176824,0,0,1
+EH6 8SJ,EH6 8SJ,Leith Walk,55.962847,-3.177399,0,0,1
+EH6 8SN,EH6 8SN,Leith Walk,55.963208,-3.176208,0,0,1
+EH6 8SP,EH6 8SP,Leith Walk,55.963871,-3.175443,0,0,1
+EH6 8SR,EH6 8SR,Leith Walk,55.963809,-3.17448,0,0,3
+EH6 8ST,EH6 8ST,Leith Walk,55.96299,-3.17367,0,0,3
+EH7 4AG,EH7 4AG,Leith Walk,55.960726,-3.182028,0,0,1
+EH7 4AT,EH7 4AT,Leith Walk,55.960825,-3.183889,0,0,1
+EH7 4AW,EH7 4AW,City Centre,55.959905,-3.184277,0,0,1
+EH7 4AZ,EH7 4AZ,Leith Walk,55.961028,-3.185273,0,0,3
+EH7 4BZ,EH7 4BZ,Leith Walk,55.961524,-3.190622,0,0,2
+EH7 4DU,EH7 4DU,Leith Walk,55.961274,-3.193403,0,0,1
+EH7 4DZ,EH7 4DZ,Leith Walk,55.962694,-3.195127,0,0,1
+EH7 4EA,EH7 4EA,Leith Walk,55.962307,-3.196093,0,0,1
+EH7 4ED,EH7 4ED,Leith Walk,55.963409,-3.194541,0,0,1
+EH7 4EE,EH7 4EE,Leith Walk,55.963685,-3.193924,0,0,1
+EH7 4EF,EH7 4EF,Leith Walk,55.963951,-3.193308,0,0,1
+EH7 4EQ,EH7 4EQ,Leith Walk,55.965,-3.192,0,0,1
+EH7 4EX,EH7 4EX,Leith Walk,55.963933,-3.194236,0,0,1
+EH7 4FU,EH7 4FU,Leith Walk,55.966433,-3.196269,0,0,1
+EH7 4GB,EH7 4GB,Leith Walk,55.966595,-3.193133,0,0,1
+EH7 4GG,EH7 4GG,Leith Walk,55.966918,-3.192807,0,0,2
+EH7 4HB,EH7 4HB,Leith Walk,55.964698,-3.196022,0,0,3
+EH7 4HJ,EH7 4HJ,Leith Walk,55.965966,-3.19776,0,0,2
+EH7 4HN,EH7 4HN,Inverleith,55.96809,-3.19547,0,0,2
+EH7 4HQ,EH7 4HQ,Leith Walk,55.96544,-3.197295,0,0,2
+EH7 4JA,EH7 4JA,Leith Walk,55.964652,-3.19051,0,0,3
+EH7 4JD,EH7 4JD,Leith Walk,55.965161,-3.191775,0,0,1
+EH7 4JH,EH7 4JH,Leith Walk,55.964895,-3.191446,0,0,1
+EH7 4JL,EH7 4JL,Leith Walk,55.964601,-3.191197,0,0,1
+EH7 4JP,EH7 4JP,Leith Walk,55.961311,-3.192217,0,0,2
+EH7 4JR,EH7 4JR,Leith Walk,55.96246,-3.191356,0,0,1
+EH7 4JZ,EH7 4JZ,Leith Walk,55.964016,-3.19033,0,0,4
+EH7 4LA,EH7 4LA,Leith Walk,55.9647,-3.189278,0,0,3
+EH7 4LX,EH7 4LX,Leith Walk,55.961954,-3.18144,0,0,1
+EH7 4NE,EH7 4NE,Leith Walk,55.962964,-3.184787,0,0,2
+EH7 4NF,EH7 4NF,Leith Walk,55.96247,-3.184756,0,0,3
+EH7 4NG,EH7 4NG,Leith Walk,55.961916,-3.18537,0,0,1
+EH7 4NL,EH7 4NL,Leith Walk,55.964527,-3.186741,0,0,2
+EH7 4NT,EH7 4NT,Leith Walk,55.962493,-3.183283,0,0,1
+EH7 4PN,EH7 4PN,Leith Walk,55.964466,-3.181805,0,0,9
+EH7 4PU,EH7 4PU,Leith Walk,55.964549,-3.180734,0,0,7
+EH7 4PX,EH7 4PX,Leith Walk,55.963909,-3.179962,0,0,1
+EH7 5AS,EH7 5AS,Leith Walk,55.958248,-3.170532,0,0,1
+EH7 5AY,EH7 5AY,Leith Walk,55.957604,-3.170304,0,0,1
+EH7 5BA,EH7 5BA,Leith Walk,55.958087,-3.169502,0,0,1
+EH7 5DN,EH7 5DN,Craigentinny / Duddingston,55.956648,-3.170596,0,0,1
+EH7 5DW,EH7 5DW,Craigentinny / Duddingston,55.956769,-3.170199,0,0,1
+EH7 5EA,EH7 5EA,Leith Walk,55.958449,-3.178401,0,0,1
+EH7 5EJ,EH7 5EJ,Leith Walk,55.957864,-3.173179,0,0,5
+EH7 5EQ,EH7 5EQ,Leith Walk,55.958342,-3.173946,0,0,1
+EH7 5ET,EH7 5ET,Leith Walk,55.958854,-3.174859,0,0,7
+EH7 5EY,EH7 5EY,Leith Walk,55.95967,-3.177911,0,0,1
+EH7 5FB,EH7 5FB,Craigentinny / Duddingston,55.960248,-3.163416,0,0,1
+EH7 5GY,EH7 5GY,Leith Walk,55.96,-3.175,0,0,1
+EH7 5HD,EH7 5HD,Leith Walk,55.958872,-3.177646,0,0,1
+EH7 5HE,EH7 5HE,Leith Walk,55.959183,-3.177111,0,0,2
+EH7 5HL,EH7 5HL,Leith Walk,55.962442,-3.178364,0,0,1
+EH7 5HN,EH7 5HN,Leith Walk,55.962182,-3.179237,0,0,1
+EH7 5HR,EH7 5HR,Leith Walk,55.960839,-3.180573,0,0,2
+EH7 5HS,EH7 5HS,Leith Walk,55.960383,-3.180335,0,0,2
+EH7 5HU,EH7 5HU,Leith Walk,55.960243,-3.180908,0,0,3
+EH7 5HZ,EH7 5HZ,Leith Walk,55.96,-3.18,0,0,3
+EH7 5JU,EH7 5JU,Leith Walk,55.959403,-3.182308,0,0,2
+EH7 5JX,EH7 5JX,Leith Walk,55.959497,-3.180901,0,0,1
+EH7 5LU,EH7 5LU,Leith Walk,55.961803,-3.173763,0,0,1
+EH7 5LX,EH7 5LX,Leith Walk,55.962029,-3.1726,0,0,1
+EH7 5NB,EH7 5NB,Leith Walk,55.962242,-3.170108,0,0,2
+EH7 5NG,EH7 5NG,Leith Walk,55.960801,-3.179883,0,0,1
+EH7 5NQ,EH7 5NQ,Leith Walk,55.959811,-3.177194,0,0,1
+EH7 5NW,EH7 5NW,Leith Walk,55.960306,-3.172372,0,0,1
+EH7 5PB,EH7 5PB,Leith Walk,55.960688,-3.172912,0,0,1
+EH7 5PD,EH7 5PD,Leith Walk,55.96101,-3.172105,0,0,1
+EH7 5PE,EH7 5PE,Leith Walk,55.96168,-3.169626,0,0,1
+EH7 5PL,EH7 5PL,Leith Walk,55.95935,-3.171862,0,0,1
+EH7 5PQ,EH7 5PQ,Leith Walk,55.960138,-3.173072,0,0,1
+EH7 5PW,EH7 5PW,Leith Walk,55.959998,-3.171738,0,0,1
+EH7 5PY,EH7 5PY,Leith Walk,55.960347,-3.170034,0,0,3
+EH7 5QA,EH7 5QA,Leith Walk,55.961025,-3.17148,0,0,1
+EH7 5QF,EH7 5QF,Leith Walk,55.960335,-3.166478,0,0,2
+EH7 5QS,EH7 5QS,Leith Walk,55.962227,-3.166951,0,0,1
+EH7 5RH,EH7 5RH,Leith Walk,55.959165,-3.171456,0,0,1
+EH7 5SA,EH7 5SA,Leith Walk,55.957998,-3.168506,0,0,2
+EH7 5SD,EH7 5SD,Leith Walk,55.958907,-3.169286,0,0,1
+EH7 5SJ,EH7 5SJ,Craigentinny / Duddingston,55.95681,-3.169671,0,0,1
+EH7 5SN,EH7 5SN,Craigentinny / Duddingston,55.957146,-3.168304,0,0,1
+EH7 5SR,EH7 5SR,Leith Walk,55.957958,-3.168008,0,0,2
+EH7 5SW,EH7 5SW,Leith Walk,55.957482,-3.168891,0,0,1
+EH7 5TG,EH7 5TG,Craigentinny / Duddingston,55.956,-3.164,0,0,4
+EH7 5TH,EH7 5TH,Craigentinny / Duddingston,55.957591,-3.16308,0,0,1
+EH7 5TN,EH7 5TN,Craigentinny / Duddingston,55.9582,-3.163322,0,0,2
+EH7 5TP,EH7 5TP,Craigentinny / Duddingston,55.956,-3.161,0,0,1
+EH7 5TR,EH7 5TR,Craigentinny / Duddingston,55.956778,-3.162639,0,0,1
+EH7 5TT,EH7 5TT,Craigentinny / Duddingston,55.956929,-3.163717,0,0,1
+EH7 5TZ,EH7 5TZ,Craigentinny / Duddingston,55.957015,-3.16223,0,0,1
+EH7 5UA,EH7 5UA,Craigentinny / Duddingston,55.956965,-3.16178,0,0,3
+EH7 5UF,EH7 5UF,Craigentinny / Duddingston,55.957638,-3.161864,0,0,3
+EH7 5UJ,EH7 5UJ,Craigentinny / Duddingston,55.957965,-3.160576,0,0,1
+EH7 5UN,EH7 5UN,Craigentinny / Duddingston,55.957926,-3.160928,0,0,2
+EH7 5UQ,EH7 5UQ,Craigentinny / Duddingston,55.958141,-3.161943,0,0,1
+EH7 5YH,EH7 5YH,Leith Walk,55.961432,-3.176795,0,0,1
+EH7 5YJ,EH7 5YJ,Leith Walk,55.961374,-3.177258,0,0,1
+EH7 5YQ,EH7 5YQ,Leith Walk,55.960884,-3.17681,0,0,1
+EH7 6AG,EH7 6AG,Craigentinny / Duddingston,55.957597,-3.160517,0,0,2
+EH7 6BH,EH7 6BH,Craigentinny / Duddingston,55.958271,-3.150943,0,0,1
+EH7 6EA,EH7 6EA,Craigentinny / Duddingston,55.962693,-3.152796,0,0,2
+EH7 6JF,EH7 6JF,Craigentinny / Duddingston,55.960294,-3.147688,0,0,2
+EH7 6JJ,EH7 6JJ,Craigentinny / Duddingston,55.96088,-3.143796,0,0,2
+EH7 6JS,EH7 6JS,Craigentinny / Duddingston,55.96105,-3.145804,0,0,1
+EH7 6PE,EH7 6PE,Craigentinny / Duddingston,55.957742,-3.145001,0,0,1
+EH8 7AB,EH8 7AB,Craigentinny / Duddingston,55.954776,-3.149926,0,0,1
+EH8 7AG,EH8 7AG,Craigentinny / Duddingston,55.95499,-3.15296,0,0,1
+EH8 7AQ,EH8 7AQ,Craigentinny / Duddingston,55.954546,-3.154388,0,0,1
+EH8 7AS,EH8 7AS,Craigentinny / Duddingston,55.954782,-3.157006,0,0,1
+EH8 7AW,EH8 7AW,Craigentinny / Duddingston,55.955182,-3.154567,0,0,1
+EH8 7BU,EH8 7BU,Craigentinny / Duddingston,55.956262,-3.14382,0,0,1
+EH8 7BW,EH8 7BW,Craigentinny / Duddingston,55.95581,-3.140251,0,0,1
+EH8 7DB,EH8 7DB,Craigentinny / Duddingston,55.954586,-3.149136,0,0,3
+EH8 7DJ,EH8 7DJ,Craigentinny / Duddingston,55.953726,-3.149799,0,0,2
+EH8 7DL,EH8 7DL,Craigentinny / Duddingston,55.953627,-3.150789,0,0,1
+EH8 7DN,EH8 7DN,Craigentinny / Duddingston,55.954071,-3.151331,0,0,1
+EH8 7EE,EH8 7EE,Craigentinny / Duddingston,55.954532,-3.156854,0,0,4
+EH8 7EH,EH8 7EH,Craigentinny / Duddingston,55.954892,-3.147095,0,0,1
+EH8 7EN,EH8 7EN,Craigentinny / Duddingston,55.953405,-3.143752,0,0,1
+EH8 7EU,EH8 7EU,Craigentinny / Duddingston,55.954108,-3.146399,0,0,4
+EH8 7EY,EH8 7EY,Craigentinny / Duddingston,55.953997,-3.145835,0,0,5
+EH8 7HA,EH8 7HA,Craigentinny / Duddingston,55.95371,-3.147653,0,0,2
+EH8 7HU,EH8 7HU,Craigentinny / Duddingston,55.952,-3.15,0,0,1
+EH8 7LY,EH8 7LY,Craigentinny / Duddingston,55.946261,-3.141892,0,0,1
+EH8 7NT,EH8 7NT,Craigentinny / Duddingston,55.944474,-3.143649,0,0,1
+EH8 7PG,EH8 7PG,Craigentinny / Duddingston,55.953,-3.141,0,0,1
+EH8 7RH,EH8 7RH,Craigentinny / Duddingston,55.949144,-3.132241,0,0,2
+EH8 7RP,EH8 7RP,Craigentinny / Duddingston,55.948048,-3.13429,0,0,1
+EH8 8BU,EH8 8BU,City Centre,55.952754,-3.175699,0,0,1
+EH8 8DP,EH8 8DP,City Centre,55.952749,-3.178903,0,0,1
+EH8 8DZ,EH8 8DZ,City Centre,55.953832,-3.174739,0,0,1
+EH8 8ES,EH8 8ES,Craigentinny / Duddingston,55.953888,-3.16795,0,0,3
+EH8 8EU,EH8 8EU,Craigentinny / Duddingston,55.95473,-3.16727,0,0,6
+EH8 8EX,EH8 8EX,Craigentinny / Duddingston,55.955092,-3.166945,0,0,2
+EH8 8HA,EH8 8HA,Craigentinny / Duddingston,55.954462,-3.168063,0,0,3
+EH8 8HB,EH8 8HB,Craigentinny / Duddingston,55.953945,-3.168576,0,0,2
+EH8 8HE,EH8 8HE,Craigentinny / Duddingston,55.954474,-3.16864,0,0,1
+EH8 8HU,EH8 8HU,Craigentinny / Duddingston,55.955137,-3.163166,0,0,1
+EH8 8JA,EH8 8JA,Craigentinny / Duddingston,55.954893,-3.161461,0,0,1
+EH8 9BZ,EH8 9BZ,Southside / Newington,55.945532,-3.184879,0,0,2
+EH8 9DA,EH8 9DA,Southside / Newington,55.944993,-3.184831,0,0,1
+EH8 9DB,EH8 9DB,Southside / Newington,55.94469,-3.1854460000000002,0,0,1
+EH8 9DX,EH8 9DX,Southside / Newington,55.945386,-3.183884,0,0,1
+EH8 9ER,EH8 9ER,Southside / Newington,55.944032,-3.183809,0,0,1
+EH8 9EX,EH8 9EX,Southside / Newington,55.944757,-3.184135,0,0,1
+EH8 9HE,EH8 9HE,Southside / Newington,55.943754,-3.182807,0,0,1
+EH8 9JW,EH8 9JW,Southside / Newington,55.943725,-3.1839750000000002,0,0,1
+EH8 9LS,EH8 9LS,Southside / Newington,55.942654,-3.184135,0,0,1
+EH8 9NE,EH8 9NE,Southside / Newington,55.941567,-3.183173,0,0,1
+EH8 9NG,EH8 9NG,Southside / Newington,55.942002,-3.183763,0,0,1
+EH8 9NH,EH8 9NH,Southside / Newington,55.941748,-3.184011,0,0,1
+EH8 9NJ,EH8 9NJ,Southside / Newington,55.941536,-3.184517,0,0,1
+EH8 9NT,EH8 9NT,Southside / Newington,55.942416,-3.18509,0,0,1
+EH8 9PG,EH8 9PG,Southside / Newington,55.940473,-3.177392,0,0,2
+EH8 9PJ,EH8 9PJ,Southside / Newington,55.939706,-3.177657,0,0,1
+EH8 9PU,EH8 9PU,Southside / Newington,55.939224,-3.18022,0,0,1
+EH8 9PX,EH8 9PX,Southside / Newington,55.939196,-3.18118,0,0,2
+EH8 9PZ,EH8 9PZ,Southside / Newington,55.938947,-3.180019,0,0,1
+EH8 9QD,EH8 9QD,Southside / Newington,55.939643,-3.176726,0,0,2
+EH8 9QE,EH8 9QE,Southside / Newington,55.939347,-3.176702,0,0,1
+EH8 9QN,EH8 9QN,Southside / Newington,55.94326,-3.180022,0,0,1
+EH8 9QQ,EH8 9QQ,Southside / Newington,55.939097,-3.178423,0,0,1
+EH8 9QT,EH8 9QT,Southside / Newington,55.941992,-3.181009,0,0,1
+EH8 9QU,EH8 9QU,Southside / Newington,55.941726,-3.180664,0,0,1
+EH8 9QW,EH8 9QW,Southside / Newington,55.943675,-3.179843,0,0,2
+EH8 9QX,EH8 9QX,Southside / Newington,55.942024,-3.179536,0,0,5
+EH8 9RB,EH8 9RB,Southside / Newington,55.941053,-3.177762,0,0,2
+EH8 9RN,EH8 9RN,Southside / Newington,55.943722,-3.180549,0,0,1
+EH8 9SB,EH8 9SB,Southside / Newington,55.943556,-3.178222,0,0,1
+EH8 9SH,EH8 9SH,Southside / Newington,55.943274,-3.177557,0,0,1
+EH8 9SQ,EH8 9SQ,Southside / Newington,55.942878,-3.17676,0,0,1
+EH8 9ST,EH8 9ST,Southside / Newington,55.946697,-3.183249,0,0,1
+EH8 9SW,EH8 9SW,Southside / Newington,55.94247,-3.178958,0,0,1
+EH8 9TG,EH8 9TG,Southside / Newington,55.946376,-3.182087,0,0,1
+EH8 9TU,EH8 9TU,Southside / Newington,55.947,-3.186,0,0,1
+EH8 9TX,EH8 9TX,Southside / Newington,55.947346,-3.184919,0,0,1
+EH8 9UA,EH8 9UA,Southside / Newington,55.948078,-3.182667,0,0,1
+EH8 9XH,EH8 9XH,Southside / Newington,55.943592,-3.180961,0,0,4
+EH9 1AP,EH9 1AP,Morningside,55.9352,-3.19681,0,0,1
+EH9 1AR,EH9 1AR,Morningside,55.935599,-3.198279,0,0,1
+EH9 1AS,EH9 1AS,Morningside,55.935563,-3.200055,0,0,1
+EH9 1AY,EH9 1AY,Morningside,55.935007,-3.199029,0,0,1
+EH9 1BD,EH9 1BD,Morningside,55.935966,-3.2021,0,0,1
+EH9 1BJ,EH9 1BJ,Morningside,55.936049,-3.196324,0,0,1
+EH9 1BL,EH9 1BL,Morningside,55.936469,-3.196577,0,0,2
+EH9 1BP,EH9 1BP,Morningside,55.937852,-3.196667,0,0,2
+EH9 1BT,EH9 1BT,Morningside,55.936766,-3.195641,0,0,1
+EH9 1BY,EH9 1BY,Morningside,55.935908,-3.196944,0,0,1
+EH9 1DB,EH9 1DB,Morningside,55.936426,-3.19816,0,0,1
+EH9 1DE,EH9 1DE,Morningside,55.936781,-3.198668,0,0,1
+EH9 1DT,EH9 1DT,Morningside,55.937518,-3.202324,0,0,2
+EH9 1EL,EH9 1EL,Morningside,55.938384,-3.200174,0,0,1
+EH9 1EN,EH9 1EN,Morningside,55.938247,-3.199481,0,0,3
+EH9 1ES,EH9 1ES,Morningside,55.938611,-3.197107,0,0,1
+EH9 1EU,EH9 1EU,Morningside,55.938597,-3.19581,0,0,1
+EH9 1EW,EH9 1EW,Morningside,55.938416,-3.19867,0,0,3
+EH9 1EX,EH9 1EX,Morningside,55.938157,-3.195732,0,0,2
+EH9 1HB,EH9 1HB,Morningside,55.935821,-3.193883,0,0,1
+EH9 1HG,EH9 1HG,Morningside,55.937746,-3.192742,0,0,1
+EH9 1HH,EH9 1HH,Morningside,55.93803,-3.194096,0,0,1
+EH9 1HJ,EH9 1HJ,Morningside,55.938434,-3.194092,0,0,1
+EH9 1HL,EH9 1HL,Morningside,55.938742,-3.193781,0,0,1
+EH9 1HQ,EH9 1HQ,Morningside,55.937792,-3.193512,0,0,1
+EH9 1JA,EH9 1JA,Morningside,55.939287,-3.196023,0,0,1
+EH9 1JG,EH9 1JG,Morningside,55.937938,-3.192444,0,0,1
+EH9 1JQ,EH9 1JQ,Morningside,55.937933,-3.191979,0,0,1
+EH9 1JU,EH9 1JU,Southside / Newington,55.939208,-3.191202,0,0,1
+EH9 1JW,EH9 1JW,Morningside,55.938841,-3.192872,0,0,1
+EH9 1LG,EH9 1LG,Southside / Newington,55.938099,-3.186862,0,0,4
+EH9 1LU,EH9 1LU,Southside / Newington,55.938326000000004,-3.184787,0,0,2
+EH9 1NB,EH9 1NB,Southside / Newington,55.939101,-3.183626,0,0,1
+EH9 1PB,EH9 1PB,Southside / Newington,55.939117,-3.186636,0,0,4
+EH9 1PD,EH9 1PD,Southside / Newington,55.938933,-3.187079,0,0,1
+EH9 1PE,EH9 1PE,Southside / Newington,55.938342,-3.186885,0,0,1
+EH9 1PG,EH9 1PG,Southside / Newington,55.938659,-3.182876,0,0,1
+EH9 1PL,EH9 1PL,Southside / Newington,55.939753,-3.182157,0,0,1
+EH9 1PN,EH9 1PN,Southside / Newington,55.935498,-3.179898,0,0,1
+EH9 1QG,EH9 1QG,Southside / Newington,55.937728,-3.180671,0,0,1
+EH9 1ST,EH9 1ST,Southside / Newington,55.93351,-3.178189,0,0,4
+EH9 1TZ,EH9 1TZ,Southside / Newington,55.936952,-3.18942,0,0,1
+EH9 2AE,EH9 2AE,Southside / Newington,55.934115,-3.19652,0,0,1
+EH9 2AF,EH9 2AF,Southside / Newington,55.934365,-3.197584,0,0,1
+EH9 2DG,EH9 2DG,Southside / Newington,55.931005999999996,-3.174112,0,0,1
+EH9 2HS,EH9 2HS,Southside / Newington,55.927392,-3.191128,0,0,1
+EH9 2LN,EH9 2LN,Southside / Newington,55.931795,-3.180874,0,0,3
+EH9 2NJ,EH9 2NJ,Southside / Newington,55.932553,-3.177696,0,0,1
+EH9 2NN,EH9 2NN,Southside / Newington,55.933038,-3.178655,0,0,2
+EH9 2NP,EH9 2NP,Southside / Newington,55.933719,-3.178932,0,0,7
+EH9 2NR,EH9 2NR,Southside / Newington,55.933916,-3.179018,0,0,3
+EH9 2NZ,EH9 2NZ,Southside / Newington,55.932068,-3.178674,0,0,3
+EH9 3AA,EH9 3AA,Southside / Newington,55.93044,-3.175951,0,0,1
+EH9 3BP,EH9 3BP,Southside / Newington,55.92665,-3.178621,0,0,1
+EH9 3DZ,EH9 3DZ,Southside / Newington,55.929368,-3.176303,0,0,1
+EH9 3ED,EH9 3ED,Southside / Newington,55.928815,-3.176766,0,0,1
+EH9 3EP,EH9 3EP,Southside / Newington,55.926032,-3.185932,0,0,1
+EH9 3ER,EH9 3ER,Southside / Newington,55.926162,-3.18552,0,0,2
+EH9 3ES,EH9 3ES,Southside / Newington,55.925956,-3.184426,0,0,1
+EH9 3HW,EH9 3HW,Southside / Newington,55.92613,-3.186928,0,0,1
+EH9 3JA,EH9 3JA,Southside / Newington,55.92636,-3.181669,0,0,1

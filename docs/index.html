@@ -80,7 +80,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-image','listing-title','listing-description','listing-categories','listing-date',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
       
-      searchColumns: ["listing-categories"],
+      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description","listing-categories"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -131,10 +131,16 @@ window.Quarto = {
 
 <meta property="og:title" content="Edinburgh Analysis">
 <meta property="og:description" content="Open data on how the city moves, lives and works, with the R code behind every chart.">
+<meta property="og:image" content="https://edtiss.github.io/edinburgh-analysis/projects/hangars/thumbnail.png">
 <meta property="og:site_name" content="Edinburgh Analysis">
+<meta property="og:image:height" content="561">
+<meta property="og:image:width" content="794">
 <meta name="twitter:title" content="Edinburgh Analysis">
 <meta name="twitter:description" content="Open data on how the city moves, lives and works, with the R code behind every chart.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://edtiss.github.io/edinburgh-analysis/projects/hangars/thumbnail.png">
+<meta name="twitter:image-height" content="561">
+<meta name="twitter:image-width" content="794">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed">
@@ -185,7 +191,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(0)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q3ljbGluZw==">Cycling <span class="quarto-category-count">(1)</span></div><div class="category" data-category="SG91c2luZw==">Housing <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWFw">Map <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
 <main class="content column-page-left" id="quarto-document-content">
 
@@ -216,7 +222,39 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-grid" id="listing-listing">
 <div class="list grid quarto-listing-cols-3">
-
+<div class="g-col-1" data-index="0" data-categories="Q3ljbGluZyUyQ0hvdXNpbmclMkNNYXA=" data-listing-date-sort="1795824000000" data-listing-file-modified-sort="1795861904274" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1566">
+<a href="./projects/hangars/index.html" class="quarto-grid-link">
+<div class="quarto-grid-item card h-100 card-left">
+<p class="card-img-top">
+<img loading="lazy" src="./projects/hangars/thumbnail.png" class="thumbnail-image card-img" style="height: 220px;">
+</p>
+<div class="card-body post-contents">
+<h5 class="no-anchor card-title listing-title">
+Edinburgh wants far more cycle hangars than it has
+</h5>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Q3ljbGluZw=='); return false;">
+Cycling
+</div>
+<div class="listing-category" onclick="window.quartoListingCategory('SG91c2luZw=='); return false;">
+Housing
+</div>
+<div class="listing-category" onclick="window.quartoListingCategory('TWFw'); return false;">
+Map
+</div>
+</div>
+<div class="card-text listing-description">
+Every cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones, from Freedom of Information data for 2024 to 2026.
+</div>
+<div class="card-attribution card-text-small end">
+<div class="listing-date">
+Nov 28, 2026
+</div>
+</div>
+</div>
+</div>
+</a>
+</div>
 </div>
 <div class="listing-no-matching d-none">
 No matching items

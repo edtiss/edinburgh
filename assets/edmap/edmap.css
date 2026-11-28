@@ -58,3 +58,4 @@
 .edmap .note a { color: var(--fg); }
 .edmap .credit { color: var(--muted); font-size: 12px; margin: 0; }
 @media (max-width: 820px) { .edmap .main { grid-template-columns: minmax(0, 1fr); } .edmap .stage { height: 440px; } .edmap input[type=range] { width: 120px; } }
+.edmap .pop{font-size:13px;line-height:1.45}.edmap .pop strong{font-weight:600}.edmap .legend>div{margin:2px 0}
