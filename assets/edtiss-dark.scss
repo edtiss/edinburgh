@@ -1,0 +1,33 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+$body-bg: #101316;
+$body-color: #e8ecef;
+$primary: #6aa8e8;
+$link-color: #6aa8e8;
+$navbar-bg: #101316;
+$navbar-fg: #e8ecef;
+$navbar-hl: #6aa8e8;
+$footer-bg: #101316;
+$headings-font-weight: 600;
+$font-size-root: 17px;
+$border-radius: 8px;
+$code-block-bg: #181d22;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 1px solid #2a3138; }
+.findings > div { border-top-color: #6aa8e8; }
+.findings > div.red { border-top-color: #ef6a4f; }
+.findings > div.yellow { border-top-color: #EFC000; }
+.findings span, .elsewhere b, .map-intro { color: #98a4ae; }
+.project-tabs { border-bottom-color: #2a3138; }
+.project-tabs a { color: #98a4ae; }
+.project-tabs a.active { color: #e8ecef; border-bottom-color: #6aa8e8; }
+.map-card, .map-cta { border-color: #2a3138; }
+.edmap-frame { color-scheme: dark; }
+
+.map-cta { background: #14202c; border-color: #2a3138; }
+.project-card { background: #181d22; border-color: #2a3138; }
+.project-card p { color: #98a4ae; }
+.project-card .btns a { color: #6aa8e8; border-color: #6aa8e8; }
+.project-card .btns a.primary { background: #6aa8e8; color: #101316; }

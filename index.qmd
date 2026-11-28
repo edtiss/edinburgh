@@ -1,17 +1,12 @@
 ---
 title: "Edinburgh Analysis"
-subtitle: "Open data on how the city moves, lives and works, with the R code behind every chart."
-listing:
-  contents: projects/*/index.qmd
-  type: grid
-  sort: "date desc"
-  categories: true
-  fields: [image, title, description, categories, date]
-  image-height: 220px
-  grid-columns: 3
+subtitle: "Open data on how the city moves, lives and works. Start with a map."
 page-layout: full
-title-block-banner: false
 toc: false
 ---
 
-Each project starts with a question about Edinburgh, answers it with public data, and shows its working. Every chart has its R code underneath, and every dataset is credited, so you can check it, reuse it or take it further.
+```{r cards}
+#| output: asis
+source("R/cards.R")
+project_cards()
+```

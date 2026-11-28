@@ -1,9 +1,25 @@
 <script>
-// Embedded edmap maps report their height; size each frame to fit (no inner scrollbars).
-window.addEventListener("message", function (e) {
-  if (!e.data || typeof e.data.edmapHeight !== "number") return;
-  document.querySelectorAll("iframe.edmap-frame").forEach(function (f) {
-    if (f.contentWindow === e.source && !f.dataset.fill) f.style.height = (e.data.edmapHeight + 4) + "px";
+// Embedded maps report their height (so there are no inner scrollbars) and follow the
+// site's light/dark switch.
+(function () {
+  var theme = function () { return document.body.classList.contains("quarto-dark") ? "dark" : "light"; };
+  var send = function (f) { try { f.contentWindow.postMessage({ edmapTheme: theme() }, "*"); } catch (e) {} };
+  window.addEventListener("message", function (e) {
+    if (!e.data) return;
+    document.querySelectorAll("iframe.edmap-frame").forEach(function (f) {
+      if (f.contentWindow !== e.source) return;
+      if (typeof e.data.edmapHeight === "number" && !f.dataset.fill) f.style.height = (e.data.edmapHeight + 4) + "px";
+      if (e.data.edmapReady) send(f);
+    });
   });
-});
+  // follow the reader's system light/dark setting unless they've chosen with the site's switch
+  window.addEventListener("load", function () {
+    try {
+      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark && !localStorage.getItem("quarto-color-scheme") && window.quartoToggleColorScheme) window.quartoToggleColorScheme();
+    } catch (e) {}
+  });
+  new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
+    .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
 </script>

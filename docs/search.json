@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "Edinburgh Analysis",
     "section": "",
-    "text": "Each project starts with a question about Edinburgh, answers it with public data, and shows its working. Every chart has its R code underneath, and every dataset is credited, so you can check it, reuse it or take it further.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEdinburgh wants far more cycle hangars than it has\n\n\n\nCycling\n\n\nHousing\n\n\nMap\n\n\n\nEvery cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones, from Freedom of Information data for 2024 to 2026.\n\n\n\nNov 28, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+    "text": "Cycle hangars\n\n\nEvery cycle hangar in Edinburgh, who is waiting for a space, and where people are asking for new ones.\n\n\nInteractive mapAnalysis"
   },
   {
     "objectID": "projects/hangars/index.html",
@@ -12,13 +12,6 @@
     "title": "Edinburgh wants far more cycle hangars than it has",
     "section": "",
     "text": "AnalysisInteractive map\nA cycle hangar is a locked, on-street shed for people with nowhere to keep a bike at home. The council lists 263 hangar locations, and most of them have a queue. This page maps where the queues are and where people are asking for new hangars, using figures released by the City of Edinburgh Council under Freedom of Information for September 2024, September 2025 and 2026."
-  },
-  {
-    "objectID": "projects/hangars/index.html#the-map",
-    "href": "projects/hangars/index.html#the-map",
-    "title": "Edinburgh wants far more cycle hangars than it has",
-    "section": "The map",
-    "text": "The map\n\n\nExplore the interactive map → Every hangar and every request for a new one, by year, with the change between years."
   },
   {
     "objectID": "projects/hangars/index.html#supply-and-demand-over-time",

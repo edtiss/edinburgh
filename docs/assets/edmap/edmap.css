@@ -1,7 +1,7 @@
 /* edmap: the @edtiss interactive map look. One map stage, a ranked list beside it,
    plain controls above. Used by every map on the site (maps/*.html). */
 .edmap {
-  --bg: #ffffff; --fg: #1b2127; --muted: #5d6a75; --line: #d9dee3; --panel: #ffffff;
+  --bg: transparent; --fg: #1b2127; --muted: #5d6a75; --line: #d9dee3; --panel: #ffffff;
   --accent: #CD534C; --cool: #0073C2; --stage: #14171c; --stage-fg: #cfd6dd;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--fg); background: var(--bg);
@@ -19,25 +19,23 @@
 .edmap .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--panel); }
 .edmap .seg button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 0; padding: 6px 11px; cursor: pointer; border-right: 1px solid var(--line); }
 .edmap .seg button:last-child { border-right: 0; }
-.edmap .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.edmap .seg button[aria-pressed="true"] { background: var(--fg); color: var(--on-fg, #fff); }
 .edmap button:focus-visible, .edmap input:focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
 .edmap input[type=range] { width: 150px; accent-color: var(--cool); }
 .edmap .val { font-variant-numeric: tabular-nums; min-width: 5ch; }
 .edmap .main { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
-.edmap .stage { position: relative; background: var(--stage); border-radius: 10px; overflow: hidden; height: 560px; touch-action: none; }
-.edmap canvas { display: block; width: 100%; height: 100%; cursor: grab; }
-.edmap canvas:active { cursor: grabbing; }
-.edmap .zoom { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; gap: 6px; }
+.edmap .stage { position: relative; background: #e9e7e1; border-radius: 10px; overflow: hidden; height: 560px; isolation: isolate; }
+.edmap .lmap { position: absolute; inset: 0; font-family: var(--font); }
 .edmap .zoom button, .edmap .view { font: inherit; background: rgba(255,255,255,0.94); color: #1b2127; border: 1px solid #cfd5da; border-radius: 6px; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .edmap .view:hover, .edmap .zoom button:hover { background: #fff; border-color: #0073C2; }
 .edmap .zoom button { width: 32px; height: 32px; font-size: 18px; line-height: 1; }
-.edmap .views { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.edmap .views { position: absolute; z-index: 1000; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 .edmap .view { padding: 6px 10px; font-size: 12px; }
-.edmap .legend { position: absolute; left: 10px; bottom: 26px; color: #1b2127; font-size: 11px; background: rgba(255,255,255,0.94); border: 1px solid #cfd5da; border-radius: 6px; padding: 7px 9px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+.edmap .legend { position: absolute; z-index: 1000; left: 10px; bottom: 26px; color: #1b2127; font-size: 11px; background: rgba(255,255,255,0.94); border: 1px solid #cfd5da; border-radius: 6px; padding: 7px 9px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .edmap .legend .bar { height: 8px; width: 150px; border-radius: 4px; margin: 4px 0 2px; }
 .edmap .legend .ends { display: flex; justify-content: space-between; }
 .edmap .legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
-.edmap .tip { position: absolute; pointer-events: none; background: rgba(255,255,255,0.97); color: #1b2127; border: 1px solid #cfd5da; box-shadow: 0 2px 6px rgba(0,0,0,.2); border-radius: 6px; padding: 5px 8px; font-size: 12px; white-space: nowrap; display: none; font-variant-numeric: tabular-nums; }
+.edmap .tip { display: none; position: absolute; pointer-events: none; background: rgba(255,255,255,0.97); color: #1b2127; border: 1px solid #cfd5da; box-shadow: 0 2px 6px rgba(0,0,0,.2); border-radius: 6px; padding: 5px 8px; font-size: 12px; white-space: nowrap; display: none; font-variant-numeric: tabular-nums; }
 .edmap .side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .edmap .side h2 { font-size: 15px; margin: 0; font-weight: 600; }
 .edmap .detail { border-bottom: 1px solid var(--line); padding-bottom: 12px; min-height: 96px; }
@@ -65,9 +63,19 @@
 .edmap.fill .stage { height: calc(100vh - 150px); min-height: 420px; }
 .edmap.fill ol.rank { max-height: calc(100vh - 420px); }
 
-.edmap .attr { position: absolute; right: 0; bottom: 0; font-size: 10px; line-height: 1.4; padding: 1px 6px; background: rgba(255,255,255,0.8); color: #333; border-radius: 4px 0 0 0; }
-.edmap .attr a { color: #0073C2; text-decoration: none; }
+.edmap .leaflet-control-zoom a { background: rgba(255,255,255,.95); color: #1b2127; border-color: #cfd5da; }
+.edmap .leaflet-control-zoom a:hover { background: #fff; color: #0073C2; }
+.edmap .leaflet-control-attribution { font-size: 10px; background: rgba(255,255,255,.8); color: #333; }
+.edmap .leaflet-control-attribution a { color: #0073C2; }
+.edmap .edmap-label, .edmap .edmap-tip { background: rgba(255,255,255,.95); color: #1b2127; border: 1px solid #cfd5da; font: 12px/1.3 var(--font); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.edmap .edmap-label { background: transparent; border: 0; box-shadow: none; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; font-weight: 500; color: #333; padding: 0; }
+.edmap .edmap-label::before { display: none; }
+.edmap.bm-dark .leaflet-control-zoom a { background: rgba(20,23,28,.92); color: #e1e6ea; border-color: #38414a; }
+.edmap.bm-dark .leaflet-control-attribution { background: rgba(20,23,28,.8); color: #aab3bb; }
+.edmap.bm-dark .leaflet-control-attribution a { color: #8fbfe8; }
+.edmap.bm-dark .edmap-label { color: #d8dee3; text-shadow: 0 0 3px #14171c, 0 0 3px #14171c, 0 0 3px #14171c; }
 .edmap.bm-dark .zoom button, .edmap.bm-dark .view, .edmap.bm-dark .legend { background: rgba(20,23,28,0.88); color: #e1e6ea; border-color: #38414a; box-shadow: none; }
-.edmap.bm-dark .tip { background: rgba(10,12,15,0.94); color: #e8ecef; border-color: #38414a; }
-.edmap.bm-dark .attr { background: rgba(20,23,28,0.8); color: #aab3bb; }
-.edmap.bm-dark .attr a { color: #8fbfe8; }
+.edmap.bm-dark .edmap-tip { background: rgba(10,12,15,.95); color: #e8ecef; border-color: #38414a; }
+/* page chrome in dark mode (follows the reader's system or the site's dark switch) */
+.edmap.ui-dark { --on-fg: #101316; --bg: transparent; --fg: #e8ecef; --muted: #98a4ae; --line: #2a3138; --panel: #181d22; --accent: #ef6a4f; --cool: #6aa8e8; color-scheme: dark; }
+body.ui-dark { background: #101316; }

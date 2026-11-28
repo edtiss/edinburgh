@@ -28,6 +28,13 @@ fmt <- function(x) format(round(x), big.mark = ",")
 project_tabs("hangars", "analysis")
 ```
 
+::: {.map-cta}
+[![](thumbnail.png){fig-alt="Preview of the hangars map"}](map.html)
+
+**See it on the map.** Every hangar and every request for a new one, by year, with the change between years.<br/>
+[Open the interactive map &rarr;](map.html){.btn}
+:::
+
 ::: findings
 <div class="red"><b>`r fmt(tot(hang$waiting_list_26))`</b><span>people on a hangar waiting list in 2026, up from `r fmt(tot(hang$waiting_list_24))` in 2024</span></div>
 <div><b>`r fmt(tot(hang$spaces_filled_26))`</b><span>spaces filled, up from `r fmt(tot(hang$spaces_filled_24))`</span></div>
@@ -35,14 +42,6 @@ project_tabs("hangars", "analysis")
 :::
 
 A cycle hangar is a locked, on-street shed for people with nowhere to keep a bike at home. The council lists `r nrow(hang)` hangar locations, and most of them have a queue. This page maps where the queues are and where people are asking for new hangars, using figures released by the City of Edinburgh Council under Freedom of Information for September 2024, September 2025 and 2026.
-
-## The map
-
-::: {.map-card}
-[![](thumbnail.png){fig-alt="Map of Edinburgh's cycle hangars: red circles for demand, navy for spaces filled, yellow for requests for a new hangar."}](map.html)
-
-**[Explore the interactive map &rarr;](map.html)** Every hangar and every request for a new one, by year, with the change between years.
-:::
 
 ## Supply and demand over time
 

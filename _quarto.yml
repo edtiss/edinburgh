@@ -19,8 +19,13 @@ website:
   page-navigation: true
   navbar:
     left:
-      - href: index.qmd
-        text: Projects
+      # one menu per project, by name; add a block here when a project goes live
+      - text: "Cycle hangars"
+        menu:
+          - text: "Analysis"
+            href: projects/hangars/index.qmd
+          - text: "Interactive map"
+            href: projects/hangars/map.qmd
       - href: about.qmd
         text: About
     right:
@@ -33,7 +38,10 @@ website:
 
 format:
   html:
-    theme: [cosmo, assets/edtiss.scss]
+    theme:
+      light: [cosmo, assets/edtiss.scss]
+      dark: [darkly, assets/edtiss-dark.scss]
+    respect-user-color-scheme: true
     toc: true
     toc-location: right
     smooth-scroll: true
