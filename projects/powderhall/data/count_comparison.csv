@@ -2,6 +2,7 @@
 "cycle_factor","Leith Walk (A900), A1/A8 junction to A901",2024,1336,NA,"DfT road traffic statistics, count point 95012 (counted, not estimated)",985.72,1.35535446171327
 "cycle_factor","Lothian Road (A700), A700 to A8",2022,911,NA,"DfT road traffic statistics, count point 40877 (counted)",590.9,1.54171602640041
 "cycle_check","Dalry Road (A70), A71 to A8",2022,799,NA,"DfT road traffic statistics, count point 50749 (counted)",140.14,5.70144141572713
+"walk_ratio","Sandport Place bridge arm (Site C)",2024,549,2831,"Leith Connections post 12-month data report, table 8",NA,5.15664845173042
 "walk_ratio","Water of Leith path at Sandport Place (Site B)",2024,304,1039,"Leith Connections post 12-month data report (City of Edinburgh Council / AECOM, Nov 2024), table 7",NA,3.41776315789474
 "walk_ratio","Water of Leith path at Coburg Street (Site A)",2024,197,229,"Leith Connections post 12-month data report, table 6",NA,1.16243654822335
 "walk_ratio","Leith Links path, east (Site H)",2024,353,923,"Leith Connections post 12-month data report, table 13",NA,2.61473087818697
