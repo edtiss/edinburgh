@@ -1,6 +1,6 @@
 ---
 title: "Powderhall path: interactive map"
-description: "The proposed Powderhall path, its entrances, the routes to it, and a rough estimate of how many people would use it."
+description: "Commute routes that would use the proposed Powderhall path, on foot and by bike."
 page-layout: full
 toc: false
 body-classes: map-page
@@ -14,7 +14,7 @@ source("R/site.R")
 ```
 
 
-The red line is the proposed path and the red dots are its entrances. The lines show **commuters only**, walking and cycling, drawn wider where more would use them each day. The total in the panel adds an uplift for casual use, based on counts. Read the [analysis](index.html) for how it works.
+The lines are commute routes that would use the new path, drawn wider where more trips would go. Switch between the total potential, today's walking commuters and today's cycling commuters. The dots are the path's entrances. Read the [analysis](index.html) for how it works.
 
 ```{r map-embed}
 #| echo: false

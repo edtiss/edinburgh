@@ -1,6 +1,6 @@
 ---
 title: "How many people would use the Powderhall path?"
-subtitle: "About 70,400 people live within a five-minute cycle of it. It could carry roughly 8,300 trips a day on foot and by bike."
+subtitle: "About 70,400 people live within a five-minute cycle of it. It could carry roughly 3,800 trips a day on foot and by bike."
 date: 2026-11-28
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
@@ -22,6 +22,9 @@ busy <- read_csv(file.path(dir, "path_busiest_stretch.csv"), show_col_types = FA
 near <- read_csv(file.path(dir, "entry_catchments.csv"), show_col_types = FALSE) |> filter(grepl("^Any", entry))
 commuters <- sm$existing_using_path[1]
 shore <- cc[grepl("Sandport", cc$site), ]
+catch <- read_csv(file.path(dir, "catchment_comparison.csv"), show_col_types = FALSE)
+sec  <- read_csv(file.path(dir, "path_sections.csv"), show_col_types = FALSE)
+catch_water <- max(catch$people_5min_walk[!grepl("Powderhall", catch[[1]], ignore.case = TRUE)])
 fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
 # What the estimate covers. When the model changes, update this page's title and subtitle
 # above, this text, and the matching lines at the top of maps/powderhall.html.
@@ -31,7 +34,7 @@ fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", 
 ::: {.map-cta}
 [![](thumbnail.png){fig-alt="Map of the Powderhall path and the routes to it"}](map.html)
 
-**See it on the map.** The path, its entrances and the routes commuters would take to reach it.<br/>
+**See it on the map.** The commute routes that would use the path, on foot and by bike, and its entrances.<br/>
 [Open the interactive map &rarr;](map.html){.btn}
 :::
 
@@ -47,9 +50,28 @@ The Powderhall line is a disused railway running from Restalrig Road South, behi
 
 It starts with **commuters**, the one group the census lets me map. About `r fmt(commuters, 10)` people who already cycle to work would find the path their safest route, and about `r fmt(now$walk_commute_trips_per_weekday / 2, 10)` who walk to work would find it their shortest. Going there and back, that is `r fmt(now$cycle_commute_trips_per_weekday)` trips a weekday by bike and `r fmt(now$walk_commute_trips_per_weekday)` on foot.
 
-Commuters are only part of the story. Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by `r now$cycle_factor`, based on bike counts around Leith Walk. Everyone on foot, walking commuters included, is estimated from the Water of Leith path by the bridge at the Shore (Sandport Place), in an area about as densely built as Powderhall. On one weekday in October 2024 the council counted `r fmt(shore$pedestrians, 1)` people on foot and `r fmt(shore$cyclists, 1)` on bikes there: `r round(shore$ratio, 1)` on foot for every cyclist.
+Commuters are only part of the story. Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by `r now$cycle_factor`, based on bike counts around Leith Walk. People out walking or running are estimated from a count on the Water of Leith path by the bridge at the Shore (Sandport Place): `r fmt(shore$pedestrians, 1)` people on foot over 12 hours on one weekday in October 2024. That is adjusted for how many people live within a five-minute walk: about `r fmt(near$people_5min_walk)` along Powderhall against `r fmt(catch_water)` along the same length of the Water of Leith.
 
-Of those trips, about `r fmt(now$on_foot_per_day)` would be on foot and `r fmt(now$cyclists_per_day)` by bike. If drivers with a short commute switched to walking or cycling, it would be about `r fmt(sw$all_path_users_per_day)`.
+That gives about `r fmt(now$cyclists_per_day)` trips a day by bike and `r fmt(now$on_foot_per_day)` on foot. If half the drivers with a short commute switched to walking or cycling, it would be about `r fmt(sw$all_path_users_per_day)` in all.
+
+## The busiest stretch
+
+Between Leith Walk and Easter Road is where most commuters would be. The chart counts today's walking and cycling commuters, plus half the drivers who could walk or cycle.
+
+```{r sections}
+#| renderings: [light, dark]
+#| fig-height: 5.2
+short <- function(x) x |> sub(" \\(.*\\)", "", x = _) |> sub("Chancelot Path / Warriston Path", "Warriston", x = _)
+s <- sec |> mutate(section = paste(short(from), "to", short(to)), section = factor(section, rev(section)))
+p <- ggplot(s, aes(total_potential, section)) +
+  geom_col(fill = jco_names[["red"]], width = 0.7) +
+  geom_text(aes(label = fmt(total_potential, 10)), hjust = -0.15, size = label_size(), family = ed_font) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.45))) +
+  labs(title = "Edinburgh's Powderhall path:\ncommuters by section", subtitle = "Potential commute trips a weekday", caption = edtiss_caption("2022 census, OpenStreetMap")) +
+  theme_edtiss() + theme(axis.title = element_blank(), axis.line = element_blank(), axis.ticks = element_blank(), axis.text.x = element_blank(),
+                         axis.text.y = element_text(size = ed_size$caption))
+edtiss_plot(p)
+```
 
 ## Hardly out of the way
 
@@ -59,11 +81,11 @@ Cycle commuters would come from all over the east and north of the city, led by 
 
 ## How much to trust it
 
-Treat these figures as showing the rough size of the thing, and the upper end of it. They are trips anywhere along the 3.6 km path, so no single spot would see all of them. Even the busiest stretch, at about `r fmt(busy$cyclists + busy$on_foot)` a day, is around `r round((busy$cyclists + busy$on_foot) / (shore$pedestrians + shore$cyclists))` times the `r fmt(shore$pedestrians + shore$cyclists, 1)` people counted over 12 hours at the bridge at the Shore. That looks high, probably because the model sends every rider down their single best route and strongly favours the path. The walking figure also rests on that one day's count, and other Edinburgh paths have fewer walkers for each cyclist.
+Treat these figures as showing the rough size of the thing. They are trips anywhere along the 3.6 km path, so no single spot would see all of them. The busiest stretch, at about `r fmt(busy$cyclists + busy$on_foot)` a day, is about twice the `r fmt(shore$pedestrians + shore$cyclists, 1)` people counted over 12 hours at the bridge at the Shore, mostly because the model sends every cyclist down their single best route and favours the path. The walking figure rests on one day's count: scaling by walkers per cyclist instead would put about `r fmt(now$on_foot_ratio_method)` people on foot.
 
 ## How it's worked out
 
-I took the 2022 census journeys to work between small areas, updated to 2024 for the return to the office. Each area's commuters start and end at 10 random street points inside it. Every journey is routed by bike with and without the path, choosing the safest route, so busy roads count against a route and the path counts in its favour. Walks to work are routed the shortest way. A journey uses the path when the path is on its route. Distances are straight lines: walks up to 4 km are counted, and cycle commutes up to 15 km. The drivers who might switch are those up to 5.2 km, walking if under 2 km.
+I took the 2022 census journeys to work between small areas, updated to 2024 for the return to the office. Each area's commuters start and end at 10 random street points inside it. Every journey is routed by bike with and without the path, choosing the safest route, so busy roads count against a route and the path counts in its favour. Walks to work are routed the shortest way. A journey uses the path when the path is on its route. Distances are straight lines: walks up to 4 km are counted, and cycle commutes up to 15 km. Half of the drivers who could switch are assumed to: those up to 2 km on foot, 2 to 5.2 km by bike.
 
 The path is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, with about 150 metres of new path to the Chancelot and Warriston paths. It can be joined at either end and at entrances along the way, including Leith Walk, Easter Road and Broughton Road. Hills, junction delays and the quality of the entrances are not modelled, and short cycle journeys inside one area are not counted.
 

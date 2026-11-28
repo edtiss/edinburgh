@@ -1,127 +1,94 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Powderhall path: who would use it</title>
+<title>Powderhall path: commute routes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <style>
-  :root{--ink:#1b2127;--muted:#5d6a75;--panel:rgba(255,255,255,.95);--line:#ccc;--btn:#fff;--on:#003C67;--onink:#fff;--page:#fff}
-  body.ui-dark{--ink:#e8ecef;--muted:#a9b3bc;--panel:rgba(20,23,28,.93);--line:#38414a;--btn:#22272d;--on:#7AA6DC;--onink:#0b1720;--page:#101316}
+  :root{--ink:#1b2127;--muted:#5d6a75;--panel:rgba(255,255,255,.95);--page:#fff}
+  body.ui-dark{--ink:#e8ecef;--muted:#a9b3bc;--panel:rgba(20,23,28,.93);--page:#101316}
   html,body{height:100%;margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--page)}
   body.embed{background:transparent}
   #wrap{position:relative;height:100%;min-height:480px}
-  #map{position:absolute;inset:0;background:#f2f1ee}
-  .panel{position:absolute;z-index:500;top:10px;left:10px;max-width:290px;background:var(--panel);color:var(--ink);
+  #map{position:absolute;inset:0;background:#e8e8e6}
+  .panel{position:absolute;z-index:500;top:10px;left:10px;width:280px;background:var(--panel);color:var(--ink);
     border-radius:8px;padding:10px 12px;box-shadow:0 1px 6px rgba(0,0,0,.25);font-size:13px;line-height:1.35}
-  .panel h1{font-size:14px;margin:0 0 6px;font-weight:600}
-  .panel .big{font-size:26px;font-weight:600;line-height:1}
-  .tog{display:flex;gap:4px;margin:6px 0}
-  .tog button{flex:1;font:inherit;font-size:12px;padding:6px 6px;border:1px solid var(--line);background:var(--btn);color:var(--ink);border-radius:6px;cursor:pointer}
-  .tog button.on{background:var(--on);color:var(--onink);border-color:var(--on)}
-  .key{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:12px}
-  .key i{display:inline-block;width:22px;height:0;border-top:4px solid}
-  .key b.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px;border:2px solid #fff}
-  .scope{margin-top:6px;padding:5px 7px;border-left:3px solid var(--on);font-size:12px}
-  .note{margin-top:6px;font-size:11px;color:var(--muted)}
+  .panel h1{font-size:14px;margin:0 0 8px;font-weight:600}
+  .modes{display:flex;flex-direction:column;gap:6px}
+  .modes label{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .sw{width:20px;height:5px;border-radius:3px;flex:none}
+  .note{margin:8px 0 0;font-size:11px;color:var(--muted)}
   .leaflet-tooltip{font-family:Inter,system-ui,sans-serif}
-  body.ui-dark .leaflet-tooltip,body.ui-dark .leaflet-popup-content-wrapper,body.ui-dark .leaflet-popup-tip{background:#14171c;color:#e8ecef;border-color:#38414a}
+  body.ui-dark .leaflet-tooltip{background:#14171c;color:#e8ecef;border-color:#38414a}
   body.ui-dark .leaflet-control-zoom a{background:rgba(20,23,28,.92);color:#e1e6ea;border-color:#38414a}
   body.ui-dark .leaflet-control-attribution{background:rgba(20,23,28,.8);color:#aab3bb}
   body.ui-dark .leaflet-control-attribution a{color:#8fbfe8}
-  /* phones: a slim box (the page text above the map explains the colours) */
-  @media (max-width:560px){.panel{max-width:none;right:10px;padding:8px 10px;font-size:12px}.panel h1{font-size:13px;margin-bottom:2px}
-    .panel .big{font-size:20px}.panel .note,.panel .key{display:none}.tog{margin:4px 0}.scope{margin-top:4px;padding:3px 6px;font-size:11px}}
+  @media (max-width:560px){.panel{width:auto;right:10px;font-size:12px;padding:8px 10px}.panel h1{font-size:13px;margin-bottom:4px}.modes{gap:3px}.note{display:none}}
 </style></head><body>
-<div id="wrap"><div id="map"></div>
-<div class="panel"><h1 id="title"></h1>
-  <div class="big" id="big">&nbsp;</div><div id="bigl"></div>
-  <div class="key"><i id="k-path"></i><span>The proposed Powderhall path (width = commuters only)</span></div>
-  <div class="key"><b class="dot" id="k-ramp"></b>Entrances to the path</div>
-  <div class="key"><i id="k-flow"></i><span id="k-flow-t"></span></div>
-  <div class="scope" id="scope"></div>
-  <div class="note" id="note"></div></div>
-</div>
+<div id="wrap"><div id="map" role="region" aria-label="Map of commute routes using the Powderhall path"></div>
+<div class="panel"><h1>Powderhall path: commute routes</h1>
+  <div class="modes" id="modes">
+    <label><input type="radio" name="mode" value="all" checked><span class="sw" data-sw="all"></span>Total potential, walking and cycling</label>
+    <label><input type="radio" name="mode" value="walk"><span class="sw" data-sw="walk"></span>People who walk to work today</label>
+    <label><input type="radio" name="mode" value="bike"><span class="sw" data-sw="bike"></span>People who cycle to work today</label>
+  </div>
+  <p class="note">Commuters only (2022 census). Width shows commute trips a weekday, both ways. Total potential adds half of the drivers who could walk (up to 2 km) or cycle (2 to 5.2 km).</p>
+</div></div>
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/edmap/edmap.js"></script>
 <script>
-// What the model covers. Change these lines when the model changes
-// (and see the matching lines at the top of projects/powderhall/index.qmd).
-var WHO = 'commuters';             // what the line widths and entrance numbers count: cycling and walking
-var TITLE = 'Powderhall path: who would use it';
-var SCOPE = '<b>The lines show commuters only</b>, walking and cycling (2022 census). The total above applies an uplift for casual use, based on counts, so treat it as rough.';
-
 if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');
-document.getElementById('title').textContent = TITLE;
-document.getElementById('scope').innerHTML = SCOPE;
-// JCO colours: red path, navy routes (light blue on the dark map)
-var COL = {light: {path: '#CD534C', flow: '#003C67', flowOp: 0.6}, dark: {path: '#CD534C', flow: '#7AA6DC', flowOp: 0.6}};
-var map = L.map('map', {zoomControl: false, preferCanvas: true}).setView([55.9635, -3.172], 14);
+var SHARE = 0.5;   // share of the drivers who could walk or cycle who switch
+// JCO colours: total red, walking blue (light blue on the dark map), cycling yellow
+var VIEWS = {
+  all:  {light: '#CD534C', dark: '#CD534C', what: 'potential walking and cycling commute trips', v: function (p) { return p.bike + p.walk + SHARE * (p.car_pool + p.car_walk); }},
+  walk: {light: '#0073C2', dark: '#7AA6DC', what: 'walking commute trips today', v: function (p) { return p.walk; }},
+  bike: {light: '#EFC000', dark: '#EFC000', what: 'cycling commute trips today', v: function (p) { return p.bike; }}
+};
+var map = L.map('map', {zoomControl: false, preferCanvas: true, zoomSnap: 0.25}).setView([55.963, -3.172], 14);
 L.control.zoom({position: 'bottomright'}).addTo(map);
 map.attributionControl.setPrefix(false);
-map.attributionControl.addAttribution('Flows: model by @edtiss from the 2022 census');
+map.attributionControl.addAttribution('Routes: model by @edtiss from the 2022 census');
 var base = EdMap.plainBase(map, document.getElementById('map'));
 var dark = (EdMap.urlTheme() || (EdMap.systemDark() ? 'dark' : 'light')) === 'dark';
 var fmt = function (n) { return Math.round(n).toLocaleString('en-GB'); };
-var D, flowLayer, pathLayer, pathFlows, rampLayer;
-function C() { return dark ? COL.dark : COL.light; }
-function width(v) { return v <= 0 ? 0 : Math.max(1.2, Math.min(14, 1.2 + Math.sqrt(v) * 0.55)); }
-// the red path: same width scale as the blue routes, with room to grow (it carries the most)
-function pathWidth(v) { return Math.max(3, Math.min(20, 1.2 + Math.sqrt(v) * 0.55)); }
-// commuters on a link: cycling and walking
-function flowOf(p) { return p.bike + (p.walk || 0); }
-function split(p) { return fmt(p.bike) + ' cycling, ' + fmt(p.walk || 0) + ' walking'; }
+var mode = 'all', D, lines, entries;
+function colour(m) { return VIEWS[m][dark ? 'dark' : 'light']; }
 function draw() {
   if (!D) return;
-  if (flowLayer) map.removeLayer(flowLayer);
-  flowLayer = L.geoJSON(D.flows, {
-    filter: function (f) { var v = flowOf(f.properties); return f.properties.type !== 'path' && f.properties.type !== 'ramp' && v >= 5; },
-    style: function (f) { var v = flowOf(f.properties); return {color: C().flow, weight: width(v), opacity: C().flowOp, lineCap: 'butt', lineJoin: 'round'}; },
-    onEachFeature: function (f, l) { var v = flowOf(f.properties);
-      l.bindTooltip((f.properties.name || 'Road or path') + ': ' + split(f.properties) + ' commuters a day'); }
+  if (lines) map.removeLayer(lines);
+  var view = VIEWS[mode];
+  // the file holds people one way a day on each link: trips both ways are twice that
+  var trips = function (f) { return 2 * view.v(f.properties); };
+  var links = D.flows.features.filter(function (f) { return trips(f) >= 1; });
+  var max = links.reduce(function (m, f) { return Math.max(m, trips(f)); }, 1);
+  lines = L.geoJSON(links, {
+    style: function (f) { return {color: colour(mode), weight: 0.7 + 12 * Math.sqrt(trips(f) / max), opacity: 0.85, lineCap: 'round', lineJoin: 'round'}; },
+    onEachFeature: function (f, l) {
+      l.bindTooltip((f.properties.type === 'path' ? 'Powderhall path' : (f.properties.name || 'Road or path')) + '<br>' + fmt(trips(f)) + ' ' + view.what + ' a weekday', {sticky: true});
+    }
   }).addTo(map);
-  flowLayer.bringToBack();
-  if (pathFlows) map.removeLayer(pathFlows);
-  pathFlows = L.geoJSON(D.flows, {
-    filter: function (f) { return f.properties.type === 'path'; },
-    style: function (f) { var v = flowOf(f.properties); return {color: C().path, weight: pathWidth(v), opacity: 1, lineCap: 'round', lineJoin: 'round'}; },
-    onEachFeature: function (f, l) { var v = flowOf(f.properties);
-      l.bindTooltip('Powderhall path, this section: ' + split(f.properties) + ' commuters a day', {sticky: true}); }
-  }).addTo(map);
-  if (rampLayer) rampLayer.eachLayer(function (m) { m.bringToFront(); });
-  var a = D.users.filter(function (x) { return x.scenario === 'today'; })[0];
-  var round = function (v) { return fmt(Math.round(v / 100) * 100); };
-  document.getElementById('big').textContent = '~' + round(a.all_path_users_per_day);
-  document.getElementById('bigl').textContent = 'trips a day, commuters plus casual use: about ' + round(a.on_foot_per_day) + ' on foot and ' + round(a.cyclists_per_day) + ' by bike';
-  document.getElementById('note').textContent = 'Tap a line for its commuters.';
+  if (entries) entries.eachLayer(function (m) { m.bringToFront(); });
 }
 function paint() {          // colours for light or dark
   base.show(dark ? 'dark' : 'light');
   document.body.classList.toggle('ui-dark', dark);
-  document.getElementById('k-path').style.borderColor = C().path;
-  document.getElementById('k-ramp').style.background = C().path;
-  document.getElementById('k-flow').style.borderColor = C().flow;
-  document.getElementById('k-flow-t').textContent = 'Commuter routes to reach it';
-  // the path is one line: the old railway and the short new link at its western end are drawn the same
-  if (pathLayer) pathLayer.setStyle({color: C().path});
-  if (rampLayer) rampLayer.eachLayer(function (m) { m.setStyle({fillColor: C().path, color: '#fff'}); });
+  document.querySelectorAll('[data-sw]').forEach(function (s) { s.style.background = colour(s.dataset.sw); });
+  if (entries) entries.eachLayer(function (m) { m.setStyle({color: dark ? '#14171c' : '#fff', fillColor: dark ? '#e8ecef' : '#1b2127'}); });
   draw();
 }
 fetch('powderhall.json').then(function (r) { return r.json(); }).then(function (d) {
   D = d;
-  pathLayer = L.geoJSON(d.corridor, {style: function () { return {color: C().path, weight: 3, opacity: 1, lineCap: 'round', lineJoin: 'round'}; }})
-    .bindTooltip('The proposed Powderhall path', {sticky: true}).addTo(map);
-  var flowsOnPath = {}; d.flows.features.forEach(function (f) { if (f.properties.type === 'ramp') flowsOnPath[f.properties.name] = f.properties; });
-  rampLayer = L.layerGroup().addTo(map);
+  entries = L.featureGroup().addTo(map);
   d.ramps.forEach(function (r) {
-    var p = flowsOnPath[r.name], txt = '<b>Entrance: ' + r.name + '</b>' + (p ? '<br>' + split(p) + ' commuters a day' : '');
-    L.circleMarker([r.lat, r.lon], {radius: 7, color: '#fff', weight: 2, fillColor: C().path, fillOpacity: 1}).bindPopup(txt).addTo(rampLayer);
+    L.circleMarker([r.lat, r.lon], {radius: 5, weight: 2, fillOpacity: 1}).bindTooltip('Entrance: ' + r.name).addTo(entries);
   });
-  var narrow = window.innerWidth < 560;
-  var panelH = document.querySelector('.panel').offsetHeight;
+  var narrow = window.innerWidth < 560, panelH = document.querySelector('.panel').offsetHeight;
   map.fitBounds(L.geoJSON(d.corridor).getBounds(), narrow ? {paddingTopLeft: [10, panelH + 20], paddingBottomRight: [10, 10]} : {paddingTopLeft: [300, 20], paddingBottomRight: [20, 20]});
-  draw();
-});
+  paint();
+}).catch(function () { document.querySelector('.note').textContent = 'The route data did not load. Reload the page to try again.'; });
 paint();
+document.getElementById('modes').addEventListener('change', function (e) { mode = e.target.value; draw(); });
 // follow the site's light/dark switch when embedded, or the reader's system setting
 window.addEventListener('message', function (e) { if (e.data && e.data.edmapTheme && !EdMap.urlTheme()) { dark = e.data.edmapTheme === 'dark'; paint(); } });
 if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {

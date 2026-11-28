@@ -48,8 +48,9 @@ write.csv(origins, file.path(out, "origins.csv"), row.names = FALSE)
 
 # 4. Map layers: path, ramps and the flow on approach roads (small links dropped)
 fl <- st_read(file.path(src, "path_flows.geojson"), quiet = TRUE)
-fl <- fl[fl$type != "road" | fl$bike >= 10 | fl$car_pool >= 20 | fl$walk >= 10 | fl$car_walk >= 10, ]
-fl$bike <- round(fl$bike); fl$car_pool <- round(fl$car_pool); fl$walk <- round(fl$walk); fl$car_walk <- round(fl$car_walk)
+# keep every link a map view would show: walking routes carry few people each, so their threshold is low
+fl <- fl[fl$type != "road" | fl$bike >= 3 | fl$walk >= 1 | fl$bike + fl$walk + 0.5 * (fl$car_pool + fl$car_walk) >= 5, ]
+for (v in c("bike", "car_pool", "walk", "car_walk")) fl[[v]] <- round(fl[[v]], 1)
 unlink(file.path(out, "flows.geojson"))
 st_write(fl, file.path(out, "flows.geojson"), quiet = TRUE, layer_options = "COORDINATE_PRECISION=5")
 file.copy(file.path(src, "corridor_clean.geojson"), file.path(out, "corridor.geojson"), overwrite = TRUE)
@@ -59,7 +60,7 @@ write.csv(rp, file.path(out, "ramps.csv"), row.names = FALSE)
 # 4b. Everyone else (model step 04): all cycling and people on foot, from hand counts, today and
 #     if drivers switched; the busiest stretch;
 #     the counts behind them, and how many people live near each entry (model step 05)
-for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv", "path_busiest_stretch.csv"))
+for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv", "path_busiest_stretch.csv", "path_sections.csv", "catchment_comparison.csv"))
   if (file.exists(file.path(src, f))) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)
 
 # 5. Thumbnail for the home page and the map call-out
