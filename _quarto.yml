@@ -35,7 +35,7 @@ website:
             href: projects/powderhall/index.qmd
           - text: "Interactive map"
             href: projects/powderhall/map.qmd
-      - text: "Junction costs"
+      - text: "Cost of collisions"
         menu:
           - text: "Analysis"
             href: projects/junction-costs/index.qmd

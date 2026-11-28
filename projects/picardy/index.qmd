@@ -62,8 +62,7 @@ ojs_define(picardy_days = transmute(yd, year = as.character(year), d2000 = forma
 ```
 
 ::: {.ojs-chart}
-<div class="ojs-title">Cyclists per day, Omni Centre cycle lane</div>
-<div class="ojs-sub">Daily counts, with a smoothed line for each year</div>
+<div class="chart-head"><b>Cyclists per day, Omni Centre cycle lane</b><span>Daily counts, with a smoothed line for each year</span></div>
 
 ```{ojs}
 //| label: years
@@ -100,6 +99,8 @@ picardyChart = {
 
 Counter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the `mice` package, from day of year, day of week and year), so these totals are estimates.
 
+<div class="chart-head"><b>Cycling on the lane doubled between 2022 and 2024</b><span>Estimated cyclists a year, missing days imputed</span></div>
+
 ```{r annual}
 #| fig-height: 4.4
 #| renderings: [light, dark]
@@ -115,9 +116,7 @@ p <- ggplot(annual, aes(factor(y), total)) +
   geom_col(fill = jco_names[["blue"]], width = 0.7) +
   geom_text(aes(label = fmt(total)), vjust = -0.5, size = label_size(), family = ed_font) +
   scale_y_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.12))) +
-  labs(title = "Cycling on the lane doubled\nbetween 2022 and 2024",
-       subtitle = "Estimated cyclists a year, missing days imputed",
-       caption = edtiss_caption("Cycling Scotland")) +
+  labs(caption = edtiss_caption("Cycling Scotland")) +
   theme_edtiss() + theme(axis.line.y = element_blank(), axis.ticks.y = element_blank(), axis.text.y = element_blank())
 edtiss_plot(p)
 ```

@@ -19,11 +19,6 @@ req  <- read_csv(file.path(dir, "requests.csv"), show_col_types = FALSE)
 wards <- st_read(file.path(dir, "wards.geojson"), quiet = TRUE)
 ```
 
-```{r tabs}
-#| echo: false
-#| output: asis
-project_tabs("hangars", "map")
-```
 
 The first view shows **total demand** at each hangar: everyone who has a space plus everyone on the waiting list. The red circle is total demand and the blue circle inside it is spaces filled, so the more red you can see, the further demand outstrips supply. *Requests for new hangars* shows where people are asking for a hangar that doesn't exist yet. Tap a circle for its numbers, or read the [analysis](index.html).
 

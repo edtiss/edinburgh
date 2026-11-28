@@ -16,21 +16,23 @@ evidence_cards <- function() {
   ph   <- csv("powderhall", "data", "path_users_all_purposes.csv"); ph <- ph[ph$scenario == "today", ]
   ped  <- csv("junction-costs", "data", "pedestrians_by_location.csv")
   pave <- ped[grepl("pavement", ped$place), ]
+  tot  <- csv("junction-costs", "data", "totals_all_collisions.csv")
+  near <- csv("powderhall", "data", "entry_catchments.csv"); near <- near[grepl("^Any", near$entry), ]
   demand <- sum(hang$total_demand_26, na.rm = TRUE); filled <- sum(hang$spaces_filled_26, na.rm = TRUE)
 
-  # junction costs and commuting headline figures are fixed in their analysis repos
+  # the commuting headline figures are fixed in the analysis repo
   card <- function(topic, figure, claim, note, slug, map = TRUE)
     list(topic = topic, figure = figure, claim = claim, note = note, slug = slug, map = map)
   cards <- list(
     card("Safer streets", "58 v 4",
          sprintf("On Edinburgh's pavements, drivers hit %s pedestrians and cyclists hit %s.", pave$drivers, pave$cyclists),
          "Police-reported injuries, 2021 to 2025", "junction-costs"),
-    card("Safer streets", "£198m",
-         "Collisions at Edinburgh's junctions cost £198 million in five years.",
-         "DfT collision values, 2021 to 2025", "junction-costs"),
-    card("Walking and cycling", n(ph$all_path_users_per_day, 100),
-         sprintf("The Powderhall path could carry about %s trips a day on foot and by bike.", n(ph$all_path_users_per_day, 100)),
-         "A rough, upper-end model estimate", "powderhall"),
+    card("Safer streets", paste0("\u00a3", n(tot$cost_raw_gbp / 1e6), "m"),
+         sprintf("Road collisions in Edinburgh cost \u00a3%s million in five years.", n(tot$cost_raw_gbp / 1e6)),
+         "All police-reported collisions, DfT values, 2021 to 2025", "junction-costs"),
+    card("Walking and cycling", n(near$people_5min_cycle, 100),
+         sprintf("About %s people live within a five-minute cycle of the proposed Powderhall path.", n(near$people_5min_cycle, 100)),
+         "2022 census", "powderhall"),
     card("Walking and cycling", paste0(formatC(mean_of(yr) / mean_of("2022"), format = "f", digits = 1), "x"),
          sprintf("Cycling on the Leith Walk lane is %s times its 2022 level: %s a day in %s.",
                  formatC(mean_of(yr) / mean_of("2022"), format = "f", digits = 1), n(mean_of(yr), 10), yr),
@@ -62,18 +64,9 @@ evidence_cards <- function() {
       if (x$map) paste0('<a href="projects/', x$slug, '/map.html">Map</a>') else "",
       '<a href="', repo, x$slug, '">Data</a></div></article>')
   }
-  topics <- unique(vapply(cards, `[[`, "", "topic"))
-  cat('```{=html}\n<div class="finder" role="group" aria-label="Choose a topic">',
-      paste0('<button type="button" data-pick="', c("All", topics), '" aria-pressed="', c("true", rep("false", length(topics))), '">', c("All", topics), "</button>", collapse = ""),
-      '</div>\n<div class="evidence-grid">', paste(vapply(cards, one, ""), collapse = "\n"), '</div>\n',
+  cat('```{=html}\n<div class="evidence-grid">', paste(vapply(cards, one, ""), collapse = "\n"), '</div>\n',
       '<script>
 (function () {
-  var picks = document.querySelectorAll(".finder button"), cards = document.querySelectorAll(".evidence");
-  picks.forEach(function (b) { b.addEventListener("click", function () {
-    var t = b.dataset.pick;
-    picks.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-    cards.forEach(function (c) { c.hidden = t !== "All" && c.dataset.topic !== t; });
-  }); });
   document.querySelectorAll(".evidence .copy").forEach(function (b) { b.addEventListener("click", function () {
     var text = b.dataset.quote, done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy quote"; }, 1800); };
     var fallback = function () { var a = document.createElement("textarea"); a.value = text; document.body.appendChild(a); a.select();

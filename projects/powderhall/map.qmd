@@ -13,13 +13,8 @@ source("R/edmap.R")
 source("R/site.R")
 ```
 
-```{r tabs}
-#| echo: false
-#| output: asis
-project_tabs("powderhall", "map")
-```
 
-The red line is the proposed path and the red dots are its entrances. Both the path and the blue routes to it are drawn wider where more **commuters**, cycling or walking, would use them each day. The panel gives a rough estimate of everyone, on foot and by bike. Switch to see what changes if every driver who could cycle to work did. Read the [analysis](index.html) for how it works.
+The red line is the proposed path and the red dots are its entrances. The lines show **commuters only**, walking and cycling, drawn wider where more would use them each day. The total in the panel adds an uplift for casual use, based on counts. Read the [analysis](index.html) for how it works.
 
 ```{r map-embed}
 #| echo: false

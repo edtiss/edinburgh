@@ -22,11 +22,6 @@ tot <- function(x) sum(x, na.rm = TRUE)
 fmt <- function(x) format(round(x), big.mark = ",")
 ```
 
-```{r tabs}
-#| echo: false
-#| output: asis
-project_tabs("hangars", "analysis")
-```
 
 ::: {.map-cta}
 [![](thumbnail.png){fig-alt="Preview of the hangars map"}](map.html)
@@ -56,6 +51,8 @@ A cycle hangar is a locked shed on the street, for people with nowhere to keep a
 
 Spaces have grown a little. Total demand, the people with a space plus the people waiting, has grown a lot.
 
+<div class="chart-head"><b>Demand has outgrown the hangars</b><span>Total demand and spaces filled, 2016 to 2026</span></div>
+
 ```{r trend}
 #| fig-height: 4.6
 #| renderings: [light, dark]
@@ -68,9 +65,7 @@ p <- ggplot(tr, aes(date, Value, colour = Metric)) +
   scale_colour_manual(values = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]), name = NULL) +
   scale_y_continuous(labels = scales::comma) +
   scale_x_date(date_breaks = "2 years", date_labels = "%Y") +
-  labs(title = "Demand has outgrown\nthe hangars",
-       subtitle = "Total demand and spaces filled, 2016 to 2026",
-       caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
+  labs(caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
   theme_edtiss()
 edtiss_plot(p)
 ```
@@ -78,6 +73,8 @@ edtiss_plot(p)
 ## Where the demand is
 
 Three wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the total demand, and more than half of the waiting list.
+
+<div class="chart-head"><b>Most of the demand is in a few inner wards</b><span>Total demand and spaces filled by council ward, 2026</span></div>
 
 ```{r wards}
 #| fig-height: 5
@@ -91,9 +88,7 @@ p <- ggplot(w, aes(y = Ward)) +
   scale_fill_manual(values = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]),
                     breaks = c("Total demand", "Spaces filled"), name = NULL) +
   scale_x_continuous(expand = expansion(mult = c(0, 0.2))) +
-  labs(title = "Most of the demand is in a few\ninner wards",
-       subtitle = "Total demand and spaces filled by council ward, 2026",
-       caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
+  labs(caption = edtiss_caption("City of Edinburgh Council (Freedom of Information)")) +
   theme_edtiss() +
   theme(axis.line = element_blank(), axis.ticks = element_blank(), axis.text.x = element_blank())
 edtiss_plot(p)
