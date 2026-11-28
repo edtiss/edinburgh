@@ -12,7 +12,7 @@ out  <- "projects/powderhall/data"
 if (exists("PH_SRC")) src <- PH_SRC
 if (exists("PH_IZ"))  iz_f <- PH_IZ
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
-cycle_max_km <- 5.2; cyclist_max_km <- 10   # as in 03_route_with_and_without.R
+cycle_max_km <- 5.2; cyclist_max_km <- 15   # as in 03_route_with_and_without.R
 
 od   <- read.csv(file.path(src, "od_results.csv"))
 cyc  <- od |> filter(bike > 0, sl_km <= cyclist_max_km)
