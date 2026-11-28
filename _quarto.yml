@@ -21,8 +21,6 @@ website:
     left:
       - href: index.qmd
         text: Projects
-      - href: style.qmd
-        text: House style
       - href: about.qmd
         text: About
     right:
@@ -39,10 +37,6 @@ format:
     toc: true
     toc-location: right
     smooth-scroll: true
-    code-fold: true            # the R code is on every page, folded under each chart
-    code-summary: "Show the R code"
-    code-tools:
-      source: repo
     fig-width: 6               # the house-style chart size
     fig-dpi: 233               # 6 in x 233 dpi = 1400 px, same as save_edtiss()
     fig-align: left
@@ -51,7 +45,7 @@ format:
 
 execute:
   freeze: auto                 # charts are only re-run when a page's code changes
-  echo: true
+  echo: false                  # pages show findings, not code; the code is in the GitHub repository
   warning: false
   message: false
 

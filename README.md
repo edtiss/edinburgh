@@ -7,9 +7,10 @@ with the R code behind every chart. Live site: <https://edtiss.github.io/edinbur
 
 | Path | What it is |
 |---|---|
-| `index.qmd`, `about.qmd`, `style.qmd` | Home, About and House style pages |
-| `projects/<name>/index.qmd` | One page per project. Small data in `data/`, the full pipeline in `pipeline/` |
-| `R/edtiss_style.R` | The chart style: `theme_edtiss()`, JCO palettes, `edtiss_caption()`, `save_edtiss()` |
+| `index.qmd`, `about.qmd` | Home and About pages |
+| `projects/<name>/index.qmd`, `map.qmd` | Each project has an Analysis page and an interactive Map page. Small data in `data/`, the full pipeline in `pipeline/` |
+| `R/edtiss_style.R` | The chart theme and palettes the charts use: `theme_edtiss()`, `edtiss_caption()`, `save_edtiss()` |
+| `R/site.R` | Page furniture shared by project pages: Analysis/Map tabs and the Also-published box |
 | `R/edmap.R` | Interactive maps: `edmap_write()` makes `maps/<name>.json` + `.html`, `edmap_embed()` puts one on a page |
 | `assets/edmap/` | The map engine (JavaScript and CSS), shared by every map |
 | `assets/edtiss.scss` | Site look: Inter, JCO colours |

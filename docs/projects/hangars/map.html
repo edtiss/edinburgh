@@ -21,40 +21,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -134,10 +100,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Projects</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../style.html"> 
-<span class="menu-text">House style</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -165,7 +127,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">Edinburgh cycle hangars: interactive map</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button" data-quarto-source-url="https://github.com/edtiss/edinburgh-analysis/blob/main/projects/hangars/map.qmd">View Source</a></li></ul></div></div>
+<h1 class="title">Edinburgh cycle hangars: interactive map</h1>
 </div>
 
 <div>
@@ -191,74 +153,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <a class="" href="index.html">Analysis</a><a class="active" href="map.html">Interactive map</a>
 </nav>
 <p>Red circles are hangars, sized by total demand (spaces filled plus people waiting); navy is spaces filled, so the red ring is the queue. Yellow dashed circles are requests for a new hangar. Tap anything for its numbers, or read the <a href="index.html">analysis</a>.</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Show the R code</summary>
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">demand =</span> <span class="st">"#A73030"</span>, <span class="at">filled =</span> <span class="st">"#003C67"</span>, <span class="at">req =</span> <span class="st">"#EFC000"</span>, <span class="at">reqline =</span> <span class="st">"#8F7700"</span>, <span class="at">change =</span> <span class="st">"#8F7700"</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>m_per <span class="ot">&lt;-</span> <span class="dv">50</span> <span class="sc">/</span> <span class="dv">12</span>          <span class="co"># metres of circle radius per person, as in the original map</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>popup <span class="ot">&lt;-</span> <span class="cf">function</span>(ward, place, ...) <span class="fu">paste0</span>(<span class="st">"&lt;strong&gt;"</span>, ward, <span class="st">"&lt;/strong&gt;&lt;br/&gt;"</span>, place, <span class="st">"&lt;br/&gt;"</span>, <span class="fu">paste</span>(..., <span class="at">sep =</span> <span class="st">""</span>))</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>year_set <span class="ot">&lt;-</span> <span class="cf">function</span>(yr) {</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  d  <span class="ot">&lt;-</span> hang; r <span class="ot">&lt;-</span> req</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  dem <span class="ot">&lt;-</span> d[[<span class="fu">paste0</span>(<span class="st">"total_demand_"</span>, yr)]]; fil <span class="ot">&lt;-</span> d[[<span class="fu">paste0</span>(<span class="st">"spaces_filled_"</span>, yr)]]; wl <span class="ot">&lt;-</span> d[[<span class="fu">paste0</span>(<span class="st">"waiting_list_"</span>, yr)]]</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  rq  <span class="ot">&lt;-</span> r[[<span class="fu">paste0</span>(<span class="st">"Requests_"</span>, yr)]]</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  place_r <span class="ot">&lt;-</span> <span class="cf">if</span> (yr <span class="sc">==</span> <span class="st">"26"</span>) r<span class="sc">$</span>postcode <span class="cf">else</span> r<span class="sc">$</span>Street</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  top <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">dem =</span> dem, <span class="at">fil =</span> fil, <span class="at">wl =</span> wl) <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(dem)) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(wl)) <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">15</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">name =</span> <span class="fu">paste0</span>(<span class="st">"20"</span>, yr),</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>       <span class="at">layers =</span> <span class="fu">list</span>(</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>         <span class="fu">edmap_layer</span>(d<span class="sc">$</span>lat, d<span class="sc">$</span>lon, dem <span class="sc">*</span> m_per, cols[<span class="st">"demand"</span>], <span class="fl">0.6</span>,</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>                     <span class="at">html =</span> <span class="fu">popup</span>(d<span class="sc">$</span>Ward, d<span class="sc">$</span>Street, dem, <span class="st">" total demand ("</span>, fil, <span class="st">" spots taken + "</span>, wl, <span class="st">" on the waiting list)"</span>),</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>                     <span class="at">tip =</span> <span class="fu">paste0</span>(d<span class="sc">$</span>Street, <span class="st">": "</span>, wl, <span class="st">" waiting"</span>)),</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>         <span class="fu">edmap_layer</span>(d<span class="sc">$</span>lat, d<span class="sc">$</span>lon, fil <span class="sc">*</span> m_per, cols[<span class="st">"filled"</span>], <span class="dv">1</span>,</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                     <span class="at">html =</span> <span class="fu">popup</span>(d<span class="sc">$</span>Ward, d<span class="sc">$</span>Street, fil, <span class="st">" spots taken&lt;br/&gt;"</span>, wl, <span class="st">" on the waiting list"</span>),</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>                     <span class="at">tip =</span> <span class="fu">paste0</span>(d<span class="sc">$</span>Street, <span class="st">": "</span>, fil, <span class="st">" spots taken"</span>)),</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>         <span class="fu">edmap_layer</span>(r<span class="sc">$</span>lat, r<span class="sc">$</span>lon, rq <span class="sc">*</span> <span class="dv">50</span> <span class="sc">/</span> <span class="dv">8</span>, cols[<span class="st">"req"</span>], <span class="fl">0.4</span>, <span class="at">stroke =</span> cols[<span class="st">"reqline"</span>], <span class="at">dash =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>                     <span class="at">html =</span> <span class="fu">popup</span>(r<span class="sc">$</span>Ward, place_r, rq, <span class="st">" cyclists have requested a hangar"</span>),</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>                     <span class="at">tip =</span> <span class="fu">paste0</span>(rq, <span class="st">" requests, "</span>, place_r))),</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>       <span class="at">rank =</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(top)), <span class="cf">function</span>(i)</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>         <span class="fu">list</span>(<span class="at">label =</span> top<span class="sc">$</span>Street[i], <span class="at">tag =</span> <span class="fu">paste0</span>(top<span class="sc">$</span>wl[i], <span class="st">" waiting"</span>), <span class="at">lat =</span> top<span class="sc">$</span>lat[i], <span class="at">lon =</span> top<span class="sc">$</span>lon[i])))</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>change_set <span class="ot">&lt;-</span> <span class="cf">function</span>(from) {</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  d <span class="ot">&lt;-</span> hang; r <span class="ot">&lt;-</span> req</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  cd <span class="ot">&lt;-</span> d<span class="sc">$</span>total_demand_26 <span class="sc">-</span> d[[<span class="fu">paste0</span>(<span class="st">"total_demand_"</span>, from)]]</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  cr <span class="ot">&lt;-</span> r<span class="sc">$</span>Requests_26 <span class="sc">-</span> r[[<span class="fu">paste0</span>(<span class="st">"Requests_"</span>, from)]]</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  top <span class="ot">&lt;-</span> d <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">cd =</span> cd) <span class="sc">|&gt;</span> <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(cd)) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(<span class="fu">desc</span>(cd)) <span class="sc">|&gt;</span> <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">15</span>)</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">name =</span> <span class="fu">paste0</span>(<span class="st">"Change (26 v "</span>, from, <span class="st">")"</span>),</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>       <span class="at">layers =</span> <span class="fu">list</span>(</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>         <span class="fu">edmap_layer</span>(d<span class="sc">$</span>lat, d<span class="sc">$</span>lon, <span class="fu">pmax</span>(cd, <span class="dv">0</span>) <span class="sc">*</span> <span class="dv">50</span> <span class="sc">/</span> <span class="dv">6</span>, cols[<span class="st">"change"</span>], <span class="fl">0.5</span>,</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>                     <span class="at">html =</span> <span class="fu">popup</span>(d<span class="sc">$</span>Ward, d<span class="sc">$</span>Street, <span class="st">"New demand for a spot in a hangar: "</span>, cd),</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>                     <span class="at">tip =</span> <span class="fu">paste0</span>(d<span class="sc">$</span>Street, <span class="st">": +"</span>, cd)),</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>         <span class="fu">edmap_layer</span>(r<span class="sc">$</span>lat, r<span class="sc">$</span>lon, <span class="fu">pmax</span>(cr, <span class="dv">0</span>) <span class="sc">*</span> <span class="dv">50</span> <span class="sc">/</span> <span class="dv">6</span>, cols[<span class="st">"change"</span>], <span class="fl">0.5</span>,</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>                     <span class="at">html =</span> <span class="fu">popup</span>(r<span class="sc">$</span>Ward, r<span class="sc">$</span>Street, <span class="st">"New requests for a hangar: "</span>, cr),</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>                     <span class="at">tip =</span> <span class="fu">paste0</span>(<span class="st">"+"</span>, cr, <span class="st">" requests"</span>))),</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>       <span class="at">rank =</span> <span class="fu">lapply</span>(<span class="fu">seq_len</span>(<span class="fu">nrow</span>(top)), <span class="cf">function</span>(i)</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>         <span class="fu">list</span>(<span class="at">label =</span> top<span class="sc">$</span>Street[i], <span class="at">tag =</span> <span class="fu">paste0</span>(<span class="st">"+"</span>, top<span class="sc">$</span>cd[i]), <span class="at">lat =</span> top<span class="sc">$</span>lat[i], <span class="at">lon =</span> top<span class="sc">$</span>lon[i])))</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="fu">edmap_bubbles_write</span>(</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="st">"hangars"</span>,</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="at">sets =</span> <span class="fu">list</span>(<span class="fu">year_set</span>(<span class="st">"26"</span>), <span class="fu">year_set</span>(<span class="st">"25"</span>), <span class="fu">year_set</span>(<span class="st">"24"</span>), <span class="fu">change_set</span>(<span class="st">"25"</span>), <span class="fu">change_set</span>(<span class="st">"24"</span>)),</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend =</span> <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">colour =</span> cols[[<span class="st">"demand"</span>]], <span class="at">label =</span> <span class="st">"Total demand"</span>),</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>                <span class="fu">list</span>(<span class="at">colour =</span> cols[[<span class="st">"filled"</span>]], <span class="at">label =</span> <span class="st">"Spots taken"</span>),</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>                <span class="fu">list</span>(<span class="at">colour =</span> cols[[<span class="st">"req"</span>]], <span class="at">label =</span> <span class="st">"Requests for a new hangar"</span>, <span class="at">dash =</span> <span class="cn">TRUE</span>, <span class="at">stroke =</span> cols[[<span class="st">"reqline"</span>]]),</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>                <span class="fu">list</span>(<span class="at">colour =</span> cols[[<span class="st">"change"</span>]], <span class="at">label =</span> <span class="st">"Increase between years"</span>)),</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  <span class="at">title =</span> <span class="st">"Edinburgh cycle hangars"</span>,</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="at">lede =</span> <span class="st">"Every cycle hangar in the city, who is waiting for a space, and where people are asking for new ones."</span>,</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>  <span class="at">views =</span> <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">label =</span> <span class="st">"Inner city"</span>, <span class="at">bbox =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">3.26</span>, <span class="fl">55.925</span>, <span class="sc">-</span><span class="fl">3.12</span>, <span class="fl">55.98</span>)),</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>               <span class="fu">list</span>(<span class="at">label =</span> <span class="st">"City centre"</span>, <span class="at">bbox =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">3.235</span>, <span class="fl">55.935</span>, <span class="sc">-</span><span class="fl">3.165</span>, <span class="fl">55.965</span>)),</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>               <span class="fu">list</span>(<span class="at">label =</span> <span class="st">"Leith"</span>, <span class="at">bbox =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">3.2</span>, <span class="fl">55.96</span>, <span class="sc">-</span><span class="fl">3.14</span>, <span class="fl">55.99</span>)),</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>               <span class="fu">list</span>(<span class="at">label =</span> <span class="st">"Whole city"</span>, <span class="at">bbox =</span> <span class="st">"all"</span>)),</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  <span class="at">areas =</span> <span class="fu">edmap_areas</span>(wards, <span class="at">name =</span> <span class="st">"Ward_Name"</span>),</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="at">landmarks =</span> <span class="fu">data.frame</span>(<span class="at">name =</span> <span class="fu">c</span>(<span class="st">"Waverley"</span>, <span class="st">"Haymarket"</span>), <span class="at">lat =</span> <span class="fu">c</span>(<span class="fl">55.9521</span>, <span class="fl">55.9459</span>), <span class="at">lon =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">3.1895</span>, <span class="sc">-</span><span class="fl">3.2189</span>)),</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  <span class="at">rank =</span> <span class="fu">list</span>(<span class="at">title =</span> <span class="st">"Longest waiting lists"</span>),</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="at">sets_label =</span> <span class="st">"View"</span>,</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>  <span class="at">note =</span> <span class="st">"Circle area shows people: a hangar's red circle is spaces filled plus waiting list. Where two hangars share a spot they are drawn on top of each other. Requests are raw counts of people asking for a new hangar, by postcode."</span>,</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  <span class="at">source =</span> <span class="st">"City of Edinburgh Council (Freedom of Information), 2024 to 2026; wards from City of Edinburgh Council; postcodes from ONS"</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</details>
-</div>
 <div class="cell">
 <div class="cell-output-display">
 <iframe src="../../maps/hangars.html?embed=1&amp;fill=1" class="edmap-frame" loading="lazy" title="hangars" style="height:calc(100vh - 130px);min-height:520px" data-fill="1"></iframe>
@@ -364,57 +258,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       container: window.document.getElementById('quarto-embedded-source-code-modal')
     });
     clipboardModal.on('success', onCopySuccess);
-  }
-  const viewSource = window.document.getElementById('quarto-view-source') ||
-                     window.document.getElementById('quarto-code-tools-source');
-  if (viewSource) {
-    const sourceUrl = viewSource.getAttribute("data-quarto-source-url");
-    viewSource.addEventListener("click", function(e) {
-      if (sourceUrl) {
-        // rstudio viewer pane
-        if (/\bcapabilities=\b/.test(window.location)) {
-          window.open(sourceUrl);
-        } else {
-          window.location.href = sourceUrl;
-        }
-      } else {
-        const modal = new bootstrap.Modal(document.getElementById('quarto-embedded-source-code-modal'));
-        modal.show();
-      }
-      return false;
-    });
-  }
-  function toggleCodeHandler(show) {
-    return function(e) {
-      const detailsSrc = window.document.querySelectorAll(".cell > details > .sourceCode");
-      for (let i=0; i<detailsSrc.length; i++) {
-        const details = detailsSrc[i].parentElement;
-        if (show) {
-          details.open = true;
-        } else {
-          details.removeAttribute("open");
-        }
-      }
-      const cellCodeDivs = window.document.querySelectorAll(".cell > .sourceCode");
-      const fromCls = show ? "hidden" : "unhidden";
-      const toCls = show ? "unhidden" : "hidden";
-      for (let i=0; i<cellCodeDivs.length; i++) {
-        const codeDiv = cellCodeDivs[i];
-        if (codeDiv.classList.contains(fromCls)) {
-          codeDiv.classList.remove(fromCls);
-          codeDiv.classList.add(toCls);
-        } 
-      }
-      return false;
-    }
-  }
-  const hideAllCode = window.document.getElementById("quarto-hide-all-code");
-  if (hideAllCode) {
-    hideAllCode.addEventListener("click", toggleCodeHandler(false));
-  }
-  const showAllCode = window.document.getElementById("quarto-show-all-code");
-  if (showAllCode) {
-    showAllCode.addEventListener("click", toggleCodeHandler(true));
   }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);

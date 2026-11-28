@@ -9,7 +9,7 @@ The aim is simple: find where a small change would make the city work better, sh
 
 ## How it's made
 
-Every page is written in [Quarto](https://quarto.org) with R. The code for each chart is folded underneath it, and the full source is on [GitHub](https://github.com/edtiss/edinburgh-analysis). Charts follow one [house style](style.qmd), and the interactive maps use one small engine written for this site, so they need no map service or API key.
+Every page is written in [Quarto](https://quarto.org) with R, from public data, and rebuilt from the full source on [GitHub](https://github.com/edtiss/edinburgh-analysis). The interactive maps use [OpenStreetMap](https://www.openstreetmap.org/copyright) data via CARTO and CyclOSM background tiles.
 
 ## Reuse
 

@@ -86,8 +86,9 @@ ggplot(w, aes(waiting, Ward)) +
 Demand is spaces filled plus the waiting list. Someone can be on the waiting list for more than one hangar, so the true number of people is lower than the sum, and hangars close together share many of the same people. The original analysis adjusted for this by assuming overlap between nearby hangars; the adjusted totals are in the data tables (`*_adj` columns). Hangars are matched between years by location, because the council's lists carry no hangar ID that is stable across years.
 
 ::: {.callout-note .sources appearance="simple"}
-## Data and code
+## Data
 - Hangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)
 - Ward boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)
-- Tidy tables used on this page: [`projects/hangars/data/`](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/hangars/data). The original script that builds them from the council's files is in [`pipeline/`](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/hangars/pipeline).
+- Map background: © OpenStreetMap contributors, CyclOSM / CARTO
+- Open code and data: the tables behind this page and the script that builds them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/hangars).
 :::

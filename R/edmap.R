@@ -21,14 +21,15 @@
 # value$ramp is one of the JCO ramps: "heat" (harm, delay), "seq" (amounts),
 # "div" (above / below a mid-point). Areas (wards, zones) go in with
 # edmap_areas(sf_object, value = "col", name = "col").
-# Needs: jsonlite; sf only for edmap_areas(). @edtiss
+# basemap = "light" (default), "streets", "cycling", "dark" or "none": the map background.
+# Readers can switch between them on the page. Needs: jsonlite; sf only for edmap_areas().
 # ==============================================================================
 
 edmap_write <- function(name, lat, lon, values, label = NULL, share = NULL,
                         title = NULL, lede = NULL, facts = NULL, note = NULL, source = NULL,
                         value = list(), share_opts = NULL, filter = NULL, views = NULL,
                         landmarks = NULL, rank = list(title = "Top places", n = 15),
-                        areas = NULL, theme = "dark", sets_label = "Show", size = NULL,
+                        areas = NULL, basemap = "light", sets_label = "Show", size = NULL,
                         dir = "maps") {
   stopifnot(length(lat) == length(lon), is.list(values), !is.null(names(values)))
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
@@ -42,7 +43,7 @@ edmap_write <- function(name, lat, lon, values, label = NULL, share = NULL,
     landmarks <- unname(lapply(seq_len(nrow(landmarks)), function(i)
       list(landmarks$name[i], landmarks$lat[i], landmarks$lon[i])))
   cfg <- list(title = title, lede = lede, facts = as.list(facts), note = note, source = source,
-              theme = theme, value = value, sets = as.list(names(values)), setsLabel = sets_label,
+              basemap = basemap, value = value, sets = as.list(names(values)), setsLabel = sets_label,
               share = share_opts, filter = filter, views = views, landmarks = landmarks,
               rank = rank, size = size, areas = areas, data = data)
   cfg <- cfg[!vapply(cfg, is.null, logical(1))]
@@ -124,14 +125,14 @@ edmap_layer <- function(lat, lon, r, fill, alpha = 0.8, stroke = NULL, dash = FA
 edmap_bubbles_write <- function(name, sets, legend, title = NULL, lede = NULL, facts = NULL,
                                 note = NULL, source = NULL, views = NULL, areas = NULL,
                                 landmarks = NULL, rank = list(title = "Biggest places"),
-                                sets_label = "Show", dir = "maps") {
+                                basemap = "light", sets_label = "Show", dir = "maps") {
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
   if (!is.null(landmarks))                                   # data.frame(name, lat, lon)
     landmarks <- unname(lapply(seq_len(nrow(landmarks)), function(i)
       list(landmarks$name[i], landmarks$lat[i], landmarks$lon[i])))
   cfg <- list(mode = "bubbles", title = title, lede = lede, facts = as.list(facts), note = note,
               source = source, views = views, areas = areas, landmarks = landmarks, rank = rank,
-              setsLabel = sets_label, legend = legend, sets = unname(sets))
+              basemap = basemap, setsLabel = sets_label, legend = legend, sets = unname(sets))
   cfg <- cfg[!vapply(cfg, is.null, logical(1))]
   jsonlite::write_json(cfg, file.path(dir, paste0(name, ".json")), auto_unbox = TRUE, digits = NA,
                        null = "null", na = "null")

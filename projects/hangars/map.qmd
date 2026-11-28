@@ -80,6 +80,7 @@ edmap_bubbles_write(
                 list(colour = cols[["req"]], label = "Requests for a new hangar", dash = TRUE, stroke = cols[["reqline"]]),
                 list(colour = cols[["change"]], label = "Increase between years")),
   title = "Edinburgh cycle hangars",
+  basemap = "cycling",
   lede = "Every cycle hangar in the city, who is waiting for a space, and where people are asking for new ones.",
   views = list(list(label = "Inner city", bbox = c(-3.26, 55.925, -3.12, 55.98)),
                list(label = "City centre", bbox = c(-3.235, 55.935, -3.165, 55.965)),

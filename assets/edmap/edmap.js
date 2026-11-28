@@ -28,6 +28,72 @@
   }
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
+
+  /* ---- map backgrounds -----------------------------------------------------------
+   * Standard web-map tiles drawn on the canvas under the data. Pick one with
+   * cfg.basemap ("light" default, "streets", "cycling", "dark", "none"); readers can switch
+   * with the Background buttons. Tiles come from CARTO (light, dark, streets) and
+   * CyclOSM (cycling); both need the attribution shown bottom-right, which is added for you.
+   */
+  const BASEMAPS = {
+    light:   { name: "Light",   dark: false, bg: "#eceae4", url: "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png", sub: "abcd",
+               attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' },
+    streets: { name: "Streets", dark: false, bg: "#eceae4", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png", sub: "abcd",
+               attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' },
+    cycling: { name: "Cycling", dark: false, bg: "#f4f2ec", url: "https://{s}.tile-cyclosm.openstreetmap.fr/cyclosm/{z}/{x}/{y}.png", sub: "abc", fade: 0.55,
+               attr: '<a href="https://www.cyclosm.org">CyclOSM</a> | Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' },
+    dark:    { name: "Dark",    dark: true,  bg: "#14171c", url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png", sub: "abcd",
+               attr: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' },
+    none:    { name: "None",    dark: false, bg: "#f4f5f6", url: null, attr: "" }
+  };
+  const TILE_CACHE = new Map();
+  function createTiles(root, cfg, redraw) {
+    const order = cfg.basemaps || ["light", "streets", "cycling", "dark", "none"];
+    let id = BASEMAPS[cfg.basemap] ? cfg.basemap : order[0];
+    let queued = false;
+    const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; redraw(); }); } };
+    const api = {
+      control: '<div class="group"><span class="lab">Background</span><div class="seg" data-k="basemap">' +
+        order.map(k => '<button data-v="' + k + '" aria-pressed="' + (k === id) + '">' + BASEMAPS[k].name + "</button>").join("") + "</div></div>",
+      bind() {
+        const seg = root.querySelector('[data-k="basemap"]');
+        seg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; id = b.dataset.v;
+          for (const x of seg.children) x.setAttribute("aria-pressed", x === b); api.apply(); redraw(); });
+        api.apply();
+      },
+      apply() {
+        const bm = BASEMAPS[id]; root.classList.toggle("bm-dark", bm.dark);
+        let a = root.querySelector(".attr"); if (!a) { a = document.createElement("div"); a.className = "attr"; root.querySelector(".stage").appendChild(a); }
+        a.innerHTML = bm.attr;
+      },
+      dark() { return BASEMAPS[id].dark; },
+      draw(ctx, W, H, v) {
+        const bm = BASEMAPS[id]; ctx.fillStyle = bm.bg; ctx.fillRect(0, 0, W, H);
+        if (!bm.url) return;
+        const z = Math.max(9, Math.min(18, Math.round(Math.log2(156543.03 * Math.cos(v.LAT0 * Math.PI / 180) * v.k) + 0.25)));
+        const n = Math.pow(2, z), rad = Math.PI / 180;
+        const lon0 = v.LON0 + (v.cx - W / 2 / v.k) / v.KX, lon1 = v.LON0 + (v.cx + W / 2 / v.k) / v.KX;
+        const lat1 = v.LAT0 - (v.cy - H / 2 / v.k) / v.KY, lat0 = v.LAT0 - (v.cy + H / 2 / v.k) / v.KY;
+        const tx = (lon) => (lon + 180) / 360 * n, ty = (lat) => (1 - Math.asinh(Math.tan(lat * rad)) / Math.PI) / 2 * n;
+        const x0 = Math.floor(tx(lon0)), x1 = Math.floor(tx(lon1)), y0 = Math.floor(ty(lat1)), y1 = Math.floor(ty(lat0));
+        if ((x1 - x0 + 1) * (y1 - y0 + 1) > 120) return;
+        const lonOf = (x) => x / n * 360 - 180, latOf = (y) => Math.atan(Math.sinh(Math.PI * (1 - 2 * y / n))) / rad;
+        const X = (lon) => W / 2 + ((lon - v.LON0) * v.KX - v.cx) * v.k, Y = (lat) => H / 2 + ((v.LAT0 - lat) * v.KY - v.cy) * v.k;
+        ctx.globalAlpha = bm.fade || 1;
+        for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+          if (y < 0 || y >= n) continue;
+          const xx = ((x % n) + n) % n, key = id + "/" + z + "/" + xx + "/" + y; let im = TILE_CACHE.get(key);
+          if (!im) { im = new Image(); im.crossOrigin = "anonymous"; im.onload = later; im.onerror = () => { im.failed = true; };
+            im.src = bm.url.replace("{s}", bm.sub[(xx + y) % bm.sub.length]).replace("{z}", z).replace("{x}", xx).replace("{y}", y); TILE_CACHE.set(key, im); }
+          if (im.complete && im.naturalWidth && !im.failed) { const ax = X(lonOf(x)), ay = Y(latOf(y)), bx = X(lonOf(x + 1)), by = Y(latOf(y + 1));
+            ctx.drawImage(im, ax, ay, bx - ax + 0.6, by - ay + 0.6); }
+        }
+        ctx.globalAlpha = 1;
+      }
+    };
+    return api;
+  }
+
   function mount(root, cfg) {
     const embed = /[?&]embed=1/.test(location.search) || cfg.embed;
     const V = Object.assign({ label: "Value", unit: "", digits: 1, ramp: "heat", transform: "sqrt", ends: ["Less", "More"] }, cfg.value || {});
@@ -52,7 +118,8 @@
     const filt = F ? '<div class="group"><label class="lab" for="edmin">' + esc(F.label || "Hide below") + '</label><input id="edmin" type="range" min="' + F.min + '" max="' + F.max +
       '" step="' + (F.step || 0.1) + '" value="' + (F.init != null ? F.init : F.min) + '"><span class="val"></span></div>' : "";
     const views = (cfg.views || [{ label: "Fit all", bbox: "all" }]).map((v, i) => '<button class="view" data-view="' + i + '">' + esc(v.label) + "</button>").join("");
-    root.innerHTML = head + '<div class="controls">' + setBtns + colBtns + filt + "</div>" +
+    const tiles = createTiles(root, cfg, () => draw());
+    root.innerHTML = head + '<div class="controls">' + setBtns + colBtns + filt + tiles.control + "</div>" +
       '<div class="main"><div class="stage"><canvas aria-label="' + esc(cfg.title || "Map") + '. Use the list to browse the top places."></canvas>' +
       '<div class="views">' + views + '</div><div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button></div>' +
       '<div class="legend"></div><div class="tip"></div></div>' +
@@ -80,11 +147,12 @@
     const radius = (v) => (sz.fixed || Math.max(sz.min, Math.min(sz.max, 1.6 + Math.sqrt(Math.max(0, v) / vmax * 12) * sz.scale))) * zoomF();
     const visible = () => pts.filter(p => val(p) != null && val(p) >= st.min);
     const sx = (x) => W / 2 + (x - st.cx) * st.k, sy = (y) => H / 2 + (y - st.cy) * st.k;
-    const dark = cfg.theme !== "light";
+    const isDark = () => tiles.dark();
 
     function draw() {
+      const dark = isDark();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = getComputedStyle(stage).backgroundColor; ctx.fillRect(0, 0, W, H);
+      tiles.draw(ctx, W, H, { cx: st.cx, cy: st.cy, k: st.k, LON0, LAT0, KX, KY });
       for (const a of areas) {                         // context polygons (wards, zones)
         ctx.beginPath();
         for (const r of a.rings) r.forEach(([x, y], j) => j ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y)));
@@ -96,6 +164,7 @@
       for (const p of vis) {
         const x = sx(p.x), y = sy(p.y); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue;
         ctx.beginPath(); ctx.arc(x, y, radius(val(p)), 0, 6.2832); ctx.fillStyle = colour(p); ctx.fill();
+        ctx.strokeStyle = dark ? "rgba(255,255,255,.25)" : "rgba(0,0,0,.35)"; ctx.lineWidth = 0.7; ctx.stroke();
       }
       ctx.globalAlpha = 1;
       for (const id of [st.sel, st.hover]) {
@@ -205,7 +274,7 @@
       show(); minEl.addEventListener("input", () => { show(); refresh(); }); }
     $(".rank").addEventListener("click", e => { const b = e.target.closest("button"); if (b) select(Number(b.dataset.i), true); });
 
-    resize(); fitView(null); st.k0 = st.k; fitView((cfg.views || [])[0]); st.kref = st.k;
+    tiles.bind(); resize(); fitView(null); st.k0 = st.k; fitView((cfg.views || [])[0]); st.kref = st.k;
     new ResizeObserver(resize).observe(stage);
     refresh();
   }
@@ -226,7 +295,8 @@
     const setBtns = '<div class="group"><span class="lab">' + esc(cfg.setsLabel || "Show") + '</span><div class="seg" data-k="set">' +
       sets.map((s, i) => '<button data-v="' + i + '" aria-pressed="' + (i === 0) + '">' + esc(s.name) + "</button>").join("") + "</div></div>";
     const views = (cfg.views || [{ label: "Fit all", bbox: "all" }]).map((v, i) => '<button class="view" data-view="' + i + '">' + esc(v.label) + "</button>").join("");
-    root.innerHTML = head + '<div class="controls">' + setBtns + "</div>" +
+    const tiles = createTiles(root, cfg, () => draw());
+    root.innerHTML = head + '<div class="controls">' + setBtns + tiles.control + "</div>" +
       '<div class="main"><div class="stage"><canvas aria-label="' + esc(cfg.title || "Map") + '. Use the list to browse the biggest places."></canvas>' +
       '<div class="views">' + views + '</div><div class="zoom"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button></div>' +
       '<div class="legend"></div><div class="tip"></div></div>' +
@@ -245,11 +315,10 @@
     let W = 0, H = 0, dpr = 1;
     const sx = (x) => W / 2 + (x - st.cx) * st.k, sy = (y) => H / 2 + (y - st.cy) * st.k;
     const rpx = (m) => Math.max(2.5, m * st.k);
-    const dark = cfg.theme !== "light";
-
     function draw() {
+      const dark = tiles.dark();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = getComputedStyle(stage).backgroundColor; ctx.fillRect(0, 0, W, H);
+      tiles.draw(ctx, W, H, { cx: st.cx, cy: st.cy, k: st.k, LON0, LAT0, KX, KY });
       ctx.lineWidth = 1; ctx.strokeStyle = dark ? "#3a434c" : "#c9ced3";
       for (const a of areas) { ctx.beginPath(); for (const r of a.rings) r.forEach(([x, y], j) => j ? ctx.lineTo(sx(x), sy(y)) : ctx.moveTo(sx(x), sy(y))); ctx.stroke(); }
       ctx.font = "11px Inter, system-ui, sans-serif"; ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.fillStyle = dark ? "#6f7b86" : "#8a949d";
@@ -326,7 +395,7 @@
       for (let li = 0; li < L.length; li++) for (let i = 0; i < L[li].lat.length; i++) { const d = (L[li].x[i] - px(p.lon)) ** 2 + (L[li].y[i] - py(p.lat)) ** 2;
         if (d < bd - 1e-6 || (Math.abs(d - bd) < 1e-6 && L[li].r[i] < L[st.sel.l].r[st.sel.i])) { bd = d; st.sel = { l: li, i }; } }
       refresh(); });
-    resize(); fitView(null); st.k0 = st.k; fitView((cfg.views || [])[0]);
+    tiles.bind(); resize(); fitView(null); st.k0 = st.k; fitView((cfg.views || [])[0]);
     new ResizeObserver(resize).observe(stage); refresh();
   }
 
