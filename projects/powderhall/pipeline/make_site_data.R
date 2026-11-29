@@ -63,6 +63,13 @@ write.csv(rp, file.path(out, "ramps.csv"), row.names = FALSE)
 for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv", "path_busiest_stretch.csv", "path_sections.csv"))
   if (file.exists(file.path(src, f))) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)
 
+# The street-count ratios compare a whole-street count with one carriageway of the model, so
+# they and the cyclist range built from them are not published
+cc_f <- file.path(out, "count_comparison.csv"); cc <- read.csv(cc_f, check.names = FALSE)
+write.csv(cc[cc$use == "walk_ratio", ], cc_f, row.names = FALSE)
+u_f <- file.path(out, "path_users_all_purposes.csv"); uu <- read.csv(u_f)
+write.csv(uu[, setdiff(names(uu), c("cyclists_low", "cyclists_high"))], u_f, row.names = FALSE)
+
 # 5. Thumbnail for the home page and the map call-out
 if (requireNamespace("ggplot2", quietly = TRUE)) {
   library(ggplot2)

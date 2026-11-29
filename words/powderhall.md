@@ -40,7 +40,7 @@ Who would use it
 @@ numbers
 About {cycle_commuters} people who already cycle to work would find the path their safest route, and about {walk_commuters} who walk to work would find it their shortest. That is {bike_trips} commute trips a weekday by bike and {walk_trips} on foot.
 
-Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by {factor}, based on bike counts around Leith Walk. People walking are estimated from counts on the bridge at the Shore: {ratio} on foot for every cyclist. It is a street bridge, so that is probably high for a path.
+I scale the cycle commute up by {factor} to allow for social and leisure cycling on a traffic-free path. That is my judgement. Social cycling is substantial: at the Picardy Place counter on Leith Walk, weekend counts are 83% of weekday ones. People walking are estimated from counts on the bridge at the Shore: {ratio} on foot for every cyclist. It is a street bridge, so that is probably high for a path.
 
 That gives about {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be about {switch} in all.
 

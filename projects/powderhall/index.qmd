@@ -67,7 +67,7 @@ edchart_bars(paste(short(sec$from), "to", short(sec$to)), sec$total_potential, f
 ## Data
 - Journey to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)
 - Roads, paths and the old railway line: © OpenStreetMap contributors (ODbL)
-- Counts: Department for Transport road traffic statistics (Leith Walk, 2024); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)
+- Counts: Cycling Scotland counter at Picardy Place (2024); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)
 - Status of the project: [Edinburgh Liberal Democrats, September 2025](https://www.edinburghlibdems.org/news/article/update-on-the-powderhall-railway-line-path); [edi.bike, 20 April 2026](https://buttondown.com/edi.bike/archive/issue-141-20th-apr-26/); [The Edinburgh Reporter, May 2024](https://theedinburghreporter.co.uk/2024/05/council-nearing-deal-on-powderhall-railway-line)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 :::
