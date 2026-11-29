@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-88366ee7e90d1be1864f89960523b996.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8453705825a4369e9066df7257467b09.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-88366ee7e90d1be1864f89960523b996.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8453705825a4369e9066df7257467b09.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -378,6 +378,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     </ul>
   </li>
   <li class="nav-item">
+    <a class="nav-link" href="./projects/justeat/index.html"> 
+<span class="menu-text">Just Eat bikes</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -432,6 +436,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <article class="evidence" data-topic="Safer streets"><span class="topic">Safer streets</span><div class="figure">£389m</div><p class="claim">Road collisions cost Edinburgh £389 million between 2021 and 2025.</p><p class="basis">All police-reported collisions; DfT values in 2027 prices</p><div class="actions"><a href="projects/junction-costs/index.html">Evidence</a><a href="projects/junction-costs/map.html">Map</a></div></article>
 <article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">70,400</div><p class="claim">About 70,400 people live within a five-minute cycle of the proposed Powderhall path.</p><p class="basis">2022 census</p><div class="actions"><a href="projects/powderhall/index.html">Evidence</a><a href="projects/powderhall/map.html">Map</a></div></article>
 <article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">11,600</div><p class="claim">The Powderhall path could carry an estimated 11,600 trips a day on foot and by bike.</p><p class="basis">A rough model estimate, at the upper end</p><div class="actions"><a href="projects/powderhall/index.html">Evidence</a><a href="projects/powderhall/map.html">Map</a></div></article>
+<article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">390,590</div><p class="claim">390,590 trips on Edinburgh's previous hire bikes show where demand for cycling is.</p><p class="basis">Just Eat Cycles, 2018 to 2021; pending data from Voi Bikes</p><div class="actions"><a href="projects/justeat/index.html">Evidence</a></div></article>
 <article class="evidence" data-topic="Cycle parking"><span class="topic">Cycle parking</span><div class="figure">7,100</div><p class="claim">Around 7,100 people want a spot in a cycle hangar, and only 1,461 spaces are filled.</p><p class="basis">2026, adjusted for duplication across lists</p><div class="actions"><a href="projects/hangars/index.html">Evidence</a><a href="projects/hangars/map.html">Map</a></div></article>
 <article class="evidence" data-topic="Traffic"><span class="topic">Traffic</span><div class="figure">86%</div><p class="claim">Around 86% of car commutes into the city centre could already be made by walking, cycling or public transport.</p><p class="basis">About 12,200 drivers; 2022 census, at 2024 levels</p><div class="actions"><a href="projects/commuting/index.html">Evidence</a><a href="projects/commuting/map.html">Map</a></div></article>
 <article class="evidence" data-topic="Traffic"><span class="topic">Traffic</span><div class="figure">41,000</div><p class="claim">About 41,000 of the 87,000 car commutes into Edinburgh could be made by another method.</p><p class="basis">2022 census, at 2024 levels</p><div class="actions"><a href="projects/commuting/index.html">Evidence</a><a href="projects/commuting/map.html">Map</a></div></article></div>
@@ -481,6 +486,18 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
 
   }
+
+  // large maps load when asked for
+
+  document.addEventListener("click", function (e) {
+
+    var b = e.target.closest && e.target.closest(".edmap-load"); if (!b) return;
+
+    var w = b.parentElement, f = w.querySelector("iframe.edmap-frame");
+
+    f.src = f.dataset.src; f.hidden = false; w.querySelector(".edmap-full").hidden = false; b.remove();
+
+  });
 
   document.addEventListener("click", function (e) {
 

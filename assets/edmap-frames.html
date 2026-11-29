@@ -19,6 +19,12 @@
     big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
     big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
   }
+  // large maps load when asked for
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".edmap-load"); if (!b) return;
+    var w = b.parentElement, f = w.querySelector("iframe.edmap-frame");
+    f.src = f.dataset.src; f.hidden = false; w.querySelector(".edmap-full").hidden = false; b.remove();
+  });
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
     big = b.parentElement.querySelector("iframe.edmap-frame");

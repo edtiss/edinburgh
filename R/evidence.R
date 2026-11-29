@@ -40,6 +40,7 @@ evidence_cards <- function() {
          "2022 census", "powderhall"),
     card("Walking and cycling", n(ph$all_path_users_per_day, 100), say("card_powderhall_trips", trips = n(ph$all_path_users_per_day, 100)),
          "A rough model estimate, at the upper end", "powderhall"),
+    card("Walking and cycling", "390,590", words("just-eat")("card"), "Just Eat Cycles, 2018 to 2021; pending data from Voi Bikes", "justeat", map = FALSE),
     card("Cycle parking", n(want, 100), say("card_hangars", want = n(want, 100), spaces = n(filled)),
          "2026, adjusted for duplication across lists", "hangars"),
     card("Traffic", "86%", say("card_commute_centre"), "About 12,200 drivers; 2022 census, at 2024 levels", "commuting"),

@@ -1,0 +1,41 @@
+---
+title: "Just Eat Cycles"
+subtitle: "Edinburgh's previous hire bike scheme, 2018 to 2021."
+date: 2026-11-29
+categories: [Cycling, Map]
+description: "Where Edinburgh's Just Eat hire bikes went, 2018 to 2021. Pending data from Voi Bikes."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("just-eat")
+```
+
+::: {.callout-important appearance="simple"}
+`r say("pending")`
+:::
+
+`r say("intro")`
+
+```{r map}
+#| output: asis
+cat('```{=html}\n<div class="edmap-wrap">',
+    '<button type="button" class="edmap-full" hidden>Full screen</button>',
+    '<button type="button" class="edmap-load">', say("load"), '</button>',
+    '<iframe class="edmap-frame" data-src="../../maps/justeat.html?embed=1" data-fill="1" title="Just Eat Cycles map" allow="fullscreen" hidden style="height:75vh;min-height:520px"></iframe>',
+    '</div>\n```\n', sep = "")
+```
+
+`r say("map")`
+
+## `r say("heading_method")`
+
+`r say("method")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- Trips: Just Eat Cycles open trip data, September 2018 to September 2021
+- Routes: CycleStreets, from OpenStreetMap data (© OpenStreetMap contributors)
+- Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
+:::

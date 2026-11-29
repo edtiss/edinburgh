@@ -4,7 +4,8 @@ source("R/words.R")
 source("R/dark_thumbnails.R")
 pages <- c(home = "index.qmd", about = "about.qmd", hangars = "projects/hangars/index.qmd",
            `leith-walk` = "projects/picardy/index.qmd", powderhall = "projects/powderhall/index.qmd",
-           collisions = "projects/junction-costs/index.qmd", commuting = "projects/commuting/index.qmd")
+           collisions = "projects/junction-costs/index.qmd", commuting = "projects/commuting/index.qmd",
+           `just-eat` = "projects/justeat/index.qmd")
 for (p in names(pages)) {
   w <- words(p); x <- readLines(pages[[p]], encoding = "UTF-8", warn = FALSE); new <- x
   for (k in c("title", "subtitle")) {

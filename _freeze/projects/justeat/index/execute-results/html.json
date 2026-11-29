@@ -1,0 +1,15 @@
+{
+  "hash": "e271fa1ad8b3ddf9223b6badc1e92be6",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Just Eat Cycles\"\nsubtitle: \"Edinburgh's previous hire bike scheme, 2018 to 2021.\"\ndate: 2026-11-29\ncategories: [Cycling, Map]\ndescription: \"Where Edinburgh's Just Eat hire bikes went, 2018 to 2021. Pending data from Voi Bikes.\"\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nThis analysis uses data from the earlier Just Eat Cycles scheme, 15 September 2018 to 17 September 2021. It is pending data from Voi Bikes.\n:::\n\nData from the city's previous hire bike scheme, Just Eat, is available, and it's brilliant for showing where latent demand for cycling exists, and where we should be investing in more cycle infrastructure.\n\n```{=html}\n<div class=\"edmap-wrap\"><button type=\"button\" class=\"edmap-full\" hidden>Full screen</button><button type=\"button\" class=\"edmap-load\">Load the map (9 MB)</button><iframe class=\"edmap-frame\" data-src=\"../../maps/justeat.html?embed=1\" data-fill=\"1\" title=\"Just Eat Cycles map\" allow=\"fullscreen\" hidden style=\"height:75vh;min-height:520px\"></iframe></div>\n```\n\n\"Live day\" replays Saturday 20 June 2020, with 1,965 trips. \"All routes\" draws 390,590 trips; 97% of them have a street route.\n\n## Method\n\nThe trip data records where and when each bike was taken and returned, not the route in between. Routes are those suggested by CycleStreets between the two docking stations. Times are UK time.\n\n::: {.callout-note .sources appearance=\"simple\"}\n## Data\n- Trips: Just Eat Cycles open trip data, September 2018 to September 2021\n- Routes: CycleStreets, from OpenStreetMap data (© OpenStreetMap contributors)\n- Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)\n:::\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-88366ee7e90d1be1864f89960523b996.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8453705825a4369e9066df7257467b09.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-88366ee7e90d1be1864f89960523b996.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-8453705825a4369e9066df7257467b09.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -386,6 +386,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     </ul>
   </li>
   <li class="nav-item">
+    <a class="nav-link" href="../../projects/justeat/index.html"> 
+<span class="menu-text">Just Eat bikes</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
 <span class="menu-text">About</span></a>
   </li>  
@@ -558,6 +562,18 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
 
   }
+
+  // large maps load when asked for
+
+  document.addEventListener("click", function (e) {
+
+    var b = e.target.closest && e.target.closest(".edmap-load"); if (!b) return;
+
+    var w = b.parentElement, f = w.querySelector("iframe.edmap-frame");
+
+    f.src = f.dataset.src; f.hidden = false; w.querySelector(".edmap-full").hidden = false; b.remove();
+
+  });
 
   document.addEventListener("click", function (e) {
 

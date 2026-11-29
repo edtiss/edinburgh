@@ -49,6 +49,8 @@ website:
             href: projects/commuting/index.qmd
           - text: "Interactive map"
             href: projects/commuting/map.qmd
+      - text: "Just Eat bikes"
+        href: projects/justeat/index.qmd
       - href: about.qmd
         text: About
     right:
