@@ -55,7 +55,9 @@ website:
         href: projects/housing/index.qmd
       - text: "Parking"
         href: projects/parking/index.qmd
-      - text: "Just Eat bikes"
+      - text: "Bus speeds"
+        href: projects/bus-speeds/index.qmd
+      - text: "Just Eat"
         href: projects/justeat/index.qmd
       - text: "About"
         menu:

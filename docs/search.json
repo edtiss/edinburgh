@@ -189,11 +189,11 @@
     "text": "Commutes to and from each area, from the 2022 census adjusted to 2024.\n\n\n\nFull screen"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Edinburgh Data Arsenal",
+    "objectID": "projects/bus-speeds/index.html",
+    "href": "projects/bus-speeds/index.html",
+    "title": "Bus speeds",
     "section": "",
-    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025, 2027 pricesEvidenceMap\nWalking and cycling70,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,100Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; 1,461 spaces are filled.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nReuse any of it with credit to @edtiss. About."
+    "text": "Coming soon.\n\n\n\nThe plan is to analyse bus speeds across Edinburgh."
   },
   {
     "objectID": "about.html",
@@ -201,6 +201,13 @@
     "title": "About",
     "section": "",
     "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh.\nI’m not interested in blame. I’m interested in reducing the number of people injured and killed in Edinburgh, and in making it a better city to walk and cycle in. This is the evidence: use it.\nCharts and text are CC BY 4.0: put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.\nSpotted a mistake? Tell me on Bluesky."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Edinburgh Data Arsenal",
+    "section": "",
+    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025, 2027 pricesEvidenceMap\nWalking and cycling70,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,100Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; 1,461 spaces are filled.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nReuse any of it with credit to @edtiss. About."
   },
   {
     "objectID": "projects/commuting/index.html",
