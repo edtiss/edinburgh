@@ -30,7 +30,7 @@ How I modelled it
 @@ model
 I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.
 
-I routed commutes from the 2022 census twice, with and without the path. Each area's commuters start and end at 10 random street points. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone's best route, they are counted.
+I routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone's best route, they are counted.
 
 For most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey.
 
@@ -42,13 +42,13 @@ About {cycle_commuters} people who already cycle to work would find the path the
 
 Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by {factor}, based on bike counts around Leith Walk. People walking are estimated from counts on the bridge at the Shore: {ratio} on foot for every cyclist. It is a street bridge, so that is probably high for a path.
 
-That gives about {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be about {switch} in all.
+That gives about {bikes} trips a day by bike and {foot} on foot.
 
 @@ chart_sections
-Powderhall path, Edinburgh: potential commute trips by section
+Powderhall path, Edinburgh: commute trips by section
 
 @@ chart_sections_sub
-Trips a weekday, west to east
+People who walk and cycle to work today, trips a weekday, west to east
 
 @@ heading_limits
 Uncertainty
