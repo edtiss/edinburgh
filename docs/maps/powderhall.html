@@ -70,7 +70,7 @@
   map.attributionControl.setPrefix(false);
   map.attributionControl.addAttribution('Routes from OpenStreetMap data and the 2022 census; model and map by @edtiss');
   map.createPane('entries').style.zIndex = 430;
-  var renderer = L.canvas({padding: 0.5, tolerance: 4}), dots = L.canvas({pane: 'entries'});
+  var renderer = L.canvas({padding: 0.5, tolerance: 4}), dots = L.svg({pane: 'entries'});   // SVG, so only the dots themselves take the pointer
   var lines = L.featureGroup().addTo(map), entries = L.featureGroup().addTo(map);
 
   function draw() {
@@ -84,7 +84,7 @@
       for (var i = 0; i < c.length; i += 2) pts.push([c[i + 1], c[i]]);
       var n = v.val(l);
       L.polyline(pts, {renderer: renderer, color: col, weight: 0.4 + 9 * n / max, opacity: 0.85, lineCap: 'round'})
-        .bindTooltip((l[2] === 1 ? 'Powderhall path' : String(l[3] || 'Unnamed street or path').replace(/[<&]/g, '')) + '<br>' + fmt(n) + ' ' + v.what + ' a weekday', {sticky: true})
+        .bindTooltip(card(l), {sticky: true})
         .addTo(lines);
     });
     if (!fitted && shown.length) {              // open on the area the path serves
@@ -92,6 +92,13 @@
       map.fitBounds([[55.925, -3.255], [55.99, -3.095]], narrow ? {paddingTopLeft: [6, h + 16]} : {paddingTopLeft: [300, 10]});
       fitted = true;
     }
+  }
+  // what is on this stretch: cycling and walking, today's commuters or the potential, to match the view
+  function card(l) {
+    var today = mode === 'walk' || mode === 'bike';
+    var c = today ? bike(l) : potBike(l), w = today ? walk(l) : potWalk(l);
+    return '<b>' + (l[2] === 1 ? 'Powderhall path' : String(l[3] || 'Unnamed street or path').replace(/[<&]/g, '')) + '</b><br>Cycling: ' + fmt(c) +
+      '<br>Walking: ' + fmt(w) + '<br><span style="opacity:.75">' + (today ? 'commute trips a weekday today' : 'potential commute trips a weekday') + '</span>';
   }
   function paintEntries() {
     entries.clearLayers();

@@ -3,9 +3,7 @@
   "result": {
     "engine": "knitr",
     "markdown": "---\ntitle: \"Energy\"\nsubtitle: \"How much energy Edinburgh uses, and where it comes from.\"\ncategories: [Energy]\ndescription: \"Energy in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to use live open data from the grid to estimate how much energy Edinburgh is using, where it comes from (England, the rest of Scotland, East Lothian and so on) and which sources generate it: how much of our consumption is renewable, non-renewable or nuclear.\n\nI'd like to do the same for gas and water, if the data exists.\n",
-    "supporting": [
-      "index_files"
-    ],
+    "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

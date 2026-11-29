@@ -277,7 +277,7 @@
     function mark() {
       if (ring) { map.removeLayer(ring); ring = null; }
       if (st.sel) { const l = sets[st.set].layers[st.sel.l], i = st.sel.i;
-        ring = L.circle([l.lat[i], l.lon[i]], { pane: "edmapData", radius: effR(l.r[i], l.lat[i]) * 1.1, color: S.isDark() ? "#fff" : "#1b2127", weight: 2, fill: false, interactive: false }).addTo(map); }
+        ring = L.circle([l.lat[i], l.lon[i]], { pane: "edmapData", radius: effR(l.r[i], l.lat[i]) * 1.15, color: S.isDark() ? "#fff" : "#1b2127", weight: 4, fill: false, interactive: false }).addTo(map); }
     }
     function detail() {
       $(".detail").innerHTML = st.sel ? '<div class="pop">' + sets[st.set].layers[st.sel.l].html[st.sel.i] + "</div>" : '<div class="none"></div>';
