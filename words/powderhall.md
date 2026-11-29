@@ -42,13 +42,13 @@ About {cycle_commuters} people who already cycle to work would find the path the
 
 Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by {factor}, based on bike counts around Leith Walk. People walking are estimated from counts on the bridge at the Shore: {ratio} on foot for every cyclist. It is a street bridge, so that is probably high for a path.
 
-That gives about {bikes} trips a day by bike and {foot} on foot.
+That gives about {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be about {switch} in all.
 
 @@ chart_sections
-Powderhall path, Edinburgh: commute trips by section
+Powderhall path, Edinburgh: potential commute trips by section
 
 @@ chart_sections_sub
-People who walk and cycle to work today, trips a weekday, west to east
+Today's walking and cycling commuters plus half the drivers who could switch, trips a weekday, west to east
 
 @@ heading_limits
 Uncertainty
