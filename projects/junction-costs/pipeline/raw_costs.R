@@ -94,7 +94,8 @@ local({
                                    party == "Bus driver" ~ "Bus drivers", party == "Motorcyclist" ~ "Motorcyclists",
                                    party == "Cyclist" ~ "Cyclists", TRUE ~ "Others"),
            hurt = case_when(road_user == "Pedestrian" ~ "On foot", road_user == "Cyclist" ~ "On a bike",
-                            road_user == "Car occupant" ~ "In a car", road_user == "Motorcyclist" ~ "On a motorbike", TRUE ~ "Others")) %>%
+                            road_user == "Car occupant" ~ "In a car", road_user == "Motorcyclist" ~ "On a motorbike",
+                            road_user == "Bus occupant" ~ "On a bus", TRUE ~ "Others")) %>%
     group_by(other_party, hurt) %>% summarise(cost_gbp = round(sum(cost)), .groups = "drop")
   write_csv(harm, file.path(out, "cost_by_other_party_and_injured.csv"))
   totals <- tibble(from = format(recent_from), to = format(recent_to), collisions = nrow(coll),

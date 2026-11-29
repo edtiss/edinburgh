@@ -35,7 +35,7 @@ The Powderhall path could carry an estimated {trips} trips a day on foot and by 
 Around 86% of car commutes into the city centre could already be made by walking, cycling or public transport.
 
 @@ card_commute_city
-About 41,000 of the 87,000 car commutes into Edinburgh could be made another way.
+About 41,000 of the 87,000 car commutes into Edinburgh could be made by another method.
 
 @@ card_hangars
 Around {want} people want a spot in a cycle hangar, and only {spaces} spaces are filled.

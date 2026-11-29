@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 How many people would use the Powderhall path?
 
 @@ subtitle
-An old railway that could become a safer, nicer way to walk and cycle.
+An old railway that could become a safer, nicer route for walking and cycling.
 
 @@ map_link
 The routes people would take to use the path.
@@ -30,7 +30,7 @@ How I modelled it
 @@ model
 I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.
 
-I routed commutes from the 2022 census twice, with and without the path. Each area's commuters start and end at 10 random street points. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks are routed the shortest way. If the path is on someone's best route, they are counted.
+I routed commutes from the 2022 census twice, with and without the path. Each area's commuters start and end at 10 random street points. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone's best route, they are counted.
 
 For most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey.
 

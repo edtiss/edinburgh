@@ -1,14 +1,16 @@
 other_party,hurt,cost_gbp
 Bus drivers,In a car,2008156
 Bus drivers,On a bike,1736396
+Bus drivers,On a bus,23536299
 Bus drivers,On a motorbike,759317
 Bus drivers,On foot,20980800
-Bus drivers,Others,23605775
+Bus drivers,Others,69476
 Car drivers,In a car,75911145
 Car drivers,On a bike,54275178
+Car drivers,On a bus,3788498
 Car drivers,On a motorbike,23338050
 Car drivers,On foot,95101302
-Car drivers,Others,8255374
+Car drivers,Others,4466877
 Cyclists,In a car,1901698
 Cyclists,On a bike,2443023
 Cyclists,On a motorbike,171282
@@ -19,11 +21,13 @@ Motorcyclists,On a motorbike,9463555
 Motorcyclists,On foot,2555244
 Others,In a car,2052023
 Others,On a bike,1220464
+Others,On a bus,431325
 Others,On a motorbike,530489
 Others,On foot,1260690
-Others,Others,1216310
+Others,Others,784985
 Van and lorry drivers,In a car,13335641
 Van and lorry drivers,On a bike,13762140
+Van and lorry drivers,On a bus,856971
 Van and lorry drivers,On a motorbike,3742531
 Van and lorry drivers,On foot,15178118
-Van and lorry drivers,Others,7910401
+Van and lorry drivers,Others,7053430

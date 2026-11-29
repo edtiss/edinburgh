@@ -31,7 +31,7 @@ Injury costs by other party
 It's roughly 50:50 on contributory factors for collisions between vehicles and pedestrians. But, to state the obvious, those collisions would not have occurred without a driver being present. By cost, drivers v cyclists is {drivers}% v {cyclists}%. Where no one else was involved, the cost counts against the vehicle the injured person was in or on.
 
 @@ chart_party
-Edinburgh road injuries: who was on the other side, and who got hurt
+Edinburgh road injury costs by other party and casualty type
 
 @@ chart_party_sub
 Cost of injuries, 2021 to 2025, at 2027 prices

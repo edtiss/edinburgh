@@ -1,6 +1,7 @@
 # Runs before every render. 1) Copies each page's title and subtitle from words/ into the page.
 # 2) Builds the little script that keeps the site light by day and dark by night. @edtiss
 source("R/words.R")
+source("R/dark_thumbnails.R")
 pages <- c(home = "index.qmd", about = "about.qmd", hangars = "projects/hangars/index.qmd",
            `leith-walk` = "projects/picardy/index.qmd", powderhall = "projects/powderhall/index.qmd",
            collisions = "projects/junction-costs/index.qmd", commuting = "projects/commuting/index.qmd")

@@ -30,7 +30,7 @@ h100 <- function(x) fmt(round(x, -2))
 
 
 ::: {.map-cta}
-[![](thumbnail.png){fig-alt="Map of cycle hangars"}](map.html)
+[![](thumbnail.png){.thumb-light fig-alt="Map of cycle hangars"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of cycle hangars"}](map.html)
 
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}

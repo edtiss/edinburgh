@@ -5,7 +5,7 @@ Save, then double-click "Publish my words".
 It's not only the Lothians to blame for Edinburgh's congestion
 
 @@ subtitle
-Most car commutes into the city centre could already be made another way.
+Most car commutes into the city centre could already be made by another method.
 
 @@ map_link
 Commutes to and from every area, and how people travel.

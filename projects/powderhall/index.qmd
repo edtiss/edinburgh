@@ -1,6 +1,6 @@
 ---
 title: "How many people would use the Powderhall path?"
-subtitle: "An old railway that could become a safer, nicer way to walk and cycle."
+subtitle: "An old railway that could become a safer, nicer route for walking and cycling."
 date: 2026-11-28
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
@@ -31,7 +31,7 @@ fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", 
 
 
 ::: {.map-cta}
-[![](thumbnail.png){fig-alt="Map of the Powderhall path and the routes to it"}](map.html)
+[![](thumbnail.png){.thumb-light fig-alt="Map of the Powderhall path and the routes to it"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of the Powderhall path and the routes to it"}](map.html)
 
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}

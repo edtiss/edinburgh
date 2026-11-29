@@ -91,6 +91,8 @@ jsonlite::write_json(list(
 cw <- read.csv(file.path(src, "citywide_flows.csv"))
 trips <- function(b, w, cp, cwk) 2 * (b + w + 0.5 * (cp + cwk))       # as the map counts them
 keep <- with(cw, type == "path" | trips(bike, walk, car_pool, car_walk) >= 60 | 2 * walk >= 40 | 2 * bike >= 30 |
+               2 * (bike + 0.5 * car_pool) >= 40 | 2 * (walk + 0.5 * car_walk) >= 40 |
+               2 * (bike_via + 0.5 * car_pool_via) >= 10 | 2 * (walk_via + 0.5 * car_walk_via) >= 6 |
                trips(bike_via, walk_via, car_pool_via, car_walk_via) >= 20 | 2 * walk_via >= 4 | 2 * bike_via >= 10)
 cw <- cw[keep, ]
 nms <- sort(unique(ifelse(is.na(cw$name), "", cw$name)))

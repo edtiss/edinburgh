@@ -29,7 +29,7 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 ```
 
 ::: {.map-cta}
-[![](thumbnail.png){fig-alt="Map of Edinburgh road collisions"}](map.html)
+[![](thumbnail.png){.thumb-light fig-alt="Map of Edinburgh road collisions"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of Edinburgh road collisions"}](map.html)
 
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}
@@ -49,11 +49,11 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 
 ```{r party}
 hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"]], "In a car" = jco_names[["blue"]],
-               "On a motorbike" = jco_names[["light_blue"]], "Others" = jco_names[["grey"]])
+               "On a motorbike" = jco_names[["light_blue"]], "On a bus" = "#8F7700", "Others" = jco_names[["grey"]])
 h <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_types = FALSE) |>
   pivot_wider(names_from = hurt, values_from = cost_gbp, values_fill = 0)
 h <- h[order(h$other_party == "Others", -rowSums(h[names(hurt_cols)])), ]
-edchart_bars(h$other_party, as.matrix(h[names(hurt_cols)]), colours = hurt_cols, format = function(v) gbpm(v, 0), key_title = "Hurt:",
+edchart_bars(h$other_party, as.matrix(h[names(hurt_cols)]), colours = hurt_cols, format = function(v) gbpm(v, 0), key_title = "Injured:",
              title = say("chart_party"),
              subtitle = say("chart_party_sub"), source = src)
 ```

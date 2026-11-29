@@ -1,6 +1,6 @@
 ---
 title: "It's not only the Lothians to blame for Edinburgh's congestion"
-subtitle: "Most car commutes into the city centre could already be made another way."
+subtitle: "Most car commutes into the city centre could already be made by another method."
 date: 2026-11-28
 categories: [Commuting, Traffic, Census]
 image: thumbnail.png
@@ -25,7 +25,7 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/its-not-only-the-lothian
 ```
 
 ::: {.map-cta}
-[![](thumbnail.png){fig-alt="Map of Edinburgh commutes"}](map.html)
+[![](thumbnail.png){.thumb-light fig-alt="Map of Edinburgh commutes"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of Edinburgh commutes"}](map.html)
 
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}
