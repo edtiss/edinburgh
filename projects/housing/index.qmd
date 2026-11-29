@@ -1,0 +1,18 @@
+---
+title: "Edinburgh Housing"
+subtitle: "Wages, rents, house prices and who owns what, over time."
+categories: [Housing]
+description: "Housing in Edinburgh: coming soon."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("housing")
+```
+
+::: {.callout-note appearance="simple"}
+`r say("status")`
+:::
+
+`r say("body")`

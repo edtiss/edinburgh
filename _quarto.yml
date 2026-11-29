@@ -49,6 +49,10 @@ website:
             href: projects/commuting/index.qmd
           - text: "Interactive map"
             href: projects/commuting/map.qmd
+      - text: "Energy"
+        href: projects/energy/index.qmd
+      - text: "Housing"
+        href: projects/housing/index.qmd
       - text: "Just Eat bikes"
         href: projects/justeat/index.qmd
       - href: about.qmd

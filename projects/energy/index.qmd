@@ -1,0 +1,18 @@
+---
+title: "Edinburgh Energy"
+subtitle: "How much energy Edinburgh uses, and where it comes from."
+categories: [Energy]
+description: "Energy in Edinburgh: coming soon."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("energy")
+```
+
+::: {.callout-note appearance="simple"}
+`r say("status")`
+:::
+
+`r say("body")`
