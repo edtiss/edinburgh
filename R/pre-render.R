@@ -1,0 +1,19 @@
+# Runs before every render. 1) Copies each page's title and subtitle from words/ into the page.
+# 2) Builds the little script that keeps the site light by day and dark by night. @edtiss
+source("R/words.R")
+pages <- c(home = "index.qmd", about = "about.qmd", hangars = "projects/hangars/index.qmd",
+           `leith-walk` = "projects/picardy/index.qmd", powderhall = "projects/powderhall/index.qmd",
+           collisions = "projects/junction-costs/index.qmd", commuting = "projects/commuting/index.qmd")
+for (p in names(pages)) {
+  w <- words(p); x <- readLines(pages[[p]], encoding = "UTF-8", warn = FALSE); new <- x
+  for (k in c("title", "subtitle")) {
+    i <- grep(paste0("^", k, ":"), new)[1]
+    if (!is.na(i)) new[i] <- paste0(k, ": \"", gsub("\"", "'", w(k), fixed = TRUE), "\"")
+  }
+  if (!identical(new, x)) writeLines(new, pages[[p]], useBytes = TRUE)
+}
+theme <- c("<script>", readLines("assets/sun.js", warn = FALSE),
+  "try { if (!sessionStorage.getItem('ed-theme-chosen')) localStorage.setItem('quarto-color-scheme', edSun.isNight() ? 'alternate' : 'default'); } catch (e) {}",
+  "document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);",
+  "</script>")
+if (!file.exists("assets/theme-head.html") || !identical(readLines("assets/theme-head.html", warn = FALSE), theme)) writeLines(theme, "assets/theme-head.html")

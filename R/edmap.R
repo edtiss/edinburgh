@@ -66,6 +66,7 @@ edmap_page <- function(name, title, dir = "maps") {
     "<link rel=\"stylesheet\" href=\"../assets/edmap/edmap.css\">",
     "<style>body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#101316}body.embed{padding:0;background:transparent}</style>",
     "</head><body><div id=\"map\"></div>",
+    "<script src=\"../assets/sun.js\"></script>",
     "<script src=\"../assets/leaflet/leaflet.js\"></script>",
     "<script src=\"../assets/edmap/edmap.js\"></script>",
     "<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');",
@@ -99,11 +100,10 @@ edmap_areas <- function(x, value = NULL, name = NULL, tolerance_m = 20) {
 edmap_embed <- function(name, height = 760, fill = FALSE, root = "../..") {
   q <- if (fill) "?embed=1&fill=1" else "?embed=1"
   style <- if (fill) "height:calc(100vh - 130px);min-height:520px" else sprintf("height:%dpx", height)
-  htmltools::tagList(
-    htmltools::tags$iframe(src = sprintf("%s/maps/%s.html%s", root, name, q), class = "edmap-frame",
-                           loading = "lazy", title = name, style = style, `data-fill` = if (fill) "1"),
-    if (!fill) htmltools::tags$p(class = "edmap-open",
-                      htmltools::tags$a(href = sprintf("%s/maps/%s.html", root, name), "Open the map full screen")))
+  htmltools::tags$div(class = "edmap-wrap",
+    htmltools::tags$button(type = "button", class = "edmap-full", "Full screen"),
+    htmltools::tags$iframe(src = sprintf("%s/maps/%s.html%s", root, name, q), class = "edmap-frame", allow = "fullscreen",
+                           loading = "lazy", title = name, style = style, `data-fill` = if (fill) "1"))
 }
 
 # ------------------------------------------------------------------------------

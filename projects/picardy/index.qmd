@@ -1,6 +1,6 @@
 ---
-title: "Leith Walk cycle lane counter"
-subtitle: "How many cyclists use the Leith Walk lane at the Omni Centre, every day since 2021."
+title: "Leith Walk cycle lane"
+subtitle: "Cycle journeys past the Omni Centre, every day since 2021."
 date: 2026-11-28
 categories: [Cycling, Counts]
 image: thumbnail.png
@@ -11,6 +11,8 @@ description: "Daily cycle counts on Leith Walk at Picardy Place since 2021: reco
 #| include: false
 source("R/edtiss_style.R")
 source("R/site.R")
+source("R/words.R")
+say <- words("leith-walk")
 source("R/edchart.R")
 library(tidyverse)
 dir <- "projects/picardy/data"
@@ -18,6 +20,7 @@ d <- read_csv(file.path(dir, "picardy_counts.csv"), show_col_types = FALSE) |>
   mutate(year = year(date), doy = yday(date), date_2000 = `year<-`(date, 2000),
          weekend = wday(date, week_start = 1) > 5)
 fmt <- function(x) format(round(x), big.mark = ",")
+k10 <- function(x) format(round(x, -4), big.mark = ",", scientific = FALSE)   # yearly totals: nearest 10,000
 # "14 August 2026" with no leading zero; "%-d" only works on Linux/Mac, not Windows
 fdate <- function(x, weekday = FALSE)
   paste(c(if (weekday) format(x, "%A"), as.integer(format(x, "%d")), format(x, "%B %Y")), collapse = " ")
@@ -33,16 +36,18 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/are-edinburghs-cyclists-
 ```
 
 ::: findings
-<div class="red"><b>`r fmt(rec$count)`</b><span>cyclists on `r fdate(rec$date, weekday = TRUE)`, the busiest day on record</span></div>
-<div><b>`r fmt(m$mean[m$year == 2026])`</b><span>a day so far in 2026, up from `r fmt(m$mean[m$year == 2025])` in 2025</span></div>
-<div class="yellow"><b>`r round(m$mean[m$year == 2026] / m$mean[m$year == 2022], 1)`x</b><span>the daily average of 2022</span></div>
+<div class="red"><b>`r fmt(rec$count)`</b><span>`r say("finding_record", date = fdate(rec$date, weekday = TRUE))`</span></div>
+<div><b>`r fmt(m$mean[m$year == 2026])`</b><span>`r say("finding_now", last = fmt(m$mean[m$year == 2025]))`</span></div>
+<div class="yellow"><b>`r round(m$mean[m$year == 2026] / m$mean[m$year == 2022], 1)`x</b><span>`r say("finding_times")`</span></div>
 :::
 
-The counter sits on the Leith Walk cycle lane outside the Omni Centre. Data runs from August 2021 to `r fdate(last)`. Some days are missing: the counter has gaps, and I've left them as gaps unless I say otherwise.
+`r say("intro")`
 
-## Daily counts
+`r say("data_note", last = fdate(last))`
 
-Each dot is a day. Winter is slow, summer is busy, and 2026 is well ahead. Hover over the chart (or tap it on a phone) to see the count for any day.
+## `r say("heading_daily")`
+
+`r say("daily")`
 
 ```{r years-data}
 # Data for the interactive chart below (drawn with Observable Plot, which comes with Quarto,
@@ -63,7 +68,7 @@ ojs_define(picardy_days = transmute(yd, year = as.character(year), d2000 = forma
 ```
 
 ::: {.ojs-chart}
-<b class="edc-title">Daily cycle counts on the Leith Walk lane, Edinburgh</b><span class="edc-sub">Daily counts, with a smoothed line for each year</span>
+<b class="edc-title">`r say("chart_daily")`</b><span class="edc-sub">`r say("chart_daily_sub")`</span>
 
 ```{ojs}
 //| label: years
@@ -116,9 +121,7 @@ picardyChart = {
 <div class="ojs-cap">Data: Cycling Scotland; graph by @edtiss</div>
 :::
 
-## Annual totals
-
-Counter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the `mice` package, from day of year, day of week and year), so these totals are estimates.
+## `r say("heading_annual")`
 
 ```{r annual}
 set.seed(42)
@@ -138,45 +141,33 @@ imp <- mice::mice(as.data.frame(select(x6, count, doy, wd, mo, y)), method = "no
 in26 <- year(x6$date) == 2026
 p26 <- sapply(1:20, function(i) sum(pmax(0, mice::complete(imp, i)$count[in26])))
 n26 <- sum(in26 & !is.na(x6$count)); total26 <- mean(p26)
-edchart_columns(c(annual$y, 2026), c(annual$total, total26), projected = c(rep(FALSE, nrow(annual)), TRUE),
-                projected_label = "2026, projected", title = "Annual cycle traffic on the Leith Walk lane, Edinburgh",
-                subtitle = "Cyclists a year; missing days estimated by multiple imputation",
-                note = paste0("2026: ", n26, " days counted so far; the other ", sum(in26) - n26, " days are imputed. Range across 20 imputations: ",
-                              fmt(min(p26)), " to ", fmt(max(p26)), "."),
-                source = "Cycling Scotland")
+edchart_columns(c(annual$y, 2026), c(annual$total, total26), projected = c(rep(FALSE, nrow(annual)), TRUE), format = k10,
+                projected_label = "2026, projected", title = say("chart_annual"), subtitle = say("chart_annual_sub"),
+                note = paste0("2026: ", n26, " days counted so far; the rest are imputed."), source = "Cycling Scotland")
 ```
 
-2024 and 2025 were about the same: `r fmt(annual$total[annual$y == 2024])` and `r fmt(annual$total[annual$y == 2025])`. The 2026 figure, in yellow, is a projection: about `r fmt(total26)`. Counter gaps, in days: `r paste(annual$y, annual$missing, sep = " = ", collapse = ", ")`.
+`r say("annual", y2024 = k10(annual$total[annual$y == 2024]), y2025 = k10(annual$total[annual$y == 2025]), y2026 = k10(total26))`
 
-## Floating bus stops
+## `r say("heading_floating")`
 
 ```{r floating}
 fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
-# counted days from August 2021, with gaps in 2022 to 2025 filled as in the annual totals
-trips <- sum(d$count[d$year == 2021]) + sum(annual$total[annual$y %in% 2022:2025])
-per_day <- fs$bus_passengers_estimate / (as.numeric(as.Date("2025-12-31") - as.Date("2021-01-01")) + 1)
 ```
 
-Next to the counter, the two southbound stops on Leith Street (JA and JB) are floating bus stops: passengers cross the cycle lane to get between the pavement and the bus.
+`r say("floating")`
 
 ::: findings
-<div class="yellow"><b>`r fs$cyclist_pedestrian_within_100m`</b><span>pedestrians recorded by police as injured in a collision involving a cyclist within 100 metres of the stops, `r fs$from` to `r fs$to`</span></div>
-<div><b>`r round(trips / 1e6)` million</b><span>cycle trips, about, at the counter beside them from August 2021 to the end of 2025</span></div>
-<div><b>`r fs$bus_passengers_estimate / 1e6` million</b><span>bus passengers getting on or off there in `r fs$from` to `r fs$to`, by my rough estimate</span></div>
+<div class="yellow"><b>`r fs$cyclist_pedestrian_within_100m`</b><span>`r say("finding_floating_zero")`</span></div>
+<div><b>2 million</b><span>`r say("finding_floating_cyclists")`</span></div>
+<div><b>`r fs$bus_passengers_estimate / 1e6` million</b><span>`r say("finding_floating_bus")`</span></div>
 :::
 
-Across Edinburgh over the same five years, motor vehicles hit and injured `r fs$pedestrians_hit_by_motor_vehicles_citywide` pedestrians.
+`r say("floating_more")`
 
-What this does and does not show:
-
-- The figures are police-reported injuries (STATS19). Falls, near misses and injuries nobody reported to the police are not in them. The nearest such collision on record is about `r fmt(round(fs$nearest_cyclist_pedestrian_m, -1))` metres from the stops.
-- It is about pedestrians hurt by cyclists only. Motor vehicles did injure pedestrians near these stops in the period.
-- The counter records everyone passing it, so not every trip passed these two stops.
-- The bus figure is an estimate, not a measurement. Lothian Buses refused my Freedom of Information request for passenger numbers at the stops. It assumes about `r fmt(round(per_day, -2))` people a day getting on or off across the two, a high figure chosen because this is a very busy stop.
+[`r say("floating_sources")`]{.small}
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), `r format(min(d$date), "%B %Y")` to `r format(last, "%B %Y")`
 - Injuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org
-- Open code and data: the tables behind this page and the script that pulls them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/picardy).
 :::

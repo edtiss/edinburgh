@@ -76,7 +76,15 @@
     }
     return { show };
   }
-  const systemDark = () => !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  // dark between sunset and sunrise in Edinburgh (assets/sun.js), whatever the device is set to
+  const systemDark = () => window.edSun ? window.edSun.isNight() : false;
+  // "Full screen": the page around the map makes the frame fill the window and tells the map
+  window.addEventListener("message", e => {
+    if (!e.data || typeof e.data.edmapMax !== "boolean") return;
+    document.body.classList.toggle("max", e.data.edmapMax);
+    setTimeout(() => window.dispatchEvent(new Event("resize")), 60);
+  });
+  window.addEventListener("keydown", e => { if (e.key === "Escape" && window.parent !== window) window.parent.postMessage({ edmapClose: true }, "*"); });
   const urlTheme = () => { const m = /[?&]theme=(dark|light)/.exec(location.search); return m ? m[1] : null; };
 
   /* ---- the shared shell: markup, Leaflet map, basemap and theme switching --------- */
@@ -272,7 +280,7 @@
         ring = L.circle([l.lat[i], l.lon[i]], { pane: "edmapData", radius: effR(l.r[i], l.lat[i]) * 1.1, color: S.isDark() ? "#fff" : "#1b2127", weight: 2, fill: false, interactive: false }).addTo(map); }
     }
     function detail() {
-      $(".detail").innerHTML = st.sel ? '<div class="pop">' + sets[st.set].layers[st.sel.l].html[st.sel.i] + "</div>" : '<div class="none">Tap a circle or a name in the list to see its numbers.</div>';
+      $(".detail").innerHTML = st.sel ? '<div class="pop">' + sets[st.set].layers[st.sel.l].html[st.sel.i] + "</div>" : '<div class="none"></div>';
     }
     function rank() {
       const R = sets[st.set].rank || [];

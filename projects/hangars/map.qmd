@@ -10,6 +10,8 @@ body-classes: map-page
 #| include: false
 source("R/edtiss_style.R")
 source("R/edmap.R")
+source("R/words.R")
+say <- words("hangars")
 source("R/site.R")
 library(tidyverse)
 library(sf)
@@ -19,8 +21,7 @@ req  <- read_csv(file.path(dir, "requests.csv"), show_col_types = FALSE)
 wards <- st_read(file.path(dir, "wards.geojson"), quiet = TRUE)
 ```
 
-
-The first view shows **total demand** at each hangar: everyone who has a space plus everyone on the waiting list. The red circle is total demand and the blue circle inside it is spaces filled, so the more red you can see, the further demand outstrips supply. *Requests for new hangars* shows where people are asking for a hangar that doesn't exist yet. Tap a circle for its numbers, or read the [analysis](index.html).
+`r say("map_intro")`
 
 ```{r map}
 #| output: false
@@ -88,7 +89,7 @@ edmap_bubbles_write(
   groups_label = "Show", sets_label = "Year",
   legend = list(),
   title = "Edinburgh cycle hangars",
-  lede = "Every cycle hangar in the city: how many people want a space, how many spaces are filled, and where people are asking for more.",
+  lede = NULL,
   facts = c(sprintf("<b>%s</b> total demand for hangar spaces in 2026", num(sum(hang$total_demand_26, na.rm = TRUE))),
             sprintf("<b>%s</b> spaces filled", num(sum(hang$spaces_filled_26, na.rm = TRUE))),
             sprintf("<b>%s</b> asking for a hangar where there isn't one", num(sum(req$Requests_26, na.rm = TRUE)))),
@@ -99,7 +100,7 @@ edmap_bubbles_write(
   areas = edmap_areas(wards, name = "Ward_Name"),
   landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
   rank = list(title = "Highest total demand (demand / spaces filled)"),
-  note = "Circle size shows people. A hangar's red circle is its total demand: spaces filled plus the waiting list. The blue circle inside is spaces filled, so the red you can see is demand the hangar can't meet. The list shows total demand / spaces filled. Hangars at the same spot are combined. People can be on more than one waiting list, so the true number of people is lower than the sum.",
+  note = "Hangars at the same spot are combined. People can be on more than one waiting list, and may also have requested a new hangar.",
   source = "City of Edinburgh Council (Freedom of Information), 2024 to 2026; wards from City of Edinburgh Council; postcodes from ONS"
 )
 ```

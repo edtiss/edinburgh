@@ -1,10 +1,18 @@
 ---
 title: "Edinburgh Data Arsenal"
-subtitle: "Evidence to support campaigns in Edinburgh."
+subtitle: "Evidence for active travel in Edinburgh."
 toc: false
 execute:
   freeze: false
 ---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("home")
+```
+
+`r say("intro")`
 
 ```{r evidence}
 #| output: asis
@@ -12,4 +20,4 @@ source("R/evidence.R")
 evidence_cards()
 ```
 
-Every figure comes from public data, with the R code behind it, so anyone can check it. Reuse it with credit to @edtiss, and [read more about the site](about.qmd).
+`r say("outro")`

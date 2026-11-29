@@ -1,18 +1,13 @@
 ---
 title: "About"
+subtitle: "Edinburgh Data Arsenal"
 toc: false
 ---
 
-I'm Edward Tissiman (**@edtiss**). I live in Edinburgh and dig through its open data: buses, cycling, roads, housing, commuting.
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("about")
+```
 
-The Edinburgh Data Arsenal exists to give people the data to support campaigns across Edinburgh. Find where a change would make the city work better. Show the evidence plainly. Let anyone check it, and use it.
-
-## How it's made
-
-Every page is written in [Quarto](https://quarto.org) with R, from public data, and rebuilt from the full source on [GitHub](https://github.com/edtiss/edinburgh-analysis). The interactive maps use Esri's light and dark grey background maps, built from [OpenStreetMap](https://www.openstreetmap.org/copyright) and other data.
-
-## Reuse
-
-Text and charts are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): put them in your campaign, with credit to @edtiss. Code is [MIT](https://github.com/edtiss/edinburgh-analysis/blob/main/LICENSE). Each dataset keeps its own licence, given on its page.
-
-Spotted a mistake or have an idea? [Open an issue](https://github.com/edtiss/edinburgh-analysis/issues).
+`r say("body")`

@@ -199,3 +199,11 @@ figure img, .figure img, p > img { border-radius: 4px; }
   .edc-columns .edc-lab { font-size: .8rem; }
   .edc-map { width: 146%; max-width: none; margin-left: -23%; }
 }
+
+// maps: full screen button, and the frame covering the window
+.edmap-wrap { display: flex; flex-direction: column; }
+.edmap-full { align-self: flex-end; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: #fff; background: #0073C2; border: 0; border-radius: 6px; padding: 6px 14px; }
+iframe.edmap-frame.edmap-max { position: fixed; top: 0; left: 0; width: 100vw !important; max-width: none; height: 100vh !important; height: 100dvh !important; z-index: 10000; border-radius: 0 !important; margin: 0 !important; background: #fff; }
+.edmap-close { position: fixed; top: 10px; right: 10px; z-index: 10001; font-size: .85rem; font-weight: 600; color: #fff; background: #1b2127; border: 1px solid #fff; border-radius: 6px; padding: 6px 14px; }
+html.edmap-locked, html.edmap-locked body { overflow: hidden; }
+html.edmap-locked #quarto-header { display: none !important; }

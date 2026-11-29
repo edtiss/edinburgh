@@ -1,6 +1,6 @@
 ---
 title: "Edinburgh's cycle storage challenge"
-subtitle: "The waiting list for a bike hangar has doubled in two years. The hangars haven't."
+subtitle: "Around 7,000 people want a spot in a cycle hangar. Only about 1,500 spaces are filled."
 date: 2026-11-28
 categories: [Cycling, Housing, Map]
 image: thumbnail.png
@@ -12,6 +12,8 @@ description: "Every cycle hangar in Edinburgh, total demand against spaces fille
 source("R/edtiss_style.R")
 source("R/edmap.R")
 source("R/site.R")
+source("R/words.R")
+say <- words("hangars")
 source("R/edchart.R")
 library(tidyverse)
 library(sf)
@@ -21,20 +23,24 @@ req  <- read_csv(file.path(dir, "requests.csv"), show_col_types = FALSE)
 wards <- st_read(file.path(dir, "wards.geojson"), quiet = TRUE)
 tot <- function(x) sum(x, na.rm = TRUE)
 fmt <- function(x) format(round(x), big.mark = ",")
+# people who want a spot: demand adjusted for people on more than one list, plus requests
+want <- function(y) tot(hang[[paste0("total_demand_", y, "_adj")]]) + tot(req[[paste0("Requests_", y)]])
+h100 <- function(x) fmt(round(x, -2))
 ```
 
 
 ::: {.map-cta}
-[![](thumbnail.png){fig-alt="Preview of the hangars map"}](map.html)
+[![](thumbnail.png){fig-alt="Map of cycle hangars"}](map.html)
 
-**Start with the map.** Every hangar, its total demand against the spaces filled, and every request for a new one. Flip between years to see where it got worse.<br/>
-[Open the interactive map &rarr;](map.html){.btn}
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
 :::
 
 ::: findings
-<div class="red"><b>`r fmt(tot(hang$total_demand_26))`</b><span>total demand for hangar spaces in 2026 (people with a space or waiting for one), up from `r fmt(tot(hang$total_demand_24))` in 2024</span></div>
-<div><b>`r fmt(tot(hang$spaces_filled_26))`</b><span>spaces filled, up from `r fmt(tot(hang$spaces_filled_24))`</span></div>
-<div class="yellow"><b>`r fmt(tot(req$Requests_26))`</b><span>people asking for a hangar where there isn't one</span></div>
+<div class="red"><b>`r h100(want("26"))`</b><span>`r say("finding_want")`</span></div>
+<div><b>`r fmt(tot(hang$spaces_filled_26))`</b><span>`r say("finding_spaces")`</span></div>
+<div><b>`r fmt(tot(hang$waiting_list_26))`</b><span>`r say("finding_waiting")`</span></div>
+<div class="yellow"><b>`r fmt(tot(req$Requests_26))`</b><span>`r say("finding_requests")`</span></div>
 :::
 
 ```{r elsewhere}
@@ -44,13 +50,11 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage
           extra = list("The original analysis on RPubs" = "https://rpubs.com/edtiss/hangars"))
 ```
 
-Demand for spaces in cycle hangars in Edinburgh is up `r round(100 * (tot(hang$total_demand_26) / tot(hang$total_demand_25) - 1))`% in the last 12 months, from `r fmt(tot(hang$total_demand_25))` to `r fmt(tot(hang$total_demand_26))` people either in a hangar or waiting for one. The council provides `r fmt(tot(hang$spaces_filled_26))` spaces.
+`r say("intro", increase = h100(want("26") - want("25")), pct = round(100 * (want("26") / want("25") - 1)), want = h100(want("26")), spaces = fmt(tot(hang$spaces_filled_26)))`
 
-A cycle hangar is a locked shed on the street, for people with nowhere to keep a bike at home. Edinburgh has `r nrow(hang)` of them. Most have a queue. The numbers come from the City of Edinburgh Council under Freedom of Information, for September 2024, 2025 and 2026.
+## `r say("heading_trend")`
 
-## Demand and supply over time
-
-Spaces have grown a little. Total demand, the people with a space plus the people waiting, has grown a lot.
+`r say("trend")`
 
 ```{r trend}
 # the council's yearly log records total demand (spaces filled + waiting list)
@@ -58,32 +62,29 @@ tr <- read_csv(file.path(dir, "trend.csv"), show_col_types = FALSE) |>
   filter(!is.na(Value), Metric %in% c("Spaces filled", "Total demand (spaces filled + waiting list)")) |>
   mutate(Metric = recode(Metric, "Total demand (spaces filled + waiting list)" = "Total demand"))
 edchart_lines(tr$date, tr$Metric, tr$Value, colours = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]),
-              title = "Cycle hangar demand and spaces filled, Edinburgh", subtitle = "People, 2016 to 2026",
+              title = say("chart_trend"), subtitle = say("chart_trend_sub"),
               source = "City of Edinburgh Council (Freedom of Information)", years = seq(2018, 2026, 2))
 ```
 
-## Demand by ward
+## `r say("heading_ward")`
 
-Three wards, Morningside, Leith Walk and Southside / Newington, hold more than half of the total demand, and more than half of the waiting list.
+`r say("ward")`
 
 ```{r wards}
 w <- hang |> group_by(Ward) |> summarise(demand = tot(total_demand_26), filled = tot(spaces_filled_26), .groups = "drop") |>
   filter(demand > 0) |> arrange(desc(demand))
 edchart_bars(w$Ward, cbind("Spaces filled" = w$filled, "Waiting list" = w$demand - w$filled), colours = c(jco_names[["blue"]], jco_names[["red"]]),
-             title = "Cycle hangar demand by Edinburgh ward", subtitle = "Total demand (whole bar) and the spaces filled within it, 2026",
+             title = say("chart_ward"), subtitle = say("chart_ward_sub"),
              source = "City of Edinburgh Council (Freedom of Information)")
 ```
 
-## Limitations
+## `r say("heading_limits")`
 
-Demand here is spaces filled plus people waiting. Someone can be on the list for more than one hangar, so the real number of people is lower than the sum. Hangars close together share many of the same people. I adjusted for that by assuming some overlap between neighbours; the adjusted totals are in the data tables (the `*_adj` columns).
-
-The council's lists carry no hangar ID that stays the same between years, so I matched hangars by location.
+`r say("limits", want = h100(want("26")))`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Hangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)
 - Ward boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
-- Open code and data: the tables behind this page and the script that builds them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/hangars).
 :::

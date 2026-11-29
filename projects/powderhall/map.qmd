@@ -10,11 +10,12 @@ body-classes: map-page
 #| include: false
 source("R/edtiss_style.R")
 source("R/edmap.R")
+source("R/words.R")
+say <- words("powderhall")
 source("R/site.R")
 ```
 
-
-The lines are commute routes that would use the new path, drawn wider where more trips would go. Switch between the total potential, today's walking commuters and today's cycling commuters. The dots are the path's entrances. Read the [analysis](index.html) for how it works.
+`r say("map_intro")`
 
 ```{r map-embed}
 #| echo: false

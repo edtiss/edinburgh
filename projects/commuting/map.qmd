@@ -9,11 +9,12 @@ body-classes: map-page
 ```{r setup}
 #| include: false
 source("R/edmap.R")
+source("R/words.R")
+say <- words("commuting")
 source("R/site.R")
 ```
 
-
-Pick an area, on the map or by name, to see where its **workers** live or where its **residents** work, and how they get there. It covers commutes to a workplace in Edinburgh, from the 2022 census adjusted to 2024. Read the [analysis](index.html) for who could switch from the car.
+`r say("map_intro")`
 
 ```{r map-embed}
 #| echo: false

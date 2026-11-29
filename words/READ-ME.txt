@@ -1,0 +1,6 @@
+How to change the words on the website
+
+1. Open the file for the page in this folder (Notepad is fine). For example hangars.md.
+2. Change the wording. Leave the lines starting @@ alone, and keep anything in {curly brackets}.
+3. Save.
+4. Double-click "Publish my words" in the folder above. It rebuilds the site and asks before publishing.

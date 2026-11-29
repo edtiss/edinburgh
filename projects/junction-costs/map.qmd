@@ -10,6 +10,8 @@ body-classes: map-page
 #| include: false
 source("R/edtiss_style.R")
 source("R/edmap.R")
+source("R/words.R")
+say <- words("collisions")
 source("R/places.R")
 library(tidyverse)
 dir <- "projects/junction-costs/data"
@@ -17,7 +19,7 @@ tot <- read_csv(file.path(dir, "totals_all_collisions.csv"), show_col_types = FA
 pl  <- collision_places(dir) |> filter(type == "Junction")
 ```
 
-Edinburgh junctions where the police recorded an injury collision between 2021 and 2025. Circle size is what those collisions cost; colour shows who was mostly hurt. Tap a circle for its numbers, or read the [analysis](index.html).
+`r say("map_intro")`
 
 ```{r map}
 #| output: false
@@ -31,10 +33,14 @@ pl <- pl |> mutate(grp = case_when(pedestrian_hit >= cyclist_hit & pedestrian_hi
                                  ifelse(fatal > 0, paste0(" (", fatal, " fatal)"), "")))
 
 set_for <- function(d, name, rank_title, by) {
-  layer <- function(g, fill, fill_dark = NULL) {
-    x <- d[d$grp == g, ]
-    edmap_layer(x$lat, x$lon, r_m(x$cost_raw), fill, 0.75, stroke = "#ffffff", weight = 0.5, fill_dark = fill_dark,
-                stroke_dark = "#1b1d20", html = x$html, tip = paste0(x$name, ": ", m(x$cost_raw)))
+  d$size <- if (by == "cost") d$cost_raw else d$adjusted
+  d <- if (by == "cost") arrange(d, desc(cost_raw)) else arrange(d, desc(adjusted), desc(collisions))
+  d$lead <- seq_len(nrow(d)) <= 15                      # the fifteen in the list stand out
+  layer <- function(g, lead, fill, fill_dark = NULL) {
+    x <- d[d$grp == g & d$lead == lead, ]
+    edmap_layer(x$lat, x$lon, r_m(x$size) * if (lead) 0.9 else 0.75, fill, if (lead) 0.95 else 0.28,
+                stroke = if (lead) "#1b2127" else NULL, weight = 1.4,
+                fill_dark = fill_dark, stroke_dark = if (lead) "#ffffff" else NULL, html = x$html, tip = paste0(x$name, ": ", m(x$cost_raw)))
   }
   top <- if (by == "cost") arrange(d, desc(cost_raw)) else arrange(d, desc(adjusted), desc(collisions))
   top <- slice_head(top, n = 15)
@@ -42,7 +48,9 @@ set_for <- function(d, name, rank_title, by) {
        legend = list(list(colour = cols$foot, label = "Mostly people on foot hurt"),
                      list(colour = cols$bike, label = "Mostly people on bikes hurt"),
                      list(colour = cols$vehicle, colourDark = cols$vehicle_dk, label = "Mostly people in vehicles hurt")),
-       layers = list(layer("vehicle", cols$vehicle, cols$vehicle_dk), layer("bike", cols$bike), layer("foot", cols$foot)),
+       layers = Filter(function(l) length(l$lat) > 0, list(
+         layer("vehicle", FALSE, cols$vehicle, cols$vehicle_dk), layer("bike", FALSE, cols$bike), layer("foot", FALSE, cols$foot),
+         layer("vehicle", TRUE, cols$vehicle, cols$vehicle_dk), layer("bike", TRUE, cols$bike), layer("foot", TRUE, cols$foot))),
        rank = lapply(seq_len(nrow(top)), function(i)
          list(label = top$name[i], sub = paste0(top$collisions[i], " collisions, ", top$serious[i], " deadly or serious"),
               tag = if (by == "cost") m(top$cost_raw[i]) else paste0("#", i), lat = top$lat[i], lon = top$lon[i])))
@@ -64,7 +72,7 @@ edmap_bubbles_write(
                list(label = "Whole city", bbox = "all")),
   landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
   rank = list(title = "Costliest junctions"),
-  note = "Circle area shows the raw cost of the collisions there (DfT 2025 values, in 2027 prices). The most dangerous ranking counts deadly and serious collisions the same. The totals above count every collision; the map shows those within 20 m of a junction. This shows who was hurt, not who was at fault, and only covers collisions reported to the police.",
+  note = "Costliest: raw cost (DfT 2025 values, in 2027 prices). Most dangerous: deadly and serious collisions count the same. Junctions are collisions within 20 m. Police-reported collisions only.",
   source = "DfT STATS19 police-reported road casualties (OGL v3.0), 2021 to 2025; DfT RAS4001 prevention values (2025), HM Treasury GDP deflators"
 )
 ```

@@ -1,7 +1,11 @@
 project:
   type: website
+  pre-render: R/pre-render.R
   post-render: R/post-render.R
   output-dir: docs            # GitHub Pages serves this folder from the main branch
+  render:                       # pages only: words/*.md are wording files, not pages
+    - "*.qmd"
+    - "projects/**/*.qmd"
   execute-dir: project        # R code runs from the site root, so paths are "projects/...", "R/..."
   resources:
     - assets/
@@ -10,10 +14,8 @@ project:
 
 website:
   title: "Edinburgh Data Arsenal"
-  description: "Data to arm campaigns across Edinburgh: roads, walking, cycling, housing, commuting and more, with the R code behind every chart. By @edtiss."
+  description: "Evidence for active travel in Edinburgh. By @edtiss."
   site-url: "https://edtiss.github.io/edinburgh-analysis/"
-  repo-url: "https://github.com/edtiss/edinburgh-analysis"
-  repo-actions: [source, issue]
   open-graph: true
   twitter-card: true
   page-navigation: true
@@ -53,11 +55,8 @@ website:
       - icon: bluesky
         href: "https://bsky.app/profile/edtiss.bsky.social"
         aria-label: "@edtiss on Bluesky"
-      - icon: github
-        href: "https://github.com/edtiss/edinburgh-analysis"
-        aria-label: Code on GitHub
   page-footer:
-    left: "Analysis and charts by @edtiss. Text and charts CC BY 4.0, code MIT."
+    left: "Analysis and charts by @edtiss. Text and charts CC BY 4.0."
     right: "Built in R with [Quarto](https://quarto.org)."
 
 format:
@@ -65,7 +64,6 @@ format:
     theme:
       light: [cosmo, assets/edtiss.scss]
       dark: [darkly, assets/edtiss-dark.scss]
-    respect-user-color-scheme: true
     toc: true
     toc-location: right
     smooth-scroll: true
@@ -73,11 +71,12 @@ format:
     fig-dpi: 233               # 6 in x 233 dpi = 1400 px, same as save_edtiss()
     fig-align: left
     lightbox: true
+    include-in-header: assets/theme-head.html   # light by day, dark by night
     include-after-body: assets/edmap-frames.html
 
 execute:
   freeze: auto                 # charts are only re-run when a page's code changes
-  echo: false                  # pages show findings, not code; the code is in the GitHub repository
+  echo: false                  # pages show findings, not code
   warning: false
   message: false
 

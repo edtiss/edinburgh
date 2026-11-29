@@ -1,6 +1,6 @@
 ---
 title: "How many people would use the Powderhall path?"
-subtitle: "About 70,400 people live within a five-minute cycle of it. It could carry roughly 11,600 trips a day on foot and by bike."
+subtitle: "An old railway that could become a safer, nicer way to walk and cycle."
 date: 2026-11-28
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
@@ -11,6 +11,8 @@ description: "A rough estimate of how many people would walk, run and cycle on t
 #| include: false
 source("R/edtiss_style.R")
 source("R/site.R")
+source("R/words.R")
+say <- words("powderhall")
 source("R/edchart.R")
 library(tidyverse)
 dir <- "projects/powderhall/data"
@@ -25,60 +27,41 @@ commuters <- sm$existing_using_path[1]
 shore <- cc[grepl("Sandport Place bridge", cc$site), ]
 sec  <- read_csv(file.path(dir, "path_sections.csv"), show_col_types = FALSE)
 fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
-# What the estimate covers. When the model changes, update this page's title and subtitle
-# above, this text, and the matching lines at the top of maps/powderhall.html.
 ```
 
 
 ::: {.map-cta}
 [![](thumbnail.png){fig-alt="Map of the Powderhall path and the routes to it"}](map.html)
 
-**See it on the map.** The commute routes that would use the path, on foot and by bike, and its entrances.<br/>
-[Open the interactive map &rarr;](map.html){.btn}
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
 :::
 
 ::: findings
-<div class="yellow"><b>`r fmt(near$people_5min_cycle)`</b><span>people live within a five-minute cycle of the path</span></div>
-<div class="blue"><b>`r fmt(now$all_path_users_per_day)`</b><span>trips a day on foot and by bike (a rough estimate)</span></div>
-<div class="red"><b>`r fmt(near$people_5min_walk)`</b><span>people live within a five-minute walk</span></div>
+<div class="yellow"><b>`r fmt(near$people_5min_cycle)`</b><span>`r say("finding_people")`</span></div>
+<div class="blue"><b>`r fmt(now$all_path_users_per_day)`</b><span>`r say("finding_trips")`</span></div>
+<div class="red"><b>`r fmt(near$people_5min_walk)`</b><span>`r say("finding_walk")`</span></div>
 :::
 
-The Powderhall line is a disused railway running from Restalrig Road South, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark's Park. The council wants to turn it into a path for walking and cycling, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. Here is one.
+`r say("intro")`
 
-## Components of the estimate
+## `r say("heading_model")`
 
-It starts with **commuters**, the one group the census lets me map. About `r fmt(commuters, 10)` people who already cycle to work would find the path their safest route, and about `r fmt(now$walk_commute_trips_per_weekday / 2, 10)` who walk to work would find it their shortest. Going there and back, that is `r fmt(now$cycle_commute_trips_per_weekday)` trips a weekday by bike and `r fmt(now$walk_commute_trips_per_weekday)` on foot.
+`r say("model")`
 
-Commuters are only part of the story. Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by `r now$cycle_factor`, based on bike counts around Leith Walk. People walking and running are estimated from counts on the bridge at the Shore (Sandport Place), in an area about as densely built as Powderhall. It is a street bridge, so the share on foot is probably high for a path. On one weekday in October 2024 the council counted `r fmt(shore$pedestrians, 1)` people on foot and `r fmt(shore$cyclists, 1)` on bikes there: `r round(shore$ratio, 1)` on foot for every cyclist.
+## `r say("heading_numbers")`
 
-That gives about `r fmt(now$cyclists_per_day)` trips a day by bike and `r fmt(now$on_foot_per_day)` on foot. If half the drivers with a short commute switched to walking or cycling, it would be about `r fmt(sw$all_path_users_per_day)` in all.
-
-## Commuter trips by section
-
-Between Leith Walk and Easter Road is where most commuters would be. The chart counts today's walking and cycling commuters, plus half the drivers who could walk or cycle.
+`r say("numbers", cycle_commuters = fmt(commuters, 10), walk_commuters = fmt(now$walk_commute_trips_per_weekday / 2, 10), bike_trips = fmt(now$cycle_commute_trips_per_weekday), walk_trips = fmt(now$walk_commute_trips_per_weekday), factor = now$cycle_factor, ratio = round(shore$ratio, 1), bikes = fmt(now$cyclists_per_day), foot = fmt(now$on_foot_per_day), switch = fmt(sw$all_path_users_per_day))`
 
 ```{r sections}
 short <- function(x) x |> sub(" \\(.*\\)", "", x = _) |> sub("Chancelot Path / Warriston Path", "Warriston", x = _)
 edchart_bars(paste(short(sec$from), "to", short(sec$to)), sec$total_potential, format = function(v) fmt(v, 10), colours = jco_names[["red"]],
-             title = "Powderhall path, Edinburgh: potential commute trips by section", subtitle = "Trips a weekday, west to east",
-             source = "2022 census, OpenStreetMap")
+             title = say("chart_sections"), subtitle = say("chart_sections_sub"), source = "2022 census, OpenStreetMap")
 ```
 
-## Detour
+## `r say("heading_limits")`
 
-For cycle commuters, using the path means little or no detour. More than nine in ten of those who would use it would ride less than a tenth further than their quickest route: at most 300 metres extra on a 3 km journey.
-
-Cycle commuters would come from all over the east and north of the city, led by Broughton, Meadowbank and Abbeyhill, Leith and Easter Road.
-
-## Uncertainty
-
-Treat these figures as showing the rough size of the thing, and the upper end of it. They are trips anywhere along the 3.6 km path, so no single spot would see all of them. Even the busiest stretch, at about `r fmt(busy$cyclists + busy$on_foot)` a day, is around `r round((busy$cyclists + busy$on_foot) / (shore$pedestrians + shore$cyclists))` times the `r fmt(shore$pedestrians + shore$cyclists, 1)` people counted over 12 hours at the bridge at the Shore. That looks high, probably because the model sends every cyclist down their single best route and strongly favours the path. Walking is worked out from the cycling figure using that one day's count at the bridge, and counts on Edinburgh paths show fewer walkers for each cyclist, so treat the walking figure with most caution.
-
-## Route model
-
-I took the 2022 census journeys to work between small areas, updated to 2024 for the return to the office. Each area's commuters start and end at 10 random street points inside it. Every journey is routed by bike with and without the path, choosing the safest route, so busy roads count against a route and the path counts in its favour. Walks to work are routed the shortest way. A journey uses the path when the path is on its route. Distances are straight lines: walks up to 4 km are counted, and cycle commutes up to 15 km. Half of the drivers who could switch are assumed to: those up to 2 km on foot, 2 to 5.2 km by bike.
-
-The path is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, with about 150 metres of new path to the Chancelot and Warriston paths. It can be joined at either end and at entrances along the way, including Leith Walk, Easter Road and Broughton Road. Hills, junction delays and the quality of the entrances are not modelled, and short cycle journeys inside one area are not counted.
+`r say("limits", busy = fmt(busy$cyclists + busy$on_foot), times = round((busy$cyclists + busy$on_foot) / (shore$pedestrians + shore$cyclists)), counted = fmt(shore$pedestrians + shore$cyclists, 1))`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
@@ -87,5 +70,4 @@ The path is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMa
 - Counts: Department for Transport road traffic statistics (Leith Walk, 2024); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)
 - Status of the project: [Edinburgh Liberal Democrats, September 2025](https://www.edinburghlibdems.org/news/article/update-on-the-powderhall-railway-line-path); [edi.bike, 20 April 2026](https://buttondown.com/edi.bike/archive/issue-141-20th-apr-26/); [The Edinburgh Reporter, May 2024](https://theedinburghreporter.co.uk/2024/05/council-nearing-deal-on-powderhall-railway-line)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
-- Open code and data: the tables behind this page and the scripts that build them are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/powderhall).
 :::

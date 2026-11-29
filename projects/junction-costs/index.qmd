@@ -1,6 +1,6 @@
 ---
 title: "What road collisions cost Edinburgh"
-subtitle: "Police-reported collisions cost £389 million in five years, at 2027 prices. Drivers do most of the hurting."
+subtitle: "Police-reported collisions, 2021 to 2025, at 2027 prices."
 date: 2026-11-28
 categories: [Road safety, Walking, Cycling, Map]
 image: thumbnail.png
@@ -11,6 +11,8 @@ description: "What every police-reported collision in Edinburgh cost, 2021 to 20
 #| include: false
 source("R/edtiss_style.R")
 source("R/site.R")
+source("R/words.R")
+say <- words("collisions")
 source("R/places.R")
 source("R/edchart.R")
 library(tidyverse)
@@ -18,6 +20,7 @@ dir <- "projects/junction-costs/data"
 tot <- read_csv(file.path(dir, "totals_all_collisions.csv"), show_col_types = FALSE)
 pl  <- collision_places(dir) |> filter(type == "Junction")   # rankings zoom in on junctions
 src <- "police-reported collisions (STATS19)"
+pd <- read_csv(file.path(dir, "pedestrians_by_location.csv"), show_col_types = FALSE)
 cost_party <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_types = FALSE)
 pct_of <- function(who) round(100 * sum(cost_party$cost_gbp[grepl(who, cost_party$other_party)]) / sum(cost_party$cost_gbp))
 gbpm <- function(x, d = 1) paste0("£", formatC(x / 1e6, format = "f", digits = d), "m")
@@ -26,23 +29,23 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 ```
 
 ::: {.map-cta}
-[![](thumbnail.png){fig-alt="Map of Edinburgh's road collisions"}](map.html)
+[![](thumbnail.png){fig-alt="Map of Edinburgh road collisions"}](map.html)
 
-**See the junctions on the map.** Each junction with a collision, sized by what its collisions cost and coloured by who got hurt.<br/>
-[Open the interactive map &rarr;](map.html){.btn}
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
 :::
 
 ::: findings
-<div class="red"><b>`r gbpm(tot$cost_raw_gbp, 0)`</b><span>the cost of every police-reported collision, 2021 to 2025</span></div>
-<div><b>`r format(tot$collisions, big.mark = ",")`</b><span>collisions, `r tot$deadly_or_serious` of them deadly or serious</span></div>
-<div class="yellow"><b>58 v 4</b><span>pedestrians hit on the pavement: drivers v cyclists</span></div>
+<div class="red"><b>`r gbpm(tot$cost_raw_gbp, 0)`</b><span>`r say("finding_cost")`</span></div>
+<div><b>`r format(tot$collisions, big.mark = ",")`</b><span>`r say("finding_collisions", serious = tot$deadly_or_serious)`</span></div>
+<div class="yellow"><b>58 v 4</b><span>`r say("finding_pavement")`</span></div>
 :::
 
-That cost is the Department for Transport's own value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury. These are its 2025 values, restated in 2027 prices.
+`r say("intro")`
 
-## Injury costs by other party
+## `r say("heading_party")`
 
-Ask who was on the other side of every injury. By cost, it is drivers v cyclists: `r pct_of("driver|Motorcyclist")`% v `r pct_of("^Cyclists")`%. Where no one else was involved, the cost counts against the vehicle the injured person was in or on.
+`r say("party", drivers = pct_of("driver|Motorcyclist"), cyclists = pct_of("^Cyclists"))`
 
 ```{r party}
 hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"]], "In a car" = jco_names[["blue"]],
@@ -51,52 +54,46 @@ h <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_ty
   pivot_wider(names_from = hurt, values_from = cost_gbp, values_fill = 0)
 h <- h[order(h$other_party == "Others", -rowSums(h[names(hurt_cols)])), ]
 edchart_bars(h$other_party, as.matrix(h[names(hurt_cols)]), colours = hurt_cols, format = function(v) gbpm(v, 0), key_title = "Hurt:",
-             title = "Edinburgh road injuries: who was on the other side, and who got hurt",
-             subtitle = "Cost of injuries, 2021 to 2025, at 2027 prices", source = src)
+             title = say("chart_party"),
+             subtitle = say("chart_party_sub"), source = src)
 ```
 
-## Pedestrian casualties: drivers v cyclists
+## `r say("heading_pedestrians")`
 
-People on foot are hurt by drivers, wherever they are. On the pavement it was 58 v 4. At crossings it was 113 v 1.
+`r say("pedestrians", pave_d = pd$drivers[grepl("pavement", pd$place)], pave_c = pd$cyclists[grepl("pavement", pd$place)], cross_d = pd$drivers[grepl("^On or near", pd$place)], cross_c = pd$cyclists[grepl("^On or near", pd$place)])`
 
 ```{r places}
-pd <- read_csv(file.path(dir, "pedestrians_by_location.csv"), show_col_types = FALSE)
 edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), colours = c(jco_names[["blue"]], jco_names[["yellow"]]),
-               title = "Pedestrians hit in Edinburgh: drivers v cyclists", subtitle = "Pedestrians hurt, by where they were, 2021 to 2025", source = src)
+               title = say("chart_pedestrians"), subtitle = say("chart_pedestrians_sub"), source = src)
 ```
 
-## Costliest junctions
+## `r say("heading_costliest")`
 
-These are the raw DfT figures, so a single death, at about £3 million, can put a place near the top.
+`r say("costliest")`
 
 ```{r costliest}
 c10 <- pl |> arrange(desc(cost_raw)) |> slice_head(n = 10)
 edchart_bars(c10$short, c10$cost_raw, format = gbpm, colours = jco_names[["red"]],
-             title = "Edinburgh's costliest junctions", subtitle = "Cost of collisions, 2021 to 2025, at 2027 prices", source = src)
+             title = say("chart_costliest"), subtitle = say("chart_costliest_sub"), source = src)
 ```
 
-## Most dangerous junctions
+## `r say("heading_dangerous")`
 
-To rank danger rather than cost, I adjust the figures: deadly and serious collisions count the same, because whether a serious crash proves fatal is largely chance.
+`r say("dangerous")`
 
 ```{r dangerous}
 d10 <- pl |> arrange(desc(adjusted), desc(collisions)) |> slice_head(n = 10)
 edchart_bars(d10$short, cbind("Deadly or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(jco_names[["red"]], jco_names[["grey"]]),
-             title = "Edinburgh's most dangerous junctions", subtitle = "Collisions, 2021 to 2025, ranked on my adjusted basis", source = src)
+             title = say("chart_dangerous"), subtitle = say("chart_dangerous_sub"), source = src)
 ```
 
-## Method
+## `r say("heading_method")`
 
-Costs are the Department for Transport's 2025 value for the severity the police recorded, with no adjustment for severity, raised to 2027 prices by the Treasury's forecast for inflation (the GDP deflator: 3.0% in 2026 and 2.2% in 2027, about 5.2% in all). A collision's cost is shared between the people hurt according to how badly each was injured. Each share counts against the other vehicle involved, or the vehicle the person was in or on if there was no other. The junction rankings and map count collisions within 20 metres of a mapped junction; the headline totals count every collision. Only the "most dangerous" ranking uses my adjustment. Drivers means cars, vans, lorries, buses and motorbikes.
-
-## Limitations
-
-This shows who was involved, not who was at fault. STATS19 only covers collisions reported to the police, and many walking and cycling injuries never are. Each junction has only a handful of collisions, so small differences in rank mean little.
+`r say("method")`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Road casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025
 - Collision values: Department for Transport, RAS4001 average value of prevention, 2025 prices (September 2026); inflation to 2027: HM Treasury GDP deflators, October 2026
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
-- Open code and data: the tables behind this page are in the [GitHub repository](https://github.com/edtiss/edinburgh-analysis/tree/main/projects/junction-costs).
 :::
