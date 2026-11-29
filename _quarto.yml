@@ -53,6 +53,8 @@ website:
         href: projects/energy/index.qmd
       - text: "Housing"
         href: projects/housing/index.qmd
+      - text: "Parking"
+        href: projects/parking/index.qmd
       - text: "Just Eat bikes"
         href: projects/justeat/index.qmd
       - href: about.qmd
