@@ -28,8 +28,10 @@
 <div id="map" class="edmap">
   <header><h1>Commuting into Edinburgh</h1><p class="lede">Commutes to and from each area, and how people travel.</p></header>
   <div class="controls">
-    <div class="group"><span class="lab">Lines</span><div class="seg" id="dir">
+    <div class="group"><span class="lab">Commutes</span><div class="seg" id="dir">
       <button data-v="work" aria-pressed="true">To this area</button><button data-v="live" aria-pressed="false">From this area</button></div></div>
+    <div class="group"><span class="lab">Show</span><div class="seg" id="view">
+      <button data-v="dots" aria-pressed="true">Dots</button><button data-v="lines" aria-pressed="false">Flow lines</button></div></div>
     <div class="group"><label class="lab" for="mode">Method</label><select id="mode"></select></div>
     <div class="group find"><input type="search" id="find" list="areas" placeholder="Find an area, e.g. Leith or Dalkeith" aria-label="Find an area" autocomplete="off"><datalist id="areas"></datalist></div>
   </div>
@@ -80,7 +82,7 @@
   map.fitBounds(VIEWS[1][1]);
 
   var A = [], F, N = 0, label = [], byWork = [], byHome = [], outlines = null, routes = {};
-  var st = { sel: -1, dir: "work", mode: -1 };
+  var st = { sel: -1, dir: "work", mode: -1, view: "dots" };
 
   /* ---- numbers ------------------------------------------------------------- */
   var val = function (row, mode) {                 // people on one home-work pair, one mode or all
@@ -141,17 +143,18 @@
     P.slice().reverse().forEach(function (p) {          // small routes first, big ones on top
       if (p.i === st.sel || p.v < MIN_LINE) return;
       var c = tone(st.mode < 0 ? main(p.r) : st.mode);
+      shown[p.i] = { p: p, c: c };
+      if (st.view === "dots") return;
       var path = [[A[F[p.r]].lat, A[F[p.r]].lon], [A[F[p.r + 1]].lat, A[F[p.r + 1]].lon]];   // home, then work
       routes[p.i] = L.polyline(path,
           { renderer: canvas, pane: "commute", color: c, weight: Math.min(14, 0.6 + 0.75 * Math.sqrt(p.v)) * z, opacity: p.v < 12 ? 0.5 : 0.82 })
         .bindTooltip(routeTip(p), { sticky: true, className: "edmap-tip" }).addTo(layer);
       if (p.v >= 15) L.polyline(path, { renderer: flow, pane: "commute-flow", color: dark ? "#101316" : "#fff", weight: Math.max(1, Math.min(3, 0.2 * Math.sqrt(p.v)) * z), opacity: 0.8, className: "commute-flow", interactive: false }).addTo(layer);
-      shown[p.i] = { p: p, c: c };
     });
     for (var i = 0; i < N; i++) if (i !== st.sel && !shown[i])      // every other area stays tappable
       dot(i, 2.2 * z, { stroke: false, fillColor: dark ? "#8b949c" : "#6b7580", fillOpacity: 0.4 }, esc(label[i]));
-    Object.keys(shown).forEach(function (i) {
-      var s = shown[i]; dot(+i, Math.min(8, 2.4 + 0.35 * Math.sqrt(s.p.v)) * z, { color: edge, weight: 0.8, fillColor: s.c, fillOpacity: 1 }, routeTip(s.p));
+    Object.keys(shown).sort(function (a, b) { return shown[b].p.v - shown[a].p.v; }).forEach(function (i) {
+      var s = shown[i]; dot(+i, (st.view === "dots" ? Math.min(22, 2.5 + 1.1 * Math.sqrt(s.p.v)) : Math.min(8, 2.4 + 0.35 * Math.sqrt(s.p.v))) * z, { color: edge, weight: 0.8, fillColor: s.c, fillOpacity: 1 }, routeTip(s.p));
     });
     dot(st.sel, 7 * z, { color: dark ? "#fff" : "#1b2127", weight: 3, fillColor: dark ? "#101316" : "#fff", fillOpacity: 1 }, esc(label[st.sel]));
   }
@@ -236,6 +239,10 @@
     for (var i = 0; i < N; i++) if (outlines[i].some(function (r) { return inside(r, e.latlng.lat, e.latlng.lng); })) return select(i, false);
   });
   map.on("zoomend", function () { if (F) draw(); });
+  $("#view").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || !F) return; st.view = b.dataset.v;
+    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); }); draw();
+  });
   $("#dir").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || !F) return; st.dir = b.dataset.v; refresh(); });
   $("#mode").addEventListener("change", function () { st.mode = +this.value; if (F) refresh(); });
   $(".detail").addEventListener("click", function (e) {

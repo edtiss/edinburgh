@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Edinburgh Data Arsenal
 
 @@ subtitle
-Evidence for active travel in Edinburgh.
+Open data on travel, streets and housing in Edinburgh.
 
 @@ intro
 There is massive latent demand for cycling in Edinburgh, suppressed by dangerous driving, a lack of secure storage, and crowded out by excellent public transport provision.
@@ -14,28 +14,29 @@ There is massive latent demand for cycling in Edinburgh, suppressed by dangerous
 Reuse any of it with credit to @edtiss. [About](about.qmd).
 
 @@ card_floating
-Between 2021 and 2025, around 2 million cyclists passed the floating bus stops on Leith Street and around 5 million bus passengers boarded or alighted. No injuries between cyclists and pedestrians have been recorded.
+No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.
 
 @@ card_pavement
-On Edinburgh's pavements, drivers hit {drivers} pedestrians and cyclists hit {cyclists}.
+Pedestrians hit on pavements: drivers v cyclists.
 
 @@ card_cost
-Road collisions cost Edinburgh £{cost} million between 2021 and 2025.
+The cost of road collisions.
 
 @@ card_leith
-Cycling on the Leith Walk lane is {times} times its 2022 level.
+Cycling on the Omni Centre cycle lane, compared with 2022.
 
 @@ card_powderhall_people
-About {people} people live within a five-minute cycle of the proposed Powderhall path.
+People living within a five-minute cycle of the proposed Powderhall path.
 
 @@ card_powderhall_trips
-The Powderhall path could carry an estimated {trips} trips a day on foot and by bike.
+Estimated trips a day on the Powderhall path.
 
 @@ card_commute_centre
-Around 86% of car commutes into the city centre could already be made by walking, cycling or public transport.
+City-centre car commutes with an alternative.
 
 @@ card_commute_city
-About 41,000 of the 87,000 car commutes into Edinburgh could be made by another method.
+Car commutes into Edinburgh with an alternative.
 
 @@ card_hangars
-Around {want} people want a spot in a cycle hangar, and only {spaces} spaces are filled.
+People wanting a cycle hangar spot; {spaces} spaces are filled.
+

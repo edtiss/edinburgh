@@ -1,10 +1,10 @@
 ---
-title: "Leith Walk cycle lane"
-subtitle: "Cycle journeys past the Omni Centre, every day since 2021."
+title: "Omni Centre cycle lane"
+subtitle: "Cycle journeys on the lane, every day since 2021."
 date: 2026-11-28
 categories: [Cycling, Counts]
 image: thumbnail.png
-description: "Daily cycle counts on Leith Walk at Picardy Place since 2021: records and annual totals."
+description: "Daily cycle counts on the Omni Centre cycle lane since 2021: records and annual totals."
 ---
 
 ```{r setup}

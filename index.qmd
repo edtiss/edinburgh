@@ -1,6 +1,6 @@
 ---
 title: "Edinburgh Data Arsenal"
-subtitle: "Evidence for active travel in Edinburgh."
+subtitle: "Open data on travel, streets and housing in Edinburgh."
 toc: false
 execute:
   freeze: false
@@ -11,8 +11,6 @@ execute:
 source("R/words.R")
 say <- words("home")
 ```
-
-`r say("intro")`
 
 ```{r evidence}
 #| output: asis

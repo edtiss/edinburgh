@@ -28,23 +28,22 @@ evidence_cards <- function() {
   card <- function(topic, figure, claim, note, slug, map = TRUE)
     list(topic = topic, figure = figure, claim = claim, note = note, slug = slug, map = map)
   cards <- list(
-    card("Walking and cycling", n(stops$cyclist_pedestrian_within_100m), say("card_floating"), "Leith Street, 2021 to 2025", "picardy", map = FALSE),
+    card("Walking and cycling", n(stops$cyclist_pedestrian_within_100m), say("card_floating"), "2021 to 2025", "picardy", map = FALSE),
     card("Walking and cycling", paste0(formatC(mean_of(yr) / mean_of("2022"), format = "f", digits = 1), "x"),
          say("card_leith", times = formatC(mean_of(yr) / mean_of("2022"), format = "f", digits = 1)),
-         "Average daily count at the Omni Centre", "picardy", map = FALSE),
+         "Average daily count, 2026", "picardy", map = FALSE),
     card("Safer streets", paste(pave$drivers, "v", pave$cyclists), say("card_pavement", drivers = pave$drivers, cyclists = pave$cyclists),
-         "Police-reported injuries, 2021 to 2025", "junction-costs"),
+         "2021 to 2025", "junction-costs"),
     card("Safer streets", paste0("\u00a3", n(tot$cost_raw_gbp / 1e6), "m"), say("card_cost", cost = n(tot$cost_raw_gbp / 1e6)),
-         "All police-reported collisions; DfT values in 2027 prices", "junction-costs"),
+         "2021 to 2025, 2027 prices", "junction-costs"),
     card("Walking and cycling", n(near$people_5min_cycle, 100), say("card_powderhall_people", people = n(near$people_5min_cycle, 100)),
          "2022 census", "powderhall"),
     card("Walking and cycling", n(ph$all_path_users_per_day, 100), say("card_powderhall_trips", trips = n(ph$all_path_users_per_day, 100)),
-         "A rough model estimate, at the upper end", "powderhall"),
-    card("Walking and cycling", "390,590", words("just-eat")("card"), "Just Eat Cycles, 2018 to 2021; pending data from Voi Bikes", "justeat", map = FALSE),
+         "Model estimate", "powderhall"),
     card("Cycle parking", n(want, 100), say("card_hangars", want = n(want, 100), spaces = n(filled)),
-         "2026, adjusted for duplication across lists", "hangars"),
-    card("Traffic", "86%", say("card_commute_centre"), "About 12,200 drivers; 2022 census, at 2024 levels", "commuting"),
-    card("Traffic", "41,000", say("card_commute_city"), "2022 census, at 2024 levels", "commuting"))
+         "2026 estimate", "hangars"),
+    card("Traffic", "86%", say("card_commute_centre"), "2022 census", "commuting"),
+    card("Traffic", "41,000", say("card_commute_city"), "2022 census", "commuting"))
 
   one <- function(x) {
     page <- paste0("projects/", x$slug, "/index.html")

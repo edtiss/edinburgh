@@ -76,13 +76,13 @@ edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL,
 
 # x: Date; series: character; value: numeric. The last value of each line is printed beside it
 edchart_lines <- function(x, series, value, title, subtitle = NULL, source = NULL, colours, format = .edc_num,
-                          years = NULL, step = NULL) {
+                          years = NULL, step = NULL, dashed = character(), ends = TRUE, base = 0) {
   nm <- names(colours); top_raw <- max(value)
-  if (is.null(step)) step <- diff(pretty(c(0, top_raw), 4))[1]
+  if (is.null(step)) step <- diff(pretty(c(base, top_raw), 4))[1]
   top <- ceiling(top_raw / step) * step
   num <- as.numeric(x); lo <- min(num); hi <- max(num)
-  fx <- function(v) 100 * (v - lo) / (hi - lo); fy <- function(v) 100 * (1 - v / top)
-  ticks <- seq(0, top, step)
+  fx <- function(v) 100 * (v - lo) / (hi - lo); fy <- function(v) 100 * (1 - (v - base) / (top - base))
+  ticks <- seq(base, top, step)
   if (is.null(years)) years <- pretty(as.numeric(format(x, "%Y")), 5)
   yn <- as.numeric(as.Date(paste0(years, "-01-01"))); keep <- yn >= lo & yn <= hi
   grid <- paste0('<span class="edc-gy" style="top:', sprintf("%.2f", fy(ticks)), '%"><em>', vapply(ticks, format, ""), "</em></span>", collapse = "")
@@ -90,10 +90,10 @@ edchart_lines <- function(x, series, value, title, subtitle = NULL, source = NUL
   svg <- ""; dots <- ""
   for (s in nm) {
     i <- which(series == s); i <- i[order(num[i])]
-    svg <- paste0(svg, '<polyline points="', paste(sprintf("%.2f,%.2f", fx(num[i]), fy(value[i])), collapse = " "), '" style="stroke:', colours[[s]], '"/>')
+    svg <- paste0(svg, '<polyline points="', paste(sprintf("%.2f,%.2f", fx(num[i]), fy(value[i])), collapse = " "), '" style="stroke:', colours[[s]], if (s %in% dashed) ";stroke-dasharray:6 5", '"/>')
     dots <- paste0(dots, paste0('<i style="left:', sprintf("%.2f", fx(num[i])), "%;top:", sprintf("%.2f", fy(value[i])), "%;background:", colours[[s]],
                                 '" title="', s, " ", base::format(x[i], "%B %Y"), ": ", vapply(value[i], format, ""), '"></i>', collapse = ""),
-                   '<b style="top:', sprintf("%.2f", fy(value[i][length(i)])), "%;color:inherit", '">', format(value[i][length(i)]), "</b>")
+                   if (ends) paste0('<b style="top:', sprintf("%.2f", fy(value[i][length(i)])), '%;color:inherit">', format(value[i][length(i)]), "</b>"))
   }
   body <- paste0('<div class="edc-lines"><div class="edc-plot">', grid,
                  '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">', svg, "</svg>", dots, '</div><div class="edc-x">', xlab, "</div></div>")

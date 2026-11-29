@@ -70,7 +70,7 @@ Junctions are key for cyclists, so that is where to focus. To rank danger rather
 Edinburgh's most dangerous junctions
 
 @@ chart_dangerous_sub
-Collisions, 2021 to 2025
+Number of injury collisions at each junction, 2021 to 2025
 
 @@ heading_method
 Method
@@ -82,3 +82,7 @@ This shows who was involved, not who was at fault, and only covers collisions re
 
 @@ map_intro
 Junctions with a police-reported injury collision, 2021 to 2025.
+
+@@ dangerous_share
+Together these ten junctions account for only {share}% of the cost of all collisions. Most of the harm is spread across the city, so Edinburgh-wide approaches are probably the way to go, rather than junction-by-junction ones.
+

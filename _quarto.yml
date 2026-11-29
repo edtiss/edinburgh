@@ -29,7 +29,7 @@ website:
             href: projects/hangars/index.qmd
           - text: "Interactive map"
             href: projects/hangars/map.qmd
-      - text: "Leith Walk counter"
+      - text: "Omni Centre lane"
         href: projects/picardy/index.qmd
       - text: "Powderhall path"
         menu:

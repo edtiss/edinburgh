@@ -84,8 +84,11 @@ edchart_bars(c10$short, c10$cost_raw, format = gbpm, colours = jco_names[["red"]
 ```{r dangerous}
 d10 <- pl |> arrange(desc(adjusted), desc(collisions)) |> slice_head(n = 10)
 edchart_bars(d10$short, cbind("Deadly or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(jco_names[["red"]], jco_names[["grey"]]),
-             title = say("chart_dangerous"), subtitle = say("chart_dangerous_sub"), source = src)
+             title = say("chart_dangerous"), subtitle = say("chart_dangerous_sub"), source = src,
+             end = paste(d10$collisions, "collisions"))
 ```
+
+`r say("dangerous_share", share = round(100 * sum(d10$cost_raw) / tot$cost_raw_gbp))`
 
 ## `r say("heading_method")`
 
