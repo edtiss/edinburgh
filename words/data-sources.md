@@ -86,6 +86,17 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Trips | Just Eat Cycles open trip data | September 2018 to September 2021 |
 | Routes | [CycleStreets](https://www.cyclestreets.net/), from OpenStreetMap data | |
 
+## Energy
+
+| Data | Source | Dates |
+|---|---|---|
+| Power station output and demand | [Elexon BMRS](https://bmrs.elexon.co.uk/) and [National Energy System Operator](https://www.neso.energy/data-portal) | November 2025 to November 2026 |
+| Network lines and transformers | [Electricity Ten Year Statement](https://www.neso.energy/publications/electricity-ten-year-statement-etys/etys-documents-and-appendices) 2025 | |
+| Edinburgh loads and measured line flows | [SP Energy Networks](https://spenergynetworks.opendatasoft.com) (CC BY 4.0) | 2026 |
+| Solar output | Sheffield Solar PV_Live | |
+| Published regional mix, for comparison | [Carbon Intensity API](https://carbonintensity.org.uk/) | |
+| Station and line positions | Renewables register and [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) | |
+
 ## Maps
 
 Background maps are Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors).

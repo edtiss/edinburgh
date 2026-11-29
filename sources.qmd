@@ -1,5 +1,5 @@
 ---
-words-version: a8e140e28f374eb4163221b4c8706c56
+words-version: f8f94d66c240ceecfbb5ba44a834947c
 title: "Data sources"
 subtitle: "Where the figures come from, including Freedom of Information requests."
 toc: true
