@@ -1,63 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/powderhall/map.html</loc>
-    <lastmod>2026-11-29T08:25:29.169Z</lastmod>
+    <loc>https://edtiss.github.io/edinburgh-analysis/sources.html</loc>
+    <lastmod>2026-11-29T19:47:11.273Z</lastmod>
   </url>
   <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/picardy/index.html</loc>
-    <lastmod>2026-11-29T19:15:10.809Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/justeat/index.html</loc>
-    <lastmod>2026-11-29T09:25:55.407Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/junction-costs/index.html</loc>
-    <lastmod>2026-11-29T19:39:37.339Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/hangars/map.html</loc>
-    <lastmod>2026-11-29T08:25:29.116Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/energy/index.html</loc>
-    <lastmod>2026-11-29T10:07:28.800Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/commuting/index.html</loc>
-    <lastmod>2026-11-29T08:34:10.311Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/about.html</loc>
-    <lastmod>2026-11-29T08:25:28.925Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/index.html</loc>
-    <lastmod>2026-11-29T19:15:10.801Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/commuting/map.html</loc>
-    <lastmod>2026-11-29T08:25:29.091Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/hangars/index.html</loc>
-    <lastmod>2026-11-29T08:34:02.736Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/housing/index.html</loc>
-    <lastmod>2026-11-29T19:17:55.389Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/junction-costs/map.html</loc>
-    <lastmod>2026-11-29T19:14:59.725Z</lastmod>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/powderhall/index.html</loc>
+    <lastmod>2026-11-29T13:41:52.766Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh-analysis/projects/parking/index.html</loc>
     <lastmod>2026-11-29T10:21:05.693Z</lastmod>
   </url>
   <url>
-    <loc>https://edtiss.github.io/edinburgh-analysis/projects/powderhall/index.html</loc>
-    <lastmod>2026-11-29T13:41:52.766Z</lastmod>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/junction-costs/map.html</loc>
+    <lastmod>2026-11-29T19:14:59.725Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/housing/index.html</loc>
+    <lastmod>2026-11-29T19:17:55.389Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/hangars/index.html</loc>
+    <lastmod>2026-11-29T08:34:02.736Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/commuting/map.html</loc>
+    <lastmod>2026-11-29T08:25:29.091Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/index.html</loc>
+    <lastmod>2026-11-29T19:15:10.801Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/about.html</loc>
+    <lastmod>2026-11-29T08:25:28.925Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/commuting/index.html</loc>
+    <lastmod>2026-11-29T08:34:10.311Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/energy/index.html</loc>
+    <lastmod>2026-11-29T10:07:28.800Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/hangars/map.html</loc>
+    <lastmod>2026-11-29T08:25:29.116Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/junction-costs/index.html</loc>
+    <lastmod>2026-11-29T19:39:37.339Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/justeat/index.html</loc>
+    <lastmod>2026-11-29T09:25:55.407Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/picardy/index.html</loc>
+    <lastmod>2026-11-29T19:15:10.809Z</lastmod>
+  </url>
+  <url>
+    <loc>https://edtiss.github.io/edinburgh-analysis/projects/powderhall/map.html</loc>
+    <lastmod>2026-11-29T08:25:29.169Z</lastmod>
   </url>
 </urlset>

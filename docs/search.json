@@ -1,52 +1,227 @@
 [
   {
-    "objectID": "projects/powderhall/map.html",
-    "href": "projects/powderhall/map.html",
-    "title": "Powderhall path: interactive map",
+    "objectID": "sources.html",
+    "href": "sources.html",
+    "title": "Data sources",
     "section": "",
-    "text": "Switch between the commutes that would use the path and all commutes. The path is shown in red.\n\n\n\nFull screen"
+    "text": "Who\nWhat was asked for\nReference\nOutcome\n\n\n\n\nCity of Edinburgh Council\nCycle hangar spaces, waiting lists and requests, 2026\n63936\nData released\n\n\nCity of Edinburgh Council\nCycle hangar spaces, waiting lists and requests, 2024 and 2025\nDisclosure log\nData released\n\n\nCity of Edinburgh Council\nInjury data used for the floating bus stops\n64373\nData released\n\n\nCity of Edinburgh Council\nVoi hire bike origin and destination data\n62471\nThe council does not have access to it\n\n\nCity of Edinburgh Council\nWhere parking reports are made and enforcement happens\n\nThe council keeps no record of the location\n\n\nLothian Buses\nPassenger numbers at the Leith Street bus stops\n\nRefused\n\n\n\nCouncil responses are listed in its disclosure log and disclosure site."
   },
   {
-    "objectID": "projects/picardy/index.html",
-    "href": "projects/picardy/index.html",
-    "title": "Omni Centre cycle lane",
+    "objectID": "sources.html#freedom-of-information-requests",
+    "href": "sources.html#freedom-of-information-requests",
+    "title": "Data sources",
     "section": "",
-    "text": "Also published\n\n\nRead the article on Medium\n\n\nJoin the discussion on Bluesky\nThe significant increase in numbers came after the development of cycling infrastructure on Leith Walk. Based on observation, less than two thirds of Leith Walk cycle traffic heads past the Omni Centre counter.\nThe data runs from August 2021 to 23 November 2026. The counter has some gaps."
+    "text": "Who\nWhat was asked for\nReference\nOutcome\n\n\n\n\nCity of Edinburgh Council\nCycle hangar spaces, waiting lists and requests, 2026\n63936\nData released\n\n\nCity of Edinburgh Council\nCycle hangar spaces, waiting lists and requests, 2024 and 2025\nDisclosure log\nData released\n\n\nCity of Edinburgh Council\nInjury data used for the floating bus stops\n64373\nData released\n\n\nCity of Edinburgh Council\nVoi hire bike origin and destination data\n62471\nThe council does not have access to it\n\n\nCity of Edinburgh Council\nWhere parking reports are made and enforcement happens\n\nThe council keeps no record of the location\n\n\nLothian Buses\nPassenger numbers at the Leith Street bus stops\n\nRefused\n\n\n\nCouncil responses are listed in its disclosure log and disclosure site."
   },
   {
-    "objectID": "projects/picardy/index.html#daily-counts",
-    "href": "projects/picardy/index.html#daily-counts",
-    "title": "Omni Centre cycle lane",
-    "section": "Daily counts",
-    "text": "Daily counts\nThe number of cyclists on the Omni Centre cycle lane does not vary very much with the weather: rain puts off only around 6% of cyclists on a typical weekday. Daylight plays just as important a role as the weather.\n\nDaily cycle counts on the Omni Centre cycle lane, EdinburghCyclists counted each day; the lines show the seasonal trend\n\ntwinkle = (chart) =&gt; {\n  if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n  const dots = Array.from(chart.querySelector('g[aria-label=\"dot\"]')?.querySelectorAll(\"circle\") ?? []);\n  if (!dots.length) return;\n  let next = 0;\n  const timer = setInterval(() =&gt; {\n    if (chart.dataset.shown && !chart.isConnected) return clearInterval(timer);\n    if (chart.isConnected) chart.dataset.shown = 1;\n    if (document.hidden) return;\n    for (let i = 0; i &lt; 4; i++, next = (next + 1) % dots.length) {\n      const c = dots[next], r = +c.getAttribute(\"r\");\n      c.animate([{fillOpacity: 0.35, r: r + \"px\"}, {fillOpacity: 1, r: (r * 1.8) + \"px\", offset: 0.3}, {fillOpacity: 0.35, r: r + \"px\"}],\n                {duration: 900, delay: i * 11, easing: \"ease-out\"});\n    }\n  }, 45);\n}\n\npicardyChart = {\n  const parse = d3.utcParse(\"%Y-%m-%d\"), fday = d3.utcFormat(\"%A %-d %B %Y\");\n  const days = transpose(picardy_days).map(r =&gt; ({...r, x: parse(r.d2000), when: parse(r.date)}));\n  const lines = transpose(picardy_smooth).map(r =&gt; ({...r, x: parse(r.d2000)}));\n  // the width of the text column (Quarto's `width` is the whole window; using it also redraws on resize)\n  const box = document.querySelector(\".ojs-chart\");\n  const w = Math.min(width, box && box.clientWidth ? box.clientWidth : width);\n  const narrow = w &lt; 560;\n  const chart = Plot.plot({\n    width: w, height: narrow ? 320 : 420, marginLeft: 46, marginRight: 8,\n    style: {fontFamily: \"Inter, system-ui, sans-serif\", fontSize: narrow ? \"11px\" : \"13px\", background: \"transparent\", overflow: \"visible\"},\n    x: {type: \"utc\", tickFormat: \"%b\", label: null, ticks: narrow ? d3.utcMonth.every(3) : d3.utcMonth.every(2)},\n    y: {grid: true, label: null, tickFormat: d =&gt; d.toLocaleString(\"en-GB\"), zero: true},\n    color: {domain: picardy_years, range: picardy_cols, legend: true},\n    marks: [\n      Plot.dot(days, {x: \"x\", y: \"count\", fill: \"year\", r: narrow ? 1.6 : 2.2, fillOpacity: 0.35}),\n      Plot.line(lines, {x: \"x\", y: \"fit\", stroke: \"year\", strokeWidth: 2.6, curve: \"natural\"}),\n      Plot.dot(days, Plot.pointer({x: \"x\", y: \"count\", fill: \"year\", r: 5, stroke: \"currentColor\", strokeWidth: 1.5})),\n      Plot.tip(days, Plot.pointer({x: \"x\", y: \"count\",\n        title: r =&gt; `${fday(r.when)}\\n${d3.format(\",\")(r.count)} cyclists`}))\n    ]\n  });\n  twinkle(chart);\n  return chart;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nData: Cycling Scotland; graph by @edtiss"
+    "objectID": "sources.html#omni-centre-cycle-lane",
+    "href": "sources.html#omni-centre-cycle-lane",
+    "title": "Data sources",
+    "section": "Omni Centre cycle lane",
+    "text": "Omni Centre cycle lane\n\n\n\nData\nSource\nDates\n\n\n\n\nDaily cycle counts, Picardy Place\nCycling Scotland open data\nAugust 2021 to November 2026\n\n\nInjuries near the bus stops\nPolice-reported collisions, STATS19 (Open Government Licence)\n2021 to 2025\n\n\nBus stop positions\nbustimes.org\n\n\n\nBus passengers\nMy estimate, based on timetables\n2021 to 2025"
   },
   {
-    "objectID": "projects/picardy/index.html#annual-totals",
-    "href": "projects/picardy/index.html#annual-totals",
-    "title": "Omni Centre cycle lane",
-    "section": "Annual totals",
-    "text": "Annual totals\n\n\nAnnual cycle traffic on the Omni Centre cycle lane, EdinburghCycle journeys a year, to the nearest 10,000Counted, gaps filled2026, projected290,0002022420,0002023580,0002024580,0002025740,00020262026: 315 days counted so far; the rest are imputed.Data: Cycling Scotland; graph by @edtiss\n\n\n2024 and 2025 were about the same, at 580,000 and 580,000 journeys. 2026, in yellow, is a projection of about 740,000. Missing days are filled by multiple imputation."
+    "objectID": "sources.html#cycle-hangars",
+    "href": "sources.html#cycle-hangars",
+    "title": "Data sources",
+    "section": "Cycle hangars",
+    "text": "Cycle hangars\n\n\n\n\n\n\n\n\nData\nSource\nDates\n\n\n\n\nSpaces, waiting lists and requests\nCity of Edinburgh Council, Freedom of Information\n2016 to 2026\n\n\nWard boundaries\nCity of Edinburgh Council (Open Government Licence)\n\n\n\nPostcode locations\nOffice for National Statistics (Open Government Licence)"
   },
   {
-    "objectID": "projects/picardy/index.html#floating-bus-stops",
-    "href": "projects/picardy/index.html#floating-bus-stops",
-    "title": "Omni Centre cycle lane",
-    "section": "Floating bus stops",
-    "text": "Floating bus stops\nBetween 2021 and 2025, around 2 million cyclists passed the floating bus stops on Leith Street, Edinburgh, and around 5 million bus passengers boarded or alighted here. No injuries between cyclists and pedestrians have been recorded. Over the same period, drivers injured around 600 Edinburgh pedestrians, killing 16.\n\n\n0injuries between cyclists and pedestrians recorded at the stops\n\n\n2 millioncyclists passing\n\n\n5 millionbus passengers boarding or alighting\n\n\nWe have over 2,000 cyclists a day passing the Omni Centre bus stops. If they were as dangerous as some suggest then the paper would be full of stories of people getting badly injured.\nCycle counts: Cycling Scotland. Collisions: STATS19. Council injury data: Freedom of Information request 64373. Bus passengers are a rough estimate based on timetables; Lothian Buses refused my Freedom of Information request for stop-level data.\n\n\n\n\n\n\nNoteData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nInjuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org"
+    "objectID": "sources.html#powderhall-path",
+    "href": "sources.html#powderhall-path",
+    "title": "Data sources",
+    "section": "Powderhall path",
+    "text": "Powderhall path\n\n\n\nData\nSource\nDates\n\n\n\n\nJourneys to work\nScotland’s Census 2022, National Records of Scotland\n2022, adjusted to 2024\n\n\nArea boundaries\nScottish Government (Open Government Licence)\n\n\n\nRoads, paths and the old railway\nOpenStreetMap contributors (ODbL)\n\n\n\nCycle survey, Leith Walk\nCycling Scotland 48-hour survey\nSeptember 2025\n\n\nWalking and cycling counts\nLeith Connections 12-month data report, City of Edinburgh Council and AECOM\n2024"
   },
   {
-    "objectID": "projects/justeat/index.html",
-    "href": "projects/justeat/index.html",
-    "title": "Just Eat Cycles",
+    "objectID": "sources.html#cost-of-collisions",
+    "href": "sources.html#cost-of-collisions",
+    "title": "Data sources",
+    "section": "Cost of collisions",
+    "text": "Cost of collisions\n\n\n\nData\nSource\nDates\n\n\n\n\nRoad casualties\nDepartment for Transport, STATS19 (Open Government Licence)\n2021 to 2025\n\n\nValue of preventing collisions\nDepartment for Transport, table RAS4001\n2025 prices\n\n\nInflation to 2027\nHM Treasury GDP deflators\nOctober 2026"
+  },
+  {
+    "objectID": "sources.html#commuting",
+    "href": "sources.html#commuting",
+    "title": "Data sources",
+    "section": "Commuting",
+    "text": "Commuting\n\n\n\nData\nSource\nDates\n\n\n\n\nJourneys to work\nScotland’s Census 2022, National Records of Scotland\n2022, adjusted to 2024\n\n\nReturn to the office\nTransport Scotland\n2024\n\n\nRoads\nOpenStreetMap and OS Open Roads\n\n\n\nBoundaries\nScottish Government (Open Government Licence)"
+  },
+  {
+    "objectID": "sources.html#housing",
+    "href": "sources.html#housing",
+    "title": "Data sources",
+    "section": "Housing",
+    "text": "Housing\n\n\n\nData\nSource\nDates\n\n\n\n\nHouse prices\nUK House Price Index, HM Land Registry and Registers of Scotland\n2004 to 2025\n\n\nEarlier house prices (estimated)\nRegisters of Scotland sales prices, data.gov.scot\n1993 to 2003\n\n\nRents\nScottish Government private rent statistics\n2010 to 2025\n\n\nPay\nONS Annual Survey of Hours and Earnings, via Nomis\n2002 to 2025\n\n\nMinimum wage\nLow Pay Commission and GOV.UK\n2002 to 2025\n\n\nPopulation, dwellings and households\nNational Records of Scotland\n2001 to 2025\n\n\nWhere Edinburgh workers live\nScotland’s Census 2022\n2022"
+  },
+  {
+    "objectID": "sources.html#just-eat-bikes",
+    "href": "sources.html#just-eat-bikes",
+    "title": "Data sources",
+    "section": "Just Eat bikes",
+    "text": "Just Eat bikes\n\n\n\nData\nSource\nDates\n\n\n\n\nTrips\nJust Eat Cycles open trip data\nSeptember 2018 to September 2021\n\n\nRoutes\nCycleStreets, from OpenStreetMap data"
+  },
+  {
+    "objectID": "sources.html#maps",
+    "href": "sources.html#maps",
+    "title": "Data sources",
+    "section": "Maps",
+    "text": "Maps\nBackground maps are Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)."
+  },
+  {
+    "objectID": "projects/powderhall/index.html",
+    "href": "projects/powderhall/index.html",
+    "title": "How many people would use the Powderhall path?",
     "section": "",
-    "text": "This analysis uses data from the earlier Just Eat Cycles scheme, 15 September 2018 to 17 September 2021. It is pending data from Voi Bikes.\nData from the city’s previous hire bike scheme, Just Eat, is available, and it’s brilliant for showing where latent demand for cycling exists, and where we should be investing in more cycle infrastructure.\n“Live day” replays Saturday 20 June 2020, with 1,965 trips. “All routes” draws 390,590 trips; 97% of them have a street route."
+    "text": "The routes people would take to use the path. Open the map →\nThe north of Edinburgh has a network of old railway paths: quiet, leafy and broad, with runners, cyclists and walkers enjoying a respite from the tenements and the traffic. The Powderhall line, from Restalrig Road South, behind Meadowbank, under Leith Walk and on to St Mark’s Park, could join it.\nThe main benefit is that it would be a much nicer place to cycle than the road: safer and nicer. The council does not yet own the line: negotiations with Network Rail were still going in April 2026."
   },
   {
-    "objectID": "projects/justeat/index.html#method",
-    "href": "projects/justeat/index.html#method",
-    "title": "Just Eat Cycles",
+    "objectID": "projects/powderhall/index.html#how-i-modelled-it",
+    "href": "projects/powderhall/index.html#how-i-modelled-it",
+    "title": "How many people would use the Powderhall path?",
+    "section": "How I modelled it",
+    "text": "How I modelled it\nI took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.\nI routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone’s best route, they are counted.\nFor most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey."
+  },
+  {
+    "objectID": "projects/powderhall/index.html#who-would-use-it",
+    "href": "projects/powderhall/index.html#who-would-use-it",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Who would use it",
+    "text": "Who would use it\nAbout 720 people who already cycle to work would find the path their safest route, and about 320 who walk to work would find it their shortest. That is 1,400 commute trips a weekday by bike and 600 on foot.\nI scale the cycle commute up by 1.75 to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland’s 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow 3 people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.\nThat gives about 2,500 trips a day by bike and 7,600 on foot. If half the drivers with a short commute switched, it would be about 10,900 in all.\n\n\nPowderhall path, Edinburgh: potential commute trips by sectionToday's walking and cycling commuters plus half the drivers who could switch, trips a weekday, west to eastWarriston to Water of Leith Walkway880Water of Leith Walkway to Broughton Road1,230Broughton Road to Dryden Terrace1,060Dryden Terrace to Leith Walk1,140Leith Walk to Easter Road1,690Easter Road to Crawford Bridge1,520Crawford Bridge to Lochend Butterfly Way1,600Lochend Butterfly Way to Lochend Park1,360Lochend Park to Marionville Road1,400Marionville Road to Meadowbank Sports Centre1,360Meadowbank Sports Centre to Restalrig Road South1,310Data: 2022 census, OpenStreetMap; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/powderhall/index.html#uncertainty",
+    "href": "projects/powderhall/index.html#uncertainty",
+    "title": "How many people would use the Powderhall path?",
+    "section": "Uncertainty",
+    "text": "Uncertainty\nTreat these as the rough size of the thing, and the upper end of it. The busiest stretch, at about 6,300 trips a day, is around 2 times the 3,380 people counted over 12 hours on the bridge at the Shore. Treat the walking figure with most caution. Hills, junction delays, the quality of the entrances and short cycle trips inside one area are not modelled.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)\nRoads, paths and the old railway line: © OpenStreetMap contributors (ODbL)\nCounts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)\nStatus of the project: Edinburgh Liberal Democrats, September 2025; edi.bike, 20 April 2026; The Edinburgh Reporter, May 2024\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
+  },
+  {
+    "objectID": "projects/parking/index.html",
+    "href": "projects/parking/index.html",
+    "title": "Parking",
+    "section": "",
+    "text": "Coming soon.\n\n\n\n\nAlso published\n\n\nRead the article on Medium\n\n\n\nAn analysis of parking enforcement in the capital suggests that the city is taking an increasingly laissez-faire attitude to illegal parking. In 2011, 2,900 vehicles were removed to the pound and 200,000 were issued a ticket. By 2023, those figures had fallen to 1,700 and 170,000.\nThe plan is to map parking offences reported by the public, and parking fines, by location. I also want to work out to what extent we subsidise parking, by comparing what the council charges with private car parks."
+  },
+  {
+    "objectID": "projects/junction-costs/map.html",
+    "href": "projects/junction-costs/map.html",
+    "title": "Cost of collisions: interactive map",
+    "section": "",
+    "text": "Junctions with a police-reported injury collision, 2021 to 2025.\n\n\n\nFull screen"
+  },
+  {
+    "objectID": "projects/housing/index.html",
+    "href": "projects/housing/index.html",
+    "title": "Housing",
+    "section": "",
+    "text": "Rents in Lothian have grown in line with the minimum wage, Edinburgh house prices have grown broadly in line with median pay since 2008, and the housing stock has grown faster than the population."
+  },
+  {
+    "objectID": "projects/housing/index.html#rents",
+    "href": "projects/housing/index.html#rents",
+    "title": "Housing",
+    "section": "Rents",
+    "text": "Rents\n\n\nLothian rents and the minimum wageMean advertised rent for new lets, and the adult minimum wage; 2010 = 100Shared room1 bed2 bed3 bed4 bedMinimum wageScotland 2 bed501001502002502010201520202025Data: Scottish Government and Low Pay Commission; graph by @edtiss\n\n\nBetween 2010 and 2025 average advertised rents in Lothian rose by 96% to 104%, depending on the size of home, and the adult minimum wage rose by 111%. Across Scotland rents rose by 66% to 88%. Rents are for new lets, and Lothian is the rental market area around Edinburgh, which does not include West Lothian."
+  },
+  {
+    "objectID": "projects/housing/index.html#house-prices-and-pay",
+    "href": "projects/housing/index.html#house-prices-and-pay",
+    "title": "Housing",
+    "section": "House prices and pay",
+    "text": "House prices and pay\n\n\nHouse prices and median payAverage house price and median full-time pay; 2002 = 100Edinburgh house priceEdinburgh median payScotland house priceScotland median pay5010015020025030035020052010201520202025Data: Registers of Scotland, UK HPI and ONS; graph by @edtiss\n\n\nHouse prices ran well ahead of pay from 2002 to 2008. Since 2008 the average Edinburgh house price has risen 56% and median full-time pay 63%. Over the whole period from 2002, prices rose 188% and pay 102%. Across Scotland prices have risen 44% since 2008 and pay 65%."
+  },
+  {
+    "objectID": "projects/housing/index.html#the-wider-market-edinburgh-and-its-commuter-areas",
+    "href": "projects/housing/index.html#the-wider-market-edinburgh-and-its-commuter-areas",
+    "title": "Housing",
+    "section": "The wider market: Edinburgh and its commuter areas",
+    "text": "The wider market: Edinburgh and its commuter areas\nThink of the wider market as Edinburgh plus: the city together with the areas that commute into it (Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders). Demand and supply across all of them help set the price of a home in Edinburgh, and what it costs to rent one.\n\n\nWhere people who work in Edinburgh liveShare of the wider market's Edinburgh workers, 2022 census; used to weight its house priceEdinburgh72.2%Midlothian6.9%West Lothian6.5%East Lothian6.1%Fife4.9%Falkirk2.1%Scottish Borders1.2%Data: Scotland's Census 2022; graph by @edtiss\n\n\nWeighting each area by how many Edinburgh workers live there, average prices since 1993 have risen 494% in Edinburgh, 477% across the wider market and 429% in the commuter areas alone.\n\n\nHouse prices in Edinburgh and its commuter areasAverage house price; 1993 = 100EdinburghEdinburgh plus commuter areasCommuter areas onlyScotland02004006001995200020052010201520202025Data: Registers of Scotland, UK HPI and the census; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/housing/index.html#people-and-homes",
+    "href": "projects/housing/index.html#people-and-homes",
+    "title": "Housing",
+    "section": "People and homes",
+    "text": "People and homes\n\n\nPeople and homes in the LothiansEdinburgh, East Lothian, Midlothian and West Lothian combined; 2001 = 100PopulationDwellingsHouseholds9010011012013020052010201520202025Data: National Records of Scotland; graph by @edtiss\n\n\nBetween 2001 and 2025 the number of dwellings in the Lothian area (Edinburgh, East Lothian, Midlothian and West Lothian) rose by 28%, from 355,900 to 455,400. The number of households rose by 24% and the population by 20%, from 779,200 to 935,500. These four councils are the core of the wider market; the chart does not yet include Fife, Falkirk or the Borders.\n\n\n\n\n\n\nNoteData\n\n\n\nData from the Scottish Government, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland, the Low Pay Commission and Scotland’s Census. House prices before 2004 are estimated from median sale prices. Analysis by @edtiss."
+  },
+  {
+    "objectID": "projects/hangars/index.html",
+    "href": "projects/hangars/index.html",
+    "title": "Edinburgh’s cycle storage challenge",
+    "section": "",
+    "text": "Hangars, waiting lists and requests, street by street. Open the map →\nDemand for spaces in cycle hangars in Edinburgh has increased by 2,200 (44%) in the last 12 months. After adjusting for duplication across waiting lists, I estimate that around 7,100 people currently want a spot in one, but only 1,461 spaces are filled.\n64% of Edinburgh households live in flats, and we know that finding somewhere to store a bicycle is one of the more important barriers to people moving around on two wheels.\nHangars are self-funded and deliver more revenue than parking spaces, and latent demand for them is likely well over 10,000."
+  },
+  {
+    "objectID": "projects/hangars/index.html#demand-and-supply-over-time",
+    "href": "projects/hangars/index.html#demand-and-supply-over-time",
+    "title": "Edinburgh’s cycle storage challenge",
+    "section": "Demand and supply over time",
+    "text": "Demand and supply over time\nSpaces have grown a little. Demand has grown a lot.\n\n\nCycle hangar demand and spaces filled, EdinburghSpaces filled plus waiting lists, 2016 to 2026Total demandSpaces filled02,0004,0006,0008,0006,1031,46120182020202220242026Data: City of Edinburgh Council (Freedom of Information); graph by @edtiss"
+  },
+  {
+    "objectID": "projects/hangars/index.html#demand-by-ward",
+    "href": "projects/hangars/index.html#demand-by-ward",
+    "title": "Edinburgh’s cycle storage challenge",
+    "section": "Demand by ward",
+    "text": "Demand by ward\nMorningside and Leith Walk each have more than 1,000 people on a waiting list.\n\n\nCycle hangar demand by Edinburgh wardSpaces filled and waiting list, 2026Spaces filledWaiting listMorningside1,497Leith Walk1,308Southside / Newington597Leith504City Centre390Portobello / Craigmillar375Fountainbridge / Craiglockhart359Inverleith313Forth277Craigentinny / Duddingston249Sighthill / Gorgie176Corstorphine / Murrayfield54Pentland Hills4Data: City of Edinburgh Council (Freedom of Information); graph by @edtiss"
+  },
+  {
+    "objectID": "projects/hangars/index.html#counting-demand",
+    "href": "projects/hangars/index.html#counting-demand",
+    "title": "Edinburgh’s cycle storage challenge",
+    "section": "Counting demand",
+    "text": "Counting demand\nPeople can be on the waiting list for more than one hangar, and may also have requested a new one, so adding the lists together overstates the number of people. My estimate of 7,100 adjusts for duplication across waiting lists and adds requests. The charts show spaces filled plus waiting lists, unadjusted, and so does the map.\n\n\n\n\n\n\nNoteData\n\n\n\n\nHangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)\nWard boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
+  },
+  {
+    "objectID": "projects/commuting/map.html",
+    "href": "projects/commuting/map.html",
+    "title": "Commuting into Edinburgh: interactive map",
+    "section": "",
+    "text": "Commutes to and from each area, from the 2022 census adjusted to 2024.\n\n\n\nFull screen"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Edinburgh Data Arsenal",
+    "section": "",
+    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025, 2027 pricesEvidenceMap\nWalking and cycling70,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,100Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; 1,461 spaces are filled.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nReuse any of it with credit to @edtiss. About."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh.\nI’m not interested in blame. I’m interested in reducing the number of people injured and killed in Edinburgh, and in making it a better city to walk and cycle in. This is the evidence: use it.\nCharts and text are CC BY 4.0: put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.\nSpotted a mistake? Tell me on Bluesky."
+  },
+  {
+    "objectID": "projects/commuting/index.html",
+    "href": "projects/commuting/index.html",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
+    "section": "",
+    "text": "Also published\n\n\nRead the article on Medium\nOver in Glasgow, a debate has kicked off because people are starting to recognise the volume of city-centre traffic generated by neighbouring councils, even while those councils do not pay for the infrastructure that supports their residents’ commutes.\nYou could make the same assumption about Edinburgh; we’re all aware of the explosion of low density, car-dependent housing in Midlothian and other council areas, and the grinding congestion in the city centre and on arterial roads into the city. It’s their fault, right?\nThat assumption is only true to an extent. A rudimentary analysis of commuting routes and numbers, drawn from the 2022 census and adjusted for changes in WFH trends since then, finds something striking: around 86% of the 12,000 car commutes into Edinburgh city centre can already be made by walking, cycling or public transport, and about two in five of those car commutes are made by people who live within the bypass loop.\nHow people commute into Edinburgh, now and if avoidable car commutes switchedOne square is about 500 commuters, by where they liveWalkCyclePublic transport or cycleBus, tram or subwayTrainCarNowFrom inside the bypassFrom the rest of EdinburghFrom MidlothianFrom West LothianFrom East LothianFrom FifeFrom FalkirkFrom the Scottish BordersFrom the rest of ScotlandCouldFrom inside the bypassFrom the rest of EdinburghFrom MidlothianFrom West LothianFrom East LothianFrom FifeFrom FalkirkFrom the Scottish BordersFrom the rest of ScotlandData: census and Transport Scotland; graph by @edtiss\nSo it’s not only Midlothian council to blame for when your bus is stuck in traffic.\nGiven so much of this traffic is generated by people with a ready alternative, and live within the council boundary, I think it would be justifiable to pair a stick with the existing carrots. A limited congestion zone, stretching from Stockbridge to the Meadows, from Haymarket to Leith Walk, could significantly reduce city centre congestion.\nAvoidable car commutes into Edinburgh, by workplaceCar commuters by workplace; the dark line is a possible congestion zoneCould switch:Under 25%25 to 50%50 to 65%65 to 75%75 to 90%90% or more26% could switch, of about 520 car commuters32% could switch, of about 1,970 car commuters36% could switch, of about 290 car commuters38% could switch, of about 150 car commuters33% could switch, of about 310 car commuters36% could switch, of about 780 car commuters37% could switch, of about 290 car commuters38% could switch, of about 290 car commuters33% could switch, of about 580 car commuters52% could switch, of about 110 car commuters44% could switch, of about 1,720 car commuters53% could switch, of about 210 car commuters33% could switch, of about 960 car commuters47% could switch, of about 630 car commuters43% could switch, of about 970 car commuters52% could switch, of about 350 car commuters44% could switch, of about 240 car commuters53% could switch, of about 460 car commuters46% could switch, of about 230 car commuters42% could switch, of about 90 car commuters45% could switch, of about 510 car commuters46% could switch, of about 120 car commuters44% could switch, of about 140 car commuters41% could switch, of about 360 car commuters87% could switch, of about 210 car commuters25% could switch, of about 120 car commuters29% could switch, of about 380 car commuters45% could switch, of about 600 car commuters58% could switch, of about 170 car commuters47% could switch, of about 5,230 car commuters51% could switch, of about 90 car commuters48% could switch, of about 450 car commuters57% could switch, of about 230 car commuters52% could switch, of about 170 car commuters55% could switch, of about 1,580 car commuters43% could switch, of about 710 car commuters59% could switch, of about 360 car commuters62% could switch, of about 510 car commuters69% could switch, of about 140 car commuters49% could switch, of about 260 car commuters44% could switch, of about 1,270 car commuters44% could switch, of about 1,840 car commuters59% could switch, of about 260 car commuters42% could switch, of about 80 car commuters64% could switch, of about 230 car commuters67% could switch, of about 330 car commuters91% could switch, of about 2,750 car commuters63% could switch, of about 310 car commuters83% could switch, of about 1,070 car commuters96% could switch, of about 3,250 car commuters72% could switch, of about 990 car commuters44% could switch, of about 180 car commuters67% could switch, of about 270 car commuters51% could switch, of about 380 car commuters54% could switch, of about 300 car commuters54% could switch, of about 1,000 car commuters56% could switch, of about 180 car commuters52% could switch, of about 360 car commuters62% could switch, of about 1,420 car commuters43% could switch, of about 410 car commuters45% could switch, of about 1,370 car commuters45% could switch, of about 560 car commuters38% could switch, of about 370 car commuters60% could switch, of about 110 car commuters35% could switch, of about 310 car commuters56% could switch, of about 70 car commuters44% could switch, of about 120 car commuters59% could switch, of about 100 car commuters38% could switch, of about 1,810 car commuters54% could switch, of about 420 car commuters42% could switch, of about 800 car commuters49% could switch, of about 560 car commuters59% could switch, of about 580 car commuters46% could switch, of about 350 car commuters43% could switch, of about 120 car commuters84% could switch, of about 650 car commuters51% could switch, of about 440 car commuters44% could switch, of about 480 car commuters50% could switch, of about 330 car commuters45% could switch, of about 260 car commuters45% could switch, of about 330 car commuters55% could switch, of about 630 car commuters45% could switch, of about 320 car commuters58% could switch, of about 1,170 car commuters84% could switch, of about 630 car commuters50% could switch, of about 220 car commuters62% could switch, of about 500 car commuters36% could switch, of about 1,070 car commuters70% could switch, of about 510 car commuters89% could switch, of about 1,450 car commuters52% could switch, of about 580 car commuters47% could switch, of about 590 car commuters50% could switch, of about 2,930 car commuters52% could switch, of about 690 car commuters41% could switch, of about 290 car commuters34% could switch, of about 1,190 car commuters43% could switch, of about 230 car commuters46% could switch, of about 120 car commuters41% could switch, of about 480 car commuters32% could switch, of about 580 car commuters54% could switch, of about 450 car commuters46% could switch, of about 410 car commuters42% could switch, of about 260 car commuters29% could switch, of about 120 car commuters48% could switch, of about 230 car commuters19% could switch, of about 4,420 car commuters37% could switch, of about 170 car commuters39% could switch, of about 150 car commuters57% could switch, of about 780 car commuters44% could switch, of about 50 car commuters36% could switch, of about 230 car commuters37% could switch, of about 8,770 car commuters34% could switch, of about 440 car commuters69% could switch, of about 350 car commuters12% could switch, of about 4,160 car commuters29% could switch, of about 880 car commuters44% could switch, of about 220 car commutersMerchiston andGreenhillRoyal InfirmaryareaTollcrossOld Town andPrinces StWestern Harbourand Leith DocksRiccartonEdinburgh Parkand South GyleNewbridgeAirport andGogarburnWestern GeneralareaData: census and Transport Scotland; graph by @edtiss\nAnd that’s only 12,000 of the some 87,000 car commutes into Edinburgh. Of the 41,000 avoidable ones, about 60% could be made by bus, 10% by train, 60% by bicycle, and 20% by foot. Yes, there are about 7,500 car commutes which could be easily walked.\nThe same data suggests that reducing car mileage in Edinburgh by 30%, as the council purports to do, is near impossible. About 45,000 car commutes are currently unavoidable, by my reckoning, and they tend to be the long ones using the Bypass, Queensferry Road, the A1, the A702. Even with theoretical new tram lines, train stations, and P&Rs, I simply cannot find a way to displace most of these commutes.\nShare of Edinburgh car commute traffic that is avoidable, by roadCommuter car traffic, 2024Could walk, cycle or take public transportNo alternativeInto the city centre86%Leith Walk (A900)67%West Approach Rd64%London Rd (A1)59%Old Dalkeith Rd (A7)54%Ferry Rd (A902)38%Calder Rd (A71)38%Sir Harry Lauder Rd (A199)35%Maybury Rd (A902)23%Queensferry Rd (A90)22%Biggar Rd (A702)16%Glasgow Rd (A8)15%City Bypass (A720)11%Data: census and Transport Scotland; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/commuting/index.html#method",
+    "href": "projects/commuting/index.html#method",
+    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
     "section": "Method",
-    "text": "Method\nThe trip data records where and when each bike was taken and returned, not the route in between. Routes are those suggested by CycleStreets between the two docking stations. Times are UK time.\n\n\n\n\n\n\nNoteData\n\n\n\n\nTrips: Just Eat Cycles open trip data, September 2018 to September 2021\nRoutes: CycleStreets, from OpenStreetMap data (© OpenStreetMap contributors)\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
+    "text": "Method\nThis data comes from the 2022 census: where people live, where they work, and how they get there. It covers everyone commuting into Edinburgh. I scaled it to 2024 using Transport Scotland’s return-to-office figures for each council.\nA car commute counts as avoidable if it’s within walking distance (70th percentile of current walked commutes), within cycling distance (again, 70th percentile), or on a route where at least one in four people already use public transport.\nEach car commute is routed along the quickest main-road route between home and work, using OpenStreetMap routing. The congestion zone covers the central areas where most car commuters could switch, with its edge drawn along main roads.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland; return to office: Transport Scotland\nRoads: OpenStreetMap and OS Open Roads; boundaries from the Scottish Government (OGL)"
+  },
+  {
+    "objectID": "projects/energy/index.html",
+    "href": "projects/energy/index.html",
+    "title": "Energy",
+    "section": "",
+    "text": "Coming soon.\n\n\n\nThe plan is to use live open data from the grid to estimate how much energy Edinburgh is using, where it comes from (England, the rest of Scotland, East Lothian and so on) and which sources generate it: how much of our consumption is renewable, non-renewable or nuclear.\nI’d like to do the same for gas and water, if the data exists."
+  },
+  {
+    "objectID": "projects/hangars/map.html",
+    "href": "projects/hangars/map.html",
+    "title": "Edinburgh cycle hangars: interactive map",
+    "section": "",
+    "text": "Red circles are demand at each hangar (spaces filled plus waiting list) and blue circles are spaces filled. Switch to see where people have requested a new hangar.\n\n\n\nFull screen"
   },
   {
     "objectID": "projects/junction-costs/index.html",
@@ -91,157 +266,52 @@
     "text": "Method\nCosts are the Department for Transport’s 2025 values for the severity the police recorded, raised to 2027 prices using the Treasury’s inflation forecast (about 5.2% in all). A collision’s cost is shared between the people hurt according to how badly each was injured. Junction rankings count collisions within 20 metres of a junction; the headline totals count every collision. Only the “most dangerous” ranking adjusts severity. Drivers means cars, vans, lorries, buses and motorbikes.\nThis shows who was involved, not who was at fault, and only covers collisions reported to the police. Many walking and cycling injuries never are.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRoad casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025\nCollision values: Department for Transport, RAS4001 average value of prevention, 2025 prices (September 2026); inflation to 2027: HM Treasury GDP deflators, October 2026\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
   },
   {
-    "objectID": "projects/hangars/map.html",
-    "href": "projects/hangars/map.html",
-    "title": "Edinburgh cycle hangars: interactive map",
+    "objectID": "projects/justeat/index.html",
+    "href": "projects/justeat/index.html",
+    "title": "Just Eat Cycles",
     "section": "",
-    "text": "Red circles are demand at each hangar (spaces filled plus waiting list) and blue circles are spaces filled. Switch to see where people have requested a new hangar.\n\n\n\nFull screen"
+    "text": "This analysis uses data from the earlier Just Eat Cycles scheme, 15 September 2018 to 17 September 2021. It is pending data from Voi Bikes.\nData from the city’s previous hire bike scheme, Just Eat, is available, and it’s brilliant for showing where latent demand for cycling exists, and where we should be investing in more cycle infrastructure.\n“Live day” replays Saturday 20 June 2020, with 1,965 trips. “All routes” draws 390,590 trips; 97% of them have a street route."
   },
   {
-    "objectID": "projects/energy/index.html",
-    "href": "projects/energy/index.html",
-    "title": "Energy",
-    "section": "",
-    "text": "Coming soon.\n\n\n\nThe plan is to use live open data from the grid to estimate how much energy Edinburgh is using, where it comes from (England, the rest of Scotland, East Lothian and so on) and which sources generate it: how much of our consumption is renewable, non-renewable or nuclear.\nI’d like to do the same for gas and water, if the data exists."
-  },
-  {
-    "objectID": "projects/commuting/index.html",
-    "href": "projects/commuting/index.html",
-    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
-    "section": "",
-    "text": "Also published\n\n\nRead the article on Medium\nOver in Glasgow, a debate has kicked off because people are starting to recognise the volume of city-centre traffic generated by neighbouring councils, even while those councils do not pay for the infrastructure that supports their residents’ commutes.\nYou could make the same assumption about Edinburgh; we’re all aware of the explosion of low density, car-dependent housing in Midlothian and other council areas, and the grinding congestion in the city centre and on arterial roads into the city. It’s their fault, right?\nThat assumption is only true to an extent. A rudimentary analysis of commuting routes and numbers, drawn from the 2022 census and adjusted for changes in WFH trends since then, finds something striking: around 86% of the 12,000 car commutes into Edinburgh city centre can already be made by walking, cycling or public transport, and about two in five of those car commutes are made by people who live within the bypass loop.\nHow people commute into Edinburgh, now and if avoidable car commutes switchedOne square is about 500 commuters, by where they liveWalkCyclePublic transport or cycleBus, tram or subwayTrainCarNowFrom inside the bypassFrom the rest of EdinburghFrom MidlothianFrom West LothianFrom East LothianFrom FifeFrom FalkirkFrom the Scottish BordersFrom the rest of ScotlandCouldFrom inside the bypassFrom the rest of EdinburghFrom MidlothianFrom West LothianFrom East LothianFrom FifeFrom FalkirkFrom the Scottish BordersFrom the rest of ScotlandData: census and Transport Scotland; graph by @edtiss\nSo it’s not only Midlothian council to blame for when your bus is stuck in traffic.\nGiven so much of this traffic is generated by people with a ready alternative, and live within the council boundary, I think it would be justifiable to pair a stick with the existing carrots. A limited congestion zone, stretching from Stockbridge to the Meadows, from Haymarket to Leith Walk, could significantly reduce city centre congestion.\nAvoidable car commutes into Edinburgh, by workplaceCar commuters by workplace; the dark line is a possible congestion zoneCould switch:Under 25%25 to 50%50 to 65%65 to 75%75 to 90%90% or more26% could switch, of about 520 car commuters32% could switch, of about 1,970 car commuters36% could switch, of about 290 car commuters38% could switch, of about 150 car commuters33% could switch, of about 310 car commuters36% could switch, of about 780 car commuters37% could switch, of about 290 car commuters38% could switch, of about 290 car commuters33% could switch, of about 580 car commuters52% could switch, of about 110 car commuters44% could switch, of about 1,720 car commuters53% could switch, of about 210 car commuters33% could switch, of about 960 car commuters47% could switch, of about 630 car commuters43% could switch, of about 970 car commuters52% could switch, of about 350 car commuters44% could switch, of about 240 car commuters53% could switch, of about 460 car commuters46% could switch, of about 230 car commuters42% could switch, of about 90 car commuters45% could switch, of about 510 car commuters46% could switch, of about 120 car commuters44% could switch, of about 140 car commuters41% could switch, of about 360 car commuters87% could switch, of about 210 car commuters25% could switch, of about 120 car commuters29% could switch, of about 380 car commuters45% could switch, of about 600 car commuters58% could switch, of about 170 car commuters47% could switch, of about 5,230 car commuters51% could switch, of about 90 car commuters48% could switch, of about 450 car commuters57% could switch, of about 230 car commuters52% could switch, of about 170 car commuters55% could switch, of about 1,580 car commuters43% could switch, of about 710 car commuters59% could switch, of about 360 car commuters62% could switch, of about 510 car commuters69% could switch, of about 140 car commuters49% could switch, of about 260 car commuters44% could switch, of about 1,270 car commuters44% could switch, of about 1,840 car commuters59% could switch, of about 260 car commuters42% could switch, of about 80 car commuters64% could switch, of about 230 car commuters67% could switch, of about 330 car commuters91% could switch, of about 2,750 car commuters63% could switch, of about 310 car commuters83% could switch, of about 1,070 car commuters96% could switch, of about 3,250 car commuters72% could switch, of about 990 car commuters44% could switch, of about 180 car commuters67% could switch, of about 270 car commuters51% could switch, of about 380 car commuters54% could switch, of about 300 car commuters54% could switch, of about 1,000 car commuters56% could switch, of about 180 car commuters52% could switch, of about 360 car commuters62% could switch, of about 1,420 car commuters43% could switch, of about 410 car commuters45% could switch, of about 1,370 car commuters45% could switch, of about 560 car commuters38% could switch, of about 370 car commuters60% could switch, of about 110 car commuters35% could switch, of about 310 car commuters56% could switch, of about 70 car commuters44% could switch, of about 120 car commuters59% could switch, of about 100 car commuters38% could switch, of about 1,810 car commuters54% could switch, of about 420 car commuters42% could switch, of about 800 car commuters49% could switch, of about 560 car commuters59% could switch, of about 580 car commuters46% could switch, of about 350 car commuters43% could switch, of about 120 car commuters84% could switch, of about 650 car commuters51% could switch, of about 440 car commuters44% could switch, of about 480 car commuters50% could switch, of about 330 car commuters45% could switch, of about 260 car commuters45% could switch, of about 330 car commuters55% could switch, of about 630 car commuters45% could switch, of about 320 car commuters58% could switch, of about 1,170 car commuters84% could switch, of about 630 car commuters50% could switch, of about 220 car commuters62% could switch, of about 500 car commuters36% could switch, of about 1,070 car commuters70% could switch, of about 510 car commuters89% could switch, of about 1,450 car commuters52% could switch, of about 580 car commuters47% could switch, of about 590 car commuters50% could switch, of about 2,930 car commuters52% could switch, of about 690 car commuters41% could switch, of about 290 car commuters34% could switch, of about 1,190 car commuters43% could switch, of about 230 car commuters46% could switch, of about 120 car commuters41% could switch, of about 480 car commuters32% could switch, of about 580 car commuters54% could switch, of about 450 car commuters46% could switch, of about 410 car commuters42% could switch, of about 260 car commuters29% could switch, of about 120 car commuters48% could switch, of about 230 car commuters19% could switch, of about 4,420 car commuters37% could switch, of about 170 car commuters39% could switch, of about 150 car commuters57% could switch, of about 780 car commuters44% could switch, of about 50 car commuters36% could switch, of about 230 car commuters37% could switch, of about 8,770 car commuters34% could switch, of about 440 car commuters69% could switch, of about 350 car commuters12% could switch, of about 4,160 car commuters29% could switch, of about 880 car commuters44% could switch, of about 220 car commutersMerchiston andGreenhillRoyal InfirmaryareaTollcrossOld Town andPrinces StWestern Harbourand Leith DocksRiccartonEdinburgh Parkand South GyleNewbridgeAirport andGogarburnWestern GeneralareaData: census and Transport Scotland; graph by @edtiss\nAnd that’s only 12,000 of the some 87,000 car commutes into Edinburgh. Of the 41,000 avoidable ones, about 60% could be made by bus, 10% by train, 60% by bicycle, and 20% by foot. Yes, there are about 7,500 car commutes which could be easily walked.\nThe same data suggests that reducing car mileage in Edinburgh by 30%, as the council purports to do, is near impossible. About 45,000 car commutes are currently unavoidable, by my reckoning, and they tend to be the long ones using the Bypass, Queensferry Road, the A1, the A702. Even with theoretical new tram lines, train stations, and P&Rs, I simply cannot find a way to displace most of these commutes.\nShare of Edinburgh car commute traffic that is avoidable, by roadCommuter car traffic, 2024Could walk, cycle or take public transportNo alternativeInto the city centre86%Leith Walk (A900)67%West Approach Rd64%London Rd (A1)59%Old Dalkeith Rd (A7)54%Ferry Rd (A902)38%Calder Rd (A71)38%Sir Harry Lauder Rd (A199)35%Maybury Rd (A902)23%Queensferry Rd (A90)22%Biggar Rd (A702)16%Glasgow Rd (A8)15%City Bypass (A720)11%Data: census and Transport Scotland; graph by @edtiss"
-  },
-  {
-    "objectID": "projects/commuting/index.html#method",
-    "href": "projects/commuting/index.html#method",
-    "title": "It’s not only the Lothians to blame for Edinburgh’s congestion",
+    "objectID": "projects/justeat/index.html#method",
+    "href": "projects/justeat/index.html#method",
+    "title": "Just Eat Cycles",
     "section": "Method",
-    "text": "Method\nThis data comes from the 2022 census: where people live, where they work, and how they get there. It covers everyone commuting into Edinburgh. I scaled it to 2024 using Transport Scotland’s return-to-office figures for each council.\nA car commute counts as avoidable if it’s within walking distance (70th percentile of current walked commutes), within cycling distance (again, 70th percentile), or on a route where at least one in four people already use public transport.\nEach car commute is routed along the quickest main-road route between home and work, using OpenStreetMap routing. The congestion zone covers the central areas where most car commuters could switch, with its edge drawn along main roads.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland; return to office: Transport Scotland\nRoads: OpenStreetMap and OS Open Roads; boundaries from the Scottish Government (OGL)"
+    "text": "Method\nThe trip data records where and when each bike was taken and returned, not the route in between. Routes are those suggested by CycleStreets between the two docking stations. Times are UK time.\n\n\n\n\n\n\nNoteData\n\n\n\n\nTrips: Just Eat Cycles open trip data, September 2018 to September 2021\nRoutes: CycleStreets, from OpenStreetMap data (© OpenStreetMap contributors)\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
   },
   {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
+    "objectID": "projects/picardy/index.html",
+    "href": "projects/picardy/index.html",
+    "title": "Omni Centre cycle lane",
     "section": "",
-    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh.\nI’m not interested in blame. I’m interested in reducing the number of people injured and killed in Edinburgh, and in making it a better city to walk and cycle in. This is the evidence: use it.\nCharts and text are CC BY 4.0: put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.\nSpotted a mistake? Tell me on Bluesky."
+    "text": "Also published\n\n\nRead the article on Medium\n\n\nJoin the discussion on Bluesky\nThe significant increase in numbers came after the development of cycling infrastructure on Leith Walk. Based on observation, less than two thirds of Leith Walk cycle traffic heads past the Omni Centre counter.\nThe data runs from August 2021 to 23 November 2026. The counter has some gaps."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Edinburgh Data Arsenal",
+    "objectID": "projects/picardy/index.html#daily-counts",
+    "href": "projects/picardy/index.html#daily-counts",
+    "title": "Omni Centre cycle lane",
+    "section": "Daily counts",
+    "text": "Daily counts\nThe number of cyclists on the Omni Centre cycle lane does not vary very much with the weather: rain puts off only around 6% of cyclists on a typical weekday. Daylight plays just as important a role as the weather.\n\nDaily cycle counts on the Omni Centre cycle lane, EdinburghCyclists counted each day; the lines show the seasonal trend\n\ntwinkle = (chart) =&gt; {\n  if (window.matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n  const dots = Array.from(chart.querySelector('g[aria-label=\"dot\"]')?.querySelectorAll(\"circle\") ?? []);\n  if (!dots.length) return;\n  let next = 0;\n  const timer = setInterval(() =&gt; {\n    if (chart.dataset.shown && !chart.isConnected) return clearInterval(timer);\n    if (chart.isConnected) chart.dataset.shown = 1;\n    if (document.hidden) return;\n    for (let i = 0; i &lt; 4; i++, next = (next + 1) % dots.length) {\n      const c = dots[next], r = +c.getAttribute(\"r\");\n      c.animate([{fillOpacity: 0.35, r: r + \"px\"}, {fillOpacity: 1, r: (r * 1.8) + \"px\", offset: 0.3}, {fillOpacity: 0.35, r: r + \"px\"}],\n                {duration: 900, delay: i * 11, easing: \"ease-out\"});\n    }\n  }, 45);\n}\n\npicardyChart = {\n  const parse = d3.utcParse(\"%Y-%m-%d\"), fday = d3.utcFormat(\"%A %-d %B %Y\");\n  const days = transpose(picardy_days).map(r =&gt; ({...r, x: parse(r.d2000), when: parse(r.date)}));\n  const lines = transpose(picardy_smooth).map(r =&gt; ({...r, x: parse(r.d2000)}));\n  // the width of the text column (Quarto's `width` is the whole window; using it also redraws on resize)\n  const box = document.querySelector(\".ojs-chart\");\n  const w = Math.min(width, box && box.clientWidth ? box.clientWidth : width);\n  const narrow = w &lt; 560;\n  const chart = Plot.plot({\n    width: w, height: narrow ? 320 : 420, marginLeft: 46, marginRight: 8,\n    style: {fontFamily: \"Inter, system-ui, sans-serif\", fontSize: narrow ? \"11px\" : \"13px\", background: \"transparent\", overflow: \"visible\"},\n    x: {type: \"utc\", tickFormat: \"%b\", label: null, ticks: narrow ? d3.utcMonth.every(3) : d3.utcMonth.every(2)},\n    y: {grid: true, label: null, tickFormat: d =&gt; d.toLocaleString(\"en-GB\"), zero: true},\n    color: {domain: picardy_years, range: picardy_cols, legend: true},\n    marks: [\n      Plot.dot(days, {x: \"x\", y: \"count\", fill: \"year\", r: narrow ? 1.6 : 2.2, fillOpacity: 0.35}),\n      Plot.line(lines, {x: \"x\", y: \"fit\", stroke: \"year\", strokeWidth: 2.6, curve: \"natural\"}),\n      Plot.dot(days, Plot.pointer({x: \"x\", y: \"count\", fill: \"year\", r: 5, stroke: \"currentColor\", strokeWidth: 1.5})),\n      Plot.tip(days, Plot.pointer({x: \"x\", y: \"count\",\n        title: r =&gt; `${fday(r.when)}\\n${d3.format(\",\")(r.count)} cyclists`}))\n    ]\n  });\n  twinkle(chart);\n  return chart;\n}\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nData: Cycling Scotland; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/picardy/index.html#annual-totals",
+    "href": "projects/picardy/index.html#annual-totals",
+    "title": "Omni Centre cycle lane",
+    "section": "Annual totals",
+    "text": "Annual totals\n\n\nAnnual cycle traffic on the Omni Centre cycle lane, EdinburghCycle journeys a year, to the nearest 10,000Counted, gaps filled2026, projected290,0002022420,0002023580,0002024580,0002025740,00020262026: 315 days counted so far; the rest are imputed.Data: Cycling Scotland; graph by @edtiss\n\n\n2024 and 2025 were about the same, at 580,000 and 580,000 journeys. 2026, in yellow, is a projection of about 740,000. Missing days are filled by multiple imputation."
+  },
+  {
+    "objectID": "projects/picardy/index.html#floating-bus-stops",
+    "href": "projects/picardy/index.html#floating-bus-stops",
+    "title": "Omni Centre cycle lane",
+    "section": "Floating bus stops",
+    "text": "Floating bus stops\nBetween 2021 and 2025, around 2 million cyclists passed the floating bus stops on Leith Street, Edinburgh, and around 5 million bus passengers boarded or alighted here. No injuries between cyclists and pedestrians have been recorded. Over the same period, drivers injured around 600 Edinburgh pedestrians, killing 16.\n\n\n0injuries between cyclists and pedestrians recorded at the stops\n\n\n2 millioncyclists passing\n\n\n5 millionbus passengers boarding or alighting\n\n\nWe have over 2,000 cyclists a day passing the Omni Centre bus stops. If they were as dangerous as some suggest then the paper would be full of stories of people getting badly injured.\nCycle counts: Cycling Scotland. Collisions: STATS19. Council injury data: Freedom of Information request 64373. Bus passengers are a rough estimate based on timetables; Lothian Buses refused my Freedom of Information request for stop-level data.\n\n\n\n\n\n\nNoteData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nInjuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org"
+  },
+  {
+    "objectID": "projects/powderhall/map.html",
+    "href": "projects/powderhall/map.html",
+    "title": "Powderhall path: interactive map",
     "section": "",
-    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025, 2027 pricesEvidenceMap\nWalking and cycling70,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,100Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; 1,461 spaces are filled.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nReuse any of it with credit to @edtiss. About."
-  },
-  {
-    "objectID": "projects/commuting/map.html",
-    "href": "projects/commuting/map.html",
-    "title": "Commuting into Edinburgh: interactive map",
-    "section": "",
-    "text": "Commutes to and from each area, from the 2022 census adjusted to 2024.\n\n\n\nFull screen"
-  },
-  {
-    "objectID": "projects/hangars/index.html",
-    "href": "projects/hangars/index.html",
-    "title": "Edinburgh’s cycle storage challenge",
-    "section": "",
-    "text": "Hangars, waiting lists and requests, street by street. Open the map →\nDemand for spaces in cycle hangars in Edinburgh has increased by 2,200 (44%) in the last 12 months. After adjusting for duplication across waiting lists, I estimate that around 7,100 people currently want a spot in one, but only 1,461 spaces are filled.\n64% of Edinburgh households live in flats, and we know that finding somewhere to store a bicycle is one of the more important barriers to people moving around on two wheels.\nHangars are self-funded and deliver more revenue than parking spaces, and latent demand for them is likely well over 10,000."
-  },
-  {
-    "objectID": "projects/hangars/index.html#demand-and-supply-over-time",
-    "href": "projects/hangars/index.html#demand-and-supply-over-time",
-    "title": "Edinburgh’s cycle storage challenge",
-    "section": "Demand and supply over time",
-    "text": "Demand and supply over time\nSpaces have grown a little. Demand has grown a lot.\n\n\nCycle hangar demand and spaces filled, EdinburghSpaces filled plus waiting lists, 2016 to 2026Total demandSpaces filled02,0004,0006,0008,0006,1031,46120182020202220242026Data: City of Edinburgh Council (Freedom of Information); graph by @edtiss"
-  },
-  {
-    "objectID": "projects/hangars/index.html#demand-by-ward",
-    "href": "projects/hangars/index.html#demand-by-ward",
-    "title": "Edinburgh’s cycle storage challenge",
-    "section": "Demand by ward",
-    "text": "Demand by ward\nMorningside and Leith Walk each have more than 1,000 people on a waiting list.\n\n\nCycle hangar demand by Edinburgh wardSpaces filled and waiting list, 2026Spaces filledWaiting listMorningside1,497Leith Walk1,308Southside / Newington597Leith504City Centre390Portobello / Craigmillar375Fountainbridge / Craiglockhart359Inverleith313Forth277Craigentinny / Duddingston249Sighthill / Gorgie176Corstorphine / Murrayfield54Pentland Hills4Data: City of Edinburgh Council (Freedom of Information); graph by @edtiss"
-  },
-  {
-    "objectID": "projects/hangars/index.html#counting-demand",
-    "href": "projects/hangars/index.html#counting-demand",
-    "title": "Edinburgh’s cycle storage challenge",
-    "section": "Counting demand",
-    "text": "Counting demand\nPeople can be on the waiting list for more than one hangar, and may also have requested a new one, so adding the lists together overstates the number of people. My estimate of 7,100 adjusts for duplication across waiting lists and adds requests. The charts show spaces filled plus waiting lists, unadjusted, and so does the map.\n\n\n\n\n\n\nNoteData\n\n\n\n\nHangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)\nWard boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
-  },
-  {
-    "objectID": "projects/housing/index.html",
-    "href": "projects/housing/index.html",
-    "title": "Housing",
-    "section": "",
-    "text": "Rents in Lothian have grown in line with the minimum wage, Edinburgh house prices have grown broadly in line with median pay since 2008, and the housing stock has grown faster than the population."
-  },
-  {
-    "objectID": "projects/housing/index.html#rents",
-    "href": "projects/housing/index.html#rents",
-    "title": "Housing",
-    "section": "Rents",
-    "text": "Rents\n\n\nLothian rents and the minimum wageMean advertised rent for new lets, and the adult minimum wage; 2010 = 100Shared room1 bed2 bed3 bed4 bedMinimum wageScotland 2 bed501001502002502010201520202025Data: Scottish Government and Low Pay Commission; graph by @edtiss\n\n\nBetween 2010 and 2025 average advertised rents in Lothian rose by 96% to 104%, depending on the size of home, and the adult minimum wage rose by 111%. Across Scotland rents rose by 66% to 88%. Rents are for new lets, and Lothian is the rental market area around Edinburgh, which does not include West Lothian."
-  },
-  {
-    "objectID": "projects/housing/index.html#house-prices-and-pay",
-    "href": "projects/housing/index.html#house-prices-and-pay",
-    "title": "Housing",
-    "section": "House prices and pay",
-    "text": "House prices and pay\n\n\nHouse prices and median payAverage house price and median full-time pay; 2002 = 100Edinburgh house priceEdinburgh median payScotland house priceScotland median pay5010015020025030035020052010201520202025Data: Registers of Scotland, UK HPI and ONS; graph by @edtiss\n\n\nHouse prices ran well ahead of pay from 2002 to 2008. Since 2008 the average Edinburgh house price has risen 56% and median full-time pay 63%. Over the whole period from 2002, prices rose 188% and pay 102%. Across Scotland prices have risen 44% since 2008 and pay 65%."
-  },
-  {
-    "objectID": "projects/housing/index.html#the-wider-market-edinburgh-and-its-commuter-areas",
-    "href": "projects/housing/index.html#the-wider-market-edinburgh-and-its-commuter-areas",
-    "title": "Housing",
-    "section": "The wider market: Edinburgh and its commuter areas",
-    "text": "The wider market: Edinburgh and its commuter areas\nThink of the wider market as Edinburgh plus: the city together with the areas that commute into it (Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders). Demand and supply across all of them help set the price of a home in Edinburgh, and what it costs to rent one.\n\n\nWhere people who work in Edinburgh liveShare of the wider market's Edinburgh workers, 2022 census; used to weight its house priceEdinburgh72.2%Midlothian6.9%West Lothian6.5%East Lothian6.1%Fife4.9%Falkirk2.1%Scottish Borders1.2%Data: Scotland's Census 2022; graph by @edtiss\n\n\nWeighting each area by how many Edinburgh workers live there, average prices since 1993 have risen 494% in Edinburgh, 477% across the wider market and 429% in the commuter areas alone.\n\n\nHouse prices in Edinburgh and its commuter areasAverage house price; 1993 = 100EdinburghEdinburgh plus commuter areasCommuter areas onlyScotland02004006001995200020052010201520202025Data: Registers of Scotland, UK HPI and the census; graph by @edtiss"
-  },
-  {
-    "objectID": "projects/housing/index.html#people-and-homes",
-    "href": "projects/housing/index.html#people-and-homes",
-    "title": "Housing",
-    "section": "People and homes",
-    "text": "People and homes\n\n\nPeople and homes in the LothiansEdinburgh, East Lothian, Midlothian and West Lothian combined; 2001 = 100PopulationDwellingsHouseholds9010011012013020052010201520202025Data: National Records of Scotland; graph by @edtiss\n\n\nBetween 2001 and 2025 the number of dwellings in the Lothian area (Edinburgh, East Lothian, Midlothian and West Lothian) rose by 28%, from 355,900 to 455,400. The number of households rose by 24% and the population by 20%, from 779,200 to 935,500. These four councils are the core of the wider market; the chart does not yet include Fife, Falkirk or the Borders.\n\n\n\n\n\n\nNoteData\n\n\n\nData from the Scottish Government, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland, the Low Pay Commission and Scotland’s Census. House prices before 2004 are estimated from median sale prices. Analysis by @edtiss."
-  },
-  {
-    "objectID": "projects/junction-costs/map.html",
-    "href": "projects/junction-costs/map.html",
-    "title": "Cost of collisions: interactive map",
-    "section": "",
-    "text": "Junctions with a police-reported injury collision, 2021 to 2025.\n\n\n\nFull screen"
-  },
-  {
-    "objectID": "projects/parking/index.html",
-    "href": "projects/parking/index.html",
-    "title": "Parking",
-    "section": "",
-    "text": "Coming soon.\n\n\n\n\nAlso published\n\n\nRead the article on Medium\n\n\n\nAn analysis of parking enforcement in the capital suggests that the city is taking an increasingly laissez-faire attitude to illegal parking. In 2011, 2,900 vehicles were removed to the pound and 200,000 were issued a ticket. By 2023, those figures had fallen to 1,700 and 170,000.\nThe plan is to map parking offences reported by the public, and parking fines, by location. I also want to work out to what extent we subsidise parking, by comparing what the council charges with private car parks."
-  },
-  {
-    "objectID": "projects/powderhall/index.html",
-    "href": "projects/powderhall/index.html",
-    "title": "How many people would use the Powderhall path?",
-    "section": "",
-    "text": "The routes people would take to use the path. Open the map →\nThe north of Edinburgh has a network of old railway paths: quiet, leafy and broad, with runners, cyclists and walkers enjoying a respite from the tenements and the traffic. The Powderhall line, from Restalrig Road South, behind Meadowbank, under Leith Walk and on to St Mark’s Park, could join it.\nThe main benefit is that it would be a much nicer place to cycle than the road: safer and nicer. The council does not yet own the line: negotiations with Network Rail were still going in April 2026."
-  },
-  {
-    "objectID": "projects/powderhall/index.html#how-i-modelled-it",
-    "href": "projects/powderhall/index.html#how-i-modelled-it",
-    "title": "How many people would use the Powderhall path?",
-    "section": "How I modelled it",
-    "text": "How I modelled it\nI took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.\nI routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone’s best route, they are counted.\nFor most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey."
-  },
-  {
-    "objectID": "projects/powderhall/index.html#who-would-use-it",
-    "href": "projects/powderhall/index.html#who-would-use-it",
-    "title": "How many people would use the Powderhall path?",
-    "section": "Who would use it",
-    "text": "Who would use it\nAbout 720 people who already cycle to work would find the path their safest route, and about 320 who walk to work would find it their shortest. That is 1,400 commute trips a weekday by bike and 600 on foot.\nI scale the cycle commute up by 1.75 to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland’s 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow 3 people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.\nThat gives about 2,500 trips a day by bike and 7,600 on foot. If half the drivers with a short commute switched, it would be about 10,900 in all.\n\n\nPowderhall path, Edinburgh: potential commute trips by sectionToday's walking and cycling commuters plus half the drivers who could switch, trips a weekday, west to eastWarriston to Water of Leith Walkway880Water of Leith Walkway to Broughton Road1,230Broughton Road to Dryden Terrace1,060Dryden Terrace to Leith Walk1,140Leith Walk to Easter Road1,690Easter Road to Crawford Bridge1,520Crawford Bridge to Lochend Butterfly Way1,600Lochend Butterfly Way to Lochend Park1,360Lochend Park to Marionville Road1,400Marionville Road to Meadowbank Sports Centre1,360Meadowbank Sports Centre to Restalrig Road South1,310Data: 2022 census, OpenStreetMap; graph by @edtiss"
-  },
-  {
-    "objectID": "projects/powderhall/index.html#uncertainty",
-    "href": "projects/powderhall/index.html#uncertainty",
-    "title": "How many people would use the Powderhall path?",
-    "section": "Uncertainty",
-    "text": "Uncertainty\nTreat these as the rough size of the thing, and the upper end of it. The busiest stretch, at about 6,300 trips a day, is around 2 times the 3,380 people counted over 12 hours on the bridge at the Shore. Treat the walking figure with most caution. Hills, junction delays, the quality of the entrances and short cycle trips inside one area are not modelled.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)\nRoads, paths and the old railway line: © OpenStreetMap contributors (ODbL)\nCounts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)\nStatus of the project: Edinburgh Liberal Democrats, September 2025; edi.bike, 20 April 2026; The Edinburgh Reporter, May 2024\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
+    "text": "Switch between the commutes that would use the path and all commutes. The path is shown in red.\n\n\n\nFull screen"
   }
 ]
