@@ -40,7 +40,7 @@ Who would use it
 @@ numbers
 About {cycle_commuters} people who already cycle to work would find the path their safest route, and about {walk_commuters} who walk to work would find it their shortest. That is {bike_trips} commute trips a weekday by bike and {walk_trips} on foot.
 
-I scale the cycle commute up by {factor} to allow for social and leisure cycling on a traffic-free path. That is my judgement. Social cycling is substantial: at the Picardy Place counter on Leith Walk, weekend counts are 83% of weekday ones. People walking are estimated from counts on the bridge at the Shore: {ratio} on foot for every cyclist. It is a street bridge, so that is probably high for a path.
+I scale the cycle commute up by {factor} to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland's 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow {ratio} people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.
 
 That gives about {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be about {switch} in all.
 
