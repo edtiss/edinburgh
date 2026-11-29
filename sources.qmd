@@ -1,0 +1,15 @@
+---
+title: "Data sources"
+subtitle: "Where the figures come from, including Freedom of Information requests."
+toc: true
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("data-sources")
+```
+
+`r say("foi")`
+
+`r say("pages")`

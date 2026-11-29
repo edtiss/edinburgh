@@ -57,8 +57,12 @@ website:
         href: projects/parking/index.qmd
       - text: "Just Eat bikes"
         href: projects/justeat/index.qmd
-      - href: about.qmd
-        text: About
+      - text: "About"
+        menu:
+          - text: "About this site"
+            href: about.qmd
+          - text: "Data sources"
+            href: sources.qmd
     right:
       - icon: bluesky
         href: "https://bsky.app/profile/edtiss.bsky.social"

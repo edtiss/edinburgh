@@ -18,7 +18,7 @@ set "ok=n"
 set /p ok=Publish to the live website now? Type y and press Enter:
 if /i not "%ok%"=="y" (echo Not published. Your changes are still saved here. & pause & exit /b)
 
-git add -A words docs _freeze index.qmd about.qmd projects || goto failed
+git add -A words docs _freeze index.qmd about.qmd sources.qmd projects || goto failed
 git commit -m "Update wording" || goto failed
 git push || goto failed
 echo Published. The live site updates in a couple of minutes.
