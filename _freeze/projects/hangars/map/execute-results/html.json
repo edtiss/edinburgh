@@ -1,9 +1,11 @@
 {
-  "hash": "6ce4e469a9ac39103a612c45ca66ede8",
+  "hash": "ccab086420093ed84f79202a8682fa74",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: \"Edinburgh cycle hangars: interactive map\"\ndescription: \"Every cycle hangar in Edinburgh: total demand, spaces filled, and where people are asking for new ones.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nRed circles are demand at each hangar (spaces filled plus waiting list) and blue circles are spaces filled. Switch to see where people have requested a new hangar.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/hangars.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"hangars\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: 28168171e8af578b036e43f04cfb4033\ntitle: \"Edinburgh cycle hangars: interactive map\"\ndescription: \"Every cycle hangar in Edinburgh: total demand, spaces filled, and where people are asking for new ones.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nRed circles are demand at each hangar (spaces filled plus waiting list) and blue circles are spaces filled. Switch to see where people have requested a new hangar.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/hangars.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"hangars\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

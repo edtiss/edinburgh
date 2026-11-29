@@ -1,8 +1,8 @@
 {
-  "hash": "e9282f77bd8350f23ccd0be9153a404d",
+  "hash": "848725d4b4dd9f9c0ec9a5e4b2cee6d8",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: \"About\"\nsubtitle: \"Edinburgh Data Arsenal\"\ntoc: false\n---\n\n\n\nI'm Edward Tissiman (**@edtiss**). I live in Edinburgh.\n\nI'm not interested in blame. I'm interested in reducing the number of people injured and killed in Edinburgh, and in making it a better city to walk and cycle in. This is the evidence: use it.\n\nCharts and text are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.\n\nSpotted a mistake? Tell me on [Bluesky](https://bsky.app/profile/edtiss.bsky.social).\n",
+    "markdown": "---\nwords-version: 9649cfab7c1d5c768e53d8457b9da7e7\ntitle: \"About\"\nsubtitle: \"Edinburgh Data Arsenal\"\ntoc: false\n---\n\n\n\nI'm Edward Tissiman (**@edtiss**). I live in Edinburgh.\n\nI'm not interested in blame. I'm interested in reducing the number of people injured and killed in Edinburgh, and in making it a better city to walk and cycle in. This is the evidence: use it.\n\nCharts and text are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.\n\nSpotted a mistake? Tell me on [Bluesky](https://bsky.app/profile/edtiss.bsky.social).\n",
     "supporting": [
       "about_files"
     ],
