@@ -86,18 +86,23 @@ jsonlite::write_json(list(
   corridor = rd("corridor.geojson"),
   ramps = lapply(seq_len(nrow(rp)), \(i) as.list(rp[i, ]))),
   "maps/powderhall.json", auto_unbox = TRUE, digits = NA, null = "null")
-# 7. Every commute in the city, and the part of it that uses the path (model step 07), for the
-#    map's "commutes using the path / all commutes" switch. Quiet links are left out.
+# 7. Every commute in the city, and the part of it that uses the path (model step 07), for the map.
+#    Trips a weekday, both ways. Neighbouring links with the same street and numbers are joined into
+#    one line; links under 10 trips in every commute and under 2 via the path are left out.
 cw <- read.csv(file.path(src, "citywide_flows.csv"))
-trips <- function(b, w, cp, cwk) 2 * (b + w + 0.5 * (cp + cwk))       # as the map counts them
-keep <- with(cw, type == "path" | trips(bike, walk, car_pool, car_walk) >= 60 | 2 * walk >= 40 | 2 * bike >= 30 |
-               2 * (bike + 0.5 * car_pool) >= 40 | 2 * (walk + 0.5 * car_walk) >= 40 |
-               2 * (bike_via + 0.5 * car_pool_via) >= 10 | 2 * (walk_via + 0.5 * car_walk_via) >= 6 |
-               trips(bike_via, walk_via, car_pool_via, car_walk_via) >= 20 | 2 * walk_via >= 4 | 2 * bike_via >= 10)
-cw <- cw[keep, ]
-nms <- sort(unique(ifelse(is.na(cw$name), "", cw$name)))
-m <- with(cw, cbind(lon1, lat1, lon2, lat2, as.integer(type == "path"), match(ifelse(is.na(name), "", name), nms) - 1,
-                    bike, walk, car_pool, car_walk, bike_via, walk_via, car_pool_via, car_walk_via))
-m[, 7:14] <- round(m[, 7:14], 1); dimnames(m) <- NULL
-jsonlite::write_json(list(names = nms, links = as.vector(t(m))), "maps/powderhall-flows.json", digits = NA)
-message("Wrote the site tables to ", out, ", maps/powderhall.json and maps/powderhall-flows.json (", nrow(m), " links)")
+cols <- c("bike", "car_pool", "walk", "car_walk", "bike_via", "car_pool_via", "walk_via", "car_walk_via")
+v <- round(2 * as.matrix(cw[cols]))
+pot <- function(k) v[, k] + v[, k + 2] + 0.5 * (v[, k + 1] + v[, k + 3])
+keep <- cw$type == "path" | pot(1) >= 10 | pot(5) >= 2
+cw <- cw[keep, ]; v <- v[keep, ]
+cw$name[is.na(cw$name)] <- ""
+key <- paste(cw$type == "path", cw$name, apply(v, 1, paste, collapse = ","), sep = "|")
+seg <- st_sfc(lapply(seq_len(nrow(cw)), \(i) st_linestring(rbind(c(cw$lon1[i], cw$lat1[i]), c(cw$lon2[i], cw$lat2[i])))))
+lines <- unlist(lapply(split(seq_len(nrow(cw)), key), \(i) {
+  g <- if (length(i) == 1) seg[i] else suppressWarnings(st_line_merge(st_combine(seg[i])))
+  parts <- if (inherits(g[[1]], "MULTILINESTRING")) unclass(g[[1]]) else list(unclass(g[[1]]))
+  lapply(parts, \(p) list(as.vector(t(round(p[, 1:2], 5))), as.integer(v[i[1], ]), as.integer(cw$type[i[1]] == "path"), cw$name[i[1]]))
+}), recursive = FALSE, use.names = FALSE)
+jsonlite::write_json(list(lines = lines, ramps = lapply(seq_len(nrow(rp)), \(i) as.list(rp[i, ]))),
+                     "maps/powderhall-flows.json", auto_unbox = TRUE, digits = NA)
+message("Wrote the site tables to ", out, ", maps/powderhall.json and maps/powderhall-flows.json (", length(lines), " lines)")
