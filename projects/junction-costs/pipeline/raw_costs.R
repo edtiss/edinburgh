@@ -98,6 +98,17 @@ local({
                             road_user == "Bus occupant" ~ "On a bus", TRUE ~ "Others")) %>%
     group_by(other_party, hurt) %>% summarise(cost_gbp = round(sum(cost)), .groups = "drop")
   write_csv(harm, file.path(out, "cost_by_other_party_and_injured.csv"))
+  # each junction's raw cost split by who was injured (the same shares of each collision's cost)
+  by_junction <- cas %>%
+    inner_join(all_c[at_j, ] %>% select(collision_index, jid), by = "collision_index") %>%
+    mutate(hurt = case_when(road_user == "Pedestrian" ~ "On foot", road_user == "Cyclist" ~ "On a bike",
+                            road_user == "Car occupant" ~ "In a car", road_user == "Motorcyclist" ~ "On a motorbike",
+                            road_user == "Bus occupant" ~ "On a bus", TRUE ~ "Others")) %>%
+    group_by(jid, hurt) %>% summarise(cost_gbp = round(sum(cost)), .groups = "drop")
+  jj <- net$junctions[match(by_junction$jid, net$junctions$jid), ]
+  ll <- st_coordinates(st_transform(st_as_sf(st_drop_geometry(jj), coords = c("X", "Y"), crs = 27700), 4326))
+  by_junction %>% mutate(lon = round(ll[, 1], 6), lat = round(ll[, 2], 6)) %>% select(lat, lon, hurt, cost_gbp) %>%
+    write_csv(file.path(out, "junction_cost_by_injured.csv"))
   totals <- tibble(from = format(recent_from), to = format(recent_to), collisions = nrow(coll),
                    deadly_or_serious = sum(coll$severity %in% c("Fatal", "Serious")), deaths_collisions = sum(coll$severity == "Fatal"),
                    cost_raw_gbp = round(sum(coll$value_raw)),

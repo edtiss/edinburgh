@@ -58,7 +58,7 @@ As cycling around Leith Walk has exploded in popularity, so will injuries at pla
 Edinburgh's costliest junctions
 
 @@ chart_costliest_sub
-Cost of collisions, 2021 to 2025, at 2027 prices
+Cost of collisions by who was injured, 2021 to 2025, at 2027 prices
 
 @@ heading_dangerous
 Most dangerous junctions

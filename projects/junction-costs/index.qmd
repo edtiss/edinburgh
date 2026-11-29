@@ -73,7 +73,12 @@ edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), co
 
 ```{r costliest}
 c10 <- pl |> arrange(desc(cost_raw)) |> slice_head(n = 10)
-edchart_bars(c10$short, c10$cost_raw, format = gbpm, colours = jco_names[["red"]],
+bj <- read_csv(file.path(dir, "junction_cost_by_injured.csv"), show_col_types = FALSE)
+key <- function(d) paste(round(d$lat, 6), round(d$lon, 6))
+split <- sapply(names(hurt_cols), function(h) { b <- bj[bj$hurt == h, ]; coalesce(b$cost_gbp[match(key(c10), key(b))], 0) })
+stopifnot(all(abs(rowSums(split) - c10$cost_raw) < 5))
+used <- colSums(split) > 0                          # only the groups that appear
+edchart_bars(c10$short, split[, used], format = gbpm, colours = hurt_cols[used], key_title = "Injured:",
              title = say("chart_costliest"), subtitle = say("chart_costliest_sub"), source = src)
 ```
 
