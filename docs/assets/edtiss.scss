@@ -207,3 +207,8 @@ iframe.edmap-frame.edmap-max { position: fixed; top: 0; left: 0; width: 100vw !i
 .edmap-close { position: fixed; top: 10px; right: 10px; z-index: 10001; font-size: .85rem; font-weight: 600; color: #fff; background: #1b2127; border: 1px solid #fff; border-radius: 6px; padding: 6px 14px; }
 html.edmap-locked, html.edmap-locked body { overflow: hidden; }
 html.edmap-locked #quarto-header { display: none !important; }
+
+// map thumbnails follow light and dark
+body .thumb-dark { display: none !important; }
+body.quarto-dark .thumb-light { display: none !important; }
+body.quarto-dark .thumb-dark { display: block !important; }

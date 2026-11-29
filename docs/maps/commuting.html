@@ -30,7 +30,7 @@
   <div class="controls">
     <div class="group"><span class="lab">Lines</span><div class="seg" id="dir">
       <button data-v="work" aria-pressed="true">To this area</button><button data-v="live" aria-pressed="false">From this area</button></div></div>
-    <div class="group"><label class="lab" for="mode">Travel</label><select id="mode"></select></div>
+    <div class="group"><label class="lab" for="mode">Method</label><select id="mode"></select></div>
     <div class="group find"><input type="search" id="find" list="areas" placeholder="Find an area, e.g. Leith or Dalkeith" aria-label="Find an area" autocomplete="off"><datalist id="areas"></datalist></div>
   </div>
   <div class="main"><div class="stage"><div class="lmap"></div><div class="views"></div><div class="legend"></div></div>
@@ -52,7 +52,7 @@
     { key: "train",     label: "Train",         verb: "take the train",        col: ["#7AA6DC", "#B4D0F0"] },
     { key: "walk",      label: "Walk",          verb: "walk",                  col: ["#003C67", "#F2F4F6"] },
     { key: "cycle",     label: "Cycle",         verb: "cycle",                 col: ["#EFC000", "#EFC000"] },
-    { key: "other",     label: "Other",         verb: "travel another way",    col: ["#868686", "#868686"] }
+    { key: "other",     label: "Other",         verb: "travel by another method",    col: ["#868686", "#868686"] }
   ];
   var K = MODES.length, MIN_LINE = 5, CITY = "City of Edinburgh";
   var VIEWS = [["City centre", [[55.935, -3.235], [55.966, -3.165]]], ["Edinburgh", [[55.885, -3.40], [55.99, -3.09]]],
@@ -163,7 +163,7 @@
   function legend() {
     var html = "";
     if (st.mode >= 0) html = '<div><span class="sw" style="background:' + tone(st.mode) + '"></span>' + MODES[st.mode].label + "</div>";
-    else if (st.sel >= 0) html = '<div>Colour: most common way</div><div class="keys">' + MODES.filter(function (m) { return m.key !== "other"; }).map(function (m) {
+    else if (st.sel >= 0) html = '<div>Colour: most common method</div><div class="keys">' + MODES.filter(function (m) { return m.key !== "other"; }).map(function (m) {
         return '<span><span class="sw" style="background:' + m.col[dark ? 1 : 0] + '"></span>' + m.label + "</span>"; }).join("") + "</div>";
     $(".legend").style.display = html ? "" : "none";
     $(".legend").innerHTML = html;
@@ -284,7 +284,7 @@
     label = A.map(function (a) { return seen[a.name] > 1 ? a.name + " (" + a.council + ")" : a.name; });
     F = d.flows;                      // flat: home, work, then one number per mode
     for (var r = 0; r < F.length; r += K + 2) { (byHome[F[r]] = byHome[F[r]] || []).push(r); (byWork[F[r + 1]] = byWork[F[r + 1]] || []).push(r); }
-    $("#mode").innerHTML = '<option value="-1">All ways</option>' + MODES.map(function (m, k) { return '<option value="' + k + '">' + m.label + "</option>"; }).join("");
+    $("#mode").innerHTML = '<option value="-1">All methods</option>' + MODES.map(function (m, k) { return '<option value="' + k + '">' + m.label + "</option>"; }).join("");
     $("#areas").innerHTML = A.map(function (a, i) { return i; }).sort(function (a, b) { return label[a].localeCompare(label[b]); })
       .map(function (i) { return '<option value="' + esc(label[i]) + '">' + esc(A[i].council) + "</option>"; }).join("");
     var start = label.findIndex(function (l) { return /^Pilrig/i.test(l); });

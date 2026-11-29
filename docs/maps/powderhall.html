@@ -35,10 +35,12 @@
   </div>
   <div class="modes" id="modes">
     <label><input type="radio" name="mode" value="all" checked><span class="sw" data-sw="all"></span>Total potential, walking and cycling</label>
+    <label><input type="radio" name="mode" value="pbike"><span class="sw" data-sw="pbike"></span>Potential cycling</label>
+    <label><input type="radio" name="mode" value="pwalk"><span class="sw" data-sw="pwalk"></span>Potential walking</label>
     <label><input type="radio" name="mode" value="walk"><span class="sw" data-sw="walk"></span>People who walk to work today</label>
     <label><input type="radio" name="mode" value="bike"><span class="sw" data-sw="bike"></span>People who cycle to work today</label>
   </div>
-  <p class="note">Commute trips a weekday (2022 census). Total potential adds half of the drivers who could walk (up to 2 km) or cycle (2 to 5.2 km).</p>
+  <p class="note">Commute trips a weekday (2022 census). Potential is today&rsquo;s commuters plus half of the drivers who could walk (up to 2 km) or cycle (2 to 5.2 km).</p>
 </div></div>
 <script src="../assets/sun.js"></script>
 <script src="../assets/leaflet/leaflet.js"></script>
@@ -49,9 +51,11 @@ var SHARE = 0.5;   // share of the drivers who could walk or cycle who switch
 // JCO colours: routes in navy / blue / yellow, the path itself in red, as in the thumbnail
 var PATH = '#CD534C';
 var VIEWS = {
-  all:  {light: '#003C67', dark: '#7AA6DC', min: 20, minAll: 60, what: 'potential walking and cycling commute trips', v: function (p) { return p.bike + p.walk + SHARE * (p.car_pool + p.car_walk); }},
-  walk: {light: '#0073C2', dark: '#7AA6DC', min: 4, minAll: 40, what: 'walking commute trips today', v: function (p) { return p.walk; }},
-  bike: {light: '#8F7700', dark: '#EFC000', min: 10, minAll: 30, what: 'cycling commute trips today', v: function (p) { return p.bike; }}
+  all:   {light: '#003C67', dark: '#C5D5EE', min: 20, minAll: 60, what: 'potential walking and cycling commute trips', v: function (p) { return p.bike + p.walk + SHARE * (p.car_pool + p.car_walk); }},
+  pbike: {light: '#8F7700', dark: '#EFC000', min: 10, minAll: 40, what: 'potential cycling commute trips', v: function (p) { return p.bike + SHARE * p.car_pool; }},
+  pwalk: {light: '#0073C2', dark: '#7AA6DC', min: 6, minAll: 40, what: 'potential walking commute trips', v: function (p) { return p.walk + SHARE * p.car_walk; }},
+  walk:  {light: '#0073C2', dark: '#7AA6DC', min: 4, minAll: 40, what: 'walking commute trips today', v: function (p) { return p.walk; }},
+  bike:  {light: '#8F7700', dark: '#EFC000', min: 10, minAll: 30, what: 'cycling commute trips today', v: function (p) { return p.bike; }}
 };
 var map = L.map('map', {zoomControl: false, preferCanvas: true, zoomSnap: 0.25}).setView([55.963, -3.172], 14);
 L.control.zoom({position: 'bottomright'}).addTo(map);
