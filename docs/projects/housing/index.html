@@ -6,7 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Housing in Edinburgh: coming soon.">
+<meta name="dcterms.date" content="2026-11-29">
+<meta name="description" content="Rents, house prices, pay and the number of homes in Edinburgh and the Lothians.">
 
 <title>Housing – Edinburgh Data Arsenal</title>
 <style>
@@ -48,9 +49,12 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e2d694835e763e12cfb710a4128fb3a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c4453a93042cf0c141c3974cfcab8234.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-e2d694835e763e12cfb710a4128fb3a4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c4453a93042cf0c141c3974cfcab8234.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -128,11 +132,17 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 
 <meta property="og:title" content="Housing – Edinburgh Data Arsenal">
-<meta property="og:description" content="Housing in Edinburgh: coming soon.">
+<meta property="og:description" content="Rents, house prices, pay and the number of homes in Edinburgh and the Lothians.">
+<meta property="og:image" content="https://edtiss.github.io/edinburgh-analysis/projects/housing/images/1_rents_and_minimum_wage.png">
 <meta property="og:site_name" content="Edinburgh Data Arsenal">
+<meta property="og:image:height" content="1000">
+<meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Housing – Edinburgh Data Arsenal">
-<meta name="twitter:description" content="Housing in Edinburgh: coming soon.">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:description" content="Rents, house prices, pay and the number of homes in Edinburgh and the Lothians.">
+<meta name="twitter:image" content="https://edtiss.github.io/edinburgh-analysis/projects/housing/images/1_rents_and_minimum_wage.png">
+<meta name="twitter:image-height" content="1000">
+<meta name="twitter:image-width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -417,8 +427,17 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#rents" id="toc-rents" class="nav-link active" data-scroll-target="#rents">Rents</a></li>
+  <li><a href="#house-prices-and-pay" id="toc-house-prices-and-pay" class="nav-link" data-scroll-target="#house-prices-and-pay">House prices and pay</a></li>
+  <li><a href="#homes-and-people" id="toc-homes-and-people" class="nav-link" data-scroll-target="#homes-and-people">Homes and people</a></li>
+  <li><a href="#the-wider-housing-market" id="toc-the-wider-housing-market" class="nav-link" data-scroll-target="#the-wider-housing-market">The wider housing market</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -435,7 +454,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 <div>
   <div class="description">
-    Housing in Edinburgh: coming soon.
+    Rents, house prices, pay and the number of homes in Edinburgh and the Lothians.
   </div>
 </div>
 
@@ -443,6 +462,12 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <div class="quarto-title-meta">
 
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 29, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -452,20 +477,42 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </header>
 
 
-<div class="callout callout-style-simple callout-note">
-<div class="callout-body d-flex">
+<p>Rents in Lothian have grown in line with the minimum wage, Edinburgh house prices have grown broadly in line with median pay since 2008, and the housing stock has grown faster than the population.</p>
+<section id="rents" class="level2">
+<h2 class="anchored" data-anchor-id="rents">Rents</h2>
+<p><a href="images/1_rents_and_minimum_wage.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="images/1_rents_and_minimum_wage.png" class="housing-chart img-fluid" style="width:100.0%" alt="Lothian rents and the minimum wage"></a></p>
+<p>Between 2010 and 2025 average advertised rents in Lothian rose by 96% to 104%, depending on the size of home, and the adult minimum wage rose by 111%. Across Scotland rents rose by 66% to 88%. Rents are for new lets, and Lothian is the rental market area around Edinburgh, which does not include West Lothian.</p>
+</section>
+<section id="house-prices-and-pay" class="level2">
+<h2 class="anchored" data-anchor-id="house-prices-and-pay">House prices and pay</h2>
+<p><a href="images/2_prices_and_pay.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="images/2_prices_and_pay.png" class="housing-chart img-fluid" style="width:100.0%" alt="Edinburgh house prices and median pay"></a></p>
+<p>House prices ran well ahead of pay from 2002 to 2008. Since 2008 the average Edinburgh house price has risen 56% and median full-time pay 63%. Over the whole period from 2002, prices rose 188% and pay 102%. Across Scotland prices have risen 44% since 2008 and pay 65%.</p>
+</section>
+<section id="homes-and-people" class="level2">
+<h2 class="anchored" data-anchor-id="homes-and-people">Homes and people</h2>
+<p><a href="images/3_lothian_people_and_homes.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/3_lothian_people_and_homes.png" class="housing-chart img-fluid" style="width:100.0%" alt="People and homes in the Lothian area"></a></p>
+<p>Between 2001 and 2025 the number of dwellings in the Lothian area (Edinburgh, East Lothian, Midlothian and West Lothian) rose by 28%, from 355,900 to 455,400. The number of households rose by 24% and the population by 20%, from 779,200 to 935,500.</p>
+</section>
+<section id="the-wider-housing-market" class="level2">
+<h2 class="anchored" data-anchor-id="the-wider-housing-market">The wider housing market</h2>
+<p><a href="images/4_wider_market.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="images/4_wider_market.png" class="housing-chart img-fluid" style="width:100.0%" alt="House prices in Edinburgh's wider market"></a></p>
+<p>Many people who work in Edinburgh live in neighbouring areas, and house prices here move with a wider market. This weights Edinburgh, Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders by how many Edinburgh workers lived in each at the 2022 census. Since 1993 average prices have risen 494% in Edinburgh, 477% across the wider market and 429% in the surrounding councils.</p>
+<div class="sources callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<div class="callout-body-container">
-<p>Coming soon.</p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Data
 </div>
 </div>
+<div class="callout-body-container callout-body">
+<p>Data from the Scottish Government, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland, the Low Pay Commission and Scotland’s Census. House prices before 2004 are estimated from median sale prices. Analysis by <span class="citation" data-cites="edtiss">@edtiss</span>.</p>
 </div>
-<p>The plan is to compare, over time in Edinburgh, the number of dwellings, median wages, the minimum wage, inflation, rents, house prices, the number of short-term lets, and the number of households renting, owning outright and owning with a mortgage, to give a sense of the housing stock and the housing market.</p>
-<p>Neighbouring areas such as Midlothian, from which many people commute in, also influence house prices here, so I’ll compare a weighted Lothian housing market with Edinburgh’s.</p>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script>
@@ -977,6 +1024,38 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
   </div>
 </footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 

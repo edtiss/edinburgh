@@ -1,8 +1,10 @@
 ---
 title: "Housing"
 subtitle: "Dwellings, wages, rents, house prices and who owns what, over time."
+date: 2026-11-29
 categories: [Housing]
-description: "Housing in Edinburgh: coming soon."
+image: images/1_rents_and_minimum_wage.png
+description: "Rents, house prices, pay and the number of homes in Edinburgh and the Lothians."
 ---
 
 ```{r setup}
@@ -11,8 +13,33 @@ source("R/words.R")
 say <- words("housing")
 ```
 
-::: {.callout-note appearance="simple"}
-`r say("status")`
-:::
+`r say("summary")`
 
-`r say("body")`
+## `r say("heading_rents")`
+
+![](images/1_rents_and_minimum_wage.png){.housing-chart fig-alt="Lothian rents and the minimum wage" width="100%"}
+
+`r say("rents")`
+
+## `r say("heading_prices")`
+
+![](images/2_prices_and_pay.png){.housing-chart fig-alt="Edinburgh house prices and median pay" width="100%"}
+
+`r say("prices")`
+
+## `r say("heading_homes")`
+
+![](images/3_lothian_people_and_homes.png){.housing-chart fig-alt="People and homes in the Lothian area" width="100%"}
+
+`r say("homes")`
+
+## `r say("heading_market")`
+
+![](images/4_wider_market.png){.housing-chart fig-alt="House prices in Edinburgh's wider market" width="100%"}
+
+`r say("market")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+`r say("sources")`
+:::

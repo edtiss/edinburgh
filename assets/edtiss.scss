@@ -225,3 +225,6 @@ body.quarto-dark .thumb-light { display: none !important; }
 body.quarto-dark .thumb-dark { display: block !important; }
 .edmap-load { align-self: flex-start; font-weight: 600; color: #fff; background: #0073C2; border: 0; border-radius: 8px; padding: 10px 18px; margin: 0 0 1rem; }
 .edmap-full[hidden], iframe.edmap-frame[hidden] { display: none; }
+
+// housing charts are pictures on white: give them a tidy white card in both themes
+img.housing-chart { background: #fff; border: 1px solid var(--bs-border-color); border-radius: 10px; padding: 10px; }
