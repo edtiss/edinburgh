@@ -83,7 +83,19 @@ au <- read.csv(file.path(out, "path_users_all_purposes.csv"))
 jsonlite::write_json(list(
   summary = as.list(summary[2, , drop = FALSE]),
   users = lapply(seq_len(nrow(au)), \(i) as.list(au[i, ])),
-  corridor = rd("corridor.geojson"), flows = rd("flows.geojson"),
+  corridor = rd("corridor.geojson"),
   ramps = lapply(seq_len(nrow(rp)), \(i) as.list(rp[i, ]))),
   "maps/powderhall.json", auto_unbox = TRUE, digits = NA, null = "null")
-message("Wrote the site tables to ", out, " and maps/powderhall.json")
+# 7. Every commute in the city, and the part of it that uses the path (model step 07), for the
+#    map's "commutes using the path / all commutes" switch. Quiet links are left out.
+cw <- read.csv(file.path(src, "citywide_flows.csv"))
+trips <- function(b, w, cp, cwk) 2 * (b + w + 0.5 * (cp + cwk))       # as the map counts them
+keep <- with(cw, type == "path" | trips(bike, walk, car_pool, car_walk) >= 60 | 2 * walk >= 40 | 2 * bike >= 30 |
+               trips(bike_via, walk_via, car_pool_via, car_walk_via) >= 20 | 2 * walk_via >= 4 | 2 * bike_via >= 10)
+cw <- cw[keep, ]
+nms <- sort(unique(ifelse(is.na(cw$name), "", cw$name)))
+m <- with(cw, cbind(lon1, lat1, lon2, lat2, as.integer(type == "path"), match(ifelse(is.na(name), "", name), nms) - 1,
+                    bike, walk, car_pool, car_walk, bike_via, walk_via, car_pool_via, car_walk_via))
+m[, 7:14] <- round(m[, 7:14], 1); dimnames(m) <- NULL
+jsonlite::write_json(list(names = nms, links = as.vector(t(m))), "maps/powderhall-flows.json", digits = NA)
+message("Wrote the site tables to ", out, ", maps/powderhall.json and maps/powderhall-flows.json (", nrow(m), " links)")

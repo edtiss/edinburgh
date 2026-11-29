@@ -57,4 +57,4 @@ Uncertainty
 Treat these as the rough size of the thing, and the upper end of it. The busiest stretch, at about {busy} trips a day, is around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. Treat the walking figure with most caution. Hills, junction delays, the quality of the entrances and short cycle trips inside one area are not modelled.
 
 @@ map_intro
-Commute routes that would use the path, which is shown in red.
+Switch between the commutes that would use the path and all commutes. The path is shown in red.

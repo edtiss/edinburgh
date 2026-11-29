@@ -15,6 +15,9 @@
     border-radius:8px;padding:10px 12px;box-shadow:0 1px 6px rgba(0,0,0,.25);font-size:13px;line-height:1.35}
   .panel h1{font-size:14px;margin:0 0 8px;font-weight:600}
   .modes{display:flex;flex-direction:column;gap:6px}
+  .seg{display:flex;margin:0 0 8px;border:1px solid var(--muted);border-radius:7px;overflow:hidden}
+  .seg button{flex:1;font:inherit;font-weight:600;font-size:12px;color:var(--ink);background:transparent;border:0;padding:6px 4px;cursor:pointer}
+  .seg button[aria-pressed=true]{background:var(--ink);color:var(--page)}
   .modes label{display:flex;align-items:center;gap:8px;cursor:pointer}
   .sw{width:20px;height:5px;border-radius:3px;flex:none}
   .note{margin:8px 0 0;font-size:11px;color:var(--muted)}
@@ -27,6 +30,9 @@
 </style></head><body>
 <div id="wrap"><div id="map" role="region" aria-label="Map of commute routes using the Powderhall path"></div>
 <div class="panel"><h1>Powderhall path: commute routes</h1>
+  <div class="seg" id="scope" role="group" aria-label="Which commutes">
+    <button type="button" data-v="via" aria-pressed="true">Using the path</button><button type="button" data-v="all" aria-pressed="false">All commutes</button>
+  </div>
   <div class="modes" id="modes">
     <label><input type="radio" name="mode" value="all" checked><span class="sw" data-sw="all"></span>Total potential, walking and cycling</label>
     <label><input type="radio" name="mode" value="walk"><span class="sw" data-sw="walk"></span>People who walk to work today</label>
@@ -43,37 +49,47 @@ var SHARE = 0.5;   // share of the drivers who could walk or cycle who switch
 // JCO colours: routes in navy / blue / yellow, the path itself in red, as in the thumbnail
 var PATH = '#CD534C';
 var VIEWS = {
-  all:  {light: '#003C67', dark: '#7AA6DC', min: 20, what: 'potential walking and cycling commute trips', v: function (p) { return p.bike + p.walk + SHARE * (p.car_pool + p.car_walk); }},
-  walk: {light: '#0073C2', dark: '#7AA6DC', min: 4, what: 'walking commute trips today', v: function (p) { return p.walk; }},
-  bike: {light: '#8F7700', dark: '#EFC000', min: 10, what: 'cycling commute trips today', v: function (p) { return p.bike; }}
+  all:  {light: '#003C67', dark: '#7AA6DC', min: 20, minAll: 60, what: 'potential walking and cycling commute trips', v: function (p) { return p.bike + p.walk + SHARE * (p.car_pool + p.car_walk); }},
+  walk: {light: '#0073C2', dark: '#7AA6DC', min: 4, minAll: 40, what: 'walking commute trips today', v: function (p) { return p.walk; }},
+  bike: {light: '#8F7700', dark: '#EFC000', min: 10, minAll: 30, what: 'cycling commute trips today', v: function (p) { return p.bike; }}
 };
 var map = L.map('map', {zoomControl: false, preferCanvas: true, zoomSnap: 0.25}).setView([55.963, -3.172], 14);
 L.control.zoom({position: 'bottomright'}).addTo(map);
 map.attributionControl.setPrefix(false);
 map.attributionControl.addAttribution('Routes: model by @edtiss from the 2022 census');
 var base = EdMap.plainBase(map, document.getElementById('map'));
+map.createPane('path').style.zIndex = 420;     // the path stays on top of every route
+map.createPane('entries').style.zIndex = 430;
 var dark = (EdMap.urlTheme() || (EdMap.systemDark() ? 'dark' : 'light')) === 'dark';
 var fmt = function (n) { return Math.round(n).toLocaleString('en-GB'); };
-var mode = 'all', D, lines, entries;
+var mode = 'all', scope = 'via', D, F, lines, entries;
 function colour(m) { return VIEWS[m][dark ? 'dark' : 'light']; }
+var STEP = 14;   // numbers per link in powderhall-flows.json: ends, path?, name, then 4 counts for all and 4 via the path
 function draw() {
-  if (!D) return;
+  if (!F) return;
   if (lines) map.removeLayer(lines);
-  var view = VIEWS[mode];
-  // the file holds people one way a day on each link: trips both ways are twice that
-  var trips = function (f) { return 2 * view.v(f.properties); };
-  var links = D.flows.features.filter(function (f) { return trips(f) >= (f.properties.type === 'path' ? 1 : view.min); });
-  links.sort(function (a, b) { return (a.properties.type === 'path') - (b.properties.type === 'path'); });   // path on top
-  var max = links.reduce(function (m, f) { return Math.max(m, trips(f)); }, 1);
-  lines = L.geoJSON(links, {
-    style: function (f) {
-      var onPath = f.properties.type === 'path', t = trips(f) / max;
-      return {color: onPath ? PATH : colour(mode), weight: onPath ? 3 + 8 * t : 0.7 + 9 * t, opacity: onPath ? 1 : 0.68, lineCap: 'round', lineJoin: 'round'};
-    },
-    onEachFeature: function (f, l) {
-      l.bindTooltip((f.properties.type === 'path' ? 'Powderhall path' : (f.properties.name || 'Road or path')) + '<br>' + fmt(trips(f)) + ' ' + view.what + ' a weekday', {sticky: true});
-    }
-  }).addTo(map);
+  var view = VIEWS[mode], L2 = F.links, off = scope === 'via' ? 10 : 6, least = scope === 'via' ? view.min : view.minAll;
+  var rows = [], max = 1;
+  for (var i = 0; i < L2.length; i += STEP) {
+    // the file holds people one way a day on each link: trips both ways are twice that
+    var t = 2 * view.v({bike: L2[i + off], walk: L2[i + off + 1], car_pool: L2[i + off + 2], car_walk: L2[i + off + 3]});
+    var path = L2[i + 4] === 1;
+    if (t < (path ? 1 : least)) continue;
+    rows.push([i, t, path]); if (t > max) max = t;
+  }
+  lines = L.layerGroup().addTo(map);
+  var bins = {};
+  rows.forEach(function (r) {                       // links of about the same width are drawn together
+    var i = r[0], share = r[1] / max, path = r[2], b = Math.max(1, Math.round(share * 24));
+    var seg = [[L2[i + 1], L2[i]], [L2[i + 3], L2[i + 2]]];
+    if (path || scope === 'via') {
+      L.polyline(seg, {color: path ? PATH : colour(mode), weight: path ? 3 + 8 * share : 0.7 + 9 * share, opacity: path ? 1 : 0.68, lineCap: 'round', pane: path ? 'path' : 'overlayPane'})
+        .bindTooltip((path ? 'Powderhall path' : (F.names[L2[i + 5]] || 'Road or path')) + '<br>' + fmt(r[1]) + ' ' + view.what + ' a weekday', {sticky: true}).addTo(lines);
+    } else (bins[b] = bins[b] || []).push(seg);
+  });
+  Object.keys(bins).forEach(function (b) {
+    L.polyline(bins[b], {color: colour(mode), weight: 0.5 + 9 * b / 24, opacity: 0.55, lineCap: 'round', interactive: false}).addTo(lines);
+  });
   if (entries) entries.eachLayer(function (m) { m.bringToFront(); });
 }
 function paint() {          // colours for light or dark
@@ -88,14 +104,20 @@ fetch('powderhall.json').then(function (r) { return r.json(); }).then(function (
   D = d;
   entries = L.featureGroup().addTo(map);
   d.ramps.forEach(function (r) {
-    L.circleMarker([r.lat, r.lon], {radius: 5, weight: 2, fillOpacity: 1}).bindTooltip('Entrance: ' + r.name).addTo(entries);
+    L.circleMarker([r.lat, r.lon], {radius: 5, weight: 2, fillOpacity: 1, pane: 'entries'}).bindTooltip('Entrance: ' + r.name).addTo(entries);
   });
   var narrow = window.innerWidth < 560, panelH = document.querySelector('.panel').offsetHeight;
   map.fitBounds(L.geoJSON(d.corridor).getBounds(), narrow ? {paddingTopLeft: [10, panelH + 20], paddingBottomRight: [10, 10]} : {paddingTopLeft: [300, 20], paddingBottomRight: [20, 20]});
   paint();
+  return fetch('powderhall-flows.json').then(function (r) { return r.json(); }).then(function (f) { F = f; draw(); });
 }).catch(function () { document.querySelector('.note').textContent = 'The route data did not load. Reload the page to try again.'; });
 paint();
 document.getElementById('modes').addEventListener('change', function (e) { mode = e.target.value; draw(); });
+document.getElementById('scope').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b) return; scope = b.dataset.v;
+  [].forEach.call(this.children, function (c) { c.setAttribute('aria-pressed', c === b); });
+  draw();
+});
 // follow the site's light/dark switch when embedded, or the reader's system setting
 window.addEventListener('message', function (e) { if (e.data && e.data.edmapTheme && !EdMap.urlTheme()) { dark = e.data.edmapTheme === 'dark'; paint(); } });
 if (window.matchMedia) window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
