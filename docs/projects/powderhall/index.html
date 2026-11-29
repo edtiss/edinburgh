@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7fa02b6325ca81413b72d15afaafc1d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-428c8dec974c963d40528afa4633c81e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-7fa02b6325ca81413b72d15afaafc1d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-428c8dec974c963d40528afa4633c81e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,6 +80,52 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Light between sunrise and sunset in Edinburgh, dark otherwise. @edtiss
+
+window.edSun = (function () {
+
+  function times(date) {                       // standard sunrise equation, good to a few minutes
+
+    var rad = Math.PI / 180, lat = 55.953, lon = -3.188;
+
+    var n = Math.round(date.getTime() / 86400000 + 2440587.5 - 2451545.0 + lon / 360);
+
+    var J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+
+    var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+
+    var L = (M + C + 282.9372) % 360;
+
+    var noon = 2451545.0 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+
+    var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+
+    var h = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+
+    var ms = function (j) { return (j - 2440587.5) * 86400000; };
+
+    return { rise: ms(noon - h), set: ms(noon + h) };
+
+  }
+
+  return {
+
+    times: times,
+
+    isNight: function (d) { d = d || new Date(); var t = times(d); return d.getTime() < t.rise || d.getTime() > t.set; }
+
+  };
+
+})();
+
+try { if (!sessionStorage.getItem('ed-theme-chosen')) localStorage.setItem('quarto-color-scheme', edSun.isNight() ? 'alternate' : 'default'); } catch (e) {}
+
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);
+
+</script>
+
 
 
 <meta property="og:title" content="How many people would use the Powderhall path? – Edinburgh Data Arsenal">
@@ -239,8 +285,7 @@ ul.task-list li input[type="checkbox"] {
       }
     };
     const authorPrefersDark = false;
-    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const darkModeDefault = queryPrefersDark.matches;
+    const darkModeDefault = authorPrefersDark;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -253,14 +298,6 @@ ul.task-list li input[type="checkbox"] {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
-    queryPrefersDark.addEventListener("change", e => {
-      if(window.localStorage.getItem("quarto-color-scheme") !== null)
-        return;
-      const alternate = e.matches
-      toggleColorMode(alternate);
-      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
-      toggleGiscusIfUsed(alternate, darkModeDefault);
-    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -359,11 +396,6 @@ ul.task-list li input[type="checkbox"] {
 </i> 
 <span class="menu-text"></span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/edtiss/edinburgh-analysis"> <i class="bi bi-github" role="img" aria-label="Code on GitHub">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -381,13 +413,11 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#components-of-the-estimate" id="toc-components-of-the-estimate" class="nav-link active" data-scroll-target="#components-of-the-estimate">Components of the estimate</a></li>
-  <li><a href="#commuter-trips-by-section" id="toc-commuter-trips-by-section" class="nav-link" data-scroll-target="#commuter-trips-by-section">Commuter trips by section</a></li>
-  <li><a href="#detour" id="toc-detour" class="nav-link" data-scroll-target="#detour">Detour</a></li>
+  <li><a href="#how-i-modelled-it" id="toc-how-i-modelled-it" class="nav-link active" data-scroll-target="#how-i-modelled-it">How I modelled it</a></li>
+  <li><a href="#who-would-use-it" id="toc-who-would-use-it" class="nav-link" data-scroll-target="#who-would-use-it">Who would use it</a></li>
   <li><a href="#uncertainty" id="toc-uncertainty" class="nav-link" data-scroll-target="#uncertainty">Uncertainty</a></li>
-  <li><a href="#route-model" id="toc-route-model" class="nav-link" data-scroll-target="#route-model">Route model</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/edtiss/edinburgh-analysis/blob/main/projects/powderhall/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/edtiss/edinburgh-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -396,7 +426,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">How many people would use the Powderhall path?</h1>
-<p class="subtitle lead">About 70,400 people live within a five-minute cycle of it. It could carry roughly 11,600 trips a day on foot and by bike.</p>
+<p class="subtitle lead">An old railway that could become a safer, nicer way to walk and cycle.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Walking</div>
     <div class="quarto-category">Cycling</div>
@@ -431,7 +461,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="map-cta">
 <p><a href="map.html"><img src="thumbnail.png" class="img-fluid" alt="Map of the Powderhall path and the routes to it"></a></p>
-<p><strong>See it on the map.</strong> The commute routes that would use the path, on foot and by bike, and its entrances.<br> <a href="map.html" class="btn">Open the interactive map →</a></p>
+<p>The routes people would take to use the path.<br> <a href="map.html" class="btn">Open the map →</a></p>
 </div>
 <div class="findings">
 <div class="yellow">
@@ -444,35 +474,28 @@ ul.task-list li input[type="checkbox"] {
 <b>17,200</b><span>people live within a five-minute walk</span>
 </div>
 </div>
-<p>The Powderhall line is a disused railway running from Restalrig Road South, behind Meadowbank, under Leith Walk and past Shrubhill to St Mark’s Park. The council wants to turn it into a path for walking and cycling, but it does not yet own the line: negotiations with Network Rail were still going in April 2026. No one has published an estimate of how many people would use it. Here is one.</p>
-<section id="components-of-the-estimate" class="level2">
-<h2 class="anchored" data-anchor-id="components-of-the-estimate">Components of the estimate</h2>
-<p>It starts with <strong>commuters</strong>, the one group the census lets me map. About 730 people who already cycle to work would find the path their safest route, and about 290 who walk to work would find it their shortest. Going there and back, that is 1,500 trips a weekday by bike and 600 on foot.</p>
-<p>Commuters are only part of the story. Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by 1.3, based on bike counts around Leith Walk. People walking and running are estimated from counts on the bridge at the Shore (Sandport Place), in an area about as densely built as Powderhall. It is a street bridge, so the share on foot is probably high for a path. On one weekday in October 2024 the council counted 2,831 people on foot and 549 on bikes there: 5.2 on foot for every cyclist.</p>
-<p>That gives about 1,900 trips a day by bike and 9,700 on foot. If half the drivers with a short commute switched to walking or cycling, it would be about 12,400 in all.</p>
+<p>The north of Edinburgh has a network of old railway paths: quiet, leafy and broad, with runners, cyclists and walkers enjoying a respite from the tenements and the traffic. The Powderhall line, from Restalrig Road South, behind Meadowbank, under Leith Walk and on to St Mark’s Park, could join it.</p>
+<p>The main benefit is that it would be a much nicer place to cycle than the road: safer and nicer. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.</p>
+<section id="how-i-modelled-it" class="level2">
+<h2 class="anchored" data-anchor-id="how-i-modelled-it">How I modelled it</h2>
+<p>I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.</p>
+<p>I routed commutes from the 2022 census twice, with and without the path. Each area’s commuters start and end at 10 random street points. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks are routed the shortest way. If the path is on someone’s best route, they are counted.</p>
+<p>For most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey.</p>
 </section>
-<section id="commuter-trips-by-section" class="level2">
-<h2 class="anchored" data-anchor-id="commuter-trips-by-section">Commuter trips by section</h2>
-<p>Between Leith Walk and Easter Road is where most commuters would be. The chart counts today’s walking and cycling commuters, plus half the drivers who could walk or cycle.</p>
+<section id="who-would-use-it" class="level2">
+<h2 class="anchored" data-anchor-id="who-would-use-it">Who would use it</h2>
+<p>About 730 people who already cycle to work would find the path their safest route, and about 290 who walk to work would find it their shortest. That is 1,500 commute trips a weekday by bike and 600 on foot.</p>
+<p>Other cycling, such as shopping, school and leisure, is added by scaling the cycle commute up by 1.3, based on bike counts around Leith Walk. People walking are estimated from counts on the bridge at the Shore: 5.2 on foot for every cyclist. It is a street bridge, so that is probably high for a path.</p>
+<p>That gives about 1,900 trips a day by bike and 9,700 on foot. If half the drivers with a short commute switched, it would be about 12,400 in all.</p>
 <div class="cell">
 <div class="cell-output-display">
 <figure class="edc figure" role="group" aria-label="Powderhall path, Edinburgh: potential commute trips by section. Warriston to Water of Leith Walkway 870; Water of Leith Walkway to Broughton Road 1,240; Broughton Road to Dryden Terrace 1,030; Dryden Terrace to Leith Walk 1,160; Leith Walk to Easter Road 1,680; Easter Road to Crawford Bridge 1,490; Crawford Bridge to Lochend Butterfly Way 1,530; Lochend Butterfly Way to Lochend Park 1,360; Lochend Park to Marionville Road 1,380; Marionville Road to Meadowbank Sports Centre 1,370; Meadowbank Sports Centre to Restalrig Road South 1,360"><figcaption><b class="edc-title">Powderhall path, Edinburgh: potential commute trips by section</b><span class="edc-sub">Trips a weekday, west to east</span></figcaption><ol class="edc-bars"><li title="Warriston to Water of Leith Walkway: 870"><span class="edc-lab">Warriston to Water of Leith Walkway</span><span class="edc-track"><span class="edc-bar" style="--w:0.5176"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">870</span></span></li><li title="Water of Leith Walkway to Broughton Road: 1,240"><span class="edc-lab">Water of Leith Walkway to Broughton Road</span><span class="edc-track"><span class="edc-bar" style="--w:0.7397"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,240</span></span></li><li title="Broughton Road to Dryden Terrace: 1,030"><span class="edc-lab">Broughton Road to Dryden Terrace</span><span class="edc-track"><span class="edc-bar" style="--w:0.6173"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,030</span></span></li><li title="Dryden Terrace to Leith Walk: 1,160"><span class="edc-lab">Dryden Terrace to Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:0.6949"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,160</span></span></li><li title="Leith Walk to Easter Road: 1,680"><span class="edc-lab">Leith Walk to Easter Road</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,680</span></span></li><li title="Easter Road to Crawford Bridge: 1,490"><span class="edc-lab">Easter Road to Crawford Bridge</span><span class="edc-track"><span class="edc-bar" style="--w:0.8884"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,490</span></span></li><li title="Crawford Bridge to Lochend Butterfly Way: 1,530"><span class="edc-lab">Crawford Bridge to Lochend Butterfly Way</span><span class="edc-track"><span class="edc-bar" style="--w:0.9116"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,530</span></span></li><li title="Lochend Butterfly Way to Lochend Park: 1,360"><span class="edc-lab">Lochend Butterfly Way to Lochend Park</span><span class="edc-track"><span class="edc-bar" style="--w:0.8131"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,360</span></span></li><li title="Lochend Park to Marionville Road: 1,380"><span class="edc-lab">Lochend Park to Marionville Road</span><span class="edc-track"><span class="edc-bar" style="--w:0.8215"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,380</span></span></li><li title="Marionville Road to Meadowbank Sports Centre: 1,370"><span class="edc-lab">Marionville Road to Meadowbank Sports Centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.8167"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,370</span></span></li><li title="Meadowbank Sports Centre to Restalrig Road South: 1,360"><span class="edc-lab">Meadowbank Sports Centre to Restalrig Road South</span><span class="edc-track"><span class="edc-bar" style="--w:0.8143"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,360</span></span></li></ol><div class="edc-src">Data: 2022 census, OpenStreetMap; graph by @edtiss</div></figure>
 </div>
 </div>
 </section>
-<section id="detour" class="level2">
-<h2 class="anchored" data-anchor-id="detour">Detour</h2>
-<p>For cycle commuters, using the path means little or no detour. More than nine in ten of those who would use it would ride less than a tenth further than their quickest route: at most 300 metres extra on a 3 km journey.</p>
-<p>Cycle commuters would come from all over the east and north of the city, led by Broughton, Meadowbank and Abbeyhill, Leith and Easter Road.</p>
-</section>
 <section id="uncertainty" class="level2">
 <h2 class="anchored" data-anchor-id="uncertainty">Uncertainty</h2>
-<p>Treat these figures as showing the rough size of the thing, and the upper end of it. They are trips anywhere along the 3.6 km path, so no single spot would see all of them. Even the busiest stretch, at about 7,300 a day, is around 2 times the 3,380 people counted over 12 hours at the bridge at the Shore. That looks high, probably because the model sends every cyclist down their single best route and strongly favours the path. Walking is worked out from the cycling figure using that one day’s count at the bridge, and counts on Edinburgh paths show fewer walkers for each cyclist, so treat the walking figure with most caution.</p>
-</section>
-<section id="route-model" class="level2">
-<h2 class="anchored" data-anchor-id="route-model">Route model</h2>
-<p>I took the 2022 census journeys to work between small areas, updated to 2024 for the return to the office. Each area’s commuters start and end at 10 random street points inside it. Every journey is routed by bike with and without the path, choosing the safest route, so busy roads count against a route and the path counts in its favour. Walks to work are routed the shortest way. A journey uses the path when the path is on its route. Distances are straight lines: walks up to 4 km are counted, and cycle commutes up to 15 km. Half of the drivers who could switch are assumed to: those up to 2 km on foot, 2 to 5.2 km by bike.</p>
-<p>The path is the old Craigentinny and Powderhall Branch as mapped in OpenStreetMap, with about 150 metres of new path to the Chancelot and Warriston paths. It can be joined at either end and at entrances along the way, including Leith Walk, Easter Road and Broughton Road. Hills, junction delays and the quality of the entrances are not modelled, and short cycle journeys inside one area are not counted.</p>
+<p>Treat these as the rough size of the thing, and the upper end of it. The busiest stretch, at about 7,300 trips a day, is around 2 times the 3,380 people counted over 12 hours on the bridge at the Shore. Treat the walking figure with most caution. Hills, junction delays, the quality of the entrances and short cycle trips inside one area are not modelled.</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -489,7 +512,6 @@ ul.task-list li input[type="checkbox"] {
 <li>Counts: Department for Transport road traffic statistics (Leith Walk, 2024); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)</li>
 <li>Status of the project: <a href="https://www.edinburghlibdems.org/news/article/update-on-the-powderhall-railway-line-path">Edinburgh Liberal Democrats, September 2025</a>; <a href="https://buttondown.com/edi.bike/archive/issue-141-20th-apr-26/">edi.bike, 20 April 2026</a>; <a href="https://theedinburghreporter.co.uk/2024/05/council-nearing-deal-on-powderhall-railway-line">The Edinburgh Reporter, May 2024</a></li>
 <li>Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)</li>
-<li>Open code and data: the tables behind this page and the scripts that build them are in the <a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/powderhall">GitHub repository</a>.</li>
 </ul>
 </div>
 </div>
@@ -526,27 +548,39 @@ ul.task-list li input[type="checkbox"] {
 
   });
 
-  // Quarto itself follows the reader's system light/dark setting (respect-user-color-scheme
+  // "Full screen": the map frame covers the whole window until Close (or Esc)
 
-  // in _quarto.yml); the maps follow the page's class below. (An older workaround here
+  var big = null, close = null;
 
-  // toggled the page again on load, which flipped dark-mode readers back to light.)
+  function shut() {
 
-  // One-off clean-up for readers whose browser saved that wrong choice: forget it once, so
+    if (!big) return;
 
-  // from their next page on the site follows their system setting again.
+    big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
 
-  try {
+    big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
 
-    if (!localStorage.getItem("edtiss-scheme-reset-2026-11")) {
+  }
 
-      localStorage.removeItem("quarto-color-scheme");
+  document.addEventListener("click", function (e) {
 
-      localStorage.setItem("edtiss-scheme-reset-2026-11", "1");
+    var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
 
-    }
+    big = b.parentElement.querySelector("iframe.edmap-frame");
 
-  } catch (e) {}
+    big.classList.add("edmap-max"); document.documentElement.classList.add("edmap-locked");
+
+    big.contentWindow.postMessage({ edmapMax: true }, "*");
+
+    close = document.createElement("button"); close.className = "edmap-close"; close.textContent = "Close \u00d7"; close.onclick = shut;
+
+    document.body.appendChild(close);
+
+  });
+
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapClose) shut(); });
 
   new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
 
@@ -973,11 +1007,11 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0, code MIT.</p>
+<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/edtiss/edinburgh-analysis/blob/main/projects/powderhall/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/edtiss/edinburgh-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
 <p>Built in R with <a href="https://quarto.org">Quarto</a>.</p>
 </div>

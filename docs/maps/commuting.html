@@ -20,21 +20,25 @@
   .edmap ol.rank{max-height:260px}
   .edmap .legend .keys{display:grid;grid-template-columns:auto auto;gap:1px 10px;margin-top:3px}
   .edmap .legend .sw{height:4px;width:14px;border-radius:2px;vertical-align:2px}
+  .commute-flow{stroke-dasharray:3 15;animation:commute-flow 1.1s linear infinite;pointer-events:none}
+  @keyframes commute-flow{to{stroke-dashoffset:-18}}
+  @media (prefers-reduced-motion:reduce){.commute-flow{animation:none}}
   @media (max-width:560px){.edmap .group.find,.edmap input[type=search]{width:100%}.edmap .legend{font-size:10px;padding:5px 7px}.edmap .view{padding:5px 8px;font-size:11px}.edmap .views{right:52px}}
 </style></head><body>
 <div id="map" class="edmap">
-  <header><h1>Commuting into Edinburgh</h1><p class="lede">Pick an area to see where its workers live, or where its residents work, and how they get there.</p></header>
+  <header><h1>Commuting into Edinburgh</h1><p class="lede">Commutes to and from each area, and how people travel.</p></header>
   <div class="controls">
-    <div class="group"><span class="lab">Show</span><div class="seg" id="dir">
-      <button data-v="work" aria-pressed="true">Who works here</button><button data-v="live" aria-pressed="false">Who lives here</button></div></div>
+    <div class="group"><span class="lab">Lines</span><div class="seg" id="dir">
+      <button data-v="work" aria-pressed="true">To this area</button><button data-v="live" aria-pressed="false">From this area</button></div></div>
     <div class="group"><label class="lab" for="mode">Travel</label><select id="mode"></select></div>
     <div class="group find"><input type="search" id="find" list="areas" placeholder="Find an area, e.g. Leith or Dalkeith" aria-label="Find an area" autocomplete="off"><datalist id="areas"></datalist></div>
   </div>
   <div class="main"><div class="stage"><div class="lmap"></div><div class="views"></div><div class="legend"></div></div>
     <aside class="side"><div class="detail" aria-live="polite">Loading…</div><h2></h2><ol class="rank"></ol></aside></div>
-  <p class="note">2022 Census, scaled to 2024 for the return to the office. Journeys to a workplace in Edinburgh only: home workers and people with no fixed workplace are left out. Lines join the centres of census areas (intermediate zones); they aren't the route taken. Routes with fewer than 5 people aren't drawn but still count in the totals. These are estimates, and small numbers are rough. Bus includes the tram.</p>
+  <p class="note">2022 Census, scaled to 2024. Workplaces in Edinburgh only. Lines join the centres of census areas, not the route taken; flows under 5 people aren't drawn. Bus includes the tram.</p>
   <p class="credit">Data: <a href="https://www.scotlandscensus.gov.uk/">Scotland's Census 2022</a> (National Records of Scotland, OGL), Transport Scotland; map by @edtiss</p>
 </div>
+<script src="../assets/sun.js"></script>
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/edmap/edmap.js"></script>
 <script>
@@ -64,6 +68,9 @@
   map.attributionControl.setPrefix(false);
   map.createPane("commute").style.zIndex = 450;
   var canvas = L.canvas({ pane: "commute", tolerance: 6, padding: 0.3 });
+  map.createPane("commute-flow").style.zIndex = 460;
+  map.getPane("commute-flow").style.pointerEvents = "none";
+  var flow = L.svg({ pane: "commute-flow", padding: 0.3 });
   var base = EdMap.plainBase(map, el);
   var layer = L.layerGroup().addTo(map);
   VIEWS.forEach(function (v) {
@@ -134,9 +141,11 @@
     P.slice().reverse().forEach(function (p) {          // small routes first, big ones on top
       if (p.i === st.sel || p.v < MIN_LINE) return;
       var c = tone(st.mode < 0 ? main(p.r) : st.mode);
-      routes[p.i] = L.polyline([[A[p.i].lat, A[p.i].lon], [A[st.sel].lat, A[st.sel].lon]],
+      var path = [[A[F[p.r]].lat, A[F[p.r]].lon], [A[F[p.r + 1]].lat, A[F[p.r + 1]].lon]];   // home, then work
+      routes[p.i] = L.polyline(path,
           { renderer: canvas, pane: "commute", color: c, weight: Math.min(14, 0.6 + 0.75 * Math.sqrt(p.v)) * z, opacity: p.v < 12 ? 0.5 : 0.82 })
         .bindTooltip(routeTip(p), { sticky: true, className: "edmap-tip" }).addTo(layer);
+      if (p.v >= 15) L.polyline(path, { renderer: flow, pane: "commute-flow", color: dark ? "#101316" : "#fff", weight: Math.max(1, Math.min(3, 0.2 * Math.sqrt(p.v)) * z), opacity: 0.8, className: "commute-flow", interactive: false }).addTo(layer);
       shown[p.i] = { p: p, c: c };
     });
     for (var i = 0; i < N; i++) if (i !== st.sel && !shown[i])      // every other area stays tappable
@@ -152,12 +161,11 @@
     return esc(label[ends[0]]) + " → " + esc(label[ends[1]]) + "<br><b>" + fmt(p.v) + "</b>" + how;
   }
   function legend() {
-    var html;
-    if (st.mode >= 0) html = '<div><span class="sw" style="background:' + tone(st.mode) + '"></span>' + MODES[st.mode].label + "</div><div>" +
-        (st.sel < 0 ? "Bigger dot, more people" : "Thicker line, more people") + "</div>";
-    else if (st.sel < 0) html = "<div>Bigger dot, more people</div><div>Tap one</div>";
-    else html = '<div>Colour: most common way</div><div class="keys">' + MODES.filter(function (m) { return m.key !== "other"; }).map(function (m) {
+    var html = "";
+    if (st.mode >= 0) html = '<div><span class="sw" style="background:' + tone(st.mode) + '"></span>' + MODES[st.mode].label + "</div>";
+    else if (st.sel >= 0) html = '<div>Colour: most common way</div><div class="keys">' + MODES.filter(function (m) { return m.key !== "other"; }).map(function (m) {
         return '<span><span class="sw" style="background:' + m.col[dark ? 1 : 0] + '"></span>' + m.label + "</span>"; }).join("") + "</div>";
+    $(".legend").style.display = html ? "" : "none";
     $(".legend").innerHTML = html;
   }
 
@@ -204,7 +212,7 @@
     [].forEach.call($("#dir").children, function (b) {
       b.setAttribute("aria-pressed", b.dataset.v === st.dir); b.disabled = cityOnly && b.dataset.v === "work";
       b.title = b.disabled ? "Workplaces are only mapped inside Edinburgh" : "";
-      b.textContent = st.sel < 0 ? (b.dataset.v === "work" ? "Workplaces" : "Homes") : (b.dataset.v === "work" ? "Who works here" : "Who lives here");
+      b.textContent = st.sel < 0 ? (b.dataset.v === "work" ? "Workplaces" : "Homes") : (b.dataset.v === "work" ? "To this area" : "From this area");
     });
     $("#mode").value = st.mode;
     panel(); legend(); draw();
@@ -279,7 +287,9 @@
     $("#mode").innerHTML = '<option value="-1">All ways</option>' + MODES.map(function (m, k) { return '<option value="' + k + '">' + m.label + "</option>"; }).join("");
     $("#areas").innerHTML = A.map(function (a, i) { return i; }).sort(function (a, b) { return label[a].localeCompare(label[b]); })
       .map(function (i) { return '<option value="' + esc(label[i]) + '">' + esc(A[i].council) + "</option>"; }).join("");
-    refresh();
+    var start = label.findIndex(function (l) { return /^Pilrig/i.test(l); });
+    if (start >= 0) st.dir = "live";
+    if (start >= 0) select(start, false); else refresh();
     return get("commuting-areas.json").then(function (o) { outlines = o; draw(); });
   }).catch(function (err) { $(".detail").textContent = "Map data could not be loaded (" + err.message + ")."; console.error(err); });
 

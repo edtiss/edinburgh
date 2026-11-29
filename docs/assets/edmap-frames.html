@@ -12,17 +12,23 @@
       if (e.data.edmapReady) send(f);
     });
   });
-  // Quarto itself follows the reader's system light/dark setting (respect-user-color-scheme
-  // in _quarto.yml); the maps follow the page's class below. (An older workaround here
-  // toggled the page again on load, which flipped dark-mode readers back to light.)
-  // One-off clean-up for readers whose browser saved that wrong choice: forget it once, so
-  // from their next page on the site follows their system setting again.
-  try {
-    if (!localStorage.getItem("edtiss-scheme-reset-2026-11")) {
-      localStorage.removeItem("quarto-color-scheme");
-      localStorage.setItem("edtiss-scheme-reset-2026-11", "1");
-    }
-  } catch (e) {}
+  // "Full screen": the map frame covers the whole window until Close (or Esc)
+  var big = null, close = null;
+  function shut() {
+    if (!big) return;
+    big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
+    big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
+    big = b.parentElement.querySelector("iframe.edmap-frame");
+    big.classList.add("edmap-max"); document.documentElement.classList.add("edmap-locked");
+    big.contentWindow.postMessage({ edmapMax: true }, "*");
+    close = document.createElement("button"); close.className = "edmap-close"; close.textContent = "Close \u00d7"; close.onclick = shut;
+    document.body.appendChild(close);
+  });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapClose) shut(); });
   new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
     .observe(document.body, { attributes: true, attributeFilter: ["class"] });
 })();

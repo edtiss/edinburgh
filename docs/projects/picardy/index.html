@@ -9,7 +9,7 @@
 <meta name="dcterms.date" content="2026-11-28">
 <meta name="description" content="Daily cycle counts on Leith Walk at Picardy Place since 2021: records and annual totals.">
 
-<title>Leith Walk cycle lane counter – Edinburgh Data Arsenal</title>
+<title>Leith Walk cycle lane – Edinburgh Data Arsenal</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -84,9 +84,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7fa02b6325ca81413b72d15afaafc1d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-428c8dec974c963d40528afa4633c81e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-7fa02b6325ca81413b72d15afaafc1d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-428c8dec974c963d40528afa4633c81e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,6 +115,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Light between sunrise and sunset in Edinburgh, dark otherwise. @edtiss
+
+window.edSun = (function () {
+
+  function times(date) {                       // standard sunrise equation, good to a few minutes
+
+    var rad = Math.PI / 180, lat = 55.953, lon = -3.188;
+
+    var n = Math.round(date.getTime() / 86400000 + 2440587.5 - 2451545.0 + lon / 360);
+
+    var J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+
+    var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+
+    var L = (M + C + 282.9372) % 360;
+
+    var noon = 2451545.0 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+
+    var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+
+    var h = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+
+    var ms = function (j) { return (j - 2440587.5) * 86400000; };
+
+    return { rise: ms(noon - h), set: ms(noon + h) };
+
+  }
+
+  return {
+
+    times: times,
+
+    isNight: function (d) { d = d || new Date(); var t = times(d); return d.getTime() < t.rise || d.getTime() > t.set; }
+
+  };
+
+})();
+
+try { if (!sessionStorage.getItem('ed-theme-chosen')) localStorage.setItem('quarto-color-scheme', edSun.isNight() ? 'alternate' : 'default'); } catch (e) {}
+
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);
+
+</script>
+
 <script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 <script type="ojs-define">
@@ -125,13 +171,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<meta property="og:title" content="Leith Walk cycle lane counter – Edinburgh Data Arsenal">
+<meta property="og:title" content="Leith Walk cycle lane – Edinburgh Data Arsenal">
 <meta property="og:description" content="Daily cycle counts on Leith Walk at Picardy Place since 2021: records and annual totals.">
 <meta property="og:image" content="https://edtiss.github.io/edinburgh-analysis/projects/picardy/thumbnail.png">
 <meta property="og:site_name" content="Edinburgh Data Arsenal">
 <meta property="og:image:height" content="2330">
 <meta property="og:image:width" content="2796">
-<meta name="twitter:title" content="Leith Walk cycle lane counter – Edinburgh Data Arsenal">
+<meta name="twitter:title" content="Leith Walk cycle lane – Edinburgh Data Arsenal">
 <meta name="twitter:description" content="Daily cycle counts on Leith Walk at Picardy Place since 2021: records and annual totals.">
 <meta name="twitter:image" content="https://edtiss.github.io/edinburgh-analysis/projects/picardy/thumbnail.png">
 <meta name="twitter:image-height" content="2330">
@@ -282,8 +328,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     };
     const authorPrefersDark = false;
-    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const darkModeDefault = queryPrefersDark.matches;
+    const darkModeDefault = authorPrefersDark;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -296,14 +341,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
-    queryPrefersDark.addEventListener("change", e => {
-      if(window.localStorage.getItem("quarto-color-scheme") !== null)
-        return;
-      const alternate = e.matches
-      toggleColorMode(alternate);
-      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
-      toggleGiscusIfUsed(alternate, darkModeDefault);
-    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -402,11 +439,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </i> 
 <span class="menu-text"></span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/edtiss/edinburgh-analysis"> <i class="bi bi-github" role="img" aria-label="Code on GitHub">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -428,7 +460,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#annual-totals" id="toc-annual-totals" class="nav-link" data-scroll-target="#annual-totals">Annual totals</a></li>
   <li><a href="#floating-bus-stops" id="toc-floating-bus-stops" class="nav-link" data-scroll-target="#floating-bus-stops">Floating bus stops</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/edtiss/edinburgh-analysis/blob/main/projects/picardy/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/edtiss/edinburgh-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+</nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content">
@@ -436,8 +468,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Leith Walk cycle lane counter</h1>
-<p class="subtitle lead">How many cyclists use the Leith Walk lane at the Omni Centre, every day since 2021.</p>
+<h1 class="title">Leith Walk cycle lane</h1>
+<p class="subtitle lead">Cycle journeys past the Omni Centre, every day since 2021.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Cycling</div>
     <div class="quarto-category">Counts</div>
@@ -482,7 +514,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </aside>
 <div class="findings">
 <div class="red">
-<b>3,036</b><span>cyclists on Friday 14 August 2026, the busiest day on record</span>
+<b>3,036</b><span>cyclists on Friday 14 August 2026, the all-time record</span>
 </div>
 <div>
 <b>2,040</b><span>a day so far in 2026, up from 1,582 in 2025</span>
@@ -491,55 +523,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <b>2.5x</b><span>the daily average of 2022</span>
 </div>
 </div>
-<p>The counter sits on the Leith Walk cycle lane outside the Omni Centre. Data runs from August 2021 to 23 November 2026. Some days are missing: the counter has gaps, and I’ve left them as gaps unless I say otherwise.</p>
+<p>The stunning growth in the number of cyclists on Leith Walk is a result of new segregated cycle infrastructure and the reopening of the street. Less than two thirds of Leith Walk cycle traffic heads past this counter at the Omni Centre.</p>
+<p>The data runs from August 2021 to 23 November 2026. The counter has some gaps.</p>
 <section id="daily-counts" class="level2">
 <h2 class="anchored" data-anchor-id="daily-counts">Daily counts</h2>
-<p>Each dot is a day. Winter is slow, summer is busy, and 2026 is well ahead. Hover over the chart (or tap it on a phone) to see the count for any day.</p>
+<p>The number of cyclists on Leith Walk does not vary very much with the weather: rain puts off only around 6% of cyclists on a typical weekday. Daylight plays just as important a role as the weather.</p>
 <div class="ojs-chart">
-<p><b class="edc-title">Daily cycle counts on the Leith Walk lane, Edinburgh</b><span class="edc-sub">Daily counts, with a smoothed line for each year</span></p>
+<p><b class="edc-title">Daily cycle counts on the Leith Walk lane, Edinburgh</b><span class="edc-sub">Cyclists counted each day; the lines show the seasonal trend</span></p>
 <div id="years" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="72" data-source-offset="-97"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 71;"><span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>twinkle <span class="op">=</span> (chart) <span class="kw">=&gt;</span> {</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="bu">window</span><span class="op">.</span><span class="fu">matchMedia</span>(<span class="st">"(prefers-reduced-motion: reduce)"</span>)<span class="op">.</span><span class="at">matches</span>) <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> dots <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>(chart<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'g[aria-label="dot"]'</span>)<span class="op">?.</span><span class="fu">querySelectorAll</span>(<span class="st">"circle"</span>) <span class="op">??</span> [])<span class="op">;</span></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>dots<span class="op">.</span><span class="at">length</span>) <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> next <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> timer <span class="op">=</span> <span class="pp">setInterval</span>(() <span class="kw">=&gt;</span> {</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (chart<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">shown</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>chart<span class="op">.</span><span class="at">isConnected</span>) <span class="cf">return</span> <span class="pp">clearInterval</span>(timer)<span class="op">;</span></span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (chart<span class="op">.</span><span class="at">isConnected</span>) chart<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">shown</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="bu">document</span><span class="op">.</span><span class="at">hidden</span>) <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">4</span><span class="op">;</span> i<span class="op">++,</span> next <span class="op">=</span> (next <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> dots<span class="op">.</span><span class="at">length</span>) {</span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> c <span class="op">=</span> dots[next]<span class="op">,</span> r <span class="op">=</span> <span class="op">+</span>c<span class="op">.</span><span class="fu">getAttribute</span>(<span class="st">"r"</span>)<span class="op">;</span></span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>      c<span class="op">.</span><span class="fu">animate</span>([{<span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.35</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> r <span class="op">+</span> <span class="st">"px"</span>}<span class="op">,</span> {<span class="dt">fillOpacity</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> (r <span class="op">*</span> <span class="fl">1.8</span>) <span class="op">+</span> <span class="st">"px"</span><span class="op">,</span> <span class="dt">offset</span><span class="op">:</span> <span class="fl">0.3</span>}<span class="op">,</span> {<span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.35</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> r <span class="op">+</span> <span class="st">"px"</span>}]<span class="op">,</span></span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>                {<span class="dt">duration</span><span class="op">:</span> <span class="dv">900</span><span class="op">,</span> <span class="dt">delay</span><span class="op">:</span> i <span class="op">*</span> <span class="dv">11</span><span class="op">,</span> <span class="dt">easing</span><span class="op">:</span> <span class="st">"ease-out"</span>})<span class="op">;</span></span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> <span class="dv">45</span>)<span class="op">;</span></span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>picardyChart <span class="op">=</span> {</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> parse <span class="op">=</span> d3<span class="op">.</span><span class="fu">utcParse</span>(<span class="st">"%Y-%m-%d"</span>)<span class="op">,</span> fday <span class="op">=</span> d3<span class="op">.</span><span class="fu">utcFormat</span>(<span class="st">"%A %-d %B %Y"</span>)<span class="op">;</span></span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> days <span class="op">=</span> <span class="fu">transpose</span>(picardy_days)<span class="op">.</span><span class="fu">map</span>(r <span class="kw">=&gt;</span> ({<span class="op">...</span>r<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="fu">parse</span>(r<span class="op">.</span><span class="at">d2000</span>)<span class="op">,</span> <span class="dt">when</span><span class="op">:</span> <span class="fu">parse</span>(r<span class="op">.</span><span class="at">date</span>)}))<span class="op">;</span></span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lines <span class="op">=</span> <span class="fu">transpose</span>(picardy_smooth)<span class="op">.</span><span class="fu">map</span>(r <span class="kw">=&gt;</span> ({<span class="op">...</span>r<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="fu">parse</span>(r<span class="op">.</span><span class="at">d2000</span>)}))<span class="op">;</span></span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>  <span class="co">// the width of the text column (Quarto's `width` is the whole window; using it also redraws on resize)</span></span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> box <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">".ojs-chart"</span>)<span class="op">;</span></span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> box <span class="op">&amp;&amp;</span> box<span class="op">.</span><span class="at">clientWidth</span> <span class="op">?</span> box<span class="op">.</span><span class="at">clientWidth</span> <span class="op">:</span> width)<span class="op">;</span></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> narrow <span class="op">=</span> w <span class="op">&lt;</span> <span class="dv">560</span><span class="op">;</span></span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chart <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
-<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>    <span class="dt">width</span><span class="op">:</span> w<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> narrow <span class="op">?</span> <span class="dv">320</span> <span class="op">:</span> <span class="dv">420</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">46</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span></span>
-<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>    <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontFamily</span><span class="op">:</span> <span class="st">"Inter, system-ui, sans-serif"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> narrow <span class="op">?</span> <span class="st">"11px"</span> <span class="op">:</span> <span class="st">"13px"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"transparent"</span><span class="op">,</span> <span class="dt">overflow</span><span class="op">:</span> <span class="st">"visible"</span>}<span class="op">,</span></span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"utc"</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> <span class="st">"%b"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> narrow <span class="op">?</span> d3<span class="op">.</span><span class="at">utcMonth</span><span class="op">.</span><span class="fu">every</span>(<span class="dv">3</span>) <span class="op">:</span> d3<span class="op">.</span><span class="at">utcMonth</span><span class="op">.</span><span class="fu">every</span>(<span class="dv">2</span>)}<span class="op">,</span></span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> {<span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">toLocaleString</span>(<span class="st">"en-GB"</span>)<span class="op">,</span> <span class="dt">zero</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>    <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> picardy_years<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> picardy_cols<span class="op">,</span> <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(days<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"count"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> narrow <span class="op">?</span> <span class="fl">1.6</span> <span class="op">:</span> <span class="fl">2.2</span><span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.35</span>})<span class="op">,</span></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(lines<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"fit"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.6</span><span class="op">,</span> <span class="dt">curve</span><span class="op">:</span> <span class="st">"natural"</span>})<span class="op">,</span></span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(days<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"count"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"currentColor"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>}))<span class="op">,</span></span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">tip</span>(days<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"count"</span><span class="op">,</span></span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>        <span class="dt">title</span><span class="op">:</span> r <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">fday</span>(r<span class="op">.</span><span class="at">when</span>)<span class="sc">}\n${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">","</span>)(r<span class="op">.</span><span class="at">count</span>)<span class="sc">}</span><span class="vs"> cyclists`</span>}))</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>    ]</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>  <span class="fu">twinkle</span>(chart)<span class="op">;</span></span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> chart<span class="op">;</span></span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="77" data-source-offset="-97"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 76;"><span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>twinkle <span class="op">=</span> (chart) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="bu">window</span><span class="op">.</span><span class="fu">matchMedia</span>(<span class="st">"(prefers-reduced-motion: reduce)"</span>)<span class="op">.</span><span class="at">matches</span>) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> dots <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>(chart<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">'g[aria-label="dot"]'</span>)<span class="op">?.</span><span class="fu">querySelectorAll</span>(<span class="st">"circle"</span>) <span class="op">??</span> [])<span class="op">;</span></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>dots<span class="op">.</span><span class="at">length</span>) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> next <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> timer <span class="op">=</span> <span class="pp">setInterval</span>(() <span class="kw">=&gt;</span> {</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (chart<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">shown</span> <span class="op">&amp;&amp;</span> <span class="op">!</span>chart<span class="op">.</span><span class="at">isConnected</span>) <span class="cf">return</span> <span class="pp">clearInterval</span>(timer)<span class="op">;</span></span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (chart<span class="op">.</span><span class="at">isConnected</span>) chart<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">shown</span> <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="bu">document</span><span class="op">.</span><span class="at">hidden</span>) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">4</span><span class="op">;</span> i<span class="op">++,</span> next <span class="op">=</span> (next <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> dots<span class="op">.</span><span class="at">length</span>) {</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> c <span class="op">=</span> dots[next]<span class="op">,</span> r <span class="op">=</span> <span class="op">+</span>c<span class="op">.</span><span class="fu">getAttribute</span>(<span class="st">"r"</span>)<span class="op">;</span></span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>      c<span class="op">.</span><span class="fu">animate</span>([{<span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.35</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> r <span class="op">+</span> <span class="st">"px"</span>}<span class="op">,</span> {<span class="dt">fillOpacity</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> (r <span class="op">*</span> <span class="fl">1.8</span>) <span class="op">+</span> <span class="st">"px"</span><span class="op">,</span> <span class="dt">offset</span><span class="op">:</span> <span class="fl">0.3</span>}<span class="op">,</span> {<span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.35</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> r <span class="op">+</span> <span class="st">"px"</span>}]<span class="op">,</span></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>                {<span class="dt">duration</span><span class="op">:</span> <span class="dv">900</span><span class="op">,</span> <span class="dt">delay</span><span class="op">:</span> i <span class="op">*</span> <span class="dv">11</span><span class="op">,</span> <span class="dt">easing</span><span class="op">:</span> <span class="st">"ease-out"</span>})<span class="op">;</span></span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span> <span class="dv">45</span>)<span class="op">;</span></span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>picardyChart <span class="op">=</span> {</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> parse <span class="op">=</span> d3<span class="op">.</span><span class="fu">utcParse</span>(<span class="st">"%Y-%m-%d"</span>)<span class="op">,</span> fday <span class="op">=</span> d3<span class="op">.</span><span class="fu">utcFormat</span>(<span class="st">"%A %-d %B %Y"</span>)<span class="op">;</span></span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> days <span class="op">=</span> <span class="fu">transpose</span>(picardy_days)<span class="op">.</span><span class="fu">map</span>(r <span class="kw">=&gt;</span> ({<span class="op">...</span>r<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="fu">parse</span>(r<span class="op">.</span><span class="at">d2000</span>)<span class="op">,</span> <span class="dt">when</span><span class="op">:</span> <span class="fu">parse</span>(r<span class="op">.</span><span class="at">date</span>)}))<span class="op">;</span></span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> lines <span class="op">=</span> <span class="fu">transpose</span>(picardy_smooth)<span class="op">.</span><span class="fu">map</span>(r <span class="kw">=&gt;</span> ({<span class="op">...</span>r<span class="op">,</span> <span class="dt">x</span><span class="op">:</span> <span class="fu">parse</span>(r<span class="op">.</span><span class="at">d2000</span>)}))<span class="op">;</span></span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>  <span class="co">// the width of the text column (Quarto's `width` is the whole window; using it also redraws on resize)</span></span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> box <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelector</span>(<span class="st">".ojs-chart"</span>)<span class="op">;</span></span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> box <span class="op">&amp;&amp;</span> box<span class="op">.</span><span class="at">clientWidth</span> <span class="op">?</span> box<span class="op">.</span><span class="at">clientWidth</span> <span class="op">:</span> width)<span class="op">;</span></span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> narrow <span class="op">=</span> w <span class="op">&lt;</span> <span class="dv">560</span><span class="op">;</span></span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chart <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>    <span class="dt">width</span><span class="op">:</span> w<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> narrow <span class="op">?</span> <span class="dv">320</span> <span class="op">:</span> <span class="dv">420</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">46</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span></span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>    <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontFamily</span><span class="op">:</span> <span class="st">"Inter, system-ui, sans-serif"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> narrow <span class="op">?</span> <span class="st">"11px"</span> <span class="op">:</span> <span class="st">"13px"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"transparent"</span><span class="op">,</span> <span class="dt">overflow</span><span class="op">:</span> <span class="st">"visible"</span>}<span class="op">,</span></span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"utc"</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> <span class="st">"%b"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> narrow <span class="op">?</span> d3<span class="op">.</span><span class="at">utcMonth</span><span class="op">.</span><span class="fu">every</span>(<span class="dv">3</span>) <span class="op">:</span> d3<span class="op">.</span><span class="at">utcMonth</span><span class="op">.</span><span class="fu">every</span>(<span class="dv">2</span>)}<span class="op">,</span></span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> {<span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">toLocaleString</span>(<span class="st">"en-GB"</span>)<span class="op">,</span> <span class="dt">zero</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>    <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> picardy_years<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> picardy_cols<span class="op">,</span> <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(days<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"count"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> narrow <span class="op">?</span> <span class="fl">1.6</span> <span class="op">:</span> <span class="fl">2.2</span><span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.35</span>})<span class="op">,</span></span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(lines<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"fit"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.6</span><span class="op">,</span> <span class="dt">curve</span><span class="op">:</span> <span class="st">"natural"</span>})<span class="op">,</span></span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(days<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"count"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"currentColor"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>}))<span class="op">,</span></span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">tip</span>(days<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"x"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"count"</span><span class="op">,</span></span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>        <span class="dt">title</span><span class="op">:</span> r <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span><span class="fu">fday</span>(r<span class="op">.</span><span class="at">when</span>)<span class="sc">}\n${</span>d3<span class="op">.</span><span class="fu">format</span>(<span class="st">","</span>)(r<span class="op">.</span><span class="at">count</span>)<span class="sc">}</span><span class="vs"> cyclists`</span>}))</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>  <span class="fu">twinkle</span>(chart)<span class="op">;</span></span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> chart<span class="op">;</span></span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="years-1">
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -562,36 +595,29 @@ Data: Cycling Scotland; graph by <span class="citation" data-cites="edtiss">@edt
 </section>
 <section id="annual-totals" class="level2">
 <h2 class="anchored" data-anchor-id="annual-totals">Annual totals</h2>
-<p>Counter gaps mean the raw totals undercount. For 2022 to 2025 I filled the missing days by multiple imputation (the <code>mice</code> package, from day of year, day of week and year), so these totals are estimates.</p>
 <div class="cell">
 <div class="cell-output-display">
-<figure class="edc figure" role="group" aria-label="Annual cycle traffic on the Leith Walk lane, Edinburgh. 2022 292,439; 2023 415,364; 2024 579,051; 2025 577,448; 2026 735,051 (projected)"><figcaption><b class="edc-title">Annual cycle traffic on the Leith Walk lane, Edinburgh</b><span class="edc-sub">Cyclists a year; missing days estimated by multiple imputation</span></figcaption><ul class="edc-key"><li><i style="background:#0073C2"></i>Counted, gaps filled</li><li><i style="background:#EFC000"></i>2026, projected</li></ul><ol class="edc-columns"><li><span class="edc-col"><span class="edc-val">292,439</span><i class="" style="height:39.78%;background:#0073C2"></i></span><span class="edc-lab">2022</span></li><li><span class="edc-col"><span class="edc-val">415,364</span><i class="" style="height:56.51%;background:#0073C2"></i></span><span class="edc-lab">2023</span></li><li><span class="edc-col"><span class="edc-val">579,051</span><i class="" style="height:78.78%;background:#0073C2"></i></span><span class="edc-lab">2024</span></li><li><span class="edc-col"><span class="edc-val">577,448</span><i class="" style="height:78.56%;background:#0073C2"></i></span><span class="edc-lab">2025</span></li><li><span class="edc-col"><span class="edc-val">735,051</span><i class="proj" style="height:100.00%;background:#EFC000"></i></span><span class="edc-lab">2026</span></li></ol><p class="edc-note">2026: 315 days counted so far; the other 50 days are imputed. Range across 20 imputations: 732,324 to 737,833.</p><div class="edc-src">Data: Cycling Scotland; graph by @edtiss</div></figure>
+<figure class="edc figure" role="group" aria-label="Annual cycle traffic on the Leith Walk lane, Edinburgh. 2022 290,000; 2023 420,000; 2024 580,000; 2025 580,000; 2026 740,000 (projected)"><figcaption><b class="edc-title">Annual cycle traffic on the Leith Walk lane, Edinburgh</b><span class="edc-sub">Cycle journeys a year, to the nearest 10,000</span></figcaption><ul class="edc-key"><li><i style="background:#0073C2"></i>Counted, gaps filled</li><li><i style="background:#EFC000"></i>2026, projected</li></ul><ol class="edc-columns"><li><span class="edc-col"><span class="edc-val">290,000</span><i class="" style="height:39.78%;background:#0073C2"></i></span><span class="edc-lab">2022</span></li><li><span class="edc-col"><span class="edc-val">420,000</span><i class="" style="height:56.51%;background:#0073C2"></i></span><span class="edc-lab">2023</span></li><li><span class="edc-col"><span class="edc-val">580,000</span><i class="" style="height:78.78%;background:#0073C2"></i></span><span class="edc-lab">2024</span></li><li><span class="edc-col"><span class="edc-val">580,000</span><i class="" style="height:78.56%;background:#0073C2"></i></span><span class="edc-lab">2025</span></li><li><span class="edc-col"><span class="edc-val">740,000</span><i class="proj" style="height:100.00%;background:#EFC000"></i></span><span class="edc-lab">2026</span></li></ol><p class="edc-note">2026: 315 days counted so far; the rest are imputed.</p><div class="edc-src">Data: Cycling Scotland; graph by @edtiss</div></figure>
 </div>
 </div>
-<p>2024 and 2025 were about the same: 579,051 and 577,448. The 2026 figure, in yellow, is a projection: about 735,051. Counter gaps, in days: 2022 = 0, 2023 = 55, 2024 = 0, 2025 = 27.</p>
+<p>2024 and 2025 were about the same, at 580,000 and 580,000 journeys. 2026, in yellow, is a projection of about 740,000. Missing days are filled by multiple imputation.</p>
 </section>
 <section id="floating-bus-stops" class="level2">
 <h2 class="anchored" data-anchor-id="floating-bus-stops">Floating bus stops</h2>
-<p>Next to the counter, the two southbound stops on Leith Street (JA and JB) are floating bus stops: passengers cross the cycle lane to get between the pavement and the bus.</p>
+<p>Between 2021 and 2025, around 2 million cyclists passed the floating bus stops on Leith Street, Edinburgh, and around 5 million bus passengers boarded or alighted here. No injuries between cyclists and pedestrians have been recorded. Over the same period, drivers injured around 600 Edinburgh pedestrians, killing 16.</p>
 <div class="findings">
 <div class="yellow">
-<b>0</b><span>pedestrians recorded by police as injured in a collision involving a cyclist within 100 metres of the stops, 2021 to 2025</span>
+<b>0</b><span>injuries between cyclists and pedestrians recorded at the stops</span>
 </div>
 <div>
-<b>2 million</b><span>cycle trips, about, at the counter beside them from August 2021 to the end of 2025</span>
+<b>2 million</b><span>cyclists passing</span>
 </div>
 <div>
-<b>5 million</b><span>bus passengers getting on or off there in 2021 to 2025, by my rough estimate</span>
+<b>5 million</b><span>bus passengers boarding or alighting</span>
 </div>
 </div>
-<p>Across Edinburgh over the same five years, motor vehicles hit and injured 579 pedestrians.</p>
-<p>What this does and does not show:</p>
-<ul>
-<li>The figures are police-reported injuries (STATS19). Falls, near misses and injuries nobody reported to the police are not in them. The nearest such collision on record is about 430 metres from the stops.</li>
-<li>It is about pedestrians hurt by cyclists only. Motor vehicles did injure pedestrians near these stops in the period.</li>
-<li>The counter records everyone passing it, so not every trip passed these two stops.</li>
-<li>The bus figure is an estimate, not a measurement. Lothian Buses refused my Freedom of Information request for passenger numbers at the stops. It assumes about 2,700 people a day getting on or off across the two, a high figure chosen because this is a very busy stop.</li>
-</ul>
+<p>Too many cyclists show discourtesy to pedestrians at Leith Walk bus stops. But let’s not pretend they pose an extraordinary danger. There are a lot of issues with Leith Walk which remain unresolved. However, there is no doubt at all that the changes have been a significant improvement for pedestrian safety.</p>
+<p><span class="small">Cycle counts: Cycling Scotland. Collisions: STATS19. Council injury data: Freedom of Information request 64373. Bus passengers are a rough estimate based on timetables; Lothian Buses refused my Freedom of Information request for stop-level data.</span></p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -605,7 +631,6 @@ Data: Cycling Scotland; graph by <span class="citation" data-cites="edtiss">@edt
 <ul>
 <li>Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026</li>
 <li>Injuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org</li>
-<li>Open code and data: the tables behind this page and the script that pulls them are in the <a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/picardy">GitHub repository</a>.</li>
 </ul>
 </div>
 </div>
@@ -642,27 +667,39 @@ Data: Cycling Scotland; graph by <span class="citation" data-cites="edtiss">@edt
 
   });
 
-  // Quarto itself follows the reader's system light/dark setting (respect-user-color-scheme
+  // "Full screen": the map frame covers the whole window until Close (or Esc)
 
-  // in _quarto.yml); the maps follow the page's class below. (An older workaround here
+  var big = null, close = null;
 
-  // toggled the page again on load, which flipped dark-mode readers back to light.)
+  function shut() {
 
-  // One-off clean-up for readers whose browser saved that wrong choice: forget it once, so
+    if (!big) return;
 
-  // from their next page on the site follows their system setting again.
+    big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
 
-  try {
+    big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
 
-    if (!localStorage.getItem("edtiss-scheme-reset-2026-11")) {
+  }
 
-      localStorage.removeItem("quarto-color-scheme");
+  document.addEventListener("click", function (e) {
 
-      localStorage.setItem("edtiss-scheme-reset-2026-11", "1");
+    var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
 
-    }
+    big = b.parentElement.querySelector("iframe.edmap-frame");
 
-  } catch (e) {}
+    big.classList.add("edmap-max"); document.documentElement.classList.add("edmap-locked");
+
+    big.contentWindow.postMessage({ edmapMax: true }, "*");
+
+    close = document.createElement("button"); close.className = "edmap-close"; close.textContent = "Close \u00d7"; close.onclick = shut;
+
+    document.body.appendChild(close);
+
+  });
+
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapClose) shut(); });
 
   new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
 
@@ -1100,11 +1137,11 @@ window._ojs.runtime.interpretFromScriptTags();
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0, code MIT.</p>
+<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/edtiss/edinburgh-analysis/blob/main/projects/picardy/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/edtiss/edinburgh-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
 <p>Built in R with <a href="https://quarto.org">Quarto</a>.</p>
 </div>

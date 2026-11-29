@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7fa02b6325ca81413b72d15afaafc1d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-428c8dec974c963d40528afa4633c81e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-7fa02b6325ca81413b72d15afaafc1d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-428c8dec974c963d40528afa4633c81e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,13 +78,59 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Light between sunrise and sunset in Edinburgh, dark otherwise. @edtiss
+
+window.edSun = (function () {
+
+  function times(date) {                       // standard sunrise equation, good to a few minutes
+
+    var rad = Math.PI / 180, lat = 55.953, lon = -3.188;
+
+    var n = Math.round(date.getTime() / 86400000 + 2440587.5 - 2451545.0 + lon / 360);
+
+    var J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+
+    var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+
+    var L = (M + C + 282.9372) % 360;
+
+    var noon = 2451545.0 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+
+    var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+
+    var h = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+
+    var ms = function (j) { return (j - 2440587.5) * 86400000; };
+
+    return { rise: ms(noon - h), set: ms(noon + h) };
+
+  }
+
+  return {
+
+    times: times,
+
+    isNight: function (d) { d = d || new Date(); var t = times(d); return d.getTime() < t.rise || d.getTime() > t.set; }
+
+  };
+
+})();
+
+try { if (!sessionStorage.getItem('ed-theme-chosen')) localStorage.setItem('quarto-color-scheme', edSun.isNight() ? 'alternate' : 'default'); } catch (e) {}
+
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);
+
+</script>
+
 
 
 <meta property="og:title" content="Edinburgh Data Arsenal">
-<meta property="og:description" content="Evidence to support campaigns in Edinburgh.">
+<meta property="og:description" content="Evidence for active travel in Edinburgh.">
 <meta property="og:site_name" content="Edinburgh Data Arsenal">
 <meta name="twitter:title" content="Edinburgh Data Arsenal">
-<meta name="twitter:description" content="Evidence to support campaigns in Edinburgh.">
+<meta name="twitter:description" content="Evidence for active travel in Edinburgh.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -231,8 +277,7 @@ ul.task-list li input[type="checkbox"] {
       }
     };
     const authorPrefersDark = false;
-    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const darkModeDefault = queryPrefersDark.matches;
+    const darkModeDefault = authorPrefersDark;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -245,14 +290,6 @@ ul.task-list li input[type="checkbox"] {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
-    queryPrefersDark.addEventListener("change", e => {
-      if(window.localStorage.getItem("quarto-color-scheme") !== null)
-        return;
-      const alternate = e.matches
-      toggleColorMode(alternate);
-      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
-      toggleGiscusIfUsed(alternate, darkModeDefault);
-    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -351,11 +388,6 @@ ul.task-list li input[type="checkbox"] {
 </i> 
 <span class="menu-text"></span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/edtiss/edinburgh-analysis"> <i class="bi bi-github" role="img" aria-label="Code on GitHub">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -376,7 +408,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Edinburgh Data Arsenal</h1>
-<p class="subtitle lead">Evidence to support campaigns in Edinburgh.</p>
+<p class="subtitle lead">Evidence for active travel in Edinburgh.</p>
 </div>
 
 
@@ -393,16 +425,17 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="evidence-grid"><article class="evidence" data-topic="Safer streets"><span class="topic">Safer streets</span><div class="figure">58 v 4</div><p class="claim">On Edinburgh's pavements, drivers hit 58 pedestrians and cyclists hit 4.</p><p class="basis">Police-reported injuries, 2021 to 2025</p><div class="actions"><a href="projects/junction-costs/index.html">Evidence</a><a href="projects/junction-costs/map.html">Map</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/junction-costs">Data</a></div></article>
-<article class="evidence" data-topic="Safer streets"><span class="topic">Safer streets</span><div class="figure">£389m</div><p class="claim">Road collisions in Edinburgh cost £389 million in five years.</p><p class="basis">All police-reported collisions, 2021 to 2025; DfT values in 2027 prices</p><div class="actions"><a href="projects/junction-costs/index.html">Evidence</a><a href="projects/junction-costs/map.html">Map</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/junction-costs">Data</a></div></article>
-<article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">70,400</div><p class="claim">About 70,400 people live within a five-minute cycle of the proposed Powderhall path.</p><p class="basis">2022 census</p><div class="actions"><a href="projects/powderhall/index.html">Evidence</a><a href="projects/powderhall/map.html">Map</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/powderhall">Data</a></div></article>
-<article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">11,600</div><p class="claim">An estimated 11,600 trips a day on foot and by bike would use the Powderhall path.</p><p class="basis">A rough model estimate, at the upper end</p><div class="actions"><a href="projects/powderhall/index.html">Evidence</a><a href="projects/powderhall/map.html">Map</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/powderhall">Data</a></div></article>
-<article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">2.5x</div><p class="claim">Cycling on the Leith Walk lane is 2.5 times its 2022 level: 2,040 a day in 2026.</p><p class="basis">Average daily count at the Omni Centre</p><div class="actions"><a href="projects/picardy/index.html">Evidence</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/picardy">Data</a></div></article>
-<article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">0</div><p class="claim">Police recorded no pedestrians injured by cyclists at the floating bus stops on Leith Street.</p><p class="basis">Within 100 metres, 2021 to 2025</p><div class="actions"><a href="projects/picardy/index.html">Evidence</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/picardy">Data</a></div></article>
-<article class="evidence" data-topic="Traffic"><span class="topic">Traffic</span><div class="figure">86%</div><p class="claim">86% of drivers commuting into a city-centre congestion zone could walk, cycle or take public transport.</p><p class="basis">About 12,200 drivers; 2022 census, at 2024 levels</p><div class="actions"><a href="projects/commuting/index.html">Evidence</a><a href="projects/commuting/map.html">Map</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/commuting">Data</a></div></article>
-<article class="evidence" data-topic="Traffic"><span class="topic">Traffic</span><div class="figure">41,000</div><p class="claim">About 41,000 of Edinburgh's 87,000 car commutes could be made another way.</p><p class="basis">2022 census, at 2024 levels</p><div class="actions"><a href="projects/commuting/index.html">Evidence</a><a href="projects/commuting/map.html">Map</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/commuting">Data</a></div></article>
-<article class="evidence" data-topic="Cycle parking"><span class="topic">Cycle parking</span><div class="figure">6,103</div><p class="claim">6,103 people want a space in a cycle hangar, and 1,461 spaces are filled.</p><p class="basis">Total demand and spaces filled, 2026. Some people are on more than one list</p><div class="actions"><a href="projects/hangars/index.html">Evidence</a><a href="projects/hangars/map.html">Map</a><a href="https://github.com/edtiss/edinburgh-analysis/tree/main/projects/hangars">Data</a></div></article></div>
-<p>Every figure comes from public data, with the R code behind it, so anyone can check it. Reuse it with credit to <span class="citation" data-cites="edtiss">@edtiss</span>, and <a href="./about.html">read more about the site</a>.</p>
+<p>There is massive latent demand for cycling in Edinburgh, suppressed by dangerous driving, a lack of secure storage, and crowded out by excellent public transport provision.</p>
+<div class="evidence-grid"><article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">0</div><p class="claim">Between 2021 and 2025, around 2 million cyclists passed the floating bus stops on Leith Street and around 5 million bus passengers boarded or alighted. No injuries between cyclists and pedestrians have been recorded.</p><p class="basis">Leith Street, 2021 to 2025</p><div class="actions"><a href="projects/picardy/index.html">Evidence</a></div></article>
+<article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">2.5x</div><p class="claim">Cycling on the Leith Walk lane is 2.5 times its 2022 level.</p><p class="basis">Average daily count at the Omni Centre</p><div class="actions"><a href="projects/picardy/index.html">Evidence</a></div></article>
+<article class="evidence" data-topic="Safer streets"><span class="topic">Safer streets</span><div class="figure">58 v 4</div><p class="claim">On Edinburgh's pavements, drivers hit 58 pedestrians and cyclists hit 4.</p><p class="basis">Police-reported injuries, 2021 to 2025</p><div class="actions"><a href="projects/junction-costs/index.html">Evidence</a><a href="projects/junction-costs/map.html">Map</a></div></article>
+<article class="evidence" data-topic="Safer streets"><span class="topic">Safer streets</span><div class="figure">£389m</div><p class="claim">Road collisions cost Edinburgh £389 million between 2021 and 2025.</p><p class="basis">All police-reported collisions; DfT values in 2027 prices</p><div class="actions"><a href="projects/junction-costs/index.html">Evidence</a><a href="projects/junction-costs/map.html">Map</a></div></article>
+<article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">70,400</div><p class="claim">About 70,400 people live within a five-minute cycle of the proposed Powderhall path.</p><p class="basis">2022 census</p><div class="actions"><a href="projects/powderhall/index.html">Evidence</a><a href="projects/powderhall/map.html">Map</a></div></article>
+<article class="evidence" data-topic="Walking and cycling"><span class="topic">Walking and cycling</span><div class="figure">11,600</div><p class="claim">The Powderhall path could carry an estimated 11,600 trips a day on foot and by bike.</p><p class="basis">A rough model estimate, at the upper end</p><div class="actions"><a href="projects/powderhall/index.html">Evidence</a><a href="projects/powderhall/map.html">Map</a></div></article>
+<article class="evidence" data-topic="Cycle parking"><span class="topic">Cycle parking</span><div class="figure">7,100</div><p class="claim">Around 7,100 people want a spot in a cycle hangar, and only 1,461 spaces are filled.</p><p class="basis">2026, adjusted for duplication across lists</p><div class="actions"><a href="projects/hangars/index.html">Evidence</a><a href="projects/hangars/map.html">Map</a></div></article>
+<article class="evidence" data-topic="Traffic"><span class="topic">Traffic</span><div class="figure">86%</div><p class="claim">Around 86% of car commutes into the city centre could already be made by walking, cycling or public transport.</p><p class="basis">About 12,200 drivers; 2022 census, at 2024 levels</p><div class="actions"><a href="projects/commuting/index.html">Evidence</a><a href="projects/commuting/map.html">Map</a></div></article>
+<article class="evidence" data-topic="Traffic"><span class="topic">Traffic</span><div class="figure">41,000</div><p class="claim">About 41,000 of the 87,000 car commutes into Edinburgh could be made another way.</p><p class="basis">2022 census, at 2024 levels</p><div class="actions"><a href="projects/commuting/index.html">Evidence</a><a href="projects/commuting/map.html">Map</a></div></article></div>
+<p>Reuse any of it with credit to <span class="citation" data-cites="edtiss">@edtiss</span>. <a href="./about.html">About</a>.</p>
 
 
 
@@ -435,27 +468,39 @@ ul.task-list li input[type="checkbox"] {
 
   });
 
-  // Quarto itself follows the reader's system light/dark setting (respect-user-color-scheme
+  // "Full screen": the map frame covers the whole window until Close (or Esc)
 
-  // in _quarto.yml); the maps follow the page's class below. (An older workaround here
+  var big = null, close = null;
 
-  // toggled the page again on load, which flipped dark-mode readers back to light.)
+  function shut() {
 
-  // One-off clean-up for readers whose browser saved that wrong choice: forget it once, so
+    if (!big) return;
 
-  // from their next page on the site follows their system setting again.
+    big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
 
-  try {
+    big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
 
-    if (!localStorage.getItem("edtiss-scheme-reset-2026-11")) {
+  }
 
-      localStorage.removeItem("quarto-color-scheme");
+  document.addEventListener("click", function (e) {
 
-      localStorage.setItem("edtiss-scheme-reset-2026-11", "1");
+    var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
 
-    }
+    big = b.parentElement.querySelector("iframe.edmap-frame");
 
-  } catch (e) {}
+    big.classList.add("edmap-max"); document.documentElement.classList.add("edmap-locked");
+
+    big.contentWindow.postMessage({ edmapMax: true }, "*");
+
+    close = document.createElement("button"); close.className = "edmap-close"; close.textContent = "Close \u00d7"; close.onclick = shut;
+
+    document.body.appendChild(close);
+
+  });
+
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapClose) shut(); });
 
   new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
 
@@ -882,11 +927,11 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0, code MIT.</p>
+<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/edtiss/edinburgh-analysis/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/edtiss/edinburgh-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
 <p>Built in R with <a href="https://quarto.org">Quarto</a>.</p>
 </div>

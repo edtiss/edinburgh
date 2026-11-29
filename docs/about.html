@@ -47,9 +47,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7fa02b6325ca81413b72d15afaafc1d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-428c8dec974c963d40528afa4633c81e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-7fa02b6325ca81413b72d15afaafc1d0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-428c8dec974c963d40528afa4633c81e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,13 +78,59 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
+<script>
+
+// Light between sunrise and sunset in Edinburgh, dark otherwise. @edtiss
+
+window.edSun = (function () {
+
+  function times(date) {                       // standard sunrise equation, good to a few minutes
+
+    var rad = Math.PI / 180, lat = 55.953, lon = -3.188;
+
+    var n = Math.round(date.getTime() / 86400000 + 2440587.5 - 2451545.0 + lon / 360);
+
+    var J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+
+    var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+
+    var L = (M + C + 282.9372) % 360;
+
+    var noon = 2451545.0 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+
+    var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+
+    var h = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+
+    var ms = function (j) { return (j - 2440587.5) * 86400000; };
+
+    return { rise: ms(noon - h), set: ms(noon + h) };
+
+  }
+
+  return {
+
+    times: times,
+
+    isNight: function (d) { d = d || new Date(); var t = times(d); return d.getTime() < t.rise || d.getTime() > t.set; }
+
+  };
+
+})();
+
+try { if (!sessionStorage.getItem('ed-theme-chosen')) localStorage.setItem('quarto-color-scheme', edSun.isNight() ? 'alternate' : 'default'); } catch (e) {}
+
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);
+
+</script>
+
 
 
 <meta property="og:title" content="About – Edinburgh Data Arsenal">
-<meta property="og:description" content="Data to arm campaigns across Edinburgh: roads, walking, cycling, housing, commuting and more, with the R code behind every chart. By @edtiss.">
+<meta property="og:description" content="Edinburgh Data Arsenal">
 <meta property="og:site_name" content="Edinburgh Data Arsenal">
 <meta name="twitter:title" content="About – Edinburgh Data Arsenal">
-<meta name="twitter:description" content="Data to arm campaigns across Edinburgh: roads, walking, cycling, housing, commuting and more, with the R code behind every chart. By @edtiss.">
+<meta name="twitter:description" content="Edinburgh Data Arsenal">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -231,8 +277,7 @@ ul.task-list li input[type="checkbox"] {
       }
     };
     const authorPrefersDark = false;
-    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-    const darkModeDefault = queryPrefersDark.matches;
+    const darkModeDefault = authorPrefersDark;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -245,14 +290,6 @@ ul.task-list li input[type="checkbox"] {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
-    queryPrefersDark.addEventListener("change", e => {
-      if(window.localStorage.getItem("quarto-color-scheme") !== null)
-        return;
-      const alternate = e.matches
-      toggleColorMode(alternate);
-      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
-      toggleGiscusIfUsed(alternate, darkModeDefault);
-    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -351,11 +388,6 @@ ul.task-list li input[type="checkbox"] {
 </i> 
 <span class="menu-text"></span></a>
   </li>  
-  <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/edtiss/edinburgh-analysis"> <i class="bi bi-github" role="img" aria-label="Code on GitHub">
-</i> 
-<span class="menu-text"></span></a>
-  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -376,6 +408,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">About</h1>
+<p class="subtitle lead">Edinburgh Data Arsenal</p>
 </div>
 
 
@@ -392,19 +425,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>I’m Edward Tissiman (<strong><span class="citation" data-cites="edtiss">@edtiss</span></strong>). I live in Edinburgh and dig through its open data: buses, cycling, roads, housing, commuting.</p>
-<p>The Edinburgh Data Arsenal exists to give people the data to support campaigns across Edinburgh. Find where a change would make the city work better. Show the evidence plainly. Let anyone check it, and use it.</p>
-<section id="how-its-made" class="level2">
-<h2 class="anchored" data-anchor-id="how-its-made">How it’s made</h2>
-<p>Every page is written in <a href="https://quarto.org">Quarto</a> with R, from public data, and rebuilt from the full source on <a href="https://github.com/edtiss/edinburgh-analysis">GitHub</a>. The interactive maps use Esri’s light and dark grey background maps, built from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> and other data.</p>
-</section>
-<section id="reuse" class="level2">
-<h2 class="anchored" data-anchor-id="reuse">Reuse</h2>
-<p>Text and charts are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: put them in your campaign, with credit to <span class="citation" data-cites="edtiss">@edtiss</span>. Code is <a href="https://github.com/edtiss/edinburgh-analysis/blob/main/LICENSE">MIT</a>. Each dataset keeps its own licence, given on its page.</p>
-<p>Spotted a mistake or have an idea? <a href="https://github.com/edtiss/edinburgh-analysis/issues">Open an issue</a>.</p>
+<p>I’m Edward Tissiman (<strong><span class="citation" data-cites="edtiss">@edtiss</span></strong>). I live in Edinburgh.</p>
+<p>I’m not interested in blame. I’m interested in reducing the number of people injured and killed in Edinburgh, and in making it a better city to walk and cycle in. This is the evidence: use it.</p>
+<p>Charts and text are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: put them in your campaign, with credit to <span class="citation" data-cites="edtiss">@edtiss</span>. Each dataset keeps its own licence, given on its page.</p>
+<p>Spotted a mistake? Tell me on <a href="https://bsky.app/profile/edtiss.bsky.social">Bluesky</a>.</p>
 
 
-</section>
 
 </main> <!-- /main -->
 <script>
@@ -435,27 +461,39 @@ ul.task-list li input[type="checkbox"] {
 
   });
 
-  // Quarto itself follows the reader's system light/dark setting (respect-user-color-scheme
+  // "Full screen": the map frame covers the whole window until Close (or Esc)
 
-  // in _quarto.yml); the maps follow the page's class below. (An older workaround here
+  var big = null, close = null;
 
-  // toggled the page again on load, which flipped dark-mode readers back to light.)
+  function shut() {
 
-  // One-off clean-up for readers whose browser saved that wrong choice: forget it once, so
+    if (!big) return;
 
-  // from their next page on the site follows their system setting again.
+    big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
 
-  try {
+    big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
 
-    if (!localStorage.getItem("edtiss-scheme-reset-2026-11")) {
+  }
 
-      localStorage.removeItem("quarto-color-scheme");
+  document.addEventListener("click", function (e) {
 
-      localStorage.setItem("edtiss-scheme-reset-2026-11", "1");
+    var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
 
-    }
+    big = b.parentElement.querySelector("iframe.edmap-frame");
 
-  } catch (e) {}
+    big.classList.add("edmap-max"); document.documentElement.classList.add("edmap-locked");
+
+    big.contentWindow.postMessage({ edmapMax: true }, "*");
+
+    close = document.createElement("button"); close.className = "edmap-close"; close.textContent = "Close \u00d7"; close.onclick = shut;
+
+    document.body.appendChild(close);
+
+  });
+
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapClose) shut(); });
 
   new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
 
@@ -882,11 +920,11 @@ ul.task-list li input[type="checkbox"] {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0, code MIT.</p>
+<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0.</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/edtiss/edinburgh-analysis/blob/main/about.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/edtiss/edinburgh-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    </div>
     <div class="nav-footer-right">
 <p>Built in R with <a href="https://quarto.org">Quarto</a>.</p>
 </div>
