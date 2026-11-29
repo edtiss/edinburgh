@@ -6,7 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Energy in Edinburgh: coming soon.">
+<meta name="dcterms.date" content="2026-11-29">
+<meta name="description" content="Test version: a model estimate of where Edinburgh’s electricity comes from.">
 
 <title>Energy – Edinburgh Data Arsenal</title>
 <style>
@@ -128,10 +129,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 
 <meta property="og:title" content="Energy – Edinburgh Data Arsenal">
-<meta property="og:description" content="Energy in Edinburgh: coming soon.">
+<meta property="og:description" content="Test version: a model estimate of where Edinburgh’s electricity comes from.">
 <meta property="og:site_name" content="Edinburgh Data Arsenal">
 <meta name="twitter:title" content="Energy – Edinburgh Data Arsenal">
-<meta name="twitter:description" content="Energy in Edinburgh: coming soon.">
+<meta name="twitter:description" content="Test version: a model estimate of where Edinburgh’s electricity comes from.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -428,8 +429,16 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#how-it-is-estimated" id="toc-how-it-is-estimated" class="nav-link active" data-scroll-target="#how-it-is-estimated">How it is estimated</a></li>
+  <li><a href="#uncertainty" id="toc-uncertainty" class="nav-link" data-scroll-target="#uncertainty">Uncertainty</a></li>
+  <li><a href="#still-to-come" id="toc-still-to-come" class="nav-link" data-scroll-target="#still-to-come">Still to come</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -438,7 +447,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Energy</h1>
-<p class="subtitle lead">How much energy Edinburgh uses, and where it comes from.</p>
+<p class="subtitle lead">Where Edinburgh’s electricity comes from, and what generates it.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Energy</div>
   </div>
@@ -446,7 +455,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 <div>
   <div class="description">
-    Energy in Edinburgh: coming soon.
+    Test version: a model estimate of where Edinburgh’s electricity comes from.
   </div>
 </div>
 
@@ -454,6 +463,12 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <div class="quarto-title-meta">
 
     
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 29, 2026</p>
+    </div>
+  </div>
   
     
   </div>
@@ -463,20 +478,66 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </header>
 
 
-<div class="callout callout-style-simple callout-note">
+<div class="callout callout-style-simple callout-important">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>Coming soon.</p>
+<p>Test version. These are model estimates, not measurements. Torness’s share of Edinburgh’s supply cannot yet be verified.</p>
 </div>
 </div>
 </div>
-<p>The plan is to use live open data from the grid to estimate how much energy Edinburgh is using, where it comes from (England, the rest of Scotland, East Lothian and so on) and which sources generate it: how much of our consumption is renewable, non-renewable or nuclear.</p>
-<p>I’d like to do the same for gas and water, if the data exists.</p>
+<p>Over the 12 months to 18 November 2026, by this estimate, wind supplied 62% of Edinburgh’s electricity, nuclear 14% and gas 10%.</p>
+<div class="findings">
+<div>
+<b>62%</b><span>wind (range 57 to 64% in checks)</span>
+</div>
+<div class="yellow">
+<b>14%</b><span>nuclear (range 10 to 22% in checks)</span>
+</div>
+<div class="red">
+<b>10%</b><span>gas (range 7 to 11% in checks)</span>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="What generates Edinburgh's electricity. Wind 62%; Nuclear 14%; Gas 10%; Biomass &amp; waste 6%; Solar 5%; Other 4%"><figcaption><b class="edc-title">What generates Edinburgh's electricity</b><span class="edc-sub">Estimated share, 12 months to 18 November 2026</span></figcaption><ol class="edc-bars"><li title="Wind: 62%"><span class="edc-lab">Wind</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">62%</span></span></li><li title="Nuclear: 14%"><span class="edc-lab">Nuclear</span><span class="edc-track"><span class="edc-bar" style="--w:0.2199"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">14%</span></span></li><li title="Gas: 10%"><span class="edc-lab">Gas</span><span class="edc-track"><span class="edc-bar" style="--w:0.1617"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">10%</span></span></li><li title="Biomass &amp; waste: 6%"><span class="edc-lab">Biomass &amp; waste</span><span class="edc-track"><span class="edc-bar" style="--w:0.0947"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">6%</span></span></li><li title="Solar: 5%"><span class="edc-lab">Solar</span><span class="edc-track"><span class="edc-bar" style="--w:0.0778"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">5%</span></span></li><li title="Other: 4%"><span class="edc-lab">Other</span><span class="edc-track"><span class="edc-bar" style="--w:0.0646"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">4%</span></span></li></ol><div class="edc-src">Data: NESO, Elexon, SP Energy Networks; model; graph by @edtiss</div></figure>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="Where Edinburgh's electricity comes from. North of Scotland 33%; Sea off north-east Scotland 32%; East Lothian 15%; Edinburgh, Midlothian &amp; West Lothian 6%; Small solar across Scotland 4%; Sea off Fife and East Lothian 4%; England &amp; Wales 4%; South and central Scotland 3%"><figcaption><b class="edc-title">Where Edinburgh's electricity comes from</b><span class="edc-sub">Estimated share by place of generation, 12 months to 18 November 2026</span></figcaption><ul class="edc-key"><li><i style="background:#0073C2"></i>Wind</li><li><i style="background:#EFC000"></i>Nuclear</li><li><i style="background:#CD534C"></i>Gas</li><li><i style="background:#8F7700"></i>Biomass &amp; waste</li><li><i style="background:#7AA6DC"></i>Solar</li><li><i style="background:#868686"></i>Other</li></ul><ol class="edc-bars"><li title="North of Scotland: Wind 20, Nuclear 0, Gas 9, Biomass &amp; waste 1, Solar 0, Other 3"><span class="edc-lab">North of Scotland</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.61839 0 0;background:#0073C2"></i><i style="flex:0.27891 0 0;background:#CD534C"></i><i style="flex:0.02214 0 0;background:#8F7700"></i><i style="flex:0.08057 0 0;background:#868686"></i></span><span class="edc-val">33%</span></span></li><li title="Sea off north-east Scotland: Wind 32, Nuclear 0, Gas 0, Biomass &amp; waste 0, Solar 0, Other 0"><span class="edc-lab">Sea off north-east Scotland</span><span class="edc-track"><span class="edc-bar" style="--w:0.9874"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">32%</span></span></li><li title="East Lothian: Wind 1, Nuclear 13, Gas 0, Biomass &amp; waste 0, Solar 0, Other 0"><span class="edc-lab">East Lothian</span><span class="edc-track"><span class="edc-bar" style="--w:0.4493"><i style="flex:0.08693 0 0;background:#0073C2"></i><i style="flex:0.90075 0 0;background:#EFC000"></i><i style="flex:0.01232 0 0;background:#8F7700"></i></span><span class="edc-val">15%</span></span></li><li title="Edinburgh, Midlothian &amp; West Lothian: Wind 1, Nuclear 0, Gas 0, Biomass &amp; waste 4, Solar 0, Other 0"><span class="edc-lab">Edinburgh, Midlothian &amp; West Lothian</span><span class="edc-track"><span class="edc-bar" style="--w:0.1780"><i style="flex:0.22453 0 0;background:#0073C2"></i><i style="flex:0.77547 0 0;background:#8F7700"></i></span><span class="edc-val">6%</span></span></li><li title="Small solar across Scotland: Wind 0, Nuclear 0, Gas 0, Biomass &amp; waste 0, Solar 4, Other 0"><span class="edc-lab">Small solar across Scotland</span><span class="edc-track"><span class="edc-bar" style="--w:0.1322"><i style="flex:1.00000 0 0;background:#7AA6DC"></i></span><span class="edc-val">4%</span></span></li><li title="Sea off Fife and East Lothian: Wind 4, Nuclear 0, Gas 0, Biomass &amp; waste 0, Solar 0, Other 0"><span class="edc-lab">Sea off Fife and East Lothian</span><span class="edc-track"><span class="edc-bar" style="--w:0.1178"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">4%</span></span></li><li title="England &amp; Wales: Wind 1, Nuclear 0, Gas 1, Biomass &amp; waste 0, Solar 1, Other 1"><span class="edc-lab">England &amp; Wales</span><span class="edc-track"><span class="edc-bar" style="--w:0.1150"><i style="flex:0.16310 0 0;background:#0073C2"></i><i style="flex:0.11497 0 0;background:#EFC000"></i><i style="flex:0.24599 0 0;background:#CD534C"></i><i style="flex:0.08556 0 0;background:#8F7700"></i><i style="flex:0.13636 0 0;background:#7AA6DC"></i><i style="flex:0.25401 0 0;background:#868686"></i></span><span class="edc-val">4%</span></span></li><li title="South and central Scotland: Wind 2, Nuclear 0, Gas 0, Biomass &amp; waste 0, Solar 0, Other 0"><span class="edc-lab">South and central Scotland</span><span class="edc-track"><span class="edc-bar" style="--w:0.0806"><i style="flex:0.94656 0 0;background:#0073C2"></i><i style="flex:0.05344 0 0;background:#8F7700"></i></span><span class="edc-val">3%</span></span></li></ol><div class="edc-src">Data: NESO, Elexon, SP Energy Networks; model; graph by @edtiss</div></figure>
+</div>
+</div>
+<div class="edmap-wrap"><button type="button" class="edmap-full" hidden="">Full screen</button><button type="button" class="edmap-load">Load the map (2 MB)</button><iframe class="edmap-frame" data-src="../../maps/energy.html" data-fill="1" title="Map of where the electricity comes from" allow="fullscreen" hidden="" style="height:75vh;min-height:520px"></iframe></div>
+<section id="how-it-is-estimated" class="level2">
+<h2 class="anchored" data-anchor-id="how-it-is-estimated">How it is estimated</h2>
+<p>The model traces power through Scotland’s high-voltage network, half hour by half hour. It places metered power station output and estimated demand on the network, calculates the flow on each line, and assumes the power leaving a substation has the same mix as the power entering it. This is an accounting share: electrons cannot be labelled, and it says nothing about who buys what.</p>
+</section>
+<section id="uncertainty" class="level2">
+<h2 class="anchored" data-anchor-id="uncertainty">Uncertainty</h2>
+<p>The ranges come from 38 runs that each change one assumption. Switching off one line next to Torness takes nuclear from 13% to 22%, and no measurements cover those lines. On other lines the model follows SP Energy Networks’ measured flows reasonably well, though some of its settings were chosen to fit part of those measurements. Single days are far less certain than the yearly average. The published South Scotland figures, which answer a different question, show much more nuclear.</p>
+</section>
+<section id="still-to-come" class="level2">
+<h2 class="anchored" data-anchor-id="still-to-come">Still to come</h2>
+<p>Live figures, and gas and water if the data exists.</p>
+<div class="sources callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Data
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>National Energy System Operator (Open Data Licence), Elexon BMRS, SP Energy Networks (CC BY 4.0), Sheffield Solar PV_Live, Carbon Intensity API, Department for Energy Security and Net Zero renewables register, Power Station Dictionary, OpenStreetMap contributors (ODbL), ONS and Scottish Government boundaries. Model and charts: <span class="citation" data-cites="edtiss">@edtiss</span>.</p>
+</div>
+</div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script>

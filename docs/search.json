@@ -63,6 +63,13 @@
     "text": "Just Eat bikes\n\n\n\nData\nSource\nDates\n\n\n\n\nTrips\nJust Eat Cycles open trip data\nSeptember 2018 to September 2021\n\n\nRoutes\nCycleStreets, from OpenStreetMap data"
   },
   {
+    "objectID": "sources.html#energy",
+    "href": "sources.html#energy",
+    "title": "Data sources",
+    "section": "Energy",
+    "text": "Energy\n\n\n\nData\nSource\nDates\n\n\n\n\nPower station output and demand\nElexon BMRS and National Energy System Operator\nNovember 2025 to November 2026\n\n\nNetwork lines and transformers\nElectricity Ten Year Statement 2025\n\n\n\nEdinburgh loads and measured line flows\nSP Energy Networks (CC BY 4.0)\n2026\n\n\nSolar output\nSheffield Solar PV_Live\n\n\n\nPublished regional mix, for comparison\nCarbon Intensity API\n\n\n\nStation and line positions\nRenewables register and OpenStreetMap (ODbL)"
+  },
+  {
     "objectID": "sources.html#maps",
     "href": "sources.html#maps",
     "title": "Data sources",
@@ -214,7 +221,28 @@
     "href": "projects/energy/index.html",
     "title": "Energy",
     "section": "",
-    "text": "Coming soon.\n\n\n\nThe plan is to use live open data from the grid to estimate how much energy Edinburgh is using, where it comes from (England, the rest of Scotland, East Lothian and so on) and which sources generate it: how much of our consumption is renewable, non-renewable or nuclear.\nI’d like to do the same for gas and water, if the data exists."
+    "text": "Test version. These are model estimates, not measurements. Torness’s share of Edinburgh’s supply cannot yet be verified.\nOver the 12 months to 18 November 2026, by this estimate, wind supplied 62% of Edinburgh’s electricity, nuclear 14% and gas 10%.\nWhat generates Edinburgh's electricityEstimated share, 12 months to 18 November 2026Wind62%Nuclear14%Gas10%Biomass & waste6%Solar5%Other4%Data: NESO, Elexon, SP Energy Networks; model; graph by @edtiss\nWhere Edinburgh's electricity comes fromEstimated share by place of generation, 12 months to 18 November 2026WindNuclearGasBiomass & wasteSolarOtherNorth of Scotland33%Sea off north-east Scotland32%East Lothian15%Edinburgh, Midlothian & West Lothian6%Small solar across Scotland4%Sea off Fife and East Lothian4%England & Wales4%South and central Scotland3%Data: NESO, Elexon, SP Energy Networks; model; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/energy/index.html#how-it-is-estimated",
+    "href": "projects/energy/index.html#how-it-is-estimated",
+    "title": "Energy",
+    "section": "How it is estimated",
+    "text": "How it is estimated\nThe model traces power through Scotland’s high-voltage network, half hour by half hour. It places metered power station output and estimated demand on the network, calculates the flow on each line, and assumes the power leaving a substation has the same mix as the power entering it. This is an accounting share: electrons cannot be labelled, and it says nothing about who buys what."
+  },
+  {
+    "objectID": "projects/energy/index.html#uncertainty",
+    "href": "projects/energy/index.html#uncertainty",
+    "title": "Energy",
+    "section": "Uncertainty",
+    "text": "Uncertainty\nThe ranges come from 38 runs that each change one assumption. Switching off one line next to Torness takes nuclear from 13% to 22%, and no measurements cover those lines. On other lines the model follows SP Energy Networks’ measured flows reasonably well, though some of its settings were chosen to fit part of those measurements. Single days are far less certain than the yearly average. The published South Scotland figures, which answer a different question, show much more nuclear."
+  },
+  {
+    "objectID": "projects/energy/index.html#still-to-come",
+    "href": "projects/energy/index.html#still-to-come",
+    "title": "Energy",
+    "section": "Still to come",
+    "text": "Still to come\nLive figures, and gas and water if the data exists.\n\n\n\n\n\n\nNoteData\n\n\n\nNational Energy System Operator (Open Data Licence), Elexon BMRS, SP Energy Networks (CC BY 4.0), Sheffield Solar PV_Live, Carbon Intensity API, Department for Energy Security and Net Zero renewables register, Power Station Dictionary, OpenStreetMap contributors (ODbL), ONS and Scottish Government boundaries. Model and charts: @edtiss."
   },
   {
     "objectID": "projects/hangars/map.html",
