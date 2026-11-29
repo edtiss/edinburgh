@@ -44,9 +44,9 @@
   {
     "objectID": "projects/housing/index.html",
     "href": "projects/housing/index.html",
-    "title": "Edinburgh Housing",
+    "title": "Housing",
     "section": "",
-    "text": "Coming soon.\n\n\n\nThe plan is to compare, over time in Edinburgh, median wages, the minimum wage, inflation, rents, house prices, the number of short-term lets, and the number of households renting, owning outright and owning with a mortgage, to give a sense of the housing stock and the housing market.\nNeighbouring areas such as Midlothian, from which many people commute in, also influence house prices here, so I’ll compare a weighted Lothian housing market with Edinburgh’s."
+    "text": "Coming soon.\n\n\n\nThe plan is to compare, over time in Edinburgh, the number of dwellings, median wages, the minimum wage, inflation, rents, house prices, the number of short-term lets, and the number of households renting, owning outright and owning with a mortgage, to give a sense of the housing stock and the housing market.\nNeighbouring areas such as Midlothian, from which many people commute in, also influence house prices here, so I’ll compare a weighted Lothian housing market with Edinburgh’s."
   },
   {
     "objectID": "projects/hangars/index.html",
@@ -114,7 +114,7 @@
   {
     "objectID": "projects/energy/index.html",
     "href": "projects/energy/index.html",
-    "title": "Edinburgh Energy",
+    "title": "Energy",
     "section": "",
     "text": "Coming soon.\n\n\n\nThe plan is to use live open data from the grid to estimate how much energy Edinburgh is using, where it comes from (England, the rest of Scotland, East Lothian and so on) and which sources generate it: how much of our consumption is renewable, non-renewable or nuclear.\nI’d like to do the same for gas and water, if the data exists."
   },

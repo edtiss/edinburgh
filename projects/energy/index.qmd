@@ -1,5 +1,5 @@
 ---
-title: "Edinburgh Energy"
+title: "Energy"
 subtitle: "How much energy Edinburgh uses, and where it comes from."
 categories: [Energy]
 description: "Energy in Edinburgh: coming soon."

@@ -2,7 +2,7 @@ Change any wording you like. Each piece starts with a line beginning @@ . Leave 
 Save, then double-click "Publish my words".
 
 @@ title
-Edinburgh Energy
+Energy
 
 @@ subtitle
 How much energy Edinburgh uses, and where it comes from.

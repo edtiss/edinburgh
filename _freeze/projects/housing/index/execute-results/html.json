@@ -1,9 +1,11 @@
 {
-  "hash": "c74a2deafa1b5964b0ba597dda0c8399",
+  "hash": "ce9c3b991b07fec5a26b53a0c4f1159f",
   "result": {
     "engine": "knitr",
-    "markdown": "---\ntitle: \"Edinburgh Housing\"\nsubtitle: \"Wages, rents, house prices and who owns what, over time.\"\ncategories: [Housing]\ndescription: \"Housing in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to compare, over time in Edinburgh, median wages, the minimum wage, inflation, rents, house prices, the number of short-term lets, and the number of households renting, owning outright and owning with a mortgage, to give a sense of the housing stock and the housing market.\n\nNeighbouring areas such as Midlothian, from which many people commute in, also influence house prices here, so I'll compare a weighted Lothian housing market with Edinburgh's.\n",
-    "supporting": [],
+    "markdown": "---\ntitle: \"Housing\"\nsubtitle: \"Dwellings, wages, rents, house prices and who owns what, over time.\"\ncategories: [Housing]\ndescription: \"Housing in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to compare, over time in Edinburgh, the number of dwellings, median wages, the minimum wage, inflation, rents, house prices, the number of short-term lets, and the number of households renting, owning outright and owning with a mortgage, to give a sense of the housing stock and the housing market.\n\nNeighbouring areas such as Midlothian, from which many people commute in, also influence house prices here, so I'll compare a weighted Lothian housing market with Edinburgh's.\n",
+    "supporting": [
+      "index_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],
