@@ -1,4 +1,5 @@
 ---
+words-version: eef263100013101f76c6d444692f7c6a
 title: "Energy"
 subtitle: "How much energy Edinburgh uses, and where it comes from."
 categories: [Energy]

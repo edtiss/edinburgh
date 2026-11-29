@@ -1,4 +1,5 @@
 ---
+words-version: d22a37d680ba8de95e8a6c2e300edce7
 title: "Parking"
 subtitle: "Parking offences reported by the public, and parking fines, by location."
 categories: [Parking]

@@ -10,14 +10,15 @@ Where the figures come from, including Freedom of Information requests.
 @@ foi
 ## Freedom of Information requests
 
-| Who | What was asked for | Reference | Outcome |
-|---|---|---|---|
-| City of Edinburgh Council | Cycle hangar spaces, waiting lists and requests, 2026 | 63936 | Data released |
-| City of Edinburgh Council | Cycle hangar spaces, waiting lists and requests, 2024 and 2025 | [Disclosure log](https://www.edinburgh.gov.uk/homepage/10467/freedom-of-information-foi-disclosure-log?month=&year=2025&keywords=hangar&action=Search) | Data released |
-| City of Edinburgh Council | Injury data used for the floating bus stops | 64373 | Data released |
-| City of Edinburgh Council | Voi hire bike origin and destination data | 62471 | The council does not have access to it |
-| City of Edinburgh Council | Where parking reports are made and enforcement happens | | The council keeps no record of the location |
-| Lothian Buses | Passenger numbers at the Leith Street bus stops | | Refused |
+| Requested | Who | What was asked for | Reference | Outcome |
+|---|---|---|---|---|
+| 30 August 2026 | City of Edinburgh Council | Collisions between cyclists and pedestrians at the Leith Street floating bus stops | 64373 | [Response, 25 September 2026](https://edinburgh.axlr8.uk/documents/64373/64373%20response.pdf) |
+| 11 August 2026 | City of Edinburgh Council | Cycle hangar data | 63936 | [Response, 7 September 2026](https://edinburgh.axlr8.uk/documents/63936/63936%20response.pdf), [data](https://edinburgh.axlr8.uk/documents/63936/63936%20data.xlsx) |
+| 11 August 2025 | City of Edinburgh Council | Cycle hangars, waiting lists and requests | 56764 | [Response, 8 September 2025](https://edinburgh.axlr8.uk/documents/56764/56764%20Cycle%20Hangar%20Data%20-%20Response.pdf), [data](https://edinburgh.axlr8.uk/documents/56764/56764%20Cycle%20Hangar%20Data-Aug%202025.xlsx) |
+| 13 August 2024 | City of Edinburgh Council | Cycle hangars, waiting lists and requests | 50231 | [Response, 11 September 2024](https://edinburgh.axlr8.uk/documents/50231/50231.pdf), [data](https://edinburgh.axlr8.uk/documents/50231/50231%20Information.zip) |
+| | City of Edinburgh Council | Voi hire bike origin and destination data | 62471 | The council does not have access to it |
+| | City of Edinburgh Council | Where parking reports are made and enforcement happens | | The council keeps no record of the location |
+| | Lothian Buses | Passenger numbers at the Leith Street bus stops | | Refused |
 
 Council responses are listed in its [disclosure log](https://www.edinburgh.gov.uk/homepage/10467/freedom-of-information-foi-disclosure-log) and [disclosure site](https://edinburgh.axlr8.uk/disclose/).
 
@@ -35,9 +36,9 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 
 | Data | Source | Dates |
 |---|---|---|
-| Spaces, waiting lists and requests | City of Edinburgh Council, Freedom of Information | 2016 to 2026 |
+| Spaces, waiting lists and requests | City of Edinburgh Council, Freedom of Information (above); [my earlier analysis](https://rpubs.com/edtiss/hangars) | 2016 to 2026 |
 | Ward boundaries | City of Edinburgh Council (Open Government Licence) | |
-| Postcode locations | Office for National Statistics (Open Government Licence) | |
+| Postcode locations | [Office for National Statistics](https://geoportal.statistics.gov.uk/) (Open Government Licence) | |
 
 ## Powderhall path
 
@@ -45,8 +46,8 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 |---|---|---|
 | Journeys to work | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022, adjusted to 2024 |
 | Area boundaries | Scottish Government (Open Government Licence) | |
-| Roads, paths and the old railway | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | |
-| Cycle survey, Leith Walk | Cycling Scotland 48-hour survey | September 2025 |
+| Roads, paths and the old railway line | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | |
+| Cycle survey, Leith Walk | [Cycling Scotland](https://www.cycling.scot/opendata) 48-hour survey | September 2025 |
 | Walking and cycling counts | Leith Connections 12-month data report, City of Edinburgh Council and AECOM | 2024 |
 
 ## Cost of collisions
@@ -54,16 +55,16 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Data | Source | Dates |
 |---|---|---|
 | Road casualties | Department for Transport, [STATS19](https://www.gov.uk/government/statistics/road-safety-data) (Open Government Licence) | 2021 to 2025 |
-| Value of preventing collisions | Department for Transport, table RAS4001 | 2025 prices |
-| Inflation to 2027 | HM Treasury GDP deflators | October 2026 |
+| Value of preventing collisions | Department for Transport, [road casualty tables](https://www.gov.uk/government/statistical-data-sets/reported-road-accidents-vehicles-and-casualties-tables-for-great-britain), RAS4001 | 2025 prices |
+| Inflation to 2027 | [HM Treasury GDP deflators](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp) | October 2026 |
 
 ## Commuting
 
 | Data | Source | Dates |
 |---|---|---|
 | Journeys to work | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022, adjusted to 2024 |
-| Return to the office | Transport Scotland | 2024 |
-| Roads | OpenStreetMap and OS Open Roads | |
+| Return to the office | [Transport Scotland](https://www.transport.gov.scot/our-approach/statistics/) | 2024 |
+| Roads | [OpenStreetMap](https://www.openstreetmap.org/copyright) and [OS Open Roads](https://osdatahub.os.uk/downloads/open/OpenRoads) | |
 | Boundaries | Scottish Government (Open Government Licence) | |
 
 ## Housing

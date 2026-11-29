@@ -21,3 +21,16 @@ theme <- c("<script>", readLines("assets/sun.js", warn = FALSE),
   "document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);",
   "</script>")
 if (!file.exists("assets/theme-head.html") || !identical(readLines("assets/theme-head.html", warn = FALSE), theme)) writeLines(theme, "assets/theme-head.html")
+
+# A page is only re-run when its own file changes ("freeze"), so stamp each page with a fingerprint
+# of its wording: editing words/<page>.md then always rebuilds that page.
+for (p in names(pages)) {
+  files <- c(pages[[p]], sub("index[.]qmd$", "map.qmd", pages[[p]]))
+  stamp <- paste0("words-version: ", unname(tools::md5sum(file.path("words", paste0(p, ".md")))))
+  for (f in unique(files[file.exists(files)])) {
+    x <- readLines(f, encoding = "UTF-8", warn = FALSE)
+    i <- grep("^words-version:", x)
+    new <- if (length(i)) replace(x, i[1], stamp) else append(x, stamp, after = 1)
+    if (!identical(new, x)) writeLines(new, f, useBytes = TRUE)
+  }
+}

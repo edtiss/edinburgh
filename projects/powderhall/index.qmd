@@ -1,4 +1,5 @@
 ---
+words-version: fde78e688a2dfe1f478c6897ec5e7478
 title: "How many people would use the Powderhall path?"
 subtitle: "An old railway that could become a safer, nicer route for walking and cycling."
 date: 2026-11-28

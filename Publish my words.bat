@@ -8,7 +8,7 @@ echo Fetching the latest version of the site...
 git pull --ff-only || goto failed
 
 echo Rebuilding the pages. This takes a few minutes...
-if exist _freeze\projects rmdir /s /q _freeze\projects
+if exist _freeze rmdir /s /q _freeze
 "%QUARTO%" render || goto failed
 
 echo.
