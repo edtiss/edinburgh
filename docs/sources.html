@@ -392,6 +392,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-minute-neighbourhoods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">20-minute neighbourhoods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-minute-neighbourhoods">    
+        <li>
+    <a class="dropdown-item" href="./projects/neighbourhoods/index.html">
+ <span class="dropdown-text">Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects/neighbourhoods/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="./projects/housing/index.html"> 
 <span class="menu-text">Housing</span></a>
@@ -459,6 +474,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
    
   <ul>
   <li><a href="#freedom-of-information-requests" id="toc-freedom-of-information-requests" class="nav-link active" data-scroll-target="#freedom-of-information-requests">Freedom of Information requests</a></li>
+  <li><a href="#minute-neighbourhoods" id="toc-minute-neighbourhoods" class="nav-link" data-scroll-target="#minute-neighbourhoods">20-minute neighbourhoods</a></li>
   <li><a href="#omni-centre-cycle-lane" id="toc-omni-centre-cycle-lane" class="nav-link" data-scroll-target="#omni-centre-cycle-lane">Omni Centre cycle lane</a></li>
   <li><a href="#cycle-hangars" id="toc-cycle-hangars" class="nav-link" data-scroll-target="#cycle-hangars">Cycle hangars</a></li>
   <li><a href="#powderhall-path" id="toc-powderhall-path" class="nav-link" data-scroll-target="#powderhall-path">Powderhall path</a></li>
@@ -560,6 +576,40 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </tbody>
 </table>
 <p>Council responses are listed in its <a href="https://www.edinburgh.gov.uk/homepage/10467/freedom-of-information-foi-disclosure-log">disclosure log</a> and <a href="https://edinburgh.axlr8.uk/disclose/">disclosure site</a>.</p>
+</section>
+<section id="minute-neighbourhoods" class="level2">
+<h2 class="anchored" data-anchor-id="minute-neighbourhoods">20-minute neighbourhoods</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Source</th>
+<th>Dates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Shops, services and green spaces</td>
+<td><a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL)</td>
+<td>November 2026</td>
+</tr>
+<tr class="even">
+<td>Households, flats and postcodes</td>
+<td><a href="https://www.scotlandscensus.gov.uk/">Scotland’s Census 2022</a>, National Records of Scotland</td>
+<td>2022</td>
+</tr>
+<tr class="odd">
+<td>Postcode locations</td>
+<td><a href="https://geoportal.statistics.gov.uk/">Office for National Statistics</a> (Open Government Licence)</td>
+<td>2025</td>
+</tr>
+<tr class="even">
+<td>Cycle hangars</td>
+<td>City of Edinburgh Council, Freedom of Information (above)</td>
+<td>2026</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="omni-centre-cycle-lane" class="level2">
 <h2 class="anchored" data-anchor-id="omni-centre-cycle-lane">Omni Centre cycle lane</h2>
@@ -1026,45 +1076,85 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <script>
+
 // A "Copy" button on every chart: puts a picture of it on the clipboard, or saves it where the
+
 // browser can't. The drawing library is only fetched when someone presses the button. @edtiss
+
 (function () {
+
   var library;
+
   function load() {
+
     return library || (library = new Promise(function (ok, fail) {
+
       var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+
       s.onload = function () { ok(window.htmlToImage); }; s.onerror = function () { library = null; fail(new Error("library")); };
+
       document.head.appendChild(s);
+
     }));
+
   }
+
   function picture(card) {
+
     return load().then(function (h) {
+
       var bg = getComputedStyle(document.body).backgroundColor;
+
       return h.toBlob(card, { pixelRatio: 2, backgroundColor: bg, width: card.offsetWidth, height: card.offsetHeight,
+
         style: { margin: "0" }, filter: function (n) { return !(n.classList && n.classList.contains("edc-copy")); } });
+
     }).then(function (b) { if (!b) throw new Error("empty"); return b; });
+
   }
+
   document.querySelectorAll("main figure.edc, main .ojs-chart").forEach(function (card) {
+
     var b = document.createElement("button"); b.type = "button"; b.className = "edc-copy"; b.textContent = "Copy";
+
     b.setAttribute("aria-label", "Copy this chart as a picture");
+
     var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 2500); };
+
     b.addEventListener("click", function () {
+
       b.textContent = "Working\u2026";
+
       var made = picture(card);
+
       var save = function () {
+
         made.then(function (blob) {
+
           var a = document.createElement("a"), t = card.querySelector(".edc-title");
+
           a.href = URL.createObjectURL(blob); a.download = ((t ? t.textContent : "chart").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chart") + ".png";
+
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); say("Saved");
+
         }).catch(function () { say("Didn't work"); });
+
       };
+
       if (!(navigator.clipboard && window.ClipboardItem)) return save();
+
       navigator.clipboard.write([new ClipboardItem({ "image/png": made })]).then(function () { say("Copied"); }, save);
+
     });
+
     card.appendChild(b);
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

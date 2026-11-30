@@ -1,0 +1,17 @@
+{
+  "hash": "026d8c9d48563ee8c4aec5e1224c795a",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nwords-version: 042cc61d020c3edb3e2054662b82fd79\ntitle: \"20-minute neighbourhoods: interactive map\"\ndescription: \"Check whether your postcode is in a 20-minute neighbourhood.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nChoose a measure, then enter a postcode to see what is close to it. Each dot is a census output area: the stronger the colour, the more of its households pass. The cycle hangar map shows only areas where at least half of households live in flats.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/neighbourhoods.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"neighbourhoods\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

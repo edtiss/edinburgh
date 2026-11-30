@@ -1,0 +1,25 @@
+"mode","key","service","limit_m","places","households_within","households"
+"walk","food","Food shop",600,620,225628,238837
+"walk","school","Primary school",600,158,198309,238837
+"walk","gp","GP surgery",600,82,137480,238837
+"walk","pharmacy","Pharmacy",600,139,181482,238837
+"walk","park","Park or green space",600,784,236951,238837
+"walk","transit","Bus or tram stop",600,3483,238197,238837
+"walk","post","Post office",600,81,145495,238837
+"walk","library","Library",600,62,103218,238837
+"walk","centre","Sports or community centre",600,272,195281,238837
+"walk","nursery","Nursery",600,154,168706,238837
+"walk","cafe","Café",600,810,197339,238837
+"walk","pub","Pub",600,385,165472,238837
+"cycle","food","Food shop",1850,620,238715,238837
+"cycle","school","Primary school",1850,158,238699,238837
+"cycle","gp","GP surgery",1850,82,234396,238837
+"cycle","pharmacy","Pharmacy",1850,139,238454,238837
+"cycle","park","Park or green space",1850,784,238800,238837
+"cycle","transit","Bus or tram stop",600,3483,238197,238837
+"cycle","post","Post office",1850,81,232494,238837
+"cycle","library","Library",1850,62,235137,238837
+"cycle","centre","Sports or community centre",1850,272,238641,238837
+"cycle","nursery","Nursery",1850,154,236828,238837
+"cycle","cafe","Café",1850,810,238749,238837
+"cycle","pub","Pub",1850,385,236234,238837

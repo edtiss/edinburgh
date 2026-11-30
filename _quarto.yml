@@ -55,6 +55,12 @@ website:
             href: projects/energy/index.qmd
           - text: "Interactive map"
             href: projects/energy/map.qmd
+      - text: "20-minute neighbourhoods"
+        menu:
+          - text: "Analysis"
+            href: projects/neighbourhoods/index.qmd
+          - text: "Interactive map"
+            href: projects/neighbourhoods/map.qmd
       - text: "Housing"
         href: projects/housing/index.qmd
       - text: "Parking"

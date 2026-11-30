@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20-minute neighbourhoods</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="../assets/edmap/edmap.css">
+<style>
+body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#101316}body.embed{padding:0;background:transparent}
+.edmap{--level:#0073C2;--on-level:#fff}
+.edmap .search{display:flex;gap:6px}
+.edmap .search input,.edmap .search button,.edmap .clear{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 11px;background:var(--panel);color:var(--fg)}
+.edmap .search input{width:13ch;text-transform:uppercase}
+.edmap .search button,.edmap .clear{cursor:pointer}
+.edmap .search button{background:var(--level);border-color:var(--level);color:var(--on-level)}
+.edmap .seg [data-level]{box-shadow:inset 0 -3px 0 var(--c)}
+.edmap .seg [data-level][aria-pressed="true"]{background:var(--c);color:var(--on)}
+.edmap .seg button:disabled{opacity:.45;cursor:default}
+.edmap [hidden]{display:none}
+.edmap .side .detail{border:0;padding:0}
+.edmap .detail .big{font-size:20px}
+.edmap .detail .yes{color:var(--level)}.edmap .detail .no{color:var(--muted)}
+.edmap .detail td{padding:3px 0}.edmap .detail td:first-child{width:18px}.edmap .detail td:nth-child(3){text-align:right;white-space:nowrap}
+.edmap .detail td:last-child{width:20px;text-align:right;font-weight:600}
+.edmap .detail .sw{display:block;width:10px;height:10px;border-radius:50%}
+.edmap .detail tr.on{background:var(--line)}
+.edmap .detail small{color:var(--muted);margin-left:5px}
+.edmap .detail tr.out td:not(:last-child){opacity:.55}
+.edmap .detail tr[data-k]{cursor:pointer}.edmap .detail tr[data-k]:hover{background:var(--line)}
+.edmap .detail p{margin:6px 0 0}
+.edmap .clear{margin-top:10px;width:100%}
+.edmap.fill .side{max-height:calc(100vh - 150px);overflow-y:auto}
+</style>
+</head><body><div id="map"></div>
+<script src="../assets/sun.js"></script>
+<script src="../assets/leaflet/leaflet.js"></script>
+<script src="../assets/edmap/edmap.js"></script>
+<script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) document.body.classList.add("embed");
+  var root = document.getElementById("map"); root.className = "edmap" + (/[?&]fill=1/.test(location.search) ? " fill" : "");
+  // each test has its own JCO colour; a and b are the places in an area's row of the households that pass, walking and cycling
+  var LEVELS = {
+    basic:   { name: "Basic needs", light: "#0073C2", dark: "#3d9be0", on: "#fff", a: 4, b: 5, set: 0 },
+    wider:   { name: "Wider list", light: "#EFC000", dark: "#EFC000", on: "#1b2127", a: 6, b: 7, set: 1 },
+    hangars: { name: "Cycle hangars", light: "#CD534C", dark: "#CD534C", on: "#fff", a: 11, b: 11 },
+    pubs:    { name: "Pubs", light: "#8F7700", dark: "#b89a10", on: "#fff", a: 8, b: 9, set: 2 }
+  };
+  // one JCO colour for each thing, in the order of the lists
+  var COLOURS = ["#0073C2", "#EFC000", "#CD534C", "#7AA6DC", "#8F7700", "#868686", "#A73030", "#4A6990", "#E5890A", "#1F9E89", "#9467BD", "#8F7700"];
+  var buttons = Object.keys(LEVELS).map(function (k) {
+    var l = LEVELS[k];
+    return '<button type="button" data-level="' + k + '" aria-pressed="' + (k === "basic") + '"' + ">" + l.name + "</button>";
+  }).join("");
+  root.innerHTML = '<div class="controls">' +
+    '<form class="search"><input id="pc" aria-label="Postcode" placeholder="EH1 1AA" autocomplete="postal-code" maxlength="10"><button>Check postcode</button></form>' +
+    '<div class="group"><span class="lab">Measure</span><span class="seg">' + buttons + '</span></div>' +
+    '<div class="group"><span class="lab">Travelling by</span><span class="seg">' +
+    '<button type="button" data-mode="walk" aria-pressed="true">Walking</button><button type="button" data-mode="cycle" aria-pressed="false">Walking or cycling</button></span></div></div>' +
+    '<div class="main"><div class="stage"><div class="lmap"></div><div class="legend"></div></div>' +
+    '<aside class="side"><div class="detail" aria-live="polite">Loading…</div></aside></div>' +
+    '<p class="credit">Straight-line distances. Data: OpenStreetMap contributors, Scotland’s Census 2022, City of Edinburgh Council; map by @edtiss</p>';
+  var $ = function (s) { return root.querySelector(s); };
+  var map = L.map($(".lmap"), { preferCanvas: true, zoomSnap: 0.25, minZoom: 9, maxZoom: 18, zoomControl: false }).setView([55.94, -3.22], 11.5);
+  L.control.zoom({ position: "topright" }).addTo(map); map.attributionControl.setPrefix(false);
+  var base = EdMap.plainBase(map, $(".lmap"));
+  var dark = (EdMap.urlTheme() || (EdMap.systemDark() ? "dark" : "light")) === "dark";
+  var CLOSEST = 15, frame = null;
+  var level = "basic", mode = "walk", data = null, dots = [], sel = null, found = {}, turn = {};
+  var areas = L.layerGroup().addTo(map), extra = L.layerGroup().addTo(map), spot = L.layerGroup().addTo(map);   // area dots; places and lines; the one picked in the list
+
+  var tone = function () { return LEVELS[level][dark ? "dark" : "light"]; };
+  function colour(x) {                       // grey (none) to the test's colour (all)
+    var from = dark ? "#4d5258" : "#d2d2d2", to = tone(), t = Math.max(0, Math.min(1, x));
+    var h = function (c, k) { return parseInt(c.substr(1 + 2 * k, 2), 16); };
+    return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(h(from, k) * (1 - t) + h(to, k) * t); }).join(",") + ")";
+  }
+  var num = function (v) { return Math.round(v).toLocaleString("en-GB"); };
+  var far = function (m) { return m < 1000 ? num(Math.round(m / 10) * 10) + " m" : (m / 1000).toFixed(1) + " km"; };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  // area row: code, lat, lon, households, basic walk/cycle, wider walk/cycle, pubs walk/cycle, households in flats, flats near a hangar, postcode
+  var value = function (a) { var l = LEVELS[level]; return a[mode === "walk" ? l.a : l.b]; };
+  var out_of = function (a) { return level === "hangars" ? a[10] : a[3]; };
+  var mostly_flats = function (a) { return a[10] >= a[3] / 2; };   // the hangar map shows only these areas
+  var by = function () { return mode === "walk" ? "walking" : "walking or cycling"; };
+  var what = function () {
+    return { basic: "households with their basic needs within reach, " + by(), wider: "households with the whole wider list within reach, " + by(),
+             hangars: "households in flats with a cycle hangar within a 5-minute walk", pubs: "households with a pub within reach, " + by() }[level];
+  };
+
+  var times = function (n) { return n > 1 ? " ×" + n : ""; };
+  var metres = function (a, b, c, d) { return Math.hypot((c - a) * 111320, (d - b) * 111320 * Math.cos(a * Math.PI / 180)); };
+  function dot(at, fill, radius, tip, layer) {
+    return L.circleMarker(at, { radius: radius, color: dark ? "#000" : "#fff", weight: 1.5, fillColor: fill, fillOpacity: 1 })
+      .bindTooltip(esc(tip), { className: "edmap-tip", direction: "top" }).addTo(layer || extra);
+  }
+  // every place of one kind within reach of a postcode, closest first: {at: [lat, lon], m: metres, name}
+  function reach(p, k) {
+    var hangar = k === "h", lim = hangar ? data.limits.hangar : data.limits[mode][k];
+    var list = hangar ? data.hangars : data.places[k], dist = hangar ? p[4] : p[7 + k], first = hangar ? p[5] : p[19 + k];
+    var near = [];
+    list.forEach(function (q, j) {
+      var at = [q[0], q[1]], m = metres(p[0], p[1], q[0], q[1]);
+      if (q[3]) {                    // green space: measured to the closest point on its edge
+        m = Infinity;
+        for (var i = 0; i < q[3].length; i += 2) {
+          var d = metres(p[0], p[1], q[3][i], q[3][i + 1]); if (d < m) { m = d; at = [q[3][i], q[3][i + 1]]; }
+        }
+      }
+      if (j === first) m = dist;     // the exact distance, worked out with the data
+      if (m <= lim) near.push({ at: at, m: m, name: q[2] });
+    });
+    return near.sort(function (a, b) { return a.m - b.m; });
+  }
+  function paint() {
+    var r = Math.max(2.2, Math.min(11, Math.pow(2, map.getZoom() - 11.5) * 3.2));
+    dots.forEach(function (d, i) {
+      var a = data.areas[i], n = out_of(a);
+      d.setStyle({ fillColor: colour(n ? value(a) / n : 0), fillOpacity: n ? 0.92 : 0, opacity: n ? 1 : 0, color: dark ? "#000" : "#fff", weight: 0.5 });
+      d.setRadius(r * Math.sqrt(Math.min(3, Math.max(0.35, a[3] / 52))));
+    });
+  }
+  function legend() {
+    $(".legend").hidden = !!(sel && sel.pc);
+    $(".legend").innerHTML = "Share of " + (level === "hangars" ? "flats" : "households") + "<div class='bar' style='background:linear-gradient(90deg," +
+        colour(0) + "," + colour(1) + ")'></div><div class='ends'><span>None</span><span>All</span></div>";
+  }
+  var keysFor = function () { return level === "hangars" ? ["h"] : data.levels[LEVELS[level].set]; };
+  var colourFor = function (k) { return k === "h" || level === "pubs" ? tone() : COLOURS[k]; };
+  var labelFor = function (k) { return k === "h" ? "Cycle hangar" : data.services[k]; };
+  // everything drawn on top of the output areas; returns what the map should zoom to
+  function draw() {
+    extra.clearLayers(); spot.clearLayers(); found = {}; turn = {};
+    var picked = sel && sel.pc;
+    dots.forEach(function (d, i) {           // with a postcode chosen, only its own output area stays
+      var keep = picked ? i === data.postcodes[sel.pc][2] : (level !== "hangars" || mostly_flats(data.areas[i]));
+      if (keep && !areas.hasLayer(d)) areas.addLayer(d); else if (!keep) areas.removeLayer(d);
+    });
+    paint(); legend();
+    if (!picked) {
+      if (level === "hangars") data.hangars.forEach(function (h) { dot([h[0], h[1]], tone(), 4, "Cycle hangar: " + h[2]); });
+      return null;
+    }
+    var p = data.postcodes[sel.pc], here = [p[0], p[1]], bounds = L.latLngBounds([here, here]), lines = [];
+    keysFor().forEach(function (k) {
+      var near = found[k] = reach(p, k);
+      near.forEach(function (q, j) {
+        var tip = labelFor(k) + (q.name ? ": " + q.name : "") + " (" + far(q.m) + ")";
+        if (j < 3) {                         // lines to the three closest of each
+          lines.push(L.polyline([here, q.at], { color: colourFor(k), weight: 2.5, opacity: 0.85, interactive: false }));
+        }
+        bounds.extend(q.at);                   // the map zooms to show every place in reach
+        lines.push([q.at, colourFor(k), j < 3 ? 6 : 3.5, tip]);
+      });
+    });
+    lines.forEach(function (l) { if (!Array.isArray(l)) l.addTo(extra); });
+    lines.forEach(function (l) { if (Array.isArray(l)) dot(l[0], l[1], l[2], l[3]); });
+    L.circleMarker(here, { radius: 9, weight: 4, color: dark ? "#fff" : "#1b2127", fillColor: dark ? "#1b2127" : "#fff", fillOpacity: 1 })
+      .bindTooltip("Your postcode. Click to clear.", { className: "edmap-tip", direction: "top" }).on("click", clear).addTo(extra);
+    return bounds;
+  }
+  // a click on a row of the list steps through the places of that kind, closest first
+  function step(row) {
+    var k = row.dataset.k === "h" ? "h" : Number(row.dataset.k), near = found[k];
+    if (!near || !near.length) return;
+    var i = turn[k] = turn[k] === undefined ? 0 : (turn[k] + 1) % near.length, q = near[i], p = data.postcodes[sel.pc], here = [p[0], p[1]];
+    spot.clearLayers();
+    L.polyline([here, q.at], { color: dark ? "#fff" : "#1b2127", weight: 8, opacity: 0.9, interactive: false }).addTo(spot);
+    L.polyline([here, q.at], { color: colourFor(k), weight: 4, opacity: 1, interactive: false }).addTo(spot);
+    var m = dot(q.at, colourFor(k), 9, (q.name || labelFor(k)) + " (" + far(q.m) + ")", spot);
+    if (!map.getBounds().pad(-0.08).contains(q.at)) map.fitBounds(L.latLngBounds(frame.getSouthWest(), frame.getNorthEast()).extend(q.at), { padding: [60, 60], maxZoom: Math.min(CLOSEST, map.getZoom()), animate: false });
+    m.openTooltip();
+    $(".detail").querySelectorAll("tr[data-k]").forEach(function (r) {
+      var on = r === row; r.classList.toggle("on", on);
+      r.querySelector(".dist").textContent = far(on ? q.m : Number(r.dataset.m));
+      r.querySelector("small").textContent = on && near.length > 1 ? (i + 1) + " of " + near.length : "";
+    });
+  }
+
+  function summary() {
+    var all = 0, yes = 0; data.areas.forEach(function (a) { all += out_of(a); yes += value(a); });
+    return "<div class='big yes'>" + Math.round(100 * yes / all) + "%</div><div class='sub'>" + num(yes) + " of " + num(all) + " " + what() +
+      "</div><p>Enter your postcode to see what is close to you, or pick a dot on the map.</p>";
+  }
+  function postcodeText(code) {
+    var p = data.postcodes[code], nice = code.slice(0, -3) + " " + code.slice(-3), missing = 0, head, rows = "";
+    var row = function (k, m, ok) {
+      var n = found[k] ? found[k].length : 0;
+      return "<tr data-k='" + k + "' data-m='" + m + "' class='" + (ok ? "" : "out") + "'><td><i class='sw' style='background:" + colourFor(k) +
+        "'></i></td><td>" + labelFor(k) + "<b>" + times(n) + "</b><small></small></td><td class='dist'>" + far(m) + "</td><td class='" +
+        (ok ? "yes'>✓" : "no'>✗") + "</td></tr>";
+    };
+    if (level === "hangars") {
+      var near = p[4] <= data.limits.hangar;
+      rows = row("h", p[4], near);
+      head = near ? "<div class='big yes'>Yes</div><p>There is a cycle hangar within a 5-minute walk.</p>"
+                  : "<div class='big no'>No</div><p>There is no cycle hangar within a 5-minute walk.</p>";
+    } else {
+      keysFor().forEach(function (k) {
+        var ok = p[7 + k] <= data.limits[mode][k]; if (!ok) missing++;
+        rows += row(k, p[7 + k], ok);
+      });
+      var yes = level === "pubs" ? "A pub is within reach, " + by() + "." : "Everything on this list is within reach, " + by() + ".";
+      var no = level === "pubs" ? "No pub is within reach, " + by() + "." : missing + (missing > 1 ? " things are" : " thing is") + " too far away, " + by() + ".";
+      head = missing ? "<div class='big no'>No</div><p>" + no + "</p>" : "<div class='big yes'>Yes</div><p>" + yes + "</p>";
+    }
+    return "<div class='name'>" + nice + "</div><div class='sub'>" + esc(data.wards[p[6]]) + " ward</div>" + head + "<table>" + rows + "</table>" +
+      "<button type='button' class='clear'>✕ Clear postcode</button>";
+  }
+  function show() { $(".detail").innerHTML = sel ? postcodeText(sel.pc) : summary(); }
+  function refresh(zoom) {
+    if (!data) return;
+    var b = draw(); show();
+    if (zoom && b) map.fitBounds(frame = b, { padding: [60, 60], maxZoom: CLOSEST, animate: false });
+  }
+  function clear() { sel = null; $("#pc").value = ""; refresh(); map.setView([55.94, -3.22], 11.5); }
+
+  function style() {
+    root.style.setProperty("--level", tone()); root.style.setProperty("--on-level", LEVELS[level].on);
+    root.querySelectorAll("[data-level]").forEach(function (b) {
+      var l = LEVELS[b.dataset.level];
+      b.style.setProperty("--c", l[dark ? "dark" : "light"]); b.style.setProperty("--on", l.on);
+      b.setAttribute("aria-pressed", String(b.dataset.level === level));
+    });
+    // cycle hangars are always a walk
+    root.querySelectorAll("[data-mode]").forEach(function (b) {
+      b.disabled = level === "hangars"; b.setAttribute("aria-pressed", String(b.dataset.mode === (level === "hangars" ? "walk" : mode)));
+    });
+  }
+  function setLevel(k) { level = k; style(); refresh(true); }
+  function setTheme(t) {
+    dark = t === "dark"; root.classList.toggle("ui-dark", dark); root.classList.toggle("bm-dark", dark);
+    document.body.classList.toggle("ui-dark", dark); base.show(t); style(); refresh();
+  }
+  setTheme(dark ? "dark" : "light");
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapTheme && !EdMap.urlTheme()) setTheme(e.data.edmapTheme); });
+  if (window.parent !== window) {
+    window.parent.postMessage({ edmapReady: true }, "*");
+    new ResizeObserver(function () { window.parent.postMessage({ edmapHeight: document.documentElement.scrollHeight }, "*"); }).observe(document.body);
+  }
+  new ResizeObserver(function () { map.invalidateSize(); }).observe($(".stage"));
+  root.querySelectorAll("[data-level]").forEach(function (b) { b.onclick = function () { setLevel(b.dataset.level); }; });
+  root.querySelectorAll("[data-mode]").forEach(function (b) { b.onclick = function () { mode = b.dataset.mode; style(); refresh(true); }; });
+  $(".detail").addEventListener("click", function (e) {
+    if (e.target.closest(".clear")) return clear();
+    var r = e.target.closest("tr[data-k]");
+    if (r) step(r);
+  });
+  $(".search").addEventListener("submit", function (e) {
+    e.preventDefault(); if (!data) return;
+    var code = $("#pc").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!Object.prototype.hasOwnProperty.call(data.postcodes, code)) {
+      sel = null; refresh();
+      $(".detail").innerHTML = "<div class='name'>Postcode not found</div><p>Enter a full postcode, such as EH6 5AA. Only City of Edinburgh postcodes with households at the 2022 Census are included, so newer homes may be missing.</p>";
+    } else { sel = { pc: code }; refresh(true); }
+    if (window.innerWidth <= 820) $(".side").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  fetch("neighbourhoods.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    data = d;
+    Object.keys(d.levels).forEach(function (k) { d.levels[k] = [].concat(d.levels[k]); });   // a list of one arrives as a number
+    dots = d.areas.map(function (a, i) {
+      return L.circleMarker([a[1], a[2]]).on("click", function () {   // the same as typing a postcode in that area
+        if (sel && sel.pc) return;
+        var c = a[12]; $("#pc").value = c.slice(0, -3) + " " + c.slice(-3); sel = { pc: c }; refresh(true);
+      });
+    });
+    map.on("zoomend", paint); refresh();
+  }).catch(function () { $(".detail").textContent = "The map data could not be loaded."; });
+})();
+</script>
+</body></html>

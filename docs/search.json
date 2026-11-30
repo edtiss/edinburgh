@@ -14,6 +14,13 @@
     "text": "Requested\nWho\nWhat was asked for\nReference\nOutcome\n\n\n\n\n30 August 2026\nCity of Edinburgh Council\nCollisions between cyclists and pedestrians at the Leith Street floating bus stops\n64373\nResponse, 25 September 2026\n\n\n11 August 2026\nCity of Edinburgh Council\nCycle hangar data\n63936\nResponse, 7 September 2026, data\n\n\n11 August 2025\nCity of Edinburgh Council\nCycle hangars, waiting lists and requests\n56764\nResponse, 8 September 2025, data\n\n\n13 August 2024\nCity of Edinburgh Council\nCycle hangars, waiting lists and requests\n50231\nResponse, 11 September 2024, data\n\n\n\nCity of Edinburgh Council\nVoi hire bike origin and destination data\n62471\nThe council does not have access to it\n\n\n\nCity of Edinburgh Council\nWhere parking reports are made and enforcement happens\n\nThe council keeps no record of the location\n\n\n\nLothian Buses\nPassenger numbers at the Leith Street bus stops\n\nRefused\n\n\n\nCouncil responses are listed in its disclosure log and disclosure site."
   },
   {
+    "objectID": "sources.html#minute-neighbourhoods",
+    "href": "sources.html#minute-neighbourhoods",
+    "title": "Data sources",
+    "section": "20-minute neighbourhoods",
+    "text": "20-minute neighbourhoods\n\n\n\nData\nSource\nDates\n\n\n\n\nShops, services and green spaces\nOpenStreetMap contributors (ODbL)\nNovember 2026\n\n\nHouseholds, flats and postcodes\nScotland’s Census 2022, National Records of Scotland\n2022\n\n\nPostcode locations\nOffice for National Statistics (Open Government Licence)\n2025\n\n\nCycle hangars\nCity of Edinburgh Council, Freedom of Information (above)\n2026"
+  },
+  {
     "objectID": "sources.html#omni-centre-cycle-lane",
     "href": "sources.html#omni-centre-cycle-lane",
     "title": "Data sources",
@@ -110,6 +117,27 @@
     "title": "How many people would use the Powderhall path?",
     "section": "Uncertainty",
     "text": "Uncertainty\nTreat these as rough figures. The busiest stretch comes out at about 7,000 trips a day, around 2 times the 3,380 people counted over 12 hours on the bridge at the Shore. The walking and running figure is the least certain, but I would expect this to become one of the best places for runners in the city, given the demographics. Hills, waits at junctions, the quality of the entrances and short local bike trips are not included.\n\n\n\n\n\n\nNoteData\n\n\n\n\nJourney to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)\nRoads, paths and the old railway line: © OpenStreetMap contributors (ODbL)\nCounts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)\nStatus of the project: Edinburgh Inquirer, 19 November 2026; The Edinburgh Reporter, July 2026; Powderhall.Link\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
+  },
+  {
+    "objectID": "projects/neighbourhoods/index.html",
+    "href": "projects/neighbourhoods/index.html",
+    "title": "20-minute neighbourhoods",
+    "section": "",
+    "text": "I estimate that 113,500 households in Edinburgh (48%) can meet their basic needs on foot in a 20-minute neighbourhood. Including cycling, it is 233,900 (98%).\nBasic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs."
+  },
+  {
+    "objectID": "projects/neighbourhoods/index.html#how-it-is-worked-out",
+    "href": "projects/neighbourhoods/index.html#how-it-is-worked-out",
+    "title": "20-minute neighbourhoods",
+    "section": "How it is worked out",
+    "text": "How it is worked out\n\nA household passes a test only if everything in that test is close enough. Basic needs is the main measure.\nA 10-minute walk is about 800 m along streets, and a 10-minute ride about 2.4 km. Streets are rarely straight, so I count places within 600 m on foot, or 1.85 km by bike, in a straight line from the centre of each postcode. Bus and tram stops and cycle hangars are always measured as walks: 600 m, and 300 m for a 5-minute walk to a hangar.\nParks and green spaces are those of at least 0.2 hectares, measured to their edge. Places just outside the council boundary count.\nHouseholds are those at the 2022 Census. The census does not say which postcodes are flats, so I apply each output area’s share of flats to its postcodes."
+  },
+  {
+    "objectID": "projects/neighbourhoods/index.html#limitations",
+    "href": "projects/neighbourhoods/index.html#limitations",
+    "title": "20-minute neighbourhoods",
+    "section": "Limitations",
+    "text": "Limitations\n\nThe allowance for indirect streets is a rule of thumb, the same everywhere. Some journeys are much longer than that, for instance round a railway or over water, and some are more direct.\nNearness says nothing about quality, opening hours, school catchments or whether a GP is taking patients.\nPlaces come from OpenStreetMap, which may have gaps or be out of date.\n\n\n\n\n\n\n\nNoteData\n\n\n\nPlaces: OpenStreetMap contributors (ODbL). Households, flats and postcodes: Scotland’s Census 2022, National Records of Scotland. Cycle hangars: City of Edinburgh Council, Freedom of Information, 2026. Table by output area: download."
   },
   {
     "objectID": "projects/justeat/index.html",
@@ -348,6 +376,13 @@
     "title": "Hire bikes: interactive map",
     "section": "",
     "text": "One day, animated: Saturday 20 June 2020. “All routes” shows every trip with a street route.\n\n\n\nFull screen"
+  },
+  {
+    "objectID": "projects/neighbourhoods/map.html",
+    "href": "projects/neighbourhoods/map.html",
+    "title": "20-minute neighbourhoods: interactive map",
+    "section": "",
+    "text": "Choose a measure, then enter a postcode to see what is close to it. Each dot is a census output area: the stronger the colour, the more of its households pass. The cycle hangar map shows only areas where at least half of households live in flats.\n\n\n\nFull screen"
   },
   {
     "objectID": "projects/picardy/index.html",

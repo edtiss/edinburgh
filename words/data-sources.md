@@ -23,6 +23,15 @@ Where the figures come from, including Freedom of Information requests.
 Council responses are listed in its [disclosure log](https://www.edinburgh.gov.uk/homepage/10467/freedom-of-information-foi-disclosure-log) and [disclosure site](https://edinburgh.axlr8.uk/disclose/).
 
 @@ pages
+## 20-minute neighbourhoods
+
+| Data | Source | Dates |
+|---|---|---|
+| Shops, services and green spaces | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | November 2026 |
+| Households, flats and postcodes | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022 |
+| Postcode locations | [Office for National Statistics](https://geoportal.statistics.gov.uk/) (Open Government Licence) | 2025 |
+| Cycle hangars | City of Edinburgh Council, Freedom of Information (above) | 2026 |
+
 ## Omni Centre cycle lane
 
 | Data | Source | Dates |

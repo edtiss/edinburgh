@@ -443,6 +443,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
     </ul>
   </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-minute-neighbourhoods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">20-minute neighbourhoods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-minute-neighbourhoods">    
+        <li>
+    <a class="dropdown-item" href="../../projects/neighbourhoods/index.html">
+ <span class="dropdown-text">Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/neighbourhoods/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../../projects/housing/index.html"> 
 <span class="menu-text">Housing</span></a>
@@ -877,45 +892,85 @@ Data: Cycling Scotland; graph by <span class="citation" data-cites="edtiss">@edt
 </script>
 
 <script>
+
 // A "Copy" button on every chart: puts a picture of it on the clipboard, or saves it where the
+
 // browser can't. The drawing library is only fetched when someone presses the button. @edtiss
+
 (function () {
+
   var library;
+
   function load() {
+
     return library || (library = new Promise(function (ok, fail) {
+
       var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+
       s.onload = function () { ok(window.htmlToImage); }; s.onerror = function () { library = null; fail(new Error("library")); };
+
       document.head.appendChild(s);
+
     }));
+
   }
+
   function picture(card) {
+
     return load().then(function (h) {
+
       var bg = getComputedStyle(document.body).backgroundColor;
+
       return h.toBlob(card, { pixelRatio: 2, backgroundColor: bg, width: card.offsetWidth, height: card.offsetHeight,
+
         style: { margin: "0" }, filter: function (n) { return !(n.classList && n.classList.contains("edc-copy")); } });
+
     }).then(function (b) { if (!b) throw new Error("empty"); return b; });
+
   }
+
   document.querySelectorAll("main figure.edc, main .ojs-chart").forEach(function (card) {
+
     var b = document.createElement("button"); b.type = "button"; b.className = "edc-copy"; b.textContent = "Copy";
+
     b.setAttribute("aria-label", "Copy this chart as a picture");
+
     var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 2500); };
+
     b.addEventListener("click", function () {
+
       b.textContent = "Working\u2026";
+
       var made = picture(card);
+
       var save = function () {
+
         made.then(function (blob) {
+
           var a = document.createElement("a"), t = card.querySelector(".edc-title");
+
           a.href = URL.createObjectURL(blob); a.download = ((t ? t.textContent : "chart").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chart") + ".png";
+
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); say("Saved");
+
         }).catch(function () { say("Didn't work"); });
+
       };
+
       if (!(navigator.clipboard && window.ClipboardItem)) return save();
+
       navigator.clipboard.write([new ClipboardItem({ "image/png": made })]).then(function () { say("Copied"); }, save);
+
     });
+
     card.appendChild(b);
+
   });
+
 })();
+
 </script>
+
 <script type="ojs-module-contents">
 eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIGEgbGl0dGxlIHNwYXJrbGU6IGRvdHMgZmxhcmUgb25lIGFmdGVyIGFub3RoZXIgaW4gZGF0ZSBvcmRlciwgMjAyMiB0byB0b2RheSwgdGhlbiBzdGFydCBhZ2FpblxudHdpbmtsZSA9IChjaGFydCkgPT4ge1xuICBpZiAod2luZG93Lm1hdGNoTWVkaWEoXCIocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKVwiKS5tYXRjaGVzKSByZXR1cm47XG4gIGNvbnN0IGRvdHMgPSBBcnJheS5mcm9tKGNoYXJ0LnF1ZXJ5U2VsZWN0b3IoJ2dbYXJpYS1sYWJlbD1cImRvdFwiXScpPy5xdWVyeVNlbGVjdG9yQWxsKFwiY2lyY2xlXCIpID8/IFtdKTtcbiAgaWYgKCFkb3RzLmxlbmd0aCkgcmV0dXJuO1xuICBsZXQgbmV4dCA9IDA7XG4gIGNvbnN0IHRpbWVyID0gc2V0SW50ZXJ2YWwoKCkgPT4ge1xuICAgIGlmIChjaGFydC5kYXRhc2V0LnNob3duICYmICFjaGFydC5pc0Nvbm5lY3RlZCkgcmV0dXJuIGNsZWFySW50ZXJ2YWwodGltZXIpO1xuICAgIGlmIChjaGFydC5pc0Nvbm5lY3RlZCkgY2hhcnQuZGF0YXNldC5zaG93biA9IDE7XG4gICAgaWYgKGRvY3VtZW50LmhpZGRlbikgcmV0dXJuO1xuICAgIGZvciAobGV0IGkgPSAwOyBpIDwgNDsgaSsrLCBuZXh0ID0gKG5leHQgKyAxKSAlIGRvdHMubGVuZ3RoKSB7XG4gICAgICBjb25zdCBjID0gZG90c1tuZXh0XSwgciA9ICtjLmdldEF0dHJpYnV0ZShcInJcIik7XG4gICAgICBjLmFuaW1hdGUoW3tmaWxsT3BhY2l0eTogMC4zNSwgcjogciArIFwicHhcIn0sIHtmaWxsT3BhY2l0eTogMSwgcjogKHIgKiAxLjgpICsgXCJweFwiLCBvZmZzZXQ6IDAuM30sIHtmaWxsT3BhY2l0eTogMC4zNSwgcjogciArIFwicHhcIn1dLFxuICAgICAgICAgICAgICAgIHtkdXJhdGlvbjogOTAwLCBkZWxheTogaSAqIDExLCBlYXNpbmc6IFwiZWFzZS1vdXRcIn0pO1xuICAgIH1cbiAgfSwgNDUpO1xufVxuXG5waWNhcmR5Q2hhcnQgPSB7XG4gIGNvbnN0IHBhcnNlID0gZDMudXRjUGFyc2UoXCIlWS0lbS0lZFwiKSwgZmRheSA9IGQzLnV0Y0Zvcm1hdChcIiVBICUtZCAlQiAlWVwiKTtcbiAgY29uc3QgZGF5cyA9IHRyYW5zcG9zZShwaWNhcmR5X2RheXMpLm1hcChyID0+ICh7Li4uciwgeDogcGFyc2Uoci5kMjAwMCksIHdoZW46IHBhcnNlKHIuZGF0ZSl9KSk7XG4gIGNvbnN0IGxpbmVzID0gdHJhbnNwb3NlKHBpY2FyZHlfc21vb3RoKS5tYXAociA9PiAoey4uLnIsIHg6IHBhcnNlKHIuZDIwMDApfSkpO1xuICAvLyB0aGUgd2lkdGggb2YgdGhlIHRleHQgY29sdW1uIChRdWFydG8ncyBgd2lkdGhgIGlzIHRoZSB3aG9sZSB3aW5kb3c7IHVzaW5nIGl0IGFsc28gcmVkcmF3cyBvbiByZXNpemUpXG4gIGNvbnN0IGJveCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIub2pzLWNoYXJ0XCIpO1xuICBjb25zdCB3ID0gTWF0aC5taW4od2lkdGgsIGJveCAmJiBib3guY2xpZW50V2lkdGggPyBib3guY2xpZW50V2lkdGggOiB3aWR0aCk7XG4gIGNvbnN0IG5hcnJvdyA9IHcgPCA1NjA7XG4gIGNvbnN0IGNoYXJ0ID0gUGxvdC5wbG90KHtcbiAgICB3aWR0aDogdywgaGVpZ2h0OiBuYXJyb3cgPyAzMjAgOiA0MjAsIG1hcmdpbkxlZnQ6IDQ2LCBtYXJnaW5SaWdodDogOCxcbiAgICBzdHlsZToge2ZvbnRGYW1pbHk6IFwiSW50ZXIsIHN5c3RlbS11aSwgc2Fucy1zZXJpZlwiLCBmb250U2l6ZTogbmFycm93ID8gXCIxMXB4XCIgOiBcIjEzcHhcIiwgYmFja2dyb3VuZDogXCJ0cmFuc3BhcmVudFwiLCBvdmVyZmxvdzogXCJ2aXNpYmxlXCJ9LFxuICAgIHg6IHt0eXBlOiBcInV0Y1wiLCB0aWNrRm9ybWF0OiBcIiViXCIsIGxhYmVsOiBudWxsLCB0aWNrczogbmFycm93ID8gZDMudXRjTW9udGguZXZlcnkoMykgOiBkMy51dGNNb250aC5ldmVyeSgyKX0sXG4gICAgeToge2dyaWQ6IHRydWUsIGxhYmVsOiBudWxsLCB0aWNrRm9ybWF0OiBkID0+IGQudG9Mb2NhbGVTdHJpbmcoXCJlbi1HQlwiKSwgemVybzogdHJ1ZX0sXG4gICAgY29sb3I6IHtkb21haW46IHBpY2FyZHlfeWVhcnMsIHJhbmdlOiBwaWNhcmR5X2NvbHMsIGxlZ2VuZDogdHJ1ZX0sXG4gICAgbWFya3M6IFtcbiAgICAgIFBsb3QuZG90KGRheXMsIHt4OiBcInhcIiwgeTogXCJjb3VudFwiLCBmaWxsOiBcInllYXJcIiwgcjogbmFycm93ID8gMS42IDogMi4yLCBmaWxsT3BhY2l0eTogMC4zNX0pLFxuICAgICAgUGxvdC5saW5lKGxpbmVzLCB7eDogXCJ4XCIsIHk6IFwiZml0XCIsIHN0cm9rZTogXCJ5ZWFyXCIsIHN0cm9rZVdpZHRoOiAyLjYsIGN1cnZlOiBcIm5hdHVyYWxcIn0pLFxuICAgICAgUGxvdC5kb3QoZGF5cywgUGxvdC5wb2ludGVyKHt4OiBcInhcIiwgeTogXCJjb3VudFwiLCBmaWxsOiBcInllYXJcIiwgcjogNSwgc3Ryb2tlOiBcImN1cnJlbnRDb2xvclwiLCBzdHJva2VXaWR0aDogMS41fSkpLFxuICAgICAgUGxvdC50aXAoZGF5cywgUGxvdC5wb2ludGVyKHt4OiBcInhcIiwgeTogXCJjb3VudFwiLFxuICAgICAgICB0aXRsZTogciA9PiBgJHtmZGF5KHIud2hlbil9XFxuJHtkMy5mb3JtYXQoXCIsXCIpKHIuY291bnQpfSBjeWNsaXN0c2B9KSlcbiAgICBdXG4gIH0pO1xuICB0d2lua2xlKGNoYXJ0KTtcbiAgcmV0dXJuIGNoYXJ0O1xufVxuIn1dfQ==
 </script>

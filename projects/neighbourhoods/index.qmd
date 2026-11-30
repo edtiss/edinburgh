@@ -1,0 +1,122 @@
+---
+words-version: 042cc61d020c3edb3e2054662b82fd79
+title: "20-minute neighbourhoods"
+subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
+date: 2026-11-30
+date-modified: 2026-11-12
+categories: [Neighbourhoods]
+description: "Which Edinburgh homes have everyday services within a short walk or ride, with a postcode checker."
+image: thumbnail.png
+resources:
+  - data/output_areas.csv
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+source("R/edtiss_style.R")
+source("R/edchart.R")
+say <- words("neighbourhoods")
+dir <- "projects/neighbourhoods/data"
+s <- read.csv(file.path(dir, "summary.csv"))
+v <- read.csv(file.path(dir, "services.csv"))
+f <- read.csv(file.path(dir, "flats.csv"))
+pick <- function(l, m) s[s$level == l & s$mode == m, ]
+walk <- pick("basic", "walk"); cycle <- pick("basic", "cycle")
+pct <- function(x, y) round(100 * x / y)
+n <- function(x) format(round(x, -2), big.mark = ",")
+walk_m <- v$limit_m[v$mode == "walk" & v$key == "food"]
+cycle_km <- v$limit_m[v$mode == "cycle" & v$key == "food"] / 1000
+# each test's colour, as on the map
+colours <- c(basic = "#0073C2", wider = "#EFC000", hangars = "#CD534C", pubs = "#8F7700")
+box <- function(value, label, colour) paste0('<div style="border-top-color:', colour, '"><b>', value, '</b><span>', label, '</span></div>\n')
+boxes <- function(l) {
+  a <- pick(l, "walk"); b <- pick(l, "cycle")
+  cat("::: findings\n", box(paste0(pct(a$counted, a$households), "%"), say("finding_walk"), colours[l]),
+      box(paste0(pct(b$counted, b$households), "%"), say("finding_cycle"), colours[l]), ":::\n", sep = "")
+}
+chart <- function(keys, colour) {
+  w <- v[v$mode == "walk", ]; w <- w[match(keys, w$key), ]
+  share <- 100 * w$households_within / w$households; o <- order(-share)
+  edchart_bars(w$service[o], share[o], colours = colour, end = paste0(round(share[o]), "%"), top = 100,
+               title = say("chart_walk"), subtitle = say("chart_walk_sub", metres = walk_m),
+               source = "OpenStreetMap, Census 2022")
+}
+```
+
+```{=html}
+<style>
+.panel-tabset .nav-item .nav-link { border-bottom: 4px solid var(--tab, transparent); }
+.panel-tabset .nav-item:nth-child(1) { --tab: #0073C2; } .panel-tabset .nav-item:nth-child(2) { --tab: #EFC000; }
+.panel-tabset .nav-item:nth-child(3) { --tab: #CD534C; } .panel-tabset .nav-item:nth-child(4) { --tab: #8F7700; }
+</style>
+```
+
+`r say("intro", walk = n(walk$counted), walk_pct = pct(walk$counted, walk$households), cycle = n(cycle$counted), cycle_pct = pct(cycle$counted, cycle$households))`
+
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of households in a 20-minute neighbourhood"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of households in a 20-minute neighbourhood"}](map.html)
+
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
+:::
+
+::: {.panel-tabset}
+## `r say("tab_basic")`
+
+```{r basic-boxes}
+#| output: asis
+boxes("basic")
+```
+
+```{r basic-chart}
+chart(v$key[v$mode == "walk"][1:6], colours[["basic"]])
+```
+
+## `r say("tab_wider")`
+
+`r say("about_wider")`
+
+```{r wider-boxes}
+#| output: asis
+boxes("wider")
+```
+
+```{r wider-chart}
+chart(v$key[v$mode == "walk"][1:11], colours[["wider"]])
+```
+
+## `r say("tab_hangars")`
+
+`r say("about_hangars", metres = f$limit_m)`
+
+```{r hangar-boxes}
+#| output: asis
+cat("::: findings\n", box(paste0(pct(f$flats_near_hangar, f$households_in_flats), "%"), say("finding_hangar"), colours[["hangars"]]),
+    box(n(f$households_in_flats - f$flats_near_hangar), say("finding_nohangar"), colours[["hangars"]]),
+    box(f$hangars, say("finding_places"), colours[["hangars"]]), ":::\n", sep = "")
+```
+
+## `r say("tab_pubs")`
+
+`r say("about_pubs")`
+
+```{r pub-boxes}
+#| output: asis
+boxes("pubs")
+```
+:::
+
+## `r say("heading_method")`
+
+`r say("method", walk_m = walk_m, cycle_km = cycle_km, hangar_m = f$limit_m)`
+
+## `r say("heading_limits")`
+
+`r say("limits")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+`r say("sources")`
+:::
+

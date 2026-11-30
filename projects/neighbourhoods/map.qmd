@@ -1,0 +1,22 @@
+---
+words-version: 042cc61d020c3edb3e2054662b82fd79
+title: "20-minute neighbourhoods: interactive map"
+description: "Check whether your postcode is in a 20-minute neighbourhood."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edmap.R")
+source("R/words.R")
+say <- words("neighbourhoods")
+```
+
+`r say("map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("neighbourhoods", fill = TRUE)
+```

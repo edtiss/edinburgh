@@ -1,5 +1,5 @@
 ---
-words-version: 4e26e371e0ffabf05a701fa523744186
+words-version: cfd60278c35976f3cef98316d1602709
 title: "What road collisions cost Edinburgh"
 subtitle: "Police-reported collisions, 2021 to 2025, at 2027 prices."
 date: 2026-11-28
