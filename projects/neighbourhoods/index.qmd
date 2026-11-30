@@ -1,5 +1,5 @@
 ---
-words-version: aa62d37cd634e469f4e9448d35000b40
+words-version: ea600724e761c4094a7b37ed9c5e674e
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
@@ -32,8 +32,8 @@ colours <- c(basic = "#0073C2", wider = "#EFC000", hangars = "#CD534C", pubs = "
 box <- function(value, label, colour) paste0('<div style="border-top-color:', colour, '"><b>', value, '</b><span>', label, '</span></div>\n')
 boxes <- function(l) {
   a <- pick(l, "walk"); b <- pick(l, "cycle")
-  cat("::: findings\n", box(paste0(pct(a$counted, a$households), "%"), say("finding_walk"), colours[l]),
-      box(paste0(pct(b$counted, b$households), "%"), say("finding_cycle"), colours[l]), ":::\n", sep = "")
+  cat("::: findings\n", box(paste0(pct(b$counted, b$households), "%"), say("finding_cycle"), colours[l]),
+      box(paste0(pct(a$counted, a$households), "%"), say("finding_walk"), colours[l]), ":::\n", sep = "")
 }
 chart <- function(keys, colour) {
   w <- v[v$mode == "walk", ]; w <- w[match(keys, w$key), ]
@@ -112,16 +112,16 @@ boxes("pubs")
 ```{r ltn-text}
 #| output: asis
 mix <- read.csv(file.path(dir, "low_traffic_summary.csv"))
-mix <- mix[mix$mode == "walk", ]
+mix <- mix[mix$mode == "cycle", ]
 cat(say("ltn", ltn = n(mix$low_traffic), ltn_pct = pct(mix$low_traffic, mix$households)))
 ```
 
 ```{r ltn-boxes}
 #| output: asis
 share <- function(k) paste0(pct(mix[[k]], mix$households), "%")
-cat("::: findings\n", box(share("both"), say("finding_both"), "#A73030"),
-    box(share("neighbourhood_only"), say("finding_near_only"), "#0073C2"),
-    box(share("low_traffic_only"), say("finding_ltn_only"), "#4A6990"),
+cat("::: findings\n", box(share("low_traffic"), say("finding_low"), "#4A6990"),
+    box(paste0(pct(cycle$counted, cycle$households), "%"), say("finding_near"), "#0073C2"),
+    box(share("both"), say("finding_both"), "#A73030"),
     box(share("neither"), say("finding_neither"), "#868686"), ":::\n", sep = "")
 ```
 

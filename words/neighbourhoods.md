@@ -8,7 +8,7 @@ Save, then double-click "Publish my words".
 How many Edinburgh households have everyday services within a short walk or ride.
 
 @@ intro
-I estimate that {walk} households in Edinburgh ({walk_pct}%) can meet their basic needs on foot in a 20-minute neighbourhood. Including cycling, it is {cycle} ({cycle_pct}%).
+I estimate that {cycle} households in Edinburgh ({cycle_pct}%) can meet their basic needs on foot or by bike in a 20-minute neighbourhood. On foot alone, it is {walk} ({walk_pct}%).
 
 Basic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs.
 
@@ -21,16 +21,16 @@ Low traffic neighbourhoods (experimental)
 @@ ltn
 This is an experimental way of identifying low traffic neighbourhoods: streets that drivers have little reason to use as a way through. It is not a list of council schemes. I estimate that {ltn} households ({ltn_pct}%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.
 
-The boxes combine this with the basic needs test, on foot.
+The boxes set this beside the basic needs test, walking or cycling. Households with both are counted in each of the first two figures.
+
+@@ finding_low
+low traffic
+
+@@ finding_near
+20-minute neighbourhood
 
 @@ finding_both
-have both
-
-@@ finding_near_only
-20-minute neighbourhood only
-
-@@ finding_ltn_only
-low traffic only
+both
 
 @@ finding_neither
 neither

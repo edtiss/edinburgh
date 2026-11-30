@@ -69,7 +69,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     }).join("") + '</span></div>' +
     '<div class="group" id="measure"><span class="lab">Measure</span><span class="seg">' + buttons + '</span></div>' +
     '<div class="group"><span class="lab">Travelling by</span><span class="seg">' +
-    '<button type="button" data-mode="walk" aria-pressed="true">Walking</button><button type="button" data-mode="cycle" aria-pressed="false">Walking or cycling</button></span></div></div>' +
+    '<button type="button" data-mode="cycle" aria-pressed="true">Walking or cycling</button><button type="button" data-mode="walk" aria-pressed="false">Walking only</button></span></div></div>' +
     '<div class="main"><div class="stage"><div class="lmap"></div><div class="legend"></div></div>' +
     '<aside class="side"><div class="detail" aria-live="polite">Loading…</div></aside></div>' +
     '<p class="credit">Straight-line distances; low traffic areas are experimental. Data: OpenStreetMap contributors, Scotland’s Census 2022, City of Edinburgh Council; map by @edtiss</p>';
@@ -79,7 +79,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   var base = EdMap.plainBase(map, $(".lmap"));
   var dark = (EdMap.urlTheme() || (EdMap.systemDark() ? "dark" : "light")) === "dark";
   var CLOSEST = 15, frame = null;
-  var level = "basic", mode = "walk", data = null, dots = [], sel = null, found = {}, turn = {};
+  var level = "basic", mode = "cycle", data = null, dots = [], sel = null, found = {}, turn = {};
   var areas = L.layerGroup().addTo(map), extra = L.layerGroup().addTo(map), spot = L.layerGroup().addTo(map);   // area dots; places and lines; the one picked in the list
 
   var tone = function () { return current()[dark ? "dark" : "light"]; };
