@@ -71,10 +71,10 @@ Spare room: families
 Bedrooms with a spare room for households with children
 
 @@ chart_children_sub
-Edinburgh households, 2022; a room for every child, plus one spare where there are children, flows estimated
+Edinburgh households, 2022; a room for every child, plus one spare where there are children
 
 @@ rooms_children
-If households with children are also allowed a spare room, 64% of households need one bedroom (19% live in one), fewer than 1% need two (41% live in two), 21% three (25% live in three) and 14% four or more (15% live in four or more). Of the roughly 50,000 households with dependent children, about half do not have that spare room, including around 16% with fewer bedrooms than they need. These flows are estimates, as the census does not directly link household type to the number of bedrooms.
+If households with children are also allowed a spare room, 64% of households need one bedroom (19% live in one), fewer than 1% need two (41% live in two), 21% three (25% live in three) and 14% four or more (15% live in four or more). Of the roughly 50,000 households with dependent children, about half do not have that spare room, including around 16% with fewer bedrooms than they need.
 
 @@ tab_spare
 Spare room: everyone
@@ -83,13 +83,13 @@ Spare room: everyone
 Bedrooms needed and bedrooms lived in
 
 @@ chart_rooms_sub
-Edinburgh households, 2022; DWP size rules with a room for every child, flows estimated
+Edinburgh households, 2022; DWP size rules with a room for every child
 
 @@ chart_spare
 Bedrooms with a spare room for everyone
 
 @@ chart_spare_sub
-Edinburgh households, 2022; a room for every child plus one spare, flows estimated
+Edinburgh households, 2022; a room for every child plus one spare
 
 @@ sources
-Data from the Scottish Government, the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need, and the flows between need and homes, are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules' exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.
+Data from the Scottish Government, the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need and the homes lived in are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules' exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.

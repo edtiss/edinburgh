@@ -27,10 +27,3 @@ If you spot a mistake, please let me know on [Bluesky](https://bsky.app/profile/
 - NESO, Elexon and SP Energy Networks, for open electricity data.
 - The volunteers who map Edinburgh on [OpenStreetMap](https://www.openstreetmap.org/copyright).
 
-## Other work worth reading
-
-- [Tom Forth](https://tomforth.co.uk/), on transport, housing and economic data, with a focus on Leeds and Birmingham.
-- [Ollie O'Brien](https://oobrien.com/), on urban transport, digital mapping and data visualisation, much of it in London.
-- [Duncan A. Smith](https://citygeographics.org/), whose CityGeographics blog covers urban mapping and spatial analysis.
-- [James Gleeson](https://jamesjgleeson.wordpress.com/), writing mostly about housing and transport.
-- [BuiltPlace](https://builtplace.com/), Neal Hudson and Nick Gregori's research on the UK housing market.
