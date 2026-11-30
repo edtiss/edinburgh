@@ -1,7 +1,7 @@
 ---
-words-version: a23a2fb96fabfb4edb9a0b54582c5813
+words-version: 8e44aec5b5cb4808a5503b0352041058
 title: "How many people would use the Powderhall path?"
-subtitle: "A proposed walking and cycling path on an old railway line."
+subtitle: "A proposed extension to Edinburgh's excellent path network, following the course of a disused railway."
 date: 2026-11-28
 date-modified: 2026-11-30
 categories: [Walking, Cycling, Map]
@@ -82,6 +82,6 @@ reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 100
 - Journey to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)
 - Roads, paths and the old railway line: © OpenStreetMap contributors (ODbL)
 - Counts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)
-- Status of the project: [Edinburgh Liberal Democrats, September 2025](https://www.edinburghlibdems.org/news/article/update-on-the-powderhall-railway-line-path); [edi.bike, 20 April 2026](https://buttondown.com/edi.bike/archive/issue-141-20th-apr-26/); [The Edinburgh Reporter, May 2024](https://theedinburghreporter.co.uk/2024/05/council-nearing-deal-on-powderhall-railway-line)
+- Status of the project: [Edinburgh Inquirer, 19 November 2026](https://www.edinburghinquirer.co.uk/p/the-filth-of-forth-were-home-to-all); [The Edinburgh Reporter, July 2026](https://theedinburghreporter.co.uk/2026/07/powderhall-railway-line-gains-momentum-after-snp-pledge/); [Powderhall.Link](https://powderhalllink.wordpress.com/)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 :::
