@@ -1,11 +1,11 @@
 ---
-words-version: 042cc61d020c3edb3e2054662b82fd79
+words-version: aa62d37cd634e469f4e9448d35000b40
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
 date-modified: 2026-11-12
 categories: [Neighbourhoods]
-description: "Which Edinburgh homes have everyday services within a short walk or ride, with a postcode checker."
+description: "Which Edinburgh homes have everyday services within a short walk or ride, and which are on low traffic streets, with a postcode checker."
 image: thumbnail.png
 resources:
   - data/output_areas.csv
@@ -106,6 +106,24 @@ cat("::: findings\n", box(paste0(pct(f$flats_near_hangar, f$households_in_flats)
 boxes("pubs")
 ```
 :::
+
+## `r say("heading_ltn")`
+
+```{r ltn-text}
+#| output: asis
+mix <- read.csv(file.path(dir, "low_traffic_summary.csv"))
+mix <- mix[mix$mode == "walk", ]
+cat(say("ltn", ltn = n(mix$low_traffic), ltn_pct = pct(mix$low_traffic, mix$households)))
+```
+
+```{r ltn-boxes}
+#| output: asis
+share <- function(k) paste0(pct(mix[[k]], mix$households), "%")
+cat("::: findings\n", box(share("both"), say("finding_both"), "#A73030"),
+    box(share("neighbourhood_only"), say("finding_near_only"), "#0073C2"),
+    box(share("low_traffic_only"), say("finding_ltn_only"), "#4A6990"),
+    box(share("neither"), say("finding_neither"), "#868686"), ":::\n", sep = "")
+```
 
 ## `r say("heading_method")`
 

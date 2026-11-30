@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-11-30">
-<meta name="description" content="Which Edinburgh homes have everyday services within a short walk or ride, with a postcode checker.">
+<meta name="description" content="Which Edinburgh homes have everyday services within a short walk or ride, and which are on low traffic streets, with a postcode checker.">
 
 <title>20-minute neighbourhoods – Edinburgh Data Arsenal</title>
 <style>
@@ -129,13 +129,13 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 
 <meta property="og:title" content="20-minute neighbourhoods – Edinburgh Data Arsenal">
-<meta property="og:description" content="Which Edinburgh homes have everyday services within a short walk or ride, with a postcode checker.">
+<meta property="og:description" content="Which Edinburgh homes have everyday services within a short walk or ride, and which are on low traffic streets, with a postcode checker.">
 <meta property="og:image" content="https://edtiss.github.io/edinburgh-analysis/projects/neighbourhoods/thumbnail.png">
 <meta property="og:site_name" content="Edinburgh Data Arsenal">
 <meta property="og:image:height" content="780">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="20-minute neighbourhoods – Edinburgh Data Arsenal">
-<meta name="twitter:description" content="Which Edinburgh homes have everyday services within a short walk or ride, with a postcode checker.">
+<meta name="twitter:description" content="Which Edinburgh homes have everyday services within a short walk or ride, and which are on low traffic streets, with a postcode checker.">
 <meta name="twitter:image" content="https://edtiss.github.io/edinburgh-analysis/projects/neighbourhoods/thumbnail.png">
 <meta name="twitter:image-height" content="780">
 <meta name="twitter:image-width" content="1200">
@@ -481,7 +481,8 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-it-is-worked-out" id="toc-how-it-is-worked-out" class="nav-link active" data-scroll-target="#how-it-is-worked-out">How it is worked out</a></li>
+  <li><a href="#low-traffic-neighbourhoods-experimental" id="toc-low-traffic-neighbourhoods-experimental" class="nav-link active" data-scroll-target="#low-traffic-neighbourhoods-experimental">Low traffic neighbourhoods (experimental)</a></li>
+  <li><a href="#how-it-is-worked-out" id="toc-how-it-is-worked-out" class="nav-link" data-scroll-target="#how-it-is-worked-out">How it is worked out</a></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   </ul>
 </nav>
@@ -501,7 +502,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 <div>
   <div class="description">
-    Which Edinburgh homes have everyday services within a short walk or ride, with a postcode checker.
+    Which Edinburgh homes have everyday services within a short walk or ride, and which are on low traffic streets, with a postcode checker.
   </div>
 </div>
 
@@ -539,7 +540,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <p>Basic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs.</p>
 <div class="map-cta">
 <p><a href="map.html"><img src="thumbnail.png" class="thumb-light img-fluid" alt="Map of households in a 20-minute neighbourhood"><img src="thumbnail-dark.png" class="thumb-dark img-fluid" alt="Map of households in a 20-minute neighbourhood"></a></p>
-<p>Check your postcode, and see the results for each census output area.<br> <a href="map.html" class="btn">Open the map →</a></p>
+<p>Check whether your postcode is in a 20-minute neighbourhood, a low traffic neighbourhood, both or neither.<br> <a href="map.html" class="btn">Open the map →</a></p>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Basic needs</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Wider list</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Cycle hangars</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Pubs</a></li></ul>
@@ -602,12 +603,33 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
 </div>
 </div>
+<section id="low-traffic-neighbourhoods-experimental" class="level2">
+<h2 class="anchored" data-anchor-id="low-traffic-neighbourhoods-experimental">Low traffic neighbourhoods (experimental)</h2>
+<p>This is an experimental way of identifying low traffic neighbourhoods: streets that drivers have little reason to use as a way through. It is not a list of council schemes. I estimate that 123,800 households (52%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.</p>
+<p>The boxes combine this with the basic needs test, on foot.</p>
+<div class="findings">
+<div style="border-top-color:#A73030">
+<b>22%</b><span>have both</span>
+</div>
+<div style="border-top-color:#0073C2">
+<b>25%</b><span>20-minute neighbourhood only</span>
+</div>
+<div style="border-top-color:#4A6990">
+<b>29%</b><span>low traffic only</span>
+</div>
+<div style="border-top-color:#868686">
+<b>23%</b><span>neither</span>
+</div>
+</div>
+</section>
 <section id="how-it-is-worked-out" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-is-worked-out">How it is worked out</h2>
 <ul>
 <li>A household passes a test only if everything in that test is close enough. Basic needs is the main measure.</li>
 <li>A 10-minute walk is about 800 m along streets, and a 10-minute ride about 2.4 km. Streets are rarely straight, so I count places within 600 m on foot, or 1.85 km by bike, in a straight line from the centre of each postcode. Bus and tram stops and cycle hangars are always measured as walks: 600 m, and 300 m for a 5-minute walk to a hangar.</li>
 <li>Parks and green spaces are those of at least 0.2 hectares, measured to their edge. Places just outside the council boundary count.</li>
+<li>A street counts as low traffic if no route through it, between two main road junctions, is competitive with going by the main roads (no more than 10% longer). Main roads are those mapped as motorway to tertiary. One-way streets, bollards and other restrictions are taken into account, and each postcode takes the answer for its nearest street. Homes on main roads do not count.</li>
+<li>Some places are counted whole: the Edinburgh Colonies, the Moray Feu, Portobello between the High Street and the sea, Dalry and Kirkliston. The last three are my own judgement. Names are given only to larger connected areas.</li>
 <li>Households are those at the 2022 Census. The census does not say which postcodes are flats, so I apply each output area’s share of flats to its postcodes.</li>
 </ul>
 </section>
@@ -617,6 +639,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <li>The allowance for indirect streets is a rule of thumb, the same everywhere. Some journeys are much longer than that, for instance round a railway or over water, and some are more direct.</li>
 <li>Nearness says nothing about quality, opening hours, school catchments or whether a GP is taking patients.</li>
 <li>Places come from OpenStreetMap, which may have gaps or be out of date.</li>
+<li>The low traffic areas are experimental. They use no traffic counts or speeds, ignore banned turns and timed restrictions, and few have been checked on the ground. Boundaries and names are approximate.</li>
 </ul>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -628,7 +651,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Places: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Households, flats and postcodes: <a href="https://www.scotlandscensus.gov.uk/">Scotland’s Census 2022</a>, National Records of Scotland. Cycle hangars: City of Edinburgh Council, Freedom of Information, 2026. Table by output area: <a href="data/output_areas.csv">download</a>.</p>
+<p>Places: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Households, flats and postcodes: <a href="https://www.scotlandscensus.gov.uk/">Scotland’s Census 2022</a>, National Records of Scotland. Cycle hangars: City of Edinburgh Council, Freedom of Information, 2026. Colony dates: <a href="https://www.edinburgh.gov.uk/downloads/file/23354/colonies-conservation-area-character-appraisal">council conservation area appraisal</a>. Table by output area: <a href="data/output_areas.csv">download</a>.</p>
 </div>
 </div>
 

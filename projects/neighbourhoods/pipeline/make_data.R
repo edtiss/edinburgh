@@ -118,6 +118,16 @@ flat <- data.frame(oa = m$V1, share = pmin(1, ifelse(is.na(m$V12), 0, m$V12) / m
 pc$flat <- flat$share[match(pc$oa, flat$oa)]
 stopifnot(!anyNA(pc$flat), mean(pc$flat) > 0.4, mean(pc$flat) < 0.9)
 
+# ---- experimental low traffic neighbourhoods (a snapshot of a separate street test) ----
+ltn <- read.csv("projects/neighbourhoods/data/low_traffic_postcodes.csv")
+i <- match(squash(pc$postcode), squash(ltn$postcode))
+stopifnot(!anyNA(i))
+pc$low <- ltn$low_traffic[i] == 1
+pc$area <- ifelse(is.na(ltn$area[i]), "", ltn$area[i])
+ltn_names <- sort(unique(pc$area[pc$area != ""]))
+# which named area: -1 not low traffic, -2 a low traffic street outside a named area
+pc$ltn_at <- ifelse(!pc$low, -1, ifelse(pc$area == "", -2, match(pc$area, ltn_names) - 1))
+
 # ---- who qualifies ----
 limits <- function(mode) { l <- rep(LIMIT[[mode]], nrow(services)); l[services$key == "transit"] <- LIMIT[["walk"]]; l }
 within <- lapply(c(walk = "walk", cycle = "cycle"), \(mode) sweep(dist, 2, limits(mode), "<="))
@@ -138,12 +148,24 @@ flats <- pc$households * pc$flat
 out(data.frame(households_in_flats = round(sum(flats)), flats_near_hangar = round(sum(flats * (hangar <= HANGAR))),
                hangars = nrow(h), limit_m = HANGAR), "flats.csv")
 
+# low traffic against the basic needs test, walking and walking or cycling
+mix <- do.call(rbind, lapply(c("walk", "cycle"), function(m) {
+  near <- rowSums(within[[m]][, levels$basic]) == length(levels$basic)
+  n <- function(k) sum(pc$households[k])
+  data.frame(mode = m, households = total, low_traffic = n(pc$low), both = n(near & pc$low), neighbourhood_only = n(near & !pc$low),
+             low_traffic_only = n(!near & pc$low), neither = n(!near & !pc$low))
+}))
+out(mix, "low_traffic_summary.csv")
+both <- lapply(counted[c("basic_walking", "basic_walking_or_cycling")], \(v) v * pc$low)
+
 sum_by <- function(v) as.vector(rowsum(v, pc$oa))
 codes <- sort(unique(pc$oa))
 shp <- st_read(f$centres, quiet = TRUE)
 xy <- st_coordinates(st_transform(shp[match(codes, shp$code), ], 4326))
 areas <- data.frame(oa = codes, households = sum_by(pc$households), lapply(counted, \(v) round(sum_by(v))),
                     households_in_flats = round(sum_by(flats)), flats_near_hangar = round(sum_by(flats * (hangar <= HANGAR))),
+                    low_traffic = sum_by(pc$households * pc$low),
+                    both_walking = round(sum_by(both[[1]])), both_walking_or_cycling = round(sum_by(both[[2]])),
                     lat = round(xy[, 2], 5), lon = round(xy[, 1], 5))
 stopifnot(!anyNA(areas$lat))
 # the postcode a click on an output area opens: the one nearest the area's population centre
@@ -155,7 +177,8 @@ out(areas, "output_areas.csv")
 # ---- the map's data ----
 ll <- round(st_coordinates(st_transform(pts, 4326)), 5)
 oa_at <- match(pc$oa, codes) - 1
-cols <- c("oa", "lat", "lon", "households", names(counted), "households_in_flats", "flats_near_hangar", "postcode")
+cols <- c("oa", "lat", "lon", "households", names(counted), "households_in_flats", "flats_near_hangar", "postcode",
+          "low_traffic", "both_walking", "both_walking_or_cycling")
 areas$postcode <- opens
 jsonlite::write_json(list(
   limits = list(walk = I(limits("walk")), cycle = I(limits("cycle")), hangar = HANGAR),
@@ -163,11 +186,12 @@ jsonlite::write_json(list(
   levels = unname(lapply(levels, \(k) I(match(k, services$key) - 1))),
   # area: [code, lat, lon, households, walking and walking-or-cycling for each level, households in flats, flats near a hangar, postcode]
   wards = wards$Ward_Name,
+  ltn = I(ltn_names),
   areas = unname(do.call(Map, c(list(f = \(...) unname(list(...))), unname(as.list(areas[cols]))))),
   places = unname(places[services$key]), hangars = marks(st_geometry(h), h$Street),
   # postcode: [lat, lon, output area, flat share %, metres to hangar, which hangar, ward,
   #            12 distances in metres, 12 nearest places]; positions count from 0
   postcodes = setNames(lapply(seq_len(nrow(pc)), \(j) c(ll[j, 2], ll[j, 1], oa_at[j], round(100 * pc$flat[j]), round(hangar[j]), near_h[j] - 1,
-    pc$ward[j] - 1, unname(round(dist[j, ])), unname(nearest[j, ]))), squash(pc$postcode))),
+    pc$ward[j] - 1, unname(round(dist[j, ])), unname(nearest[j, ]), pc$ltn_at[j])), squash(pc$postcode))),
   "maps/neighbourhoods.json", auto_unbox = TRUE, digits = NA)
 for (n in c("summary.csv", "flats.csv")) print(read.csv(file.path("projects/neighbourhoods/data", n)))
