@@ -62,7 +62,7 @@ On that basis, in 2022 64% of Edinburgh households needed one bedroom, but only 
 Even allowing every household one spare room, about 21% would still have a bedroom to spare. On this measure, 64% would need two bedrooms (41% live in a two bedroom home), 10% would need three (25% live in one) and 26% four or more (15% live in one).
 
 @@ tab_rules
-A room for each child
+Basic need
 
 @@ tab_children
 Spare room: families
