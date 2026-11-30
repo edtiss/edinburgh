@@ -1,5 +1,5 @@
 ---
-words-version: bd4cc5fb436d56a23a227d3d9359ab75
+words-version: fbda615f1bdf1d11fa7092d82e6bbf14
 title: "Housing"
 subtitle: "Dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
@@ -23,7 +23,7 @@ col[c("1 bed rent", "2 bed rent")] <- col[c("1 bed", "2 bed")]
 indexed <- function(years, series, ..., base = 50) {
   d <- do.call(rbind, lapply(names(series), function(n) data.frame(year = years, series = n, value = round(100 * series[[n]] / series[[n]][1]))))
   stopifnot(!anyNA(d$value))
-  edchart_lines(as.Date(paste0(d$year, "-01-01")), d$series, d$value, ..., ends = FALSE, base = base,
+  edchart_lines(as.Date(paste0(d$year, "-01-01")), d$series, d$value, ..., ends = FALSE, base = base, side = TRUE,
                 years = if (length(years) > 20) c(2005, 2015, 2025) else c(2010, 2015, 2020, 2025))
 }
 pick <- function(d, column, years) d[[column]][match(years, d$year)]
@@ -85,8 +85,8 @@ indexed(y, lines, title = say("chart_prices"), subtitle = say("chart_prices_sub"
 ```{r rooms-function}
 #| include: false
 sizes <- c("1 bed", "2 bed", "3 bed", "4+ bed")
-rooms <- function(spare, title, subtitle, head) {
-  f <- r("bedroom_flows.csv")
+rooms <- function(spare, title, subtitle, head, file = "bedroom_flows.csv") {
+  f <- r(file)
   f <- aggregate(households ~ from + lived_in, transform(f, from = pmin(needed + spare, 4)), sum)
   flows <- data.frame(from = sizes[f$from], to = sizes[f$lived_in], n = f$households)
   edchart_sankey(flows, left = sizes[sort(unique(f$from))], right = sizes, colours = col[sizes], title = title, subtitle = subtitle,
@@ -102,6 +102,14 @@ rooms <- function(spare, title, subtitle, head) {
 ```{r rooms}
 rooms(0, say("chart_rooms"), say("chart_rooms_sub"), "Need")
 ```
+
+## `r say("tab_children")`
+
+```{r rooms-children}
+rooms(0, say("chart_children"), say("chart_children_sub"), "Need", file = "bedroom_flows_children.csv")
+```
+
+`r say("rooms_children")`
 
 ## `r say("tab_spare")`
 

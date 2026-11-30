@@ -77,7 +77,7 @@ edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL,
 
 # x: Date; series: character; value: numeric. The last value of each line is printed beside it
 edchart_lines <- function(x, series, value, title, subtitle = NULL, source = NULL, colours, format = .edc_num,
-                          years = NULL, step = NULL, dashed = character(), ends = TRUE, base = 0) {
+                          years = NULL, step = NULL, dashed = character(), ends = TRUE, base = 0, side = FALSE) {
   nm <- names(colours); top_raw <- max(value)
   if (is.null(step)) step <- diff(pretty(c(base, top_raw), 4))[1]
   top <- ceiling(top_raw / step) * step
@@ -98,8 +98,10 @@ edchart_lines <- function(x, series, value, title, subtitle = NULL, source = NUL
   }
   body <- paste0('<div class="edc-lines"><div class="edc-plot">', grid,
                  '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">', svg, "</svg>", dots, '</div><div class="edc-x">', xlab, "</div></div>")
-  .edc_card(title, subtitle, .edc_key(nm, unname(colours)), body, source,
+  card <- .edc_card(title, subtitle, .edc_key(nm, unname(colours)), body, source,
             paste0(title, ". ", paste0(nm, " ", vapply(nm, function(s) format(value[series == s][which.max(num[series == s])]), ""), " latest", collapse = "; ")))
+  # side: the key sits to the right of a taller chart, so differences up and down are easier to see
+  if (side) htmltools::HTML(sub('class="edc"', 'class="edc side"', card, fixed = TRUE)) else card
 }
 
 # data: panel, area, mode, squares. `colours` named by mode; `split`: a mode drawn half and half

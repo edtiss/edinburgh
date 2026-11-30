@@ -1,6 +1,6 @@
 ---
-words-version: 4ae3aef107764ef152f8a23c928b9e09
-title: "It's not only the Lothians to blame for Edinburgh's congestion"
+words-version: 0cb1a86c7595cb03696f4502220f4250
+title: "Commuting into Edinburgh"
 subtitle: "Most car commutes into the city centre could already be made by another method."
 date: 2026-11-28
 date-modified: 2026-11-27
@@ -76,35 +76,6 @@ edchart_sankey(sk, left = c("Drive", "Passenger or other", "Train", "Bus, tram o
 ## `r say("heading_method")`
 
 `r say("method")`
-
-## `r say("heading_routing")`
-
-`r say("routing")`
-
-```{r routing}
-#| output: asis
-cmp <- read.csv(file.path(dir, "routing_comparison.csv"), check.names = FALSE)
-km <- function(x) paste(formatC(x, format = "f", digits = 1), "km")
-count <- function(x) format(100 * floor(x / 100 + 0.5), big.mark = ",", trim = TRUE)     # halves round up
-pct <- function(x) paste0(x, "%")
-rows <- list(                       # label on the page = row in the comparison, and how to print it
-  "Walking limit"                 = list("Walking limit, km", km),
-  "Cycling limit"                 = list("Cycling limit, km", km),
-  "Car commutes that could switch" = list("Drivers who could switch", count),
-  "Car commutes with no alternative" = list("Drivers with no alternative", count),
-  "Car commutes that could be walked" = list("Drivers who could walk", count),
-  "City-centre zone: drivers who could switch" = list("Zone: % who could switch", pct),
-  "Main roads: avoidable car traffic" = list("Road avoidable, %: All main roads in Edinburgh", pct),
-  "Everyone switching: walk"      = list("Ideal case: walk, %", pct),
-  "Everyone switching: cycle"     = list("Ideal case: cycle, %", pct),
-  "Everyone switching: public transport" = list("Ideal case: public transport, %", pct),
-  "Everyone switching: car"       = list("Ideal case: car, %", pct))
-value <- function(col) vapply(rows, function(r) { v <- cmp[[col]][cmp$Figure == r[[1]]]; stopifnot(length(v) == 1); r[[2]](v) }, "")
-knitr::kable(data.frame(" " = names(rows), "Straight lines" = value("Straight line (published)"), "Routed" = value("Routed, new limits"),
-                        check.names = FALSE), align = "lrr", row.names = FALSE, caption = say("routing_table"))
-```
-
-`r say("routing_after")`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

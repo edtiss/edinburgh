@@ -301,3 +301,13 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 .edc .edc-title, .ojs-chart .edc-title { padding-right: 4.4rem; }
 .edc-copy { position: absolute; top: 12px; right: 12px; font-size: .75rem; font-weight: 600; line-height: 1; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(128,140,150,.45); background: var(--bs-body-bg); color: var(--bs-body-color); opacity: .75; cursor: pointer; }
 .edc-copy:hover, .edc-copy:focus-visible { opacity: 1; border-color: #0073C2; }
+
+// line charts with the key to the right (edchart_lines(side = TRUE))
+.edc.side .edc-plot { height: 440px; }
+@media (min-width: 576px) {
+  .edc.side { display: grid; grid-template-columns: minmax(0, 1fr) 9rem; column-gap: 8px; }
+  .edc.side figcaption, .edc.side .edc-src { grid-column: 1 / -1; }
+  .edc.side .edc-lines { grid-column: 1; grid-row: 2; padding-right: .4em; }
+  .edc.side .edc-key { grid-column: 2; grid-row: 2; flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 10px; margin: 0 !important; }
+}
+@media (max-width: 575.98px) { .edc.side .edc-plot { height: 340px; } }

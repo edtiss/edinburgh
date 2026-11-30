@@ -8,7 +8,7 @@ Energy
 Where Edinburgh's electricity comes from, and what generates it.
 
 @@ status
-This is a test version. The figures are model estimates, not measurements, and Torness's share of Edinburgh's supply cannot yet be verified.
+This model is a work in progress. The figures are estimates, not measurements, and Torness's share of Edinburgh's supply cannot yet be verified.
 
 @@ intro
 I estimate that wind supplied {wind}% of Edinburgh's electricity in the 12 months to 18 November 2026, with nuclear supplying {nuclear}% and gas {gas}%.
@@ -59,4 +59,4 @@ National Energy System Operator (Open Data Licence), Elexon BMRS, SP Energy Netw
 Every power station and its share, on a map.
 
 @@ map_intro
-These are model estimates from a test version. Each circle is a source of Edinburgh's electricity, sized by its share.
+These are estimates from a model that is a work in progress. Each circle is a source of Edinburgh's electricity, sized by its share.

@@ -8,7 +8,7 @@ Housing
 Dwellings, wages, rents, house prices and bedrooms in Edinburgh.
 
 @@ summary
-Since 2001 the number of homes in Edinburgh's commuter area has grown faster than the population. Rents have kept pace with the minimum wage but risen much faster than median pay. Many homes have more bedrooms than the households in them need.
+Since 2001 the number of homes in Edinburgh's commuter area has grown faster than the population. Rents have kept pace with the minimum wage but risen much faster than median pay. There are around 175,000 spare bedrooms in Edinburgh, an average of 0.7 per household, but their distribution is uneven.
 
 @@ heading_homes
 People and homes
@@ -54,9 +54,9 @@ Average house price, adult minimum wage and median full-time pay; 2002 = 100
 Bedrooms
 
 @@ rooms
-The Department for Work and Pensions sets rules on how many bedrooms a household needs, which it uses to calculate help with rent. Couples share a room, everyone else aged 16 or over has their own, and younger children are often expected to share. I have been more generous and given every child their own room.
+How does Edinburgh's housing stock match up to our population and household composition? To test this, I use the Department for Work and Pensions' rules on how many bedrooms a household needs, which it uses to calculate help with rent. Couples share a room, everyone else aged 16 or over has their own, and younger children are often expected to share. I have adjusted this approach slightly to give all children their own room.
 
-On that basis, in 2022 64% of Edinburgh households needed one bedroom, but only 19% lived in a one bedroom home. About 58% had more bedrooms than they needed, including 62% of people living alone. This amounts to about 175,000 spare bedrooms, 30% of all bedrooms in occupied homes.
+On that basis, in 2022 64% of Edinburgh households needed one bedroom, but only 19% lived in a one bedroom home. There were about 175,000 spare bedrooms, an average of 0.7 per household and 30% of all bedrooms in occupied homes. They are unevenly spread: about 58% of households had more bedrooms than they needed, including 62% of people living alone, while around 10% had fewer than they needed.
 
 @@ rooms_spare
 Even allowing every household one spare room, about 21% would still have a bedroom to spare. On this measure, 64% would need two bedrooms (41% live in a two bedroom home), 10% would need three (25% live in one) and 26% four or more (15% live in one).
@@ -64,8 +64,20 @@ Even allowing every household one spare room, about 21% would still have a bedro
 @@ tab_rules
 A room for each child
 
+@@ tab_children
+Spare room: families
+
+@@ chart_children
+Bedrooms with a spare room for households with children
+
+@@ chart_children_sub
+Edinburgh households, 2022; a room for every child, plus one spare where there are children, flows estimated
+
+@@ rooms_children
+If households with children are also allowed a spare room, 45% of households need one bedroom (19% live in one), 19% need two (41% live in two), 21% three (25% live in three) and 14% four or more (15% live in four or more). Of the roughly 95,000 households with dependent children, about a third do not have that spare room, including around 9% with fewer bedrooms than they need.
+
 @@ tab_spare
-With a spare room
+Spare room: everyone
 
 @@ chart_rooms
 Bedrooms needed and bedrooms lived in
