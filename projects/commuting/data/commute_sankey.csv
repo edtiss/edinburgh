@@ -1,6 +1,9 @@
 from,to,n
-"Bus, tram or subway","Bus, tram or subway",44993.9
-Cycle,Cycle,10049.2
+"Bus, tram or subway","Bus, tram or subway",22591.4
+"Bus, tram or subway",Cycle,17948.4
+"Bus, tram or subway",Walk,4454.1
+Cycle,Cycle,8050.4
+Cycle,Walk,1998.8
 Drive,"Bus, tram or subway",14124.2
 Drive,Car,45495.9
 Drive,Cycle,15627.3
@@ -11,5 +14,7 @@ Passenger or other,Car,2217.4
 Passenger or other,Cycle,2006.4
 Passenger or other,Train,339.8
 Passenger or other,Walk,1159.3
-Train,Train,11520.2
+Train,Cycle,118.7
+Train,Train,11266.5
+Train,Walk,135
 Walk,Walk,27654.7

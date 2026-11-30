@@ -37,7 +37,7 @@ One square is about 500 commuters, by where they live
 How people commute into Edinburgh now, and how they could
 
 @@ chart_sankey_sub
-Share of commuters, 2024. Car commuters switch to walking first, then cycling, then public transport
+Share of commuters, 2024. Everyone who could walk does; then cycle, then public transport, then drive
 
 @@ chart_map
 Avoidable car commutes into Edinburgh, by workplace

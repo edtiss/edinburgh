@@ -7,7 +7,7 @@
 # to projects/commuting/data.
 # @edtiss
 local({
-  suppressPackageStartupMessages({library(dplyr); library(readr); library(sf)})
+  suppressPackageStartupMessages({library(dplyr); library(tidyr); library(readr); library(sf)})
   src <- "E:/emtis/Documents/R code/on GitHub/edinburgh_commuting"
   out <- "projects/commuting/data"
   d <- readRDS(file.path(src, "cache/article_chart_data.rds"))
@@ -29,35 +29,57 @@ local({
   w %>% left_join(size, by = "council") %>% group_by(panel, council) %>% mutate(squares = squares(n, first(total))) %>%
     ungroup() %>% select(panel, area = council, mode, squares) %>% write_csv(file.path(out, "commute_waffle.csv"))
 
-  # 1b. the same switch as flows, now -> could, for the Sankey diagram. Only car
-  # commutes move, so where they go is the gap between "now" and "could". Run the
-  # analysis's own possible_for() on drivers alone to split them from passengers
-  # and others (cache/shared_for_cycle_rail.rds, made by its script 02)
-  suppressPackageStartupMessages({library(tidyr); library(purrr)})
+  # 1b. the Sankey diagram, now -> could: an ideal case, active travel first.
+  # Everyone within walking distance walks; otherwise everyone within cycling
+  # distance cycles; otherwise people on public transport stay on it, and car
+  # commuters take it where at least 1 in 4 on their route already do; the rest
+  # stay in the car. Anyone already walking or cycling further than that carries
+  # on. Distances and the 1-in-4 rule are the analysis's own, as in its
+  # possible_for() (cache/shared_for_cycle_rail.rds, made by its script 02).
+  # Unlike the article, current bus, train and cycle commuters can move too
   s <- list2env(readRDS(file.path(src, "cache/shared_for_cycle_rail.rds")))
-  environment(s$keep_share) <- s; environment(s$possible_for) <- s
-  could <- function(count) suppressMessages(s$possible_for("City of Edinburgh", "Edinburgh", adjust = TRUE, inside = s$wb, count = count)) %>%
-    group_by(to = as.character(mode)) %>% summarise(n = sum(n))
-  all_could <- could("commuters"); drivers <- could("drivers")
-  stopifnot(abs(sum(all_could$n) - sum(d$direct$n)) < 1)      # the same people as the waffle
-  now <- d$now %>% group_by(mode = as.character(mode)) %>% summarise(n = sum(n))
-  stay <- now %>% filter(!mode %in% c("Drive", "Car passenger", "Other")) %>% transmute(from = mode, to = mode, n)
-  moved <- all_could %>% left_join(stay %>% select(to, kept = n), by = "to") %>%
-    transmute(to, all = n - coalesce(kept, 0)) %>%             # everyone who was in a car, by where they go
-    left_join(drivers %>% rename(drive = n), by = "to") %>% mutate(drive = coalesce(drive, 0))
-  sankey <- bind_rows(stay,
-                      moved %>% transmute(from = "Drive", to, n = drive),
-                      moved %>% transmute(from = "Passenger or other", to, n = all - drive)) %>%
-    # active travel first: walk, then cycle, then public transport, then car.
-    # possible_for() already tries walking first; its "Public transport or cycle"
-    # commutes are within cycling distance, so they go to cycling. Its "Public
-    # transport" ones are all too far to cycle
-    mutate(to = recode(to, "Car unavoidable" = "Car", "Public transport or cycle" = "Cycle")) %>%
+  environment(s$keep_share) <- s
+  km <- attr(d$direct, "km")                    # walking and cycling limits, km
+  car_modes <- c("Passenger in car or van", "Motorcycle, scooter or moped", "Taxi or private hire", "Other")
+  uplift <- s$rto %>% filter(city == "City of Edinburgh") %>% select(council = LA_Name, uplift)
+  f <- s$flows %>%
+    filter(s$la_of_iz[d] %in% "City of Edinburgh", o %in% names(s$iz_x)) %>%
+    mutate(council = unname(s$la_of_iz[o]),
+           dist = if_else(o == d, 0.9 * s$iz_r[o], sqrt((s$iz_x[o] - s$iz_x[d])^2 + (s$iz_y[o] - s$iz_y[d])^2)) / 1000,
+           Walk = `On foot`, Cycle = Bicycle, Train = Train,
+           `Bus, tram or subway` = `Bus, minibus or coach` + `Underground, subway or tram`,
+           Drive = `Driving car or van`, `Passenger or other` = rowSums(across(all_of(car_modes))),
+           pt = Train + `Bus, tram or subway`,
+           pt_share = pt / pmax(pt + Drive + `Passenger or other` - Other, 1e-9),
+           train_share = if_else(pt > 0, Train / pt, 0),
+           keep = unname(s$keep_share(o, d))) %>%          # drops people with no fixed place of work
+    filter(!is.na(council)) %>%
+    left_join(uplift, by = "council") %>%
+    mutate(weight = keep * coalesce(uplift, 1))
+  by_from <- f %>% select(o, d, dist, pt_share, train_share, weight, Walk, Cycle, Train, `Bus, tram or subway`, Drive, `Passenger or other`) %>%
+    pivot_longer(Walk:`Passenger or other`, names_to = "from", values_to = "n") %>%
+    mutate(n = n * weight, in_car = from %in% c("Drive", "Passenger or other"),
+           to = case_when(dist <= km[["walk"]]                  ~ "Walk",
+                          from == "Walk"                        ~ "Walk",
+                          dist <= km[["cycle"]]                 ~ "Cycle",
+                          !in_car                               ~ from,
+                          pt_share >= s$pt_threshold            ~ "Public transport",
+                          TRUE                                  ~ "Car"))
+  # car commuters moving to public transport take the route's current bus/train mix
+  sankey <- bind_rows(by_from %>% filter(to != "Public transport"),
+                      by_from %>% filter(to == "Public transport") %>% mutate(to = "Train", n = n * train_share),
+                      by_from %>% filter(to == "Public transport") %>% mutate(to = "Bus, tram or subway", n = n * (1 - train_share))) %>%
     group_by(from, to) %>% summarise(n = round(sum(n), 1), .groups = "drop") %>% filter(n > 0.5)
-  stopifnot(abs(sum(sankey$n) - sum(now$n)) < 5, all(sankey$n > 0),
-            abs(sum(sankey$n[sankey$from == "Drive"]) - now$n[now$mode == "Drive"]) < 5)
+  # checks: the same people "now" as the waffle, and the same car commutes left
+  now <- d$now %>% group_by(mode = recode(as.character(mode), "Car passenger" = "Passenger or other", "Other" = "Passenger or other")) %>%
+    summarise(n = sum(n))
+  mine <- sankey %>% group_by(mode = from) %>% summarise(mine = sum(n))
+  stopifnot(nrow(inner_join(now, mine, by = "mode")) == nrow(now),
+            abs(inner_join(now, mine, by = "mode") %>% mutate(gap = n - mine) %>% pull(gap)) < 5,
+            abs(sum(sankey$n[sankey$to == "Car"]) - sum(d$direct$n[d$direct$mode == "Car unavoidable"])) < 5)
   write_csv(sankey, file.path(out, "commute_sankey.csv"))
   print(as.data.frame(sankey))
+  print(as.data.frame(sankey %>% group_by(to) %>% summarise(n = sum(n)) %>% mutate(share = round(100 * n / sum(n), 1))))
 
   # 2. avoidable share of commuter car traffic, by road ----
   d$simple_df %>% transmute(order = as.integer(road), road = recode(as.character(road), "City centre (commutes into it)" = "Into the city centre"),

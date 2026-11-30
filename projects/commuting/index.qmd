@@ -1,5 +1,5 @@
 ---
-words-version: 71a11871940b6af2eaba27c72568e947
+words-version: ad2977f419f5c9fab2806f3de85bb288
 title: "It's not only the Lothians to blame for Edinburgh's congestion"
 subtitle: "Most car commutes into the city centre could already be made by another method."
 date: 2026-11-28
