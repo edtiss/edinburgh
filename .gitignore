@@ -16,3 +16,6 @@ rsconnect/
 *.mp4
 
 **/*.quarto_ipynb
+
+# routed commuting analysis: large working files, rebuilt by projects/commuting/pipeline
+projects/commuting/pipeline/_work/

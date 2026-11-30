@@ -1,0 +1,40 @@
+"Figure","Straight line (published)","Routed, new limits","Routed, old limits"
+"Walking limit, km",2.23,2.74,2.23
+"Cycling limit, km",5.18,6.36,5.18
+"Car drivers into Edinburgh",86760,86760,86760
+"Drivers who could switch",41263,40928,38613
+"Drivers with no alternative",45497,45831,48147
+"Drivers who could walk",7437,7450,5522
+"Zone: areas",11,11,9
+"Zone: drivers into it",12285,12285,11812
+"Zone: % who could switch",86,86,87
+"Zone switchers: % from inside bypass",46,46,45
+"Switchers who could walk, %",18,18,14
+"Switchers who could cycle, %",56,55,45
+"Switchers with public transport, %",73,74,78
+"...bus, %",63,64,67
+"...train, %",10,10,10
+"Squares chart could: Walk, %",19,19,18
+"Squares chart could: Cycle, %",9,9,8
+"Squares chart could: Public transport or cycle, %",5,5,4
+"Squares chart could: Bus, tram or subway, %",32,32,34
+"Squares chart could: Train, %",8,8,8
+"Squares chart could: Car, %",25,26,27
+"Ideal case: walk, %",23,23,20
+"Ideal case: cycle, %",23,23,19
+"Ideal case: public transport, %",29,29,34
+"Ideal case: car, %",25,26,27
+"Road avoidable, %: City Bypass (A720)",11,11,10
+"Road avoidable, %: Glasgow Rd (A8)",15,15,15
+"Road avoidable, %: Sir Harry Lauder Rd (A199)",35,35,34
+"Road avoidable, %: Biggar Rd (A702)",16,16,15
+"Road avoidable, %: Old Dalkeith Rd (A7)",54,55,53
+"Road avoidable, %: Queensferry Rd (A90)",22,22,21
+"Road avoidable, %: Leith Walk (A900)",67,68,65
+"Road avoidable, %: Maybury Rd (A902)",23,22,20
+"Road avoidable, %: London Rd (A1)",59,59,58
+"Road avoidable, %: Ferry Rd (A902)",38,38,35
+"Road avoidable, %: West Approach Rd",64,64,63
+"Road avoidable, %: Calder Rd (A71)",38,38,36
+"Road avoidable, %: All main roads in Edinburgh",26,25,24
+"Road avoidable, %: City centre (commutes into it)",86,86,87

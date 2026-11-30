@@ -1,16 +1,18 @@
-# The data behind the three Medium article charts, for the website to draw.
-# Run from the repository root:
+# The data behind the commuting charts, for the website to draw.
+# Run from the repository root, after route_commutes.R and rerun_routed.R:
 #   source("projects/commuting/pipeline/article_data_site.R")
-# Only reads the analysis repo (edtiss/edinburgh-commuting, cache/article_chart_data.rds,
-# made by its script 03). The grouping and square counts follow its 06_article_charts.R.
-# Writes commute_waffle.csv, commute_sankey.csv, commute_roads.csv and switch_map.svg
+# Reads the routed version of the article analysis (pipeline/_work/B, made by
+# rerun_routed.R). The grouping and square counts follow the analysis's own
+# 06_article_charts.R. Writes commute_waffle.csv, commute_sankey.csv,
+# commute_roads.csv, switch_map.svg, article_roads.csv and congestion_zone.geojson
 # to projects/commuting/data.
 # @edtiss
 local({
   suppressPackageStartupMessages({library(dplyr); library(tidyr); library(readr); library(sf)})
-  src <- "E:/emtis/Documents/R code/on GitHub/edinburgh_commuting"
+  src <- "projects/commuting/pipeline/_work/B"
   out <- "projects/commuting/data"
   d <- readRDS(file.path(src, "cache/article_chart_data.rds"))
+  file.copy(file.path(src, c("outputs/tables/article_roads.csv", "outputs/congestion_zone.geojson")), out, overwrite = TRUE)
 
   # 1. squares of about 500 commuters, by home area, now and could ----
   modes <- c("Walk", "Cycle", "Public transport or cycle", "Bus, tram or subway", "Train", "Car")
@@ -34,18 +36,17 @@ local({
   # distance cycles; otherwise people on public transport stay on it, and car
   # commuters take it where at least 1 in 4 on their route already do; the rest
   # stay in the car. Anyone already walking or cycling further than that carries
-  # on. Distances and the 1-in-4 rule are the analysis's own, as in its
-  # possible_for() (cache/shared_for_cycle_rail.rds, made by its script 02).
-  # Unlike the article, current bus, train and cycle commuters can move too
+  # on. "Within walking / cycling distance" is the share of a home-work pair's
+  # routed trips inside the limit (BANDS, from rerun_routed.R); the 1-in-4 rule
+  # is the analysis's own. Unlike the article, current bus, train and cycle
+  # commuters can move too
   s <- list2env(readRDS(file.path(src, "cache/shared_for_cycle_rail.rds")))
   environment(s$keep_share) <- s
-  km <- attr(d$direct, "km")                    # walking and cycling limits, km
   car_modes <- c("Passenger in car or van", "Motorcycle, scooter or moped", "Taxi or private hire", "Other")
   uplift <- s$rto %>% filter(city == "City of Edinburgh") %>% select(council = LA_Name, uplift)
   f <- s$flows %>%
     filter(s$la_of_iz[d] %in% "City of Edinburgh", o %in% names(s$iz_x)) %>%
     mutate(council = unname(s$la_of_iz[o]),
-           dist = if_else(o == d, 0.9 * s$iz_r[o], sqrt((s$iz_x[o] - s$iz_x[d])^2 + (s$iz_y[o] - s$iz_y[d])^2)) / 1000,
            Walk = `On foot`, Cycle = Bicycle, Train = Train,
            `Bus, tram or subway` = `Bus, minibus or coach` + `Underground, subway or tram`,
            Drive = `Driving car or van`, `Passenger or other` = rowSums(across(all_of(car_modes))),
@@ -56,12 +57,16 @@ local({
     filter(!is.na(council)) %>%
     left_join(uplift, by = "council") %>%
     mutate(weight = keep * coalesce(uplift, 1))
-  by_from <- f %>% select(o, d, dist, pt_share, train_share, weight, Walk, Cycle, Train, `Bus, tram or subway`, Drive, `Passenger or other`) %>%
+  by_from <- f %>% select(o, d, pt_share, train_share, weight, Walk, Cycle, Train, `Bus, tram or subway`, Drive, `Passenger or other`) %>%
     pivot_longer(Walk:`Passenger or other`, names_to = "from", values_to = "n") %>%
-    mutate(n = n * weight, in_car = from %in% c("Drive", "Passenger or other"),
-           to = case_when(dist <= km[["walk"]]                  ~ "Walk",
+    left_join(s$BANDS, by = c("o", "d")) %>%
+    mutate(n = n * weight, Walk_ = coalesce(sw, 0), Cycle_ = coalesce(sc, 0), Far_ = pmax(0, 1 - Walk_ - Cycle_)) %>%
+    select(-sw, -sc) %>%
+    pivot_longer(c(Walk_, Cycle_, Far_), names_to = "band", values_to = "part") %>% filter(part > 0, n > 0) %>%
+    mutate(n = n * part, in_car = from %in% c("Drive", "Passenger or other"),
+           to = case_when(band == "Walk_"                       ~ "Walk",
                           from == "Walk"                        ~ "Walk",
-                          dist <= km[["cycle"]]                 ~ "Cycle",
+                          band == "Cycle_"                      ~ "Cycle",
                           !in_car                               ~ from,
                           pt_share >= s$pt_threshold            ~ "Public transport",
                           TRUE                                  ~ "Car"))
