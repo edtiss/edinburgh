@@ -63,7 +63,9 @@ Method
 @@ method
 The data comes from the 2022 census: where people live, where they work, and how they get there. It covers everyone commuting into Edinburgh. I scaled it to 2024 using Transport Scotland's return-to-office figures for each council.
 
-A car commute counts as avoidable if it is within walking distance (2.7 km), within cycling distance (6.4 km), or on a route where at least one in four people already use public transport. The two distances are the ones that 70% of today's walking and cycling commutes fall within.
+A car commute counts as avoidable if it is short enough to walk or cycle, or is on a route where at least one in four people already use public transport.
+
+To decide what is short enough, we look at how far people who already walk or cycle to work travel. 70% of walking commutes are no longer than 2.7 km, and 70% of cycling commutes are no longer than 6.4 km (the 70th percentile of each). A car commute within those distances counts as one that could be walked or cycled. The rule ignores the longest 30% of journeys, so it does not assume that people will travel unusually far.
 
 Walking and cycling distances are measured along streets and paths in OpenStreetMap. Walkers take the shortest route; cyclists favour safer streets. For each home area and workplace area, I measure 10 sample trips between them. If 6 of the 10 are short enough, 60% of the people commuting between those two areas count.
 
@@ -75,16 +77,16 @@ For the road chart, each car commute is assigned to the quickest main-road route
 Straight lines or real routes?
 
 @@ routing
-To judge who could walk or cycle, you can measure from home to work in a straight line, or along actual streets and paths. Routes along streets are longer, so the distance limits are longer too: 2.7 km on foot and 6.4 km by bike, against 2.2 km and 5.2 km in a straight line.
+To judge who could walk or cycle, we can measure from home to work in a straight line, or along actual streets and paths.
 
-For the city as a whole, the two methods give much the same answer. If you are repeating this work, straight lines will do.
+For the city as a whole, the two methods give similar answers. This suggests that indicative analysis can rely on straight-line distances between census zones, without running them through routing algorithms.
+
+The distance limits differ because a journey along streets is naturally longer than a straight line. The 70th percentile of routed commutes is 2.7 km on foot and 6.4 km by bike, compared with 2.2 km and 5.2 km in a straight line.
 
 @@ routing_table
 Results from the two methods
 
 @@ routing_after
-What doesn't work is mixing them. Measuring along streets but keeping the shorter straight-line limits gives 38,600 car commutes that could switch, instead of 40,900.
-
 The two methods differ more for individual areas. Looking at areas with at least 100 drivers, the share who could switch is within 5 percentage points for every workplace area and for 94% of home areas. The biggest difference is 15 points.
 
 The safer cycle route is typically 4% longer than the most direct one. About 15,000 drivers who live too far away to walk could cycle by the safer route. Another 1,300 could cycle only by the direct one.

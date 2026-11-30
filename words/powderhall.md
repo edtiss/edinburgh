@@ -30,7 +30,7 @@ Getting to places
 @@ places
 The path would also be useful for social and leisure trips, mainly across the north of the city. Trips to and from the city centre would barely change.
 
-Meadowbank Sports Centre is a good example: for about {meadowbank} Edinburgh residents who live within cycling distance (up to 8 km), the route there would use the path. The figure is about {easter} for Easter Road stadium and {newhaven} for Newhaven Harbour. This is how many people could use the path to get to each place, not how many would. The map shows more places.
+We can measure how many people could use the path to get to a particular place. For Meadowbank Sports Centre, about {meadowbank} Edinburgh residents live within cycling distance (up to 8 km) and would have the path on their route there. The figure is about {easter} for Easter Road stadium and {newhaven} for Newhaven Harbour. The map shows more places.
 
 @@ heading_model
 Method
@@ -40,7 +40,7 @@ I took the old railway, the Craigentinny and Powderhall Branch, as mapped in Ope
 
 I then worked out routes for commutes in the 2022 census twice, with and without the path. In each census zone, trips start from the 10 census output areas with the most residents (about 38% of residents in a typical zone), each placed on the nearest residential street, and end at 10 random street junctions in the workplace zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walkers take the shortest route.
 
-Anyone whose best route uses the path is counted. A driver counts as able to walk if the route is up to 2.7 km, and otherwise as able to cycle if it is up to 6.4 km. These are the distances that 70% of walking and cycling commutes into Edinburgh fall within.
+Anyone whose best route uses the path is counted. A driver counts as able to walk if the route is up to 2.7 km, and otherwise as able to cycle if it is up to 6.4 km. We take these limits from people who already walk or cycle to work in Edinburgh: 70% of walking commutes are no longer than 2.7 km, and 70% of cycling commutes are no longer than 6.4 km.
 
 For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey.
 
@@ -65,7 +65,9 @@ Uncertainty
 These figures are rough, and probably at the high end. For scale, the busiest stretch has about {busy} trips a day, around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. The walking figure is the least certain. The model leaves out hills, delays at junctions, the quality of the entrances and short cycle trips within one area.
 
 @@ map_intro
-Switch between commutes and social trips. The path is shown in red.
+The proposed Powderhall path, a walking and cycling route on an old railway line, is shown in red. Blue lines are the routes to it; thicker lines carry more people.
+
+**Commutes:** journeys to work today, and if half the drivers who live close enough walked or cycled. **Social trips:** how many residents could reach places such as Meadowbank Sports Centre. Click a yellow dot to choose a place.
 
 @@ scaling
 To allow for social and leisure cycling on a traffic-free path, I multiply the cycle commuting figure by {factor}. This is my judgement. For comparison, Cycling Scotland's 48-hour survey of Leith Walk, south of McDonald Road, counted 2,372 cyclists a day in September 2025, against about 1,355 commute trips in the model, though that is only one site in a busy month. I also assume {ratio} people on foot for every cyclist. This too is my judgement: counts on nearby paths range from 1.2 to 3.4.
