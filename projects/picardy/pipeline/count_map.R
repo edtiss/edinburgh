@@ -66,28 +66,43 @@ north <- pick(function(t) t$highway %in% c("primary", "trunk", "secondary", "ter
 draw <- function(d, class, extra = "") paste0('<path class="', class, '"', extra, ' d="', paste(d, collapse = ""), '"/>')
 text <- function(lon, lat, label, class = "street", anchor = "middle", turn = 0)
   sprintf('<text class="%s" text-anchor="%s" transform="translate(%.1f %.1f) rotate(%s)">%s</text>', class, anchor, px(lon), py(lat), turn, label)
-badge <- function(lon, lat, share, label, colour, dy) {
-  w <- 6.2 * max(nchar(label)) + 14
-  paste0(sprintf('<g class="badge"><rect x="%.1f" y="%.1f" width="%.0f" height="38" rx="6" style="stroke:%s"/>', px(lon) - w / 2, py(lat) + dy, w, colour),
+badge <- function(lon, lat, share, label, colour, dy) {                # label: one or more lines
+  w <- 5.6 * max(nchar(label)) + 16; h <- 25 + 12 * length(label)
+  paste0(sprintf('<g class="badge"><rect x="%.1f" y="%.1f" width="%.0f" height="%.0f" rx="6" style="stroke:%s"/>', px(lon) - w / 2, py(lat) + dy, w, h, colour),
          sprintf('<text text-anchor="middle" x="%.1f" y="%.1f"><tspan class="share">%s</tspan></text>', px(lon), py(lat) + dy + 17, share),
-         sprintf('<text text-anchor="middle" x="%.1f" y="%.1f">%s</text></g>', px(lon), py(lat) + dy + 31, label))
+         paste0(sprintf('<text text-anchor="middle" x="%.1f" y="%.1f">%s</text>', px(lon), py(lat) + dy + 31 + 12 * (seq_along(label) - 1), label), collapse = ""), "</g>")
+}
+# a two-headed arrow lying along a route, at the part of it nearest to lon, lat
+twoway <- function(route, lon, lat, class) {
+  best <- list(d = Inf)
+  for (p in route) {
+    m <- matrix(as.numeric(unlist(strsplit(sub("^M", "", p), "[L ]"))), ncol = 2, byrow = TRUE)
+    for (i in seq_len(nrow(m) - 1)) {
+      v <- m[i + 1, ] - m[i, ]; u <- max(0, min(1, sum((c(px(lon), py(lat)) - m[i, ]) * v) / max(sum(v^2), 1e-9)))
+      at <- m[i, ] + u * v; d <- sum((at - c(px(lon), py(lat)))^2)
+      if (d < best$d) best <- list(d = d, at = at, a = atan2(v[2], v[1]) * 180 / pi)
+    }
+  }
+  sprintf('<path class="twoway %s" transform="translate(%.1f %.1f) rotate(%.0f)%s" d="M-9 0H9M-5 -3.2L-9 0L-5 3.2M5 -3.2L9 0L5 3.2"/>', class, best$at[1], best$at[2], best$a, if (class == "on-yellow") " translate(0 11)" else "")
 }
 svg <- paste0(
-  sprintf('<svg class="edc-count" viewBox="0 0 %d %d" role="img" aria-label="Map of Picardy Place: 57%% of cyclists passed the counter, 26%% went by York Place, 17%% used the road">', width, height),
+  sprintf('<svg class="edc-count" viewBox="0 0 %d %d" role="img" aria-label="Map of Picardy Place: 57%% of cyclists passed the counter, 26%% went by York Place without passing it, 17%% used the road without passing it">', width, height),
   draw(green, "green"), draw(plaza, "plaza"), draw(land, "land"), draw(foot, "foot"), draw(road, "road"), draw(zebra, "zebra"), draw(tram, "tram"), draw(lane, "lane"),
   draw(east, "flow", ' style="stroke:#0073C2;stroke-width:9"'),
   draw(york, "flow", ' style="stroke:#EFC000;stroke-width:6"'),
   draw(north, "flow", ' style="stroke:#CD534C;stroke-width:5"'),
   paste(arrows, collapse = ""), paste(dots, collapse = ""),
+  twoway(east, -3.18560, 55.95696, "on-blue"), twoway(east, -3.18645, 55.95622, "on-blue"),
+  twoway(york, -3.18760, 55.95657, "on-yellow"), twoway(york, -3.18668, 55.95672, "on-yellow"),
   text(-3.18548, 55.95722, "Leith Walk", turn = -40), text(-3.18786, 55.95650, "York Place", turn = -14),
   text(-3.18672, 55.95586, "Leith Street", anchor = "end"), text(-3.18790, 55.95704, "Broughton St", turn = 52),
-  text(-3.18668, 55.95703, "Picardy Place", turn = -17),
+  text(-3.18690, 55.95692, "Picardy Place", turn = -17),
   text(-3.18566, 55.95620, "Omni Centre", class = "place"), text(-3.18778, 55.95590, "St Mary's Cathedral", class = "place minor"),
   text(-3.18716, 55.95579, "St James Quarter", class = "place minor"), text(-3.18728, 55.95603, "Little King St", class = "street minor", turn = -32),
   text(-3.18690, 55.95668, "Tram stop", class = "place minor", turn = -14),
   badge(-3.18566, 55.95649, "57%", "passed the counter", "#0073C2", 4),
-  badge(-3.18752, 55.95632, "26%", "to or from York Place", "#EFC000", 0),
-  badge(-3.18650, 55.95730, "17%", "on the road", "#CD534C", 4),
+  badge(-3.18752, 55.95632, "26%", c("to or from York Place,", "not passing the counter"), "#EFC000", 0),
+  badge(-3.18650, 55.95730, "17%", c("on the road,", "not passing the counter"), "#CD534C", 4),
   sprintf('<circle class="counter" cx="%.1f" cy="%.1f" r="7"/>', px(counter[1]), py(counter[2])),
   sprintf('<line class="leader" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>', px(counter[1]) + 7, py(counter[2]), px(-3.18590), py(counter[2])),
   text(-3.18587, counter[2] - 0.000025, "Counter", class = "name", anchor = "start"),
