@@ -120,9 +120,9 @@ edchart_waffle <- function(data, panels, colours, title, subtitle = NULL, source
 
 # Sankey: boxes on the left flow to boxes on the right. flows: from, to, n. `left` and
 # `right` give each side's order, top down; `colours` named by node (ribbons take the
-# colour of where they end up, faint if nothing changes); `split`: a node drawn half and half
+# colour of where they end up, faint if nothing changes)
 edchart_sankey <- function(flows, left, right, colours, title, subtitle = NULL, source = NULL,
-                           heads = c("Now", "Could"), split = list(), height = 520, gap = 22, unit = "commuters") {
+                           heads = c("Now", "Could"), height = 520, gap = 22, unit = "commuters") {
   total <- sum(flows$n)
   stopifnot(all(flows$from %in% left), all(flows$to %in% right))
   scale <- (height - gap * (max(length(left), length(right)) - 1)) / total
@@ -141,18 +141,15 @@ edchart_sankey <- function(flows, left, right, colours, title, subtitle = NULL, 
   same <- f$from == f$to
   ribbons <- paste0(vapply(order(!same), function(i) {          # unchanged ones underneath
     tip <- paste0(f$from[i], if (same[i]) " now and could: " else paste0(" now, could be ", tolower(f$to[i]), ": "), num(f$n[i]), " ", unit)
-    fill <- if (f$to[i] %in% names(split)) split[[f$to[i]]] else colours[[f$to[i]]]    # a split node gets one stripe per colour
-    h <- f$n[i] * scale / length(fill); k <- seq_along(fill) - 1
-    a <- f$y0[i] + k * h; b <- f$y1[i] + k * h
-    paste0(sprintf('<path class="%s" style="fill:%s" title="%s" d="M0,%.2fC50,%.2f 50,%.2f 100,%.2fL100,%.2fC50,%.2f 50,%.2f 0,%.2fZ"/>',
-                   if (same[i]) "same" else "", fill, .edc_esc(tip), a, a, b, b, b + h, b + h, a + h, a + h), collapse = "")
+    h <- f$n[i] * scale; a <- f$y0[i]; b <- f$y1[i]
+    sprintf('<path class="%s" style="fill:%s" title="%s" d="M0,%.2fC50,%.2f 50,%.2f 100,%.2fL100,%.2fC50,%.2f 50,%.2f 0,%.2fZ"/>',
+            if (same[i]) "same" else "", colours[[f$to[i]]], .edc_esc(tip), a, a, b, b, b + h, b + h, a + h, a + h)
   }, ""), collapse = "")
-  css <- function(k) if (k %in% names(split)) paste0("linear-gradient(", split[[k]][1], " 50%,", split[[k]][2], " 50%)") else colours[[k]]
   side <- function(B, cls, head) paste0('<div class="edc-sk-', cls, '">', paste0(
     '<span style="top:', sprintf("%.2f", B$top + B$h / 2), 'px" title="', .edc_esc(paste0(B$node, ", ", tolower(head), ": ", num(B$n), " ", unit)), '">',
     .edc_esc(B$node), " <b>", round(100 * B$n / total), "%</b></span>", collapse = ""), "</div>")
   bars <- function(B, cls) paste0('<i class="', cls, '" style="top:', sprintf("%.2f", B$top), "px;height:", sprintf("%.2f", B$h),
-                                  "px;background:", vapply(B$node, css, ""), '"></i>', collapse = "")
+                                  "px;background:", unname(colours[B$node]), '"></i>', collapse = "")
   body <- paste0('<div class="edc-sankey"><div class="edc-sk-head"><b>', heads[1], "</b><b>", heads[2], "</b></div>",
                  '<div class="edc-sk-body" style="height:', height, 'px">', side(L, "left", heads[1]),
                  '<div class="edc-sk-flow"><svg viewBox="0 0 100 ', height, '" preserveAspectRatio="none" aria-hidden="true">',

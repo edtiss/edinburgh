@@ -48,7 +48,12 @@ local({
   sankey <- bind_rows(stay,
                       moved %>% transmute(from = "Drive", to, n = drive),
                       moved %>% transmute(from = "Passenger or other", to, n = all - drive)) %>%
-    mutate(to = if_else(to == "Car unavoidable", "Car", to), n = round(n, 1)) %>% filter(n > 0.5)
+    # active travel first: walk, then cycle, then public transport, then car.
+    # possible_for() already tries walking first; its "Public transport or cycle"
+    # commutes are within cycling distance, so they go to cycling. Its "Public
+    # transport" ones are all too far to cycle
+    mutate(to = recode(to, "Car unavoidable" = "Car", "Public transport or cycle" = "Cycle")) %>%
+    group_by(from, to) %>% summarise(n = round(sum(n), 1), .groups = "drop") %>% filter(n > 0.5)
   stopifnot(abs(sum(sankey$n) - sum(now$n)) < 5, all(sankey$n > 0),
             abs(sum(sankey$n[sankey$from == "Drive"]) - now$n[now$mode == "Drive"]) < 5)
   write_csv(sankey, file.path(out, "commute_sankey.csv"))
