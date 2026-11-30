@@ -33,8 +33,11 @@ local({
   }
   # check: without any spare room this is the housing project's own table
   stopifnot(all(abs(flows(rules$bedrooms_needed)$households - read.csv(at("data", "bedroom_flows.csv"))$households) <= 1))
-  family <- grepl("dependent child|children", rules$census_household_type, ignore.case = TRUE) &
-    !grepl("non-dependent", rules$census_household_type)
+  # only households with dependent children ("No children" and "non-dependent" must not count)
+  family <- grepl("dependent child|three or more children", rules$census_household_type) &
+    !grepl("No children|non-dependent", rules$census_household_type)
+  stopifnot(any(family), all(rules$bedrooms_needed[family] >= 2))
+  print(rules$census_household_type[family])
   out <- flows(pmin(rules$bedrooms_needed + family, 4))
   write.csv(out, "projects/housing/data/bedroom_flows_children.csv", row.names = FALSE)
   need <- pmin(rules$bedrooms_needed + family, 4)

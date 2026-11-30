@@ -74,7 +74,7 @@ Bedrooms with a spare room for households with children
 Edinburgh households, 2022; a room for every child, plus one spare where there are children, flows estimated
 
 @@ rooms_children
-If households with children are also allowed a spare room, 45% of households need one bedroom (19% live in one), 19% need two (41% live in two), 21% three (25% live in three) and 14% four or more (15% live in four or more). Of the roughly 95,000 households with dependent children, about a third do not have that spare room, including around 9% with fewer bedrooms than they need.
+If households with children are also allowed a spare room, 64% of households need one bedroom (19% live in one), fewer than 1% need two (41% live in two), 21% three (25% live in three) and 14% four or more (15% live in four or more). Of the roughly 50,000 households with dependent children, about half do not have that spare room, including around 16% with fewer bedrooms than they need. These flows are estimates, as the census does not directly link household type to the number of bedrooms.
 
 @@ tab_spare
 Spare room: everyone
