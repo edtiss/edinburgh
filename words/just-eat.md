@@ -5,16 +5,16 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Hire bikes
 
 @@ subtitle
-Where Edinburgh's hire bikes went, using data from the Just Eat Cycles scheme.
+How people use hire bikes, using data from the Just Eat Cycles scheme.
 
 @@ pending
-This uses data from the earlier Just Eat Cycles scheme, 15 September 2018 to 17 September 2021. Data from Voi Bikes is awaited.
+This analysis is designed for the new Voi Bikes scheme. So far, as far as I am aware, no data has been shared with me or the council.
 
 @@ intro
-Data from the city's previous hire bike scheme, Just Eat, helps show where there is latent demand for cycling, and where more cycle infrastructure is needed.
+Data from hire bike schemes is useful for identifying where latent demand for cycling is. Hire bikes solve the upfront cost issue, storage issues and the fear of theft.
 
 @@ map_link
-A day of trips replayed, and every route.
+One day in the Just Eat scheme, animated.
 
 @@ finding_trips
 trips
@@ -44,7 +44,7 @@ I have requested data from Voi several times. The council does not have access t
 Method
 
 @@ method
-The trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. The map shows the route CycleStreets suggests between the two docking stations, where it found one. Times are UK time.
+The trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. The map shows the route CycleStreets suggests between the two docking stations, where it found one.
 
 @@ map_intro
-"Live day" replays Saturday 20 June 2020. "All routes" draws every trip with a street route.
+One day, animated: Saturday 20 June 2020. "All routes" shows every trip with a street route.
