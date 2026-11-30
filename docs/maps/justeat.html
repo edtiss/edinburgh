@@ -89,12 +89,12 @@ const THEMES = {
     // busier streets darker
     route: t => ramp(['#7AA6DC', '#0073C2', '#003C67'], t),
     station: { stroke: true, color: '#1b2127', weight: 0.8, fillColor: '#EFC000' },
-    street: '0,60,103', cyclist: '#0073C2', glow: 0, flashCore: '255,236,150'
+    cyclist: '#0073C2', glow: 0, flashCore: '255,236,150'
   },
   dark: {
     // busier streets brighter, as on the commuting maps
     route: t => ramp(['#003C67', '#0073C2', '#7AA6DC', '#E8F0FA'], t), station: { stroke: false, fillColor: '#EFC000' },
-    street: '150,195,255', cyclist: '#7AA6DC', glow: 6, flashCore: '255,255,255'
+    cyclist: '#7AA6DC', glow: 6, flashCore: '255,255,255'
   }
 };
 const theme = () => THEMES[dark ? 'dark' : 'light'];
@@ -143,7 +143,7 @@ function buildRouteLayer() {
 }
 let routeLayer = null;
 
-// ---- Live day: cyclists, station flashes and streets building up ----
+// ---- Live day: cyclists and station flashes ----
 
 const liveStations = L.layerGroup(STATIONS.map(s =>
   L.circleMarker([s.lat, s.lon], { radius: 10, opacity: 0, fillOpacity: 0, weight: 0 })
@@ -181,21 +181,6 @@ const trips = DATA.trips.map(t => ({ route: t[0], start: fromStart(t[1]), travel
 const departures = STATIONS.map(() => []), arrivals = STATIONS.map(() => []);
 trips.forEach(t => { departures[t.from].push(t.start); arrivals[t.to].push((t.start + t.travel) % LOOP); });
 
-// segments grouped by how busy they are over the whole day (square-root scale)
-const N_TIERS = 16, N_STEPS = 6;
-const counts = DATA.daySegments.map(s => s[4]);
-const lo = Math.sqrt(counts.reduce((m, v) => Math.min(m, v), Infinity));
-const hi = Math.sqrt(counts.reduce((m, v) => Math.max(m, v), 1));
-const segments = DATA.daySegments.map(s => ({
-  a: [s[0], s[1]], b: [s[2], s[3]], starts: s[5].map(fromStart).sort((a, b) => a - b),
-  tier: Math.min(N_TIERS - 1, Math.floor((Math.sqrt(s[4]) - lo) / Math.max(1e-6, hi - lo) * N_TIERS))
-}));
-function shareStarted(starts, t) {       // share of a street's trips that have set off by time t
-  let a = 0, b = starts.length;
-  while (a < b) { const mid = (a + b) >> 1; if (starts[mid] <= t) a = mid + 1; else b = mid; }
-  return a / starts.length;
-}
-
 // Speed follows how busy the day is: faster when few people are riding, slower
 // when many are, with the whole day taking about AUTO_SECONDS
 const AUTO_SECONDS = 120, SAMPLES = 300;
@@ -231,27 +216,6 @@ function drawLive(now) {
   clock.textContent = 'Time: ' + String(Math.floor(hours + DAY_START) % 24).padStart(2, '0') + ':' + String(Math.floor(hours % 1 * 60)).padStart(2, '0');
   const size = map.getSize();
   ctx.clearRect(0, 0, size.x, size.y);
-
-  const groups = new Map();
-  segments.forEach(s => {
-    const step = Math.min(N_STEPS - 1, Math.floor(shareStarted(s.starts, now) * N_STEPS));
-    if (step === 0) return;
-    const key = s.tier * N_STEPS + step;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(s);
-  });
-  ctx.lineCap = 'round';
-  groups.forEach((group, key) => {
-    const centre = (Math.floor(key / N_STEPS) + 0.5) / N_TIERS;
-    ctx.beginPath();
-    group.forEach(s => {
-      const a = map.latLngToContainerPoint(s.a), b = map.latLngToContainerPoint(s.b);
-      ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-    });
-    ctx.strokeStyle = 'rgba(' + colours.street + ',' + (0.18 + 0.65 * centre) * (key % N_STEPS) / N_STEPS + ')';
-    ctx.lineWidth = 0.6 + 5.5 * centre;
-    ctx.stroke();
-  });
 
   STATIONS.forEach((s, i) => {          // amber for a departure, smaller red for an arrival
     const p = map.latLngToContainerPoint([s.lat, s.lon]);

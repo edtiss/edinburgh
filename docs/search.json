@@ -123,7 +123,7 @@
     "href": "projects/justeat/index.html",
     "title": "Hire bikes",
     "section": "",
-    "text": "This uses data from the earlier Just Eat Cycles scheme, 15 September 2018 to 17 September 2021. Data from Voi Bikes is awaited.\nData from the city’s previous hire bike scheme, Just Eat, helps show where there is latent demand for cycling, and where more cycle infrastructure is needed.\nJust Eat hire bike trips in Edinburgh, by monthSeptember 2018 to September 2021; the first and last months are part monthsTrips05,00010,00015,00020,00025,00030,000201920202021Data: Just Eat Cycles open trip data; graph by @edtiss\nThe busiest day was 20 June 2020, with 1,965 trips. Meadows East was the busiest docking station, and the most travelled pair was Duke Street and Portobello - Kings Road, with 2,768 trips. 31% of trips were at the weekend."
+    "text": "This analysis is designed for the new Voi Bikes scheme. So far, as far as I am aware, no data has been shared with me or the council.\nData from hire bike schemes is useful for identifying where latent demand for cycling is. Hire bikes solve the upfront cost issue, storage issues and the fear of theft.\nJust Eat hire bike trips in Edinburgh, by monthSeptember 2018 to September 2021; the first and last months are part monthsTrips05,00010,00015,00020,00025,00030,000201920202021Data: Just Eat Cycles open trip data; graph by @edtiss\nThe busiest day was 20 June 2020, with 1,965 trips. Meadows East was the busiest docking station, and the most travelled pair was Duke Street and Portobello - Kings Road, with 2,768 trips. 31% of trips were at the weekend."
   },
   {
     "objectID": "projects/justeat/index.html#voi-bikes",
@@ -137,7 +137,7 @@
     "href": "projects/justeat/index.html#method",
     "title": "Hire bikes",
     "section": "Method",
-    "text": "Method\nThe trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. The map shows the route CycleStreets suggests between the two docking stations, where it found one. Times are UK time.\n\n\n\n\n\n\nNoteData\n\n\n\n\nTrips: Just Eat Cycles open trip data, September 2018 to September 2021\nRoutes: CycleStreets, from OpenStreetMap data (© OpenStreetMap contributors)\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
+    "text": "Method\nThe trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. The map shows the route CycleStreets suggests between the two docking stations, where it found one.\n\n\n\n\n\n\nNoteData\n\n\n\n\nTrips: Just Eat Cycles open trip data, September 2018 to September 2021\nRoutes: CycleStreets, from OpenStreetMap data (© OpenStreetMap contributors)\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
   },
   {
     "objectID": "projects/junction-costs/index.html",
@@ -361,7 +361,7 @@
     "href": "projects/justeat/map.html",
     "title": "Hire bikes: interactive map",
     "section": "",
-    "text": "“Live day” replays Saturday 20 June 2020. “All routes” draws every trip with a street route.\n\n\n\nFull screen"
+    "text": "One day, animated: Saturday 20 June 2020. “All routes” shows every trip with a street route.\n\n\n\nFull screen"
   },
   {
     "objectID": "projects/picardy/index.html",
