@@ -61,7 +61,7 @@ Uncertainty
 These figures are rough, and probably at the high end. The busiest stretch, at about {busy} trips a day, is around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. The walking figure is the least certain. Hills, junction delays, the quality of the entrances and short cycle trips inside one area are not modelled.
 
 @@ map_intro
-Switch between the commutes that would use the path and all commutes. The path is shown in red.
+Switch between commutes and social trips. Routes using the path are shown in yellow.
 
 @@ scaling
 I scale the cycle commute up by {factor} to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland's 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow {ratio} people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.

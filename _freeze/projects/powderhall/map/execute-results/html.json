@@ -1,8 +1,8 @@
 {
-  "hash": "b0f0f1b1a9548f5db574d555c32d3de1",
+  "hash": "4fbacdbfb40905995bdf7672e4899cfc",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: a39f253d09d1d666a66a978481baf7dc\ntitle: \"Powderhall path: interactive map\"\ndescription: \"Commute routes that would use the proposed Powderhall path, on foot and by bike.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nSwitch between the commutes that would use the path and all commutes. The path is shown in red.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\nwords-version: b1fc41c73c4ba8bcdf986559f327ce91\ntitle: \"Powderhall path: interactive map\"\ndescription: \"Commute routes that would use the proposed Powderhall path, on foot and by bike.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nSwitch between commutes and social trips. Routes using the path are shown in yellow.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
     "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"

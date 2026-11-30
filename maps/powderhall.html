@@ -8,9 +8,9 @@
   /* Routes over the same grey background map as the cycle hangar map */
   .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
   :root{--bg:#f4f5f6;--panel:#fff;--fg:#1b2127;--muted:#5d6a75;--line:#cfd5da;--ramp:#1b2127;
-    --c-all:#CD534C;--c-pbike:#4A6990;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2}
+    --c-path:#E0A800;--c-all:#CD534C;--c-pbike:#4A6990;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2}
   body.ui-dark{--bg:#101316;--panel:#14171c;--fg:#e8ecef;--muted:#a9b3bc;--line:#38414a;--ramp:#e8ecef;
-    --c-all:#CD534C;--c-pbike:#7AA6DC;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2;color-scheme:dark}
+    --c-path:#EFC000;--c-all:#CD534C;--c-pbike:#7AA6DC;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2;color-scheme:dark}
   html,body{height:100%;margin:0;font-family:Inter,system-ui,sans-serif;color:var(--fg);background:var(--bg)}
   #wrap{position:relative;height:100%;min-height:480px}
   #map{position:absolute;inset:0;background:var(--bg);font-family:inherit}
@@ -24,6 +24,7 @@
   .tabs{display:flex;border-bottom:1px solid var(--line);gap:4px}
   .tabs button{flex:1;font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:2px 0 6px;cursor:pointer}
   .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--c-all)}
+  .tabs #t-social[aria-selected=true]{border-bottom-color:var(--c-bike)}
   .tab{display:flex;flex-direction:column;gap:8px;min-height:0}
   #places{max-height:min(230px,30vh);overflow:auto;border-top:1px solid var(--line);padding-top:8px;gap:4px}
   #clear{align-self:flex-start;font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
@@ -45,27 +46,27 @@
   </div>
   <div class="tab" id="commutes">
   <div class="modes" id="modes">
-    <label><input type="radio" name="mode" value="all" checked><span class="sw" style="background:var(--c-all)"></span>Total potential, walking and cycling</label>
-    <label><input type="radio" name="mode" value="pbike"><span class="sw" style="background:var(--c-pbike)"></span>Potential cycling</label>
-    <label><input type="radio" name="mode" value="pwalk"><span class="sw" style="background:var(--c-pwalk)"></span>Potential walking</label>
-    <label><input type="radio" name="mode" value="walk"><span class="sw" style="background:var(--c-walk)"></span>People who walk to work today</label>
-    <label><input type="radio" name="mode" value="bike"><span class="sw" style="background:var(--c-bike)"></span>People who cycle to work today</label>
+    <label><input type="radio" name="mode" value="all" checked>Total potential, walking and cycling</label>
+    <label><input type="radio" name="mode" value="pbike">Potential cycling</label>
+    <label><input type="radio" name="mode" value="pwalk">Potential walking</label>
+    <label><input type="radio" name="mode" value="walk">People who walk to work today</label>
+    <label><input type="radio" name="mode" value="bike">People who cycle to work today</label>
   </div>
   <div class="modes" id="scope">
-    <label><input type="radio" name="scope" value="0">All commutes</label>
-    <label><input type="radio" name="scope" value="4" checked>Only commutes using the Powderhall path</label>
+    <label><input type="radio" name="scope" value="0"><span class="sw" style="background:var(--c-all)"></span>All commutes</label>
+    <label><input type="radio" name="scope" value="4" checked><span class="sw" style="background:var(--c-path)"></span>Only commutes using the Powderhall path</label>
   </div>
   <p class="note">Potential is today&rsquo;s commuters plus half of the drivers who could walk (up to 2.7 km) or cycle (up to 6.4 km) along streets and paths. Widths are scaled to the busiest street in each view. Dots are the path&rsquo;s entrances. Walking is not checked against counts; single streets can be well out, and roads near Broxburn are unreliable.</p>
   </div>
   <div class="tab" id="social" hidden>
     <div class="modes" id="sscope">
-      <label><input type="radio" name="sscope" value="0">All social trips</label>
-      <label><input type="radio" name="sscope" value="1" checked>Only trips using the Powderhall path</label>
+      <label><input type="radio" name="sscope" value="0"><span class="sw" style="background:var(--c-bike)"></span>All social trips</label>
+      <label><input type="radio" name="sscope" value="1" checked><span class="sw" style="background:var(--c-path)"></span>Only trips using the Powderhall path</label>
     </div>
     <div class="modes" id="places"></div>
     <button type="button" id="clear">Clear all</button>
     <p id="placeinfo"></p>
-    <p class="note">Edinburgh residents within walking or cycling distance of each place (potential reach, not trips). Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus Waverley station for comparison. Click a yellow dot to add or remove a place.</p>
+    <p class="note">Edinburgh residents within walking or cycling distance of each place (potential reach, not trips). Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus Waverley station for comparison. Click a white dot to add or remove a place.</p>
   </div>
 </div></div>
 <script src="../assets/sun.js"></script>
@@ -82,11 +83,11 @@
       walk = function (l) { return l[1][off + 2]; }, carWalk = function (l) { return l[1][off + 3]; };
   var potBike = function (l) { return bike(l) + SHARE * carBike(l); }, potWalk = function (l) { return walk(l) + SHARE * carWalk(l); };
   var VIEWS = {
-    all:   {color: '--c-all',   val: function (l) { return potBike(l) + potWalk(l); }, what: 'potential walking and cycling commute trips'},
-    pbike: {color: '--c-pbike', val: potBike, what: 'potential cycling commute trips'},
-    pwalk: {color: '--c-pwalk', val: potWalk, what: 'potential walking commute trips'},
-    walk:  {color: '--c-walk',  val: walk, what: 'walking commute trips today'},
-    bike:  {color: '--c-bike',  val: bike, what: 'cycling commute trips today'}
+    all:   {val: function (l) { return potBike(l) + potWalk(l); }, what: 'potential walking and cycling commute trips'},
+    pbike: {val: potBike, what: 'potential cycling commute trips'},
+    pwalk: {val: potWalk, what: 'potential walking commute trips'},
+    walk:  {val: walk, what: 'walking commute trips today'},
+    bike:  {val: bike, what: 'cycling commute trips today'}
   };
   var css = function (n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); };
   var fmt = function (n) { return Math.round(n).toLocaleString('en-GB'); };
@@ -104,7 +105,7 @@
   var hundred = function (n) { return fmt(Math.round(n / 100) * 100); };
   function drawSocial() {
     if (!social) return;
-    var col = css('--c-all');   // same colour and widths as the combined walking and cycling commute view
+    var col = css(spath ? '--c-path' : '--c-bike');   // same widths as the commute views
     var shown = social.lines.map(function (l) {
       var v = l[3], n = 0;
       for (var i = 0; i < v.length; i += 3) if (chosen[v[i]]) n += v[i + 1 + spath];
@@ -124,7 +125,7 @@
     if (!social || tab !== 'social') return;
     social.places.forEach(function (p, i) {
       var on = !!chosen[i];
-      L.circleMarker([p.lat, p.lon], {renderer: dots, pane: 'entries', radius: on ? 10 : 6, color: css('--fg'), weight: on ? 3 : 1, fillColor: '#EFC000', fillOpacity: on ? 1 : 0.75})
+      L.circleMarker([p.lat, p.lon], {renderer: dots, pane: 'entries', radius: on ? 10 : 6, color: css('--fg'), weight: on ? 3 : 1.5, fillColor: css(on ? '--fg' : '--panel'), fillOpacity: 1})
         .bindTooltip(p.name, {direction: 'top', offset: [0, -8]}).on('click', function () { toggle(i, !chosen[i]); }).addTo(spots);
     });
   }
@@ -151,7 +152,7 @@
     if (!data) return;
     lines.clearLayers();
     if (tab === 'social') { drawSocial(); return; }
-    var v = VIEWS[mode], col = css(v.color);
+    var v = VIEWS[mode], col = css(off ? '--c-path' : '--c-all');
     var max = data.lines.reduce(function (m, l) { return Math.max(m, v.val(l)); }, 1);
     var shown = data.lines.filter(function (l) { return v.val(l) >= (off ? 2 : 10); }).sort(function (p, q) { return v.val(p) - v.val(q); });
     shown.forEach(function (l) {
