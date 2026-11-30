@@ -23,7 +23,7 @@ pedestrians hit on the pavement: drivers v cyclists
 Injury costs by other party
 
 @@ party
-Where a vehicle and a pedestrian collide, police record contributory factors on each side about equally. Looking at the cost of injuries, the split between drivers and cyclists is {drivers}% to {cyclists}%.
+Police records suggest that contributory factors in collisions between vehicles and pedestrians are split roughly equally between the two. Measured by the cost of injuries, the split between drivers and cyclists is {drivers}% to {cyclists}%.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type
@@ -35,7 +35,7 @@ Cost of injuries, 2021 to 2025, at 2027 prices
 Pedestrian casualties: drivers v cyclists
 
 @@ pedestrians
-On the pavement, drivers hit {pave_d} pedestrians and cyclists hit {pave_c}. On or near a crossing it was {cross_d} and {cross_c}.
+Drivers hit {pave_d} pedestrians on the pavement, compared with {pave_c} hit by cyclists. On or near a crossing, the figures were {cross_d} and {cross_c}.
 
 @@ chart_pedestrians
 Pedestrians hit in Edinburgh: drivers v cyclists
@@ -47,7 +47,7 @@ Pedestrians hurt, by where they were, 2021 to 2025
 Costliest junctions
 
 @@ costliest
-Cycling around Leith Walk has grown rapidly. Unless the streets next to it are made safe, injuries at places like Dalmeny Street and Easter Road are likely to rise too. A single death, at about £3 million, can put a junction near the top.
+Cycling around Leith Walk has grown significantly. Unless adjacent streets are made safe, we can expect injuries to rise at junctions such as Dalmeny Street and Easter Road. A single death, valued at about £3 million, can place a junction near the top of the ranking.
 
 @@ chart_costliest
 Edinburgh's costliest junctions
@@ -59,7 +59,7 @@ Cost of collisions by who was injured, 2021 to 2025, at 2027 prices
 Most dangerous junctions
 
 @@ dangerous
-Junctions are particularly important for cyclists' safety.
+Junctions are a particular risk for cyclists, so they are an important place to focus.
 
 @@ chart_dangerous
 Edinburgh's most dangerous junctions
@@ -71,16 +71,16 @@ Number of injury collisions at each junction, 2021 to 2025
 Method
 
 @@ method
-Costs use the Department for Transport's figures for what it is worth to prevent a collision, covering medical care, lost work and the human cost of a death or life-changing injury. They are the 2025 values for the severity police recorded, raised to 2027 prices using the Treasury's inflation forecast (about 5.2%).
+The cost of each collision is the Department for Transport's value of preventing it, which covers medical care, lost output and the human cost of a death or life-changing injury. I use the 2025 values for the severity recorded by police, uprated to 2027 prices using the Treasury's inflation forecast (about 5.2%).
 
-Each collision's cost is divided among those hurt, according to how badly. In the chart by other party, if nobody else was involved, the cost goes against the vehicle the injured person was in or on. "Drivers" means cars, vans, lorries, buses and motorbikes.
+The cost of each collision is divided between the people injured, according to how badly each was hurt. In the chart by other party, where no one else was involved, the cost is assigned to the vehicle the injured person was in or on. "Drivers" covers cars, vans, lorries, buses and motorbikes.
 
-Junction rankings count collisions within 20 metres of a junction, while the headline totals count them all. The "most dangerous" ranking treats deadly and serious collisions the same, because whether a serious crash kills is largely chance.
+Junction rankings count collisions within 20 metres of a junction, while the headline totals count all collisions. The "most dangerous" ranking treats deadly and serious collisions equally, because whether a serious crash proves fatal is largely down to chance.
 
-The figures show who was involved, not who was at fault. They only include collisions reported to the police, and many walking and cycling injuries never are.
+The figures show who was involved, not who was at fault. They include only collisions reported to the police, and many walking and cycling injuries are never reported.
 
 @@ map_intro
 Junctions with a police-reported injury collision, 2021 to 2025.
 
 @@ dangerous_share
-Together these ten junctions account for only {share}% of the cost of all collisions. Most of the harm is spread across the city, so citywide measures are likely to do more than fixing one junction at a time.
+Together these ten junctions account for only {share}% of the cost of all collisions. Most of the harm is spread across the city, which suggests that citywide measures are likely to achieve more than treating junctions one at a time.

@@ -8,10 +8,10 @@ Energy
 Where Edinburgh's electricity comes from, and what generates it.
 
 @@ status
-Test version. These are model estimates, not measurements. Torness's share of Edinburgh's supply cannot yet be verified.
+This is a test version. The figures are model estimates, not measurements, and Torness's share of Edinburgh's supply cannot yet be verified.
 
 @@ intro
-By this estimate, wind supplied {wind}% of Edinburgh's electricity in the 12 months to 18 November 2026, nuclear {nuclear}% and gas {gas}%.
+I estimate that wind supplied {wind}% of Edinburgh's electricity in the 12 months to 18 November 2026, with nuclear supplying {nuclear}% and gas {gas}%.
 
 @@ finding_wind
 wind (range {range} in checks)
@@ -38,19 +38,19 @@ Estimated share by place of generation, 12 months to 18 November 2026
 How it is estimated
 
 @@ method
-The model follows electricity across Scotland's high-voltage network, half hour by half hour. Using power station output and estimated demand, it works out the flow on each line, assuming that the power leaving a substation has the same mix as the power going in. This is a way of sharing out the totals: individual electrons can't be traced, and it says nothing about who buys what.
+The model traces electricity across Scotland's high-voltage network, half hour by half hour. It uses power station output and estimated demand to calculate the flow on each line, and assumes that power leaving a substation has the same mix as the power entering it. This is a way of apportioning the totals: individual electrons cannot be traced, and the results say nothing about who buys what.
 
 @@ heading_limits
 Uncertainty
 
 @@ limits
-I ran the model 38 times, changing one assumption each time, and the ranges show how much the results move. The biggest uncertainty is around Torness: switching off one nearby line raises nuclear from 13% to 22%, and there are no measurements for those lines. Elsewhere the model matches SP Energy Networks' measurements reasonably well, although some settings were tuned using part of that data. Single days are much less certain than the yearly average. Published figures for South Scotland show far more nuclear, but they measure something different.
+I ran the model 38 times, changing one assumption each time, and the ranges show how far the results move. The largest uncertainty is around Torness: switching off one nearby line raises nuclear from 13% to 22%, and there are no measurements for those lines. Elsewhere the model agrees reasonably well with SP Energy Networks' measurements, although some settings were tuned using part of that data. Figures for single days are much less certain than the yearly average. Published figures for South Scotland show far more nuclear, but they measure something different.
 
 @@ heading_next
 Still to come
 
 @@ next
-Live figures, and gas and water if the data exists.
+I plan to add live figures, and gas and water if the data is available.
 
 @@ sources
 National Energy System Operator (Open Data Licence), Elexon BMRS, SP Energy Networks (CC BY 4.0), Sheffield Solar PV_Live, Carbon Intensity API, Department for Energy Security and Net Zero renewables register, Power Station Dictionary, OpenStreetMap contributors (ODbL), ONS and Scottish Government boundaries. Model and charts: @edtiss.
@@ -59,5 +59,4 @@ National Energy System Operator (Open Data Licence), Elexon BMRS, SP Energy Netw
 Every power station and its share, on a map.
 
 @@ map_intro
-Model estimates, a test version: each circle is a source of Edinburgh's electricity, sized by its share.
-
+These are model estimates from a test version. Each circle is a source of Edinburgh's electricity, sized by its share.

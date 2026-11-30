@@ -1,5 +1,5 @@
 ---
-words-version: ad5f8e59bb1da966c9f9d841c5b07f6d
+words-version: bd4cc5fb436d56a23a227d3d9359ab75
 title: "Housing"
 subtitle: "Dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29

@@ -14,9 +14,9 @@ Since 2001 the number of homes in Edinburgh's commuter area has grown faster tha
 People and homes
 
 @@ homes
-Many people who work in Edinburgh live in neighbouring council areas, so it makes sense to look at them together: Edinburgh, Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders. Each counts according to how many Edinburgh workers live there, which gives Edinburgh itself 70% of the weight.
+Many people who work in Edinburgh live in neighbouring council areas, which form part of the same housing market. I have combined Edinburgh, Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders, weighting each by the number of Edinburgh workers who live there. This gives Edinburgh itself 70% of the weight.
 
-Between 2001 and 2025, the number of homes across this area rose by 26% and households by 23%, but the population by only 19%.
+Between 2001 and 2025, the number of homes across this area rose by 26% and households by 23%, while the population rose by only 19%.
 
 @@ chart_homes
 People and homes in Edinburgh's commuter area
@@ -54,12 +54,12 @@ Average house price, adult minimum wage and median full-time pay; 2002 = 100
 Bedrooms
 
 @@ rooms
-How many bedrooms does a household need? The Department for Work and Pensions has rules for this, used to work out help with rent: couples share a room, everyone else aged 16 or over gets their own, and younger children are often expected to share. I have been more generous and given every child their own room.
+The Department for Work and Pensions sets rules on how many bedrooms a household needs, which it uses to calculate help with rent. Couples share a room, everyone else aged 16 or over has their own, and younger children are often expected to share. I have been more generous and given every child their own room.
 
-By that measure, in 2022 64% of Edinburgh households needed one bedroom, but only 19% lived in a one bedroom home. About 58% had more bedrooms than they needed, including 62% of people living alone. That adds up to about 175,000 spare bedrooms, 30% of all bedrooms in occupied homes.
+On that basis, in 2022 64% of Edinburgh households needed one bedroom, but only 19% lived in a one bedroom home. About 58% had more bedrooms than they needed, including 62% of people living alone. This amounts to about 175,000 spare bedrooms, 30% of all bedrooms in occupied homes.
 
 @@ rooms_spare
-Even if every household gets one spare room, about 21% would still have a bedroom left over. In that case 64% would need two bedrooms (41% live in a two bedroom home), 10% would need three (25% live in one) and 26% four or more (15% do).
+Even allowing every household one spare room, about 21% would still have a bedroom to spare. On this measure, 64% would need two bedrooms (41% live in a two bedroom home), 10% would need three (25% live in one) and 26% four or more (15% live in one).
 
 @@ tab_rules
 A room for each child

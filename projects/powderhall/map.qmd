@@ -1,5 +1,5 @@
 ---
-words-version: 8e44aec5b5cb4808a5503b0352041058
+words-version: 95e113c249f43e870a4a199946d15509
 title: "Powderhall path: interactive map"
 description: "Commute routes that would use the proposed Powderhall path, on foot and by bike."
 page-layout: full

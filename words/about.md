@@ -9,9 +9,9 @@ Edinburgh Data Arsenal
 @@ body
 I'm Edward Tissiman (**@edtiss**). I live in Edinburgh.
 
-Charts and text are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.
+Please reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Text and charts are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and each dataset keeps its own licence, given on its page.
 
-Spotted a mistake? Tell me on [Bluesky](https://bsky.app/profile/edtiss.bsky.social).
+If you spot a mistake, please let me know on [Bluesky](https://bsky.app/profile/edtiss.bsky.social).
 
 ## Acknowledgements
 
