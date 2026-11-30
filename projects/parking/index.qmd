@@ -1,25 +1,7 @@
 ---
-words-version: dbc530ce390d5a42c304346ef606cf06
+words-version: 03d0306634dab61738553d7f78a6e530
 title: "Parking"
-subtitle: "Parking offences reported by the public, and parking fines, by location."
+subtitle: "Coming soon."
 categories: [Parking]
 description: "Parking in Edinburgh: coming soon."
 ---
-
-```{r setup}
-#| include: false
-source("R/words.R")
-source("R/site.R")
-say <- words("parking")
-```
-
-::: {.callout-note appearance="simple"}
-`r say("status")`
-:::
-
-```{r elsewhere}
-#| output: asis
-elsewhere(medium = "https://medium.com/@edward.tissiman/is-edinburgh-getting-soft-on-illegal-parking-b70a358c6536")
-```
-
-`r say("body")`
