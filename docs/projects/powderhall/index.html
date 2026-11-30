@@ -480,7 +480,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">How many people would use the Powderhall path?</h1>
-<p class="subtitle lead">A proposed walking and cycling path on an old railway line.</p>
+<p class="subtitle lead">A proposed extension to Edinburgh’s excellent path network, following the course of a disused railway.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Walking</div>
     <div class="quarto-category">Cycling</div>
@@ -534,11 +534,11 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <b>18,100</b><span>people live within a five-minute walk</span>
 </div>
 </div>
-<p>North Edinburgh has a network of paths on old railway lines, used by runners, cyclists and walkers. The Powderhall line could join it. It runs from Restalrig Road South, behind Meadowbank and under Leith Walk, to St Mark’s Park.</p>
-<p>As a cycle route it would be safer and quieter than the road. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.</p>
+<p>The Powderhall path could run from Restalrig Road South to St Mark’s Park, behind Meadowbank and under Leith Walk, linking in with the Chancelot and Warriston paths.</p>
+<p>As a cycle route it would be safer and quieter than the road. The council does not yet own the line. It has been negotiating with Network Rail for several years, and in November 2026 there was still no agreement. Updated estimates put the cost at £10 million to £15 million or more, and the council’s transport convener says there is no money for it at present, calling on the Scottish Government to contribute. The SNP pledged its support at the last Scottish Parliament election, and the <a href="https://powderhalllink.wordpress.com/">Powderhall.Link</a> campaign is pushing for a linear park with a walking and cycling route.</p>
 <section id="who-would-use-it" class="level2">
 <h2 class="anchored" data-anchor-id="who-would-use-it">Who would use it</h2>
-<p>About 770 people who already cycle to work would find the path their safest route, and for about 340 who walk to work it would be the shortest. Together they would make 1,500 trips a weekday by bike and 700 on foot.</p>
+<p>About 770 people who already cycle to work would find the path their safest route. Commuters would make 1,500 trips a weekday on it by bike.</p>
 <p>Add in social and leisure trips and the total is about 2,700 trips a day by bike and 8,100 on foot. If half the drivers with a short commute switched, it would be about 11,600.</p>
 <div class="cell">
 <div class="cell-output-display">
@@ -548,21 +548,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </section>
 <section id="getting-to-places" class="level2">
 <h2 class="anchored" data-anchor-id="getting-to-places">Getting to places</h2>
-<p>The path would help with social and leisure trips too, mostly across the north of the city. Journeys to and from the city centre would barely change.</p>
-<p>It would put a lot of people on a better route to some popular places. About 117,000 Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would have the path on their way there. For Easter Road stadium the figure is about 186,000, and for Newhaven Harbour about 91,000. The map shows more places.</p>
+<p>The path would benefit journeys across north Edinburgh, for social and leisure trips as well as commuting.</p>
+<p>About 117,000 Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would be able to use the path to get there. For Easter Road stadium the figure is about 186,000, and for Newhaven Harbour about 91,000. The map shows more places.</p>
 </section>
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">Method</h2>
-<p>I added the old railway (the Craigentinny and Powderhall Branch) to a map of Edinburgh’s streets from OpenStreetMap, with 12 entrances and a link from its north end to the Chancelot path.</p>
-<p>I then plotted commutes from the 2022 census twice, with and without the path, and counted everyone whose best route would use it. Cyclists are routed for safety rather than speed, avoiding busy roads and favouring cycle lanes and traffic-free paths. Walkers take the shortest route.</p>
+<p>I adjusted OpenStreetMap to include the new path along the old railway (the Craigentinny and Powderhall Branch), with 12 entrances and a link from its north end to the Chancelot path.</p>
+<p>I then plotted commutes from the 2022 census twice, with and without the path, and counted everyone whose best route would use it. The model assumes cyclists prioritise speed and safety, avoiding busy roads and favouring cycle lanes and traffic-free paths, while walkers take the shortest route.</p>
 <p>Drivers are counted as potential walkers if their route is 2.7 km or less, and potential cyclists if it is 6.4 km or less. Seven in ten of today’s walking and cycling commutes are within those distances.</p>
 <p>To keep this manageable, journeys are sampled: they start in the 10 most populated census output areas of each neighbourhood (about 38% of its residents) and end at 10 random street junctions in the workplace neighbourhood.</p>
 <p>For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey.</p>
-<p>Commuting is only part of the picture. To allow for social and leisure cycling on a traffic-free path, I multiply the commuter cycle trips by 1.75, and I assume 3 people on foot for every cyclist. Both are my own judgement. For comparison, a Cycling Scotland survey on Leith Walk, south of McDonald Road, counted 2,372 cyclists a day in September 2025, against about 1,355 commute trips in my model, though that is one site in a busy month. Counts on nearby paths show between 1.2 and 3.4 walkers per cyclist.</p>
+<p>Commuting is only part of the picture. I multiply the commuter cycle trips by 1.75 to allow for social and leisure cycling, and assume 3 people on foot for every cyclist. Both are based on counts from Cycling Scotland’s survey on Leith Walk and from monitoring of nearby paths for the council, with some judgement of my own. The Leith Walk survey, south of McDonald Road, counted 2,372 cyclists a day in September 2025, against about 1,355 commute trips in my model, though that is one site in a busy month. Counts on nearby paths show between 1.2 and 3.4 walkers per cyclist.</p>
 </section>
 <section id="uncertainty" class="level2">
 <h2 class="anchored" data-anchor-id="uncertainty">Uncertainty</h2>
-<p>Treat these as rough figures, probably on the high side. The busiest stretch comes out at about 7,000 trips a day, around 2 times the 3,380 people counted over 12 hours on the bridge at the Shore. The walking figure is the least certain. Hills, waits at junctions, the quality of the entrances and short local bike trips are not included.</p>
+<p>Treat these as rough figures. The busiest stretch comes out at about 7,000 trips a day, around 2 times the 3,380 people counted over 12 hours on the bridge at the Shore. The walking and running figure is the least certain, but I would expect this to become one of the best places for runners in the city, given the demographics. Hills, waits at junctions, the quality of the entrances and short local bike trips are not included.</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -577,7 +577,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <li>Journey to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)</li>
 <li>Roads, paths and the old railway line: © OpenStreetMap contributors (ODbL)</li>
 <li>Counts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024)</li>
-<li>Status of the project: <a href="https://www.edinburghlibdems.org/news/article/update-on-the-powderhall-railway-line-path">Edinburgh Liberal Democrats, September 2025</a>; <a href="https://buttondown.com/edi.bike/archive/issue-141-20th-apr-26/">edi.bike, 20 April 2026</a>; <a href="https://theedinburghreporter.co.uk/2024/05/council-nearing-deal-on-powderhall-railway-line">The Edinburgh Reporter, May 2024</a></li>
+<li>Status of the project: <a href="https://www.edinburghinquirer.co.uk/p/the-filth-of-forth-were-home-to-all">Edinburgh Inquirer, 19 November 2026</a>; <a href="https://theedinburghreporter.co.uk/2026/07/powderhall-railway-line-gains-momentum-after-snp-pledge/">The Edinburgh Reporter, July 2026</a>; <a href="https://powderhalllink.wordpress.com/">Powderhall.Link</a></li>
 <li>Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)</li>
 </ul>
 </div>
