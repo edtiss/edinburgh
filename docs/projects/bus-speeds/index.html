@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-40059125ec9986241c6b6583c98566e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d63b4974fa9bf18d41683b7ce065a4ff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-40059125ec9986241c6b6583c98566e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d63b4974fa9bf18d41683b7ce065a4ff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -331,7 +331,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>
   <li class="nav-item">
     <a class="nav-link" href="../../projects/picardy/index.html"> 
-<span class="menu-text">Omni Centre lane</span></a>
+<span class="menu-text">Omni Centre cycle lane</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-powderhall-path" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -378,10 +378,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/energy/index.html"> 
-<span class="menu-text">Energy</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-energy" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Energy</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-energy">    
+        <li>
+    <a class="dropdown-item" href="../../projects/energy/index.html">
+ <span class="dropdown-text">Analysis</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/energy/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../../projects/housing/index.html"> 
 <span class="menu-text">Housing</span></a>
@@ -394,10 +405,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="nav-link active" href="../../projects/bus-speeds/index.html" aria-current="page"> 
 <span class="menu-text">Bus speeds</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/justeat/index.html"> 
-<span class="menu-text">Just Eat</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-hire-bikes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Hire bikes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-hire-bikes">    
+        <li>
+    <a class="dropdown-item" href="../../projects/justeat/index.html">
+ <span class="dropdown-text">Analysis</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/justeat/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">About</span>
@@ -564,6 +586,47 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 </script>
 
+<script>
+// Hover or tap on a chart to read its numbers. @edtiss
+(function () {
+  var tip = null;
+  var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+  var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+  function show(html, x, y) {
+    if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+    tip.innerHTML = html; tip.style.display = "block";
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+    tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+  }
+  var hide = function () { if (tip) tip.style.display = "none"; };
+  function setup() {
+    document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+  }
+  function move(e) {
+    var t = e.target.closest ? e.target : null; if (!t) return hide();
+    var plot = t.closest(".edc-plot");
+    if (plot) {                                  // lines: every series at the nearest point along the axis
+      var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+      dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+      var rows = [], when = "";
+      dots.forEach(function (d) {
+        if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+        var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+        when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+      });
+      return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+    }
+    var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+    var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+    show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+  }
+  setup();
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerdown", move);
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

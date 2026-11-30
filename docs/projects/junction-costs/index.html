@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-40059125ec9986241c6b6583c98566e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d63b4974fa9bf18d41683b7ce065a4ff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-40059125ec9986241c6b6583c98566e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d63b4974fa9bf18d41683b7ce065a4ff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -338,7 +338,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>
   <li class="nav-item">
     <a class="nav-link" href="../../projects/picardy/index.html"> 
-<span class="menu-text">Omni Centre lane</span></a>
+<span class="menu-text">Omni Centre cycle lane</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-powderhall-path" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -385,10 +385,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/energy/index.html"> 
-<span class="menu-text">Energy</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-energy" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Energy</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-energy">    
+        <li>
+    <a class="dropdown-item" href="../../projects/energy/index.html">
+ <span class="dropdown-text">Analysis</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/energy/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../../projects/housing/index.html"> 
 <span class="menu-text">Housing</span></a>
@@ -401,10 +412,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="nav-link" href="../../projects/bus-speeds/index.html"> 
 <span class="menu-text">Bus speeds</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/justeat/index.html"> 
-<span class="menu-text">Just Eat</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-hire-bikes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Hire bikes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-hire-bikes">    
+        <li>
+    <a class="dropdown-item" href="../../projects/justeat/index.html">
+ <span class="dropdown-text">Analysis</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/justeat/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">About</span>
@@ -485,6 +507,12 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Data last updated</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">September 24, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -508,11 +536,9 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <b>58 v 4</b><span>pedestrians hit on the pavement: drivers v cyclists</span>
 </div>
 </div>
-<p>I’m not interested in blame. I’m interested in reducing the number of people injured and killed in Edinburgh.</p>
-<p>The cost here is the Department for Transport’s value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury.</p>
 <section id="injury-costs-by-other-party" class="level2">
 <h2 class="anchored" data-anchor-id="injury-costs-by-other-party">Injury costs by other party</h2>
-<p>It’s roughly 50:50 on contributory factors for collisions between vehicles and pedestrians. But, to state the obvious, those collisions would not have occurred without a driver being present. By cost, drivers v cyclists is 96% v 2%. Where no one else was involved, the cost counts against the vehicle the injured person was in or on.</p>
+<p>It’s roughly 50:50 on contributory factors for collisions between vehicles and pedestrians. But, to state the obvious, those collisions would not have occurred without a driver being present. By cost, drivers v cyclists is 96% v 2%.</p>
 <div class="cell">
 <div class="cell-output-display">
 <figure class="edc figure" role="group" aria-label="Edinburgh road injury costs by other party and casualty type. Car drivers £257m; Van and lorry drivers £54m; Bus drivers £49m; Motorcyclists £13m; Cyclists £9m; Others £6m"><figcaption><b class="edc-title">Edinburgh road injury costs by other party and casualty type</b><span class="edc-sub">Cost of injuries, 2021 to 2025, at 2027 prices</span></figcaption><ul class="edc-key"><li>Injured:</li><li><i style="background:#CD534C"></i>On foot</li><li><i style="background:#EFC000"></i>On a bike</li><li><i style="background:#0073C2"></i>In a car</li><li><i style="background:#7AA6DC"></i>On a motorbike</li><li><i style="background:#8F7700"></i>On a bus</li><li><i style="background:#868686"></i>Others</li></ul><ol class="edc-bars"><li title="Car drivers: On foot £95m, On a bike £54m, In a car £76m, On a motorbike £23m, On a bus £4m, Others £4m"><span class="edc-lab">Car drivers</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.37022 0 0;background:#CD534C"></i><i style="flex:0.21129 0 0;background:#EFC000"></i><i style="flex:0.29551 0 0;background:#0073C2"></i><i style="flex:0.09085 0 0;background:#7AA6DC"></i><i style="flex:0.01475 0 0;background:#8F7700"></i><i style="flex:0.01739 0 0;background:#868686"></i></span><span class="edc-val">£257m</span></span></li><li title="Van and lorry drivers: On foot £15m, On a bike £14m, In a car £13m, On a motorbike £4m, On a bus £1m, Others £7m"><span class="edc-lab">Van and lorry drivers</span><span class="edc-track"><span class="edc-bar" style="--w:0.2099"><i style="flex:0.28145 0 0;background:#CD534C"></i><i style="flex:0.25519 0 0;background:#EFC000"></i><i style="flex:0.24728 0 0;background:#0073C2"></i><i style="flex:0.06940 0 0;background:#7AA6DC"></i><i style="flex:0.01589 0 0;background:#8F7700"></i><i style="flex:0.13079 0 0;background:#868686"></i></span><span class="edc-val">£54m</span></span></li><li title="Bus drivers: On foot £21m, On a bike £2m, In a car £2m, On a motorbike £1m, On a bus £24m, Others £0m"><span class="edc-lab">Bus drivers</span><span class="edc-track"><span class="edc-bar" style="--w:0.1911"><i style="flex:0.42739 0 0;background:#CD534C"></i><i style="flex:0.03537 0 0;background:#EFC000"></i><i style="flex:0.04091 0 0;background:#0073C2"></i><i style="flex:0.01547 0 0;background:#7AA6DC"></i><i style="flex:0.47945 0 0;background:#8F7700"></i><i style="flex:0.00142 0 0;background:#868686"></i></span><span class="edc-val">£49m</span></span></li><li title="Motorcyclists: On foot £3m, On a bike £1m, In a car £0m, On a motorbike £9m, On a bus £0m, Others £0m"><span class="edc-lab">Motorcyclists</span><span class="edc-track"><span class="edc-bar" style="--w:0.0522"><i style="flex:0.19067 0 0;background:#CD534C"></i><i style="flex:0.07384 0 0;background:#EFC000"></i><i style="flex:0.02931 0 0;background:#0073C2"></i><i style="flex:0.70618 0 0;background:#7AA6DC"></i></span><span class="edc-val">£13m</span></span></li><li title="Cyclists: On foot £4m, On a bike £2m, In a car £2m, On a motorbike £0m, On a bus £0m, Others £0m"><span class="edc-lab">Cyclists</span><span class="edc-track"><span class="edc-bar" style="--w:0.0347"><i style="flex:0.49394 0 0;background:#CD534C"></i><i style="flex:0.27376 0 0;background:#EFC000"></i><i style="flex:0.21310 0 0;background:#0073C2"></i><i style="flex:0.01919 0 0;background:#7AA6DC"></i></span><span class="edc-val">£9m</span></span></li><li title="Others: On foot £1m, On a bike £1m, In a car £2m, On a motorbike £1m, On a bus £0m, Others £1m"><span class="edc-lab">Others</span><span class="edc-track"><span class="edc-bar" style="--w:0.0244"><i style="flex:0.20075 0 0;background:#CD534C"></i><i style="flex:0.19434 0 0;background:#EFC000"></i><i style="flex:0.32676 0 0;background:#0073C2"></i><i style="flex:0.08447 0 0;background:#7AA6DC"></i><i style="flex:0.06868 0 0;background:#8F7700"></i><i style="flex:0.12500 0 0;background:#868686"></i></span><span class="edc-val">£6m</span></span></li></ol><div class="edc-src">Data: police-reported collisions (STATS19); graph by @edtiss</div></figure>
@@ -539,7 +565,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </section>
 <section id="most-dangerous-junctions" class="level2">
 <h2 class="anchored" data-anchor-id="most-dangerous-junctions">Most dangerous junctions</h2>
-<p>Junctions are key for cyclists, so that is where to focus. To rank danger rather than cost, deadly and serious collisions count the same, because whether a serious crash proves fatal is largely chance.</p>
+<p>Junctions are key for cyclists, so that is where to focus.</p>
 <div class="cell">
 <div class="cell-output-display">
 <figure class="edc figure" role="group" aria-label="Edinburgh's most dangerous junctions. Dalmeny St / Easter Rd 9 collisions; South Bridge / Chambers St 8 collisions; Duddingston Pk S / Newcraighall Rd 7 collisions; Princes St / Lothian Rd 5 collisions; Bank St / George IV Br 5 collisions; Albany St / Broughton St 5 collisions; Queensferry St / Princes St 4 collisions; Princes St / South St David St 4 collisions; High St / Niddry St 4 collisions; Great Junction St / Bonnington Rd 4 collisions"><figcaption><b class="edc-title">Edinburgh's most dangerous junctions</b><span class="edc-sub">Number of injury collisions at each junction, 2021 to 2025</span></figcaption><ul class="edc-key"><li><i style="background:#CD534C"></i>Deadly or serious</li><li><i style="background:#868686"></i>Minor</li></ul><ol class="edc-bars"><li title="Dalmeny St / Easter Rd: Deadly or serious 4, Minor 5"><span class="edc-lab">Dalmeny St / Easter Rd</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.44444 0 0;background:#CD534C"></i><i style="flex:0.55556 0 0;background:#868686"></i></span><span class="edc-val">9 collisions</span></span></li><li title="South Bridge / Chambers St: Deadly or serious 4, Minor 4"><span class="edc-lab">South Bridge / Chambers St</span><span class="edc-track"><span class="edc-bar" style="--w:0.8889"><i style="flex:0.50000 0 0;background:#CD534C"></i><i style="flex:0.50000 0 0;background:#868686"></i></span><span class="edc-val">8 collisions</span></span></li><li title="Duddingston Pk S / Newcraighall Rd: Deadly or serious 3, Minor 4"><span class="edc-lab">Duddingston Pk S / Newcraighall Rd</span><span class="edc-track"><span class="edc-bar" style="--w:0.7778"><i style="flex:0.42857 0 0;background:#CD534C"></i><i style="flex:0.57143 0 0;background:#868686"></i></span><span class="edc-val">7 collisions</span></span></li><li title="Princes St / Lothian Rd: Deadly or serious 3, Minor 2"><span class="edc-lab">Princes St / Lothian Rd</span><span class="edc-track"><span class="edc-bar" style="--w:0.5556"><i style="flex:0.60000 0 0;background:#CD534C"></i><i style="flex:0.40000 0 0;background:#868686"></i></span><span class="edc-val">5 collisions</span></span></li><li title="Bank St / George IV Br: Deadly or serious 3, Minor 2"><span class="edc-lab">Bank St / George IV Br</span><span class="edc-track"><span class="edc-bar" style="--w:0.5556"><i style="flex:0.60000 0 0;background:#CD534C"></i><i style="flex:0.40000 0 0;background:#868686"></i></span><span class="edc-val">5 collisions</span></span></li><li title="Albany St / Broughton St: Deadly or serious 3, Minor 2"><span class="edc-lab">Albany St / Broughton St</span><span class="edc-track"><span class="edc-bar" style="--w:0.5556"><i style="flex:0.60000 0 0;background:#CD534C"></i><i style="flex:0.40000 0 0;background:#868686"></i></span><span class="edc-val">5 collisions</span></span></li><li title="Queensferry St / Princes St: Deadly or serious 3, Minor 1"><span class="edc-lab">Queensferry St / Princes St</span><span class="edc-track"><span class="edc-bar" style="--w:0.4444"><i style="flex:0.75000 0 0;background:#CD534C"></i><i style="flex:0.25000 0 0;background:#868686"></i></span><span class="edc-val">4 collisions</span></span></li><li title="Princes St / South St David St: Deadly or serious 3, Minor 1"><span class="edc-lab">Princes St / South St David St</span><span class="edc-track"><span class="edc-bar" style="--w:0.4444"><i style="flex:0.75000 0 0;background:#CD534C"></i><i style="flex:0.25000 0 0;background:#868686"></i></span><span class="edc-val">4 collisions</span></span></li><li title="High St / Niddry St: Deadly or serious 3, Minor 1"><span class="edc-lab">High St / Niddry St</span><span class="edc-track"><span class="edc-bar" style="--w:0.4444"><i style="flex:0.75000 0 0;background:#CD534C"></i><i style="flex:0.25000 0 0;background:#868686"></i></span><span class="edc-val">4 collisions</span></span></li><li title="Great Junction St / Bonnington Rd: Deadly or serious 3, Minor 1"><span class="edc-lab">Great Junction St / Bonnington Rd</span><span class="edc-track"><span class="edc-bar" style="--w:0.4444"><i style="flex:0.75000 0 0;background:#CD534C"></i><i style="flex:0.25000 0 0;background:#868686"></i></span><span class="edc-val">4 collisions</span></span></li></ol><div class="edc-src">Data: police-reported collisions (STATS19); graph by @edtiss</div></figure>
@@ -549,7 +575,9 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </section>
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">Method</h2>
-<p>Costs are the Department for Transport’s 2025 values for the severity the police recorded, raised to 2027 prices using the Treasury’s inflation forecast (about 5.2% in all). A collision’s cost is shared between the people hurt according to how badly each was injured. Junction rankings count collisions within 20 metres of a junction; the headline totals count every collision. Only the “most dangerous” ranking adjusts severity. Drivers means cars, vans, lorries, buses and motorbikes.</p>
+<p>The cost is the Department for Transport’s value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury. These are its 2025 values for the severity the police recorded, raised to 2027 prices using the Treasury’s inflation forecast (about 5.2% in all).</p>
+<p>A collision’s cost is shared between the people hurt according to how badly each was injured. In the chart by other party, where no one else was involved, the cost counts against the vehicle the injured person was in or on. Drivers means cars, vans, lorries, buses and motorbikes.</p>
+<p>Junction rankings count collisions within 20 metres of a junction; the headline totals count every collision. The costliest ranking uses the cost as it stands. The most dangerous ranking counts deadly and serious collisions the same, because whether a serious crash proves fatal is largely chance.</p>
 <p>This shows who was involved, not who was at fault, and only covers collisions reported to the police. Many walking and cycling injuries never are.</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -655,6 +683,47 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 </script>
 
+<script>
+// Hover or tap on a chart to read its numbers. @edtiss
+(function () {
+  var tip = null;
+  var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+  var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+  function show(html, x, y) {
+    if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+    tip.innerHTML = html; tip.style.display = "block";
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+    tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+  }
+  var hide = function () { if (tip) tip.style.display = "none"; };
+  function setup() {
+    document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+  }
+  function move(e) {
+    var t = e.target.closest ? e.target : null; if (!t) return hide();
+    var plot = t.closest(".edc-plot");
+    if (plot) {                                  // lines: every series at the nearest point along the axis
+      var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+      dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+      var rows = [], when = "";
+      dots.forEach(function (d) {
+        if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+        var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+        when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+      });
+      return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+    }
+    var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+    var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+    show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+  }
+  setup();
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerdown", move);
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

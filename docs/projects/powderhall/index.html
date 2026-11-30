@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-40059125ec9986241c6b6583c98566e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d63b4974fa9bf18d41683b7ce065a4ff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark-fd00443ec628bc2d81a113fe780b698b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-40059125ec9986241c6b6583c98566e5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d63b4974fa9bf18d41683b7ce065a4ff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -338,7 +338,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>
   <li class="nav-item">
     <a class="nav-link" href="../../projects/picardy/index.html"> 
-<span class="menu-text">Omni Centre lane</span></a>
+<span class="menu-text">Omni Centre cycle lane</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-powderhall-path" role="link" data-bs-toggle="dropdown" aria-expanded="false">
@@ -385,10 +385,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/energy/index.html"> 
-<span class="menu-text">Energy</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-energy" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Energy</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-energy">    
+        <li>
+    <a class="dropdown-item" href="../../projects/energy/index.html">
+ <span class="dropdown-text">Analysis</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/energy/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../../projects/housing/index.html"> 
 <span class="menu-text">Housing</span></a>
@@ -401,10 +412,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="nav-link" href="../../projects/bus-speeds/index.html"> 
 <span class="menu-text">Bus speeds</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/justeat/index.html"> 
-<span class="menu-text">Just Eat</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-hire-bikes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Hire bikes</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-hire-bikes">    
+        <li>
+    <a class="dropdown-item" href="../../projects/justeat/index.html">
+ <span class="dropdown-text">Analysis</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/justeat/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">About</span>
@@ -444,8 +466,8 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-i-modelled-it" id="toc-how-i-modelled-it" class="nav-link active" data-scroll-target="#how-i-modelled-it">How I modelled it</a></li>
-  <li><a href="#who-would-use-it" id="toc-who-would-use-it" class="nav-link" data-scroll-target="#who-would-use-it">Who would use it</a></li>
+  <li><a href="#who-would-use-it" id="toc-who-would-use-it" class="nav-link active" data-scroll-target="#who-would-use-it">Who would use it</a></li>
+  <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">Method</a></li>
   <li><a href="#uncertainty" id="toc-uncertainty" class="nav-link" data-scroll-target="#uncertainty">Uncertainty</a></li>
   </ul>
 </nav>
@@ -457,7 +479,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">How many people would use the Powderhall path?</h1>
-<p class="subtitle lead">An old railway that could become a safer, nicer route for walking and cycling.</p>
+<p class="subtitle lead">An old railway that could become a safer, more pleasant route for walking and cycling.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Walking</div>
     <div class="quarto-category">Cycling</div>
@@ -482,6 +504,12 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Data last updated</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">November 29, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -506,23 +534,23 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
 </div>
 <p>The north of Edinburgh has a network of old railway paths: quiet, leafy and broad, with runners, cyclists and walkers enjoying a respite from the tenements and the traffic. The Powderhall line, from Restalrig Road South, behind Meadowbank, under Leith Walk and on to St Mark’s Park, could join it.</p>
-<p>The main benefit is that it would be a much nicer place to cycle than the road: safer and nicer. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.</p>
-<section id="how-i-modelled-it" class="level2">
-<h2 class="anchored" data-anchor-id="how-i-modelled-it">How I modelled it</h2>
-<p>I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.</p>
-<p>I routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone’s best route, they are counted.</p>
-<p>For most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey.</p>
-</section>
+<p>The main benefit is that it would be a far more pleasant place to cycle than the road: safer, quieter and more attractive. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.</p>
 <section id="who-would-use-it" class="level2">
 <h2 class="anchored" data-anchor-id="who-would-use-it">Who would use it</h2>
 <p>About 720 people who already cycle to work would find the path their safest route, and about 320 who walk to work would find it their shortest. That is 1,400 commute trips a weekday by bike and 600 on foot.</p>
-<p>I scale the cycle commute up by 1.75 to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland’s 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow 3 people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.</p>
 <p>That gives about 2,500 trips a day by bike and 7,600 on foot. If half the drivers with a short commute switched, it would be about 10,900 in all.</p>
 <div class="cell">
 <div class="cell-output-display">
 <figure class="edc figure" role="group" aria-label="Powderhall path, Edinburgh: potential commute trips by section. Warriston to Water of Leith Walkway 880; Water of Leith Walkway to Broughton Road 1,230; Broughton Road to Dryden Terrace 1,060; Dryden Terrace to Leith Walk 1,140; Leith Walk to Easter Road 1,690; Easter Road to Crawford Bridge 1,520; Crawford Bridge to Lochend Butterfly Way 1,600; Lochend Butterfly Way to Lochend Park 1,360; Lochend Park to Marionville Road 1,400; Marionville Road to Meadowbank Sports Centre 1,360; Meadowbank Sports Centre to Restalrig Road South 1,310"><figcaption><b class="edc-title">Powderhall path, Edinburgh: potential commute trips by section</b><span class="edc-sub">Today's walking and cycling commuters plus half the drivers who could switch, trips a weekday, west to east</span></figcaption><ol class="edc-bars"><li title="Warriston to Water of Leith Walkway: 880"><span class="edc-lab">Warriston to Water of Leith Walkway</span><span class="edc-track"><span class="edc-bar" style="--w:0.5195"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">880</span></span></li><li title="Water of Leith Walkway to Broughton Road: 1,230"><span class="edc-lab">Water of Leith Walkway to Broughton Road</span><span class="edc-track"><span class="edc-bar" style="--w:0.7281"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,230</span></span></li><li title="Broughton Road to Dryden Terrace: 1,060"><span class="edc-lab">Broughton Road to Dryden Terrace</span><span class="edc-track"><span class="edc-bar" style="--w:0.6247"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,060</span></span></li><li title="Dryden Terrace to Leith Walk: 1,140"><span class="edc-lab">Dryden Terrace to Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:0.6743"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,140</span></span></li><li title="Leith Walk to Easter Road: 1,690"><span class="edc-lab">Leith Walk to Easter Road</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,690</span></span></li><li title="Easter Road to Crawford Bridge: 1,520"><span class="edc-lab">Easter Road to Crawford Bridge</span><span class="edc-track"><span class="edc-bar" style="--w:0.9001"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,520</span></span></li><li title="Crawford Bridge to Lochend Butterfly Way: 1,600"><span class="edc-lab">Crawford Bridge to Lochend Butterfly Way</span><span class="edc-track"><span class="edc-bar" style="--w:0.9450"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,600</span></span></li><li title="Lochend Butterfly Way to Lochend Park: 1,360"><span class="edc-lab">Lochend Butterfly Way to Lochend Park</span><span class="edc-track"><span class="edc-bar" style="--w:0.8061"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,360</span></span></li><li title="Lochend Park to Marionville Road: 1,400"><span class="edc-lab">Lochend Park to Marionville Road</span><span class="edc-track"><span class="edc-bar" style="--w:0.8298"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,400</span></span></li><li title="Marionville Road to Meadowbank Sports Centre: 1,360"><span class="edc-lab">Marionville Road to Meadowbank Sports Centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.8032"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,360</span></span></li><li title="Meadowbank Sports Centre to Restalrig Road South: 1,310"><span class="edc-lab">Meadowbank Sports Centre to Restalrig Road South</span><span class="edc-track"><span class="edc-bar" style="--w:0.7742"><i style="flex:1.00000 0 0;background:#CD534C"></i></span><span class="edc-val">1,310</span></span></li></ol><div class="edc-src">Data: 2022 census, OpenStreetMap; graph by @edtiss</div></figure>
 </div>
 </div>
+</section>
+<section id="method" class="level2">
+<h2 class="anchored" data-anchor-id="method">Method</h2>
+<p>I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.</p>
+<p>I routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone’s best route, they are counted.</p>
+<p>For most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey.</p>
+<p>I scale the cycle commute up by 1.75 to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland’s 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow 3 people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.</p>
 </section>
 <section id="uncertainty" class="level2">
 <h2 class="anchored" data-anchor-id="uncertainty">Uncertainty</h2>
@@ -633,6 +661,47 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 </script>
 
+<script>
+// Hover or tap on a chart to read its numbers. @edtiss
+(function () {
+  var tip = null;
+  var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+  var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+  function show(html, x, y) {
+    if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+    tip.innerHTML = html; tip.style.display = "block";
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+    tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+  }
+  var hide = function () { if (tip) tip.style.display = "none"; };
+  function setup() {
+    document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+  }
+  function move(e) {
+    var t = e.target.closest ? e.target : null; if (!t) return hide();
+    var plot = t.closest(".edc-plot");
+    if (plot) {                                  // lines: every series at the nearest point along the axis
+      var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+      dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+      var rows = [], when = "";
+      dots.forEach(function (d) {
+        if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+        var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+        when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+      });
+      return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+    }
+    var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+    var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+    show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+  }
+  setup();
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerdown", move);
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

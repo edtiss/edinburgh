@@ -52,7 +52,7 @@
   var SHARE = 0.5;   // share of the drivers who could walk or cycle who switch
   // line = [coordinates, [cycle, drivers who could cycle, walk, drivers who could walk] x 2, path?, name]
   // numbers 0-3: every commute; 4-7: only people whose route uses the Powderhall path. Trips a weekday.
-  var off = 4, mode = 'all', data, fitted = false;
+  var off = 4, mode = 'all', data, fitted = false, base = 0;
   var bike = function (l) { return l[1][off]; }, carBike = function (l) { return l[1][off + 1]; },
       walk = function (l) { return l[1][off + 2]; }, carWalk = function (l) { return l[1][off + 3]; };
   var potBike = function (l) { return bike(l) + SHARE * carBike(l); }, potWalk = function (l) { return walk(l) + SHARE * carWalk(l); };
@@ -89,8 +89,8 @@
     });
     if (!fitted && shown.length) {              // open on the area the path serves
       var narrow = window.innerWidth < 560, h = document.querySelector('.panel').offsetHeight;
-      map.fitBounds([[55.925, -3.255], [55.99, -3.095]], narrow ? {paddingTopLeft: [6, h + 16]} : {paddingTopLeft: [300, 10]});
-      fitted = true;
+      map.fitBounds([[55.925, -3.255], [55.99, -3.095]], narrow ? {paddingTopLeft: [6, h + 16], animate: false} : {paddingTopLeft: [300, 10], animate: false});
+      fitted = true; base = map.getZoom();
     }
   }
   // what is on this stretch: cycling and walking, today's commuters or the potential, to match the view
@@ -102,11 +102,16 @@
   }
   function paintEntries() {
     entries.clearLayers();
+    // usual size at the opening view; the dots grow as you zoom in, so they are easier to point at
+    var grow = fitted ? Math.min(9, 2.5 * Math.max(0, map.getZoom() - base)) : 0;
     data.ramps.forEach(function (r) {
-      L.circleMarker([r.lat, r.lon], {renderer: dots, pane: 'entries', radius: 5, color: css('--panel'), weight: 2, fillColor: css('--ramp'), fillOpacity: 1})
-        .bindTooltip('Entrance: ' + r.name).addTo(entries);
+      L.circleMarker([r.lat, r.lon], {renderer: dots, pane: 'entries', radius: 5 + grow, color: css('--panel'), weight: 2, fillColor: css('--ramp'), fillOpacity: 1, interactive: false}).addTo(entries);
+      // a slightly wider invisible circle takes the pointer
+      L.circleMarker([r.lat, r.lon], {renderer: dots, pane: 'entries', radius: 9 + grow, stroke: false, fillOpacity: 0})
+        .bindTooltip('Entrance: ' + r.name, {direction: 'top', offset: [0, -8]}).addTo(entries);
     });
   }
+  map.on('zoomend', function () { if (data) paintEntries(); });
   // light or dark: the site's switch when embedded, otherwise day and night in Edinburgh
   function theme(dark) { document.body.classList.toggle('ui-dark', dark); if (data) { draw(); paintEntries(); } }
   theme((EdMap.urlTheme() || (EdMap.systemDark() ? 'dark' : 'light')) === 'dark');
