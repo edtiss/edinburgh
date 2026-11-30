@@ -564,15 +564,17 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">Method</h2>
 <p>The data comes from the 2022 census: where people live, where they work, and how they get there. It covers everyone commuting into Edinburgh. I scaled it to 2024 using Transport Scotland’s return-to-office figures for each council.</p>
-<p>A car commute counts as avoidable if it is within walking distance (2.7 km), within cycling distance (6.4 km), or on a route where at least one in four people already use public transport. The two distances are the ones that 70% of today’s walking and cycling commutes fall within.</p>
+<p>A car commute counts as avoidable if it is short enough to walk or cycle, or is on a route where at least one in four people already use public transport.</p>
+<p>To decide what is short enough, we look at how far people who already walk or cycle to work travel. 70% of walking commutes are no longer than 2.7 km, and 70% of cycling commutes are no longer than 6.4 km (the 70th percentile of each). A car commute within those distances counts as one that could be walked or cycled. The rule ignores the longest 30% of journeys, so it does not assume that people will travel unusually far.</p>
 <p>Walking and cycling distances are measured along streets and paths in OpenStreetMap. Walkers take the shortest route; cyclists favour safer streets. For each home area and workplace area, I measure 10 sample trips between them. If 6 of the 10 are short enough, 60% of the people commuting between those two areas count.</p>
 <p>The maximum switching chart applies the same rules to everyone, however they travel now: walking first, then cycling, then public transport, then driving.</p>
 <p>For the road chart, each car commute is assigned to the quickest main-road route between home and work, using OpenStreetMap. The congestion zone covers the central areas where most car commuters could switch, with its edge drawn along main roads.</p>
 </section>
 <section id="straight-lines-or-real-routes" class="level2">
 <h2 class="anchored" data-anchor-id="straight-lines-or-real-routes">Straight lines or real routes?</h2>
-<p>To judge who could walk or cycle, you can measure from home to work in a straight line, or along actual streets and paths. Routes along streets are longer, so the distance limits are longer too: 2.7 km on foot and 6.4 km by bike, against 2.2 km and 5.2 km in a straight line.</p>
-<p>For the city as a whole, the two methods give much the same answer. If you are repeating this work, straight lines will do.</p>
+<p>To judge who could walk or cycle, we can measure from home to work in a straight line, or along actual streets and paths.</p>
+<p>For the city as a whole, the two methods give similar answers. This suggests that indicative analysis can rely on straight-line distances between census zones, without running them through routing algorithms.</p>
+<p>The distance limits differ because a journey along streets is naturally longer than a straight line. The 70th percentile of routed commutes is 2.7 km on foot and 6.4 km by bike, compared with 2.2 km and 5.2 km in a straight line.</p>
 <table class="caption-top table">
 <caption>Results from the two methods</caption>
 <thead>
@@ -640,7 +642,6 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </tr>
 </tbody>
 </table>
-<p>What doesn’t work is mixing them. Measuring along streets but keeping the shorter straight-line limits gives 38,600 car commutes that could switch, instead of 40,900.</p>
 <p>The two methods differ more for individual areas. Looking at areas with at least 100 drivers, the share who could switch is within 5 percentage points for every workplace area and for 94% of home areas. The biggest difference is 15 points.</p>
 <p>The safer cycle route is typically 4% longer than the most direct one. About 15,000 drivers who live too far away to walk could cycle by the safer route. Another 1,300 could cycle only by the direct one.</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">

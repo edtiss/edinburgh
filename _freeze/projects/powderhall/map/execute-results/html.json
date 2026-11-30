@@ -1,8 +1,8 @@
 {
-  "hash": "1109d3b3846c73458269b858fb9aa7be",
+  "hash": "37cb6eee246697204504e0dcd08e0bbe",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 369e22c3070c319da7e287a903dd43b3\ntitle: \"Powderhall path: interactive map\"\ndescription: \"Commute routes that would use the proposed Powderhall path, on foot and by bike.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nSwitch between commutes and social trips. The path is shown in red.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\nwords-version: fe391a0b416227fad63e77062059ddbe\ntitle: \"Powderhall path: interactive map\"\ndescription: \"Commute routes that would use the proposed Powderhall path, on foot and by bike.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nThe proposed Powderhall path, a walking and cycling route on an old railway line, is shown in red. Blue lines are the routes to it; thicker lines carry more people.\n\n**Commutes:** journeys to work today, and if half the drivers who live close enough walked or cycled. **Social trips:** how many residents could reach places such as Meadowbank Sports Centre. Click a yellow dot to choose a place.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
     "supporting": [
       "map_files"
     ],
