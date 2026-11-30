@@ -15,7 +15,7 @@ If you spot a mistake, please let me know on [Bluesky](https://bsky.app/profile/
 
 ## Acknowledgements
 
-- [edi.bike](https://buttondown.com/edi.bike) and Michael MacLeod's [Edinburgh Minute](https://edinburghminute.com), for sharing this work.
+- Ben, who runs [edi.bike](https://buttondown.com/edi.bike), and Michael MacLeod's [Edinburgh Minute](https://edinburghminute.com), for sharing this work.
 - Cllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road:
     - [The petition: Improve road safety on Easter Road](https://www.edinburghlibdems.org/easter-road-safety)
     - [Traffic lights set to come to St Clair Street](https://www.edinburghlibdems.org/news/article/big-win-traffic-lights-set-to-come-to-st-clair-street-after-community-campaign) (Edinburgh Liberal Democrats, 3 July 2026)
