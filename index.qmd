@@ -1,7 +1,7 @@
 ---
-words-version: b16b1ae5de9fa4e21cb11d14a89355dc
+words-version: 4ca8063f008c542da8f7a1e4372951f6
 title: "Edinburgh Data Arsenal"
-subtitle: "Open data on travel, streets and housing in Edinburgh."
+subtitle: "Data and analysis for Edinburgh."
 toc: false
 execute:
   freeze: false

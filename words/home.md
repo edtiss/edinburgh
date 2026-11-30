@@ -5,16 +5,16 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Edinburgh Data Arsenal
 
 @@ subtitle
-Open data on travel, streets and housing in Edinburgh.
+Data and analysis for Edinburgh.
 
 @@ intro
-Lots more people in Edinburgh would cycle if they could. Dangerous driving and a lack of secure storage put them off, and the city's very good buses and trams carry many trips that could be cycled.
+We know there is significant latent demand for cycling in Edinburgh. The analysis here examines what puts people off: lack of infrastructure, lack of suitable storage, risk of injury, and the climate and weather.
 
 @@ disclaimer
-This is amateur analysis using public data. Professional organisations will have better methods, and the council and others probably hold much more detailed data that would sharpen the figures.
+This is my analysis using open data. It is indicative only and subject to error. Professional analysts with more experience will have better methods, quality assurance and access to more detailed data, and that's what decision making should be based on.
 
 @@ outro
-Reuse any of it with credit to @edtiss. [About](about.qmd).
+Please reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. [About](about.qmd).
 
 @@ card_floating
 No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.
