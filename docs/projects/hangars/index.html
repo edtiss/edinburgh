@@ -573,10 +573,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </section>
 <section id="measuring-demand" class="level2">
 <h2 class="anchored" data-anchor-id="measuring-demand">Measuring demand</h2>
-<p>Demand starts as spaces in use plus people on waiting lists. Someone can be on the list for more than one nearby hangar, so adding the lists together counts them twice.</p>
-<p>For any two hangars close together, the most people they could share is the length of the shorter list. I assume that share of them really is on both: all of it where hangars are within 25 metres, 75% within 100 metres, 25% within 200 metres, and none further apart. Each hangar keeps its own people plus half of what it shares, and never more than its original list. Hangars recorded at the same spot are added together first.</p>
-<p>In 2026 this takes the waiting lists from 4,642 to 3,575. Adding the 1,461 spaces in use and the 2,053 requests for new hangars, which are not adjusted, gives about 7,100. The charts and map show spaces in use plus waiting lists before this adjustment.</p>
-<p>The council’s 2026 figures list 277 hangars without their capacity. The number of spaces provided assumes six in each, as almost every hangar held in 2025.</p>
+<p>Demand starts as spaces in use plus people on waiting lists. One person can be on the lists for several nearby hangars, so simply adding the lists together counts some people more than once.</p>
+<p>To correct for this, I compare each pair of nearby hangars. The most people they could have in common is the length of the shorter list. I assume that the following share of that shorter list really is on both: all of it if the hangars are within 25 metres of each other, 75% within 100 metres, 25% within 200 metres, and none further apart. Each hangar keeps the people who are only on its own list, plus half of those it shares, and never more than its original list. Hangars recorded at the same spot are added together first.</p>
+<p>For 2026, this reduces the waiting lists from 4,642 to 3,575. Adding the 1,461 spaces in use and the 2,053 requests for new hangars, neither of which is adjusted, gives about 7,100. The charts and map show spaces in use plus waiting lists before this adjustment.</p>
+<p>The council’s 2026 figures give no capacity for 277 hangars. I assume six spaces each, as almost every hangar had in 2025.</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -682,46 +682,87 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <script>
+
 // Hover or tap on a chart to read its numbers. @edtiss
+
 (function () {
+
   var tip = null;
+
   var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+
   var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+
   function show(html, x, y) {
+
     if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+
     tip.innerHTML = html; tip.style.display = "block";
+
     var w = tip.offsetWidth, h = tip.offsetHeight;
+
     tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+
     tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+
   }
+
   var hide = function () { if (tip) tip.style.display = "none"; };
+
   function setup() {
+
     document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+
   }
+
   function move(e) {
+
     var t = e.target.closest ? e.target : null; if (!t) return hide();
+
     var plot = t.closest(".edc-plot");
+
     if (plot) {                                  // lines: every series at the nearest point along the axis
+
       var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+
       dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+
       var rows = [], when = "";
+
       dots.forEach(function (d) {
+
         if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+
         var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+
         when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+
       });
+
       return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+
     }
+
     var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+
     var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+
     show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+
   }
+
   setup();
+
   document.addEventListener("pointermove", move);
+
   document.addEventListener("pointerdown", move);
+
   window.addEventListener("scroll", hide, { passive: true });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

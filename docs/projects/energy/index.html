@@ -526,7 +526,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
 </div>
 </div>
-<p>Over the 12 months to 18 November 2026, by this estimate, wind supplied 62% of Edinburgh’s electricity, nuclear 14% and gas 10%.</p>
+<p>By this estimate, wind supplied 62% of Edinburgh’s electricity in the 12 months to 18 November 2026, nuclear 14% and gas 10%.</p>
 <div class="map-cta">
 <p><a href="map.html"><img src="thumbnail.png" class="thumb-light img-fluid" alt="Map of where the electricity comes from"><img src="thumbnail-dark.png" class="thumb-dark img-fluid" alt="Map of where the electricity comes from"></a></p>
 <p>Every power station and its share, on a map.<br> <a href="map.html" class="btn">Open the map →</a></p>
@@ -554,11 +554,11 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
 <section id="how-it-is-estimated" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-is-estimated">How it is estimated</h2>
-<p>The model traces power through Scotland’s high-voltage network, half hour by half hour. It places metered power station output and estimated demand on the network, calculates the flow on each line, and assumes the power leaving a substation has the same mix as the power entering it. This is an accounting share: electrons cannot be labelled, and it says nothing about who buys what.</p>
+<p>The model traces power through Scotland’s high-voltage network, half hour by half hour. It takes the measured output of power stations and estimated demand, works out the flow on each line, and assumes that power leaving a substation has the same mix as the power entering it. The shares are an accounting exercise: electrons cannot be labelled, and the figures say nothing about who buys what.</p>
 </section>
 <section id="uncertainty" class="level2">
 <h2 class="anchored" data-anchor-id="uncertainty">Uncertainty</h2>
-<p>The ranges come from 38 runs that each change one assumption. Switching off one line next to Torness takes nuclear from 13% to 22%, and no measurements cover those lines. On other lines the model follows SP Energy Networks’ measured flows reasonably well, though some of its settings were chosen to fit part of those measurements. Single days are far less certain than the yearly average. The published South Scotland figures, which answer a different question, show much more nuclear.</p>
+<p>To test the results, I ran the model 38 times, changing one assumption each time; the ranges show the spread. The biggest doubt is around Torness: switching off one nearby line raises nuclear from 13% to 22%, and there are no measurements for those lines. Elsewhere the model follows SP Energy Networks’ measured flows reasonably well, although some settings were chosen to fit part of those measurements. Figures for single days are far less certain than the yearly average. The published South Scotland figures show much more nuclear, but they answer a different question.</p>
 </section>
 <section id="still-to-come" class="level2">
 <h2 class="anchored" data-anchor-id="still-to-come">Still to come</h2>
@@ -664,46 +664,87 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <script>
+
 // Hover or tap on a chart to read its numbers. @edtiss
+
 (function () {
+
   var tip = null;
+
   var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+
   var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+
   function show(html, x, y) {
+
     if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+
     tip.innerHTML = html; tip.style.display = "block";
+
     var w = tip.offsetWidth, h = tip.offsetHeight;
+
     tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+
     tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+
   }
+
   var hide = function () { if (tip) tip.style.display = "none"; };
+
   function setup() {
+
     document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+
   }
+
   function move(e) {
+
     var t = e.target.closest ? e.target : null; if (!t) return hide();
+
     var plot = t.closest(".edc-plot");
+
     if (plot) {                                  // lines: every series at the nearest point along the axis
+
       var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+
       dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+
       var rows = [], when = "";
+
       dots.forEach(function (d) {
+
         if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+
         var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+
         when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+
       });
+
       return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+
     }
+
     var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+
     var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+
     show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+
   }
+
   setup();
+
   document.addEventListener("pointermove", move);
+
   document.addEventListener("pointerdown", move);
+
   window.addEventListener("scroll", hide, { passive: true });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

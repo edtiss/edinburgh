@@ -579,46 +579,87 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <script>
+
 // Hover or tap on a chart to read its numbers. @edtiss
+
 (function () {
+
   var tip = null;
+
   var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+
   var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+
   function show(html, x, y) {
+
     if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+
     tip.innerHTML = html; tip.style.display = "block";
+
     var w = tip.offsetWidth, h = tip.offsetHeight;
+
     tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+
     tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+
   }
+
   var hide = function () { if (tip) tip.style.display = "none"; };
+
   function setup() {
+
     document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+
   }
+
   function move(e) {
+
     var t = e.target.closest ? e.target : null; if (!t) return hide();
+
     var plot = t.closest(".edc-plot");
+
     if (plot) {                                  // lines: every series at the nearest point along the axis
+
       var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+
       dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+
       var rows = [], when = "";
+
       dots.forEach(function (d) {
+
         if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+
         var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+
         when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+
       });
+
       return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+
     }
+
     var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+
     var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+
     show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+
   }
+
   setup();
+
   document.addEventListener("pointermove", move);
+
   document.addEventListener("pointerdown", move);
+
   window.addEventListener("scroll", hide, { passive: true });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

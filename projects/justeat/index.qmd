@@ -1,5 +1,5 @@
 ---
-words-version: 78d693951895dcd91f2925e7e7f34a24
+words-version: 3377deb60e129e2faed1737c8b217857
 title: "Hire bikes"
 subtitle: "Where Edinburgh's hire bikes went, using data from the Just Eat Cycles scheme."
 date: 2026-11-29

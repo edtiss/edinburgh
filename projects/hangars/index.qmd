@@ -1,5 +1,5 @@
 ---
-words-version: ff77305c358604f124615e2512ebab5f
+words-version: 44ef9dc404c38a0e545779485fc0fcd7
 title: "Edinburgh's cycle storage challenge"
 subtitle: "Around 7,000 people want a spot in a cycle hangar. Only about 1,700 spaces are provided."
 date: 2026-11-28

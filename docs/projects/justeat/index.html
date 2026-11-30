@@ -522,7 +522,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>This uses data from the earlier Just Eat Cycles scheme, 15 September 2018 to 17 September 2021. It is pending data from Voi Bikes.</p>
+<p>This uses data from the earlier Just Eat Cycles scheme, 15 September 2018 to 17 September 2021. Data from Voi Bikes is awaited.</p>
 </div>
 </div>
 </div>
@@ -538,7 +538,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <b>355</b><span>trips on a typical day</span>
 </div>
 <div class="red">
-<b>17.3</b><span>minutes for the middle trip, 1.82 km as the crow flies</span>
+<b>17.3</b><span>minutes for a typical (median) trip, 1.82 km in a straight line</span>
 </div>
 </div>
 <p>Data from the city’s previous hire bike scheme, Just Eat, is available, and it’s brilliant for showing where latent demand for cycling exists, and where we should be investing in more cycle infrastructure.</p>
@@ -554,7 +554,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </section>
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">Method</h2>
-<p>The trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. Routes on the map are those suggested by CycleStreets between the two docking stations, for the trips where one was found. Times are UK time.</p>
+<p>The trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. The map shows the route CycleStreets suggests between the two docking stations, where it found one. Times are UK time.</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -660,46 +660,87 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <script>
+
 // Hover or tap on a chart to read its numbers. @edtiss
+
 (function () {
+
   var tip = null;
+
   var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+
   var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+
   function show(html, x, y) {
+
     if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+
     tip.innerHTML = html; tip.style.display = "block";
+
     var w = tip.offsetWidth, h = tip.offsetHeight;
+
     tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+
     tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+
   }
+
   var hide = function () { if (tip) tip.style.display = "none"; };
+
   function setup() {
+
     document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+
   }
+
   function move(e) {
+
     var t = e.target.closest ? e.target : null; if (!t) return hide();
+
     var plot = t.closest(".edc-plot");
+
     if (plot) {                                  // lines: every series at the nearest point along the axis
+
       var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+
       dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+
       var rows = [], when = "";
+
       dots.forEach(function (d) {
+
         if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+
         var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+
         when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+
       });
+
       return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+
     }
+
     var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+
     var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+
     show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+
   }
+
   setup();
+
   document.addEventListener("pointermove", move);
+
   document.addEventListener("pointerdown", move);
+
   window.addEventListener("scroll", hide, { passive: true });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right

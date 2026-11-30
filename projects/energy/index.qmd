@@ -1,5 +1,5 @@
 ---
-words-version: 60bb7054dc88c70fbe31390a50ad2c9d
+words-version: 295751458144203ab5e24ca527315e8f
 title: "Energy"
 subtitle: "Where Edinburgh's electricity comes from, and what generates it."
 date: 2026-11-29
