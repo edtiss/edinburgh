@@ -4,12 +4,6 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 @@ title
 Edinburgh Data Arsenal
 
-@@ subtitle
-Data and analysis for Edinburgh.
-
-@@ intro
-We know there is significant latent demand for cycling in Edinburgh. The analysis here examines what puts people off: lack of infrastructure, lack of suitable storage, risk of injury, and the climate and weather.
-
 @@ disclaimer
 This is my analysis using open data. It is indicative only and subject to error. Professional analysts with more experience will have better methods, quality assurance and access to more detailed data, and that's what decision making should be based on.
 
