@@ -85,7 +85,7 @@ svg <- paste0(
   text(-3.18566, 55.95620, "Omni Centre", class = "place"), text(-3.18778, 55.95590, "St Mary's Cathedral", class = "place minor"),
   text(-3.18716, 55.95579, "St James Quarter", class = "place minor"), text(-3.18728, 55.95603, "Little King St", class = "street minor", turn = -32),
   text(-3.18690, 55.95668, "Tram stop", class = "place minor", turn = -14),
-  badge(-3.18566, 55.95649, "57%", "past the counter", "#0073C2", 4),
+  badge(-3.18566, 55.95649, "57%", "passed the counter", "#0073C2", 4),
   badge(-3.18752, 55.95632, "26%", "to or from York Place", "#EFC000", 0),
   badge(-3.18650, 55.95730, "17%", "on the road", "#CD534C", 4),
   sprintf('<circle class="counter" cx="%.1f" cy="%.1f" r="7"/>', px(counter[1]), py(counter[2])),
