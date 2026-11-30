@@ -39,3 +39,43 @@
   window.addEventListener("scroll", hide, { passive: true });
 })();
 </script>
+<script>
+// A "Copy" button on every chart: puts a picture of it on the clipboard, or saves it where the
+// browser can't. The drawing library is only fetched when someone presses the button. @edtiss
+(function () {
+  var library;
+  function load() {
+    return library || (library = new Promise(function (ok, fail) {
+      var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+      s.onload = function () { ok(window.htmlToImage); }; s.onerror = function () { library = null; fail(new Error("library")); };
+      document.head.appendChild(s);
+    }));
+  }
+  function picture(card) {
+    return load().then(function (h) {
+      var bg = getComputedStyle(document.body).backgroundColor;
+      return h.toBlob(card, { pixelRatio: 2, backgroundColor: bg, width: card.offsetWidth, height: card.offsetHeight,
+        style: { margin: "0" }, filter: function (n) { return !(n.classList && n.classList.contains("edc-copy")); } });
+    }).then(function (b) { if (!b) throw new Error("empty"); return b; });
+  }
+  document.querySelectorAll("main figure.edc, main .ojs-chart").forEach(function (card) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "edc-copy"; b.textContent = "Copy";
+    b.setAttribute("aria-label", "Copy this chart as a picture");
+    var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 2500); };
+    b.addEventListener("click", function () {
+      b.textContent = "Working\u2026";
+      var made = picture(card);
+      var save = function () {
+        made.then(function (blob) {
+          var a = document.createElement("a"), t = card.querySelector(".edc-title");
+          a.href = URL.createObjectURL(blob); a.download = ((t ? t.textContent : "chart").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chart") + ".png";
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); say("Saved");
+        }).catch(function () { say("Didn't work"); });
+      };
+      if (!(navigator.clipboard && window.ClipboardItem)) return save();
+      navigator.clipboard.write([new ClipboardItem({ "image/png": made })]).then(function () { say("Copied"); }, save);
+    });
+    card.appendChild(b);
+  });
+})();
+</script>

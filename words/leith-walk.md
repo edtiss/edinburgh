@@ -26,7 +26,7 @@ The data runs from August 2021 to {last}. The counter has some gaps.
 Daily counts
 
 @@ daily
-The weather makes less difference than you might think: rain puts off only around 6% of cyclists on a typical weekday. Daylight matters just as much.
+The weather makes less difference than you might think: rain puts off only around 6% of cyclists on a typical weekday. Daylight is just as important a factor: cycling numbers fall in the winter even after accounting for wind, rain and temperature.
 
 @@ chart_daily
 Daily cycle counts on the Omni Centre cycle lane, Edinburgh
@@ -47,7 +47,7 @@ Annual cycle traffic on the Omni Centre cycle lane, Edinburgh
 Cycle journeys a year, to the nearest 10,000
 
 @@ annual_note
-The counter missed some days, and 2026 isn't over yet. Those days are estimated from the pattern on similar days, a method known as multiple imputation.
+The counter isn't always online. For the days that are missing, I impute the expected number.
 
 @@ heading_missed
 What the counter misses
@@ -80,9 +80,7 @@ bus passengers getting on or off
 The collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373). The number of bus passengers is a rough estimate from timetables, as Lothian Buses refused my request for figures by stop.
 
 @@ heading_method
-Method and limitations
+About the bus stop figures
 
 @@ method
-The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter occasionally breaks down, for example from early April 2025.
-
-
+The counts come from Cycling Scotland's automatic counter at Picardy Place, outside the Omni Centre, from August 2021 to {last}.

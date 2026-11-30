@@ -1,5 +1,5 @@
 ---
-words-version: e859b4d59311109521bfab08842e8f44
+words-version: 056bc6e47d9c23e9409173571611e215
 title: "Omni Centre cycle lane"
 subtitle: "Cycle journeys since 2021."
 date: 2026-11-28
@@ -42,6 +42,8 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/are-edinburghs-cyclists-
 <div><b>`r fmt(m$mean[m$year == 2026])`</b><span>`r say("finding_now", last = fmt(m$mean[m$year == 2025]))`</span></div>
 <div class="yellow"><b>`r round(m$mean[m$year == 2026] / m$mean[m$year == 2022], 1)`x</b><span>`r say("finding_times")`</span></div>
 :::
+
+`r say("method", last = fdate(last))`
 
 `r say("intro")`
 
@@ -172,8 +174,6 @@ fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 :::
 
 ## `r say("heading_method")`
-
-`r say("method", last = fdate(last))`
 
 `r say("floating_sources")`
 
