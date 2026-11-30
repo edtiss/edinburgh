@@ -118,7 +118,9 @@ jsonlite::write_json(list(lines = lines, ramps = lapply(seq_len(nrow(rp)), \(i) 
 #    residents (250 on a path user route) for every place are left out.
 file.copy(file.path(src, "poi_summary.csv"), file.path(out, "poi_summary.csv"), overwrite = TRUE)
 ps <- read.csv(file.path(src, "poi_summary.csv")); pp <- read.csv(file.path(src, "poi_points.csv"))
-pf <- read.csv(file.path(src, "poi_flows.csv"))
+# only places where the path matters: on the route of at least a fifth of the residents in range (Edward, 2026-11-30)
+pp <- pp[pp$point %in% ps$point[ps$residents_via_path >= 0.2 * ps$residents_within], ]
+pf <- read.csv(file.path(src, "poi_flows.csv")); pf <- pf[pf$point %in% pp$point, ]
 pf$name[is.na(pf$name)] <- ""; pf$k <- match(pf$point, pp$point) - 1L
 for (v in c("all", "path")) pf[[v]] <- as.integer(signif(pf[[v]], 2))
 pf$link <- paste(pf$lon1, pf$lat1, pf$lon2, pf$lat2, pf$type == "path")

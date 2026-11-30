@@ -65,7 +65,7 @@
     <div class="modes" id="places"></div>
     <button type="button" id="clear">Clear all</button>
     <p id="placeinfo"></p>
-    <p class="note">Edinburgh residents within walking or cycling distance of each place (potential reach, not trips). Line widths use one scale for all places. Click a yellow dot to add or remove a place.</p>
+    <p class="note">Edinburgh residents within walking or cycling distance of each place (potential reach, not trips). Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range. Click a yellow dot to add or remove a place.</p>
   </div>
 </div></div>
 <script src="../assets/sun.js"></script>
@@ -105,17 +105,17 @@
   function drawSocial() {
     if (!social) return;
     var red = css('--c-all'), col = css('--c-bike');
-    var ref = social.places.reduce(function (m, p) { return Math.max(m, p.residents_within); }, 1);
-    social.lines.map(function (l) {
+    var shown = social.lines.map(function (l) {
       var v = l[3], n = 0;
       for (var i = 0; i < v.length; i += 3) if (chosen[v[i]]) n += v[i + 1 + spath];
       return [l, n];
-    }).filter(function (d) { return d[1] >= 250; })
-      .sort(function (p, q) { return p[0][1] - q[0][1] || p[1] - q[1]; }).forEach(function (d) {
+    }).filter(function (d) { return d[1] >= 250; });
+    var max = shown.reduce(function (m, d) { return Math.max(m, d[1]); }, 1);   // widths scaled to the busiest street in view
+    shown.sort(function (p, q) { return p[0][1] - q[0][1] || p[1] - q[1]; }).forEach(function (d) {
         var l = d[0], c = l[0], pts = [];
         for (var i = 0; i < c.length; i += 2) pts.push([c[i + 1], c[i]]);
         var name = l[1] === 1 ? 'Powderhall path' : String(l[2] || 'Unnamed street or path').replace(/[<&]/g, '');
-        L.polyline(pts, {renderer: renderer, color: l[1] === 1 ? red : col, weight: Math.min(30, 0.5 + 28 * d[1] / ref), opacity: 0.85, lineCap: 'round'})
+        L.polyline(pts, {renderer: renderer, color: l[1] === 1 ? red : col, weight: 1 + 8 * d[1] / max, opacity: 0.85, lineCap: 'round'})
           .bindTooltip('<b>' + name + '</b><br>' + fmt(d[1]) + ' resident routes to the chosen places', {sticky: true}).addTo(lines);
       });
   }
