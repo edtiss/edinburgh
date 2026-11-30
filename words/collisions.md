@@ -19,16 +19,11 @@ collisions, {serious} of them deadly or serious
 @@ finding_pavement
 pedestrians hit on the pavement: drivers v cyclists
 
-@@ intro
-I'm not interested in blame. I'm interested in reducing the number of people injured and killed in Edinburgh.
-
-The cost here is the Department for Transport's value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury.
-
 @@ heading_party
 Injury costs by other party
 
 @@ party
-It's roughly 50:50 on contributory factors for collisions between vehicles and pedestrians. But, to state the obvious, those collisions would not have occurred without a driver being present. By cost, drivers v cyclists is {drivers}% v {cyclists}%. Where no one else was involved, the cost counts against the vehicle the injured person was in or on.
+It's roughly 50:50 on contributory factors for collisions between vehicles and pedestrians. But, to state the obvious, those collisions would not have occurred without a driver being present. By cost, drivers v cyclists is {drivers}% v {cyclists}%.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type
@@ -64,7 +59,7 @@ Cost of collisions by who was injured, 2021 to 2025, at 2027 prices
 Most dangerous junctions
 
 @@ dangerous
-Junctions are key for cyclists, so that is where to focus. To rank danger rather than cost, deadly and serious collisions count the same, because whether a serious crash proves fatal is largely chance.
+Junctions are key for cyclists, so that is where to focus.
 
 @@ chart_dangerous
 Edinburgh's most dangerous junctions
@@ -76,7 +71,11 @@ Number of injury collisions at each junction, 2021 to 2025
 Method
 
 @@ method
-Costs are the Department for Transport's 2025 values for the severity the police recorded, raised to 2027 prices using the Treasury's inflation forecast (about 5.2% in all). A collision's cost is shared between the people hurt according to how badly each was injured. Junction rankings count collisions within 20 metres of a junction; the headline totals count every collision. Only the "most dangerous" ranking adjusts severity. Drivers means cars, vans, lorries, buses and motorbikes.
+The cost is the Department for Transport's value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury. These are its 2025 values for the severity the police recorded, raised to 2027 prices using the Treasury's inflation forecast (about 5.2% in all).
+
+A collision's cost is shared between the people hurt according to how badly each was injured. In the chart by other party, where no one else was involved, the cost counts against the vehicle the injured person was in or on. Drivers means cars, vans, lorries, buses and motorbikes.
+
+Junction rankings count collisions within 20 metres of a junction; the headline totals count every collision. The costliest ranking uses the cost as it stands. The most dangerous ranking counts deadly and serious collisions the same, because whether a serious crash proves fatal is largely chance.
 
 This shows who was involved, not who was at fault, and only covers collisions reported to the police. Many walking and cycling injuries never are.
 
@@ -85,4 +84,3 @@ Junctions with a police-reported injury collision, 2021 to 2025.
 
 @@ dangerous_share
 Together these ten junctions account for only {share}% of the cost of all collisions. Most of the harm is spread across the city, so Edinburgh-wide approaches are probably the way to go, rather than junction-by-junction ones.
-

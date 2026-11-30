@@ -29,7 +29,7 @@ website:
             href: projects/hangars/index.qmd
           - text: "Interactive map"
             href: projects/hangars/map.qmd
-      - text: "Omni Centre lane"
+      - text: "Omni Centre cycle lane"
         href: projects/picardy/index.qmd
       - text: "Powderhall path"
         menu:
@@ -50,15 +50,23 @@ website:
           - text: "Interactive map"
             href: projects/commuting/map.qmd
       - text: "Energy"
-        href: projects/energy/index.qmd
+        menu:
+          - text: "Analysis"
+            href: projects/energy/index.qmd
+          - text: "Interactive map"
+            href: projects/energy/map.qmd
       - text: "Housing"
         href: projects/housing/index.qmd
       - text: "Parking"
         href: projects/parking/index.qmd
       - text: "Bus speeds"
         href: projects/bus-speeds/index.qmd
-      - text: "Just Eat"
-        href: projects/justeat/index.qmd
+      - text: "Hire bikes"
+        menu:
+          - text: "Analysis"
+            href: projects/justeat/index.qmd
+          - text: "Interactive map"
+            href: projects/justeat/map.qmd
       - text: "About"
         menu:
           - text: "About this site"
@@ -73,6 +81,10 @@ website:
     left: "Analysis and charts by @edtiss. Text and charts CC BY 4.0."
     right: "Built in R with [Quarto](https://quarto.org)."
 
+language:
+  title-block-published: "Published"
+  title-block-modified: "Data last updated"
+
 format:
   html:
     theme:
@@ -86,7 +98,9 @@ format:
     fig-align: left
     lightbox: true
     include-in-header: assets/theme-head.html   # light by day, dark by night
-    include-after-body: assets/edmap-frames.html
+    include-after-body:
+      - assets/edmap-frames.html
+      - assets/edcharts.html
 
 execute:
   freeze: auto                 # charts are only re-run when a page's code changes

@@ -1,34 +1,56 @@
 ---
-words-version: b3524e5f784caa5e1bf54170ad3d3caa
-title: "Just Eat Cycles"
-subtitle: "Edinburgh's previous hire bike scheme, 2018 to 2021."
+words-version: 7beda507aa974d27cf15bc4eadd333e2
+title: "Hire bikes"
+subtitle: "Where Edinburgh's hire bikes went, using data from the Just Eat Cycles scheme."
 date: 2026-11-29
+date-modified: 2021-09-17
 categories: [Cycling, Map]
-description: "Where Edinburgh's Just Eat hire bikes went, 2018 to 2021. Pending data from Voi Bikes."
+image: thumbnail.png
+description: "Edinburgh hire bike trips, 2018 to 2021. Pending data from Voi Bikes."
 ---
 
 ```{r setup}
 #| include: false
 source("R/words.R")
+source("R/edtiss_style.R")
+source("R/edchart.R")
 say <- words("just-eat")
+s <- read.csv("projects/justeat/data/stats.csv")
+m <- read.csv("projects/justeat/data/monthly.csv"); m$month <- as.Date(m$month)
+fmt <- function(x) format(round(x), big.mark = ",", trim = TRUE)
+day <- function(x) { d <- as.Date(x); paste(as.integer(format(d, "%d")), format(d, "%B %Y")) }
 ```
 
 ::: {.callout-important appearance="simple"}
 `r say("pending")`
 :::
 
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of hire bike routes"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of hire bike routes"}](map.html)
+
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
+:::
+
+::: findings
+<div><b>`r fmt(s$trips)`</b><span>`r say("finding_trips")`</span></div>
+<div class="yellow"><b>`r fmt(s$per_day)`</b><span>`r say("finding_day")`</span></div>
+<div class="red"><b>`r s$median_mins`</b><span>`r say("finding_length", km = s$median_km)`</span></div>
+:::
+
 `r say("intro")`
 
-```{r map}
-#| output: asis
-cat('```{=html}\n<div class="edmap-wrap">',
-    '<button type="button" class="edmap-full" hidden>Full screen</button>',
-    '<button type="button" class="edmap-load">', say("load"), '</button>',
-    '<iframe class="edmap-frame" data-src="../../maps/justeat.html?embed=1" data-fill="1" title="Just Eat Cycles map" allow="fullscreen" hidden style="height:75vh;min-height:520px"></iframe>',
-    '</div>\n```\n', sep = "")
+```{r monthly}
+edchart_lines(m$month, rep("Trips", nrow(m)), m$trips, title = say("chart_monthly"), subtitle = say("chart_monthly_sub"),
+              source = "Just Eat Cycles open trip data", colours = c("Trips" = jco_names[["blue"]]), years = 2019:2021, ends = FALSE,
+              step = diff(pretty(c(0, max(m$trips)), 4))[1])
 ```
 
-`r say("map")`
+`r say("facts", busiest_day = day(s$busiest_day), busiest_trips = fmt(s$busiest_day_trips), station = s$busiest_station, pair = s$busiest_pair, pair_trips = fmt(s$busiest_pair_trips), weekend = s$weekend_pct)`
+
+## `r say("heading_voi")`
+
+`r say("voi")`
 
 ## `r say("heading_method")`
 

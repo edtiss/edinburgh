@@ -1,0 +1,22 @@
+---
+words-version: e4847ac9e6d929acee7da49b727f1d49
+title: "Energy: interactive map"
+description: "Where Edinburgh's electricity comes from, on a map (test version)."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edmap.R")
+source("R/words.R")
+say <- words("energy")
+```
+
+`r say("map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("energy", fill = TRUE)
+```

@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Omni Centre cycle lane
 
 @@ subtitle
-Cycle journeys on the lane, every day since 2021.
+Cycle journeys since 2021.
 
 @@ finding_record
 cyclists on {date}, the all-time record
@@ -17,7 +17,7 @@ a day so far in 2026, up from {last} in 2025
 the daily average of 2022
 
 @@ intro
-The significant increase in numbers came after the development of cycling infrastructure on Leith Walk. Based on observation, less than two thirds of Leith Walk cycle traffic heads past the Omni Centre counter.
+The significant increase in numbers came after the development of cycling infrastructure on Leith Walk.
 
 @@ data_note
 The data runs from August 2021 to {last}. The counter has some gaps.
@@ -38,7 +38,7 @@ Cyclists counted each day; the lines show the seasonal trend
 Annual totals
 
 @@ annual
-2024 and 2025 were about the same, at {y2024} and {y2025} journeys. 2026, in yellow, is a projection of about {y2026}. Missing days are filled by multiple imputation.
+2024 and 2025 were about the same, at {y2024} and {y2025} journeys. 2026, in yellow, is a projection of about {y2026}.
 
 @@ chart_annual
 Annual cycle traffic on the Omni Centre cycle lane, Edinburgh
@@ -66,3 +66,15 @@ We have over 2,000 cyclists a day passing the Omni Centre bus stops. If they wer
 
 @@ floating_sources
 Cycle counts: Cycling Scotland. Collisions: STATS19. Council injury data: Freedom of Information request 64373. Bus passengers are a rough estimate based on timetables; Lothian Buses refused my Freedom of Information request for stop-level data.
+
+@@ floating_counter
+This analysis is possible because of the counter at Picardy Place, outside the Omni Centre. It is a brilliant, reliable resource and we need more of them. The lack of other counters in Edinburgh that provide data of this quality is a major problem for people like me doing this analysis.
+
+@@ heading_method
+Method and limitations
+
+@@ method
+The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter doesn't work all the time: the machine goes down occasionally, for example from the start of April 2025. For the yearly totals, missing days are filled by multiple imputation.
+
+Based on observation, less than two thirds of Leith Walk cycle traffic heads past the counter.
+

@@ -20,6 +20,9 @@
   .edmap ol.rank{max-height:260px}
   .edmap .legend .keys{display:grid;grid-template-columns:auto auto;gap:1px 10px;margin-top:3px}
   .edmap .legend .sw{height:4px;width:14px;border-radius:2px;vertical-align:2px}
+  .edmap .question{font-size:clamp(17px,2.6vw,23px);font-weight:600;margin:0;line-height:1.25}
+  .edmap .question b{color:var(--cool)} .edmap .question small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+  .area-name{font:600 13px Inter,system-ui,sans-serif}
   .commute-flow{stroke-dasharray:3 15;animation:commute-flow 1.1s linear infinite;pointer-events:none}
   @keyframes commute-flow{to{stroke-dashoffset:-18}}
   @media (prefers-reduced-motion:reduce){.commute-flow{animation:none}}
@@ -28,13 +31,14 @@
 <div id="map" class="edmap">
   <header><h1>Commuting into Edinburgh</h1><p class="lede">Commutes to and from each area, and how people travel.</p></header>
   <div class="controls">
-    <div class="group"><span class="lab">Commutes</span><div class="seg" id="dir">
-      <button data-v="work" aria-pressed="true">To this area</button><button data-v="live" aria-pressed="false">From this area</button></div></div>
-    <div class="group"><span class="lab">Show</span><div class="seg" id="view">
+    <div class="group"><span class="lab">Show</span><div class="seg" id="dir">
+      <button data-v="live" aria-pressed="false">Where residents work</button><button data-v="work" aria-pressed="true">Where workers live</button></div></div>
+    <div class="group"><span class="lab">As</span><div class="seg" id="view">
       <button data-v="dots" aria-pressed="true">Dots</button><button data-v="lines" aria-pressed="false">Flow lines</button></div></div>
     <div class="group"><label class="lab" for="mode">Method</label><select id="mode"></select></div>
     <div class="group find"><input type="search" id="find" list="areas" placeholder="Find an area, e.g. Leith or Dalkeith" aria-label="Find an area" autocomplete="off"><datalist id="areas"></datalist></div>
   </div>
+  <h2 class="question" aria-live="polite"></h2>
   <div class="main"><div class="stage"><div class="lmap"></div><div class="views"></div><div class="legend"></div></div>
     <aside class="side"><div class="detail" aria-live="polite">Loading…</div><h2></h2><ol class="rank"></ol></aside></div>
   <p class="note">2022 Census, scaled to 2024. Workplaces in Edinburgh only. Lines join the centres of census areas, not the route taken; flows under 5 people aren't drawn. Bus includes the tram.</p>
@@ -156,7 +160,8 @@
     Object.keys(shown).sort(function (a, b) { return shown[b].p.v - shown[a].p.v; }).forEach(function (i) {
       var s = shown[i]; dot(+i, (st.view === "dots" ? Math.min(22, 2.5 + 1.1 * Math.sqrt(s.p.v)) : Math.min(8, 2.4 + 0.35 * Math.sqrt(s.p.v))) * z, { color: edge, weight: 0.8, fillColor: s.c, fillOpacity: 1 }, routeTip(s.p));
     });
-    dot(st.sel, 7 * z, { color: dark ? "#fff" : "#1b2127", weight: 3, fillColor: dark ? "#101316" : "#fff", fillOpacity: 1 }, esc(label[st.sel]));
+    dot(st.sel, 9 * z, { color: dark ? "#fff" : "#1b2127", weight: 4, fillColor: dark ? "#101316" : "#fff", fillOpacity: 1 }, esc(label[st.sel]));
+    L.tooltip({ permanent: true, direction: "top", offset: [0, -12], className: "edmap-tip area-name" }).setLatLng([A[st.sel].lat, A[st.sel].lon]).setContent(esc(A[st.sel].name)).addTo(layer);
   }
   function routeTip(p) {
     var ends = st.dir === "work" ? [p.i, st.sel] : [st.sel, p.i];
@@ -215,9 +220,13 @@
     [].forEach.call($("#dir").children, function (b) {
       b.setAttribute("aria-pressed", b.dataset.v === st.dir); b.disabled = cityOnly && b.dataset.v === "work";
       b.title = b.disabled ? "Workplaces are only mapped inside Edinburgh" : "";
-      b.textContent = st.sel < 0 ? (b.dataset.v === "work" ? "Workplaces" : "Homes") : (b.dataset.v === "work" ? "To this area" : "From this area");
+      b.textContent = b.dataset.v === "work" ? "Where workers live" : "Where residents work";
     });
     $("#mode").value = st.mode;
+    var name = st.sel < 0 ? "" : "<b>" + esc(A[st.sel].name) + "</b>";
+    $(".question").innerHTML = (st.sel < 0 ? (st.dir === "work" ? "Where Edinburgh\u2019s jobs are" : "Where Edinburgh\u2019s commuters live") + "<small>Choose an area on the map</small>"
+      : (st.dir === "work" ? "Where people who work in " + name + " live" : "Where people who live in " + name + " work") +
+        "<small>" + (st.view === "dots" ? "Bigger dots mean more people" : "Moving dashes run from home to work") + "; the white circle is " + esc(A[st.sel].name) + "</small>");
     panel(); legend(); draw();
   }
   function select(i, move) {
@@ -241,7 +250,7 @@
   map.on("zoomend", function () { if (F) draw(); });
   $("#view").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b || !F) return; st.view = b.dataset.v;
-    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); }); draw();
+    [].forEach.call(this.children, function (c) { c.setAttribute("aria-pressed", c === b); }); refresh();
   });
   $("#dir").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b || !F) return; st.dir = b.dataset.v; refresh(); });
   $("#mode").addEventListener("change", function () { st.mode = +this.value; if (F) refresh(); });

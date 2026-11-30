@@ -35,3 +35,10 @@ for (p in names(pages)) {
     if (!identical(new, x)) writeLines(new, f, useBytes = TRUE)
   }
 }
+
+# "Data last updated" on the cycle counter page follows the newest count
+local({
+  d <- utils::read.csv("projects/picardy/data/picardy_counts.csv"); f <- "projects/picardy/index.qmd"
+  x <- readLines(f, encoding = "UTF-8", warn = FALSE); new <- sub("^date-modified: .*", paste("date-modified:", max(d$date)), x)
+  if (!identical(new, x)) writeLines(new, f, useBytes = TRUE)
+})

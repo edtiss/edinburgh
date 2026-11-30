@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Edinburgh's cycle storage challenge
 
 @@ subtitle
-Around 7,000 people want a spot in a cycle hangar. Only about 1,500 spaces are filled.
+Around 7,000 people want a spot in a cycle hangar. Only about 1,700 spaces are provided.
 
 @@ map_link
 Hangars, waiting lists and requests, street by street.
@@ -14,7 +14,7 @@ Hangars, waiting lists and requests, street by street.
 people who want a spot (my estimate, after adjusting for duplication)
 
 @@ finding_spaces
-spaces filled
+spaces provided
 
 @@ finding_waiting
 on waiting lists for current hangars
@@ -23,7 +23,7 @@ on waiting lists for current hangars
 requests for a new hangar
 
 @@ intro
-Demand for spaces in cycle hangars in Edinburgh has increased by {increase} ({pct}%) in the last 12 months. After adjusting for duplication across waiting lists, I estimate that around {want} people currently want a spot in one, but only {spaces} spaces are filled.
+In the year to September 2026, demand for spaces in cycle hangars in Edinburgh rose by {increase} ({pct}%). After adjusting for duplication across waiting lists, I estimate that around {want} people want a spot in one, but only about {spaces} spaces are provided.
 
 64% of Edinburgh households live in flats, and we know that finding somewhere to store a bicycle is one of the more important barriers to people moving around on two wheels.
 
@@ -42,10 +42,16 @@ Demand by ward
 Morningside and Leith Walk each have more than 1,000 people on a waiting list.
 
 @@ heading_limits
-Counting demand
+Measuring demand
 
 @@ limits
-People can be on the waiting list for more than one hangar, and may also have requested a new one, so adding the lists together overstates the number of people. My estimate of {want} adjusts for duplication across waiting lists and adds requests. The charts show spaces filled plus waiting lists, unadjusted, and so does the map.
+Demand starts as spaces in use plus people on waiting lists. Someone can be on the list for more than one nearby hangar, so adding the lists together counts them twice.
+
+For any two hangars close together, the most people they could share is the length of the shorter list. I assume that share of them really is on both: all of it where hangars are within 25 metres, 75% within 100 metres, 25% within 200 metres, and none further apart. Each hangar keeps its own people plus half of what it shares, and never more than its original list. Hangars recorded at the same spot are added together first.
+
+In 2026 this takes the waiting lists from {raw} to {adjusted}. Adding the {inuse} spaces in use and the {requests} requests for new hangars, which are not adjusted, gives about {want}. The charts and map show spaces in use plus waiting lists before this adjustment.
+
+The council's 2026 figures list {hangars} hangars without their capacity. The number of spaces provided assumes six in each, as almost every hangar held in 2025.
 
 @@ chart_trend
 Cycle hangar demand and spaces filled, Edinburgh

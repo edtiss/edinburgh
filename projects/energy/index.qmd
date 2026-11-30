@@ -1,10 +1,12 @@
 ---
-words-version: c01502376871028301332343fe905a27
+words-version: e4847ac9e6d929acee7da49b727f1d49
 title: "Energy"
 subtitle: "Where Edinburgh's electricity comes from, and what generates it."
 date: 2026-11-29
+date-modified: 2026-11-18
 categories: [Energy]
 description: "Test version: a model estimate of where Edinburgh's electricity comes from."
+image: thumbnail.png
 ---
 
 ```{r setup}
@@ -20,8 +22,9 @@ s <- read_csv(file.path(dir, "sensitivity.csv"), show_col_types = FALSE)
 by_source <- p |> group_by(source) |> summarise(v = sum(percent), .groups = "drop")
 share <- function(k) round(by_source$v[by_source$source == k])
 rng <- function(k) paste0(round(min(s[[k]])), " to ", round(max(s[[k]])), "%")
-fuel_cols <- c("Wind" = jco_names[["blue"]], "Nuclear" = jco_names[["yellow"]], "Gas" = jco_names[["red"]],
-               "Biomass & waste" = "#8F7700", "Solar" = jco_names[["light_blue"]], "Other" = jco_names[["grey"]])
+# the same colours as the interactive map
+fuel_cols <- c("Wind" = "#33a7ff", "Nuclear" = "#ffd23f", "Gas" = "#ff6b5e", "Biomass & waste" = "#a8d18d",
+               "Solar" = "#ffa23a", "Storage" = "#c19bff", "Hydro" = "#5ee0d0", "Other" = "#b9c3d3")
 p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 ```
 
@@ -31,6 +34,13 @@ p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 
 `r say("intro", wind = share("Wind"), nuclear = share("Nuclear"), gas = share("Gas"))`
 
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of where the electricity comes from"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of where the electricity comes from"}](map.html)
+
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
+:::
+
 ::: findings
 <div><b>`r share("Wind")`%</b><span>`r say("finding_wind", range = rng("Wind"))`</span></div>
 <div class="yellow"><b>`r share("Nuclear")`%</b><span>`r say("finding_nuclear", range = rng("Nuclear"))`</span></div>
@@ -39,7 +49,8 @@ p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 
 ```{r fuels}
 f <- p |> group_by(g) |> summarise(v = sum(percent), .groups = "drop") |> arrange(g == "Other", desc(v))
-edchart_bars(f$g, f$v, colours = jco_names[["blue"]], end = paste0(round(f$v), "%"),
+m <- diag(f$v, nrow(f)); colnames(m) <- f$g
+edchart_bars(f$g, m, colours = fuel_cols[f$g], key = "", end = paste0(round(f$v), "%"),
              title = say("chart_source"), subtitle = say("chart_source_sub"), source = "NESO, Elexon, SP Energy Networks; model")
 ```
 
@@ -51,15 +62,6 @@ w$total <- rowSums(w[names(fuel_cols)])
 w <- w[order(-w$total), ]; w <- w[w$total >= 1, ]
 edchart_bars(w$place, as.matrix(w[names(fuel_cols)]), colours = fuel_cols, end = paste0(round(w$total), "%"),
              title = say("chart_place"), subtitle = say("chart_place_sub"), source = "NESO, Elexon, SP Energy Networks; model")
-```
-
-```{r map}
-#| output: asis
-cat('```{=html}\n<div class="edmap-wrap">',
-    '<button type="button" class="edmap-full" hidden>Full screen</button>',
-    '<button type="button" class="edmap-load">', say("load"), '</button>',
-    '<iframe class="edmap-frame" data-src="../../maps/energy.html" data-fill="1" title="Map of where the electricity comes from" allow="fullscreen" hidden style="height:75vh;min-height:520px"></iframe>',
-    '</div>\n```\n', sep = "")
 ```
 
 ## `r say("heading_method")`

@@ -45,7 +45,7 @@ local({
     paste(vapply(split(seq_len(nrow(xy)), ring), function(i)
       paste0("M", paste(px(xy[i, 1]), py(xy[i, 2]), sep = ",", collapse = "L"), "Z"), ""), collapse = "")
   }
-  base <- st_simplify(st_geometry(d$edi_iz), dTolerance = 120, preserveTopology = TRUE)
+  base <- st_simplify(st_geometry(d$edi_iz), dTolerance = 30, preserveTopology = TRUE)
   circ <- vapply(seq_len(nrow(d$circ_sf)), function(i) {
     bb <- st_bbox(d$circ_sf[i, ]); r <- (bb[["xmax"]] - bb[["xmin"]]) / 2
     sprintf('<circle class="b%d" cx="%s" cy="%s" r="%s"><title>%d%% could switch, of about %s car commuters</title></circle>',

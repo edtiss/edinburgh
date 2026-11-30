@@ -3,6 +3,7 @@ words-version: b1da707100a8929369574b9deb95f2d5
 title: "Housing"
 subtitle: "Rents, house prices, pay and the number of homes."
 date: 2026-11-29
+date-modified: 2026-11-29
 categories: [Housing]
 description: "Rents, house prices, pay and the number of homes in Edinburgh and its commuter areas."
 ---

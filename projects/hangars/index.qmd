@@ -1,11 +1,12 @@
 ---
-words-version: 28168171e8af578b036e43f04cfb4033
+words-version: a3ac48e015e7859d821a30aa32dccd0c
 title: "Edinburgh's cycle storage challenge"
-subtitle: "Around 7,000 people want a spot in a cycle hangar. Only about 1,500 spaces are filled."
+subtitle: "Around 7,000 people want a spot in a cycle hangar. Only about 1,700 spaces are provided."
 date: 2026-11-28
+date-modified: 2026-09-07
 categories: [Cycling, Housing, Map]
 image: thumbnail.png
-description: "Every cycle hangar in Edinburgh, total demand against spaces filled, and where people are asking for more. Freedom of Information data, 2024 to 2026."
+description: "Demand for cycle hangars in Edinburgh against the spaces provided."
 ---
 
 ```{r setup}
@@ -27,6 +28,7 @@ fmt <- function(x) format(round(x), big.mark = ",")
 # people who want a spot: demand adjusted for people on more than one list, plus requests
 want <- function(y) tot(hang[[paste0("total_demand_", y, "_adj")]]) + tot(req[[paste0("Requests_", y)]])
 h100 <- function(x) fmt(round(x, -2))
+prov <- read_csv(file.path(dir, "provided.csv"), show_col_types = FALSE)
 ```
 
 
@@ -39,7 +41,7 @@ h100 <- function(x) fmt(round(x, -2))
 
 ::: findings
 <div class="red"><b>`r h100(want("26"))`</b><span>`r say("finding_want")`</span></div>
-<div><b>`r fmt(tot(hang$spaces_filled_26))`</b><span>`r say("finding_spaces")`</span></div>
+<div><b>`r fmt(prov$spaces_provided)`</b><span>`r say("finding_spaces")`</span></div>
 <div><b>`r fmt(tot(hang$waiting_list_26))`</b><span>`r say("finding_waiting")`</span></div>
 <div class="yellow"><b>`r fmt(tot(req$Requests_26))`</b><span>`r say("finding_requests")`</span></div>
 :::
@@ -51,7 +53,7 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage
           extra = list("The original analysis on RPubs" = "https://rpubs.com/edtiss/hangars"))
 ```
 
-`r say("intro", increase = h100(want("26") - want("25")), pct = round(100 * (want("26") / want("25") - 1)), want = h100(want("26")), spaces = fmt(tot(hang$spaces_filled_26)))`
+`r say("intro", increase = h100(want("26") - want("25")), pct = round(100 * (want("26") / want("25") - 1)), want = h100(want("26")), spaces = h100(prov$spaces_provided))`
 
 ## `r say("heading_trend")`
 
@@ -81,7 +83,7 @@ edchart_bars(w$Ward, cbind("Spaces filled" = w$filled, "Waiting list" = w$demand
 
 ## `r say("heading_limits")`
 
-`r say("limits", want = h100(want("26")))`
+`r say("limits", want = h100(want("26")), raw = fmt(tot(hang$waiting_list_26)), adjusted = fmt(tot(hang$waiting_list_26_adj)), inuse = fmt(tot(hang$spaces_filled_26)), requests = fmt(tot(req$Requests_26)), hangars = prov$hangars)`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

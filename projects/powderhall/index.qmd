@@ -1,8 +1,9 @@
 ---
-words-version: fde78e688a2dfe1f478c6897ec5e7478
+words-version: 79cce004196dce0673868387e4ad78ec
 title: "How many people would use the Powderhall path?"
-subtitle: "An old railway that could become a safer, nicer route for walking and cycling."
+subtitle: "An old railway that could become a safer, more pleasant route for walking and cycling."
 date: 2026-11-28
+date-modified: 2026-11-29
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
 description: "A rough estimate of how many people would walk, run and cycle on the proposed Powderhall path."
@@ -46,10 +47,6 @@ fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", 
 
 `r say("intro")`
 
-## `r say("heading_model")`
-
-`r say("model")`
-
 ## `r say("heading_numbers")`
 
 `r say("numbers", cycle_commuters = fmt(commuters, 10), walk_commuters = fmt(now$walk_commute_trips_per_weekday / 2, 10), bike_trips = fmt(now$cycle_commute_trips_per_weekday), walk_trips = fmt(now$walk_commute_trips_per_weekday), factor = now$cycle_factor, ratio = now$walkers_per_cyclist, bikes = fmt(now$cyclists_per_day), foot = fmt(now$on_foot_per_day), switch = fmt(sw$all_path_users_per_day))`
@@ -59,6 +56,12 @@ short <- function(x) x |> sub(" \\(.*\\)", "", x = _) |> sub("Chancelot Path / W
 edchart_bars(paste(short(sec$from), "to", short(sec$to)), sec$total_potential, format = function(v) fmt(v, 10), colours = jco_names[["red"]],
              title = say("chart_sections"), subtitle = say("chart_sections_sub"), source = "2022 census, OpenStreetMap")
 ```
+
+## `r say("heading_model")`
+
+`r say("model")`
+
+`r say("scaling", factor = now$cycle_factor, ratio = now$walkers_per_cyclist)`
 
 ## `r say("heading_limits")`
 

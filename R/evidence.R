@@ -40,7 +40,7 @@ evidence_cards <- function() {
          "2022 census", "powderhall"),
     card("Walking and cycling", n(ph$all_path_users_per_day, 100), say("card_powderhall_trips", trips = n(ph$all_path_users_per_day, 100)),
          "Model estimate", "powderhall"),
-    card("Cycle parking", n(want, 100), say("card_hangars", want = n(want, 100), spaces = n(filled)),
+    card("Cycle parking", n(want, 100), say("card_hangars", want = n(want, 100), spaces = n(csv("hangars", "data", "provided.csv")$spaces_provided, 100)),
          "2026 estimate", "hangars"),
     card("Traffic", "86%", say("card_commute_centre"), "2022 census", "commuting"),
     card("Traffic", "41,000", say("card_commute_city"), "2022 census", "commuting"))

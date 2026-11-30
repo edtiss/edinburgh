@@ -1,8 +1,9 @@
 ---
-words-version: 051ea2fe0b9738fa16dd1d4d1db1a5cc
+words-version: fda8a3dd84fbe56e2d83d4448583fb64
 title: "Omni Centre cycle lane"
-subtitle: "Cycle journeys on the lane, every day since 2021."
+subtitle: "Cycle journeys since 2021."
 date: 2026-11-28
+date-modified: 2026-11-23
 categories: [Cycling, Counts]
 image: thumbnail.png
 description: "Daily cycle counts on the Omni Centre cycle lane since 2021: records and annual totals."
@@ -43,8 +44,6 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/are-edinburghs-cyclists-
 :::
 
 `r say("intro")`
-
-`r say("data_note", last = fdate(last))`
 
 ## `r say("heading_daily")`
 
@@ -144,7 +143,7 @@ p26 <- sapply(1:20, function(i) sum(pmax(0, mice::complete(imp, i)$count[in26]))
 n26 <- sum(in26 & !is.na(x6$count)); total26 <- mean(p26)
 edchart_columns(c(annual$y, 2026), c(annual$total, total26), projected = c(rep(FALSE, nrow(annual)), TRUE), format = k10,
                 projected_label = "2026, projected", title = say("chart_annual"), subtitle = say("chart_annual_sub"),
-                note = paste0("2026: ", n26, " days counted so far; the rest are imputed."), source = "Cycling Scotland")
+                source = "Cycling Scotland")
 ```
 
 `r say("annual", y2024 = k10(annual$total[annual$y == 2024]), y2025 = k10(annual$total[annual$y == 2025]), y2026 = k10(total26))`
@@ -154,6 +153,8 @@ edchart_columns(c(annual$y, 2026), c(annual$total, total26), projected = c(rep(F
 ```{r floating}
 fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 ```
+
+`r say("floating_counter")`
 
 `r say("floating")`
 
@@ -166,6 +167,10 @@ fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 `r say("floating_more")`
 
 [`r say("floating_sources")`]{.small}
+
+## `r say("heading_method")`
+
+`r say("method", last = fdate(last))`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

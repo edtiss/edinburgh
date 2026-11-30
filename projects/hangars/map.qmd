@@ -1,5 +1,5 @@
 ---
-words-version: 28168171e8af578b036e43f04cfb4033
+words-version: a3ac48e015e7859d821a30aa32dccd0c
 title: "Edinburgh cycle hangars: interactive map"
 description: "Every cycle hangar in Edinburgh: total demand, spaces filled, and where people are asking for new ones."
 page-layout: full
@@ -98,7 +98,7 @@ edmap_bubbles_write(
                list(label = "City centre", bbox = c(-3.235, 55.935, -3.165, 55.965)),
                list(label = "Leith", bbox = c(-3.2, 55.96, -3.14, 55.99)),
                list(label = "Whole city", bbox = "all")),
-  areas = edmap_areas(wards, name = "Ward_Name"),
+  areas = edmap_areas(wards, name = "Ward_Name", tolerance_m = 4),
   landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
   rank = list(title = "Highest total demand (demand / spaces filled)"),
   note = "Hangars at the same spot are combined. People can be on more than one waiting list, and may also have requested a new hangar.",

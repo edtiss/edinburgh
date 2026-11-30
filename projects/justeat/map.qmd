@@ -1,0 +1,22 @@
+---
+words-version: 7beda507aa974d27cf15bc4eadd333e2
+title: "Hire bikes: interactive map"
+description: "Edinburgh hire bike trips replayed, and every route."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edmap.R")
+source("R/words.R")
+say <- words("just-eat")
+```
+
+`r say("map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("justeat", fill = TRUE)
+```

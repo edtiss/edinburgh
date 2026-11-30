@@ -3,6 +3,7 @@ words-version: a6c1a813579e4af12f7ec84f106348e0
 title: "It's not only the Lothians to blame for Edinburgh's congestion"
 subtitle: "Most car commutes into the city centre could already be made by another method."
 date: 2026-11-28
+date-modified: 2026-11-27
 categories: [Commuting, Traffic, Census]
 image: thumbnail.png
 description: "Census 2022 car commuting into Edinburgh: who drives, who could switch, and which roads that traffic is on."

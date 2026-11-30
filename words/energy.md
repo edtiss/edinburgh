@@ -34,9 +34,6 @@ Where Edinburgh's electricity comes from
 @@ chart_place_sub
 Estimated share by place of generation, 12 months to 18 November 2026
 
-@@ load
-Load the map (2 MB)
-
 @@ heading_method
 How it is estimated
 
@@ -57,3 +54,10 @@ Live figures, and gas and water if the data exists.
 
 @@ sources
 National Energy System Operator (Open Data Licence), Elexon BMRS, SP Energy Networks (CC BY 4.0), Sheffield Solar PV_Live, Carbon Intensity API, Department for Energy Security and Net Zero renewables register, Power Station Dictionary, OpenStreetMap contributors (ODbL), ONS and Scottish Government boundaries. Model and charts: @edtiss.
+
+@@ map_link
+Every power station and its share, on a map.
+
+@@ map_intro
+Model estimates, a test version: each circle is a source of Edinburgh's electricity, sized by its share.
+

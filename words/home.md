@@ -38,5 +38,5 @@ City-centre car commutes with an alternative.
 Car commutes into Edinburgh with an alternative.
 
 @@ card_hangars
-People wanting a cycle hangar spot; {spaces} spaces are filled.
+People wanting a cycle hangar spot; about {spaces} spaces provided.
 

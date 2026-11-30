@@ -79,7 +79,7 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Population, dwellings and households | [National Records of Scotland](https://www.nrscotland.gov.uk/) | 2001 to 2025 |
 | Where Edinburgh workers live | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/) | 2022 |
 
-## Just Eat bikes
+## Hire bikes
 
 | Data | Source | Dates |
 |---|---|---|

@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 How many people would use the Powderhall path?
 
 @@ subtitle
-An old railway that could become a safer, nicer route for walking and cycling.
+An old railway that could become a safer, more pleasant route for walking and cycling.
 
 @@ map_link
 The routes people would take to use the path.
@@ -22,10 +22,10 @@ people live within a five-minute walk
 @@ intro
 The north of Edinburgh has a network of old railway paths: quiet, leafy and broad, with runners, cyclists and walkers enjoying a respite from the tenements and the traffic. The Powderhall line, from Restalrig Road South, behind Meadowbank, under Leith Walk and on to St Mark's Park, could join it.
 
-The main benefit is that it would be a much nicer place to cycle than the road: safer and nicer. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.
+The main benefit is that it would be a far more pleasant place to cycle than the road: safer, quieter and more attractive. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.
 
 @@ heading_model
-How I modelled it
+Method
 
 @@ model
 I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.
@@ -39,8 +39,6 @@ Who would use it
 
 @@ numbers
 About {cycle_commuters} people who already cycle to work would find the path their safest route, and about {walk_commuters} who walk to work would find it their shortest. That is {bike_trips} commute trips a weekday by bike and {walk_trips} on foot.
-
-I scale the cycle commute up by {factor} to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland's 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow {ratio} people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.
 
 That gives about {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be about {switch} in all.
 
@@ -58,3 +56,7 @@ Treat these as the rough size of the thing, and the upper end of it. The busiest
 
 @@ map_intro
 Switch between the commutes that would use the path and all commutes. The path is shown in red.
+
+@@ scaling
+I scale the cycle commute up by {factor} to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland's 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow {ratio} people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.
+

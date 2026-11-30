@@ -52,7 +52,7 @@ local({
                        "maps/commuting.json", digits = NA, auto_unbox = FALSE)
 
   # outlines, simplified; small islands and slivers dropped to keep the file light
-  rings <- lapply(st_geometry(st_simplify(shapes, dTolerance = 150, preserveTopology = TRUE)), function(g) {
+  rings <- lapply(st_geometry(st_simplify(shapes, dTolerance = 40, preserveTopology = TRUE)), function(g) {
     parts <- if (inherits(g, "MULTIPOLYGON")) unclass(g) else list(unclass(g))
     outer <- lapply(parts, function(p) st_polygon(p[1]))
     size <- vapply(outer, st_area, numeric(1))
