@@ -23,7 +23,7 @@ pedestrians hit on the pavement: drivers v cyclists
 Injury costs by other party
 
 @@ party
-In collisions between vehicles and pedestrians, contributory factors are split roughly 50:50. But, to state the obvious, those collisions would not have happened without a driver being there. By cost, the split between drivers and cyclists is {drivers}% to {cyclists}%.
+Where a vehicle and a pedestrian collide, police record contributory factors on each side about equally. Looking at the cost of injuries, the split between drivers and cyclists is {drivers}% to {cyclists}%.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type
@@ -47,7 +47,7 @@ Pedestrians hurt, by where they were, 2021 to 2025
 Costliest junctions
 
 @@ costliest
-Cycling around Leith Walk has exploded in popularity. Unless the streets next to it are made safe, injuries will rise too at places like Dalmeny Street and Easter Road. A single death, at about £3 million, can put a junction near the top.
+Cycling around Leith Walk has grown rapidly. Unless the streets next to it are made safe, injuries at places like Dalmeny Street and Easter Road are likely to rise too. A single death, at about £3 million, can put a junction near the top.
 
 @@ chart_costliest
 Edinburgh's costliest junctions
@@ -59,7 +59,7 @@ Cost of collisions by who was injured, 2021 to 2025, at 2027 prices
 Most dangerous junctions
 
 @@ dangerous
-Junctions are key for cyclists, so that is where to focus.
+Junctions are particularly important for cyclists' safety.
 
 @@ chart_dangerous
 Edinburgh's most dangerous junctions
@@ -71,16 +71,16 @@ Number of injury collisions at each junction, 2021 to 2025
 Method
 
 @@ method
-The cost is the Department for Transport's value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury. I use its 2025 values for the severity the police recorded, raised to 2027 prices using the Treasury's inflation forecast (about 5.2% in all).
+Costs use the Department for Transport's figures for what it is worth to prevent a collision, covering medical care, lost work and the human cost of a death or life-changing injury. They are the 2025 values for the severity police recorded, raised to 2027 prices using the Treasury's inflation forecast (about 5.2%).
 
-Each collision's cost is divided between the people hurt, according to how badly each was injured. In the chart by other party, if no one else was involved, the cost counts against the vehicle the injured person was in or on. Drivers means cars, vans, lorries, buses and motorbikes.
+Each collision's cost is divided among those hurt, according to how badly. In the chart by other party, if nobody else was involved, the cost goes against the vehicle the injured person was in or on. "Drivers" means cars, vans, lorries, buses and motorbikes.
 
-The junction rankings count collisions within 20 metres of a junction; the headline totals count every collision. The costliest ranking uses these costs. The most dangerous ranking treats deadly and serious collisions alike, because whether a serious crash proves fatal is largely chance.
+Junction rankings count collisions within 20 metres of a junction, while the headline totals count them all. The "most dangerous" ranking treats deadly and serious collisions the same, because whether a serious crash kills is largely chance.
 
-The figures show who was involved, not who was at fault, and cover only collisions reported to the police. Many walking and cycling injuries never are.
+The figures show who was involved, not who was at fault. They only include collisions reported to the police, and many walking and cycling injuries never are.
 
 @@ map_intro
 Junctions with a police-reported injury collision, 2021 to 2025.
 
 @@ dangerous_share
-Together these ten junctions account for only {share}% of the cost of all collisions. Most of the harm is spread across the city, so Edinburgh-wide approaches are probably the way to go, rather than junction-by-junction ones.
+Together these ten junctions account for only {share}% of the cost of all collisions. Most of the harm is spread across the city, so citywide measures are likely to do more than fixing one junction at a time.

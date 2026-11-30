@@ -26,7 +26,7 @@ The data runs from August 2021 to {last}. The counter has some gaps.
 Daily counts
 
 @@ daily
-Weather makes little difference to the number of cyclists on the Omni Centre cycle lane: rain puts off only around 6% on a typical weekday. Daylight matters just as much as the weather.
+The weather makes less difference than you might think: rain puts off only around 6% of cyclists on a typical weekday. Daylight matters just as much.
 
 @@ chart_daily
 Daily cycle counts on the Omni Centre cycle lane, Edinburgh
@@ -38,7 +38,7 @@ Cyclists counted each day; the lines show the seasonal trend
 Annual totals
 
 @@ annual
-2024 and 2025 were about the same, at {y2024} and {y2025} journeys. 2026, in yellow, is a projection of about {y2026}.
+2024 and 2025 were level, at about {y2024} journeys each. The yellow bar for 2026 is a projection of about {y2026}.
 
 @@ chart_annual
 Annual cycle traffic on the Omni Centre cycle lane, Edinburgh
@@ -47,7 +47,7 @@ Annual cycle traffic on the Omni Centre cycle lane, Edinburgh
 Cycle journeys a year, to the nearest 10,000
 
 @@ annual_note
-How the totals are worked out: each year adds up daily counts. Some days have no count, because of gaps in the data or because 2026 is not over. These are estimated from other days, using the time of year, day of the week and year (a method called multiple imputation). The 2026 projection is the average of 20 such estimates.
+The counter missed some days, and 2026 isn't over yet. Those days are estimated from the pattern on similar days, a method known as multiple imputation.
 
 @@ heading_floating
 Floating bus stops
@@ -62,22 +62,16 @@ injuries between cyclists and pedestrians recorded at the stops
 cyclists passing
 
 @@ finding_floating_bus
-bus passengers boarding or alighting
-
-@@ floating_more
-We have over 2,000 cyclists a day passing the Omni Centre bus stops. If they were as dangerous as some suggest then the paper would be full of stories of people getting badly injured.
+bus passengers getting on or off
 
 @@ floating_sources
-Cycle counts: Cycling Scotland. Collisions: STATS19. Council injury data: Freedom of Information request 64373. Bus passengers are a rough estimate based on timetables; Lothian Buses refused my Freedom of Information request for stop-level data.
-
-@@ floating_counter
-This analysis is possible because of the counter at Picardy Place, outside the Omni Centre. It is a brilliant, reliable resource and we need more of them. The lack of other counters in Edinburgh that provide data of this quality is a major problem for people like me doing this analysis.
+The collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373). The number of bus passengers is a rough estimate from timetables, as Lothian Buses refused my request for figures by stop.
 
 @@ heading_method
 Method and limitations
 
 @@ method
-The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter occasionally stops working, for example from the start of April 2025.
+The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter occasionally breaks down, for example from early April 2025.
 
 Based on observation, less than two thirds of Leith Walk cycle traffic heads past the counter.
 

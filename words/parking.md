@@ -11,6 +11,6 @@ Parking offences reported by the public, and parking fines, by location.
 Coming soon.
 
 @@ body
-An analysis of parking enforcement in the capital suggests that the city is taking an increasingly laissez-faire attitude to illegal parking. In 2011, 2,900 vehicles were removed to the pound and 200,000 were issued a ticket. By 2023, those figures had fallen to 1,700 and 170,000.
+Parking enforcement in Edinburgh seems to have eased off. In 2011, 2,900 vehicles were towed to the pound and 200,000 were ticketed. By 2023, those figures had fallen to 1,700 and 170,000.
 
-The plan is to map parking offences reported by the public, and parking fines, by location. I also want to work out to what extent we subsidise parking, by comparing what the council charges with private car parks.
+Coming next: a map of parking offences reported by the public and of parking fines, and a comparison of council parking charges with private car parks.

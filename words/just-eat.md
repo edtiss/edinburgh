@@ -11,7 +11,7 @@ Where Edinburgh's hire bikes went, using data from the Just Eat Cycles scheme.
 This uses data from the earlier Just Eat Cycles scheme, 15 September 2018 to 17 September 2021. Data from Voi Bikes is awaited.
 
 @@ intro
-Data from the city's previous hire bike scheme, Just Eat, is available, and it's brilliant for showing where latent demand for cycling exists, and where we should be investing in more cycle infrastructure.
+Data from the city's previous hire bike scheme, Just Eat, helps show where there is latent demand for cycling, and where more cycle infrastructure is needed.
 
 @@ map_link
 A day of trips replayed, and every route.

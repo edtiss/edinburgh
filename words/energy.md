@@ -38,13 +38,13 @@ Estimated share by place of generation, 12 months to 18 November 2026
 How it is estimated
 
 @@ method
-The model traces power through Scotland's high-voltage network, half hour by half hour. It takes the measured output of power stations and estimated demand, works out the flow on each line, and assumes that power leaving a substation has the same mix as the power entering it. The shares are an accounting exercise: electrons cannot be labelled, and the figures say nothing about who buys what.
+The model follows electricity across Scotland's high-voltage network, half hour by half hour. Using power station output and estimated demand, it works out the flow on each line, assuming that the power leaving a substation has the same mix as the power going in. This is a way of sharing out the totals: individual electrons can't be traced, and it says nothing about who buys what.
 
 @@ heading_limits
 Uncertainty
 
 @@ limits
-To test the results, I ran the model 38 times, changing one assumption each time; the ranges show the spread. The biggest doubt is around Torness: switching off one nearby line raises nuclear from 13% to 22%, and there are no measurements for those lines. Elsewhere the model follows SP Energy Networks' measured flows reasonably well, although some settings were chosen to fit part of those measurements. Figures for single days are far less certain than the yearly average. The published South Scotland figures show much more nuclear, but they answer a different question.
+I ran the model 38 times, changing one assumption each time, and the ranges show how much the results move. The biggest uncertainty is around Torness: switching off one nearby line raises nuclear from 13% to 22%, and there are no measurements for those lines. Elsewhere the model matches SP Energy Networks' measurements reasonably well, although some settings were tuned using part of that data. Single days are much less certain than the yearly average. Published figures for South Scotland show far more nuclear, but they measure something different.
 
 @@ heading_next
 Still to come

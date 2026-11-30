@@ -1,5 +1,5 @@
 ---
-words-version: 995fcbcd2e92e1d8fee5d852c40fe036
+words-version: f9f32a02e7d9033c815a1f03f7339a88
 title: "Omni Centre cycle lane"
 subtitle: "Cycle journeys since 2021."
 date: 2026-11-28
@@ -154,8 +154,6 @@ edchart_columns(c(annual$y, 2026), c(annual$total, total26), projected = c(rep(F
 fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 ```
 
-`r say("floating_counter")`
-
 `r say("floating")`
 
 ::: findings
@@ -164,13 +162,11 @@ fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 <div><b>`r fs$bus_passengers_estimate / 1e6` million</b><span>`r say("finding_floating_bus")`</span></div>
 :::
 
-`r say("floating_more")`
-
-[`r say("floating_sources")`]{.small}
-
 ## `r say("heading_method")`
 
 `r say("method", last = fdate(last))`
+
+`r say("floating_sources")`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

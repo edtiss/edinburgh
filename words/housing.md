@@ -8,13 +8,15 @@ Housing
 Dwellings, wages, rents, house prices and bedrooms in Edinburgh.
 
 @@ summary
-Edinburgh's housing stock has grown faster than its population, rents have kept pace with the minimum wage but outrun median pay, and many homes are bigger than the households in them need.
+Since 2001 the number of homes in Edinburgh's commuter area has grown faster than the population. Rents have kept pace with the minimum wage but risen much faster than median pay. Many homes have more bedrooms than the households in them need.
 
 @@ heading_homes
 People and homes
 
 @@ homes
-People commute into Edinburgh, so homes and households in neighbouring councils are part of the same market. This weights each council Edinburgh's workers live in by how many do, adjusted for the return to the office since the 2022 census: Edinburgh is 70% of the total, followed by Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders. On that basis, between 2001 and 2025 the number of dwellings rose by 26% and households by 23%, but the population by only 19%.
+Many people who work in Edinburgh live in neighbouring council areas, so it makes sense to look at them together: Edinburgh, Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders. Each counts according to how many Edinburgh workers live there, which gives Edinburgh itself 70% of the weight.
+
+Between 2001 and 2025, the number of homes across this area rose by 26% and households by 23%, but the population by only 19%.
 
 @@ chart_homes
 People and homes in Edinburgh's commuter area
@@ -26,9 +28,9 @@ Councils where Edinburgh's workers live, weighted by how many (Edinburgh 70%); 2
 Rents and pay
 
 @@ rents
-Two bedroom and one bedroom homes are the most common privately rented sizes. Between 2010 and 2025 the average advertised rent rose by 104% for two bedrooms and 103% for one, close to the 111% rise in the adult minimum wage. Median full-time pay rose by only 57%. Rents are for new lets across the Lothian rental area.
+One and two bedroom homes are the most commonly rented privately. Between 2010 and 2025 the average advertised rent rose by 104% for two bedrooms and 103% for one, close to the 111% rise in the adult minimum wage. Median full-time pay rose by only 57%. Rents are for new lets across the Lothian rental area.
 
-The minimum wage and median pay have come together. In 2002 median full-time pay in Edinburgh was 2.7 times a full-time year on the minimum wage; by 2010 it was 2.4 times, and by 2025 1.8 times.
+The gap between the minimum wage and median pay has narrowed. In 2002 median full-time pay in Edinburgh was 2.7 times a full-time year on the minimum wage; by 2010 it was 2.4 times, and by 2025 1.8 times.
 
 @@ chart_rents
 Rents, the minimum wage and median pay
@@ -52,12 +54,12 @@ Average house price, adult minimum wage and median full-time pay; 2002 = 100
 Bedrooms
 
 @@ rooms
-The Department for Work and Pensions has size rules for how many bedrooms a household needs when it works out help with rent. A couple share one bedroom, anyone else aged 16 or over has their own, and children are expected to share: two under 10, or two of the same sex under 16. I have been more generous and given every child their own room.
+How many bedrooms does a household need? The Department for Work and Pensions has rules for this, used to work out help with rent: couples share a room, everyone else aged 16 or over gets their own, and younger children are often expected to share. I have been more generous and given every child their own room.
 
-Applied to the 2022 census, 64% of Edinburgh households need one bedroom but only 19% live in one. About 58% of households have more bedrooms than they need, including 62% of people living alone. In total there are about 175,000 spare bedrooms, 30% of all bedrooms in occupied homes.
+By that measure, in 2022 64% of Edinburgh households needed one bedroom, but only 19% lived in a one bedroom home. About 58% had more bedrooms than they needed, including 62% of people living alone. That adds up to about 175,000 spare bedrooms, 30% of all bedrooms in occupied homes.
 
 @@ rooms_spare
-Allowing every household one spare room, 64% would need two bedrooms (41% live in two), 10% three (25% live in three) and 26% four or more (15% live in four or more). About 21% of households would still have a bedroom to spare.
+Even if every household gets one spare room, about 21% would still have a bedroom left over. In that case 64% would need two bedrooms (41% live in a two bedroom home), 10% would need three (25% live in one) and 26% four or more (15% do).
 
 @@ tab_rules
 A room for each child

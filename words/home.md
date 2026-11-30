@@ -8,10 +8,10 @@ Edinburgh Data Arsenal
 Open data on travel, streets and housing in Edinburgh.
 
 @@ intro
-There is massive latent demand for cycling in Edinburgh. It is suppressed by dangerous driving and a lack of secure storage, and crowded out by excellent public transport.
+Lots more people in Edinburgh would cycle if they could. Dangerous driving and a lack of secure storage put them off, and the city's very good buses and trams carry many trips that could be cycled.
 
 @@ disclaimer
-This is amateur analysis using publicly available data. Professional organisations will have better approaches, and the council and others are likely to hold much more detailed data that would refine it.
+This is amateur analysis using public data. Professional organisations will have better methods, and the council and others probably hold much more detailed data that would sharpen the figures.
 
 @@ outro
 Reuse any of it with credit to @edtiss. [About](about.qmd).
