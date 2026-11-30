@@ -8,9 +8,9 @@
   /* Routes over the same grey background map as the cycle hangar map */
   .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
   :root{--bg:#f4f5f6;--panel:#fff;--fg:#1b2127;--muted:#5d6a75;--line:#cfd5da;--ramp:#1b2127;
-    --c-social:#E0A800;--c-all:#CD534C;--c-pbike:#4A6990;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2}
+    --c-all:#CD534C;--c-pbike:#4A6990;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2}
   body.ui-dark{--bg:#101316;--panel:#14171c;--fg:#e8ecef;--muted:#a9b3bc;--line:#38414a;--ramp:#e8ecef;
-    --c-social:#EFC000;--c-all:#CD534C;--c-pbike:#7AA6DC;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2;color-scheme:dark}
+    --c-all:#CD534C;--c-pbike:#7AA6DC;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2;color-scheme:dark}
   html,body{height:100%;margin:0;font-family:Inter,system-ui,sans-serif;color:var(--fg);background:var(--bg)}
   #wrap{position:relative;height:100%;min-height:480px}
   #map{position:absolute;inset:0;background:var(--bg);font-family:inherit}
@@ -27,7 +27,7 @@
   .tabs{display:flex;border-bottom:1px solid var(--line);gap:4px}
   .tabs button{flex:1;font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:2px 0 6px;cursor:pointer}
   .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--c-bike)}
-  .tabs #t-social[aria-selected=true]{border-bottom-color:var(--c-social)}
+  .tabs #t-social[aria-selected=true]{border-bottom-color:var(--c-bike)}
   .tab{display:flex;flex-direction:column;gap:8px;min-height:0}
   #places{max-height:min(230px,30vh);overflow:auto;border-top:1px solid var(--line);padding-top:8px;gap:4px}
   #clear{align-self:flex-start;font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
@@ -63,7 +63,7 @@
   <p class="note">Potential is today&rsquo;s commuters plus half of the drivers who could walk (up to 2.7 km) or cycle (up to 6.4 km) along streets and paths. Widths are scaled to the busiest street in each view. Dots are the path&rsquo;s entrances. Walking is not checked against counts; single streets can be well out, and roads near Broxburn are unreliable.</p>
   </div>
   <div class="tab" id="social" hidden>
-    <div class="key"><span class="sw" style="background:var(--c-all)"></span>Powderhall path<span class="sw" style="background:var(--c-social)"></span>Social trips</div>
+    <div class="key"><span class="sw" style="background:var(--c-all)"></span>Powderhall path<span class="sw" style="background:var(--c-bike)"></span>Social trips</div>
     <div class="modes" id="sscope">
       <label><input type="radio" name="sscope" value="0">All social trips</label>
       <label><input type="radio" name="sscope" value="1" checked>Only trips using the Powderhall path</label>
@@ -110,7 +110,7 @@
   var hundred = function (n) { return fmt(Math.round(n / 100) * 100); };
   function drawSocial() {
     if (!social) return;
-    var col = css('--c-social'), red = css('--c-all');   // same widths as the commute views
+    var col = css('--c-bike'), red = css('--c-all');   // same widths as the commute views
     var shown = social.lines.map(function (l) {
       var v = l[3], n = 0;
       for (var i = 0; i < v.length; i += 3) if (chosen[v[i]]) n += v[i + 1 + spath];
