@@ -276,6 +276,9 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 @media (max-width: 575.98px) { .edc-count .minor { display: none; } .edc-count text.street, .edc-count text.place { font-size: 10px; } }
 
 
-.edc-count .twoway { stroke-width: 1.7; }
+.edc-count .twoway { stroke-width: 1.2; opacity: .85; }
 .edc-count .twoway.on-blue { stroke: #fff; }
-.edc-count .twoway.on-yellow { stroke: var(--bs-body-color); }
+.edc-count .twoway.on-yellow { stroke: #1b2127; }
+// lettering as on OpenStreetMap: Noto Sans, street and place names with a thin outline
+.edc-count text { font-family: "Noto Sans", "Inter", system-ui, sans-serif; }
+.edc-count text.street, .edc-count text.place, .edc-count text.name { font-style: normal; opacity: .95; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 2.4px; stroke-linejoin: round; }

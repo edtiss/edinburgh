@@ -83,10 +83,11 @@ twoway <- function(route, lon, lat, class) {
       if (d < best$d) best <- list(d = d, at = at, a = atan2(v[2], v[1]) * 180 / pi)
     }
   }
-  sprintf('<path class="twoway %s" transform="translate(%.1f %.1f) rotate(%.0f)%s" d="M-9 0H9M-5 -3.2L-9 0L-5 3.2M5 -3.2L9 0L5 3.2"/>', class, best$at[1], best$at[2], best$a, if (class == "on-yellow") " translate(0 11)" else "")
+  sprintf('<path class="twoway %s" transform="translate(%.1f %.1f) rotate(%.0f)%s" d="M-7 -2.8L-11 0L-7 2.8M7 -2.8L11 0L7 2.8"/>', class, best$at[1], best$at[2], best$a, "")
 }
 svg <- paste0(
   sprintf('<svg class="edc-count" viewBox="0 0 %d %d" role="img" aria-label="Map of Picardy Place: 57%% of cyclists passed the counter, 26%% went by York Place without passing it, 17%% used the road without passing it">', width, height),
+  '<style>@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap");</style>',
   draw(green, "green"), draw(plaza, "plaza"), draw(land, "land"), draw(foot, "foot"), draw(road, "road"), draw(zebra, "zebra"), draw(tram, "tram"), draw(lane, "lane"),
   draw(east, "flow", ' style="stroke:#0073C2;stroke-width:9"'),
   draw(york, "flow", ' style="stroke:#EFC000;stroke-width:6"'),
