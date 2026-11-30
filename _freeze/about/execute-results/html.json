@@ -1,8 +1,8 @@
 {
-  "hash": "b8e18f0b4b676bc74c126e4a2858c6c3",
+  "hash": "c4466f2a579b1d989d5bae5ac8f70de4",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 99fec9b5a7086876fa887c6d6716282d\ntitle: \"About\"\nsubtitle: \"Edinburgh Data Arsenal\"\ntoc: false\n---\n\n\n\nI'm Edward Tissiman (**@edtiss**). I live in Edinburgh.\n\nCharts and text are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.\n\nSpotted a mistake? Tell me on [Bluesky](https://bsky.app/profile/edtiss.bsky.social).\n",
+    "markdown": "---\nwords-version: 30803054e5357431ccd2b442167c15cc\ntitle: \"About\"\nsubtitle: \"Edinburgh Data Arsenal\"\ntoc: false\n---\n\n\n\nI'm Edward Tissiman (**@edtiss**). I live in Edinburgh.\n\nCharts and text are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.\n\nSpotted a mistake? Tell me on [Bluesky](https://bsky.app/profile/edtiss.bsky.social).\n\n## Acknowledgements\n\n- [edi.bike](https://buttondown.com/edi.bike), for doing a good job of spreading this work.\n- Cllr James Dalgleish and Cllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road.\n- Andy Arthur and Chris Hill, who run the [Powderhall.Link](https://powderhalllink.wordpress.com/) campaign.\n- Robin Hawkes, whose [energy maps](https://renewables-map.robinhawkes.com) inspired the one here.\n- Robin Lovelace, Malcolm Morgan, Layik Hama, Mark Padgham, Blaise Kelly, Roger Beecham and contributors, who make the [stats19](https://docs.ropensci.org/stats19/) package for road collision data.\n- Cycling Scotland, for open cycle counter data.\n- NESO, Elexon and SP Energy Networks, for open electricity data.\n- The volunteers who map Edinburgh on [OpenStreetMap](https://www.openstreetmap.org/copyright).\n- The people who build R, the tidyverse, Quarto and Leaflet.\n",
     "supporting": [
       "about_files"
     ],

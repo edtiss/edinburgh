@@ -210,6 +210,13 @@
     "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh.\nCharts and text are CC BY 4.0: put them in your campaign, with credit to @edtiss. Each dataset keeps its own licence, given on its page.\nSpotted a mistake? Tell me on Bluesky."
   },
   {
+    "objectID": "about.html#acknowledgements",
+    "href": "about.html#acknowledgements",
+    "title": "About",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\n\nedi.bike, for doing a good job of spreading this work.\nCllr James Dalgleish and Cllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road.\nAndy Arthur and Chris Hill, who run the Powderhall.Link campaign.\nRobin Hawkes, whose energy maps inspired the one here.\nRobin Lovelace, Malcolm Morgan, Layik Hama, Mark Padgham, Blaise Kelly, Roger Beecham and contributors, who make the stats19 package for road collision data.\nCycling Scotland, for open cycle counter data.\nNESO, Elexon and SP Energy Networks, for open electricity data.\nThe volunteers who map Edinburgh on OpenStreetMap.\nThe people who build R, the tidyverse, Quarto and Leaflet."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Edinburgh Data Arsenal",
