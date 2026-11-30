@@ -53,7 +53,7 @@ The counter missed some days, and 2026 isn't over yet. Those days are estimated 
 What the counter misses
 
 @@ missed
-Not everyone cycling at the top of Leith Walk passes the counter. When I counted by hand on Thursday 5 September 2024, from 8 to 9am and 5 to 6pm, 43% went another way: 26% to or from York Place or Broughton Street, and 17% on the road.
+Not everyone cycling at the top of Leith Walk passes the counter. When I counted by hand on Thursday 5 September 2024, from 8 to 9am and 5 to 6pm, 43% went another way: 26% to or from York Place, and 17% on the road.
 
 @@ chart_missed
 Where cyclists went at the top of Leith Walk
