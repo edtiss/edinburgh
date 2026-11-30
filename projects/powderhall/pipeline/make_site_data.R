@@ -54,7 +54,8 @@ for (v in c("bike", "car_pool", "walk", "car_walk")) fl[[v]] <- round(fl[[v]], 1
 unlink(file.path(out, "flows.geojson"))
 st_write(fl, file.path(out, "flows.geojson"), quiet = TRUE, layer_options = "COORDINATE_PRECISION=5")
 file.copy(file.path(src, "corridor_clean.geojson"), file.path(out, "corridor.geojson"), overwrite = TRUE)
-rp <- read.csv(file.path(src, "ramps_clean.csv")); rp <- rp[rp$keep == "yes", c("name", "highway", "lon", "lat")]
+rp <- read.csv(file.path(src, "ramps_clean.csv")); rp <- rp[rp$keep == "yes", c("name", "highway", "path_lon", "path_lat")]
+names(rp)[3:4] <- c("lon", "lat")   # entrances are drawn on the path itself
 write.csv(rp, file.path(out, "ramps.csv"), row.names = FALSE)
 
 # 4b. Everyone else (model step 04): all cycling and people on foot, from hand counts, today and
@@ -112,4 +113,26 @@ lines <- unlist(lapply(split(seq_len(nrow(cw)), key), \(i) {
 }), recursive = FALSE, use.names = FALSE)
 jsonlite::write_json(list(lines = lines, ramps = lapply(seq_len(nrow(rp)), \(i) as.list(rp[i, ]))),
                      "maps/powderhall-flows.json", auto_unbox = TRUE, digits = NA)
+# 8. Points of interest (model step 08): the table for the page and one file for the map. For each place, the
+#    links used by residents whose route there uses the path; links under 250 residents off the path are left out.
+file.copy(file.path(src, "poi_summary.csv"), file.path(out, "poi_summary.csv"), overwrite = TRUE)
+ps <- read.csv(file.path(src, "poi_summary.csv")); pp <- read.csv(file.path(src, "poi_points.csv"))
+pf <- read.csv(file.path(src, "poi_flows.csv")); pf <- pf[pf$type == "path" | pf$residents >= 250, ]
+pf$name[is.na(pf$name)] <- ""; pf$residents <- as.integer(signif(pf$residents, 2))
+merged <- function(d) {
+  if (!nrow(d)) return(list())
+  s <- st_sfc(lapply(seq_len(nrow(d)), \(i) st_linestring(rbind(c(d$lon1[i], d$lat1[i]), c(d$lon2[i], d$lat2[i])))))
+  unname(unlist(lapply(split(seq_len(nrow(d)), paste(d$type == "path", d$name, d$residents, sep = "|")), \(i) {
+    g <- if (length(i) == 1) s[i] else suppressWarnings(st_line_merge(st_combine(s[i])))
+    parts <- if (inherits(g[[1]], "MULTILINESTRING")) unclass(g[[1]]) else list(unclass(g[[1]]))
+    lapply(parts, \(p) list(as.vector(t(round(p[, 1:2], 5))), d$residents[i[1]], as.integer(d$type[i[1]] == "path"), d$name[i[1]]))
+  }), recursive = FALSE, use.names = FALSE))
+}
+places <- lapply(seq_len(nrow(pp)), \(k) {
+  modes <- ps$mode[ps$point == pp$point[k]]
+  list(name = pp$point[k], lon = pp$lon[k], lat = pp$lat[k], modes = setNames(lapply(modes, \(md) c(
+    as.list(ps[ps$point == pp$point[k] & ps$mode == md, c("limit_km", "residents_within_with", "residents_via_path")]),
+    list(lines = merged(pf[pf$point == pp$point[k] & pf$mode == md, ])))), modes))
+})
+jsonlite::write_json(places, "maps/powderhall-poi.json", auto_unbox = TRUE, digits = NA)
 message("Wrote the site tables to ", out, ", maps/powderhall.json and maps/powderhall-flows.json (", length(lines), " lines)")

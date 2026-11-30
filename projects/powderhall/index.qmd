@@ -1,5 +1,5 @@
 ---
-words-version: 5678cacc633b9400a45aa6a0eac3dbce
+words-version: 74593a3130359b4571c6196936da80fe
 title: "How many people would use the Powderhall path?"
 subtitle: "A proposed walking and cycling path on an old railway line."
 date: 2026-11-28
@@ -52,9 +52,22 @@ fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", 
 `r say("numbers", cycle_commuters = fmt(commuters, 10), walk_commuters = fmt(now$walk_commute_trips_per_weekday / 2, 10), bike_trips = fmt(now$cycle_commute_trips_per_weekday), walk_trips = fmt(now$walk_commute_trips_per_weekday), factor = now$cycle_factor, ratio = now$walkers_per_cyclist, bikes = fmt(now$cyclists_per_day), foot = fmt(now$on_foot_per_day), switch = fmt(sw$all_path_users_per_day))`
 
 ```{r sections}
-short <- function(x) x |> sub(" \\(.*\\)", "", x = _) |> sub("Chancelot Path / Warriston Path", "Warriston", x = _)
+short <- function(x) x |> sub(" \\(.*\\)", "", x = _)
 edchart_bars(paste(short(sec$from), "to", short(sec$to)), sec$total_potential, format = function(v) fmt(v, 10), colours = jco_names[["red"]],
              title = say("chart_sections"), subtitle = say("chart_sections_sub"), source = "2022 census, OpenStreetMap")
+```
+
+## `r say("heading_places")`
+
+`r say("places")`
+
+```{r places}
+poi <- read_csv(file.path(dir, "poi_summary.csv"), show_col_types = FALSE)
+places <- unique(poi$point)
+cell <- function(m, col) { x <- poi[poi$mode == m, ]; v <- x[[col]][match(places, x$point)]; ifelse(is.na(v), "", fmt(v)) }
+knitr::kable(data.frame(places, cell("cycling", "residents_within_with"), cell("cycling", "residents_via_path"),
+                        cell("walking", "residents_within_with"), cell("walking", "residents_via_path")),
+  col.names = c("Place", "Within a ride", "using the path", "Within a walk", "using the path"), align = "lrrrr")
 ```
 
 ## `r say("heading_model")`

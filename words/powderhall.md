@@ -24,11 +24,17 @@ North Edinburgh has a network of paths on old railway lines, used by runners, cy
 
 As a cycle route it would be safer and quieter than the road. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.
 
+@@ heading_places
+Getting to places
+
+@@ places
+This is about social and leisure trips, not commuting: of all Edinburgh residents, how many live within reach of some well-known places, and for how many the route there would use the path. Within reach means up to 9.5 km by bike on the safer route, or 4.1 km on foot on the shortest: one and a half times the distance that 70% of cycling and walking commutes stay within. These are people in range, not trips they would make. The map shows the routes to each place.
+
 @@ heading_model
 Method
 
 @@ model
-I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.
+I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, joined its north end to the Chancelot path, and gave it 12 entrances. This new path then joins the rest of the OpenStreetMap street network.
 
 I routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone's best route, they are counted. Drivers count as able to walk if the route is up to 2.7 km, and otherwise to cycle if it is up to 6.4 km: the distances 70% of walking and cycling commutes into Edinburgh stay within.
 

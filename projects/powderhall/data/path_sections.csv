@@ -1,5 +1,5 @@
 "id","from","to","length_m","bike","car","walk","cwalk","total_potential"
-1,"Chancelot Path / Warriston Path","Water of Leith Walkway",250,578,672,32,4,948
+1,"Chancelot Path","Water of Leith Walkway",250,578,672,32,4,948
 2,"Water of Leith Walkway","Broughton Road",208,614,714,279,36,1268
 3,"Broughton Road","Dryden Terrace",467,618,727,95,14,1083
 4,"Dryden Terrace","Leith Walk",310,671,799,71,16,1150

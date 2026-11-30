@@ -1,0 +1,40 @@
+"point","mode","limit_km","residents_within_without","residents_within_with","newly_within","residents_via_path","median_extra_metres"
+"Portobello beach","cycling",9.54,317572,321413,3841,87655,39
+"The Shore","cycling",9.54,375431,375431,0,4989,167
+"Leith Fort","cycling",9.54,391391,393830,2439,45913,-21
+"St James Quarter, Princes Street","cycling",9.54,474223,474223,0,47121,333
+"George Square","cycling",9.54,473756,473756,0,9421,-96
+"The Pitt, Granton","cycling",9.54,364176,367468,3292,58698,-335
+"Royal Botanic Garden","cycling",9.54,458001,459748,1747,49957,142
+"Newhaven Harbour","cycling",9.54,365055,367277,2222,116147,126
+"Easter Road stadium","cycling",9.54,412884,412884,0,219507,11
+"Meadowbank Sports Centre","cycling",9.54,414925,414925,0,128588,52
+"Waverley station","cycling",9.54,479508,479508,0,21533,22
+"Ocean Terminal","cycling",9.54,358850,358850,0,7852,294
+"Western General Hospital","cycling",9.54,442227,443896,1669,51555,129
+"Leith Links","cycling",9.54,371761,371761,0,1324,209
+"Scottish Parliament and Holyrood Park","cycling",9.54,460675,460675,0,58546,220
+"Drummond Community High School","cycling",9.54,457867,457867,0,75165,25
+"Leith Academy","cycling",9.54,397618,397618,0,46990,256
+"Broughton High School","cycling",9.54,458331,458739,408,40785,199
+"Trinity Academy","cycling",9.54,389135,392859,3724,137704,-21
+"Portobello beach","walking",4.11,65458,65458,0,379,-79
+"The Shore","walking",4.11,126516,126516,0,379,-43
+"Leith Fort","walking",4.11,136547,136547,0,3663,-47
+"St James Quarter, Princes Street","walking",4.11,230432,230503,71,6564,-34
+"George Square","walking",4.11,219733,220002,269,3385,-17
+"The Pitt, Granton","walking",4.11,67864,67864,0,0,NA
+"Royal Botanic Garden","walking",4.11,203799,203970,171,2899,-60
+"Newhaven Harbour","walking",4.11,115030,115211,181,9300,-34
+"Easter Road stadium","walking",4.11,165242,167629,2387,42167,-48
+"Meadowbank Sports Centre","walking",4.11,178555,179400,845,26717,-47
+"Waverley station","walking",4.11,237534,237738,204,5874,-34
+"Ocean Terminal","walking",4.11,113879,113879,0,1565,-10
+"Western General Hospital","walking",4.11,149412,149412,0,0,NA
+"Leith Links","walking",4.11,125881,125881,0,0,NA
+"Scottish Parliament and Holyrood Park","walking",4.11,214599,214805,206,2420,-149
+"Drummond Community High School","walking",4.11,208381,208381,0,21470,-50
+"Leith Academy","walking",4.11,142967,142967,0,0,NA
+"Broughton High School","walking",4.11,203500,203696,196,928,-58
+"Trinity Academy","walking",4.11,138415,140983,2568,30544,-93
+"McDonald Road tram stop","walking",4.11,207663,208081,418,24217,-69
