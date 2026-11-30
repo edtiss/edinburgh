@@ -282,3 +282,17 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 // lettering as on OpenStreetMap: Noto Sans, street and place names with a thin outline
 .edc-count text { font-family: "Noto Sans", "Inter", system-ui, sans-serif; }
 .edc-count text.street, .edc-count text.place, .edc-count text.name { font-style: normal; opacity: .95; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 2.4px; stroke-linejoin: round; }
+// quieter: light weights, fine outlines
+.edc-count text { font-size: 8.5px; font-weight: 400; }
+.edc-count text.street { font-size: 8px; }
+.edc-count text.place { font-size: 7.5px; }
+.edc-count text.name { font-size: 8.5px; font-weight: 400; }
+.edc-count .share { font-size: 10.5px; font-weight: 700; }
+.edc-count .badge rect { stroke-width: 1; fill-opacity: .9; }
+.edc-count .counter { stroke-width: 2; }
+.edc-count .leader { stroke-width: .8; }
+.edc-count path.flow { opacity: .85; }
+.edc-count .twoway { stroke-width: .9; }
+.edc-count .twoway { opacity: .8; }
+@media (max-width: 575.98px) { .edc-count text, .edc-count text.name { font-size: 9.5px; } .edc-count text.street, .edc-count text.place { font-size: 9px; } .edc-count .share { font-size: 11.5px; } }
+.edc-count .stop { stroke-width: .7; opacity: .7; }
