@@ -30,7 +30,7 @@ Method
 @@ model
 I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, added a short link to the Chancelot and Warriston paths, and gave it 13 entrances. This new path then joins the rest of the OpenStreetMap street network.
 
-I routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone's best route, they are counted.
+I routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone's best route, they are counted. Drivers count as able to walk if the route is up to 2.7 km, and otherwise to cycle if it is up to 6.4 km: the distances 70% of walking and cycling commutes into Edinburgh stay within.
 
 For most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey.
 

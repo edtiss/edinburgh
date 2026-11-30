@@ -12,11 +12,11 @@ out  <- "projects/powderhall/data"
 if (exists("PH_SRC")) src <- PH_SRC
 if (exists("PH_IZ"))  iz_f <- PH_IZ
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
-cycle_max_km <- 5.2; cyclist_max_km <- 15   # as in 03_route_with_and_without.R
+cyclist_max_km <- 15   # as in the model; its `car` column already holds only drivers within the routed cycling limit
 
 od   <- read.csv(file.path(src, "od_results.csv"))
 cyc  <- od |> filter(bike > 0, sl_km <= cyclist_max_km)
-pool <- od |> filter(car > 0, sl_km <= cycle_max_km)
+pool <- od |> filter(car > 0)
 
 # 1. Headline numbers
 now <- sum(cyc$bike[cyc$uses_path]); full <- now + sum(pool$car[pool$uses_path])
@@ -41,7 +41,7 @@ write.csv(by_detour, file.path(out, "by_detour.csv"), row.names = FALSE)
 # 3. Where the users live (home zone), existing cyclists and cyclable car commuters
 sh <- readRDS(iz_f); nm <- setNames(sh$iz$IZName, sh$iz$IZCode)
 origins <- od |> filter(uses_path) |>
-  mutate(cyc = ifelse(sl_km <= cyclist_max_km, bike, 0), car_pool = ifelse(sl_km <= cycle_max_km, car, 0)) |>
+  mutate(cyc = ifelse(sl_km <= cyclist_max_km, bike, 0), car_pool = car) |>
   group_by(zone = o) |> summarise(existing = sum(cyc), car_pool = sum(car_pool), .groups = "drop") |>
   mutate(name = nm[zone]) |> arrange(desc(existing + car_pool))
 write.csv(origins, file.path(out, "origins.csv"), row.names = FALSE)

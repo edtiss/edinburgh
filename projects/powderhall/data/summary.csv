@@ -1,3 +1,3 @@
 "scenario","commuters_per_day","trips_per_weekday","existing_cycle_commuters_in_area","cyclable_car_commuters_in_area","existing_using_path","car_commuters_using_path","pairs_routed"
-"current_cyclists_only",722.06729,1444.13458,9782.434065,16836.9301,722.06729,1003.66446,59665
-"theoretical_full_takeup",1725.73175,3451.4635,9782.434065,16836.9301,722.06729,1003.66446,59665
+"current_cyclists_only",774.498102,1548.996204,9941.077445,15554.32752,774.498102,942.41654,59006
+"theoretical_full_takeup",1716.914642,3433.829284,9941.077445,15554.32752,774.498102,942.41654,59006

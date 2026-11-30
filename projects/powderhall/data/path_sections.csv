@@ -1,12 +1,12 @@
 "id","from","to","length_m","bike","car","walk","cwalk","total_potential"
-1,"Chancelot Path / Warriston Path","Water of Leith Walkway",250,518,687,17,2,879
-2,"Water of Leith Walkway","Broughton Road",208,578,757,260,32,1232
-3,"Broughton Road","Dryden Terrace",467,565,777,96,14,1057
-4,"Dryden Terrace","Leith Walk",310,607,882,86,15,1141
-5,"Leith Walk","Easter Road",548,904,1077,234,30,1692
-6,"Easter Road","Crawford Bridge (Albion Road)",181,848,1003,163,22,1523
-7,"Crawford Bridge (Albion Road)","Lochend Butterfly Way",268,851,1005,232,26,1599
-8,"Lochend Butterfly Way","Lochend Park (via Lochend Park View)",146,798,981,72,7,1364
-9,"Lochend Park (via Lochend Park View)","Marionville Road",280,814,1013,79,9,1404
-10,"Marionville Road","Meadowbank Sports Centre",256,806,1019,42,3,1359
-11,"Meadowbank Sports Centre","Restalrig Road South",290,780,964,46,3,1310
+1,"Chancelot Path / Warriston Path","Water of Leith Walkway",250,578,672,32,4,948
+2,"Water of Leith Walkway","Broughton Road",208,614,714,279,36,1268
+3,"Broughton Road","Dryden Terrace",467,618,727,95,14,1083
+4,"Dryden Terrace","Leith Walk",310,671,799,71,16,1150
+5,"Leith Walk","Easter Road",548,998,1114,268,40,1843
+6,"Easter Road","Crawford Bridge (Albion Road)",181,924,1031,235,55,1702
+7,"Crawford Bridge (Albion Road)","Lochend Butterfly Way",268,930,1039,180,42,1650
+8,"Lochend Butterfly Way","Lochend Park (via Lochend Park View)",146,859,997,71,19,1438
+9,"Lochend Park (via Lochend Park View)","Marionville Road",280,873,1018,76,22,1469
+10,"Marionville Road","Meadowbank Sports Centre",256,867,991,43,14,1412
+11,"Meadowbank Sports Centre","Restalrig Road South",290,826,936,48,15,1350
