@@ -1,8 +1,8 @@
 {
-  "hash": "9d90173ff54c7cb12e1eb95c159d5861",
+  "hash": "2057573a495c8c2391525d5fdf2339dc",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: cbb163574cbfa4fa32807ad1d185d73c\ntitle: \"Parking\"\nsubtitle: \"Parking offences reported by the public, and parking fines, by location.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\n<aside class=\"elsewhere\"><b>Also published</b><ul><li><a href=\"https://medium.com/@edward.tissiman/is-edinburgh-getting-soft-on-illegal-parking-b70a358c6536\">Read the article on Medium</a></li></ul></aside>\n\nAn analysis of parking enforcement in the capital suggests that the city is taking an increasingly laissez-faire attitude to illegal parking. In 2011, 2,900 vehicles were removed to the pound and 200,000 were issued a ticket. By 2023, those figures had fallen to 1,700 and 170,000.\n\nThe plan is to map parking offences reported by the public, and parking fines, by location. I also want to work out to what extent we subsidise parking, by comparing what the council charges with private car parks.\n",
+    "markdown": "---\nwords-version: b1da6a7af0bfaead4e992a756b7aaccf\ntitle: \"Parking\"\nsubtitle: \"Parking offences reported by the public, and parking fines, by location.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\n<aside class=\"elsewhere\"><b>Also published</b><ul><li><a href=\"https://medium.com/@edward.tissiman/is-edinburgh-getting-soft-on-illegal-parking-b70a358c6536\">Read the article on Medium</a></li></ul></aside>\n\nParking enforcement in Edinburgh seems to have eased off. In 2011, 2,900 vehicles were towed to the pound and 200,000 were ticketed. By 2023, those figures had fallen to 1,700 and 170,000.\n\nComing next: a map of parking offences reported by the public and of parking fines, and a comparison of council parking charges with private car parks.\n",
     "supporting": [
       "index_files"
     ],
