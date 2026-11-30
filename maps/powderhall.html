@@ -29,7 +29,6 @@
   .tabs #t-social[aria-selected=true]{border-bottom-color:var(--c-bike)}
   .tab{display:flex;flex-direction:column;gap:8px;min-height:0}
   #places{max-height:min(230px,30vh);overflow:auto}
-  #clear{align-self:flex-start;font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
   #placeinfo{margin:0;max-height:18vh;overflow:auto}
   [hidden]{display:none!important}
   .note{margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
@@ -68,9 +67,8 @@
       <label><input type="radio" name="sscope" value="1" checked>Only social trips using the Powderhall path</label>
     </div>
     <div class="modes" id="places"></div>
-    <button type="button" id="clear">Clear all</button>
     <p id="placeinfo"></p>
-    <p class="note">Edinburgh residents within walking or cycling distance of each place (potential reach, not trips). Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus Waverley station for comparison. Click a yellow dot to add or remove a place.</p>
+    <p class="note">Edinburgh residents within walking or cycling distance of each place (potential reach, not trips). Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus Waverley station and the Royal Botanic Garden. Click a yellow dot to choose a place.</p>
   </div>
 </div></div>
 <script src="../assets/sun.js"></script>
@@ -121,7 +119,7 @@
         for (var i = 0; i < c.length; i += 2) pts.push([c[i + 1], c[i]]);
         var name = l[1] === 1 ? 'Powderhall path' : String(l[2] || 'Unnamed street or path').replace(/[<&]/g, '');
         L.polyline(pts, {renderer: renderer, color: l[1] === 1 ? red : col, weight: 0.4 + 9 * d[1] / max, opacity: 0.85, lineCap: 'round'})
-          .bindTooltip('<b>' + name + '</b><br>' + fmt(d[1]) + ' resident routes to the chosen places', {sticky: true}).addTo(lines);
+          .bindTooltip('<b>' + name + '</b><br>' + fmt(d[1]) + ' resident routes to this place', {sticky: true}).addTo(lines);
       });
   }
   function paintSpots() {
@@ -130,7 +128,7 @@
     social.places.forEach(function (p, i) {
       var on = !!chosen[i];
       L.circleMarker([p.lat, p.lon], {renderer: dots, pane: 'entries', radius: on ? 10 : 6, color: css('--fg'), weight: on ? 3 : 1, fillColor: '#EFC000', fillOpacity: on ? 1 : 0.75})
-        .bindTooltip(p.name, {direction: 'top', offset: [0, -8]}).on('click', function () { toggle(i, !chosen[i]); }).addTo(spots);
+        .bindTooltip(p.name, {direction: 'top', offset: [0, -8]}).on('click', function () { choose(i); }).addTo(spots);
     });
   }
   function describe() {
@@ -138,12 +136,12 @@
     var text = social.places.filter(function (p, i) { return chosen[i]; }).map(function (p) {
       return '<b>' + p.name + '</b>: ' + hundred(p.residents_within) + ' residents in range, ' + hundred(p.residents_via_path) + ' using the path';
     });
-    el('placeinfo').innerHTML = text.join('<br>') || 'Choose one or more places.';
+    el('placeinfo').innerHTML = text.join('<br>') || 'Choose a place.';
   }
-  function toggle(i, on) {
-    chosen[i] = on;
+  function choose(i) {   // one place at a time
+    chosen = {}; chosen[i] = true;
     var box = el('places').querySelector('input[value="' + i + '"]');
-    if (box) box.checked = on;
+    if (box) box.checked = true;
     describe(); draw(); paintSpots();
   }
   function show(t) {
@@ -203,18 +201,14 @@
     social = d;
     d.places.forEach(function (p, i) {
       var label = document.createElement('label'), box = document.createElement('input');
-      box.type = 'checkbox'; box.value = i; box.checked = p.name === 'Easter Road stadium'; chosen[i] = box.checked;
+      box.type = 'radio'; box.name = 'place'; box.value = i; box.checked = p.name === 'Easter Road stadium'; chosen[i] = box.checked;
       label.appendChild(box); label.appendChild(document.createTextNode(p.name)); el('places').appendChild(label);
     });
     describe(); draw(); paintSpots();
   });
   el('t-commutes').addEventListener('click', function () { show('commutes'); });
   el('t-social').addEventListener('click', function () { show('social'); });
-  el('places').addEventListener('change', function (e) { toggle(+e.target.value, e.target.checked); });
-  el('clear').addEventListener('click', function () {
-    chosen = {}; el('places').querySelectorAll('input').forEach(function (b) { b.checked = false; });
-    describe(); draw(); paintSpots();
-  });
+  el('places').addEventListener('change', function (e) { choose(+e.target.value); });
   el('sscope').addEventListener('change', function (e) { spath = +e.target.value; draw(); });
   document.getElementById('modes').addEventListener('change', function (e) { mode = e.target.value; draw(); });
   document.getElementById('scope').addEventListener('change', function (e) { off = +e.target.value; draw(); });
