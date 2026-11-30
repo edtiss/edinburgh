@@ -3,7 +3,8 @@
 #   source("projects/commuting/pipeline/article_data_site.R")
 # Only reads the analysis repo (edtiss/edinburgh-commuting, cache/article_chart_data.rds,
 # made by its script 03). The grouping and square counts follow its 06_article_charts.R.
-# Writes commute_waffle.csv, commute_roads.csv and switch_map.svg to projects/commuting/data.
+# Writes commute_waffle.csv, commute_sankey.csv, commute_roads.csv and switch_map.svg
+# to projects/commuting/data.
 # @edtiss
 local({
   suppressPackageStartupMessages({library(dplyr); library(readr); library(sf)})
@@ -27,6 +28,31 @@ local({
     group_by(council) %>% summarise(total = max(1, round(max(n) / 500)))
   w %>% left_join(size, by = "council") %>% group_by(panel, council) %>% mutate(squares = squares(n, first(total))) %>%
     ungroup() %>% select(panel, area = council, mode, squares) %>% write_csv(file.path(out, "commute_waffle.csv"))
+
+  # 1b. the same switch as flows, now -> could, for the Sankey diagram. Only car
+  # commutes move, so where they go is the gap between "now" and "could". Run the
+  # analysis's own possible_for() on drivers alone to split them from passengers
+  # and others (cache/shared_for_cycle_rail.rds, made by its script 02)
+  suppressPackageStartupMessages({library(tidyr); library(purrr)})
+  s <- list2env(readRDS(file.path(src, "cache/shared_for_cycle_rail.rds")))
+  environment(s$keep_share) <- s; environment(s$possible_for) <- s
+  could <- function(count) suppressMessages(s$possible_for("City of Edinburgh", "Edinburgh", adjust = TRUE, inside = s$wb, count = count)) %>%
+    group_by(to = as.character(mode)) %>% summarise(n = sum(n))
+  all_could <- could("commuters"); drivers <- could("drivers")
+  stopifnot(abs(sum(all_could$n) - sum(d$direct$n)) < 1)      # the same people as the waffle
+  now <- d$now %>% group_by(mode = as.character(mode)) %>% summarise(n = sum(n))
+  stay <- now %>% filter(!mode %in% c("Drive", "Car passenger", "Other")) %>% transmute(from = mode, to = mode, n)
+  moved <- all_could %>% left_join(stay %>% select(to, kept = n), by = "to") %>%
+    transmute(to, all = n - coalesce(kept, 0)) %>%             # everyone who was in a car, by where they go
+    left_join(drivers %>% rename(drive = n), by = "to") %>% mutate(drive = coalesce(drive, 0))
+  sankey <- bind_rows(stay,
+                      moved %>% transmute(from = "Drive", to, n = drive),
+                      moved %>% transmute(from = "Passenger or other", to, n = all - drive)) %>%
+    mutate(to = if_else(to == "Car unavoidable", "Car", to), n = round(n, 1)) %>% filter(n > 0.5)
+  stopifnot(abs(sum(sankey$n) - sum(now$n)) < 5, all(sankey$n > 0),
+            abs(sum(sankey$n[sankey$from == "Drive"]) - now$n[now$mode == "Drive"]) < 5)
+  write_csv(sankey, file.path(out, "commute_sankey.csv"))
+  print(as.data.frame(sankey))
 
   # 2. avoidable share of commuter car traffic, by road ----
   d$simple_df %>% transmute(order = as.integer(road), road = recode(as.character(road), "City centre (commutes into it)" = "Into the city centre"),

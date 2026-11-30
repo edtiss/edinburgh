@@ -33,6 +33,12 @@ How people commute into Edinburgh, now and if avoidable car commutes switched
 @@ chart_waffle_sub
 One square is about 500 commuters, by where they live
 
+@@ chart_sankey
+How people commute into Edinburgh now, and how they could
+
+@@ chart_sankey_sub
+Share of commuters, 2024
+
 @@ chart_map
 Avoidable car commutes into Edinburgh, by workplace
 

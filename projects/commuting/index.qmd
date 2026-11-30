@@ -1,5 +1,5 @@
 ---
-words-version: a6c1a813579e4af12f7ec84f106348e0
+words-version: 3703526f67a2d3bfe6d1f1f555fdf2d6
 title: "It's not only the Lothians to blame for Edinburgh's congestion"
 subtitle: "Most car commutes into the city centre could already be made by another method."
 date: 2026-11-28
@@ -41,6 +41,15 @@ modes <- c("Walk" = jco_names[["navy"]], "Cycle" = jco_names[["yellow"]], "Publi
            "Bus, tram or subway" = jco_names[["blue"]], "Train" = jco_names[["light_blue"]], "Car" = jco_names[["red"]])
 edchart_waffle(wf, c("Now", "Could"), modes, split = list("Public transport or cycle" = c(jco_names[["yellow"]], jco_names[["blue"]])),
                title = say("chart_waffle"), subtitle = say("chart_waffle_sub"), source = "census and Transport Scotland")
+```
+
+```{r sankey}
+sk <- read_csv(file.path(dir, "commute_sankey.csv"), show_col_types = FALSE)
+edchart_sankey(sk, left = c("Drive", "Passenger or other", "Train", "Bus, tram or subway", "Cycle", "Walk"),
+               right = c("Car", "Train", "Bus, tram or subway", "Public transport or cycle", "Cycle", "Walk"),
+               colours = c(modes, "Drive" = modes[["Car"]], "Passenger or other" = jco_names[["dark_red"]]),
+               split = list("Public transport or cycle" = c(jco_names[["yellow"]], jco_names[["blue"]])),
+               title = say("chart_sankey"), subtitle = say("chart_sankey_sub"), source = "census and Transport Scotland")
 ```
 
 `r say("middle")`

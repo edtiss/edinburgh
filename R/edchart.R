@@ -9,6 +9,7 @@
 #   edchart_columns()  upright columns, for years
 #   edchart_lines()    lines over time
 #   edchart_waffle()   blocks of squares, in panels
+#   edchart_sankey()   flows from one set of boxes to another
 #   edchart_svg()      a drawing made elsewhere (a map), in the same card
 # Colours are the JCO ones. Styles: assets/edtiss.scss (.edc). @edtiss
 # ==============================================================================
@@ -115,6 +116,49 @@ edchart_waffle <- function(data, panels, colours, title, subtitle = NULL, source
     paste0('<section><b>', p, "</b>", paste(blocks, collapse = ""), "</section>")
   }, ""), collapse = ""), "</div>")
   .edc_card(title, subtitle, .edc_key(names(colours), unlist(fill[names(colours)])), body, source, title)
+}
+
+# Sankey: boxes on the left flow to boxes on the right. flows: from, to, n. `left` and
+# `right` give each side's order, top down; `colours` named by node (ribbons take the
+# colour of where they end up, faint if nothing changes); `split`: a node drawn half and half
+edchart_sankey <- function(flows, left, right, colours, title, subtitle = NULL, source = NULL,
+                           heads = c("Now", "Could"), split = list(), height = 520, gap = 22, unit = "commuters") {
+  total <- sum(flows$n)
+  stopifnot(all(flows$from %in% left), all(flows$to %in% right))
+  scale <- (height - gap * (max(length(left), length(right)) - 1)) / total
+  boxes <- function(nodes, end) {               # each side centred in the same height
+    v <- vapply(nodes, function(k) sum(flows$n[flows[[end]] == k]), 0)
+    h <- v * scale; top <- cumsum(c(0, head(h + gap, -1)))
+    data.frame(node = nodes, n = v, h = h, top = top + (height - sum(h) - gap * (length(h) - 1)) / 2)
+  }
+  L <- boxes(left, "from"); R <- boxes(right, "to")
+  f <- flows
+  f <- f[order(match(f$from, left), match(f$to, right)), ]      # each flow takes a slice of both its boxes
+  f$y0 <- L$top[match(f$from, left)] + (ave(f$n, f$from, FUN = cumsum) - f$n) * scale
+  f <- f[order(match(f$to, right), match(f$from, left)), ]
+  f$y1 <- R$top[match(f$to, right)] + (ave(f$n, f$to, FUN = cumsum) - f$n) * scale
+  num <- function(x) .edc_num(round(x, -2))
+  same <- f$from == f$to
+  ribbons <- paste0(vapply(order(!same), function(i) {          # unchanged ones underneath
+    tip <- paste0(f$from[i], if (same[i]) " now and could: " else paste0(" now, could be ", tolower(f$to[i]), ": "), num(f$n[i]), " ", unit)
+    fill <- if (f$to[i] %in% names(split)) split[[f$to[i]]] else colours[[f$to[i]]]    # a split node gets one stripe per colour
+    h <- f$n[i] * scale / length(fill); k <- seq_along(fill) - 1
+    a <- f$y0[i] + k * h; b <- f$y1[i] + k * h
+    paste0(sprintf('<path class="%s" style="fill:%s" title="%s" d="M0,%.2fC50,%.2f 50,%.2f 100,%.2fL100,%.2fC50,%.2f 50,%.2f 0,%.2fZ"/>',
+                   if (same[i]) "same" else "", fill, .edc_esc(tip), a, a, b, b, b + h, b + h, a + h, a + h), collapse = "")
+  }, ""), collapse = "")
+  css <- function(k) if (k %in% names(split)) paste0("linear-gradient(", split[[k]][1], " 50%,", split[[k]][2], " 50%)") else colours[[k]]
+  side <- function(B, cls, head) paste0('<div class="edc-sk-', cls, '">', paste0(
+    '<span style="top:', sprintf("%.2f", B$top + B$h / 2), 'px" title="', .edc_esc(paste0(B$node, ", ", tolower(head), ": ", num(B$n), " ", unit)), '">',
+    .edc_esc(B$node), " <b>", round(100 * B$n / total), "%</b></span>", collapse = ""), "</div>")
+  bars <- function(B, cls) paste0('<i class="', cls, '" style="top:', sprintf("%.2f", B$top), "px;height:", sprintf("%.2f", B$h),
+                                  "px;background:", vapply(B$node, css, ""), '"></i>', collapse = "")
+  body <- paste0('<div class="edc-sankey"><div class="edc-sk-head"><b>', heads[1], "</b><b>", heads[2], "</b></div>",
+                 '<div class="edc-sk-body" style="height:', height, 'px">', side(L, "left", heads[1]),
+                 '<div class="edc-sk-flow"><svg viewBox="0 0 100 ', height, '" preserveAspectRatio="none" aria-hidden="true">',
+                 ribbons, "</svg>", bars(L, "l"), bars(R, "r"), "</div>", side(R, "right", heads[2]), "</div></div>")
+  share <- function(B) paste(B$node, paste0(round(100 * B$n / total), "%"), collapse = ", ")
+  .edc_card(title, subtitle, NULL, body, source, paste0(title, ". ", heads[1], ": ", share(L), ". ", heads[2], ": ", share(R)))
 }
 
 edchart_svg <- function(file, title, subtitle = NULL, source = NULL, key_labels = NULL, key_colours = NULL, key_title = NULL)

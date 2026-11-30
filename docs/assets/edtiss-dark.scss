@@ -37,3 +37,6 @@ $code-block-bg: #181d22;
 
 .evidence[data-topic="Cycle parking"] { border-top-color: #7AA6DC; }
 .chart-head span { color: #98a4ae; }
+
+// walking is navy: lift the Sankey ribbons that would vanish on the dark page
+.edc-sk-flow path.same { opacity: .6; }

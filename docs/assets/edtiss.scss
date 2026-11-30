@@ -171,6 +171,19 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .edc-block div { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 2px; }
 .edc-block i { aspect-ratio: 1; border-radius: 1px; }
 @media (max-width: 575.98px) { .edc-waffle { grid-template-columns: minmax(0, 1fr); gap: 6px; } .edc-plot { height: 210px; } }
+.edc-sk-head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 8px; }
+.edc-sk-body { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 8.5em; column-gap: 8px; font-size: .85rem; }
+.edc-sk-left, .edc-sk-right, .edc-sk-flow { position: relative; }
+.edc-sk-body span { position: absolute; left: 0; right: 0; transform: translateY(-50%); line-height: 1.2; }
+.edc-sk-left span { text-align: right; }
+.edc-sk-flow svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.edc-sk-flow path { opacity: .75; }
+.edc-sk-flow path.same { opacity: .35; }
+.edc-sk-flow path:hover { opacity: 1; }
+.edc-sk-flow > i { position: absolute; width: 10px; }
+.edc-sk-flow > i.l { left: 0; }
+.edc-sk-flow > i.r { right: 0; }
+@media (max-width: 575.98px) { .edc-sk-body { grid-template-columns: 6em minmax(0, 1fr) 6em; column-gap: 6px; font-size: .76rem; } }
 .edc-map { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; }
 .edc-map .land { fill: rgba(128,140,150,.10); stroke: rgba(128,140,150,.28); stroke-width: .6; }
 .edc-map circle { stroke: var(--bs-body-bg); stroke-width: .8; }
