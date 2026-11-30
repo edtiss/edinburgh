@@ -77,7 +77,7 @@
 .edmap.bm-dark .zoom button, .edmap.bm-dark .view, .edmap.bm-dark .legend { background: rgba(20,23,28,0.88); color: #e1e6ea; border-color: #38414a; box-shadow: none; }
 .edmap.bm-dark .edmap-tip { background: rgba(10,12,15,.95); color: #e8ecef; border-color: #38414a; }
 /* page chrome in dark mode (follows the reader's system or the site's dark switch) */
-.edmap.ui-dark { --on-fg: #101316; --bg: transparent; --fg: #e8ecef; --muted: #98a4ae; --line: #2a3138; --panel: #181d22; --accent: #ef6a4f; --cool: #6aa8e8; color-scheme: dark; }
+.edmap.ui-dark { --on-fg: #101316; --bg: transparent; --fg: #e8ecef; --muted: #98a4ae; --line: #2a3138; --panel: #181d22; --accent: #CD534C; --cool: #7AA6DC; color-scheme: dark; }
 body.ui-dark { background: #101316; }
 
 .edmap .nm small{display:block;color:var(--muted);font-size:11px;line-height:1.25}

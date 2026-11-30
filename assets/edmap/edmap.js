@@ -122,6 +122,8 @@
     if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { if (!urlTheme() && !/[?&]embed=1/.test(location.search)) setTheme(e.matches ? "dark" : "light"); });
     root.classList.toggle("ui-dark", initialDark); document.body.classList.toggle("ui-dark", initialDark);
     setBase(id);
+    // ask the page around an embedded map which way its light/dark switch is set
+    if (window.parent !== window) window.parent.postMessage({ edmapReady: true }, "*");
 
     function fitTo(b, animate) { map.fitBounds(b, { padding: [24, 24], animate: !!animate, maxZoom: 17 }); }
     function fitView(v, allBounds, animate) {

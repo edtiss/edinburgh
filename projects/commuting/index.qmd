@@ -1,5 +1,5 @@
 ---
-words-version: 519975e63cbb37bdc21add4209936e9e
+words-version: 3e8cdee2da6a12313a1dae596d35af91
 title: "It's not only the Lothians to blame for Edinburgh's congestion"
 subtitle: "Most car commutes into the city centre could already be made by another method."
 date: 2026-11-28
@@ -43,14 +43,6 @@ edchart_waffle(wf, c("Now", "Could"), modes, split = list("Public transport or c
                title = say("chart_waffle"), subtitle = say("chart_waffle_sub"), source = "census and Transport Scotland")
 ```
 
-```{r sankey}
-sk <- read_csv(file.path(dir, "commute_sankey.csv"), show_col_types = FALSE)
-edchart_sankey(sk, left = c("Drive", "Passenger or other", "Train", "Bus, tram or subway", "Cycle", "Walk"),
-               right = c("Car", "Train", "Bus, tram or subway", "Cycle", "Walk"),
-               colours = c(modes, "Drive" = modes[["Car"]], "Passenger or other" = jco_names[["dark_red"]]),
-               title = say("chart_sankey"), subtitle = say("chart_sankey_sub"), source = "census and Transport Scotland")
-```
-
 `r say("middle")`
 
 ```{r switchmap}
@@ -67,6 +59,18 @@ edchart_bars(rd$road, cbind("Could walk, cycle or take public transport" = rd$av
              colours = c(jco_names[["blue"]], jco_names[["red"]]), end = paste0(round(100 * rd$avoidable), "%"),
              title = say("chart_roads"), subtitle = say("chart_roads_sub"),
              source = "census and Transport Scotland")
+```
+
+## `r say("heading_scenario")`
+
+`r say("scenario")`
+
+```{r sankey}
+sk <- read_csv(file.path(dir, "commute_sankey.csv"), show_col_types = FALSE)
+edchart_sankey(sk, left = c("Drive", "Passenger or other", "Train", "Bus, tram or subway", "Cycle", "Walk"),
+               right = c("Car", "Train", "Bus, tram or subway", "Cycle", "Walk"),
+               colours = c(modes, "Drive" = modes[["Car"]], "Passenger or other" = jco_names[["dark_red"]]),
+               title = say("chart_sankey"), subtitle = say("chart_sankey_sub"), source = "census and Transport Scotland")
 ```
 
 ## `r say("heading_method")`

@@ -5,6 +5,7 @@ dir.create("projects/energy/data", showWarnings = FALSE, recursive = TRUE)
 for (f in c("edinburgh_by_place_source.csv", "sensitivity.csv"))
   stopifnot(file.copy(file.path(src, f), file.path("projects/energy/data", f), overwrite = TRUE))
 stopifnot(file.copy(file.path(src, "map.html"), "maps/energy.html", overwrite = TRUE))
+source("projects/energy/pipeline/theme_map.R")        # light and dark, JCO colours
 
 # add the sources to the Data sources page, once
 f <- "words/data-sources.md"; x <- paste(readLines(f, encoding = "UTF-8", warn = FALSE), collapse = "\n")

@@ -23,8 +23,8 @@ by_source <- p |> group_by(source) |> summarise(v = sum(percent), .groups = "dro
 share <- function(k) round(by_source$v[by_source$source == k])
 rng <- function(k) paste0(round(min(s[[k]])), " to ", round(max(s[[k]])), "%")
 # the same colours as the interactive map
-fuel_cols <- c("Wind" = "#33a7ff", "Nuclear" = "#ffd23f", "Gas" = "#ff6b5e", "Biomass & waste" = "#a8d18d",
-               "Solar" = "#ffa23a", "Storage" = "#c19bff", "Hydro" = "#5ee0d0", "Other" = "#b9c3d3")
+fuel_cols <- c("Wind" = "#0073C2", "Nuclear" = "#EFC000", "Gas" = "#CD534C", "Biomass & waste" = "#8F7700",
+               "Solar" = "#A73030", "Storage" = "#4A6990", "Hydro" = "#7AA6DC", "Other" = "#868686")
 p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 ```
 

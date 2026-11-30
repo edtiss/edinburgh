@@ -1,7 +1,7 @@
 ---
-words-version: d14adddc804db2f3a202ca574dab71ab
+words-version: 5678cacc633b9400a45aa6a0eac3dbce
 title: "How many people would use the Powderhall path?"
-subtitle: "An old railway that could become a safer, more pleasant route for walking and cycling."
+subtitle: "A proposed walking and cycling path on an old railway line."
 date: 2026-11-28
 date-modified: 2026-11-30
 categories: [Walking, Cycling, Map]

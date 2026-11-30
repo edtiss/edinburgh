@@ -27,6 +27,9 @@
   @keyframes commute-flow{to{stroke-dashoffset:-18}}
   @media (prefers-reduced-motion:reduce){.commute-flow{animation:none}}
   @media (max-width:560px){.edmap .group.find,.edmap input[type=search]{width:100%}.edmap .legend{font-size:10px;padding:5px 7px}.edmap .view{padding:5px 8px;font-size:11px}.edmap .views{right:52px}}
+  /* ?thumb=1: just the map, for the page's picture (projects/commuting/pipeline/thumbnail.R) */
+  body.thumb{padding:0}body.thumb header,body.thumb .controls,body.thumb .question,body.thumb .side,body.thumb .note,body.thumb .credit,body.thumb .views,body.thumb .legend,body.thumb .leaflet-control-container{display:none!important}
+  body.thumb .stage{position:fixed;inset:0;height:auto;border:0;border-radius:0;z-index:10}
 </style></head><body>
 <div id="map" class="edmap">
   <header><h1>Commuting into Edinburgh</h1><p class="lede">Commutes to and from each area, and how people travel.</p></header>
@@ -53,9 +56,9 @@
   // same order as projects/commuting/pipeline/make_map_data.R; JCO colours [light map, dark map]
   var MODES = [
     { key: "drive",     label: "Drive",         verb: "drive",                col: ["#CD534C", "#CD534C"] },
-    { key: "passenger", label: "Car passenger", verb: "go as a car passenger", col: ["#8F7700", "#B89B12"] },
-    { key: "bus",       label: "Bus or tram",   verb: "take the bus or tram",  col: ["#0073C2", "#2A93DA"] },
-    { key: "train",     label: "Train",         verb: "take the train",        col: ["#7AA6DC", "#B4D0F0"] },
+    { key: "passenger", label: "Car passenger", verb: "go as a car passenger", col: ["#8F7700", "#8F7700"] },
+    { key: "bus",       label: "Bus or tram",   verb: "take the bus or tram",  col: ["#0073C2", "#0073C2"] },
+    { key: "train",     label: "Train",         verb: "take the train",        col: ["#7AA6DC", "#7AA6DC"] },
     { key: "walk",      label: "Walk",          verb: "walk",                  col: ["#003C67", "#F2F4F6"] },
     { key: "cycle",     label: "Cycle",         verb: "cycle",                 col: ["#EFC000", "#EFC000"] },
     { key: "other",     label: "Other",         verb: "travel by another method",    col: ["#868686", "#868686"] }
@@ -305,6 +308,10 @@
       .map(function (i) { return '<option value="' + esc(label[i]) + '">' + esc(A[i].council) + "</option>"; }).join("");
     var start = label.findIndex(function (l) { return /^Pilrig/i.test(l); });
     if (start >= 0) st.dir = "live";
+    if (/[?&]thumb=1/.test(location.search)) {      // the opening area, drawn as flow lines
+      document.body.classList.add("thumb"); st.view = "lines";
+      map.invalidateSize(); map.fitBounds([[55.905, -3.34], [55.99, -3.08]], { animate: false });
+    }
     if (start >= 0) select(start, false); else refresh();
     return get("commuting-areas.json").then(function (o) { outlines = o; draw(); });
   }).catch(function (err) { $(".detail").textContent = "Map data could not be loaded (" + err.message + ")."; console.error(err); });

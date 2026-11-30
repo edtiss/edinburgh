@@ -1,5 +1,5 @@
 ---
-words-version: fda8a3dd84fbe56e2d83d4448583fb64
+words-version: 92f64e6212550597735d336303f5284b
 title: "Omni Centre cycle lane"
 subtitle: "Cycle journeys since 2021."
 date: 2026-11-28
@@ -142,7 +142,7 @@ in26 <- year(x6$date) == 2026
 p26 <- sapply(1:20, function(i) sum(pmax(0, mice::complete(imp, i)$count[in26])))
 n26 <- sum(in26 & !is.na(x6$count)); total26 <- mean(p26)
 edchart_columns(c(annual$y, 2026), c(annual$total, total26), projected = c(rep(FALSE, nrow(annual)), TRUE), format = k10,
-                projected_label = "2026, projected", title = say("chart_annual"), subtitle = say("chart_annual_sub"),
+                projected_label = "2026, projected", actual_label = NULL, note = say("annual_note"), title = say("chart_annual"), subtitle = say("chart_annual_sub"),
                 source = "Cycling Scotland")
 ```
 

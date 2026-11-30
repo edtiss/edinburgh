@@ -70,7 +70,7 @@ edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL,
   cols <- paste0('<li><span class="edc-col"><span class="edc-val">', vapply(value, format, ""),
                  '</span><i class="', ifelse(projected, "proj", ""), '" style="height:', sprintf("%.2f", 100 * value / max(value)), "%;background:",
                  ifelse(projected, "#EFC000", colour), '"></i></span><span class="edc-lab">', .edc_esc(label), "</span></li>", collapse = "")
-  key <- if (any(projected)) .edc_key(c(actual_label, projected_label), c(colour, "#EFC000"))
+  key <- if (any(projected)) .edc_key(c(actual_label, projected_label), c(if (!is.null(actual_label)) colour, "#EFC000"))
   .edc_card(title, subtitle, key, paste0('<ol class="edc-columns">', cols, "</ol>", if (!is.null(note)) paste0('<p class="edc-note">', .edc_esc(note), "</p>")), source,
             paste0(title, ". ", paste0(label, " ", vapply(value, format, ""), ifelse(projected, " (projected)", ""), collapse = "; ")))
 }

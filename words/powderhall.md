@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 How many people would use the Powderhall path?
 
 @@ subtitle
-An old railway that could become a safer, more pleasant route for walking and cycling.
+A proposed walking and cycling path on an old railway line.
 
 @@ map_link
 The routes people would take to use the path.
@@ -20,9 +20,9 @@ trips a day on foot and by bike (a rough estimate)
 people live within a five-minute walk
 
 @@ intro
-The north of Edinburgh has a network of old railway paths: quiet, leafy and broad, with runners, cyclists and walkers enjoying a respite from the tenements and the traffic. The Powderhall line, from Restalrig Road South, behind Meadowbank, under Leith Walk and on to St Mark's Park, could join it.
+North Edinburgh has a network of paths on old railway lines, used by runners, cyclists and walkers. The Powderhall line could join it. It runs from Restalrig Road South, behind Meadowbank and under Leith Walk, to St Mark's Park.
 
-The main benefit is that it would be a far more pleasant place to cycle than the road: safer, quieter and more attractive. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.
+As a cycle route it would be safer and quieter than the road. The council does not yet own the line: negotiations with Network Rail were still going in April 2026.
 
 @@ heading_model
 Method
@@ -52,7 +52,7 @@ Today's walking and cycling commuters plus half the drivers who could switch, tr
 Uncertainty
 
 @@ limits
-Treat these as the rough size of the thing, and the upper end of it. The busiest stretch, at about {busy} trips a day, is around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. Treat the walking figure with most caution. Hills, junction delays, the quality of the entrances and short cycle trips inside one area are not modelled.
+These figures are rough, and probably at the high end. The busiest stretch, at about {busy} trips a day, is around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. The walking figure is the least certain. Hills, junction delays, the quality of the entrances and short cycle trips inside one area are not modelled.
 
 @@ map_intro
 Switch between the commutes that would use the path and all commutes. The path is shown in red.

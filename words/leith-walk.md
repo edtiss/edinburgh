@@ -46,6 +46,9 @@ Annual cycle traffic on the Omni Centre cycle lane, Edinburgh
 @@ chart_annual_sub
 Cycle journeys a year, to the nearest 10,000
 
+@@ annual_note
+How the totals are worked out: each year adds up the counter's daily counts. The counter has some gaps, and 2026 is not over, so the missing days are estimated by multiple imputation, a statistical method that fills them in from the pattern of other days (time of year, day of the week and year). The 2026 projection is the average of 20 such estimates.
+
 @@ heading_floating
 Floating bus stops
 
@@ -74,7 +77,7 @@ This analysis is possible because of the counter at Picardy Place, outside the O
 Method and limitations
 
 @@ method
-The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter doesn't work all the time: the machine goes down occasionally, for example from the start of April 2025. For the yearly totals, missing days are filled by multiple imputation.
+The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter doesn't work all the time: the machine goes down occasionally, for example from the start of April 2025.
 
 Based on observation, less than two thirds of Leith Walk cycle traffic heads past the counter.
 

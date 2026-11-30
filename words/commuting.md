@@ -33,6 +33,12 @@ How people commute into Edinburgh, now and if avoidable car commutes switched
 @@ chart_waffle_sub
 One square is about 500 commuters, by where they live
 
+@@ heading_scenario
+Maximum switching scenario
+
+@@ scenario
+What if everyone who could walk or cycle did?
+
 @@ chart_sankey
 How people commute into Edinburgh now, and how they could
 
