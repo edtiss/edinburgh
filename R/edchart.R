@@ -150,7 +150,7 @@ edchart_sankey <- function(flows, left, right, colours, title, subtitle = NULL, 
   }, ""), collapse = "")
   side <- function(B, cls, head) paste0('<div class="edc-sk-', cls, '">', paste0(
     '<span style="top:', sprintf("%.2f", B$top + B$h / 2), 'px" title="', .edc_esc(paste0(B$node, ", ", tolower(head), ": ", num(B$n), " ", unit)), '">',
-    .edc_esc(B$node), " <b>", round(100 * B$n / total), "%</b></span>", collapse = ""), "</div>")
+    .edc_esc(B$node), " <b>", ifelse(B$n / total < 0.005 & B$n > 0, "&lt;1", round(100 * B$n / total)), "%</b></span>", collapse = ""), "</div>")
   bars <- function(B, cls) paste0('<i class="', cls, '" style="top:', sprintf("%.2f", B$top), "px;height:", sprintf("%.2f", B$h),
                                   "px;background:", unname(colours[B$node]), '"></i>', collapse = "")
   body <- paste0('<div class="edc-sankey"><div class="edc-sk-head"><b>', heads[1], "</b><b>", heads[2], "</b></div>",
