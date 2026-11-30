@@ -122,7 +122,7 @@ edchart_waffle <- function(data, panels, colours, title, subtitle = NULL, source
 # `right` give each side's order, top down; `colours` named by node (ribbons take the
 # colour of where they end up, faint if nothing changes)
 edchart_sankey <- function(flows, left, right, colours, title, subtitle = NULL, source = NULL,
-                           heads = c("Now", "Could"), height = 520, gap = 22, unit = "commuters") {
+                           heads = c("Now", "Could"), height = 520, gap = 22, unit = "commuters", tip_text = NULL, colour_by = "to") {
   total <- sum(flows$n)
   stopifnot(all(flows$from %in% left), all(flows$to %in% right))
   scale <- (height - gap * (max(length(left), length(right)) - 1)) / total
@@ -141,9 +141,10 @@ edchart_sankey <- function(flows, left, right, colours, title, subtitle = NULL, 
   same <- f$from == f$to
   ribbons <- paste0(vapply(order(!same), function(i) {          # unchanged ones underneath
     tip <- paste0(f$from[i], if (same[i]) " now and could: " else paste0(" now, could be ", tolower(f$to[i]), ": "), num(f$n[i]), " ", unit)
+    if (!is.null(tip_text)) tip <- paste0(tip_text(f$from[i], f$to[i]), ": ", num(f$n[i]), " ", unit)
     h <- f$n[i] * scale; a <- f$y0[i]; b <- f$y1[i]
     sprintf('<path class="%s" style="fill:%s" title="%s" d="M0,%.2fC50,%.2f 50,%.2f 100,%.2fL100,%.2fC50,%.2f 50,%.2f 0,%.2fZ"/>',
-            if (same[i]) "same" else "", colours[[f$to[i]]], .edc_esc(tip), a, a, b, b, b + h, b + h, a + h, a + h)
+            if (same[i]) "same" else "", colours[[f[[colour_by]][i]]], .edc_esc(tip), a, a, b, b, b + h, b + h, a + h, a + h)
   }, ""), collapse = "")
   side <- function(B, cls, head) paste0('<div class="edc-sk-', cls, '">', paste0(
     '<span style="top:', sprintf("%.2f", B$top + B$h / 2), 'px" title="', .edc_esc(paste0(B$node, ", ", tolower(head), ": ", num(B$n), " ", unit)), '">',

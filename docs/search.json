@@ -312,7 +312,7 @@
     "href": "projects/housing/index.html",
     "title": "Housing",
     "section": "",
-    "text": "Rents in Lothian have grown in line with the minimum wage, Edinburgh house prices have grown broadly in line with median pay since 2008, and the housing stock has grown faster than the population."
+    "text": "Edinburgh’s housing stock has grown faster than its population, rents have kept pace with the minimum wage but outrun median pay, and many homes are bigger than the households in them need."
   },
   {
     "objectID": "projects/housing/index.html#rents",
@@ -326,7 +326,7 @@
     "href": "projects/housing/index.html#house-prices-and-pay",
     "title": "Housing",
     "section": "House prices and pay",
-    "text": "House prices and pay\n\n\nHouse prices and median payAverage house price and median full-time pay; 2002 = 100Edinburgh house priceEdinburgh median payScotland house priceScotland median pay5010015020025030035020052010201520202025Data: Registers of Scotland, UK HPI and ONS; graph by @edtiss\n\n\nHouse prices ran well ahead of pay from 2002 to 2008. Since 2008 the average Edinburgh house price has risen 56% and median full-time pay 63%. Over the whole period from 2002, prices rose 188% and pay 102%. Across Scotland prices have risen 44% since 2008 and pay 65%."
+    "text": "House prices and pay\n\n\nHouse prices, the minimum wage and median payAverage house price, adult minimum wage and median full-time pay; 2002 = 100Average house priceMinimum wageMedian pay50100150200250300200520152025Data: Registers of Scotland, UK HPI, Low Pay Commission and ONS; graph by @edtiss\n\n\nHouse prices ran well ahead of median pay from 2002 to 2008. Since 2008 the average price has risen 56% and median full-time pay 63%, while the adult minimum wage has risen 121%. Over the whole period from 2002, prices rose 188%, the minimum wage 198% and median pay 102%."
   },
   {
     "objectID": "projects/housing/index.html#the-wider-market-edinburgh-and-its-commuter-areas",
@@ -340,7 +340,7 @@
     "href": "projects/housing/index.html#people-and-homes",
     "title": "Housing",
     "section": "People and homes",
-    "text": "People and homes\n\n\nPeople and homes in the LothiansEdinburgh, East Lothian, Midlothian and West Lothian combined; 2001 = 100PopulationDwellingsHouseholds9010011012013020052010201520202025Data: National Records of Scotland; graph by @edtiss\n\n\nBetween 2001 and 2025 the number of dwellings in the Lothian area (Edinburgh, East Lothian, Midlothian and West Lothian) rose by 28%, from 355,900 to 455,400. The number of households rose by 24% and the population by 20%, from 779,200 to 935,500. These four councils are the core of the wider market; the chart does not yet include Fife, Falkirk or the Borders.\n\n\n\n\n\n\nNoteData\n\n\n\nData from the Scottish Government, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland, the Low Pay Commission and Scotland’s Census. House prices before 2004 are estimated from median sale prices. Analysis by @edtiss."
+    "text": "People and homes\n\n\nPeople and homes in Edinburgh's commuter areaCouncils where Edinburgh's workers live, weighted by how many (Edinburgh 70%); 2001 = 100PopulationDwellingsHouseholds90100110120130200520152025Data: National Records of Scotland and the census; graph by @edtiss\n\n\nPeople commute into Edinburgh, so homes and households in neighbouring councils are part of the same market. This weights each council Edinburgh’s workers live in by how many do, adjusted for the return to the office since the 2022 census: Edinburgh is 70% of the total, followed by Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders. On that basis, between 2001 and 2025 the number of dwellings rose by 26% and households by 23%, but the population by only 19%."
   },
   {
     "objectID": "projects/junction-costs/map.html",
@@ -396,13 +396,27 @@
     "href": "projects/powderhall/map.html",
     "title": "Powderhall path: interactive map",
     "section": "",
-    "text": "Switch between the commutes that would use the path and all commutes. The path is shown in red.\n\n\n\nFull screen"
+    "text": "Switch between commutes and social trips. The path is shown in red.\n\n\n\nFull screen"
   },
   {
     "objectID": "projects/powderhall/index.html#getting-to-places",
     "href": "projects/powderhall/index.html#getting-to-places",
     "title": "How many people would use the Powderhall path?",
     "section": "Getting to places",
-    "text": "Getting to places\nThe path would also be a significant route for social and leisure trips. It could transform cycling to Meadowbank Sports Centre: about 97,000 Edinburgh residents within cycling distance would have the path on their way there. The figure is about 141,000 for Easter Road stadium and 60,000 for Newhaven Harbour. These are people in range (up to 6.4 km by bike), not trips they would make. The map shows more places."
+    "text": "Getting to places\nThe path would also be a significant route for social and leisure trips. It will transform trips across the north of the city, but trips to and from the city centre will be largely unchanged. It would make a big difference to cycling to Meadowbank Sports Centre: about 117,000 Edinburgh residents within cycling distance would have the path on their way there. The figure is about 186,000 for Easter Road stadium and 91,000 for Newhaven Harbour. These are people in range (up to 8 km by bike), not trips they would make. The map shows more places."
+  },
+  {
+    "objectID": "projects/housing/index.html#rents-and-pay",
+    "href": "projects/housing/index.html#rents-and-pay",
+    "title": "Housing",
+    "section": "Rents and pay",
+    "text": "Rents and pay\n\n\nRents, the minimum wage and median payMean advertised rent in Lothian, adult minimum wage and median full-time pay; 2010 = 1002 bed rent1 bed rentMinimum wageMedian pay501001502002502010201520202025Data: Scottish Government, Low Pay Commission and ONS; graph by @edtiss\n\n\nTwo bedroom and one bedroom homes are the most common privately rented sizes. Between 2010 and 2025 the average advertised rent rose by 104% for two bedrooms and 103% for one, close to the 111% rise in the adult minimum wage. Median full-time pay rose by only 57%. Rents are for new lets across the Lothian rental area.\nThe minimum wage and median pay have come together. In 2002 median full-time pay in Edinburgh was 2.7 times a full-time year on the minimum wage; by 2010 it was 2.4 times, and by 2025 1.8 times."
+  },
+  {
+    "objectID": "projects/housing/index.html#bedrooms",
+    "href": "projects/housing/index.html#bedrooms",
+    "title": "Housing",
+    "section": "Bedrooms",
+    "text": "Bedrooms\nThe Department for Work and Pensions has size rules for how many bedrooms a household needs when it works out help with rent. A couple share one bedroom, anyone else aged 16 or over has their own, and children are expected to share: two under 10, or two of the same sex under 16. I have been more generous and given every child their own room.\nApplied to the 2022 census, 64% of Edinburgh households need one bedroom but only 19% live in one. About 58% of households have more bedrooms than they need, including 62% of people living alone. In total there are about 175,000 spare bedrooms, 30% of all bedrooms in occupied homes.\n\nA room for each childWith a spare room\n\n\n\n\nBedrooms needed and bedrooms lived inEdinburgh households, 2022; DWP size rules with a room for every child, flows estimatedNeedLive in1 bed 64%2 bed 10%3 bed 22%4+ bed 4%1 bed 19%2 bed 41%3 bed 25%4+ bed 15%Data: Scotland's Census 2022; graph by @edtiss\n\n\n\n\n\n\nBedrooms with a spare room for everyoneEdinburgh households, 2022; a room for every child plus one spare, flows estimatedNeed + 1Live in2 bed 64%3 bed 10%4+ bed 26%1 bed 19%2 bed 41%3 bed 25%4+ bed 15%Data: Scotland's Census 2022; graph by @edtiss\n\n\nAllowing every household one spare room, 64% would need two bedrooms (41% live in two), 10% three (25% live in three) and 26% four or more (15% live in four or more). About 21% of households would still have a bedroom to spare.\n\n\n\n\n\n\n\n\n\nNoteData\n\n\n\nData from the Scottish Government, the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland’s Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need, and the flows between need and homes, are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules’ exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss."
   }
 ]

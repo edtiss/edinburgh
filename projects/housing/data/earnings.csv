@@ -1,0 +1,276 @@
+"year","area_code","area","basis","median_weekly","median_annual"
+2002,"S12000036","City of Edinburgh","resident",412.4,21526
+2003,"S12000036","City of Edinburgh","resident",422,22424
+2004,"S12000036","City of Edinburgh","resident",428.2,22829
+2005,"S12000036","City of Edinburgh","resident",460.2,25005
+2006,"S12000036","City of Edinburgh","resident",479.7,25750
+2007,"S12000036","City of Edinburgh","resident",498.8,26976
+2008,"S12000036","City of Edinburgh","resident",507.2,26639
+2009,"S12000036","City of Edinburgh","resident",514.3,27470
+2010,"S12000036","City of Edinburgh","resident",523.6,27700
+2011,"S12000036","City of Edinburgh","resident",525.4,27573
+2012,"S12000036","City of Edinburgh","resident",537.7,28482
+2013,"S12000036","City of Edinburgh","resident",562,29637
+2014,"S12000036","City of Edinburgh","resident",562.6,30013
+2015,"S12000036","City of Edinburgh","resident",555.3,30015
+2016,"S12000036","City of Edinburgh","resident",559.7,29426
+2017,"S12000036","City of Edinburgh","resident",583.8,30546
+2018,"S12000036","City of Edinburgh","resident",578.9,31521
+2019,"S12000036","City of Edinburgh","resident",617.6,32098
+2020,"S12000036","City of Edinburgh","resident",639.4,34124
+2021,"S12000036","City of Edinburgh","resident",635.4,33222
+2022,"S12000036","City of Edinburgh","resident",658,34871
+2023,"S12000036","City of Edinburgh","resident",737.7,36706
+2024,"S12000036","City of Edinburgh","resident",782,40101
+2025,"S12000036","City of Edinburgh","resident",826.2,43472
+2026,"S12000036","City of Edinburgh","resident",851,43272
+2002,"S12000010","East Lothian","resident",360.6,19536
+2003,"S12000010","East Lothian","resident",390,19977
+2004,"S12000010","East Lothian","resident",388.6,21637
+2005,"S12000010","East Lothian","resident",439.4,22374
+2006,"S12000010","East Lothian","resident",423.9,23060
+2007,"S12000010","East Lothian","resident",472.3,24458
+2008,"S12000010","East Lothian","resident",510.4,25915
+2009,"S12000010","East Lothian","resident",481.8,26233
+2010,"S12000010","East Lothian","resident",483.5,25671
+2011,"S12000010","East Lothian","resident",507.7,26335
+2012,"S12000010","East Lothian","resident",512,26460
+2013,"S12000010","East Lothian","resident",544.5,28000
+2014,"S12000010","East Lothian","resident",538.7,27668
+2015,"S12000010","East Lothian","resident",557.2,29038
+2016,"S12000010","East Lothian","resident",565.4,29737
+2017,"S12000010","East Lothian","resident",595.8,31777
+2018,"S12000010","East Lothian","resident",596.3,31628
+2019,"S12000010","East Lothian","resident",664.3,31654
+2020,"S12000010","East Lothian","resident",596.5,32098
+2021,"S12000010","East Lothian","resident",594,30788
+2022,"S12000010","East Lothian","resident",652.6,34833
+2023,"S12000010","East Lothian","resident",668.8,34523
+2024,"S12000010","East Lothian","resident",737.7,39050
+2025,"S12000010","East Lothian","resident",741.3,38727
+2026,"S12000010","East Lothian","resident",802,39405
+2002,"S12000019","Midlothian","resident",320.9,16605
+2003,"S12000019","Midlothian","resident",341,18187
+2004,"S12000019","Midlothian","resident",368.9,19039
+2005,"S12000019","Midlothian","resident",364.9,18637
+2006,"S12000019","Midlothian","resident",403.3,20428
+2007,"S12000019","Midlothian","resident",417.5,NA
+2008,"S12000019","Midlothian","resident",401.4,21564
+2009,"S12000019","Midlothian","resident",424.1,21676
+2010,"S12000019","Midlothian","resident",483,24210
+2011,"S12000019","Midlothian","resident",446.9,22854
+2012,"S12000019","Midlothian","resident",450.4,23941
+2013,"S12000019","Midlothian","resident",483.4,23839
+2014,"S12000019","Midlothian","resident",475.2,25010
+2015,"S12000019","Midlothian","resident",497.3,26887
+2016,"S12000019","Midlothian","resident",507,27501
+2017,"S12000019","Midlothian","resident",542.1,28141
+2018,"S12000019","Midlothian","resident",534,27587
+2019,"S12000019","Midlothian","resident",552.5,28425
+2020,"S12000019","Midlothian","resident",555.9,31061
+2021,"S12000019","Midlothian","resident",595.2,30453
+2022,"S12000019","Midlothian","resident",625.5,32580
+2023,"S12000019","Midlothian","resident",708.9,35168
+2024,"S12000019","Midlothian","resident",741.8,40134
+2025,"S12000019","Midlothian","resident",761.6,41181
+2026,"S12000019","Midlothian","resident",833.5,42037
+2002,"S92000003","Scotland","resident",369.3,19116
+2003,"S92000003","Scotland","resident",381.8,19943
+2004,"S92000003","Scotland","resident",390.6,20609
+2005,"S92000003","Scotland","resident",409.8,21476
+2006,"S92000003","Scotland","resident",427.9,22477
+2007,"S92000003","Scotland","resident",440.9,23032
+2008,"S92000003","Scotland","resident",462.9,24132
+2009,"S92000003","Scotland","resident",471.2,24946
+2010,"S92000003","Scotland","resident",486.6,25082
+2011,"S92000003","Scotland","resident",487.2,25358
+2012,"S92000003","Scotland","resident",498.3,25907
+2013,"S92000003","Scotland","resident",507.9,26444
+2014,"S92000003","Scotland","resident",518.6,26955
+2015,"S92000003","Scotland","resident",527,27711
+2016,"S92000003","Scotland","resident",536,27998
+2017,"S92000003","Scotland","resident",547.4,28365
+2018,"S92000003","Scotland","resident",562.7,29275
+2019,"S92000003","Scotland","resident",578.3,30000
+2020,"S92000003","Scotland","resident",595,31840
+2021,"S92000003","Scotland","resident",619.9,31501
+2022,"S92000003","Scotland","resident",641.3,33332
+2023,"S92000003","Scotland","resident",709.4,35549
+2024,"S92000003","Scotland","resident",740.1,38321
+2025,"S92000003","Scotland","resident",775.4,39904
+2026,"S92000003","Scotland","resident",825.4,41591
+2002,"S12000040","West Lothian","resident",356.3,18710
+2003,"S12000040","West Lothian","resident",356.1,18653
+2004,"S12000040","West Lothian","resident",388.6,19898
+2005,"S12000040","West Lothian","resident",383,21272
+2006,"S12000040","West Lothian","resident",387.2,20984
+2007,"S12000040","West Lothian","resident",398.9,21259
+2008,"S12000040","West Lothian","resident",421.4,20850
+2009,"S12000040","West Lothian","resident",425,23005
+2010,"S12000040","West Lothian","resident",459.3,23836
+2011,"S12000040","West Lothian","resident",477,23554
+2012,"S12000040","West Lothian","resident",492.5,25792
+2013,"S12000040","West Lothian","resident",490.6,25108
+2014,"S12000040","West Lothian","resident",506.3,26406
+2015,"S12000040","West Lothian","resident",502.3,26482
+2016,"S12000040","West Lothian","resident",508.1,26124
+2017,"S12000040","West Lothian","resident",519,28034
+2018,"S12000040","West Lothian","resident",547.2,28723
+2019,"S12000040","West Lothian","resident",568.6,29245
+2020,"S12000040","West Lothian","resident",585.1,31044
+2021,"S12000040","West Lothian","resident",602.5,30595
+2022,"S12000040","West Lothian","resident",634.6,33264
+2023,"S12000040","West Lothian","resident",702.9,36649
+2024,"S12000040","West Lothian","resident",722.7,38243
+2025,"S12000040","West Lothian","resident",768.9,40140
+2026,"S12000040","West Lothian","resident",808.6,41532
+1997,"S12000036","City of Edinburgh","workplace",327.5,NA
+1998,"S12000036","City of Edinburgh","workplace",330.2,NA
+1999,"S12000036","City of Edinburgh","workplace",353.6,18383
+2000,"S12000036","City of Edinburgh","workplace",355.9,19281
+2001,"S12000036","City of Edinburgh","workplace",390.5,20390
+2002,"S12000036","City of Edinburgh","workplace",405.9,21558
+2003,"S12000036","City of Edinburgh","workplace",403,21580
+2004,"S12000036","City of Edinburgh","workplace",418,22013
+2005,"S12000036","City of Edinburgh","workplace",440.8,23568
+2006,"S12000036","City of Edinburgh","workplace",463.6,24523
+2007,"S12000036","City of Edinburgh","workplace",488,26030
+2008,"S12000036","City of Edinburgh","workplace",497.8,26282
+2009,"S12000036","City of Edinburgh","workplace",513.7,27444
+2010,"S12000036","City of Edinburgh","workplace",527.4,27830
+2011,"S12000036","City of Edinburgh","workplace",526.8,27808
+2012,"S12000036","City of Edinburgh","workplace",536.6,28282
+2013,"S12000036","City of Edinburgh","workplace",569.1,30000
+2014,"S12000036","City of Edinburgh","workplace",570.4,30271
+2015,"S12000036","City of Edinburgh","workplace",574.9,30475
+2016,"S12000036","City of Edinburgh","workplace",569.2,30153
+2017,"S12000036","City of Edinburgh","workplace",598.5,31767
+2018,"S12000036","City of Edinburgh","workplace",613.3,32152
+2019,"S12000036","City of Edinburgh","workplace",620.2,32250
+2020,"S12000036","City of Edinburgh","workplace",647.7,34710
+2021,"S12000036","City of Edinburgh","workplace",639.8,33047
+2022,"S12000036","City of Edinburgh","workplace",657.9,34793
+2023,"S12000036","City of Edinburgh","workplace",761.8,37282
+2024,"S12000036","City of Edinburgh","workplace",801.7,41529
+2025,"S12000036","City of Edinburgh","workplace",833.9,43805
+2026,"S12000036","City of Edinburgh","workplace",871.5,44574
+1997,"S12000010","East Lothian","workplace",300.3,NA
+1998,"S12000010","East Lothian","workplace",292.2,NA
+1999,"S12000010","East Lothian","workplace",329,16526
+2000,"S12000010","East Lothian","workplace",349.1,17772
+2001,"S12000010","East Lothian","workplace",344.8,19263
+2002,"S12000010","East Lothian","workplace",372.5,19774
+2003,"S12000010","East Lothian","workplace",344.9,19461
+2004,"S12000010","East Lothian","workplace",388.8,19906
+2005,"S12000010","East Lothian","workplace",405.5,21731
+2006,"S12000010","East Lothian","workplace",428.7,23156
+2007,"S12000010","East Lothian","workplace",476.4,23960
+2008,"S12000010","East Lothian","workplace",473.1,24111
+2009,"S12000010","East Lothian","workplace",421.9,23514
+2010,"S12000010","East Lothian","workplace",481,23206
+2011,"S12000010","East Lothian","workplace",461.4,23065
+2012,"S12000010","East Lothian","workplace",472.2,23980
+2013,"S12000010","East Lothian","workplace",495.4,25855
+2014,"S12000010","East Lothian","workplace",507.7,26850
+2015,"S12000010","East Lothian","workplace",513.5,27117
+2016,"S12000010","East Lothian","workplace",532.6,30467
+2017,"S12000010","East Lothian","workplace",515.1,26800
+2018,"S12000010","East Lothian","workplace",538.4,25986
+2019,"S12000010","East Lothian","workplace",576.7,29636
+2020,"S12000010","East Lothian","workplace",576.7,29601
+2021,"S12000010","East Lothian","workplace",617.6,30397
+2022,"S12000010","East Lothian","workplace",647.7,33238
+2023,"S12000010","East Lothian","workplace",641.5,32282
+2024,"S12000010","East Lothian","workplace",644.2,35464
+2025,"S12000010","East Lothian","workplace",690.8,35005
+2026,"S12000010","East Lothian","workplace",721,36049
+1997,"S12000019","Midlothian","workplace",281.6,NA
+1998,"S12000019","Midlothian","workplace",294.3,NA
+1999,"S12000019","Midlothian","workplace",338.6,16270
+2000,"S12000019","Midlothian","workplace",350.7,18222
+2001,"S12000019","Midlothian","workplace",347.9,17771
+2002,"S12000019","Midlothian","workplace",343,19153
+2003,"S12000019","Midlothian","workplace",402.9,20066
+2004,"S12000019","Midlothian","workplace",411.6,22017
+2005,"S12000019","Midlothian","workplace",407.8,NA
+2006,"S12000019","Midlothian","workplace",426.5,23215
+2007,"S12000019","Midlothian","workplace",463.1,22564
+2008,"S12000019","Midlothian","workplace",456.6,23436
+2009,"S12000019","Midlothian","workplace",474.3,26065
+2010,"S12000019","Midlothian","workplace",490.3,24568
+2011,"S12000019","Midlothian","workplace",487.1,NA
+2012,"S12000019","Midlothian","workplace",483.8,27399
+2013,"S12000019","Midlothian","workplace",533.4,25421
+2014,"S12000019","Midlothian","workplace",478.5,25587
+2015,"S12000019","Midlothian","workplace",508.1,26311
+2016,"S12000019","Midlothian","workplace",544.2,27979
+2017,"S12000019","Midlothian","workplace",563.1,29512
+2018,"S12000019","Midlothian","workplace",548.6,30242
+2019,"S12000019","Midlothian","workplace",561.7,NA
+2020,"S12000019","Midlothian","workplace",546.8,31298
+2021,"S12000019","Midlothian","workplace",524.3,26336
+2022,"S12000019","Midlothian","workplace",624.9,33251
+2023,"S12000019","Midlothian","workplace",632,33939
+2024,"S12000019","Midlothian","workplace",695.7,35659
+2025,"S12000019","Midlothian","workplace",746.9,41101
+2026,"S12000019","Midlothian","workplace",827.1,40056
+1997,"S92000003","Scotland","workplace",301.3,NA
+1998,"S92000003","Scotland","workplace",313.8,NA
+1999,"S92000003","Scotland","workplace",329,16914
+2000,"S92000003","Scotland","workplace",338.4,18029
+2001,"S92000003","Scotland","workplace",355.1,18610
+2002,"S92000003","Scotland","workplace",371.7,19167
+2003,"S92000003","Scotland","workplace",381.3,19799
+2004,"S92000003","Scotland","workplace",390.4,20598
+2005,"S92000003","Scotland","workplace",408.6,21312
+2006,"S92000003","Scotland","workplace",428.1,22373
+2007,"S92000003","Scotland","workplace",441.7,23098
+2008,"S92000003","Scotland","workplace",462.6,24105
+2009,"S92000003","Scotland","workplace",472.8,24993
+2010,"S92000003","Scotland","workplace",488,25205
+2011,"S92000003","Scotland","workplace",485,25291
+2012,"S92000003","Scotland","workplace",497.7,25780
+2013,"S92000003","Scotland","workplace",508.7,26489
+2014,"S92000003","Scotland","workplace",519.6,27038
+2015,"S92000003","Scotland","workplace",527,27687
+2016,"S92000003","Scotland","workplace",534.5,27925
+2017,"S92000003","Scotland","workplace",546.6,28335
+2018,"S92000003","Scotland","workplace",563.1,29289
+2019,"S92000003","Scotland","workplace",577,30000
+2020,"S92000003","Scotland","workplace",592.2,31604
+2021,"S92000003","Scotland","workplace",620.7,31504
+2022,"S92000003","Scotland","workplace",640.5,33310
+2023,"S92000003","Scotland","workplace",709.2,35528
+2024,"S92000003","Scotland","workplace",739.7,38286
+2025,"S92000003","Scotland","workplace",773.3,39688
+2026,"S92000003","Scotland","workplace",824.8,41466
+1997,"S12000040","West Lothian","workplace",302.7,NA
+1998,"S12000040","West Lothian","workplace",312.7,NA
+1999,"S12000040","West Lothian","workplace",310.4,16494
+2000,"S12000040","West Lothian","workplace",336.8,17007
+2001,"S12000040","West Lothian","workplace",355.5,18352
+2002,"S12000040","West Lothian","workplace",380.2,19404
+2003,"S12000040","West Lothian","workplace",366.3,18659
+2004,"S12000040","West Lothian","workplace",387.7,20272
+2005,"S12000040","West Lothian","workplace",389.4,20356
+2006,"S12000040","West Lothian","workplace",386.2,20915
+2007,"S12000040","West Lothian","workplace",404.5,21543
+2008,"S12000040","West Lothian","workplace",422.1,20779
+2009,"S12000040","West Lothian","workplace",427.3,22469
+2010,"S12000040","West Lothian","workplace",443.4,22680
+2011,"S12000040","West Lothian","workplace",460.8,23562
+2012,"S12000040","West Lothian","workplace",477.8,24728
+2013,"S12000040","West Lothian","workplace",474.1,25124
+2014,"S12000040","West Lothian","workplace",489.2,26415
+2015,"S12000040","West Lothian","workplace",498.3,26801
+2016,"S12000040","West Lothian","workplace",506.1,26102
+2017,"S12000040","West Lothian","workplace",537,27249
+2018,"S12000040","West Lothian","workplace",558.2,30023
+2019,"S12000040","West Lothian","workplace",583.7,29984
+2020,"S12000040","West Lothian","workplace",573.2,30931
+2021,"S12000040","West Lothian","workplace",584.2,29878
+2022,"S12000040","West Lothian","workplace",635.4,33187
+2023,"S12000040","West Lothian","workplace",698.7,34876
+2024,"S12000040","West Lothian","workplace",680.9,35653
+2025,"S12000040","West Lothian","workplace",752.7,37871
+2026,"S12000040","West Lothian","workplace",784.1,39028

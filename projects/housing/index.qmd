@@ -1,13 +1,12 @@
 ---
-words-version: b1da707100a8929369574b9deb95f2d5
+words-version: 7f73efcec448da424c308e8b228e60fa
 title: "Housing"
-subtitle: "Rents, house prices, pay and the number of homes."
+subtitle: "Dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
-date-modified: 2026-11-29
+date-modified: 2026-11-30
 categories: [Housing]
-description: "Rents, house prices, pay and the number of homes in Edinburgh and its commuter areas."
+description: "Homes, rents, house prices, pay and bedrooms in Edinburgh."
 ---
-
 ```{r setup}
 #| include: false
 source("R/words.R")
@@ -15,24 +14,54 @@ source("R/edtiss_style.R")
 source("R/edchart.R")
 say <- words("housing")
 r <- function(f) read.csv(file.path("projects/housing/data", f))
-side <- r("scotland_comparison.csv"); e <- side[side$area == "Edinburgh", ]; s <- side[side$area == "Scotland", ]
-# one line per series, indexed to 100 in the first year
+# one JCO colour for each thing on every chart, readable in light and dark mode
+col <- c("Median pay" = "#CD534C", "Minimum wage" = "#868686", "Average house price" = "#8F7700",
+         "1 bed" = "#0073C2", "2 bed" = "#EFC000", "3 bed" = "#7AA6DC", "4+ bed" = "#A73030",
+         "Population" = "#7AA6DC", "Dwellings" = "#8F7700", "Households" = "#4A6990")
+col[c("1 bed rent", "2 bed rent")] <- col[c("1 bed", "2 bed")]
+# lines from a table of years, each 100 in its first year
 indexed <- function(years, series, ..., base = 50) {
   d <- do.call(rbind, lapply(names(series), function(n) data.frame(year = years, series = n, value = round(100 * series[[n]] / series[[n]][1]))))
-  d <- d[!is.na(d$value), ]; d$date <- as.Date(paste0(d$year, "-01-01"))
-  edchart_lines(d$date, d$series, d$value, ..., ends = FALSE, base = base, years = if (length(years) > 20) seq(1995, 2025, 5) else seq(2005, 2025, 5))
+  stopifnot(!anyNA(d$value))
+  edchart_lines(as.Date(paste0(d$year, "-01-01")), d$series, d$value, ..., ends = FALSE, base = base,
+                years = if (length(years) > 20) c(2005, 2015, 2025) else c(2010, 2015, 2020, 2025))
 }
+pick <- function(d, column, years) d[[column]][match(years, d$year)]
+pay <- r("earnings.csv"); pay <- pay[pay$area == "City of Edinburgh" & pay$basis == "resident", ]
+wage <- r("minimum_wage.csv")
+```
+
+```{=html}
+<style>
+/* many close lines on this page: show each point only on hover */
+.edc-plot > i { opacity: 0; }
+.edc-plot > i:hover { opacity: 1; }
+</style>
 ```
 
 `r say("summary")`
 
+## `r say("heading_homes")`
+
+```{r homes}
+a <- r("commuter_area.csv"); a <- a[a$area == "Commuter area (weighted)", ]; y <- 2001:2025
+measures <- c("Population", "Dwellings", "Households")
+lines <- setNames(lapply(measures, function(m) pick(a[a$series == m, ], "index", y)), measures)
+indexed(y, lines, base = 90, title = say("chart_homes"), subtitle = say("chart_homes_sub"),
+        source = "National Records of Scotland and the census", colours = col[measures])
+```
+
+`r say("homes")`
+
 ## `r say("heading_rents")`
 
 ```{r rents}
-y <- 2010:2025; a <- e[match(y, e$year), ]; b <- s[match(y, s$year), ]
-indexed(y, list("Shared room" = a$mean_rent_shared, "1 bed" = a$mean_rent_1bed, "2 bed" = a$mean_rent_2bed, "3 bed" = a$mean_rent_3bed, "4 bed" = a$mean_rent_4bed, "Minimum wage" = a$minimum_wage_hourly, "Scotland 2 bed" = b$mean_rent_2bed),
-        title = say("chart_rents"), subtitle = say("chart_rents_sub"), source = "Scottish Government and Low Pay Commission", dashed = "Scotland 2 bed",
-        colours = c("Shared room" = jco_names[["light_blue"]], "1 bed" = jco_names[["yellow"]], "2 bed" = jco_names[["blue"]], "3 bed" = jco_names[["red"]], "4 bed" = "#8F7700", "Minimum wage" = "#A73030", "Scotland 2 bed" = jco_names[["grey"]]))
+rent <- r("rents.csv"); rent <- rent[rent$rental_area == "Lothian", ]; y <- 2010:2025
+lines <- list("2 bed rent" = pick(rent[rent$bedrooms == "2 Bedroom", ], "mean_rent", y),
+              "1 bed rent" = pick(rent[rent$bedrooms == "1 Bedroom", ], "mean_rent", y),
+              "Minimum wage" = pick(wage, "adult_hourly_rate", y), "Median pay" = pick(pay, "median_annual", y))
+indexed(y, lines, title = say("chart_rents"), subtitle = say("chart_rents_sub"), source = "Scottish Government, Low Pay Commission and ONS",
+        colours = col[names(lines)])
 ```
 
 `r say("rents")`
@@ -40,45 +69,49 @@ indexed(y, list("Shared room" = a$mean_rent_shared, "1 bed" = a$mean_rent_1bed, 
 ## `r say("heading_prices")`
 
 ```{r prices}
-y <- 2002:2025; a <- e[match(y, e$year), ]; b <- s[match(y, s$year), ]
-indexed(y, list("Edinburgh house price" = a$average_house_price, "Edinburgh median pay" = a$median_full_time_pay, "Scotland house price" = b$average_house_price, "Scotland median pay" = b$median_full_time_pay),
-        title = say("chart_prices"), subtitle = say("chart_prices_sub"), source = "Registers of Scotland, UK HPI and ONS", dashed = c("Scotland house price", "Scotland median pay"),
-        colours = c("Edinburgh house price" = jco_names[["red"]], "Edinburgh median pay" = jco_names[["blue"]], "Scotland house price" = "#EFC000", "Scotland median pay" = jco_names[["grey"]]))
+price <- r("house_prices_long.csv"); price <- price[price$area == "City of Edinburgh", ]; y <- 2002:2025
+lines <- list("Average house price" = pick(price, "average_price", y), "Minimum wage" = pick(wage, "adult_hourly_rate", y),
+              "Median pay" = pick(pay, "median_annual", y))
+indexed(y, lines, title = say("chart_prices"), subtitle = say("chart_prices_sub"), source = "Registers of Scotland, UK HPI, Low Pay Commission and ONS",
+        colours = col[names(lines)])
 ```
 
 `r say("prices")`
 
-## `r say("heading_market")`
+## `r say("heading_rooms")`
 
-`r say("market")`
+`r say("rooms")`
 
-```{r workers}
-mw <- r("market_weights.csv"); mw <- mw[order(-mw$weight), ]; mw$area <- sub("City of Edinburgh", "Edinburgh", mw$area)
-edchart_bars(mw$area, mw$weight, colours = jco_names[["blue"]], end = paste0(formatC(100 * mw$weight, format = "f", digits = 1), "%"),
-             title = say("chart_workers"), subtitle = say("chart_workers_sub"), source = "Scotland's Census 2022")
-m <- r("market_comparison.csv"); sp <- r("house_prices_long.csv"); sp <- sp[sp$area == "Scotland", ]
-rise <- function(v) round(100 * (v[length(v)] / v[1] - 1))
+```{r rooms-function}
+#| include: false
+sizes <- c("1 bed", "2 bed", "3 bed", "4+ bed")
+rooms <- function(spare, title, subtitle, head) {
+  f <- r("bedroom_flows.csv")
+  f <- aggregate(households ~ from + lived_in, transform(f, from = pmin(needed + spare, 4)), sum)
+  flows <- data.frame(from = sizes[f$from], to = sizes[f$lived_in], n = f$households)
+  edchart_sankey(flows, left = sizes[sort(unique(f$from))], right = sizes, colours = col[sizes], title = title, subtitle = subtitle,
+                 source = "Scotland's Census 2022", heads = c(head, "Live in"), unit = "households", colour_by = "from",
+                 tip_text = function(need, live) paste0(head, " ", need, ", live in ", live))
+}
 ```
 
-`r say("market_prices", edinburgh = rise(m$edinburgh_price), wider = rise(m$wider_market_price), surrounding = rise(m$surrounding_price))`
+::: {.panel-tabset}
 
-```{r market}
-indexed(m$year, list("Edinburgh" = m$edinburgh_price, "Edinburgh plus commuter areas" = m$wider_market_price, "Commuter areas only" = m$surrounding_price, "Scotland" = sp$average_price[match(m$year, sp$year)]),
-        title = say("chart_market"), subtitle = say("chart_market_sub"), source = "Registers of Scotland, UK HPI and the census", dashed = "Scotland", base = 0,
-        colours = c("Edinburgh" = jco_names[["red"]], "Edinburgh plus commuter areas" = jco_names[["yellow"]], "Commuter areas only" = jco_names[["blue"]], "Scotland" = jco_names[["grey"]]))
+## `r say("tab_rules")`
+
+```{r rooms}
+rooms(0, say("chart_rooms"), say("chart_rooms_sub"), "Need")
 ```
 
-## `r say("heading_homes")`
+## `r say("tab_spare")`
 
-```{r homes}
-h <- r("dwellings.csv"); h <- h[h$area %in% c("City of Edinburgh", "East Lothian", "Midlothian", "West Lothian"), ]; y <- 2001:2025
-total <- function(col) sapply(y, function(k) { v <- h[[col]][h$year == k]; stopifnot(length(v) == 4); sum(v) })
-indexed(y, list("Population" = total("population"), "Dwellings" = total("dwellings"), "Households" = total("households")), base = 90,
-        title = say("chart_homes"), subtitle = say("chart_homes_sub"), source = "National Records of Scotland",
-        colours = c("Population" = jco_names[["blue"]], "Dwellings" = jco_names[["red"]], "Households" = jco_names[["yellow"]]))
+```{r rooms-spare}
+rooms(1, say("chart_spare"), say("chart_spare_sub"), "Need + 1")
 ```
 
-`r say("homes")`
+`r say("rooms_spare")`
+
+:::
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
