@@ -28,7 +28,7 @@ As a cycle route it would be safer and quieter than the road. The council does n
 Getting to places
 
 @@ places
-This is about social and leisure trips, not commuting: of all Edinburgh residents, how many live within reach of some well-known places, and for how many the route there would use the path. Within reach means up to 9.5 km by bike on the safer route, or 4.1 km on foot on the shortest: one and a half times the distance that 70% of cycling and walking commutes stay within. These are people in range, not trips they would make. The map shows the routes to each place.
+The path would also be a significant route for social and leisure trips. It could transform cycling to Meadowbank Sports Centre: about {meadowbank} Edinburgh residents within cycling distance would have the path on their way there. The figure is about {easter} for Easter Road stadium and {newhaven} for Newhaven Harbour. These are people in range (up to 9.5 km by bike), not trips they would make. The map shows more places.
 
 @@ heading_model
 Method

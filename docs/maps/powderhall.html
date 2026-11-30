@@ -21,20 +21,29 @@
   .modes input{margin:0;accent-color:var(--c-bike)}
   .sw{width:18px;height:5px;border-radius:3px;flex:none}
   #scope{border-top:1px solid var(--line);padding-top:8px}
-  #place{width:100%;font:inherit;padding:4px;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:4px}
-  .pick{border-top:1px solid var(--line);padding-top:8px}
-  #placeinfo{margin:0}
+  .tabs{display:flex;border-bottom:1px solid var(--line);gap:4px}
+  .tabs button{flex:1;font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:2px 0 6px;cursor:pointer}
+  .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--c-all)}
+  .tab{display:flex;flex-direction:column;gap:8px;min-height:0}
+  #places{max-height:min(230px,30vh);overflow:auto;border-top:1px solid var(--line);padding-top:8px;gap:4px}
+  #clear{align-self:flex-start;font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+  #placeinfo{margin:0;max-height:18vh;overflow:auto}
   [hidden]{display:none!important}
   .note{margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
   .leaflet-tooltip{font-family:Inter,system-ui,sans-serif;background:var(--panel);color:var(--fg);border-color:var(--line)}
   .leaflet-tooltip::before{display:none}
   .leaflet-bar a{background:var(--panel);color:var(--fg);border-color:var(--line)}
   .leaflet-container .leaflet-control-attribution{background:var(--panel);color:var(--muted);font-size:11px}
-  @media (max-width:560px){.panel{width:auto;right:auto;max-width:calc(100% - 24px);font-size:12px;padding:8px 10px;gap:6px}.modes{gap:3px}.note{display:none}}
+  @media (max-width:560px){.panel{width:auto;right:auto;max-width:calc(100% - 24px);font-size:12px;padding:8px 10px;gap:6px}.modes{gap:3px}.note{display:none}#places{max-height:20vh}#placeinfo{max-height:10vh}}
   body.max .panel{top:56px}
 </style></head><body>
 <div id="wrap"><div id="map" role="region" aria-label="Map of commute routes and the Powderhall path"></div>
 <div class="panel">
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-commutes" aria-selected="true">Commutes</button>
+    <button type="button" role="tab" id="t-social" aria-selected="false">Social trips</button>
+  </div>
+  <div class="tab" id="commutes">
   <div class="modes" id="modes">
     <label><input type="radio" name="mode" value="all" checked><span class="sw" style="background:var(--c-all)"></span>Total potential, walking and cycling</label>
     <label><input type="radio" name="mode" value="pbike"><span class="sw" style="background:var(--c-pbike)"></span>Potential cycling</label>
@@ -46,14 +55,18 @@
     <label><input type="radio" name="scope" value="0">All commutes</label>
     <label><input type="radio" name="scope" value="4" checked>Only commutes using the Powderhall path</label>
   </div>
-  <div class="modes pick"><label for="place">Social trips to a place</label>
-    <select id="place"><option value="">None (show commutes)</option></select></div>
-  <div class="modes" id="pmodes" hidden>
-    <label><input type="radio" name="pmode" value="cycling" checked><span class="sw" style="background:var(--c-bike)"></span>By bike, safer route</label>
-    <label><input type="radio" name="pmode" value="walking"><span class="sw" style="background:var(--c-walk)"></span>On foot, shortest route</label>
+  <p class="note">Potential is today&rsquo;s commuters plus half of the drivers who could walk (up to 2.7 km) or cycle (up to 6.4 km) along streets and paths. Widths are scaled to the busiest street in each view. Dots are the path&rsquo;s entrances. Walking is not checked against counts; single streets can be well out, and roads near Broxburn are unreliable.</p>
   </div>
-  <p id="placeinfo" hidden></p>
-  <p class="note">Potential is today&rsquo;s commuters plus half of the drivers who could walk (up to 2.7 km) or cycle (up to 6.4 km) along streets and paths. Widths are scaled to the busiest street in each view. Black or white dots are the path&rsquo;s entrances; yellow dots are places. Walking is not checked against counts; single streets can be well out, and roads near Broxburn are unreliable.</p>
+  <div class="tab" id="social" hidden>
+    <div class="modes" id="sscope">
+      <label><input type="radio" name="sscope" value="0">All social trips</label>
+      <label><input type="radio" name="sscope" value="1" checked>Only trips using the Powderhall path</label>
+    </div>
+    <div class="modes" id="places"></div>
+    <button type="button" id="clear">Clear all</button>
+    <p id="placeinfo"></p>
+    <p class="note">Edinburgh residents within walking or cycling distance of each place (potential reach, not trips). Line widths use one scale for all places. Click a yellow dot to add or remove a place.</p>
+  </div>
 </div></div>
 <script src="../assets/sun.js"></script>
 <script src="../assets/leaflet/leaflet.js"></script>
@@ -85,48 +98,59 @@
   var renderer = L.canvas({padding: 0.5, tolerance: 4}), dots = L.svg({pane: 'entries'});   // SVG, so only the dots themselves take the pointer
   var lines = L.featureGroup().addTo(map), entries = L.featureGroup().addTo(map);
 
-  // places: where residents whose route to one place uses the path would travel (everyone, not just commuters)
-  var places = [], place = null, pmode = 'cycling', spots = L.featureGroup().addTo(map);
+  // social trips: residents routes to the chosen places, on one width scale for every place
+  var social = null, tab = 'commutes', chosen = {}, spath = 1, spots = L.featureGroup().addTo(map);
   var el = function (id) { return document.getElementById(id); };
   var hundred = function (n) { return fmt(Math.round(n / 100) * 100); };
-  function drawPlace() {
-    var m = place.modes[pmode], col = css(pmode === 'cycling' ? '--c-bike' : '--c-walk'), red = css('--c-all');
-    var max = m.lines.reduce(function (a, l) { return Math.max(a, l[1]); }, 1);
-    m.lines.slice().sort(function (p, q) { return p[2] - q[2] || p[1] - q[1]; }).forEach(function (l) {
-      var c = l[0], pts = [];
-      for (var i = 0; i < c.length; i += 2) pts.push([c[i + 1], c[i]]);
-      var name = l[2] === 1 ? 'Powderhall path' : String(l[3] || 'Unnamed street or path').replace(/[<&]/g, '');
-      L.polyline(pts, {renderer: renderer, color: l[2] === 1 ? red : col, weight: 1 + 8 * l[1] / max, opacity: 0.85, lineCap: 'round'})
-        .bindTooltip('<b>' + name + '</b><br>' + fmt(l[1]) + ' residents&rsquo; routes pass here', {sticky: true}).addTo(lines);
-    });
-    el('placeinfo').textContent = hundred(m.residents_within_with) + ' residents live within ' + m.limit_km.toFixed(1) + ' km ' +
-      (pmode === 'cycling' ? 'by bike' : 'on foot') + '. ' + (m.residents_via_path ? 'For ' + hundred(m.residents_via_path) + ' of them the route uses the path.' : 'None of their routes use the path.');
+  function drawSocial() {
+    if (!social) return;
+    var red = css('--c-all'), col = css('--c-bike');
+    var ref = social.places.reduce(function (m, p) { return Math.max(m, p.residents_within); }, 1);
+    social.lines.map(function (l) {
+      var v = l[3], n = 0;
+      for (var i = 0; i < v.length; i += 3) if (chosen[v[i]]) n += v[i + 1 + spath];
+      return [l, n];
+    }).filter(function (d) { return d[1] >= 250; })
+      .sort(function (p, q) { return p[0][1] - q[0][1] || p[1] - q[1]; }).forEach(function (d) {
+        var l = d[0], c = l[0], pts = [];
+        for (var i = 0; i < c.length; i += 2) pts.push([c[i + 1], c[i]]);
+        var name = l[1] === 1 ? 'Powderhall path' : String(l[2] || 'Unnamed street or path').replace(/[<&]/g, '');
+        L.polyline(pts, {renderer: renderer, color: l[1] === 1 ? red : col, weight: Math.min(30, 0.5 + 28 * d[1] / ref), opacity: 0.85, lineCap: 'round'})
+          .bindTooltip('<b>' + name + '</b><br>' + fmt(d[1]) + ' resident routes to the chosen places', {sticky: true}).addTo(lines);
+      });
   }
   function paintSpots() {
     spots.clearLayers();
-    places.forEach(function (p, i) {
-      var on = p === place;
-      L.circleMarker([p.lat, p.lon], {renderer: dots, pane: 'entries', radius: on ? 10 : 5, color: css('--fg'), weight: on ? 3 : 1, fillColor: '#EFC000', fillOpacity: 1})
-        .bindTooltip(p.name, {direction: 'top', offset: [0, -8]}).on('click', function () { choose(String(i)); }).addTo(spots);
+    if (!social || tab !== 'social') return;
+    social.places.forEach(function (p, i) {
+      var on = !!chosen[i];
+      L.circleMarker([p.lat, p.lon], {renderer: dots, pane: 'entries', radius: on ? 10 : 6, color: css('--fg'), weight: on ? 3 : 1, fillColor: '#EFC000', fillOpacity: on ? 1 : 0.75})
+        .bindTooltip(p.name, {direction: 'top', offset: [0, -8]}).on('click', function () { toggle(i, !chosen[i]); }).addTo(spots);
     });
   }
-  function choose(v) {
-    place = v === '' ? null : places[+v];
-    var walkOnly = !!place && !place.modes.cycling;
-    pmode = walkOnly ? 'walking' : document.querySelector('input[name=pmode]:checked').value;
-    el('place').value = v;
-    el('modes').hidden = el('scope').hidden = !!place;
-    el('pmodes').hidden = !place || walkOnly;
-    el('placeinfo').hidden = !place;
-    document.querySelector('.note').hidden = !!place;
+  function describe() {
+    if (!social) return;
+    var text = social.places.filter(function (p, i) { return chosen[i]; }).map(function (p) {
+      return '<b>' + p.name + '</b>: ' + hundred(p.residents_within) + ' residents in range, ' + hundred(p.residents_via_path) + ' using the path';
+    });
+    el('placeinfo').innerHTML = text.join('<br>') || 'Choose one or more places.';
+  }
+  function toggle(i, on) {
+    chosen[i] = on;
+    var box = el('places').querySelector('input[value="' + i + '"]');
+    if (box) box.checked = on;
+    describe(); draw(); paintSpots();
+  }
+  function show(t) {
+    tab = t;
+    ['commutes', 'social'].forEach(function (n) { el(n).hidden = n !== t; el('t-' + n).setAttribute('aria-selected', n === t); });
     draw(); paintSpots();
-    if (place) map.panTo([place.lat, place.lon]);
   }
 
   function draw() {
     if (!data) return;
     lines.clearLayers();
-    if (place) { drawPlace(); return; }
+    if (tab === 'social') { drawSocial(); return; }
     var v = VIEWS[mode], col = css(v.color);
     var max = data.lines.reduce(function (m, l) { return Math.max(m, v.val(l)); }, 1);
     var shown = data.lines.filter(function (l) { return v.val(l) >= (off ? 2 : 10); }).sort(function (p, q) { return v.val(p) - v.val(q); });
@@ -171,12 +195,22 @@
   fetch('powderhall-flows.json').then(function (r) { return r.json(); }).then(function (d) { data = d; draw(); paintEntries(); })
     .catch(function () { var n = document.querySelector('.note'); n.style.display = 'block'; n.textContent = 'The route data did not load. Reload the page to try again.'; });
   fetch('powderhall-poi.json').then(function (r) { return r.json(); }).then(function (d) {
-    places = d;
-    d.forEach(function (p, i) { el('place').add(new Option(p.name, String(i))); });
-    paintSpots();
+    social = d;
+    d.places.forEach(function (p, i) {
+      var label = document.createElement('label'), box = document.createElement('input');
+      box.type = 'checkbox'; box.value = i; box.checked = p.name === 'Easter Road stadium'; chosen[i] = box.checked;
+      label.appendChild(box); label.appendChild(document.createTextNode(p.name)); el('places').appendChild(label);
+    });
+    describe(); draw(); paintSpots();
   });
-  el('place').addEventListener('change', function (e) { choose(e.target.value); });
-  el('pmodes').addEventListener('change', function (e) { pmode = e.target.value; draw(); });
+  el('t-commutes').addEventListener('click', function () { show('commutes'); });
+  el('t-social').addEventListener('click', function () { show('social'); });
+  el('places').addEventListener('change', function (e) { toggle(+e.target.value, e.target.checked); });
+  el('clear').addEventListener('click', function () {
+    chosen = {}; el('places').querySelectorAll('input').forEach(function (b) { b.checked = false; });
+    describe(); draw(); paintSpots();
+  });
+  el('sscope').addEventListener('change', function (e) { spath = +e.target.value; draw(); });
   document.getElementById('modes').addEventListener('change', function (e) { mode = e.target.value; draw(); });
   document.getElementById('scope').addEventListener('change', function (e) { off = +e.target.value; draw(); });
   if (window.parent !== window) window.parent.postMessage({edmapReady: true}, '*');

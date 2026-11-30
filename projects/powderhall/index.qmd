@@ -1,5 +1,5 @@
 ---
-words-version: 74593a3130359b4571c6196936da80fe
+words-version: b550fbc5d0af0af8f3f234043f30730d
 title: "How many people would use the Powderhall path?"
 subtitle: "A proposed walking and cycling path on an old railway line."
 date: 2026-11-28
@@ -59,16 +59,13 @@ edchart_bars(paste(short(sec$from), "to", short(sec$to)), sec$total_potential, f
 
 ## `r say("heading_places")`
 
-`r say("places")`
-
-```{r places}
+```{r places-numbers}
+#| include: false
 poi <- read_csv(file.path(dir, "poi_summary.csv"), show_col_types = FALSE)
-places <- unique(poi$point)
-cell <- function(m, col) { x <- poi[poi$mode == m, ]; v <- x[[col]][match(places, x$point)]; ifelse(is.na(v), "", fmt(v)) }
-knitr::kable(data.frame(places, cell("cycling", "residents_within_with"), cell("cycling", "residents_via_path"),
-                        cell("walking", "residents_within_with"), cell("walking", "residents_via_path")),
-  col.names = c("Place", "Within a ride", "using the path", "Within a walk", "using the path"), align = "lrrrr")
+reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 1000)
 ```
+
+`r say("places", easter = reach("Easter Road stadium"), meadowbank = reach("Meadowbank Sports Centre"), newhaven = reach("Newhaven Harbour"))`
 
 ## `r say("heading_model")`
 

@@ -113,26 +113,27 @@ lines <- unlist(lapply(split(seq_len(nrow(cw)), key), \(i) {
 }), recursive = FALSE, use.names = FALSE)
 jsonlite::write_json(list(lines = lines, ramps = lapply(seq_len(nrow(rp)), \(i) as.list(rp[i, ]))),
                      "maps/powderhall-flows.json", auto_unbox = TRUE, digits = NA)
-# 8. Points of interest (model step 08): the table for the page and one file for the map. For each place, the
-#    links used by residents whose route there uses the path; links under 250 residents off the path are left out.
+# 8. Points of interest (model step 08): the summary for the page and one file for the map. One list of lines,
+#    each with the residents on it for every place: [place number, all, using the path, ...]. Links under 500
+#    residents (250 on a path user route) for every place are left out.
 file.copy(file.path(src, "poi_summary.csv"), file.path(out, "poi_summary.csv"), overwrite = TRUE)
 ps <- read.csv(file.path(src, "poi_summary.csv")); pp <- read.csv(file.path(src, "poi_points.csv"))
-pf <- read.csv(file.path(src, "poi_flows.csv")); pf <- pf[pf$type == "path" | pf$residents >= 250, ]
-pf$name[is.na(pf$name)] <- ""; pf$residents <- as.integer(signif(pf$residents, 2))
-merged <- function(d) {
-  if (!nrow(d)) return(list())
-  s <- st_sfc(lapply(seq_len(nrow(d)), \(i) st_linestring(rbind(c(d$lon1[i], d$lat1[i]), c(d$lon2[i], d$lat2[i])))))
-  unname(unlist(lapply(split(seq_len(nrow(d)), paste(d$type == "path", d$name, d$residents, sep = "|")), \(i) {
-    g <- if (length(i) == 1) s[i] else suppressWarnings(st_line_merge(st_combine(s[i])))
-    parts <- if (inherits(g[[1]], "MULTILINESTRING")) unclass(g[[1]]) else list(unclass(g[[1]]))
-    lapply(parts, \(p) list(as.vector(t(round(p[, 1:2], 5))), d$residents[i[1]], as.integer(d$type[i[1]] == "path"), d$name[i[1]]))
-  }), recursive = FALSE, use.names = FALSE))
-}
-places <- lapply(seq_len(nrow(pp)), \(k) {
-  modes <- ps$mode[ps$point == pp$point[k]]
-  list(name = pp$point[k], lon = pp$lon[k], lat = pp$lat[k], modes = setNames(lapply(modes, \(md) c(
-    as.list(ps[ps$point == pp$point[k] & ps$mode == md, c("limit_km", "residents_within_with", "residents_via_path")]),
-    list(lines = merged(pf[pf$point == pp$point[k] & pf$mode == md, ])))), modes))
-})
-jsonlite::write_json(places, "maps/powderhall-poi.json", auto_unbox = TRUE, digits = NA)
+pf <- read.csv(file.path(src, "poi_flows.csv"))
+pf$name[is.na(pf$name)] <- ""; pf$k <- match(pf$point, pp$point) - 1L
+for (v in c("all", "path")) pf[[v]] <- as.integer(signif(pf[[v]], 2))
+pf$link <- paste(pf$lon1, pf$lat1, pf$lon2, pf$lat2, pf$type == "path")
+pf <- pf[pf$link %in% pf$link[pf$all >= 500 | pf$path >= 250], ]
+pf <- pf[order(pf$link, pf$k), ]
+vals <- vapply(split(paste(pf$k, pf$all, pf$path, sep = ","), pf$link), paste, "", collapse = ",")
+one <- pf[match(names(vals), pf$link), ]
+s <- st_sfc(lapply(seq_len(nrow(one)), \(i) st_linestring(rbind(c(one$lon1[i], one$lat1[i]), c(one$lon2[i], one$lat2[i])))))
+social <- unname(unlist(lapply(split(seq_len(nrow(one)), paste(one$type == "path", one$name, vals, sep = "|")), \(i) {
+  g <- if (length(i) == 1) s[i] else suppressWarnings(st_line_merge(st_combine(s[i])))
+  parts <- if (inherits(g[[1]], "MULTILINESTRING")) unclass(g[[1]]) else list(unclass(g[[1]]))
+  lapply(parts, \(p) list(as.vector(t(round(p[, 1:2], 5))), as.integer(one$type[i[1]] == "path"), one$name[i[1]],
+                          as.integer(strsplit(vals[[i[1]]], ",")[[1]])))
+}), recursive = FALSE, use.names = FALSE))
+places <- lapply(seq_len(nrow(pp)), \(k) c(list(name = pp$point[k], lon = pp$lon[k], lat = pp$lat[k]),
+  as.list(ps[ps$point == pp$point[k], c("residents_within", "residents_via_path")])))
+jsonlite::write_json(list(places = places, lines = social), "maps/powderhall-poi.json", auto_unbox = TRUE, digits = NA)
 message("Wrote the site tables to ", out, ", maps/powderhall.json and maps/powderhall-flows.json (", length(lines), " lines)")
