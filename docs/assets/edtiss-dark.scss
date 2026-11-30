@@ -3,11 +3,11 @@ $font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-ser
 $web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
 $body-bg: #101316;
 $body-color: #e8ecef;
-$primary: #6aa8e8;
-$link-color: #6aa8e8;
+$primary: #7AA6DC;
+$link-color: #7AA6DC;
 $navbar-bg: #101316;
 $navbar-fg: #e8ecef;
-$navbar-hl: #6aa8e8;
+$navbar-hl: #7AA6DC;
 $footer-bg: #101316;
 $headings-font-weight: 600;
 $font-size-root: 17px;
@@ -18,20 +18,20 @@ $code-block-bg: #181d22;
 .navbar { border-bottom: 1px solid #2a3138; }
 .navbar-brand .navbar-title { font-weight: 700; }
 @media (max-width: 575.98px) { .navbar-brand .navbar-title { font-size: clamp(14px, 4.1vw, 1.25rem); letter-spacing: -0.01em; } }
-.findings > div { border-top-color: #6aa8e8; }
-.findings > div.red { border-top-color: #ef6a4f; }
+.findings > div { border-top-color: #7AA6DC; }
+.findings > div.red { border-top-color: #CD534C; }
 .findings > div.yellow { border-top-color: #EFC000; }
 .findings span, .elsewhere b, .map-intro { color: #98a4ae; }
 .project-tabs { border-bottom-color: #2a3138; }
 .project-tabs a { color: #98a4ae; }
-.project-tabs a.active { color: #e8ecef; border-bottom-color: #6aa8e8; }
+.project-tabs a.active { color: #e8ecef; border-bottom-color: #7AA6DC; }
 .map-card, .map-cta { border-color: #2a3138; }
 
 .map-cta { background: #14202c; border-color: #2a3138; }
 .project-card { background: #181d22; border-color: #2a3138; }
 .project-card p { color: #98a4ae; }
-.project-card .btns a { color: #6aa8e8; border-color: #6aa8e8; }
-.project-card .btns a.primary { background: #6aa8e8; color: #101316; }
+.project-card .btns a { color: #7AA6DC; border-color: #7AA6DC; }
+.project-card .btns a.primary { background: #7AA6DC; color: #101316; }
 
 .ojs-chart .ojs-sub, .ojs-chart .ojs-cap { color: #98a4ae; }
 
@@ -40,3 +40,6 @@ $code-block-bg: #181d22;
 
 // walking is navy: lift the Sankey ribbons that would vanish on the dark page
 .edc-sk-flow path.same { opacity: .6; }
+
+// the line under each title was too faint on the dark page
+.quarto-title .subtitle, .lead { color: #98a4ae; }
