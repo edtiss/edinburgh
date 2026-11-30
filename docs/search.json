@@ -18,7 +18,7 @@
     "href": "sources.html#omni-centre-cycle-lane",
     "title": "Data sources",
     "section": "Omni Centre cycle lane",
-    "text": "Omni Centre cycle lane\n\n\n\nData\nSource\nDates\n\n\n\n\nDaily cycle counts, Picardy Place\nCycling Scotland open data\nAugust 2021 to November 2026\n\n\nInjuries near the bus stops\nPolice-reported collisions, STATS19 (Open Government Licence)\n2021 to 2025\n\n\nBus stop positions\nbustimes.org\n\n\n\nBus passengers\nMy estimate, based on timetables\n2021 to 2025"
+    "text": "Omni Centre cycle lane\n\n\n\nData\nSource\nDates\n\n\n\n\nDaily cycle counts, Picardy Place\nCycling Scotland open data\nAugust 2021 to November 2026\n\n\nHand count at the top of Leith Walk\nMy own count\n5 September 2024\n\n\nStreet map of Picardy Place\nOpenStreetMap contributors (ODbL)\nNovember 2026\n\n\nInjuries near the bus stops\nPolice-reported collisions, STATS19 (Open Government Licence)\n2021 to 2025\n\n\nBus stop positions\nbustimes.org\n\n\n\nBus passengers\nMy estimate, based on timetables\n2021 to 2025"
   },
   {
     "objectID": "sources.html#cycle-hangars",
@@ -385,6 +385,13 @@
     "text": "Annual totals\n\n\nAnnual cycle traffic on the Omni Centre cycle lane, EdinburghCycle journeys a year, to the nearest 10,0002026, projected290,0002022420,0002023580,0002024580,0002025740,0002026The counter missed some days, and 2026 isn't over yet. Those days are estimated from the pattern on similar days, a method known as multiple imputation.Data: Cycling Scotland; graph by @edtiss\n\n\n2024 and 2025 were level, at about 580,000 journeys each. The yellow bar for 2026 is a projection of about 740,000."
   },
   {
+    "objectID": "projects/picardy/index.html#what-the-counter-misses",
+    "href": "projects/picardy/index.html#what-the-counter-misses",
+    "title": "Omni Centre cycle lane",
+    "section": "What the counter misses",
+    "text": "What the counter misses\nNot everyone cycling at the top of Leith Walk passes the counter. When I counted by hand on Thursday 5 September 2024, from 8 to 9am and 5 to 6pm, 43% went another way: 26% to or from York Place or Broughton Street, and 17% on the road.\n\n\nWhere cyclists went at the top of Leith WalkHand count, 5 September 2024, 8 to 9am and 5 to 6pmLeith WalkYork PlaceLeith StreetBroughton St57%past the counter26%York Pl or Broughton St17%on the roadCounterData: hand count; streets © OpenStreetMap contributors; graph by @edtiss"
+  },
+  {
     "objectID": "projects/picardy/index.html#floating-bus-stops",
     "href": "projects/picardy/index.html#floating-bus-stops",
     "title": "Omni Centre cycle lane",
@@ -396,7 +403,7 @@
     "href": "projects/picardy/index.html#method-and-limitations",
     "title": "Omni Centre cycle lane",
     "section": "Method and limitations",
-    "text": "Method and limitations\nThe counts come from Cycling Scotland’s automatic counter at Picardy Place, from August 2021 to 23 November 2026. The counter occasionally breaks down, for example from early April 2025.\nBased on observation, less than two thirds of Leith Walk cycle traffic heads past the counter.\nThe collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373). The number of bus passengers is a rough estimate from timetables, as Lothian Buses refused my request for figures by stop.\n\n\n\n\n\n\nNoteData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nInjuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org"
+    "text": "Method and limitations\nThe counts come from Cycling Scotland’s automatic counter at Picardy Place, from August 2021 to 23 November 2026. The counter occasionally breaks down, for example from early April 2025.\nThe collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373). The number of bus passengers is a rough estimate from timetables, as Lothian Buses refused my request for figures by stop.\n\n\n\n\n\n\nNoteData\n\n\n\n\nDaily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026\nHand count at the top of Leith Walk, 5 September 2024; street map © OpenStreetMap contributors (ODbL)\nInjuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org"
   },
   {
     "objectID": "projects/powderhall/map.html",
