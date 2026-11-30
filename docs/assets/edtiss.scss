@@ -275,3 +275,7 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 .edc-count .leader { stroke: var(--bs-body-color); stroke-width: 1.2; }
 @media (max-width: 575.98px) { .edc-count .minor { display: none; } .edc-count text.street, .edc-count text.place { font-size: 10px; } }
 
+
+.edc-count .twoway { stroke-width: 1.7; }
+.edc-count .twoway.on-blue { stroke: #fff; }
+.edc-count .twoway.on-yellow { stroke: var(--bs-body-color); }
