@@ -19,17 +19,16 @@
   .modes{display:flex;flex-direction:column;gap:6px}
   .modes label{display:flex;align-items:center;gap:8px;cursor:pointer}
   .modes input{margin:0;accent-color:var(--c-bike)}
-  .key{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+  .key{display:flex;align-items:center;gap:8px}
   .key .sw:nth-of-type(2){margin-left:8px}
-  #social .key{border-top:0;padding-top:0}
   .sw{width:18px;height:5px;border-radius:3px;flex:none}
-  #scope{border-top:1px solid var(--line);padding-top:8px}
+  #modes,#places{border-top:1px solid var(--line);padding-top:8px}
   .tabs{display:flex;border-bottom:1px solid var(--line);gap:4px}
   .tabs button{flex:1;font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:2px 0 6px;cursor:pointer}
   .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--c-bike)}
   .tabs #t-social[aria-selected=true]{border-bottom-color:var(--c-bike)}
   .tab{display:flex;flex-direction:column;gap:8px;min-height:0}
-  #places{max-height:min(230px,30vh);overflow:auto;border-top:1px solid var(--line);padding-top:8px;gap:4px}
+  #places{max-height:min(230px,30vh);overflow:auto}
   #clear{align-self:flex-start;font:inherit;font-size:12px;background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer}
   #placeinfo{margin:0;max-height:18vh;overflow:auto}
   [hidden]{display:none!important}
@@ -48,6 +47,11 @@
     <button type="button" role="tab" id="t-social" aria-selected="false">Social trips</button>
   </div>
   <div class="tab" id="commutes">
+  <div class="key"><span class="sw" style="background:var(--c-all)"></span>Powderhall path<span class="sw" style="background:var(--c-bike)"></span>Commutes</div>
+  <div class="modes" id="scope">
+    <label><input type="radio" name="scope" value="0">All commutes</label>
+    <label><input type="radio" name="scope" value="4" checked>Only commutes using the Powderhall path</label>
+  </div>
   <div class="modes" id="modes">
     <label><input type="radio" name="mode" value="all" checked>Total potential, walking and cycling</label>
     <label><input type="radio" name="mode" value="pbike">Potential cycling</label>
@@ -55,18 +59,13 @@
     <label><input type="radio" name="mode" value="walk">People who walk to work today</label>
     <label><input type="radio" name="mode" value="bike">People who cycle to work today</label>
   </div>
-  <div class="key"><span class="sw" style="background:var(--c-all)"></span>Powderhall path<span class="sw" style="background:var(--c-bike)"></span>Commutes</div>
-  <div class="modes" id="scope">
-    <label><input type="radio" name="scope" value="0">All commutes</label>
-    <label><input type="radio" name="scope" value="4" checked>Only commutes using the Powderhall path</label>
-  </div>
   <p class="note">Potential is today&rsquo;s commuters plus half of the drivers who could walk (up to 2.7 km) or cycle (up to 6.4 km) along streets and paths. Widths are scaled to the busiest street in each view. Dots are the path&rsquo;s entrances. Walking is not checked against counts; single streets can be well out, and roads near Broxburn are unreliable.</p>
   </div>
   <div class="tab" id="social" hidden>
     <div class="key"><span class="sw" style="background:var(--c-all)"></span>Powderhall path<span class="sw" style="background:var(--c-bike)"></span>Social trips</div>
     <div class="modes" id="sscope">
       <label><input type="radio" name="sscope" value="0">All social trips</label>
-      <label><input type="radio" name="sscope" value="1" checked>Only trips using the Powderhall path</label>
+      <label><input type="radio" name="sscope" value="1" checked>Only social trips using the Powderhall path</label>
     </div>
     <div class="modes" id="places"></div>
     <button type="button" id="clear">Clear all</button>
