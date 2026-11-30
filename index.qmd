@@ -13,6 +13,8 @@ source("R/words.R")
 say <- words("home")
 ```
 
+`r say("intro")`
+
 ```{r evidence}
 #| output: asis
 source("R/evidence.R")
