@@ -5,7 +5,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <style>
-  /* The same look as the model's own map: no background map, the street pattern is drawn by the routes */
+  /* Routes over the same grey background map as the cycle hangar map */
+  .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
   :root{--bg:#f4f6f5;--panel:#fff;--fg:#1d2421;--muted:#5d6a64;--line:#d9dfdc;--ramp:#1d2421;
     --c-all:#c8423b;--c-pbike:#5b4bb0;--c-pwalk:#a8650f;--c-walk:#2d7d4f;--c-bike:#1f5fa8}
   body.ui-dark{--bg:#121614;--panel:#1b201e;--fg:#e6ebe8;--muted:#9aa8a1;--line:#2e3633;--ramp:#e6ebe8;
@@ -113,7 +114,8 @@
   }
   map.on('zoomend', function () { if (data) paintEntries(); });
   // light or dark: the site's switch when embedded, otherwise day and night in Edinburgh
-  function theme(dark) { document.body.classList.toggle('ui-dark', dark); if (data) { draw(); paintEntries(); } }
+  var ground = EdMap.plainBase(map, map.getContainer());
+  function theme(dark) { document.body.classList.toggle('ui-dark', dark); ground.show(dark ? 'dark' : 'light'); if (data) { draw(); paintEntries(); } }
   theme((EdMap.urlTheme() || (EdMap.systemDark() ? 'dark' : 'light')) === 'dark');
   window.addEventListener('message', function (e) { if (e.data && e.data.edmapTheme && !EdMap.urlTheme()) theme(e.data.edmapTheme === 'dark'); });
   fetch('powderhall-flows.json').then(function (r) { return r.json(); }).then(function (d) { data = d; draw(); paintEntries(); })
