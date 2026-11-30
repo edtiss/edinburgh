@@ -45,13 +45,13 @@ Morningside and Leith Walk each have more than 1,000 people on a waiting list.
 Measuring demand
 
 @@ limits
-Demand starts as spaces in use plus people on waiting lists. Someone can be on the list for more than one nearby hangar, so adding the lists together counts them twice.
+Demand starts as spaces in use plus people on waiting lists. One person can be on the lists for several nearby hangars, so simply adding the lists together counts some people more than once.
 
-For any two hangars close together, the most people they could share is the length of the shorter list. I assume that share of them really is on both: all of it where hangars are within 25 metres, 75% within 100 metres, 25% within 200 metres, and none further apart. Each hangar keeps its own people plus half of what it shares, and never more than its original list. Hangars recorded at the same spot are added together first.
+To correct for this, I compare each pair of nearby hangars. The most people they could have in common is the length of the shorter list. I assume that the following share of that shorter list really is on both: all of it if the hangars are within 25 metres of each other, 75% within 100 metres, 25% within 200 metres, and none further apart. Each hangar keeps the people who are only on its own list, plus half of those it shares, and never more than its original list. Hangars recorded at the same spot are added together first.
 
-In 2026 this takes the waiting lists from {raw} to {adjusted}. Adding the {inuse} spaces in use and the {requests} requests for new hangars, which are not adjusted, gives about {want}. The charts and map show spaces in use plus waiting lists before this adjustment.
+For 2026, this reduces the waiting lists from {raw} to {adjusted}. Adding the {inuse} spaces in use and the {requests} requests for new hangars, neither of which is adjusted, gives about {want}. The charts and map show spaces in use plus waiting lists before this adjustment.
 
-The council's 2026 figures list {hangars} hangars without their capacity. The number of spaces provided assumes six in each, as almost every hangar held in 2025.
+The council's 2026 figures give no capacity for {hangars} hangars. I assume six spaces each, as almost every hangar had in 2025.
 
 @@ chart_trend
 Cycle hangar demand and spaces filled, Edinburgh
@@ -66,4 +66,4 @@ Cycle hangar demand by Edinburgh ward
 Spaces filled and waiting list, 2026
 
 @@ map_intro
-Red circles are demand at each hangar (spaces filled plus waiting list) and blue circles are spaces filled. Switch to see where people have requested a new hangar.
+Red circles show demand at each hangar (spaces filled plus waiting list); blue circles show spaces filled. Switch to see where people have requested a new hangar.

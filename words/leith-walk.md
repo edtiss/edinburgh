@@ -17,7 +17,7 @@ a day so far in 2026, up from {last} in 2025
 the daily average of 2022
 
 @@ intro
-The significant increase in numbers came after the development of cycling infrastructure on Leith Walk.
+Numbers rose significantly after cycling infrastructure was built on Leith Walk.
 
 @@ data_note
 The data runs from August 2021 to {last}. The counter has some gaps.
@@ -26,7 +26,7 @@ The data runs from August 2021 to {last}. The counter has some gaps.
 Daily counts
 
 @@ daily
-The number of cyclists on the Omni Centre cycle lane does not vary very much with the weather: rain puts off only around 6% of cyclists on a typical weekday. Daylight plays just as important a role as the weather.
+Weather makes little difference to the number of cyclists on the Omni Centre cycle lane: rain puts off only around 6% on a typical weekday. Daylight matters just as much as the weather.
 
 @@ chart_daily
 Daily cycle counts on the Omni Centre cycle lane, Edinburgh
@@ -47,13 +47,13 @@ Annual cycle traffic on the Omni Centre cycle lane, Edinburgh
 Cycle journeys a year, to the nearest 10,000
 
 @@ annual_note
-How the totals are worked out: each year adds up the counter's daily counts. The counter has some gaps, and 2026 is not over, so the missing days are estimated by multiple imputation, a statistical method that fills them in from the pattern of other days (time of year, day of the week and year). The 2026 projection is the average of 20 such estimates.
+How the totals are worked out: each year adds up daily counts. Some days have no count, because of gaps in the data or because 2026 is not over. These are estimated from other days, using the time of year, day of the week and year (a method called multiple imputation). The 2026 projection is the average of 20 such estimates.
 
 @@ heading_floating
 Floating bus stops
 
 @@ floating
-Between 2021 and 2025, around 2 million cyclists passed the floating bus stops on Leith Street, Edinburgh, and around 5 million bus passengers boarded or alighted here. No injuries between cyclists and pedestrians have been recorded. Over the same period, drivers injured around 600 Edinburgh pedestrians, killing 16.
+Between 2021 and 2025, around 2 million cyclists passed the floating bus stops on Leith Street, Edinburgh, and around 5 million bus passengers got on or off there. No injuries between cyclists and pedestrians have been recorded. Over the same period, drivers injured around 600 pedestrians across Edinburgh, killing 16.
 
 @@ finding_floating_zero
 injuries between cyclists and pedestrians recorded at the stops
@@ -77,7 +77,7 @@ This analysis is possible because of the counter at Picardy Place, outside the O
 Method and limitations
 
 @@ method
-The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter doesn't work all the time: the machine goes down occasionally, for example from the start of April 2025.
+The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter occasionally stops working, for example from the start of April 2025.
 
 Based on observation, less than two thirds of Leith Walk cycle traffic heads past the counter.
 

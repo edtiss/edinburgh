@@ -23,7 +23,7 @@ pedestrians hit on the pavement: drivers v cyclists
 Injury costs by other party
 
 @@ party
-It's roughly 50:50 on contributory factors for collisions between vehicles and pedestrians. But, to state the obvious, those collisions would not have occurred without a driver being present. By cost, drivers v cyclists is {drivers}% v {cyclists}%.
+In collisions between vehicles and pedestrians, contributory factors are split roughly 50:50. But, to state the obvious, those collisions would not have happened without a driver being there. By cost, the split between drivers and cyclists is {drivers}% to {cyclists}%.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type
@@ -47,7 +47,7 @@ Pedestrians hurt, by where they were, 2021 to 2025
 Costliest junctions
 
 @@ costliest
-As cycling around Leith Walk has exploded in popularity, so will injuries at places like Dalmeny Street and Easter Road unless adjacent streets are made safe. A single death, at about £3 million, can put a junction near the top.
+Cycling around Leith Walk has exploded in popularity. Unless the streets next to it are made safe, injuries will rise too at places like Dalmeny Street and Easter Road. A single death, at about £3 million, can put a junction near the top.
 
 @@ chart_costliest
 Edinburgh's costliest junctions
@@ -71,13 +71,13 @@ Number of injury collisions at each junction, 2021 to 2025
 Method
 
 @@ method
-The cost is the Department for Transport's value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury. These are its 2025 values for the severity the police recorded, raised to 2027 prices using the Treasury's inflation forecast (about 5.2% in all).
+The cost is the Department for Transport's value of preventing each collision: medical care, lost output, and the human cost of a death or a life-changing injury. I use its 2025 values for the severity the police recorded, raised to 2027 prices using the Treasury's inflation forecast (about 5.2% in all).
 
-A collision's cost is shared between the people hurt according to how badly each was injured. In the chart by other party, where no one else was involved, the cost counts against the vehicle the injured person was in or on. Drivers means cars, vans, lorries, buses and motorbikes.
+Each collision's cost is divided between the people hurt, according to how badly each was injured. In the chart by other party, if no one else was involved, the cost counts against the vehicle the injured person was in or on. Drivers means cars, vans, lorries, buses and motorbikes.
 
-Junction rankings count collisions within 20 metres of a junction; the headline totals count every collision. The costliest ranking uses the cost as it stands. The most dangerous ranking counts deadly and serious collisions the same, because whether a serious crash proves fatal is largely chance.
+The junction rankings count collisions within 20 metres of a junction; the headline totals count every collision. The costliest ranking uses these costs. The most dangerous ranking treats deadly and serious collisions alike, because whether a serious crash proves fatal is largely chance.
 
-This shows who was involved, not who was at fault, and only covers collisions reported to the police. Many walking and cycling injuries never are.
+The figures show who was involved, not who was at fault, and cover only collisions reported to the police. Many walking and cycling injuries never are.
 
 @@ map_intro
 Junctions with a police-reported injury collision, 2021 to 2025.

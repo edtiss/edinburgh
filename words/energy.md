@@ -11,7 +11,7 @@ Where Edinburgh's electricity comes from, and what generates it.
 Test version. These are model estimates, not measurements. Torness's share of Edinburgh's supply cannot yet be verified.
 
 @@ intro
-Over the 12 months to 18 November 2026, by this estimate, wind supplied {wind}% of Edinburgh's electricity, nuclear {nuclear}% and gas {gas}%.
+By this estimate, wind supplied {wind}% of Edinburgh's electricity in the 12 months to 18 November 2026, nuclear {nuclear}% and gas {gas}%.
 
 @@ finding_wind
 wind (range {range} in checks)
@@ -38,13 +38,13 @@ Estimated share by place of generation, 12 months to 18 November 2026
 How it is estimated
 
 @@ method
-The model traces power through Scotland's high-voltage network, half hour by half hour. It places metered power station output and estimated demand on the network, calculates the flow on each line, and assumes the power leaving a substation has the same mix as the power entering it. This is an accounting share: electrons cannot be labelled, and it says nothing about who buys what.
+The model traces power through Scotland's high-voltage network, half hour by half hour. It takes the measured output of power stations and estimated demand, works out the flow on each line, and assumes that power leaving a substation has the same mix as the power entering it. The shares are an accounting exercise: electrons cannot be labelled, and the figures say nothing about who buys what.
 
 @@ heading_limits
 Uncertainty
 
 @@ limits
-The ranges come from 38 runs that each change one assumption. Switching off one line next to Torness takes nuclear from 13% to 22%, and no measurements cover those lines. On other lines the model follows SP Energy Networks' measured flows reasonably well, though some of its settings were chosen to fit part of those measurements. Single days are far less certain than the yearly average. The published South Scotland figures, which answer a different question, show much more nuclear.
+To test the results, I ran the model 38 times, changing one assumption each time; the ranges show the spread. The biggest doubt is around Torness: switching off one nearby line raises nuclear from 13% to 22%, and there are no measurements for those lines. Elsewhere the model follows SP Energy Networks' measured flows reasonably well, although some settings were chosen to fit part of those measurements. Figures for single days are far less certain than the yearly average. The published South Scotland figures show much more nuclear, but they answer a different question.
 
 @@ heading_next
 Still to come

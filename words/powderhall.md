@@ -28,41 +28,44 @@ As a cycle route it would be safer and quieter than the road. The council does n
 Getting to places
 
 @@ places
-The path would also be a significant route for social and leisure trips. It will transform trips across the north of the city, but trips to and from the city centre will be largely unchanged. It would make a big difference to cycling to Meadowbank Sports Centre: about {meadowbank} Edinburgh residents within cycling distance would have the path on their way there. The figure is about {easter} for Easter Road stadium and {newhaven} for Newhaven Harbour. These are people in range (up to 8 km by bike), not trips they would make. The map shows more places.
+The path would also be useful for social and leisure trips, mainly across the north of the city. Trips to and from the city centre would barely change.
+
+Meadowbank Sports Centre is a good example: for about {meadowbank} Edinburgh residents who live within cycling distance (up to 8 km), the route there would use the path. The figure is about {easter} for Easter Road stadium and {newhaven} for Newhaven Harbour. This is how many people could use the path to get to each place, not how many would. The map shows more places.
 
 @@ heading_model
 Method
 
 @@ model
-I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, joined its north end to the Chancelot path, and gave it 12 entrances. This new path then joins the rest of the OpenStreetMap street network.
+I took the old railway, the Craigentinny and Powderhall Branch, as mapped in OpenStreetMap, and added it to the street network, with 12 entrances and a link from its north end to the Chancelot path.
 
-I routed commutes from the 2022 census twice, with and without the path. Homes are the 10 census output areas with most residents in each zone (about 38% of residents in a typical zone), each put on its nearest residential street; work ends are 10 random street junctions in the zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walks take the shortest route. If the path is on someone's best route, they are counted. Drivers count as able to walk if the route is up to 2.7 km, and otherwise to cycle if it is up to 6.4 km: the distances 70% of walking and cycling commutes into Edinburgh stay within.
+I then worked out routes for commutes in the 2022 census twice, with and without the path. In each census zone, trips start from the 10 census output areas with the most residents (about 38% of residents in a typical zone), each placed on the nearest residential street, and end at 10 random street junctions in the workplace zone. Cycle routes are chosen for safety rather than speed: busy roads count against a route, and traffic-free paths and cycle lanes count in its favour. Walkers take the shortest route.
 
-For most people who cycle, using it means little or no detour: at most 300 metres extra on a 3 km journey.
+Anyone whose best route uses the path is counted. A driver counts as able to walk if the route is up to 2.7 km, and otherwise as able to cycle if it is up to 6.4 km. These are the distances that 70% of walking and cycling commutes into Edinburgh fall within.
+
+For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey.
 
 @@ heading_numbers
 Who would use it
 
 @@ numbers
-About {cycle_commuters} people who already cycle to work would find the path their safest route, and about {walk_commuters} who walk to work would find it their shortest. That is {bike_trips} commute trips a weekday by bike and {walk_trips} on foot.
+The path would be on the safest route for about {cycle_commuters} people who already cycle to work, and on the shortest route for about {walk_commuters} who walk. Between them they make {bike_trips} trips a weekday by bike and {walk_trips} on foot.
 
-That gives about {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be about {switch} in all.
+Adding social and leisure trips gives about {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, the total would be about {switch}.
 
 @@ chart_sections
 Powderhall path, Edinburgh: potential commute trips by section
 
 @@ chart_sections_sub
-Today's walking and cycling commuters plus half the drivers who could switch, trips a weekday, west to east
+Trips a weekday by today's walking and cycling commuters, plus half the drivers who could switch; west to east
 
 @@ heading_limits
 Uncertainty
 
 @@ limits
-These figures are rough, and probably at the high end. The busiest stretch, at about {busy} trips a day, is around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. The walking figure is the least certain. Hills, junction delays, the quality of the entrances and short cycle trips inside one area are not modelled.
+These figures are rough, and probably at the high end. For scale, the busiest stretch has about {busy} trips a day, around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. The walking figure is the least certain. The model leaves out hills, delays at junctions, the quality of the entrances and short cycle trips within one area.
 
 @@ map_intro
 Switch between commutes and social trips. The path is shown in red.
 
 @@ scaling
-I scale the cycle commute up by {factor} to allow for social and leisure cycling on a traffic-free path. That is my judgement. Cycling Scotland's 48-hour survey of Leith Walk, south of McDonald Road, in September 2025 counted 2,372 cyclists a day against about 1,355 modelled commute trips, though that is one site in a busy month. I allow {ratio} people on foot for every cyclist, also my judgement: counts on paths nearby range from 1.2 to 3.4.
-
+To allow for social and leisure cycling on a traffic-free path, I multiply the cycle commuting figure by {factor}. This is my judgement. For comparison, Cycling Scotland's 48-hour survey of Leith Walk, south of McDonald Road, counted 2,372 cyclists a day in September 2025, against about 1,355 commute trips in the model, though that is only one site in a busy month. I also assume {ratio} people on foot for every cyclist. This too is my judgement: counts on nearby paths range from 1.2 to 3.4.
