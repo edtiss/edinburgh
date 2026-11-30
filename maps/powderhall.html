@@ -104,7 +104,7 @@
   var hundred = function (n) { return fmt(Math.round(n / 100) * 100); };
   function drawSocial() {
     if (!social) return;
-    var red = css('--c-all'), col = css('--c-bike');
+    var col = css('--c-all');   // same colour and widths as the combined walking and cycling commute view
     var shown = social.lines.map(function (l) {
       var v = l[3], n = 0;
       for (var i = 0; i < v.length; i += 3) if (chosen[v[i]]) n += v[i + 1 + spath];
@@ -115,7 +115,7 @@
         var l = d[0], c = l[0], pts = [];
         for (var i = 0; i < c.length; i += 2) pts.push([c[i + 1], c[i]]);
         var name = l[1] === 1 ? 'Powderhall path' : String(l[2] || 'Unnamed street or path').replace(/[<&]/g, '');
-        L.polyline(pts, {renderer: renderer, color: l[1] === 1 ? red : col, weight: 1 + 8 * d[1] / max, opacity: 0.85, lineCap: 'round'})
+        L.polyline(pts, {renderer: renderer, color: col, weight: 0.4 + 9 * d[1] / max, opacity: 0.85, lineCap: 'round'})
           .bindTooltip('<b>' + name + '</b><br>' + fmt(d[1]) + ' resident routes to the chosen places', {sticky: true}).addTo(lines);
       });
   }
