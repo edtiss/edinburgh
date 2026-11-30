@@ -17,7 +17,7 @@ Spotted a mistake? Tell me on [Bluesky](https://bsky.app/profile/edtiss.bsky.soc
 
 - [edi.bike](https://buttondown.com/edi.bike), for sharing this work.
 - Cllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road:
-    - [the petition: Improve road safety on Easter Road](https://www.edinburghlibdems.org/easter-road-safety)
+    - [The petition: Improve road safety on Easter Road](https://www.edinburghlibdems.org/easter-road-safety)
     - [Traffic lights set to come to St Clair Street](https://www.edinburghlibdems.org/news/article/big-win-traffic-lights-set-to-come-to-st-clair-street-after-community-campaign) (Edinburgh Liberal Democrats, 3 July 2026)
     - [Traffic lights approved for notorious Easter Road junction](https://www.edinburghnews.scotsman.com/news/notorious-easter-road-junction-set-to-get-new-traffic-lights-after-dangerous-incidents-including-fatal-hit-and-run-8783156) (Edinburgh News)
 - Andy Arthur and Chris Hill, who run the [Powderhall.Link](https://powderhalllink.wordpress.com/) campaign.
