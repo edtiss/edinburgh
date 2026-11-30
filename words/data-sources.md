@@ -28,6 +28,8 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Data | Source | Dates |
 |---|---|---|
 | Daily cycle counts, Picardy Place | [Cycling Scotland open data](https://umove.usmart.ai/organisation/cyclingscotland/dashboard/cycle-open-data) | August 2021 to November 2026 |
+| Hand count at the top of Leith Walk | My own count | 5 September 2024 |
+| Street map of Picardy Place | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | November 2026 |
 | Injuries near the bus stops | Police-reported collisions, [STATS19](https://www.gov.uk/government/statistics/road-safety-data) (Open Government Licence) | 2021 to 2025 |
 | Bus stop positions | [bustimes.org](https://bustimes.org) | |
 | Bus passengers | My estimate, based on timetables | 2021 to 2025 |

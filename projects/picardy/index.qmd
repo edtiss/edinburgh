@@ -1,5 +1,5 @@
 ---
-words-version: f9f32a02e7d9033c815a1f03f7339a88
+words-version: 46a113e85974a635479548987bc842a1
 title: "Omni Centre cycle lane"
 subtitle: "Cycle journeys since 2021."
 date: 2026-11-28
@@ -148,6 +148,15 @@ edchart_columns(c(annual$y, 2026), c(annual$total, total26), projected = c(rep(F
 
 `r say("annual", y2024 = k10(annual$total[annual$y == 2024]), y2025 = k10(annual$total[annual$y == 2025]), y2026 = k10(total26))`
 
+## `r say("heading_missed")`
+
+`r say("missed")`
+
+```{r count-map}
+edchart_svg(file.path(dir, "count_map.svg"), title = say("chart_missed"), subtitle = say("chart_missed_sub"),
+            source = "hand count; streets © OpenStreetMap contributors")
+```
+
 ## `r say("heading_floating")`
 
 ```{r floating}
@@ -171,5 +180,6 @@ fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), `r format(min(d$date), "%B %Y")` to `r format(last, "%B %Y")`
+- Hand count at the top of Leith Walk, 5 September 2024; street map © OpenStreetMap contributors (ODbL)
 - Injuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org
 :::

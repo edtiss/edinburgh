@@ -249,3 +249,18 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 // the site name is never squeezed out by the menu
 .navbar-brand-container, .navbar-brand { flex: 0 0 auto !important; max-width: none !important; }
 .navbar-brand .navbar-title { white-space: nowrap; overflow: visible; }
+
+// the close-up map of the cycle counter (projects/picardy/pipeline/count_map.R)
+.edc-count { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; border-radius: 8px; overflow: hidden; }
+.edc-count path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.edc-count .land { fill: rgba(128,140,150,.18); stroke: none; }
+.edc-count .road { stroke: rgba(128,140,150,.38); stroke-width: 6; }
+.edc-count .tram { stroke: rgba(128,140,150,.7); stroke-width: 1; stroke-dasharray: 4 3; }
+.edc-count .lane { stroke: rgba(128,140,150,.75); stroke-width: 2; }
+.edc-count text { fill: var(--bs-body-color); font-size: 12px; }
+.edc-count text.street { opacity: .7; font-size: 11.5px; }
+.edc-count text.name { font-weight: 700; font-size: 13px; }
+.edc-count .share { font-weight: 700; font-size: 16px; }
+.edc-count .badge rect { fill: var(--bs-body-bg); stroke-width: 2.5; }
+.edc-count .counter { fill: var(--bs-body-bg); stroke: var(--bs-body-color); stroke-width: 3.5; }
+.edc-count .leader { stroke: var(--bs-body-color); stroke-width: 1.5; }

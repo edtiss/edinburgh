@@ -1,0 +1,67 @@
+# Close-up map of the top of Leith Walk: where cyclists went in the hand count of 5 September 2024,
+# and where the automatic counter is. Street shapes are from OpenStreetMap (saved in
+# data/picardy_streets.json). Writes data/count_map.svg, drawn by the page in light or dark
+# (assets/edtiss.scss, .edc-count). Run from the repository root. @edtiss
+j <- jsonlite::fromJSON("projects/picardy/data/picardy_streets.json", simplifyVector = FALSE)
+W <- c(-3.18795, -3.18528); S <- c(55.95597, 55.95716)            # west-east, south-north
+counter <- c(-3.186243, 55.956598)                                # Cycling Scotland site EDH0280
+kx <- 111320 * cos(mean(S) * pi / 180); width <- 400; s <- width / (diff(W) * kx); height <- round(diff(S) * 111320 * s)
+px <- function(lon) (lon - W[1]) * kx * s
+py <- function(lat) height - (lat - S[1]) * 111320 * s
+path <- function(lon, lat, close = FALSE) paste0("M", paste(sprintf("%.1f %.1f", px(lon), py(lat)), collapse = "L"), if (close) "Z")
+xy <- function(e) list(lon = vapply(e$geometry, `[[`, 0, "lon"), lat = vapply(e$geometry, `[[`, 0, "lat"))
+land <- road <- lane <- tram <- character()
+flow <- list(counter = character(), york = character(), road = character())
+for (e in Filter(function(e) e$type == "way", j$elements)) {
+  g <- xy(e); t <- e$tags
+  if (!is.null(t$building)) { land <- c(land, path(g$lon, g$lat, TRUE)); next }
+  if (!is.null(t$railway)) { tram <- c(tram, path(g$lon, g$lat)); next }
+  cyc <- identical(t$highway, "cycleway") || identical(t$bicycle, "designated")
+  if (cyc) lane <- c(lane, path(g$lon, g$lat))
+  else if (t$highway %in% c("primary", "secondary", "tertiary", "unclassified", "residential", "service", "trunk")) road <- c(road, path(g$lon, g$lat))
+}
+# the three ways through, traced along those streets
+route <- function(...) { m <- matrix(c(...), ncol = 2, byrow = TRUE); path(m[, 1], m[, 2]) }
+pick <- function(filter, keep) {                      # the parts of matching ways inside a corridor
+  out <- character()
+  for (e in Filter(function(e) e$type == "way" && !is.null(e$tags$highway) && filter(e$tags), j$elements)) {
+    g <- xy(e); k <- keep(g$lon, g$lat)
+    r <- rle(k); end <- cumsum(r$lengths); start <- end - r$lengths + 1
+    for (i in which(r$values)) { a <- start[i]; b <- end[i]; if (b > a) out <- c(out, path(g$lon[a:b], g$lat[a:b])) }
+  }
+  out
+}
+is_cycle <- function(t) identical(t$highway, "cycleway") || identical(t$bicycle, "designated")
+line_at <- function(lon, x, y) approx(x, y, lon, rule = 2)$y
+# east side lane (past the counter): south-east of the line from the junction's foot to Leith Walk
+east <- pick(is_cycle, function(lon, lat) lon > -3.18662 & lat < line_at(lon, c(-3.18662, -3.18625, -3.1852), c(55.9566, 55.95668, 55.9575)))
+# lane beside the tram, from York Place to the crossing by the counter
+york <- pick(is_cycle, function(lon, lat) lon <= -3.18630 & abs(lat - line_at(lon, c(-3.1883, -3.1878, -3.1874, -3.1870, -3.1867, -3.1865, -3.1863), c(55.95643, 55.95655, 55.95662, 55.95668, 55.95673, 55.95674, 55.95668))) < 0.00006)
+# the road along the north side
+north <- pick(function(t) t$highway %in% c("primary", "trunk", "secondary", "tertiary"),
+              function(lon, lat) lat > line_at(lon, c(-3.1890, -3.1873, -3.1866, -3.1860, -3.1852), c(55.95668, 55.95674, 55.95681, 55.95691, 55.95735)))
+draw <- function(d, class, extra = "") paste0('<path class="', class, '"', extra, ' d="', paste(d, collapse = ""), '"/>')
+text <- function(lon, lat, label, class = "street", anchor = "middle", turn = 0)
+  sprintf('<text class="%s" text-anchor="%s" transform="translate(%.1f %.1f) rotate(%s)">%s</text>', class, anchor, px(lon), py(lat), turn, label)
+badge <- function(lon, lat, share, label, colour, dy) {
+  w <- 6.7 * max(nchar(label)) + 16
+  paste0(sprintf('<g class="badge"><rect x="%.1f" y="%.1f" width="%.0f" height="38" rx="6" style="stroke:%s"/>', px(lon) - w / 2, py(lat) + dy, w, colour),
+         sprintf('<text text-anchor="middle" x="%.1f" y="%.1f"><tspan class="share">%s</tspan></text>', px(lon), py(lat) + dy + 17, share),
+         sprintf('<text text-anchor="middle" x="%.1f" y="%.1f">%s</text></g>', px(lon), py(lat) + dy + 31, label))
+}
+svg <- paste0(
+  sprintf('<svg class="edc-count" viewBox="0 0 %d %d" role="img" aria-label="Map of Picardy Place: 57%% of cyclists passed the counter, 26%% went by York Place or Broughton Street, 17%% used the road">', width, height),
+  draw(land, "land"), draw(road, "road"), draw(tram, "tram"), draw(lane, "lane"),
+  draw(east, "flow", ' style="stroke:#0073C2;stroke-width:9"'),
+  draw(york, "flow", ' style="stroke:#EFC000;stroke-width:6"'),
+  draw(north, "flow", ' style="stroke:#CD534C;stroke-width:5"'),
+  text(-3.18556, 55.95698, "Leith Walk", turn = -50), text(-3.18756, 55.95640, "York Place", turn = -14),
+  text(-3.18668, 55.95601, "Leith Street", anchor = "end"), text(-3.18772, 55.95697, "Broughton St", turn = 52),
+  badge(-3.18575, 55.95640, "57%", "past the counter", "#0073C2", 0),
+  badge(-3.18718, 55.95640, "26%", "York Pl or Broughton St", "#EFC000", 12),
+  badge(-3.18665, 55.95716, "17%", "on the road", "#CD534C", 4),
+  sprintf('<circle class="counter" cx="%.1f" cy="%.1f" r="7"/>', px(counter[1]), py(counter[2])),
+  sprintf('<line class="leader" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>', px(counter[1]) + 7, py(counter[2]), px(-3.18590), py(counter[2])),
+  text(-3.18587, counter[2] - 0.000025, "Counter", class = "name", anchor = "start"),
+  "</svg>")
+writeLines(svg, "projects/picardy/data/count_map.svg", useBytes = TRUE)

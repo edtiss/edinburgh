@@ -49,6 +49,18 @@ Cycle journeys a year, to the nearest 10,000
 @@ annual_note
 The counter missed some days, and 2026 isn't over yet. Those days are estimated from the pattern on similar days, a method known as multiple imputation.
 
+@@ heading_missed
+What the counter misses
+
+@@ missed
+Not everyone cycling at the top of Leith Walk passes the counter. When I counted by hand on Thursday 5 September 2024, from 8 to 9am and 5 to 6pm, 43% went another way: 26% to or from York Place or Broughton Street, and 17% on the road.
+
+@@ chart_missed
+Where cyclists went at the top of Leith Walk
+
+@@ chart_missed_sub
+Hand count, 5 September 2024, 8 to 9am and 5 to 6pm
+
 @@ heading_floating
 Floating bus stops
 
@@ -73,5 +85,4 @@ Method and limitations
 @@ method
 The counts come from Cycling Scotland's automatic counter at Picardy Place, from August 2021 to {last}. The counter occasionally breaks down, for example from early April 2025.
 
-Based on observation, less than two thirds of Leith Walk cycle traffic heads past the counter.
 
