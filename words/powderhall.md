@@ -28,7 +28,7 @@ As a cycle route it would be safer and quieter than the road. The council does n
 Getting to places
 
 @@ places
-The path would also be a significant route for social and leisure trips. It is great for trips across the north of the city, much less for trips into and out of the centre. It could transform cycling to Meadowbank Sports Centre: about {meadowbank} Edinburgh residents within cycling distance would have the path on their way there. The figure is about {easter} for Easter Road stadium and {newhaven} for Newhaven Harbour. These are people in range (up to 6.4 km by bike), not trips they would make. The map shows more places.
+The path would also be a significant route for social and leisure trips. It will transform trips across the north of the city, but trips to and from the city centre will be largely unchanged. It could transform cycling to Meadowbank Sports Centre: about {meadowbank} Edinburgh residents within cycling distance would have the path on their way there. The figure is about {easter} for Easter Road stadium and {newhaven} for Newhaven Harbour. These are people in range (up to 6.4 km by bike), not trips they would make. The map shows more places.
 
 @@ heading_model
 Method
