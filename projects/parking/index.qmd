@@ -1,7 +1,19 @@
 ---
-words-version: 7570cb52792f22cf2c03d6cbcc2a65d5
+words-version: 7c1e34936d6274795ff4e29a6720455f
 title: "Parking"
-subtitle: "Coming soon."
+subtitle: "Parking offences and fines in Edinburgh."
 categories: [Parking]
 description: "Parking in Edinburgh: coming soon."
 ---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("parking")
+```
+
+::: {.callout-note appearance="simple"}
+`r say("status")`
+:::
+
+`r say("body")`

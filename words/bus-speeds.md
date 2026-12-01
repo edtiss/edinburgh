@@ -5,4 +5,10 @@ Save, then double-click "Publish my words".
 Bus speeds
 
 @@ subtitle
+How quickly buses move around Edinburgh.
+
+@@ status
 Coming soon.
+
+@@ body
+The plan is to analyse bus speeds across Edinburgh.
