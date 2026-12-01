@@ -21,7 +21,10 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
 .edmap .detail .big{font-size:20px}
 .edmap .detail .yes{color:var(--level)}.edmap .detail .no{color:var(--muted)}
 .edmap .detail td{padding:3px 0}.edmap .detail td:first-child{width:18px}.edmap .detail td:nth-child(3){text-align:right;white-space:nowrap}
-.edmap .detail td:last-child{width:20px;text-align:right;font-weight:600}
+.edmap .detail td:last-child,.edmap .detail td.tick{width:34px;text-align:right;font-weight:600}
+.edmap .detail th{font-size:11px;font-weight:600;color:var(--muted);text-align:right;padding:0 0 2px 6px}
+.edmap .detail .pair{display:flex;gap:22px}
+.edmap .detail .kind table{width:100%}.edmap .detail .kind td{text-align:right;width:auto;font-weight:600}.edmap .detail .kind td:first-child{text-align:left;width:auto;font-weight:400}
 .edmap .detail .sw{display:block;width:10px;height:10px;border-radius:50%}
 .edmap .detail tr.on{background:var(--line)}
 .edmap .detail small{color:var(--muted);margin-left:5px}
@@ -31,6 +34,8 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
 .edmap .clear{margin-top:10px;width:100%}
 .edmap .kind{border-bottom:1px solid var(--line);padding:0 0 10px;margin:8px 0 10px}
 .edmap .kind .big{margin-bottom:4px}
+.edmap .legend .key{display:flex;align-items:center;gap:7px;margin-top:4px}
+.edmap .legend .key i{width:18px;height:4px;border-radius:2px;flex:none}
 .edmap.fill .side{max-height:calc(100vh - 150px);overflow-y:auto}
 </style>
 </head><body><div id="map"></div>
@@ -67,9 +72,10 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     '<div class="group"><span class="lab">Show</span><span class="seg">' + Object.keys(SHOWS).map(function (k) {
       return '<button type="button" data-show="' + k + '" aria-pressed="' + (k === "near") + '">' + SHOWS[k].name + '</button>';
     }).join("") + '</span></div>' +
-    '<div class="group" id="measure"><span class="lab">Measure</span><span class="seg">' + buttons + '</span></div>' +
-    '<div class="group"><span class="lab">Travelling by</span><span class="seg">' +
-    '<button type="button" data-mode="cycle" aria-pressed="true">Walking or cycling</button><button type="button" data-mode="walk" aria-pressed="false">Walking only</button></span></div></div>' +
+    '<div class="group"><span class="lab">Map shows</span><span class="seg">' +
+    '<button type="button" data-mode="walk" aria-pressed="true">Walking</button><button type="button" data-mode="cycle" aria-pressed="false">Cycling</button></span></div>' +
+    // last, so that hiding it in the street views moves nothing else
+    '<div class="group" id="measure"><span class="lab">Measure</span><span class="seg">' + buttons + '</span></div></div>' +
     '<div class="main"><div class="stage"><div class="lmap"></div><div class="legend"></div></div>' +
     '<aside class="side"><div class="detail" aria-live="polite">Loading…</div></aside></div>' +
     '<p class="credit">Straight-line distances; low traffic areas are experimental. Data: OpenStreetMap contributors, Scotland’s Census 2022, City of Edinburgh Council; map by @edtiss</p>';
@@ -79,7 +85,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   var base = EdMap.plainBase(map, $(".lmap"));
   var dark = (EdMap.urlTheme() || (EdMap.systemDark() ? "dark" : "light")) === "dark";
   var CLOSEST = 15, frame = null;
-  var level = "basic", mode = "cycle", data = null, dots = [], sel = null, found = {}, turn = {};
+  var level = "basic", mode = "walk", data = null, dots = [], sel = null, found = {}, turn = {};
   var areas = L.layerGroup().addTo(map), extra = L.layerGroup().addTo(map), spot = L.layerGroup().addTo(map);   // area dots; places and lines; the one picked in the list
 
   var tone = function () { return current()[dark ? "dark" : "light"]; };
@@ -96,12 +102,12 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   var hangarMap = function () { return show_ === "near" && level === "hangars"; };
   var out_of = function (a) { return hangarMap() ? a[10] : a[3]; };
   var mostly_flats = function (a) { return a[10] >= a[3] / 2; };   // the hangar map shows only these areas
-  var by = function () { return mode === "walk" ? "walking" : "walking or cycling"; };
+  var by = function () { return mode === "walk" ? "walking" : "cycling"; };
   var what = function () {
     if (show_ === "ltn") return "households are on low traffic streets";
-    if (show_ === "both") return "households have both: low traffic and their basic needs within reach, " + by();
-    return { basic: "households with their basic needs within reach, " + by(), wider: "households with the whole wider list within reach, " + by(),
-             hangars: "households in flats with a cycle hangar within a 5-minute walk", pubs: "households with a pub within reach, " + by() }[level];
+    if (show_ === "both") return "households have both: low traffic and their basic needs within reach";
+    return { basic: "households with their basic needs within reach", wider: "households with the whole wider list within reach",
+             hangars: "households in flats with a cycle hangar within a 5-minute walk", pubs: "households with a pub within reach" }[level];
   };
 
   var times = function (n) { return n > 1 ? " ×" + n : ""; };
@@ -128,15 +134,63 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     });
     return near.sort(function (a, b) { return a.m - b.m; });
   }
+  // the Low traffic and Both views draw streets; the file is only fetched when one of them is first opened
+  var streets = null, streetsAsked = false, streetLayer = L.layerGroup();
+  function unpack(text) {                    // "encoded polyline" text to [lat, lon] pairs
+    var out = [], i = 0, at = [0, 0];
+    while (i < text.length) for (var k = 0; k < 2; k++) {
+      var n = 0, shift = 0, c;
+      do { c = text.charCodeAt(i++) - 63; n |= (c & 31) << shift; shift += 5; } while (c >= 32);
+      at[k] += n & 1 ? ~(n >> 1) : n >> 1;
+      if (k === 1) out.push([at[0] / 1e5, at[1] / 1e5]);
+    }
+    return out;
+  }
+  // what a street group is in the present view: 0 other street, 1 low traffic, 2 both
+  var standing = function (code) { return !code ? 0 : show_ === "both" && code >= (mode === "walk" ? 3 : 2) ? 2 : 1; };
+  var streetTone = function (n) { return n === 0 ? (dark ? "#666c73" : "#b4b4b4") : SHOWS[n === 2 ? "both" : "ltn"][dark ? "dark" : "light"]; };
+  function paintStreets() {
+    var z = map.getZoom(), w = Math.max(0.8, Math.min(5, 1.1 * Math.pow(1.45, z - 11.5)));
+    streets.forEach(function (g) {
+      var n = standing(g.code);
+      g.layer.setStyle({ color: streetTone(n), weight: n ? w : w * 0.6, opacity: n ? 0.95 : 0.8 });
+      if (n === 2) g.layer.bringToFront();
+    });
+  }
+  function loadStreets() {
+    if (streetsAsked) return; streetsAsked = true;
+    fetch("neighbourhoods-streets.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+      d.groups.sort(function (a, b) { return Math.min(a[0], 1) - Math.min(b[0], 1); });   // low traffic on top
+      streets = d.groups.map(function (g) {
+        var code = g[0], area = g[1] < 0 ? "" : d.areas[g[1]], name = g[2];
+        var layer = L.polyline(g[3].map(unpack), { interactive: code > 0, smoothFactor: 1.2 }).addTo(streetLayer);
+        if (code) layer.bindPopup(function () {
+          return "<b>" + esc(name || "Unnamed street") + "</b><br>Low traffic (experimental)" + (area ? "<br>" + esc(area) : "") +
+            (show_ === "both" ? "<br>Basic needs " + (standing(code) === 2 ? "" : "not ") + "within reach, " + by() : "");
+        });
+        return { code: code, layer: layer };
+      });
+      refresh();
+    }).catch(function () { streetsAsked = false; $(".detail").textContent = "The street data could not be loaded. Choose the view again to retry."; });
+  }
   function paint() {
-    var r = Math.max(2.2, Math.min(11, Math.pow(2, map.getZoom() - 11.5) * 3.2));
+    if (streets && show_ !== "near") paintStreets();
+    var z = map.getZoom(), r = Math.max(1.1, Math.min(7, Math.pow(2, z - 11.5) * 1.5));
     dots.forEach(function (d, i) {
       var a = data.areas[i], n = out_of(a);
-      d.setStyle({ fillColor: colour(n ? value(a) / n : 0), fillOpacity: n ? 0.92 : 0, opacity: n ? 1 : 0, color: dark ? "#000" : "#fff", weight: 0.5 });
-      d.setRadius(r * Math.sqrt(Math.min(3, Math.max(0.35, a[3] / 52))));
+      // outlines only once zoomed in: across the whole city they just add clutter
+      d.setStyle({ fillColor: colour(n ? value(a) / n : 0), fillOpacity: n ? 0.92 : 0, opacity: n && z >= 13 ? 1 : 0, color: dark ? "#000" : "#fff", weight: 0.5 });
+      d.setRadius(r * Math.sqrt(Math.min(2, Math.max(0.5, a[3] / 52))));
     });
   }
   function legend() {
+    if (show_ !== "near") {
+      var key = function (n, text) { return "<div class='key'><i style='background:" + streetTone(n) + "'></i>" + text + "</div>"; };
+      $(".legend").hidden = false;
+      $(".legend").innerHTML = !streets ? "Loading streets…" : (show_ === "both"
+        ? key(2, "Low traffic, basic needs in reach") + key(1, "Low traffic only") : key(1, "Low traffic street")) + key(0, "Other street");
+      return;
+    }
     $(".legend").hidden = !!(sel && sel.pc);
     $(".legend").innerHTML = "Share of " + (hangarMap() ? "flats" : "households") + "<div class='bar' style='background:linear-gradient(90deg," +
         colour(0) + "," + colour(1) + ")'></div><div class='ends'><span>None</span><span>All</span></div>";
@@ -147,9 +201,11 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   // everything drawn on top of the output areas; returns what the map should zoom to
   function draw() {
     extra.clearLayers(); spot.clearLayers(); found = {}; turn = {};
-    var picked = sel && sel.pc;
-    dots.forEach(function (d, i) {           // with a postcode chosen, only its own output area stays
-      var keep = picked ? i === data.postcodes[sel.pc][2] : (!hangarMap() || mostly_flats(data.areas[i]));
+    var picked = sel && sel.pc, lines_ = show_ !== "near";
+    if (lines_) { loadStreets(); if (!map.hasLayer(streetLayer)) streetLayer.addTo(map); }
+    else if (map.hasLayer(streetLayer)) streetLayer.remove();
+    dots.forEach(function (d, i) {           // with a postcode chosen, only its own output area stays; none in the street views
+      var keep = lines_ ? false : picked ? i === data.postcodes[sel.pc][2] : (!hangarMap() || mostly_flats(data.areas[i]));
       if (keep && !areas.hasLayer(d)) areas.addLayer(d); else if (!keep) areas.removeLayer(d);
     });
     paint(); legend();
@@ -194,41 +250,48 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   }
 
   function summary() {
-    var all = 0, yes = 0; data.areas.forEach(function (a) { all += out_of(a); yes += value(a); });
-    return "<div class='big yes'>" + Math.round(100 * yes / all) + "%</div><div class='sub'>" + num(yes) + " of " + num(all) + " " + what() +
-      "</div><p>Enter your postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood, both or neither, or pick a dot on the map.</p>";
+    var tell = "<p>Enter your postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood, both or neither, or " +
+      (show_ === "near" ? "pick a dot on the map." : "select a coloured street.") + "</p>";
+    var count = function (m) { var keep = mode, all = 0, yes = 0; mode = m; data.areas.forEach(function (a) { all += out_of(a); yes += value(a); }); mode = keep; return [yes, all]; };
+    if (show_ === "ltn" || hangarMap()) {
+      var one = count(mode);
+      return "<div class='big yes'>" + Math.round(100 * one[0] / one[1]) + "%</div><div class='sub'>" + num(one[0]) + " of " + num(one[1]) + " " + what() + "</div>" + tell;
+    }
+    return "<div class='pair'>" + [["walk", "Walking"], ["cycle", "Cycling"]].map(function (m) {
+      var c = count(m[0]);
+      return "<div><div class='big yes'>" + Math.round(100 * c[0] / c[1]) + "%</div><div class='sub'><b>" + m[1] + "</b><br>" + num(c[0]) + "</div></div>";
+    }).join("") + "</div><div class='sub'>of " + num(count("walk")[1]) + " " + what() + "</div>" + tell;
   }
-  // 20-minute (basic needs, by the chosen way of travelling), low traffic, both or neither
+  var meets = function (p, k, m) { return p[7 + k] <= data.limits[m][k]; };
+  // 20-minute (basic needs), low traffic, both or neither, for walking and for cycling
   function kind(p) {
-    var near = data.levels[0].every(function (k) { return p[7 + k] <= data.limits[mode][k]; }), at = p[31], low = at !== -1;
-    var head = near && low ? "Both" : near ? "20-minute neighbourhood" : low ? "Low traffic neighbourhood" : "Neither";
-    return "<div class='kind'><div class='big " + (near || low ? "yes" : "no") + "'>" + head + "</div>" +
-      "<div>20-minute neighbourhood: <b>" + (near ? "yes" : "no") + "</b>, " + by() + "</div>" +
-      "<div>Low traffic (experimental): <b>" + (low ? "yes" : "no") + "</b>" + (at >= 0 ? ", " + esc(data.ltn[at]) : "") + "</div></div>";
+    var at = p[31], low = at !== -1, yn = function (v) { return "<td class='" + (v ? "yes'>Yes" : "no'>No") + "</td>"; };
+    var near = ["walk", "cycle"].map(function (m) { return data.levels[0].every(function (k) { return meets(p, k, m); }); });
+    var word = function (n) { return "<td>" + (n && low ? "Both" : n ? "20-minute" : low ? "Low traffic" : "Neither") + "</td>"; };
+    return "<div class='kind'><table><tr><th></th><th>Walking</th><th>Cycling</th></tr>" +
+      "<tr><td>20-minute neighbourhood</td>" + near.map(yn).join("") + "</tr><tr><td>Low traffic (experimental)</td>" + yn(low) + yn(low) + "</tr>" +
+      "<tr><td><b>Result</b></td>" + near.map(word).join("") + "</tr></table>" + (at >= 0 ? "<p>" + esc(data.ltn[at]) + "</p>" : "") + "</div>";
   }
   function postcodeText(code) {
-    var p = data.postcodes[code], nice = code.slice(0, -3) + " " + code.slice(-3), missing = 0, head, rows = "";
-    var row = function (k, m, ok) {
+    var p = data.postcodes[code], nice = code.slice(0, -3) + " " + code.slice(-3), head = "", rows = "";
+    var tick = function (ok) { return "<td class='tick " + (ok ? "yes'>✓" : "no'>✗") + "</td>"; };
+    var row = function (k, m, ticks, any) {
       var n = found[k] ? found[k].length : 0;
-      return "<tr data-k='" + k + "' data-m='" + m + "' class='" + (ok ? "" : "out") + "'><td><i class='sw' style='background:" + colourFor(k) +
-        "'></i></td><td>" + labelFor(k) + "<b>" + times(n) + "</b><small></small></td><td class='dist'>" + far(m) + "</td><td class='" +
-        (ok ? "yes'>✓" : "no'>✗") + "</td></tr>";
+      return "<tr data-k='" + k + "' data-m='" + m + "' class='" + (any ? "" : "out") + "'><td><i class='sw' style='background:" + colourFor(k) +
+        "'></i></td><td>" + labelFor(k) + "<b>" + times(n) + "</b><small></small></td><td class='dist'>" + far(m) + "</td>" + ticks + "</tr>";
     };
-    if (show_ === "ltn") { head = ""; }
+    if (show_ === "ltn") { rows = ""; }
     else if (hangarMap()) {
       var near = p[4] <= data.limits.hangar;
-      rows = row("h", p[4], near);
+      rows = row("h", p[4], tick(near), near);
       head = near ? "<div class='big yes'>Yes</div><p>There is a cycle hangar within a 5-minute walk.</p>"
                   : "<div class='big no'>No</div><p>There is no cycle hangar within a 5-minute walk.</p>";
     } else {
+      rows = "<tr><th></th><th></th><th></th><th>Walk</th><th>Cycle</th></tr>";
       keysFor().forEach(function (k) {
-        var ok = p[7 + k] <= data.limits[mode][k]; if (!ok) missing++;
-        rows += row(k, p[7 + k], ok);
+        rows += row(k, p[7 + k], tick(meets(p, k, "walk")) + tick(meets(p, k, "cycle")), meets(p, k, "cycle"));
       });
-      var pubs = show_ === "near" && level === "pubs";
-      var yes = pubs ? "A pub is within reach, " + by() + "." : "Everything on this list is within reach, " + by() + ".";
-      var no = pubs ? "No pub is within reach, " + by() + "." : missing + (missing > 1 ? " things are" : " thing is") + " too far away, " + by() + ".";
-      head = "<p>" + (missing ? no : yes) + "</p>";
+      head = "<p>Within reach on foot and by bike:</p>";
     }
     return "<div class='name'>" + nice + "</div><div class='sub'>" + esc(data.wards[p[6]]) + " ward</div>" + kind(p) + (show_ === "ltn" ? "" : head + "<table>" + rows + "</table>") +
       "<button type='button' class='clear'>✕ Clear postcode</button>";
@@ -237,7 +300,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   function refresh(zoom) {
     if (!data) return;
     var b = draw(); show();
-    if (zoom && b) map.fitBounds(frame = b, { padding: [60, 60], maxZoom: CLOSEST, animate: false });
+    if (zoom && b) map.fitBounds(frame = b, { padding: [60, 60], maxZoom: show_ === "ltn" ? 16 : CLOSEST, animate: false });
   }
   function clear() { sel = null; $("#pc").value = ""; refresh(); map.setView([55.94, -3.22], 11.5); }
 

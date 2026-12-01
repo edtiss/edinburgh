@@ -1,5 +1,5 @@
 ---
-words-version: 3292f90bb4765d16ace62179ff74e1fa
+words-version: d8605547941031d272f6b689b0864589
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
@@ -32,14 +32,15 @@ colours <- c(basic = "#0073C2", wider = "#EFC000", hangars = "#CD534C", pubs = "
 box <- function(value, label, colour) paste0('<div style="border-top-color:', colour, '"><b>', value, '</b><span>', label, '</span></div>\n')
 boxes <- function(l) {
   a <- pick(l, "walk"); b <- pick(l, "cycle")
-  cat("::: findings\n", box(paste0(pct(b$counted, b$households), "%"), say("finding_cycle"), colours[l]),
-      box(paste0(pct(a$counted, a$households), "%"), say("finding_walk"), colours[l]), ":::\n", sep = "")
+  cat("::: findings\n", box(paste0(pct(a$counted, a$households), "%"), say("finding_walk"), colours[l]),
+      box(paste0(pct(b$counted, b$households), "%"), say("finding_cycle"), colours[l]), ":::\n", sep = "")
 }
-chart <- function(keys, colour) {
-  w <- v[v$mode == "walk", ]; w <- w[match(keys, w$key), ]
+chart <- function(keys, colour, mode) {
+  w <- v[v$mode == mode, ]; w <- w[match(keys, w$key), ]
   share <- 100 * w$households_within / w$households; o <- order(-share)
   edchart_bars(w$service[o], share[o], colours = colour, end = paste0(round(share[o]), "%"), top = 100,
-               title = say("chart_walk"), subtitle = say("chart_walk_sub", metres = walk_m),
+               title = say(paste0("chart_", mode)),
+               subtitle = if (mode == "walk") say("chart_walk_sub", metres = walk_m) else say("chart_cycle_sub", km = cycle_km, metres = walk_m),
                source = "OpenStreetMap, Census 2022")
 }
 ```
@@ -70,7 +71,11 @@ boxes("basic")
 ```
 
 ```{r basic-chart}
-chart(v$key[v$mode == "walk"][1:6], colours[["basic"]])
+chart(v$key[v$mode == "walk"][1:6], colours[["basic"]], "walk")
+```
+
+```{r basic-chart-cycle}
+chart(v$key[v$mode == "walk"][1:6], colours[["basic"]], "cycle")
 ```
 
 ## `r say("tab_wider")`
@@ -83,7 +88,11 @@ boxes("wider")
 ```
 
 ```{r wider-chart}
-chart(v$key[v$mode == "walk"][1:11], colours[["wider"]])
+chart(v$key[v$mode == "walk"][1:11], colours[["wider"]], "walk")
+```
+
+```{r wider-chart-cycle}
+chart(v$key[v$mode == "walk"][1:11], colours[["wider"]], "cycle")
 ```
 
 ## `r say("tab_hangars")`
@@ -116,17 +125,17 @@ boxes("pubs")
 ```{r ltn-text}
 #| output: asis
 mix <- read.csv(file.path(dir, "low_traffic_summary.csv"))
-mix <- mix[mix$mode == "cycle", ]
-cat(say("ltn", ltn = n(mix$low_traffic), ltn_pct = pct(mix$low_traffic, mix$households)))
+cat(say("ltn", ltn = n(mix$low_traffic[1]), ltn_pct = pct(mix$low_traffic[1], mix$households[1])))
 ```
 
-```{r ltn-boxes}
+```{r ltn-table}
 #| output: asis
-share <- function(k) paste0(pct(mix[[k]], mix$households), "%")
-cat("::: findings\n", box(share("low_traffic"), say("finding_low"), "#4A6990"),
-    box(paste0(pct(cycle$counted, cycle$households), "%"), say("finding_near"), "#0073C2"),
-    box(share("both"), say("finding_both"), "#A73030"),
-    box(share("neither"), say("finding_neither"), "#868686"), ":::\n", sep = "")
+share <- function(k, m) paste0(pct(mix[mix$mode == m, k], mix$households[mix$mode == m]), "%")
+row <- function(label, k) paste("|", label, "|", share(k, "walk"), "|", share(k, "cycle"), "|")
+twenty <- function(m) { x <- if (m == "walk") walk else cycle; paste0(pct(x$counted, x$households), "%") }
+cat("\n", paste("| |", say("column_walk"), "|", say("column_cycle"), "|"), "|:--|--:|--:|", row(say("finding_low"), "low_traffic"),
+    paste("|", say("finding_near"), "|", twenty("walk"), "|", twenty("cycle"), "|"),
+    row(say("finding_both"), "both"), row(say("finding_neither"), "neither"), "", sep = "\n")
 ```
 
 ## `r say("heading_method")`

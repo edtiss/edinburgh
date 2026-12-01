@@ -8,7 +8,7 @@ Save, then double-click "Publish my words".
 How many Edinburgh households have everyday services within a short walk or ride.
 
 @@ intro
-I estimate that {cycle} households in Edinburgh ({cycle_pct}%) can meet their basic needs on foot or by bike in a 20-minute neighbourhood. On foot alone, it is {walk} ({walk_pct}%).
+I look at two kinds of 20-minute neighbourhood: one for walking and one for cycling. I estimate that {walk} households in Edinburgh ({walk_pct}%) can meet their basic needs on foot, and {cycle} ({cycle_pct}%) by bike.
 
 Basic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs.
 
@@ -24,19 +24,19 @@ The low traffic neighbourhoods are experimental. They are not a list of council 
 @@ ltn
 Here a low traffic neighbourhood means streets that drivers have little reason to use as a way through. I estimate that {ltn} households ({ltn_pct}%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.
 
-The boxes set this beside the basic needs test, walking or cycling. Households with both are counted in each of the first two figures.
+The table sets this beside the basic needs test, walking and cycling. Households with both are also counted in the first two rows.
 
 @@ finding_low
-low traffic
+Low traffic
 
 @@ finding_near
 20-minute neighbourhood
 
 @@ finding_both
-both
+Both
 
 @@ finding_neither
-neither
+Neither
 
 @@ tab_basic
 Basic needs
@@ -63,7 +63,13 @@ Households with a pub within reach.
 of households, walking
 
 @@ finding_cycle
-of households, walking or cycling
+of households, cycling
+
+@@ column_walk
+Walking
+
+@@ column_cycle
+Cycling
 
 @@ finding_hangar
 of flats have a cycle hangar within a 5-minute walk
@@ -80,8 +86,14 @@ What is within a 10-minute walk
 @@ chart_walk_sub
 Share of households with each within {metres} m in a straight line
 
+@@ chart_cycle
+What is within a 10-minute ride
+
+@@ chart_cycle_sub
+Share of households with each within {km} km in a straight line; bus and tram stops within {metres} m
+
 @@ map_intro
-Enter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. Each dot is a census output area: the stronger the colour, the more of its households pass. The cycle hangar map shows only areas where at least half of households live in flats.
+Enter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. In the 20-minute view each dot is a census output area: the stronger the colour, the more of its households pass. The Low traffic and Both views colour the streets themselves; in Both, a street is highlighted if most of its homes also have their basic needs in reach. Walking and cycling results are given side by side; Map shows chooses which one colours the map. The cycle hangar map shows only areas where at least half of households live in flats.
 
 @@ heading_method
 How it is worked out

@@ -123,14 +123,14 @@
     "href": "projects/neighbourhoods/index.html",
     "title": "20-minute neighbourhoods",
     "section": "",
-    "text": "I estimate that 233,900 households in Edinburgh (98%) can meet their basic needs on foot or by bike in a 20-minute neighbourhood. On foot alone, it is 113,500 (48%).\nBasic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs."
+    "text": "I look at two kinds of 20-minute neighbourhood: one for walking and one for cycling. I estimate that 113,500 households in Edinburgh (48%) can meet their basic needs on foot, and 233,900 (98%) by bike.\nBasic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs."
   },
   {
     "objectID": "projects/neighbourhoods/index.html#low-traffic-neighbourhoods-experimental",
     "href": "projects/neighbourhoods/index.html#low-traffic-neighbourhoods-experimental",
     "title": "20-minute neighbourhoods",
     "section": "Low traffic neighbourhoods (experimental)",
-    "text": "Low traffic neighbourhoods (experimental)\n\n\n\n\n\n\nThe low traffic neighbourhoods are experimental. They are not a list of council schemes, use no traffic counts or speeds, and few have been checked on the ground.\n\n\n\nHere a low traffic neighbourhood means streets that drivers have little reason to use as a way through. I estimate that 123,800 households (52%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.\nThe boxes set this beside the basic needs test, walking or cycling. Households with both are counted in each of the first two figures.\n\n\n52%low traffic\n\n\n98%20-minute neighbourhood\n\n\n51%both\n\n\n1%neither"
+    "text": "Low traffic neighbourhoods (experimental)\n\n\n\n\n\n\nThe low traffic neighbourhoods are experimental. They are not a list of council schemes, use no traffic counts or speeds, and few have been checked on the ground.\n\n\n\nHere a low traffic neighbourhood means streets that drivers have little reason to use as a way through. I estimate that 123,800 households (52%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.\nThe table sets this beside the basic needs test, walking and cycling. Households with both are also counted in the first two rows.\n\n\n\n\nWalking\nCycling\n\n\n\n\nLow traffic\n52%\n52%\n\n\n20-minute neighbourhood\n48%\n98%\n\n\nBoth\n22%\n51%\n\n\nNeither\n23%\n1%"
   },
   {
     "objectID": "projects/neighbourhoods/index.html#how-it-is-worked-out",
@@ -389,7 +389,7 @@
     "href": "projects/neighbourhoods/map.html",
     "title": "20-minute neighbourhoods: interactive map",
     "section": "",
-    "text": "The low traffic neighbourhoods are experimental. They are not a list of council schemes, use no traffic counts or speeds, and few have been checked on the ground.\n\n\n\nEnter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. Each dot is a census output area: the stronger the colour, the more of its households pass. The cycle hangar map shows only areas where at least half of households live in flats.\n\n\n\nFull screen"
+    "text": "The low traffic neighbourhoods are experimental. They are not a list of council schemes, use no traffic counts or speeds, and few have been checked on the ground.\n\n\n\nEnter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. In the 20-minute view each dot is a census output area: the stronger the colour, the more of its households pass. The Low traffic and Both views colour the streets themselves; in Both, a street is highlighted if most of its homes also have their basic needs in reach. Walking and cycling results are given side by side; Map shows chooses which one colours the map. The cycle hangar map shows only areas where at least half of households live in flats.\n\n\n\nFull screen"
   },
   {
     "objectID": "projects/picardy/index.html",

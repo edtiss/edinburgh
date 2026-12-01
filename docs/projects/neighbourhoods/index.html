@@ -536,7 +536,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 .panel-tabset .nav-item:nth-child(1) { --tab: #0073C2; } .panel-tabset .nav-item:nth-child(2) { --tab: #EFC000; }
 .panel-tabset .nav-item:nth-child(3) { --tab: #CD534C; } .panel-tabset .nav-item:nth-child(4) { --tab: #8F7700; }
 </style>
-<p>I estimate that 233,900 households in Edinburgh (98%) can meet their basic needs on foot or by bike in a 20-minute neighbourhood. On foot alone, it is 113,500 (48%).</p>
+<p>I look at two kinds of 20-minute neighbourhood: one for walking and one for cycling. I estimate that 113,500 households in Edinburgh (48%) can meet their basic needs on foot, and 233,900 (98%) by bike.</p>
 <p>Basic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs.</p>
 <div class="map-cta">
 <p><a href="map.html"><img src="thumbnail.png" class="thumb-light img-fluid" alt="Map of households in a 20-minute neighbourhood"><img src="thumbnail-dark.png" class="thumb-dark img-fluid" alt="Map of households in a 20-minute neighbourhood"></a></p>
@@ -548,10 +548,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <div class="findings">
 <div style="border-top-color:#0073C2">
-<b>98%</b><span>of households, walking or cycling</span>
+<b>48%</b><span>of households, walking</span>
 </div>
 <div style="border-top-color:#0073C2">
-<b>48%</b><span>of households, walking</span>
+<b>98%</b><span>of households, cycling</span>
 </div>
 </div>
 <div class="cell">
@@ -559,20 +559,30 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <figure class="edc figure" role="group" aria-label="What is within a 10-minute walk. Bus or tram stop 100%; Park or green space 99%; Food shop 94%; Primary school 83%; Pharmacy 76%; GP surgery 58%"><figcaption><b class="edc-title">What is within a 10-minute walk</b><span class="edc-sub">Share of households with each within 600 m in a straight line</span></figcaption><ol class="edc-bars"><li title="Bus or tram stop: 100%"><span class="edc-lab">Bus or tram stop</span><span class="edc-track"><span class="edc-bar" style="--w:0.9973"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">100%</span></span></li><li title="Park or green space: 99%"><span class="edc-lab">Park or green space</span><span class="edc-track"><span class="edc-bar" style="--w:0.9921"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">99%</span></span></li><li title="Food shop: 94%"><span class="edc-lab">Food shop</span><span class="edc-track"><span class="edc-bar" style="--w:0.9447"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">94%</span></span></li><li title="Primary school: 83%"><span class="edc-lab">Primary school</span><span class="edc-track"><span class="edc-bar" style="--w:0.8303"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">83%</span></span></li><li title="Pharmacy: 76%"><span class="edc-lab">Pharmacy</span><span class="edc-track"><span class="edc-bar" style="--w:0.7599"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">76%</span></span></li><li title="GP surgery: 58%"><span class="edc-lab">GP surgery</span><span class="edc-track"><span class="edc-bar" style="--w:0.5756"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">58%</span></span></li></ol><div class="edc-src">Data: OpenStreetMap, Census 2022; graph by @edtiss</div></figure>
 </div>
 </div>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="What is within a 10-minute ride. Park or green space 100%; Food shop 100%; Primary school 100%; Pharmacy 100%; Bus or tram stop 100%; GP surgery 98%"><figcaption><b class="edc-title">What is within a 10-minute ride</b><span class="edc-sub">Share of households with each within 1.85 km in a straight line; bus and tram stops within 600 m</span></figcaption><ol class="edc-bars"><li title="Park or green space: 100%"><span class="edc-lab">Park or green space</span><span class="edc-track"><span class="edc-bar" style="--w:0.9998"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">100%</span></span></li><li title="Food shop: 100%"><span class="edc-lab">Food shop</span><span class="edc-track"><span class="edc-bar" style="--w:0.9995"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">100%</span></span></li><li title="Primary school: 100%"><span class="edc-lab">Primary school</span><span class="edc-track"><span class="edc-bar" style="--w:0.9994"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">100%</span></span></li><li title="Pharmacy: 100%"><span class="edc-lab">Pharmacy</span><span class="edc-track"><span class="edc-bar" style="--w:0.9984"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">100%</span></span></li><li title="Bus or tram stop: 100%"><span class="edc-lab">Bus or tram stop</span><span class="edc-track"><span class="edc-bar" style="--w:0.9973"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">100%</span></span></li><li title="GP surgery: 98%"><span class="edc-lab">GP surgery</span><span class="edc-track"><span class="edc-bar" style="--w:0.9814"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">98%</span></span></li></ol><div class="edc-src">Data: OpenStreetMap, Census 2022; graph by @edtiss</div></figure>
+</div>
+</div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p>The basic needs, plus a post office, library, sports or community centre, nursery and café.</p>
 <div class="findings">
 <div style="border-top-color:#EFC000">
-<b>95%</b><span>of households, walking or cycling</span>
+<b>19%</b><span>of households, walking</span>
 </div>
 <div style="border-top-color:#EFC000">
-<b>19%</b><span>of households, walking</span>
+<b>95%</b><span>of households, cycling</span>
 </div>
 </div>
 <div class="cell">
 <div class="cell-output-display">
 <figure class="edc figure" role="group" aria-label="What is within a 10-minute walk. Bus or tram stop 100%; Park or green space 99%; Food shop 94%; Primary school 83%; Café 83%; Sports or community centre 82%; Pharmacy 76%; Nursery 71%; Post office 61%; GP surgery 58%; Library 43%"><figcaption><b class="edc-title">What is within a 10-minute walk</b><span class="edc-sub">Share of households with each within 600 m in a straight line</span></figcaption><ol class="edc-bars"><li title="Bus or tram stop: 100%"><span class="edc-lab">Bus or tram stop</span><span class="edc-track"><span class="edc-bar" style="--w:0.9973"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">100%</span></span></li><li title="Park or green space: 99%"><span class="edc-lab">Park or green space</span><span class="edc-track"><span class="edc-bar" style="--w:0.9921"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">99%</span></span></li><li title="Food shop: 94%"><span class="edc-lab">Food shop</span><span class="edc-track"><span class="edc-bar" style="--w:0.9447"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">94%</span></span></li><li title="Primary school: 83%"><span class="edc-lab">Primary school</span><span class="edc-track"><span class="edc-bar" style="--w:0.8303"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">83%</span></span></li><li title="Café: 83%"><span class="edc-lab">Café</span><span class="edc-track"><span class="edc-bar" style="--w:0.8262"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">83%</span></span></li><li title="Sports or community centre: 82%"><span class="edc-lab">Sports or community centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.8176"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">82%</span></span></li><li title="Pharmacy: 76%"><span class="edc-lab">Pharmacy</span><span class="edc-track"><span class="edc-bar" style="--w:0.7599"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">76%</span></span></li><li title="Nursery: 71%"><span class="edc-lab">Nursery</span><span class="edc-track"><span class="edc-bar" style="--w:0.7064"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">71%</span></span></li><li title="Post office: 61%"><span class="edc-lab">Post office</span><span class="edc-track"><span class="edc-bar" style="--w:0.6092"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">61%</span></span></li><li title="GP surgery: 58%"><span class="edc-lab">GP surgery</span><span class="edc-track"><span class="edc-bar" style="--w:0.5756"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">58%</span></span></li><li title="Library: 43%"><span class="edc-lab">Library</span><span class="edc-track"><span class="edc-bar" style="--w:0.4322"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">43%</span></span></li></ol><div class="edc-src">Data: OpenStreetMap, Census 2022; graph by @edtiss</div></figure>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="What is within a 10-minute ride. Park or green space 100%; Café 100%; Food shop 100%; Primary school 100%; Sports or community centre 100%; Pharmacy 100%; Bus or tram stop 100%; Nursery 99%; Library 98%; GP surgery 98%; Post office 97%"><figcaption><b class="edc-title">What is within a 10-minute ride</b><span class="edc-sub">Share of households with each within 1.85 km in a straight line; bus and tram stops within 600 m</span></figcaption><ol class="edc-bars"><li title="Park or green space: 100%"><span class="edc-lab">Park or green space</span><span class="edc-track"><span class="edc-bar" style="--w:0.9998"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">100%</span></span></li><li title="Café: 100%"><span class="edc-lab">Café</span><span class="edc-track"><span class="edc-bar" style="--w:0.9996"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">100%</span></span></li><li title="Food shop: 100%"><span class="edc-lab">Food shop</span><span class="edc-track"><span class="edc-bar" style="--w:0.9995"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">100%</span></span></li><li title="Primary school: 100%"><span class="edc-lab">Primary school</span><span class="edc-track"><span class="edc-bar" style="--w:0.9994"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">100%</span></span></li><li title="Sports or community centre: 100%"><span class="edc-lab">Sports or community centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.9992"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">100%</span></span></li><li title="Pharmacy: 100%"><span class="edc-lab">Pharmacy</span><span class="edc-track"><span class="edc-bar" style="--w:0.9984"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">100%</span></span></li><li title="Bus or tram stop: 100%"><span class="edc-lab">Bus or tram stop</span><span class="edc-track"><span class="edc-bar" style="--w:0.9973"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">100%</span></span></li><li title="Nursery: 99%"><span class="edc-lab">Nursery</span><span class="edc-track"><span class="edc-bar" style="--w:0.9916"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">99%</span></span></li><li title="Library: 98%"><span class="edc-lab">Library</span><span class="edc-track"><span class="edc-bar" style="--w:0.9845"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">98%</span></span></li><li title="GP surgery: 98%"><span class="edc-lab">GP surgery</span><span class="edc-track"><span class="edc-bar" style="--w:0.9814"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">98%</span></span></li><li title="Post office: 97%"><span class="edc-lab">Post office</span><span class="edc-track"><span class="edc-bar" style="--w:0.9734"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">97%</span></span></li></ol><div class="edc-src">Data: OpenStreetMap, Census 2022; graph by @edtiss</div></figure>
 </div>
 </div>
 </div>
@@ -594,10 +604,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <p>Households with a pub within reach.</p>
 <div class="findings">
 <div style="border-top-color:#8F7700">
-<b>99%</b><span>of households, walking or cycling</span>
+<b>69%</b><span>of households, walking</span>
 </div>
 <div style="border-top-color:#8F7700">
-<b>69%</b><span>of households, walking</span>
+<b>99%</b><span>of households, cycling</span>
 </div>
 </div>
 </div>
@@ -616,21 +626,38 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
 </div>
 <p>Here a low traffic neighbourhood means streets that drivers have little reason to use as a way through. I estimate that 123,800 households (52%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.</p>
-<p>The boxes set this beside the basic needs test, walking or cycling. Households with both are counted in each of the first two figures.</p>
-<div class="findings">
-<div style="border-top-color:#4A6990">
-<b>52%</b><span>low traffic</span>
-</div>
-<div style="border-top-color:#0073C2">
-<b>98%</b><span>20-minute neighbourhood</span>
-</div>
-<div style="border-top-color:#A73030">
-<b>51%</b><span>both</span>
-</div>
-<div style="border-top-color:#868686">
-<b>1%</b><span>neither</span>
-</div>
-</div>
+<p>The table sets this beside the basic needs test, walking and cycling. Households with both are also counted in the first two rows.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Walking</th>
+<th style="text-align: right;">Cycling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Low traffic</td>
+<td style="text-align: right;">52%</td>
+<td style="text-align: right;">52%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">20-minute neighbourhood</td>
+<td style="text-align: right;">48%</td>
+<td style="text-align: right;">98%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Both</td>
+<td style="text-align: right;">22%</td>
+<td style="text-align: right;">51%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Neither</td>
+<td style="text-align: right;">23%</td>
+<td style="text-align: right;">1%</td>
+</tr>
+</tbody>
+</table>
 </section>
 <section id="how-it-is-worked-out" class="level2">
 <h2 class="anchored" data-anchor-id="how-it-is-worked-out">How it is worked out</h2>
