@@ -1,12 +1,12 @@
 ---
-words-version: 197ca397b9edc640df2ddbc18efc9c12
+words-version: af1dce69e417f9bd301e23bac0911305
 title: "Cost of collisions by ward"
-subtitle: "What police-reported collisions at junctions cost in each Edinburgh council ward, 2021 to 2025."
+subtitle: "What police-reported collisions cost in each Edinburgh council ward, 2021 to 2025."
 date: 2026-12-01
 date-modified: 2026-09-24
 categories: [Road safety, Walking, Cycling]
 image: thumbnail.png
-description: "What road collisions at junctions cost in each Edinburgh ward, 2021 to 2025, by who was injured."
+description: "What road collisions cost in each Edinburgh ward, 2021 to 2025, by who was injured."
 ---
 
 ```{r setup}

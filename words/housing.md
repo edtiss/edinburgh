@@ -32,7 +32,7 @@ Owners
 Owners with a mortgage and owners outright
 
 @@ tenure_owners
-Most of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful.
+Most of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful.
 
 @@ heading_homes
 People and homes

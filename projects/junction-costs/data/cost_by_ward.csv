@@ -1,98 +1,102 @@
-"ward","hurt","cost_gbp"
-"Almond","In a car",2127480
-"Almond","On a bike",1398685
-"Almond","On a bus",773757
-"Almond","On a motorbike",4315099
-"Almond","On foot",2534036
-"Almond","Others",111082
-"City Centre","In a car",3384927
-"City Centre","On a bike",8791538
-"City Centre","On a bus",4648058
-"City Centre","On a motorbike",3454069
-"City Centre","On foot",13923710
-"City Centre","Others",381265
-"Colinton / Fairmilehead","In a car",1603252
-"Colinton / Fairmilehead","On a bike",1436827
-"Colinton / Fairmilehead","On a bus",66570
-"Colinton / Fairmilehead","On a motorbike",409134
-"Colinton / Fairmilehead","On foot",4156481
-"Colinton / Fairmilehead","Others",66570
-"Corstorphine / Murrayfield","In a car",4698758
-"Corstorphine / Murrayfield","On a bike",2112242
-"Corstorphine / Murrayfield","On a bus",133140
-"Corstorphine / Murrayfield","On a motorbike",33285
-"Corstorphine / Murrayfield","On foot",1094262
-"Corstorphine / Murrayfield","Others",33285
-"Craigentinny / Duddingston","In a car",1112287
-"Craigentinny / Duddingston","On a bike",2178812
-"Craigentinny / Duddingston","On a bus",66570
-"Craigentinny / Duddingston","On a motorbike",801626
-"Craigentinny / Duddingston","On foot",3526829
-"Craigentinny / Duddingston","Others",342564
-"Drum Brae / Gyle","In a car",2231208
-"Drum Brae / Gyle","On a bike",1094262
-"Drum Brae / Gyle","On a bus",99855
-"Drum Brae / Gyle","On a motorbike",751698
-"Drum Brae / Gyle","On foot",475706
-"Drum Brae / Gyle","Others",190313
-"Forth","In a car",1017980
-"Forth","On a bike",851553
-"Forth","On a bus",751698
-"Forth","On a motorbike",1370256
-"Forth","On foot",784983
-"Fountainbridge / Craiglockhart","In a car",739038
-"Fountainbridge / Craiglockhart","On a bike",1393830
-"Fountainbridge / Craiglockhart","On a bus",412083
-"Fountainbridge / Craiglockhart","On a motorbike",375849
-"Fountainbridge / Craiglockhart","On foot",4465760
-"Fountainbridge / Craiglockhart","Others",33285
-"Inverleith","In a car",4093896
-"Inverleith","On a bike",2863942
-"Inverleith","On a bus",375849
-"Inverleith","On a motorbike",592203
-"Inverleith","On foot",1882194
-"Inverleith","Others",751698
-"Leith","In a car",1017980
-"Leith","On a bike",851554
-"Leith","On a bus",1094262
-"Leith","On a motorbike",1063925
-"Leith","On foot",1942871
-"Leith","Others",375849
-"Leith Walk","In a car",951410
-"Leith Walk","On a bike",3748783
-"Leith Walk","On a bus",99855
-"Leith Walk","On a motorbike",1030640
-"Leith Walk","On foot",7834311
-"Leith Walk","Others",718413
-"Liberton / Gilmerton","In a car",1250977
-"Liberton / Gilmerton","On a bike",1802964
-"Liberton / Gilmerton","On a bus",342564
-"Liberton / Gilmerton","On a motorbike",685128
-"Liberton / Gilmerton","On foot",2597660
-"Morningside","In a car",1260688
-"Morningside","On a bike",3242738
-"Morningside","On a bus",718413
-"Morningside","On a motorbike",375849
-"Morningside","On foot",4286674
-"Pentland Hills","In a car",1700294
-"Pentland Hills","On a bike",892456
-"Pentland Hills","On a motorbike",1127548
-"Pentland Hills","On foot",818268
-"Pentland Hills","Others",40903
-"Portobello / Craigmillar","In a car",2920800
-"Portobello / Craigmillar","On a bike",2354951
-"Portobello / Craigmillar","On a bus",818268
-"Portobello / Craigmillar","On a motorbike",818268
-"Portobello / Craigmillar","On foot",3691921
-"Sighthill / Gorgie","In a car",1184404
-"Sighthill / Gorgie","On a bike",2012385
-"Sighthill / Gorgie","On a bus",1436826
-"Sighthill / Gorgie","On a motorbike",1845961
-"Sighthill / Gorgie","On foot",1470112
-"Sighthill / Gorgie","Others",66570
-"Southside / Newington","In a car",3837490
-"Southside / Newington","On a bike",6669585
-"Southside / Newington","On a bus",784984
-"Southside / Newington","On a motorbike",784984
-"Southside / Newington","On foot",7163275
-"Southside / Newington","Others",33285
+ward,hurt,cost_gbp,collisions
+Almond,In a car,10448069,132
+Almond,On a bike,5453221,25
+Almond,On a bus,925611,11
+Almond,On a motorbike,4764243,33
+Almond,On foot,5572029,38
+Almond,Others,949300,20
+City Centre,In a car,5028405,50
+City Centre,On a bike,13080700,111
+City Centre,On a bus,7900334,48
+City Centre,On a motorbike,4748050,28
+City Centre,On foot,33378113,142
+City Centre,Others,447836,5
+Colinton / Fairmilehead,In a car,7761380,45
+Colinton / Fairmilehead,On a bike,1912534,11
+Colinton / Fairmilehead,On a bus,99856,3
+Colinton / Fairmilehead,On a motorbike,1330335,9
+Colinton / Fairmilehead,On foot,5022410,15
+Colinton / Fairmilehead,Others,890358,11
+Corstorphine / Murrayfield,In a car,6758211,38
+Corstorphine / Murrayfield,On a bike,2245387,21
+Corstorphine / Murrayfield,On a bus,1237203,13
+Corstorphine / Murrayfield,On a motorbike,33285,1
+Corstorphine / Murrayfield,On foot,6378297,20
+Corstorphine / Murrayfield,Others,33285,1
+Craigentinny / Duddingston,In a car,2954352,34
+Craigentinny / Duddingston,On a bike,5385326,41
+Craigentinny / Duddingston,On a bus,2188528,10
+Craigentinny / Duddingston,On a motorbike,1177477,8
+Craigentinny / Duddingston,On foot,6803811,26
+Craigentinny / Duddingston,Others,818270,6
+Drum Brae / Gyle,In a car,3962378,39
+Drum Brae / Gyle,On a bike,2221813,11
+Drum Brae / Gyle,On a bus,475706,5
+Drum Brae / Gyle,On a motorbike,4915800,13
+Drum Brae / Gyle,On foot,2863945,21
+Drum Brae / Gyle,Others,206956,3
+Forth,In a car,2820948,29
+Forth,On a bike,1836252,18
+Forth,On a bus,1127549,6
+Forth,On a motorbike,2840372,11
+Forth,On foot,7638987,30
+Fountainbridge / Craiglockhart,In a car,1281316,20
+Fountainbridge / Craiglockhart,On a bike,2245387,21
+Fountainbridge / Craiglockhart,On a bus,1130497,7
+Fountainbridge / Craiglockhart,On a motorbike,1436828,6
+Fountainbridge / Craiglockhart,On foot,9164523,25
+Fountainbridge / Craiglockhart,Others,99856,3
+Inverleith,In a car,6538995,44
+Inverleith,On a bike,4058065,29
+Inverleith,On a bus,918126,9
+Inverleith,On a motorbike,1067910,14
+Inverleith,On foot,5298129,30
+Inverleith,Others,751699,4
+Leith,In a car,2536633,30
+Leith,On a bike,2672555,16
+Leith,On a bus,1470114,7
+Leith,On a motorbike,1473061,8
+Leith,On foot,4331111,28
+Leith,Others,409135,3
+Leith Walk,In a car,1117837,15
+Leith Walk,On a bike,4816695,43
+Leith Walk,On a bus,166426,5
+Leith Walk,On a motorbike,1097212,6
+Leith Walk,On foot,9078362,23
+Leith Walk,Others,751699,4
+Liberton / Gilmerton,In a car,7514957,70
+Liberton / Gilmerton,On a bike,3953353,31
+Liberton / Gilmerton,On a bus,1796036,8
+Liberton / Gilmerton,On a motorbike,2332360,11
+Liberton / Gilmerton,On foot,8657880,33
+Liberton / Gilmerton,Others,30277,2
+Morningside,In a car,2388240,16
+Morningside,On a bike,4227439,35
+Morningside,On a bus,1127549,6
+Morningside,On a motorbike,718414,3
+Morningside,On foot,6165926,23
+Morningside,Others,342564,1
+Pentland Hills,In a car,14666019,89
+Pentland Hills,On a bike,2482514,16
+Pentland Hills,On a bus,342564,1
+Pentland Hills,On a motorbike,2376079,13
+Pentland Hills,On foot,2462427,18
+Pentland Hills,Others,4686617,15
+Portobello / Craigmillar,In a car,5036845,56
+Portobello / Craigmillar,On a bike,4334059,28
+Portobello / Craigmillar,On a bus,1703111,14
+Portobello / Craigmillar,On a motorbike,1979104,13
+Portobello / Craigmillar,On foot,6011501,41
+Portobello / Craigmillar,Others,66571,2
+Sighthill / Gorgie,In a car,8546456,66
+Sighthill / Gorgie,On a bike,3958209,26
+Sighthill / Gorgie,On a bus,3040083,17
+Sighthill / Gorgie,On a motorbike,4255327,23
+Sighthill / Gorgie,On foot,11871753,32
+Sighthill / Gorgie,Others,1127549,6
+Southside / Newington,In a car,6240410,35
+Southside / Newington,On a bike,9543246,73
+Southside / Newington,On a bus,2963801,24
+Southside / Newington,On a motorbike,1459366,9
+Southside / Newington,On foot,8784796,36
+Southside / Newington,Others,762795,5

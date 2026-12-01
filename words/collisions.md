@@ -104,19 +104,19 @@ Together these ten junctions account for only {share}% of the cost of all collis
 Cost of collisions by ward
 
 @@ wards_subtitle
-What police-reported collisions at junctions cost in each Edinburgh council ward, 2021 to 2025.
+What police-reported collisions cost in each Edinburgh council ward, 2021 to 2025.
 
 @@ wards_intro
-Collisions at junctions in {top} ward cost {top_cost}, the most of any ward and {top_share}% of the {total} at junctions across the city. {second} is next with {second_cost}. Wards are where the junction is, not where the people injured live.
+Collisions in {top} ward cost {top_cost}, the most of any ward and {top_share}% of the {total} across the city. {second} is next with {second_cost}. Wards are where the collision happened, not where the people injured live.
 
 @@ chart_wards
-Junction collision costs by ward and casualty type
+Collision costs by ward and casualty type
 
 @@ chart_wards_sub
-Police-reported collisions at junctions, 2021 to 2025
+Police-reported collisions, 2021 to 2025
 
 @@ wards_walkcycle
-Walking and cycling make up {share}% of the cost at junctions across Edinburgh.
+Walking and cycling make up {share}% of the cost across Edinburgh.
 
 @@ wards_link
 Costs by council ward are on their own page: [cost of collisions by ward](wards.qmd).

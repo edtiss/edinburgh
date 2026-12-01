@@ -117,6 +117,17 @@ local({
   ll <- st_coordinates(st_transform(st_as_sf(st_drop_geometry(jj), coords = c("X", "Y"), crs = 27700), 4326))
   by_junction %>% mutate(lon = round(ll[, 1], 6), lat = round(ll[, 2], 6)) %>% select(lat, lon, hurt, cost_gbp) %>%
     write_csv(file.path(out, "junction_cost_by_injured.csv"))
+  # every collision's raw cost by council ward and by who was injured (the ward the collision is in, or the nearest)
+  wd <- st_make_valid(st_transform(st_read(file.path(out, "../../hangars/data/wards.geojson"), quiet = TRUE), 27700))
+  at <- coll %>% filter(!is.na(easting), !is.na(northing)) %>% distinct(collision_index, easting, northing)
+  at$ward <- wd$Ward_Name[st_nearest_feature(st_as_sf(at, coords = c("easting", "northing"), crs = 27700), wd)]
+  cas %>% inner_join(at %>% select(collision_index, ward), by = "collision_index") %>%
+    mutate(hurt = case_when(road_user == "Pedestrian" ~ "On foot", road_user == "Cyclist" ~ "On a bike",
+                            road_user == "Car occupant" ~ "In a car", road_user == "Motorcyclist" ~ "On a motorbike",
+                            road_user == "Bus occupant" ~ "On a bus", TRUE ~ "Others")) %>%
+    group_by(ward, hurt) %>% summarise(cost_gbp = round(sum(cost)), collisions = n_distinct(collision_index), .groups = "drop") %>%
+    write_csv(file.path(out, "cost_by_ward.csv"))
+  message(sum(!coll$collision_index %in% at$collision_index), " collisions have no usable location and are left out of the ward table")
   totals <- tibble(from = format(recent_from), to = format(recent_to), collisions = nrow(coll),
                    deadly_or_serious = sum(coll$severity %in% c("Fatal", "Serious")), deaths_collisions = sum(coll$severity == "Fatal"),
                    cost_raw_gbp = round(sum(coll$value_raw)),

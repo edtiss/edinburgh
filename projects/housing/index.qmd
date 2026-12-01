@@ -1,5 +1,5 @@
 ---
-words-version: 9efdc4e785f47d3a00538db42eea9f16
+words-version: a5e3e2e6dfe290141fbab3903a8eb84f
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
@@ -81,27 +81,14 @@ tenure_chart <- function(types, labels, colours, title, sub) {
 
 `r say("tenure")`
 
-::: {.panel-tabset}
-
-## `r say("tab_tenure_main")`
-
-```{r tenure-main}
-tenure_chart(c("Owner occupied", "Private rented", "Social rented"), c("Owned", "Private rented", "Social rented"),
-             c("Owned" = "#0073C2", "Private rented" = "#CD534C", "Social rented" = "#8F7700"),
+```{r tenure-chart}
+tenure_chart(c("Owner occupied - owned outright", "Owner occupied - buying with loan/mortgage", "Private rented", "Social rented"),
+             c("Owned outright", "With a mortgage", "Private rented", "Social rented"),
+             c("Owned outright" = "#7AA6DC", "With a mortgage" = "#0073C2", "Private rented" = "#CD534C", "Social rented" = "#8F7700"),
              say("chart_tenure"), say("chart_tenure_sub"))
 ```
 
-## `r say("tab_tenure_owners")`
-
-```{r tenure-owners}
-tenure_chart(c("Owner occupied - buying with loan/mortgage", "Owner occupied - owned outright"), c("With a mortgage", "Owned outright"),
-             c("With a mortgage" = "#0073C2", "Owned outright" = "#7AA6DC"),
-             say("chart_owners"), say("chart_tenure_sub"))
-```
-
 `r say("tenure_owners")`
-
-:::
 
 ## `r say("heading_homes")`
 
