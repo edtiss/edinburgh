@@ -1,5 +1,5 @@
 ---
-words-version: ea600724e761c4094a7b37ed9c5e674e
+words-version: 3292f90bb4765d16ace62179ff74e1fa
 title: "20-minute neighbourhoods: interactive map"
 description: "Check whether your postcode is in a 20-minute neighbourhood."
 page-layout: full
@@ -13,6 +13,10 @@ source("R/edmap.R")
 source("R/words.R")
 say <- words("neighbourhoods")
 ```
+
+::: {.callout-important appearance="simple"}
+`r say("ltn_warning")`
+:::
 
 `r say("map_intro")`
 

@@ -1,5 +1,5 @@
 ---
-words-version: ea600724e761c4094a7b37ed9c5e674e
+words-version: 3292f90bb4765d16ace62179ff74e1fa
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
@@ -108,6 +108,10 @@ boxes("pubs")
 :::
 
 ## `r say("heading_ltn")`
+
+::: {.callout-important appearance="simple"}
+`r say("ltn_warning")`
+:::
 
 ```{r ltn-text}
 #| output: asis

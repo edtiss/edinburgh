@@ -18,8 +18,11 @@ Check whether your postcode is in a 20-minute neighbourhood, a low traffic neigh
 @@ heading_ltn
 Low traffic neighbourhoods (experimental)
 
+@@ ltn_warning
+The low traffic neighbourhoods are experimental. They are not a list of council schemes, use no traffic counts or speeds, and few have been checked on the ground.
+
 @@ ltn
-This is an experimental way of identifying low traffic neighbourhoods: streets that drivers have little reason to use as a way through. It is not a list of council schemes. I estimate that {ltn} households ({ltn_pct}%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.
+Here a low traffic neighbourhood means streets that drivers have little reason to use as a way through. I estimate that {ltn} households ({ltn_pct}%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.
 
 The boxes set this beside the basic needs test, walking or cycling. Households with both are counted in each of the first two figures.
 

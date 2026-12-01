@@ -59,4 +59,4 @@ National Energy System Operator (Open Data Licence), Elexon BMRS, SP Energy Netw
 Every power station and its share, on a map.
 
 @@ map_intro
-These are estimates from a model that is a work in progress. Each circle is a source of Edinburgh's electricity, sized by its share.
+Each circle is a source of Edinburgh's electricity, sized by its share.
