@@ -103,7 +103,9 @@ format:
     fig-dpi: 233               # 6 in x 233 dpi = 1400 px, same as save_edtiss()
     fig-align: left
     lightbox: true
-    include-in-header: assets/theme-head.html   # light by day, dark by night
+    include-in-header:
+      - assets/theme-head.html   # light by day, dark by night
+      - assets/gate.html         # password screen
     include-after-body:
       - assets/edmap-frames.html
       - assets/edcharts.html

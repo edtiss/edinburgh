@@ -6,3 +6,11 @@ dir.create(file.path(out, "maps"), showWarnings = FALSE, recursive = TRUE)
 f <- list.files("maps", full.names = TRUE)
 f <- f[basename(f) != ".gitkeep"]
 file.copy(f, file.path(out, "maps"), overwrite = TRUE)
+# the map pages can be opened on their own, so they get the same password screen as every page
+gate <- paste(readLines("assets/gate.html", encoding = "UTF-8", warn = FALSE), collapse = "\n")
+for (m in list.files(file.path(out, "maps"), pattern = "[.]html$", full.names = TRUE)) {
+  x <- paste(readLines(m, encoding = "UTF-8", warn = FALSE), collapse = "\n")
+  at <- regexpr("<head>", x, fixed = TRUE)
+  stopifnot(at > 0)
+  con <- file(m, "wb"); writeLines(paste0(substr(x, 1, at + 5), "\n", gate, substr(x, at + 6, nchar(x))), con, useBytes = TRUE); close(con)
+}
