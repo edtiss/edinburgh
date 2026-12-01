@@ -71,7 +71,7 @@ Number of injury collisions at each junction, 2021 to 2025
 Walking and cycling: injury costs and capital investment
 
 @@ spend
-From 2021/22 to 2023/24, injuries to people walking and cycling cost about {injuries} a year: {foot} on foot and {bike} by bike. Over the same years, the council's capital investment in walking and cycling averaged about {programme} a year.
+From 2021/22 to 2023/24, injuries to people walking and cycling cost about {injuries} a year: {foot} to pedestrians and {bike} to cyclists. Over the same years, the council's capital investment in walking and cycling averaged about {programme} a year.
 
 @@ chart_spend
 Edinburgh: walking and cycling injury costs and capital investment

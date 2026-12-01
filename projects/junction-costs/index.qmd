@@ -1,5 +1,5 @@
 ---
-words-version: 4153c10782570547436074f5439a6ca1
+words-version: 2603184be4a66a487384b086a148b06f
 title: "What road collisions cost Edinburgh"
 subtitle: "Police-reported collisions, 2021 to 2025, at 2027 prices."
 date: 2026-11-28
@@ -113,7 +113,7 @@ programme <- mean(spend$programme_total_gbp - spend$low_emission_zone_gbp)
 
 ```{r spend}
 edchart_bars(c("Injury costs", "Capital investment"),
-             cbind("Injuries on foot" = c(foot, 0), "Injuries by bike" = c(bike, 0), "Capital investment" = c(0, programme)),
+             cbind("Pedestrians injured" = c(foot, 0), "Cyclists injured" = c(bike, 0), "Capital investment" = c(0, programme)),
              colours = c(jco_names[["red"]], jco_names[["yellow"]], jco_names[["blue"]]), format = gbpm,
              end = c(gbpm(foot + bike), gbpm(programme)),
              title = say("chart_spend"), subtitle = say("chart_spend_sub"), source = "STATS19, City of Edinburgh Council")
