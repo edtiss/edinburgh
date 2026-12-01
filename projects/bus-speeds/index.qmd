@@ -1,19 +1,7 @@
 ---
-words-version: 7fe6c55c4093bbefb81d38716cbe0318
+words-version: 2697b45ee35c09729bdaf066d03bb7c1
 title: "Bus speeds"
-subtitle: "How quickly buses move around Edinburgh."
+subtitle: "Coming soon."
 categories: [Buses]
 description: "Bus speeds in Edinburgh: coming soon."
 ---
-
-```{r setup}
-#| include: false
-source("R/words.R")
-say <- words("bus-speeds")
-```
-
-::: {.callout-note appearance="simple"}
-`r say("status")`
-:::
-
-`r say("body")`
