@@ -239,12 +239,12 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     it.lines.forEach(function (l) { L.polyline(l, { color: "#CD534C", weight: w, opacity: 1, interactive: false }).addTo(lit); });
     lit.addTo(map);
     L.popup({ closeOnClick: true, autoPan: false }).setLatLng(it.at)
-      .setContent("<b>" + esc(a) + "</b><br>" + num(it.homes) + " households<br>Low traffic (experimental)")
+      .setContent("<b>" + esc(a) + "</b><br>" + (it.homes ? num(it.homes) + " households<br>" : "") + "Low traffic (experimental)")
       .on("remove", function () { if (picked_ === a) clearArea(); }).openOn(map);
   }
   function loadStreets() {
     if (streetsAsked) return; streetsAsked = true;
-    fetch("neighbourhoods-streets.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+    fetch("neighbourhoods-streets.json?v=20261201b").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       d.groups.sort(function (a, b) { return Math.min(a[0], 1) - Math.min(b[0], 1); });   // low traffic on top
       var centre = {};                                                   // each named area: its streets, and where it sits (the middle of them)
       streets = d.groups.map(function (g) {
