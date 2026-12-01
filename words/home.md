@@ -37,3 +37,11 @@ Car commutes into Edinburgh with an alternative.
 @@ card_hangars
 People wanting a cycle hangar spot; about {spaces} spaces provided.
 
+@@ card_near_walk
+Households in a 20-minute neighbourhood, walking.
+
+@@ card_near_cycle
+Households in a 20-minute neighbourhood, cycling.
+
+@@ card_low_traffic
+Households on a low traffic street (experimental).

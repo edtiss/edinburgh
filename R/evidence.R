@@ -24,6 +24,11 @@ evidence_cards <- function() {
   req  <- csv("hangars", "data", "requests.csv")
   want <- sum(hang$total_demand_26_adj, na.rm = TRUE) + sum(req$Requests_26, na.rm = TRUE)
 
+  # 20-minute neighbourhoods (basic needs; walking and cycling given equal weight) and low traffic streets
+  near20 <- csv("neighbourhoods", "data", "summary.csv"); near20 <- near20[near20$level == "basic", ]
+  near_pct <- function(m) paste0(round(100 * near20$counted[near20$mode == m] / near20$households[near20$mode == m]), "%")
+  low <- csv("neighbourhoods", "data", "low_traffic_summary.csv"); low <- low[low$mode == "cycle", ]
+
   # the commuting headline figures are fixed in the analysis repo
   card <- function(topic, figure, claim, note, slug, map = TRUE)
     list(topic = topic, figure = figure, claim = claim, note = note, slug = slug, map = map)
@@ -43,7 +48,11 @@ evidence_cards <- function() {
     card("Cycle parking", n(want, 100), say("card_hangars", want = n(want, 100), spaces = n(csv("hangars", "data", "provided.csv")$spaces_provided, 100)),
          "2026 estimate", "hangars"),
     card("Traffic", "86%", say("card_commute_centre"), "2022 census", "commuting"),
-    card("Traffic", "41,000", say("card_commute_city"), "2022 census", "commuting"))
+    card("Traffic", "41,000", say("card_commute_city"), "2022 census", "commuting"),
+    card("Walking and cycling", near_pct("walk"), say("card_near_walk"), "Basic needs, 2022 census", "neighbourhoods"),
+    card("Walking and cycling", near_pct("cycle"), say("card_near_cycle"), "Basic needs, 2022 census", "neighbourhoods"),
+    card("Traffic", paste0(round(100 * low$low_traffic / low$households), "%"), say("card_low_traffic"),
+         "Experimental estimate, 2022 census", "neighbourhoods"))
 
   one <- function(x) {
     page <- paste0("projects/", x$slug, "/index.html")
