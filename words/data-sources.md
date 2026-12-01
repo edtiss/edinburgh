@@ -108,6 +108,13 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Published regional mix, for comparison | [Carbon Intensity API](https://carbonintensity.org.uk/) | |
 | Station and line positions | Renewables register and [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) | |
 
+## Cycle path comfort
+
+| Data | Source | Dates |
+|---|---|---|
+| Accelerometer and GPS recordings of cycle rides | My own, with Physics Toolbox on a Google Pixel phone | October 2024 |
+| Path names | [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) | |
+
 ## Maps
 
 Background maps are Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors).

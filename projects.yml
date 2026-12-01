@@ -27,3 +27,9 @@
   description: "Car commuting into Edinburgh: who drives, who could switch, and which roads that traffic is on."
   image: thumbnail.png
   date: 2026-11-28
+
+- slug: bounce
+  title: "Cycle path comfort"
+  description: "How comfortable the surface is on Edinburgh's cycle paths, from phone accelerometer rides."
+  image: thumbnail.png
+  date: 2026-12-01

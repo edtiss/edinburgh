@@ -9,7 +9,8 @@ pages <- c(home = "index.qmd", about = "about.qmd", hangars = "projects/hangars/
            energy = "projects/energy/index.qmd", housing = "projects/housing/index.qmd",
            parking = "projects/parking/index.qmd", `data-sources` = "sources.qmd",
            `bus-speeds` = "projects/bus-speeds/index.qmd",
-           neighbourhoods = "projects/neighbourhoods/index.qmd")
+           neighbourhoods = "projects/neighbourhoods/index.qmd",
+           bounce = "projects/bounce/index.qmd")
 for (p in names(pages)) {
   w <- words(p); x <- readLines(pages[[p]], encoding = "UTF-8", warn = FALSE); new <- x
   for (k in c("title", "subtitle")) {

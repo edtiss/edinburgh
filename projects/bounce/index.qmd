@@ -1,0 +1,62 @@
+---
+words-version: b157a4984bedf9ede718657a151e7191
+title: "How comfortable are Edinburgh's cycle paths?"
+subtitle: "The surface of Edinburgh's cycle paths, measured with a phone on the handlebars."
+date: 2026-12-01
+date-modified: 2024-10-31
+categories: [Cycling, Map]
+image: thumbnail.png
+description: "How comfortable the surface is on Edinburgh's cycle paths, from phone accelerometer rides."
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/site.R")
+source("R/words.R")
+say <- words("bounce")
+library(tidyverse)
+dir <- "projects/bounce/data"
+s <- read_csv(file.path(dir, "segments.csv"), show_col_types = FALSE)
+cuts <- read_csv(file.path(dir, "cutoffs.csv"), show_col_types = FALSE)
+levels_c <- c("Not uncomfortable", "A little uncomfortable", "Fairly uncomfortable", "Uncomfortable", "Very uncomfortable", "Extremely uncomfortable")
+band <- function(x) factor(as.character(cut(x, c(0, unlist(cuts[paste0("iso", 1:5)]), Inf), labels = levels_c)), levels = levels_c)
+s$comfort <- factor(s$comfort, levels = levels_c)
+pct <- function(x) round(100 * x)
+```
+
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of path surfaces"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of path surfaces"}](map.html)
+
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
+:::
+
+`r say("intro", km = round(nrow(s) * 0.02), same = pct(mean(s$comfort == "Not uncomfortable")), worse = pct(mean(as.integer(s$comfort) >= 3)))`
+
+## `r say("heading_paths")`
+
+`r say("paths_intro")`
+
+```{r paths}
+tab <- s |> group_by(Path = route) |>
+  summarise(Type = names(sort(table(type), decreasing = TRUE))[1], km = n() * 0.02, typical = median(index), .groups = "drop") |>
+  filter(km >= 0.3) |> arrange(desc(typical))
+tab |> transmute(Rank = row_number(), Path, Type, Comfort = as.character(band(typical))) |> knitr::kable()
+```
+
+## `r say("heading_method")`
+
+`r say("method")`
+
+`r say("comfort")`
+
+`r say("names")`
+
+`r say("caveat")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- `r say("sources")`
+:::

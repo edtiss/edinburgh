@@ -1,0 +1,55 @@
+---
+words-version: b157a4984bedf9ede718657a151e7191
+title: "Cycle path comfort: interactive map"
+description: "Every 20 m of the cycle paths I rode in Edinburgh, coloured by how uncomfortable the surface is."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/words.R")
+say <- words("bounce")
+source("R/site.R")
+library(tidyverse)
+dir <- "projects/bounce/data"
+s <- read_csv(file.path(dir, "segments.csv"), show_col_types = FALSE)
+levels_c <- c("Not uncomfortable", "A little uncomfortable", "Fairly uncomfortable", "Uncomfortable", "Very uncomfortable", "Extremely uncomfortable")
+s$comfort <- factor(s$comfort, levels = levels_c)
+```
+
+`r say("map_intro")`
+
+```{r map}
+#| output: false
+# JCO colours, light to dark as the surface gets rougher. Dark mode lifts the darkest ones so they show on the dark map.
+cols <- c("#0073C2", "#7AA6DC", "#EFC000", "#CD534C", "#A73030", "#3B3B3B")
+cols_dk <- c("#0073C2", "#7AA6DC", "#EFC000", "#CD534C", "#E0605A", "#B0B0B0")
+s <- s |> mutate(i = as.integer(comfort))
+layers <- lapply(seq_along(levels_c), function(k) {
+  d <- s[s$i == k, ]
+  edmap_layer(d$lat, d$lon, rep(9, nrow(d)), cols[k], 0.9, fill_dark = cols_dk[k],
+              html = paste0("<strong>", d$route, "</strong><br/>", levels_c[k]), tip = paste0(d$route, ": ", levels_c[k]))
+})
+leg <- lapply(seq_along(levels_c), function(k) list(colour = cols[k], colourDark = cols_dk[k], label = levels_c[k]))
+r <- s |> group_by(route) |> summarise(n = n(), typical = median(index), lat = median(lat), lon = median(lon), .groups = "drop") |> filter(n >= 15) |>
+  arrange(desc(typical)) |> slice_head(n = 12)
+rank <- lapply(seq_len(nrow(r)), function(k) list(label = r$route[k], sub = "", tag = "", lat = r$lat[k], lon = r$lon[k]))
+edmap_bubbles_write(
+  "bounce",
+  sets = list(list(name = "Surface", layers = layers, legend = leg, rankTitle = "Roughest paths", rank = rank)),
+  legend = list(), title = "Cycle path comfort", lede = NULL,
+  facts = c(sprintf("<b>%s</b> km of path rated", round(nrow(s) * 0.02)),
+            sprintf("<b>%s%%</b> as comfortable as McKelvie Parade", round(100 * mean(s$i == 1)))),
+  views = list(list(label = "Inner city", bbox = c(-3.26, 55.925, -3.12, 55.98)), list(label = "Whole city", bbox = "all")),
+  landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
+  rank = list(title = "Roughest paths"), note = say("map_note"), source = say("sources"))
+```
+
+```{r map-embed}
+#| echo: false
+edmap_embed("bounce", fill = TRUE)
+```

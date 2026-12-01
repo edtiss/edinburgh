@@ -73,6 +73,12 @@ website:
             href: projects/justeat/index.qmd
           - text: "Interactive map"
             href: projects/justeat/map.qmd
+      - text: "Path comfort"
+        menu:
+          - text: "Analysis"
+            href: projects/bounce/index.qmd
+          - text: "Interactive map"
+            href: projects/bounce/map.qmd
       - text: "About"
         menu:
           - text: "About this site"
