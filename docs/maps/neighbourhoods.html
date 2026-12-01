@@ -64,6 +64,10 @@
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="../assets/edmap/edmap.css">
 <style>
+.ltn-tag{background:none;border:0}
+.ltn-tag span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;font:500 11px/1.3 var(--font,Inter,sans-serif);padding:2px 6px;border-radius:3px;background:rgba(255,255,255,.93);color:#1b2127;border:1px solid #9aa4ad;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+body.ui-dark .ltn-tag span{background:rgba(20,23,28,.92);color:#e8ecef;border-color:#5d6a75;box-shadow:none}
+.ltn-tag span:hover{border-color:#CD534C}
 body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#101316}body.embed{padding:0;background:transparent}
 .edmap{--level:#0073C2;--on-level:#fff}
 .edmap .search{display:flex;gap:6px}
@@ -209,22 +213,47 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   var streetTone = function (n) { return n === 0 ? (dark ? "#666c73" : "#b4b4b4") : SHOWS[n === 2 ? "both" : "ltn"][dark ? "dark" : "light"]; };
   function paintStreets() {
     var z = map.getZoom(), w = Math.max(0.8, Math.min(5, 1.1 * Math.pow(1.45, z - 11.5)));
-    if (z >= 13 && !map.hasLayer(nameLayer)) nameLayer.addTo(map); else if (z < 13 && map.hasLayer(nameLayer)) nameLayer.remove();   // names once zoomed in enough to read
+    placeNames();
     streets.forEach(function (g) {
       var n = standing(g.code);
       g.layer.setStyle({ color: streetTone(n), weight: n ? w : w * 0.6, opacity: n ? 0.95 : 0.8 });
       if (n === 2) g.layer.bringToFront();
     });
   }
+  var nameItems = [], picked_ = null, lit = L.layerGroup();
+  function placeNames() {
+    if (map.getZoom() < 13) { nameLayer.remove(); return; }              // names only once zoomed in far enough to read
+    if (!map.hasLayer(nameLayer)) nameLayer.addTo(map);
+    var taken = [];
+    nameItems.forEach(function (it) {
+      var p = map.latLngToContainerPoint(it.at), w = it.name.length * 6.4 + 18, r = [p.x - w / 2, p.y - 11, p.x + w / 2, p.y + 11];
+      var clash = it.name !== picked_ && taken.some(function (t) { return r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1]; });
+      if (clash) nameLayer.removeLayer(it.marker); else { taken.push(r); if (!nameLayer.hasLayer(it.marker)) nameLayer.addLayer(it.marker); }
+    });
+  }
+  function clearArea() { picked_ = null; lit.clearLayers(); lit.remove(); }
+  function pickArea(a) {                                                  // highlight the area's streets and say how many households are in it
+    var it = nameItems.filter(function (x) { return x.name === a; })[0]; if (!it) return;
+    lit.clearLayers(); picked_ = a;
+    var w = Math.max(3, Math.min(7, 1.1 * Math.pow(1.45, map.getZoom() - 11.5) + 2));
+    it.lines.forEach(function (l) { L.polyline(l, { color: "#CD534C", weight: w, opacity: 1, interactive: false }).addTo(lit); });
+    lit.addTo(map);
+    L.popup({ closeOnClick: true, autoPan: false }).setLatLng(it.at)
+      .setContent("<b>" + esc(a) + "</b><br>" + num(it.homes) + " households<br>Low traffic (experimental)")
+      .on("remove", function () { if (picked_ === a) clearArea(); }).openOn(map);
+  }
   function loadStreets() {
     if (streetsAsked) return; streetsAsked = true;
     fetch("neighbourhoods-streets.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       d.groups.sort(function (a, b) { return Math.min(a[0], 1) - Math.min(b[0], 1); });   // low traffic on top
-      var centre = {};                                                   // where each named area sits: the middle of its streets
+      var centre = {};                                                   // each named area: its streets, and where it sits (the middle of them)
       streets = d.groups.map(function (g) {
         var code = g[0], area = g[1] < 0 ? "" : d.areas[g[1]], name = g[2];
         var lines = g[3].map(unpack);
-        if (code && area) lines.forEach(function (l) { var c = centre[area] || (centre[area] = [0, 0, 0]); l.forEach(function (p) { c[0] += p[0]; c[1] += p[1]; c[2]++; }); });
+        if (code && area) {
+          var c = centre[area] || (centre[area] = { sum: [0, 0, 0], lines: [], homes: (d.households || [])[g[1]] || 0 });
+          lines.forEach(function (l) { c.lines.push(l); l.forEach(function (p) { c.sum[0] += p[0]; c.sum[1] += p[1]; c.sum[2]++; }); });
+        }
         var layer = L.polyline(lines, { interactive: code > 0, smoothFactor: 1.2 }).addTo(streetLayer);
         if (code && area) layer.bindTooltip(esc(area), { sticky: true, direction: "top", className: "edmap-tip" });   // the name shows as the pointer passes over
         if (code) layer.bindPopup(function () {
@@ -233,11 +262,13 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
         });
         return { code: code, layer: layer };
       });
-      Object.keys(centre).forEach(function (a) {                          // each name is written on the map, with no need to click
-        var c = centre[a];
-        L.circleMarker([c[0] / c[2], c[1] / c[2]], { radius: 0, opacity: 0, fillOpacity: 0, interactive: false })
-          .bindTooltip(esc(a), { permanent: true, direction: "center", className: "edmap-label" }).addTo(nameLayer);
+      Object.keys(centre).forEach(function (a) {                          // each name is written on the map in a box; click it for the households and the streets
+        var c = centre[a], at = [c.sum[0] / c.sum[2], c.sum[1] / c.sum[2]];
+        var marker = L.marker(at, { icon: L.divIcon({ className: "ltn-tag", html: "<span>" + esc(a) + "</span>", iconSize: [0, 0] }), keyboard: false })
+          .on("click", function () { pickArea(a); });
+        nameItems.push({ name: a, at: at, lines: c.lines, homes: c.homes, marker: marker });
       });
+      nameItems.sort(function (x, y) { return y.homes - x.homes; });      // the biggest areas keep their name when labels would overlap
       refresh();
     }).catch(function () { streetsAsked = false; $(".detail").textContent = "The street data could not be loaded. Choose the view again to retry."; });
   }
@@ -271,7 +302,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     extra.clearLayers(); spot.clearLayers(); found = {}; turn = {};
     var picked = sel && sel.pc, lines_ = show_ !== "near";
     if (lines_) { loadStreets(); if (!map.hasLayer(streetLayer)) streetLayer.addTo(map); }
-    else if (map.hasLayer(streetLayer)) { streetLayer.remove(); nameLayer.remove(); }
+    else if (map.hasLayer(streetLayer)) { streetLayer.remove(); nameLayer.remove(); clearArea(); }
     dots.forEach(function (d, i) {           // with a postcode chosen, only its own output area stays; none in the street views
       var keep = lines_ ? false : picked ? i === data.postcodes[sel.pc][2] : (!hangarMap() || mostly_flats(data.areas[i]));
       if (keep && !areas.hasLayer(d)) areas.addLayer(d); else if (!keep) areas.removeLayer(d);
