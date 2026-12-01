@@ -67,6 +67,21 @@ Edinburgh's most dangerous junctions
 @@ chart_dangerous_sub
 Number of injury collisions at each junction, 2021 to 2025
 
+@@ heading_spend
+Walking and cycling: injury costs and investment
+
+@@ spend
+Injuries to people walking and cycling cost about {injuries} a year: {foot} on foot and {bike} by bike. The council's walking and cycling programme invested about {programme} a year.
+
+@@ chart_spend
+Edinburgh: walking and cycling injury costs and investment
+
+@@ chart_spend_sub
+Average a year: injuries 2021 to 2025, spending 2020/21 to 2023/24
+
+@@ spend_method
+Investment is the council's spending on its Active Travel Investment Programme and its temporary Spaces for People programme, not including the low emission zone. It leaves out walking and cycling work paid for through other council budgets. The years don't quite match, and spending is shown as paid while injury costs are at 2027 prices, so it is only a rough comparison.
+
 @@ heading_method
 Method
 

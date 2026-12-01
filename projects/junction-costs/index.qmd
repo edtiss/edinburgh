@@ -1,5 +1,5 @@
 ---
-words-version: cfd60278c35976f3cef98316d1602709
+words-version: dec3559de96ce7f0d78633510ea0c792
 title: "What road collisions cost Edinburgh"
 subtitle: "Police-reported collisions, 2021 to 2025, at 2027 prices."
 date: 2026-11-28
@@ -95,12 +95,35 @@ edchart_bars(d10$short, cbind("Deadly or serious" = d10$serious, Minor = d10$col
 
 `r say("dangerous_share", share = round(100 * sum(d10$cost_raw) / tot$cost_raw_gbp))`
 
+## `r say("heading_spend")`
+
+```{r spend-data}
+#| include: false
+spend <- read_csv(file.path(dir, "council_spend.csv"), show_col_types = FALSE)
+hurt_year <- function(who) sum(cost_party$cost_gbp[cost_party$hurt == who]) / 5   # 2021 to 2025
+foot <- hurt_year("On foot"); bike <- hurt_year("On a bike")
+programme <- mean(spend$programme_total_gbp - spend$low_emission_zone_gbp)
+```
+
+`r say("spend", injuries = gbpm(foot + bike), foot = gbpm(foot), bike = gbpm(bike), programme = gbpm(programme))`
+
+```{r spend}
+edchart_bars(c("Injury costs", "Investment"),
+             cbind("Injuries on foot" = c(foot, 0), "Injuries by bike" = c(bike, 0), "Investment" = c(0, programme)),
+             colours = c(jco_names[["red"]], jco_names[["yellow"]], jco_names[["blue"]]), format = gbpm,
+             end = c(gbpm(foot + bike), gbpm(programme)),
+             title = say("chart_spend"), subtitle = say("chart_spend_sub"), source = "STATS19, City of Edinburgh Council")
+```
+
 ## `r say("heading_method")`
 
 `r say("method")`
 
+`r say("spend_method")`
+
 ::: {.callout-note .sources appearance="simple"}
 ## Data
+- Council spending: City of Edinburgh Council, [Freedom of Information response 47224](https://edinburgh.axlr8.uk/documents/47224/47224.pdf), Active Travel and Spaces for People spending, 2020/21 to 2023/24
 - Road casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025
 - Collision values: Department for Transport, RAS4001 average value of prevention, 2025 prices (September 2026); inflation to 2027: HM Treasury GDP deflators, October 2026
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
