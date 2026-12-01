@@ -127,63 +127,121 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <script>
+
 // A password screen over every page. This only keeps casual visitors out: the site's files are
+
 // public, so it is not security. Only a fingerprint of the password is stored here. To change it,
+
 // replace KEY with the SHA-256 of "edarsenal:" followed by the new password in lower case. @edtiss
+
 (function () {
+
   var KEY = "0c0e7c60caad3b22bfa1c7005c39d92bb3c5d5071c2fbd62850753df44624c2c", STORE = "ed-access";
+
   var open = false;
+
   try { open = localStorage.getItem(STORE) === KEY; } catch (e) {}
+
   if (open) return;
+
   var root = document.documentElement;
+
   root.classList.add("ed-locked");
+
   var style = document.createElement("style");
+
   style.textContent =
+
     "html.ed-locked{overflow:hidden}html.ed-locked body>*:not(.ed-gate){display:none!important}" +
+
     ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#fff;color:#1b2127;font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}" +
+
     ".ed-gate.dark{background:#101316;color:#e8ecef}" +
+
     ".ed-gate form{width:100%;max-width:340px}.ed-gate h1{font-size:22px;margin:0 0 8px}.ed-gate p{margin:0 0 14px}" +
+
     ".ed-gate a{color:#0073C2}.ed-gate.dark a{color:#7AA6DC}" +
+
     ".ed-gate input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;margin:0 0 10px;border:1px solid #868686;border-radius:8px;background:transparent;color:inherit}" +
+
     ".ed-gate button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:8px;background:#0073C2;color:#fff;cursor:pointer}" +
+
     ".ed-gate .wrong{color:#CD534C;min-height:1.5em;margin:10px 0 0}";
+
   document.head.appendChild(style);
+
   function unlock() {
+
     root.classList.remove("ed-locked");
+
     var g = document.querySelector(".ed-gate"); if (g) g.remove();
+
     window.dispatchEvent(new Event("resize"));          // maps and charts measure themselves again
+
   }
+
   function check(word) {
+
     var bytes = new TextEncoder().encode("edarsenal:" + word.trim().toLowerCase());
+
     return crypto.subtle.digest("SHA-256", bytes).then(function (b) {
+
       return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("") === KEY;
+
     });
+
   }
+
   function build() {
+
     var dark = false;
+
     try { dark = localStorage.getItem("quarto-color-scheme") === "alternate" || /[?&]theme=dark/.test(location.search); } catch (e) {}
+
     var g = document.createElement("div");
+
     g.className = "ed-gate" + (dark ? " dark" : "");
+
     g.innerHTML = '<form><h1>Edinburgh Data Arsenal</h1>' +
+
       '<p>This site needs a password. Ask <a href="https://bsky.app/profile/edtiss.bsky.social" target="_top">@edtiss</a> for it.</p>' +
+
       '<input type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autocapitalize="none" required>' +
+
       '<button type="submit">Enter</button><p class="wrong" role="alert"></p></form>';
+
     document.body.appendChild(g);
+
     g.querySelector("form").addEventListener("submit", function (e) {
+
       e.preventDefault();
+
       var input = g.querySelector("input"), wrong = g.querySelector(".wrong");
+
       check(input.value).then(function (ok) {
+
         if (!ok) { wrong.textContent = "That password isn't right."; input.select(); return; }
+
         try { localStorage.setItem(STORE, KEY); } catch (x) {}
+
         unlock();
+
       }, function () { wrong.textContent = "This browser can't check the password."; });
+
     });
+
   }
+
   // unlocked in another tab or in the page around an embedded map
+
   window.addEventListener("storage", function (e) { if (e.key === STORE && e.newValue === KEY) unlock(); });
+
   if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
+
 })();
+
 </script>
+
 
 
 <meta property="og:title" content="What road collisions cost Edinburgh – Edinburgh Data Arsenal">
@@ -426,6 +484,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="dropdown-item" href="../../projects/junction-costs/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/junction-costs/wards.html">
+ <span class="dropdown-text">By ward</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -471,6 +533,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="dropdown-item" href="../../projects/neighbourhoods/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/neighbourhoods/wards.html">
+ <span class="dropdown-text">By ward</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -496,6 +562,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
         <li>
     <a class="dropdown-item" href="../../projects/justeat/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-path-comfort" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Path comfort</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-path-comfort">    
+        <li>
+    <a class="dropdown-item" href="../../projects/bounce/index.html">
+ <span class="dropdown-text">Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/bounce/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
     </ul>
@@ -543,6 +624,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   <li><a href="#pedestrian-casualties-drivers-v-cyclists" id="toc-pedestrian-casualties-drivers-v-cyclists" class="nav-link" data-scroll-target="#pedestrian-casualties-drivers-v-cyclists">Pedestrian casualties: drivers v cyclists</a></li>
   <li><a href="#costliest-junctions" id="toc-costliest-junctions" class="nav-link" data-scroll-target="#costliest-junctions">Costliest junctions</a></li>
   <li><a href="#most-dangerous-junctions" id="toc-most-dangerous-junctions" class="nav-link" data-scroll-target="#most-dangerous-junctions">Most dangerous junctions</a></li>
+  <li><a href="#walking-and-cycling-injury-costs-and-capital-investment" id="toc-walking-and-cycling-injury-costs-and-capital-investment" class="nav-link" data-scroll-target="#walking-and-cycling-injury-costs-and-capital-investment">Walking and cycling: injury costs and capital investment</a></li>
   <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">Method</a></li>
   </ul>
 </nav>
@@ -598,6 +680,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <p><a href="map.html"><img src="thumbnail.png" class="thumb-light img-fluid" alt="Map of Edinburgh road collisions"><img src="thumbnail-dark.png" class="thumb-dark img-fluid" alt="Map of Edinburgh road collisions"></a></p>
 <p>Every junction with a collision: the costliest and the most dangerous.<br> <a href="map.html" class="btn">Open the map →</a></p>
 </div>
+<p>Costs by council ward are on their own page: <a href="../../projects/junction-costs/wards.html">cost of collisions by ward</a>.</p>
 <div class="findings">
 <div class="red">
 <b>£389m</b><span>the cost of every police-reported collision, 2021 to 2025</span>
@@ -646,12 +729,22 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
 <p>Together these ten junctions account for only 4% of the cost of all collisions. Most of the harm is spread across the city, which suggests that citywide measures are likely to achieve more than treating junctions one at a time.</p>
 </section>
+<section id="walking-and-cycling-injury-costs-and-capital-investment" class="level2">
+<h2 class="anchored" data-anchor-id="walking-and-cycling-injury-costs-and-capital-investment">Walking and cycling: injury costs and capital investment</h2>
+<p>From 2021/22 to 2023/24, injuries to people walking and cycling cost about £45.3m a year: £29.3m to pedestrians and £16.0m to cyclists. Over the same years, the council’s capital investment in walking and cycling averaged about £16.7m a year.</p>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="Edinburgh: walking and cycling injury costs and capital investment. Injury costs £45.3m; Capital investment £16.7m"><figcaption><b class="edc-title">Edinburgh: walking and cycling injury costs and capital investment</b><span class="edc-sub">Average a year, April 2021 to March 2024</span></figcaption><ul class="edc-key"><li><i style="background:#CD534C"></i>Pedestrians injured</li><li><i style="background:#EFC000"></i>Cyclists injured</li><li><i style="background:#0073C2"></i>Capital investment</li></ul><ol class="edc-bars"><li title="Injury costs: Pedestrians injured £29.3m, Cyclists injured £16.0m, Capital investment £0.0m"><span class="edc-lab">Injury costs</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.64618 0 0;background:#CD534C"></i><i style="flex:0.35382 0 0;background:#EFC000"></i></span><span class="edc-val">£45.3m</span></span></li><li title="Capital investment: Pedestrians injured £0.0m, Cyclists injured £0.0m, Capital investment £16.7m"><span class="edc-lab">Capital investment</span><span class="edc-track"><span class="edc-bar" style="--w:0.3690"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">£16.7m</span></span></li></ol><div class="edc-src">Data: STATS19, City of Edinburgh Council; graph by @edtiss</div></figure>
+</div>
+</div>
+</section>
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">Method</h2>
 <p>The cost of each collision is the Department for Transport’s value of preventing it, which covers medical care, lost output and the human cost of a death or life-changing injury. I use the 2025 values for the severity recorded by police, uprated to 2027 prices using the Treasury’s inflation forecast (about 5.2%).</p>
 <p>The cost of each collision is divided between the people injured, according to how badly each was hurt. In the chart by other party, where no one else was involved, the cost is assigned to the vehicle the injured person was in or on. “Drivers” covers cars, vans, lorries, buses and motorbikes.</p>
 <p>Junction rankings count collisions within 20 metres of a junction, while the headline totals count all collisions. The “most dangerous” ranking treats deadly and serious collisions equally, because whether a serious crash proves fatal is largely down to chance.</p>
 <p>The figures show who was involved, not who was at fault. They include only collisions reported to the police, and many walking and cycling injuries are never reported.</p>
+<p>Capital investment is the council’s spending through its active travel capital budgets and the temporary Spaces for People programme, not including the low emission zone. It leaves out walking and cycling work paid for through other council programmes. <a href="https://www.transport.gov.scot/media/2mehxcw5/active-travel-infrastructure-report-23-24.pdf">Transport Scotland</a> reports a higher figure for Scottish Government active travel investment in Edinburgh in 2023/24, £31.5m, on a different basis. Injury costs are at 2027 prices and investment is shown as paid, so the comparison is approximate.</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -663,6 +756,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </div>
 <div class="callout-body-container callout-body">
 <ul>
+<li>Capital investment: City of Edinburgh Council, <a href="https://edinburgh.axlr8.uk/documents/47224/47224.pdf">Freedom of Information response 47224</a>, Active Travel capital and Spaces for People spending, 2021/22 to 2023/24</li>
 <li>Road casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025</li>
 <li>Collision values: Department for Transport, RAS4001 average value of prevention, 2025 prices (September 2026); inflation to 2027: HM Treasury GDP deflators, October 2026</li>
 <li>Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)</li>

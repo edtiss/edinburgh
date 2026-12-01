@@ -5,10 +5,34 @@ Save, then double-click "Publish my words".
 Housing
 
 @@ subtitle
-Dwellings, wages, rents, house prices and bedrooms in Edinburgh.
+Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh.
 
 @@ summary
-Since 2001 the number of homes in Edinburgh's commuter area has grown faster than the population. Rents have kept pace with the minimum wage but risen much faster than median pay. There are around 175,000 spare bedrooms in Edinburgh, an average of 0.7 per household, but their distribution is uneven.
+The biggest change in Edinburgh's housing is tenure. Since 1999 home ownership has fallen from about two thirds of households to about three in five, and private renting has doubled to around a quarter. By comparison, the number of homes has grown faster than the population, and rents have kept pace with the minimum wage but risen much faster than median pay. There are around 175,000 spare bedrooms in Edinburgh, an average of 0.7 per household, but their distribution is uneven.
+
+@@ heading_tenure
+Tenure
+
+@@ tenure
+In 1999, 68% of Edinburgh households owned their home and 12% rented privately. By 2024 ownership was 59% and private renting 25%, having reached 29% in 2014. Social renting fell from 19% to 16%.
+
+@@ tab_tenure_main
+Owning and renting
+
+@@ chart_tenure
+Households by tenure
+
+@@ chart_tenure_sub
+Share of Edinburgh households; Scottish Household Survey, no data for 2020 and 2021
+
+@@ tab_tenure_owners
+Owners
+
+@@ chart_owners
+Owners with a mortgage and owners outright
+
+@@ tenure_owners
+Most of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful.
 
 @@ heading_homes
 People and homes
@@ -128,4 +152,4 @@ Edinburgh and six neighbouring councils, weighted by where Edinburgh's workers l
 Neighbouring councils' pay; rents for West Lothian, Fife, Forth Valley and the Borders (Midlothian and East Lothian are only published with Edinburgh)
 
 @@ sources
-Data from the Scottish Government, the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need and the homes lived in are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules' exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.
+Data from the Scottish Government, the Scottish Household Survey (tenure), the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need and the homes lived in are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules' exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.

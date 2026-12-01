@@ -1,0 +1,54 @@
+---
+words-version: a69d1921a6a41648a4aed653706cccc0
+title: "20-minute neighbourhoods by ward"
+subtitle: "How the walking, cycling and low traffic results differ across Edinburgh's 17 council wards."
+date: 2026-12-01
+date-modified: 2026-11-12
+categories: [Neighbourhoods]
+description: "Share of households in each Edinburgh ward with everyday services within a 10-minute walk or ride, and on low traffic streets."
+image: thumbnail.png
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+source("R/edtiss_style.R")
+source("R/edchart.R")
+say <- words("neighbourhoods")
+w <- read.csv("projects/neighbourhoods/data/wards.csv")
+colours <- c(basic = "#0073C2", cycle = "#0073C2", low = "#4A6990")
+bars <- function(v, colour, title) {
+  o <- order(-v)
+  edchart_bars(w$ward[o], v[o], colours = colour, end = paste0(round(v[o]), "%"), top = 100,
+               title = say(title), subtitle = say("chart_wards_sub"), source = "OpenStreetMap, Census 2022")
+}
+```
+
+::: {.callout-important appearance="simple"}
+`r say("ltn_warning")`
+:::
+
+`r say("wards_intro", top = w$ward[1], top_pct = round(w$walking[1]), bottom = w$ward[nrow(w)], bottom_pct = round(w$walking[nrow(w)]))`
+
+```{r walk}
+bars(w$walking, colours[["basic"]], "chart_wards_walk")
+```
+
+```{r cycle}
+bars(w$cycling, colours[["cycle"]], "chart_wards_cycle")
+```
+
+```{r low}
+bars(w$low_traffic, colours[["low"]], "chart_wards_low")
+```
+
+```{r table}
+#| output: asis
+t <- w[order(w$ward), ]
+cat("| Ward | Households | Walking | Cycling | Low traffic | Both, walking |\n|:--|--:|--:|--:|--:|--:|\n",
+    paste0("| ", t$ward, " | ", format(t$households, big.mark = ","), " | ", round(t$walking), "% | ", round(t$cycling), "% | ",
+           round(t$low_traffic), "% | ", round(t$both_walking), "% |", collapse = "\n"), "\n\n", sep = "")
+cat(say("wards_table_note"), "\n", sep = "")
+```
+
+[Back to 20-minute neighbourhoods](index.qmd)

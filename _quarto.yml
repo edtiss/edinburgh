@@ -43,6 +43,8 @@ website:
             href: projects/junction-costs/index.qmd
           - text: "Interactive map"
             href: projects/junction-costs/map.qmd
+          - text: "By ward"
+            href: projects/junction-costs/wards.qmd
       - text: "Commuting"
         menu:
           - text: "Analysis"
@@ -61,6 +63,8 @@ website:
             href: projects/neighbourhoods/index.qmd
           - text: "Interactive map"
             href: projects/neighbourhoods/map.qmd
+          - text: "By ward"
+            href: projects/neighbourhoods/wards.qmd
       - text: "Housing"
         href: projects/housing/index.qmd
       - text: "Parking"

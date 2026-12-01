@@ -1,0 +1,15 @@
+{
+  "hash": "ddad1750aee60f4532af316a67217775",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nwords-version: b157a4984bedf9ede718657a151e7191\ntitle: \"Cycle path comfort: interactive map\"\ndescription: \"Every 20 m of the cycle paths I rode in Edinburgh, coloured by how uncomfortable the surface is.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEvery 20 m of the paths I rode, coloured by how uncomfortable the surface is compared with McKelvie Parade. Click a stretch to see its path.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/bounce.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"bounce\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

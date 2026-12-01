@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Edinburgh Data Arsenal
 
 @@ disclaimer
-This is my analysis using open data. It is indicative only and subject to error. Professional analysts with more experience will have better methods, quality assurance and access to more detailed data, and that's what decision making should be based on.
+This is my analysis of open data, done in my spare time. It is indicative only and subject to error. Analysts who are paid to work on a topic will have more experience in it, better data and more checking, and decisions should be based on their work.
 
 @@ outro
 Please reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. [About](about.qmd).

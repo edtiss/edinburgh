@@ -125,63 +125,121 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <script>
+
 // A password screen over every page. This only keeps casual visitors out: the site's files are
+
 // public, so it is not security. Only a fingerprint of the password is stored here. To change it,
+
 // replace KEY with the SHA-256 of "edarsenal:" followed by the new password in lower case. @edtiss
+
 (function () {
+
   var KEY = "0c0e7c60caad3b22bfa1c7005c39d92bb3c5d5071c2fbd62850753df44624c2c", STORE = "ed-access";
+
   var open = false;
+
   try { open = localStorage.getItem(STORE) === KEY; } catch (e) {}
+
   if (open) return;
+
   var root = document.documentElement;
+
   root.classList.add("ed-locked");
+
   var style = document.createElement("style");
+
   style.textContent =
+
     "html.ed-locked{overflow:hidden}html.ed-locked body>*:not(.ed-gate){display:none!important}" +
+
     ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#fff;color:#1b2127;font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}" +
+
     ".ed-gate.dark{background:#101316;color:#e8ecef}" +
+
     ".ed-gate form{width:100%;max-width:340px}.ed-gate h1{font-size:22px;margin:0 0 8px}.ed-gate p{margin:0 0 14px}" +
+
     ".ed-gate a{color:#0073C2}.ed-gate.dark a{color:#7AA6DC}" +
+
     ".ed-gate input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;margin:0 0 10px;border:1px solid #868686;border-radius:8px;background:transparent;color:inherit}" +
+
     ".ed-gate button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:8px;background:#0073C2;color:#fff;cursor:pointer}" +
+
     ".ed-gate .wrong{color:#CD534C;min-height:1.5em;margin:10px 0 0}";
+
   document.head.appendChild(style);
+
   function unlock() {
+
     root.classList.remove("ed-locked");
+
     var g = document.querySelector(".ed-gate"); if (g) g.remove();
+
     window.dispatchEvent(new Event("resize"));          // maps and charts measure themselves again
+
   }
+
   function check(word) {
+
     var bytes = new TextEncoder().encode("edarsenal:" + word.trim().toLowerCase());
+
     return crypto.subtle.digest("SHA-256", bytes).then(function (b) {
+
       return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("") === KEY;
+
     });
+
   }
+
   function build() {
+
     var dark = false;
+
     try { dark = localStorage.getItem("quarto-color-scheme") === "alternate" || /[?&]theme=dark/.test(location.search); } catch (e) {}
+
     var g = document.createElement("div");
+
     g.className = "ed-gate" + (dark ? " dark" : "");
+
     g.innerHTML = '<form><h1>Edinburgh Data Arsenal</h1>' +
+
       '<p>This site needs a password. Ask <a href="https://bsky.app/profile/edtiss.bsky.social" target="_top">@edtiss</a> for it.</p>' +
+
       '<input type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autocapitalize="none" required>' +
+
       '<button type="submit">Enter</button><p class="wrong" role="alert"></p></form>';
+
     document.body.appendChild(g);
+
     g.querySelector("form").addEventListener("submit", function (e) {
+
       e.preventDefault();
+
       var input = g.querySelector("input"), wrong = g.querySelector(".wrong");
+
       check(input.value).then(function (ok) {
+
         if (!ok) { wrong.textContent = "That password isn't right."; input.select(); return; }
+
         try { localStorage.setItem(STORE, KEY); } catch (x) {}
+
         unlock();
+
       }, function () { wrong.textContent = "This browser can't check the password."; });
+
     });
+
   }
+
   // unlocked in another tab or in the page around an embedded map
+
   window.addEventListener("storage", function (e) { if (e.key === STORE && e.newValue === KEY) unlock(); });
+
   if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
+
 })();
+
 </script>
+
 
 
 <meta property="og:title" content="Data sources – Edinburgh Data Arsenal">
@@ -418,6 +476,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="dropdown-item" href="./projects/junction-costs/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./projects/junction-costs/wards.html">
+ <span class="dropdown-text">By ward</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -463,6 +525,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="dropdown-item" href="./projects/neighbourhoods/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./projects/neighbourhoods/wards.html">
+ <span class="dropdown-text">By ward</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -488,6 +554,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
         <li>
     <a class="dropdown-item" href="./projects/justeat/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-path-comfort" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Path comfort</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-path-comfort">    
+        <li>
+    <a class="dropdown-item" href="./projects/bounce/index.html">
+ <span class="dropdown-text">Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects/bounce/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
     </ul>
@@ -541,6 +622,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   <li><a href="#housing" id="toc-housing" class="nav-link" data-scroll-target="#housing">Housing</a></li>
   <li><a href="#hire-bikes" id="toc-hire-bikes" class="nav-link" data-scroll-target="#hire-bikes">Hire bikes</a></li>
   <li><a href="#energy" id="toc-energy" class="nav-link" data-scroll-target="#energy">Energy</a></li>
+  <li><a href="#cycle-path-comfort" id="toc-cycle-path-comfort" class="nav-link" data-scroll-target="#cycle-path-comfort">Cycle path comfort</a></li>
   <li><a href="#maps" id="toc-maps" class="nav-link" data-scroll-target="#maps">Maps</a></li>
   </ul>
 </nav>
@@ -807,6 +889,11 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <td><a href="https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp">HM Treasury GDP deflators</a></td>
 <td>October 2026</td>
 </tr>
+<tr class="even">
+<td>Walking and cycling capital investment</td>
+<td>City of Edinburgh Council, <a href="https://edinburgh.axlr8.uk/documents/47224/47224.pdf">Freedom of Information response 47224</a></td>
+<td>2021/22 to 2023/24</td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -956,6 +1043,30 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <tr class="even">
 <td>Station and line positions</td>
 <td>Renewables register and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cycle-path-comfort" class="level2">
+<h2 class="anchored" data-anchor-id="cycle-path-comfort">Cycle path comfort</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Source</th>
+<th>Dates</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Accelerometer and GPS recordings of cycle rides</td>
+<td>My own, with Physics Toolbox on a Google Pixel phone</td>
+<td>October 2024</td>
+</tr>
+<tr class="even">
+<td>Path names</td>
+<td><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL)</td>
 <td></td>
 </tr>
 </tbody>

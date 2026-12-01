@@ -3,9 +3,7 @@
   "result": {
     "engine": "knitr",
     "markdown": "---\nwords-version: 5bd8e695bd19f8342f3402550d656852\ntitle: \"Hire bikes: interactive map\"\ndescription: \"Edinburgh hire bike trips replayed, and every route.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nOne day, animated: Saturday 20 June 2020. \"All routes\" shows every trip with a street route.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/justeat.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"justeat\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [
-      "map_files"
-    ],
+    "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

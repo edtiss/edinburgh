@@ -1,5 +1,5 @@
 ---
-words-version: 3dd6a63c9dd10287662bfbc7f5269e3d
+words-version: a69d1921a6a41648a4aed653706cccc0
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
@@ -61,6 +61,8 @@ chart <- function(keys, colour, mode) {
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}
 :::
+
+`r say("wards_link")`
 
 ::: {.panel-tabset}
 ## `r say("tab_basic")`

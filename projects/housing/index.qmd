@@ -1,11 +1,11 @@
 ---
-words-version: 42dec969c6a3b10f8e55bf2c7477ed95
+words-version: 9efdc4e785f47d3a00538db42eea9f16
 title: "Housing"
-subtitle: "Dwellings, wages, rents, house prices and bedrooms in Edinburgh."
+subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
 date-modified: 2026-12-01
 categories: [Housing]
-description: "Homes, rents, house prices, pay and bedrooms in Edinburgh."
+description: "How Edinburgh households own or rent their homes, and homes, rents, house prices, pay and bedrooms."
 ---
 ```{r setup}
 #| include: false
@@ -65,6 +65,43 @@ document.addEventListener("change", function (e) {
 ```
 
 `r say("summary")`
+
+## `r say("heading_tenure")`
+
+```{r tenure}
+#| include: false
+tn <- r("tenure_survey.csv")
+tn <- tn[tn$area == "City of Edinburgh", ]
+tenure_chart <- function(types, labels, colours, title, sub) {
+  d <- tn[tn$tenure %in% types, ]
+  edchart_lines(as.Date(paste0(d$year, "-01-01")), labels[match(d$tenure, types)], d$percent, title = title, subtitle = sub,
+                source = "Scottish Household Survey", colours = colours, ends = FALSE, side = TRUE, years = c(2000, 2010, 2020))
+}
+```
+
+`r say("tenure")`
+
+::: {.panel-tabset}
+
+## `r say("tab_tenure_main")`
+
+```{r tenure-main}
+tenure_chart(c("Owner occupied", "Private rented", "Social rented"), c("Owned", "Private rented", "Social rented"),
+             c("Owned" = "#0073C2", "Private rented" = "#CD534C", "Social rented" = "#8F7700"),
+             say("chart_tenure"), say("chart_tenure_sub"))
+```
+
+## `r say("tab_tenure_owners")`
+
+```{r tenure-owners}
+tenure_chart(c("Owner occupied - buying with loan/mortgage", "Owner occupied - owned outright"), c("With a mortgage", "Owned outright"),
+             c("With a mortgage" = "#0073C2", "Owned outright" = "#7AA6DC"),
+             say("chart_owners"), say("chart_tenure_sub"))
+```
+
+`r say("tenure_owners")`
+
+:::
 
 ## `r say("heading_homes")`
 

@@ -28,7 +28,7 @@ if (!file.exists("assets/theme-head.html") || !identical(readLines("assets/theme
 # A page is only re-run when its own file changes ("freeze"), so stamp each page with a fingerprint
 # of its wording: editing words/<page>.md then always rebuilds that page.
 for (p in names(pages)) {
-  files <- c(pages[[p]], sub("index[.]qmd$", "map.qmd", pages[[p]]))
+  files <- c(pages[[p]], sub("index[.]qmd$", "map.qmd", pages[[p]]), sub("index[.]qmd$", "wards.qmd", pages[[p]]))
   stamp <- paste0("words-version: ", unname(tools::md5sum(file.path("words", paste0(p, ".md")))))
   for (f in unique(files[file.exists(files)])) {
     x <- readLines(f, encoding = "UTF-8", warn = FALSE)

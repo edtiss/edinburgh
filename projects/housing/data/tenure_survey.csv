@@ -1,0 +1,901 @@
+"survey_year","year","area","tenure","percent","households","survey_sample"
+"1999-2000",1999,"City of Edinburgh","Other",1.4,0,2480
+"2001-2002",2001,"City of Edinburgh","Other",1.7,0,2370
+"2003-2004",2003,"City of Edinburgh","Other",1.3,0,2510
+"2005-2006",2005,"City of Edinburgh","Other",1.8,0,2640
+"2007-2008",2007,"City of Edinburgh","Other",0.7,0,2010
+"2009-2010",2009,"City of Edinburgh","Other",0.8,0,2240
+"2011",2011,"City of Edinburgh","Other",1.1,NA,1080
+"2012",2012,"City of Edinburgh","Other",1.3,0,780
+"2013",2013,"City of Edinburgh","Other",2,0,820
+"2014",2014,"City of Edinburgh","Other",1.7,0,800
+"2015",2015,"City of Edinburgh","Other",1.7,0,720
+"2016",2016,"City of Edinburgh","Other",1.3,0,760
+"2017",2017,"City of Edinburgh","Other",1,0,750
+"2018",2018,"City of Edinburgh","Other",1.6,0,830
+"2019",2019,"City of Edinburgh","Other",0.4,0,870
+"2022",2022,"City of Edinburgh","Other",0.6,0,1050
+"2023",2023,"City of Edinburgh","Other",0.5,0,880
+"2024",2024,"City of Edinburgh","Other",0.4,NA,810
+"1999-2000",1999,"City of Edinburgh","Owner occupied",68,140000,2480
+"2001-2002",2001,"City of Edinburgh","Owner occupied",67.8,140000,2370
+"2003-2004",2003,"City of Edinburgh","Owner occupied",68.3,140000,2510
+"2005-2006",2005,"City of Edinburgh","Owner occupied",63.8,140000,2640
+"2007-2008",2007,"City of Edinburgh","Owner occupied",64.3,140000,2010
+"2009-2010",2009,"City of Edinburgh","Owner occupied",61.7,140000,2240
+"2011",2011,"City of Edinburgh","Owner occupied",58.8,NA,1080
+"2012",2012,"City of Edinburgh","Owner occupied",58,130000,780
+"2013",2013,"City of Edinburgh","Owner occupied",58.9,130000,820
+"2014",2014,"City of Edinburgh","Owner occupied",55.9,130000,800
+"2015",2015,"City of Edinburgh","Owner occupied",57.7,130000,720
+"2016",2016,"City of Edinburgh","Owner occupied",57.5,130000,760
+"2017",2017,"City of Edinburgh","Owner occupied",59.6,140000,750
+"2018",2018,"City of Edinburgh","Owner occupied",59.4,140000,830
+"2019",2019,"City of Edinburgh","Owner occupied",58.5,140000,870
+"2022",2022,"City of Edinburgh","Owner occupied",60.3,140000,1050
+"2023",2023,"City of Edinburgh","Owner occupied",61.6,150000,880
+"2024",2024,"City of Edinburgh","Owner occupied",58.7,NA,810
+"1999-2000",1999,"City of Edinburgh","Owner occupied - buying with loan/mortgage",42,90000,2480
+"2001-2002",2001,"City of Edinburgh","Owner occupied - buying with loan/mortgage",40.9,80000,2370
+"2003-2004",2003,"City of Edinburgh","Owner occupied - buying with loan/mortgage",39.4,80000,2510
+"2005-2006",2005,"City of Edinburgh","Owner occupied - buying with loan/mortgage",32.7,70000,2640
+"2007-2008",2007,"City of Edinburgh","Owner occupied - buying with loan/mortgage",34.2,70000,2010
+"2009-2010",2009,"City of Edinburgh","Owner occupied - buying with loan/mortgage",31.9,70000,2240
+"2011",2011,"City of Edinburgh","Owner occupied - buying with loan/mortgage",30,NA,1080
+"2012",2012,"City of Edinburgh","Owner occupied - buying with loan/mortgage",32.7,70000,780
+"2013",2013,"City of Edinburgh","Owner occupied - buying with loan/mortgage",29.7,70000,820
+"2014",2014,"City of Edinburgh","Owner occupied - buying with loan/mortgage",28,60000,800
+"2015",2015,"City of Edinburgh","Owner occupied - buying with loan/mortgage",30.6,70000,720
+"2016",2016,"City of Edinburgh","Owner occupied - buying with loan/mortgage",30.9,70000,760
+"2017",2017,"City of Edinburgh","Owner occupied - buying with loan/mortgage",31.7,70000,750
+"2018",2018,"City of Edinburgh","Owner occupied - buying with loan/mortgage",30.3,70000,830
+"2019",2019,"City of Edinburgh","Owner occupied - buying with loan/mortgage",28.9,70000,870
+"2022",2022,"City of Edinburgh","Owner occupied - buying with loan/mortgage",29,70000,1050
+"2023",2023,"City of Edinburgh","Owner occupied - buying with loan/mortgage",30.3,70000,880
+"2024",2024,"City of Edinburgh","Owner occupied - buying with loan/mortgage",29.3,NA,810
+"1999-2000",1999,"City of Edinburgh","Owner occupied - owned outright",26,50000,2480
+"2001-2002",2001,"City of Edinburgh","Owner occupied - owned outright",26.9,60000,2370
+"2003-2004",2003,"City of Edinburgh","Owner occupied - owned outright",28.8,60000,2510
+"2005-2006",2005,"City of Edinburgh","Owner occupied - owned outright",31.1,70000,2640
+"2007-2008",2007,"City of Edinburgh","Owner occupied - owned outright",30.1,70000,2010
+"2009-2010",2009,"City of Edinburgh","Owner occupied - owned outright",29.8,70000,2240
+"2011",2011,"City of Edinburgh","Owner occupied - owned outright",28.9,NA,1080
+"2012",2012,"City of Edinburgh","Owner occupied - owned outright",25.3,60000,780
+"2013",2013,"City of Edinburgh","Owner occupied - owned outright",29.2,60000,820
+"2014",2014,"City of Edinburgh","Owner occupied - owned outright",27.9,60000,800
+"2015",2015,"City of Edinburgh","Owner occupied - owned outright",27.1,60000,720
+"2016",2016,"City of Edinburgh","Owner occupied - owned outright",26.6,60000,760
+"2017",2017,"City of Edinburgh","Owner occupied - owned outright",27.9,60000,750
+"2018",2018,"City of Edinburgh","Owner occupied - owned outright",29.1,70000,830
+"2019",2019,"City of Edinburgh","Owner occupied - owned outright",29.6,70000,870
+"2022",2022,"City of Edinburgh","Owner occupied - owned outright",31.3,70000,1050
+"2023",2023,"City of Edinburgh","Owner occupied - owned outright",31.3,80000,880
+"2024",2024,"City of Edinburgh","Owner occupied - owned outright",29.4,NA,810
+"1999-2000",1999,"City of Edinburgh","Private rented",12,20000,2480
+"2001-2002",2001,"City of Edinburgh","Private rented",13.8,30000,2370
+"2003-2004",2003,"City of Edinburgh","Private rented",15,30000,2510
+"2005-2006",2005,"City of Edinburgh","Private rented",18.6,40000,2640
+"2007-2008",2007,"City of Edinburgh","Private rented",19.3,40000,2010
+"2009-2010",2009,"City of Edinburgh","Private rented",22.4,50000,2240
+"2011",2011,"City of Edinburgh","Private rented",23.8,NA,1080
+"2012",2012,"City of Edinburgh","Private rented",27,60000,780
+"2013",2013,"City of Edinburgh","Private rented",26.2,60000,820
+"2014",2014,"City of Edinburgh","Private rented",29.1,70000,800
+"2015",2015,"City of Edinburgh","Private rented",26.8,60000,720
+"2016",2016,"City of Edinburgh","Private rented",25.8,60000,760
+"2017",2017,"City of Edinburgh","Private rented",25.9,60000,750
+"2018",2018,"City of Edinburgh","Private rented",25,60000,830
+"2019",2019,"City of Edinburgh","Private rented",24.8,60000,870
+"2022",2022,"City of Edinburgh","Private rented",24.3,60000,1050
+"2023",2023,"City of Edinburgh","Private rented",23.3,60000,880
+"2024",2024,"City of Edinburgh","Private rented",25.1,NA,810
+"1999-2000",1999,"City of Edinburgh","Private rented - private landlord",12,20000,2480
+"2001-2002",2001,"City of Edinburgh","Private rented - private landlord",13.8,30000,2370
+"2003-2004",2003,"City of Edinburgh","Private rented - private landlord",15,30000,2510
+"2005-2006",2005,"City of Edinburgh","Private rented - private landlord",18.6,40000,2640
+"2007-2008",2007,"City of Edinburgh","Private rented - private landlord",19.3,40000,2010
+"2009-2010",2009,"City of Edinburgh","Private rented - private landlord",17.7,40000,2240
+"2011",2011,"City of Edinburgh","Private rented - private landlord",20.3,NA,1080
+"2012",2012,"City of Edinburgh","Private rented - private landlord",23,50000,780
+"2013",2013,"City of Edinburgh","Private rented - private landlord",21.3,50000,820
+"2014",2014,"City of Edinburgh","Private rented - private landlord",27.8,60000,800
+"2015",2015,"City of Edinburgh","Private rented - private landlord",24,50000,720
+"2016",2016,"City of Edinburgh","Private rented - private landlord",23.7,50000,760
+"2017",2017,"City of Edinburgh","Private rented - private landlord",22.9,50000,750
+"2018",2018,"City of Edinburgh","Private rented - private landlord",21.5,50000,830
+"2019",2019,"City of Edinburgh","Private rented - private landlord",22.9,50000,870
+"2022",2022,"City of Edinburgh","Private rented - private landlord",22.5,50000,1050
+"2023",2023,"City of Edinburgh","Private rented - private landlord",20.2,50000,880
+"2024",2024,"City of Edinburgh","Private rented - private landlord",23.6,NA,810
+"1999-2000",1999,"City of Edinburgh","Private rented - rented from family/friends/employer",0,NA,2480
+"2001-2002",2001,"City of Edinburgh","Private rented - rented from family/friends/employer",0,NA,2370
+"2003-2004",2003,"City of Edinburgh","Private rented - rented from family/friends/employer",0,NA,2510
+"2005-2006",2005,"City of Edinburgh","Private rented - rented from family/friends/employer",0,NA,2640
+"2007-2008",2007,"City of Edinburgh","Private rented - rented from family/friends/employer",0,NA,2010
+"2009-2010",2009,"City of Edinburgh","Private rented - rented from family/friends/employer",4.8,10000,2240
+"2011",2011,"City of Edinburgh","Private rented - rented from family/friends/employer",3.5,NA,1080
+"2012",2012,"City of Edinburgh","Private rented - rented from family/friends/employer",4,10000,780
+"2013",2013,"City of Edinburgh","Private rented - rented from family/friends/employer",4.9,10000,820
+"2014",2014,"City of Edinburgh","Private rented - rented from family/friends/employer",1.3,0,800
+"2015",2015,"City of Edinburgh","Private rented - rented from family/friends/employer",2.8,10000,720
+"2016",2016,"City of Edinburgh","Private rented - rented from family/friends/employer",2.1,0,760
+"2017",2017,"City of Edinburgh","Private rented - rented from family/friends/employer",3,10000,750
+"2018",2018,"City of Edinburgh","Private rented - rented from family/friends/employer",3.5,10000,830
+"2019",2019,"City of Edinburgh","Private rented - rented from family/friends/employer",1.9,0,870
+"2022",2022,"City of Edinburgh","Private rented - rented from family/friends/employer",1.9,0,1050
+"2023",2023,"City of Edinburgh","Private rented - rented from family/friends/employer",3.1,10000,880
+"2024",2024,"City of Edinburgh","Private rented - rented from family/friends/employer",1.5,NA,810
+"1999-2000",1999,"City of Edinburgh","Social rented",18.6,40000,2480
+"2001-2002",2001,"City of Edinburgh","Social rented",16.7,30000,2370
+"2003-2004",2003,"City of Edinburgh","Social rented",15.4,30000,2510
+"2005-2006",2005,"City of Edinburgh","Social rented",15.7,30000,2640
+"2007-2008",2007,"City of Edinburgh","Social rented",15.7,30000,2010
+"2009-2010",2009,"City of Edinburgh","Social rented",15,30000,2240
+"2011",2011,"City of Edinburgh","Social rented",16.3,NA,1080
+"2012",2012,"City of Edinburgh","Social rented",13.8,30000,780
+"2013",2013,"City of Edinburgh","Social rented",13,30000,820
+"2014",2014,"City of Edinburgh","Social rented",13.4,30000,800
+"2015",2015,"City of Edinburgh","Social rented",13.9,30000,720
+"2016",2016,"City of Edinburgh","Social rented",15.4,40000,760
+"2017",2017,"City of Edinburgh","Social rented",13.5,30000,750
+"2018",2018,"City of Edinburgh","Social rented",14,30000,830
+"2019",2019,"City of Edinburgh","Social rented",16.3,40000,870
+"2022",2022,"City of Edinburgh","Social rented",14.8,40000,1050
+"2023",2023,"City of Edinburgh","Social rented",14.5,40000,880
+"2024",2024,"City of Edinburgh","Social rented",15.7,NA,810
+"1999-2000",1999,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",5.3,10000,2480
+"2001-2002",2001,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",5.6,10000,2370
+"2003-2004",2003,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",5.6,10000,2510
+"2005-2006",2005,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",5.2,10000,2640
+"2007-2008",2007,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",5.9,10000,2010
+"2009-2010",2009,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",5.8,10000,2240
+"2011",2011,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",6.4,NA,1080
+"2012",2012,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",6,10000,780
+"2013",2013,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",5.7,10000,820
+"2014",2014,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",6.3,10000,800
+"2015",2015,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",7,20000,720
+"2016",2016,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",8.3,20000,760
+"2017",2017,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",5.9,10000,750
+"2018",2018,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",6.6,20000,830
+"2019",2019,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",7.7,20000,870
+"2022",2022,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",6.1,10000,1050
+"2023",2023,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",7.9,20000,880
+"2024",2024,"City of Edinburgh","Social rented - housing assoc./co-op/char. trust",7.1,NA,810
+"1999-2000",1999,"City of Edinburgh","Social rented - local authority",13.3,30000,2480
+"2001-2002",2001,"City of Edinburgh","Social rented - local authority",11.2,20000,2370
+"2003-2004",2003,"City of Edinburgh","Social rented - local authority",9.8,20000,2510
+"2005-2006",2005,"City of Edinburgh","Social rented - local authority",10.6,20000,2640
+"2007-2008",2007,"City of Edinburgh","Social rented - local authority",9.7,20000,2010
+"2009-2010",2009,"City of Edinburgh","Social rented - local authority",9.1,20000,2240
+"2011",2011,"City of Edinburgh","Social rented - local authority",9.9,NA,1080
+"2012",2012,"City of Edinburgh","Social rented - local authority",7.8,20000,780
+"2013",2013,"City of Edinburgh","Social rented - local authority",7.3,20000,820
+"2014",2014,"City of Edinburgh","Social rented - local authority",7.1,20000,800
+"2015",2015,"City of Edinburgh","Social rented - local authority",6.9,20000,720
+"2016",2016,"City of Edinburgh","Social rented - local authority",7.1,20000,760
+"2017",2017,"City of Edinburgh","Social rented - local authority",7.6,20000,750
+"2018",2018,"City of Edinburgh","Social rented - local authority",7.4,20000,830
+"2019",2019,"City of Edinburgh","Social rented - local authority",8.6,20000,870
+"2022",2022,"City of Edinburgh","Social rented - local authority",8.7,20000,1050
+"2023",2023,"City of Edinburgh","Social rented - local authority",6.6,20000,880
+"2024",2024,"City of Edinburgh","Social rented - local authority",8.6,NA,810
+"1999-2000",1999,"East Lothian","Other",2.2,0,590
+"2001-2002",2001,"East Lothian","Other",1.4,0,600
+"2003-2004",2003,"East Lothian","Other",3.3,0,550
+"2005-2006",2005,"East Lothian","Other",2.3,0,550
+"2007-2008",2007,"East Lothian","Other",1.7,0,590
+"2009-2010",2009,"East Lothian","Other",1.3,0,640
+"2011",2011,"East Lothian","Other",0.6,NA,330
+"2012",2012,"East Lothian","Other",0.7,0,270
+"2013",2013,"East Lothian","Other",1,0,260
+"2014",2014,"East Lothian","Other",2.1,0,240
+"2015",2015,"East Lothian","Other",1,0,250
+"2016",2016,"East Lothian","Other",0.4,0,310
+"2017",2017,"East Lothian","Other",0.4,0,270
+"2018",2018,"East Lothian","Other",1,0,270
+"2019",2019,"East Lothian","Other",1.3,0,300
+"2022",2022,"East Lothian","Other",0,NA,280
+"2023",2023,"East Lothian","Other",0.6,0,270
+"2024",2024,"East Lothian","Other",0,NA,260
+"1999-2000",1999,"East Lothian","Owner occupied",65.1,20000,590
+"2001-2002",2001,"East Lothian","Owner occupied",72.2,30000,600
+"2003-2004",2003,"East Lothian","Owner occupied",70.2,30000,550
+"2005-2006",2005,"East Lothian","Owner occupied",67,30000,550
+"2007-2008",2007,"East Lothian","Owner occupied",68.3,30000,590
+"2009-2010",2009,"East Lothian","Owner occupied",66.7,30000,640
+"2011",2011,"East Lothian","Owner occupied",67.7,NA,330
+"2012",2012,"East Lothian","Owner occupied",64.2,30000,270
+"2013",2013,"East Lothian","Owner occupied",65.2,30000,260
+"2014",2014,"East Lothian","Owner occupied",68,30000,240
+"2015",2015,"East Lothian","Owner occupied",68.1,30000,250
+"2016",2016,"East Lothian","Owner occupied",62.3,30000,310
+"2017",2017,"East Lothian","Owner occupied",65.3,30000,270
+"2018",2018,"East Lothian","Owner occupied",68,30000,270
+"2019",2019,"East Lothian","Owner occupied",65.5,30000,300
+"2022",2022,"East Lothian","Owner occupied",71.5,30000,280
+"2023",2023,"East Lothian","Owner occupied",69.7,30000,270
+"2024",2024,"East Lothian","Owner occupied",68.2,30000,260
+"1999-2000",1999,"East Lothian","Owner occupied - buying with loan/mortgage",37.9,10000,590
+"2001-2002",2001,"East Lothian","Owner occupied - buying with loan/mortgage",41.1,20000,600
+"2003-2004",2003,"East Lothian","Owner occupied - buying with loan/mortgage",37.3,10000,550
+"2005-2006",2005,"East Lothian","Owner occupied - buying with loan/mortgage",37.3,20000,550
+"2007-2008",2007,"East Lothian","Owner occupied - buying with loan/mortgage",37.6,20000,590
+"2009-2010",2009,"East Lothian","Owner occupied - buying with loan/mortgage",37.5,20000,640
+"2011",2011,"East Lothian","Owner occupied - buying with loan/mortgage",36.2,NA,330
+"2012",2012,"East Lothian","Owner occupied - buying with loan/mortgage",34.9,20000,270
+"2013",2013,"East Lothian","Owner occupied - buying with loan/mortgage",33.1,10000,260
+"2014",2014,"East Lothian","Owner occupied - buying with loan/mortgage",34.5,20000,240
+"2015",2015,"East Lothian","Owner occupied - buying with loan/mortgage",31.3,10000,250
+"2016",2016,"East Lothian","Owner occupied - buying with loan/mortgage",31.7,10000,310
+"2017",2017,"East Lothian","Owner occupied - buying with loan/mortgage",30.6,10000,270
+"2018",2018,"East Lothian","Owner occupied - buying with loan/mortgage",33.7,20000,270
+"2019",2019,"East Lothian","Owner occupied - buying with loan/mortgage",31.5,10000,300
+"2022",2022,"East Lothian","Owner occupied - buying with loan/mortgage",34.2,20000,280
+"2023",2023,"East Lothian","Owner occupied - buying with loan/mortgage",35.3,20000,270
+"2024",2024,"East Lothian","Owner occupied - buying with loan/mortgage",33.1,20000,260
+"1999-2000",1999,"East Lothian","Owner occupied - owned outright",27.2,10000,590
+"2001-2002",2001,"East Lothian","Owner occupied - owned outright",31.2,10000,600
+"2003-2004",2003,"East Lothian","Owner occupied - owned outright",32.9,10000,550
+"2005-2006",2005,"East Lothian","Owner occupied - owned outright",29.7,10000,550
+"2007-2008",2007,"East Lothian","Owner occupied - owned outright",30.7,10000,590
+"2009-2010",2009,"East Lothian","Owner occupied - owned outright",29.2,10000,640
+"2011",2011,"East Lothian","Owner occupied - owned outright",31.5,NA,330
+"2012",2012,"East Lothian","Owner occupied - owned outright",29.3,10000,270
+"2013",2013,"East Lothian","Owner occupied - owned outright",32.1,10000,260
+"2014",2014,"East Lothian","Owner occupied - owned outright",33.5,10000,240
+"2015",2015,"East Lothian","Owner occupied - owned outright",36.8,20000,250
+"2016",2016,"East Lothian","Owner occupied - owned outright",30.6,10000,310
+"2017",2017,"East Lothian","Owner occupied - owned outright",34.7,20000,270
+"2018",2018,"East Lothian","Owner occupied - owned outright",34.3,20000,270
+"2019",2019,"East Lothian","Owner occupied - owned outright",33.9,20000,300
+"2022",2022,"East Lothian","Owner occupied - owned outright",37.3,20000,280
+"2023",2023,"East Lothian","Owner occupied - owned outright",34.4,20000,270
+"2024",2024,"East Lothian","Owner occupied - owned outright",35.1,20000,260
+"1999-2000",1999,"East Lothian","Private rented",4.8,0,590
+"2001-2002",2001,"East Lothian","Private rented",5.2,0,600
+"2003-2004",2003,"East Lothian","Private rented",5.8,0,550
+"2005-2006",2005,"East Lothian","Private rented",5,0,550
+"2007-2008",2007,"East Lothian","Private rented",6.7,0,590
+"2009-2010",2009,"East Lothian","Private rented",7.9,0,640
+"2011",2011,"East Lothian","Private rented",9,NA,330
+"2012",2012,"East Lothian","Private rented",9,0,270
+"2013",2013,"East Lothian","Private rented",12.2,10000,260
+"2014",2014,"East Lothian","Private rented",9.4,0,240
+"2015",2015,"East Lothian","Private rented",11,0,250
+"2016",2016,"East Lothian","Private rented",10.9,0,310
+"2017",2017,"East Lothian","Private rented",13,10000,270
+"2018",2018,"East Lothian","Private rented",9.5,0,270
+"2019",2019,"East Lothian","Private rented",9.8,0,300
+"2022",2022,"East Lothian","Private rented",6.3,0,280
+"2023",2023,"East Lothian","Private rented",8.5,0,270
+"2024",2024,"East Lothian","Private rented",6.4,0,260
+"1999-2000",1999,"East Lothian","Private rented - private landlord",4.8,0,590
+"2001-2002",2001,"East Lothian","Private rented - private landlord",5.2,0,600
+"2003-2004",2003,"East Lothian","Private rented - private landlord",5.8,0,550
+"2005-2006",2005,"East Lothian","Private rented - private landlord",5,0,550
+"2007-2008",2007,"East Lothian","Private rented - private landlord",6.7,0,590
+"2009-2010",2009,"East Lothian","Private rented - private landlord",5.8,0,640
+"2011",2011,"East Lothian","Private rented - private landlord",8,NA,330
+"2012",2012,"East Lothian","Private rented - private landlord",8,0,270
+"2013",2013,"East Lothian","Private rented - private landlord",9.4,0,260
+"2014",2014,"East Lothian","Private rented - private landlord",7.3,0,240
+"2015",2015,"East Lothian","Private rented - private landlord",8.2,0,250
+"2016",2016,"East Lothian","Private rented - private landlord",8.4,0,310
+"2017",2017,"East Lothian","Private rented - private landlord",12.2,10000,270
+"2018",2018,"East Lothian","Private rented - private landlord",9,0,270
+"2019",2019,"East Lothian","Private rented - private landlord",9.1,0,300
+"2022",2022,"East Lothian","Private rented - private landlord",6.3,0,280
+"2023",2023,"East Lothian","Private rented - private landlord",8.2,0,270
+"2024",2024,"East Lothian","Private rented - private landlord",4.7,0,260
+"1999-2000",1999,"East Lothian","Private rented - rented from family/friends/employer",0,NA,590
+"2001-2002",2001,"East Lothian","Private rented - rented from family/friends/employer",0,NA,600
+"2003-2004",2003,"East Lothian","Private rented - rented from family/friends/employer",0,NA,550
+"2005-2006",2005,"East Lothian","Private rented - rented from family/friends/employer",0,NA,550
+"2007-2008",2007,"East Lothian","Private rented - rented from family/friends/employer",0,NA,590
+"2009-2010",2009,"East Lothian","Private rented - rented from family/friends/employer",2.1,0,640
+"2011",2011,"East Lothian","Private rented - rented from family/friends/employer",1,NA,330
+"2012",2012,"East Lothian","Private rented - rented from family/friends/employer",1.1,0,270
+"2013",2013,"East Lothian","Private rented - rented from family/friends/employer",2.8,0,260
+"2014",2014,"East Lothian","Private rented - rented from family/friends/employer",2.1,0,240
+"2015",2015,"East Lothian","Private rented - rented from family/friends/employer",2.8,0,250
+"2016",2016,"East Lothian","Private rented - rented from family/friends/employer",2.5,0,310
+"2017",2017,"East Lothian","Private rented - rented from family/friends/employer",0.8,0,270
+"2018",2018,"East Lothian","Private rented - rented from family/friends/employer",0.6,0,270
+"2019",2019,"East Lothian","Private rented - rented from family/friends/employer",0.7,0,300
+"2022",2022,"East Lothian","Private rented - rented from family/friends/employer",0,NA,280
+"2023",2023,"East Lothian","Private rented - rented from family/friends/employer",0.3,0,270
+"2024",2024,"East Lothian","Private rented - rented from family/friends/employer",1.7,0,260
+"1999-2000",1999,"East Lothian","Social rented",27.8,10000,590
+"2001-2002",2001,"East Lothian","Social rented",21.2,10000,600
+"2003-2004",2003,"East Lothian","Social rented",20.7,10000,550
+"2005-2006",2005,"East Lothian","Social rented",25.7,10000,550
+"2007-2008",2007,"East Lothian","Social rented",23.3,10000,590
+"2009-2010",2009,"East Lothian","Social rented",24.1,10000,640
+"2011",2011,"East Lothian","Social rented",22.7,NA,330
+"2012",2012,"East Lothian","Social rented",26,10000,270
+"2013",2013,"East Lothian","Social rented",21.6,10000,260
+"2014",2014,"East Lothian","Social rented",20.5,10000,240
+"2015",2015,"East Lothian","Social rented",19.9,10000,250
+"2016",2016,"East Lothian","Social rented",26.4,10000,310
+"2017",2017,"East Lothian","Social rented",21.4,10000,270
+"2018",2018,"East Lothian","Social rented",21.5,10000,270
+"2019",2019,"East Lothian","Social rented",23.4,10000,300
+"2022",2022,"East Lothian","Social rented",22.2,10000,280
+"2023",2023,"East Lothian","Social rented",21.2,10000,270
+"2024",2024,"East Lothian","Social rented",25.4,10000,260
+"1999-2000",1999,"East Lothian","Social rented - housing assoc./co-op/char. trust",2.8,0,590
+"2001-2002",2001,"East Lothian","Social rented - housing assoc./co-op/char. trust",2.9,0,600
+"2003-2004",2003,"East Lothian","Social rented - housing assoc./co-op/char. trust",2.9,0,550
+"2005-2006",2005,"East Lothian","Social rented - housing assoc./co-op/char. trust",2.9,0,550
+"2007-2008",2007,"East Lothian","Social rented - housing assoc./co-op/char. trust",4.4,0,590
+"2009-2010",2009,"East Lothian","Social rented - housing assoc./co-op/char. trust",3.8,0,640
+"2011",2011,"East Lothian","Social rented - housing assoc./co-op/char. trust",3.7,NA,330
+"2012",2012,"East Lothian","Social rented - housing assoc./co-op/char. trust",3.8,0,270
+"2013",2013,"East Lothian","Social rented - housing assoc./co-op/char. trust",3.8,0,260
+"2014",2014,"East Lothian","Social rented - housing assoc./co-op/char. trust",5.2,0,240
+"2015",2015,"East Lothian","Social rented - housing assoc./co-op/char. trust",3.7,0,250
+"2016",2016,"East Lothian","Social rented - housing assoc./co-op/char. trust",6.8,0,310
+"2017",2017,"East Lothian","Social rented - housing assoc./co-op/char. trust",5.1,0,270
+"2018",2018,"East Lothian","Social rented - housing assoc./co-op/char. trust",4.1,0,270
+"2019",2019,"East Lothian","Social rented - housing assoc./co-op/char. trust",4.4,0,300
+"2022",2022,"East Lothian","Social rented - housing assoc./co-op/char. trust",4.9,0,280
+"2023",2023,"East Lothian","Social rented - housing assoc./co-op/char. trust",4.3,0,270
+"2024",2024,"East Lothian","Social rented - housing assoc./co-op/char. trust",7.1,0,260
+"1999-2000",1999,"East Lothian","Social rented - local authority",25,10000,590
+"2001-2002",2001,"East Lothian","Social rented - local authority",18.2,10000,600
+"2003-2004",2003,"East Lothian","Social rented - local authority",17.8,10000,550
+"2005-2006",2005,"East Lothian","Social rented - local authority",22.8,10000,550
+"2007-2008",2007,"East Lothian","Social rented - local authority",18.8,10000,590
+"2009-2010",2009,"East Lothian","Social rented - local authority",20.3,10000,640
+"2011",2011,"East Lothian","Social rented - local authority",19.1,NA,330
+"2012",2012,"East Lothian","Social rented - local authority",22.2,10000,270
+"2013",2013,"East Lothian","Social rented - local authority",17.8,10000,260
+"2014",2014,"East Lothian","Social rented - local authority",15.3,10000,240
+"2015",2015,"East Lothian","Social rented - local authority",16.2,10000,250
+"2016",2016,"East Lothian","Social rented - local authority",19.6,10000,310
+"2017",2017,"East Lothian","Social rented - local authority",16.3,10000,270
+"2018",2018,"East Lothian","Social rented - local authority",17.4,10000,270
+"2019",2019,"East Lothian","Social rented - local authority",19,10000,300
+"2022",2022,"East Lothian","Social rented - local authority",17.3,10000,280
+"2023",2023,"East Lothian","Social rented - local authority",16.9,10000,270
+"2024",2024,"East Lothian","Social rented - local authority",18.3,10000,260
+"1999-2000",1999,"Midlothian","Other",2,0,610
+"2001-2002",2001,"Midlothian","Other",1.3,0,620
+"2003-2004",2003,"Midlothian","Other",1.3,0,560
+"2005-2006",2005,"Midlothian","Other",1.3,0,550
+"2007-2008",2007,"Midlothian","Other",3.4,0,520
+"2009-2010",2009,"Midlothian","Other",0.7,0,570
+"2011",2011,"Midlothian","Other",1.3,NA,280
+"2012",2012,"Midlothian","Other",1.8,0,230
+"2013",2013,"Midlothian","Other",1.4,0,280
+"2014",2014,"Midlothian","Other",0.9,0,230
+"2015",2015,"Midlothian","Other",2.3,0,220
+"2016",2016,"Midlothian","Other",0.1,0,280
+"2017",2017,"Midlothian","Other",0.8,0,290
+"2018",2018,"Midlothian","Other",1.1,0,280
+"2019",2019,"Midlothian","Other",1.2,0,290
+"2022",2022,"Midlothian","Other",0.6,0,280
+"2023",2023,"Midlothian","Other",0,0,250
+"2024",2024,"Midlothian","Other",2.1,0,240
+"1999-2000",1999,"Midlothian","Owner occupied",64.2,20000,610
+"2001-2002",2001,"Midlothian","Owner occupied",65.1,20000,620
+"2003-2004",2003,"Midlothian","Owner occupied",65.3,20000,560
+"2005-2006",2005,"Midlothian","Owner occupied",69.5,20000,550
+"2007-2008",2007,"Midlothian","Owner occupied",69,20000,520
+"2009-2010",2009,"Midlothian","Owner occupied",66.4,20000,570
+"2011",2011,"Midlothian","Owner occupied",63.2,NA,280
+"2012",2012,"Midlothian","Owner occupied",63.8,20000,230
+"2013",2013,"Midlothian","Owner occupied",63.7,20000,280
+"2014",2014,"Midlothian","Owner occupied",66,20000,230
+"2015",2015,"Midlothian","Owner occupied",67.3,20000,220
+"2016",2016,"Midlothian","Owner occupied",70,30000,280
+"2017",2017,"Midlothian","Owner occupied",67.4,30000,290
+"2018",2018,"Midlothian","Owner occupied",65.7,30000,280
+"2019",2019,"Midlothian","Owner occupied",65.7,30000,290
+"2022",2022,"Midlothian","Owner occupied",66.8,30000,280
+"2023",2023,"Midlothian","Owner occupied",72.3,30000,250
+"2024",2024,"Midlothian","Owner occupied",66.2,30000,240
+"1999-2000",1999,"Midlothian","Owner occupied - buying with loan/mortgage",43.1,10000,610
+"2001-2002",2001,"Midlothian","Owner occupied - buying with loan/mortgage",45,10000,620
+"2003-2004",2003,"Midlothian","Owner occupied - buying with loan/mortgage",36.7,10000,560
+"2005-2006",2005,"Midlothian","Owner occupied - buying with loan/mortgage",40.5,10000,550
+"2007-2008",2007,"Midlothian","Owner occupied - buying with loan/mortgage",39,10000,520
+"2009-2010",2009,"Midlothian","Owner occupied - buying with loan/mortgage",38.3,10000,570
+"2011",2011,"Midlothian","Owner occupied - buying with loan/mortgage",31.8,NA,280
+"2012",2012,"Midlothian","Owner occupied - buying with loan/mortgage",40,10000,230
+"2013",2013,"Midlothian","Owner occupied - buying with loan/mortgage",36,10000,280
+"2014",2014,"Midlothian","Owner occupied - buying with loan/mortgage",29.5,10000,230
+"2015",2015,"Midlothian","Owner occupied - buying with loan/mortgage",34.8,10000,220
+"2016",2016,"Midlothian","Owner occupied - buying with loan/mortgage",40.5,20000,280
+"2017",2017,"Midlothian","Owner occupied - buying with loan/mortgage",36.2,10000,290
+"2018",2018,"Midlothian","Owner occupied - buying with loan/mortgage",35.5,10000,280
+"2019",2019,"Midlothian","Owner occupied - buying with loan/mortgage",30.2,10000,290
+"2022",2022,"Midlothian","Owner occupied - buying with loan/mortgage",34.5,10000,280
+"2023",2023,"Midlothian","Owner occupied - buying with loan/mortgage",37.2,20000,250
+"2024",2024,"Midlothian","Owner occupied - buying with loan/mortgage",31.9,10000,240
+"1999-2000",1999,"Midlothian","Owner occupied - owned outright",21,10000,610
+"2001-2002",2001,"Midlothian","Owner occupied - owned outright",20.1,10000,620
+"2003-2004",2003,"Midlothian","Owner occupied - owned outright",28.6,10000,560
+"2005-2006",2005,"Midlothian","Owner occupied - owned outright",29,10000,550
+"2007-2008",2007,"Midlothian","Owner occupied - owned outright",30,10000,520
+"2009-2010",2009,"Midlothian","Owner occupied - owned outright",28.1,10000,570
+"2011",2011,"Midlothian","Owner occupied - owned outright",31.4,NA,280
+"2012",2012,"Midlothian","Owner occupied - owned outright",23.8,10000,230
+"2013",2013,"Midlothian","Owner occupied - owned outright",27.7,10000,280
+"2014",2014,"Midlothian","Owner occupied - owned outright",36.4,10000,230
+"2015",2015,"Midlothian","Owner occupied - owned outright",32.5,10000,220
+"2016",2016,"Midlothian","Owner occupied - owned outright",29.5,10000,280
+"2017",2017,"Midlothian","Owner occupied - owned outright",31.2,10000,290
+"2018",2018,"Midlothian","Owner occupied - owned outright",30.2,10000,280
+"2019",2019,"Midlothian","Owner occupied - owned outright",35.6,10000,290
+"2022",2022,"Midlothian","Owner occupied - owned outright",32.3,10000,280
+"2023",2023,"Midlothian","Owner occupied - owned outright",35.2,10000,250
+"2024",2024,"Midlothian","Owner occupied - owned outright",34.3,10000,240
+"1999-2000",1999,"Midlothian","Private rented",2.8,0,610
+"2001-2002",2001,"Midlothian","Private rented",3.1,0,620
+"2003-2004",2003,"Midlothian","Private rented",3,0,560
+"2005-2006",2005,"Midlothian","Private rented",4.3,0,550
+"2007-2008",2007,"Midlothian","Private rented",5.7,0,520
+"2009-2010",2009,"Midlothian","Private rented",6.4,0,570
+"2011",2011,"Midlothian","Private rented",9.7,NA,280
+"2012",2012,"Midlothian","Private rented",4.9,0,230
+"2013",2013,"Midlothian","Private rented",10,0,280
+"2014",2014,"Midlothian","Private rented",6.6,0,230
+"2015",2015,"Midlothian","Private rented",6.1,0,220
+"2016",2016,"Midlothian","Private rented",6.7,0,280
+"2017",2017,"Midlothian","Private rented",6.9,0,290
+"2018",2018,"Midlothian","Private rented",10.5,0,280
+"2019",2019,"Midlothian","Private rented",6.4,0,290
+"2022",2022,"Midlothian","Private rented",8.2,0,280
+"2023",2023,"Midlothian","Private rented",7.5,0,250
+"2024",2024,"Midlothian","Private rented",6.7,0,240
+"1999-2000",1999,"Midlothian","Private rented - private landlord",2.8,0,610
+"2001-2002",2001,"Midlothian","Private rented - private landlord",3.1,0,620
+"2003-2004",2003,"Midlothian","Private rented - private landlord",3,0,560
+"2005-2006",2005,"Midlothian","Private rented - private landlord",4.3,0,550
+"2007-2008",2007,"Midlothian","Private rented - private landlord",5.7,0,520
+"2009-2010",2009,"Midlothian","Private rented - private landlord",4.5,0,570
+"2011",2011,"Midlothian","Private rented - private landlord",7.9,NA,280
+"2012",2012,"Midlothian","Private rented - private landlord",4.1,0,230
+"2013",2013,"Midlothian","Private rented - private landlord",7.5,0,280
+"2014",2014,"Midlothian","Private rented - private landlord",5.8,0,230
+"2015",2015,"Midlothian","Private rented - private landlord",4.8,0,220
+"2016",2016,"Midlothian","Private rented - private landlord",5.8,0,280
+"2017",2017,"Midlothian","Private rented - private landlord",5.7,0,290
+"2018",2018,"Midlothian","Private rented - private landlord",8.9,0,280
+"2019",2019,"Midlothian","Private rented - private landlord",6.4,0,290
+"2022",2022,"Midlothian","Private rented - private landlord",6.7,0,280
+"2023",2023,"Midlothian","Private rented - private landlord",5.3,0,250
+"2024",2024,"Midlothian","Private rented - private landlord",5.9,0,240
+"1999-2000",1999,"Midlothian","Private rented - rented from family/friends/employer",0,NA,610
+"2001-2002",2001,"Midlothian","Private rented - rented from family/friends/employer",0,NA,620
+"2003-2004",2003,"Midlothian","Private rented - rented from family/friends/employer",0,NA,560
+"2005-2006",2005,"Midlothian","Private rented - rented from family/friends/employer",0,NA,550
+"2007-2008",2007,"Midlothian","Private rented - rented from family/friends/employer",0,NA,520
+"2009-2010",2009,"Midlothian","Private rented - rented from family/friends/employer",1.9,0,570
+"2011",2011,"Midlothian","Private rented - rented from family/friends/employer",1.8,NA,280
+"2012",2012,"Midlothian","Private rented - rented from family/friends/employer",0.9,0,230
+"2013",2013,"Midlothian","Private rented - rented from family/friends/employer",2.4,0,280
+"2014",2014,"Midlothian","Private rented - rented from family/friends/employer",0.8,0,230
+"2015",2015,"Midlothian","Private rented - rented from family/friends/employer",1.3,0,220
+"2016",2016,"Midlothian","Private rented - rented from family/friends/employer",0.9,0,280
+"2017",2017,"Midlothian","Private rented - rented from family/friends/employer",1.2,0,290
+"2018",2018,"Midlothian","Private rented - rented from family/friends/employer",1.6,0,280
+"2019",2019,"Midlothian","Private rented - rented from family/friends/employer",0,NA,290
+"2022",2022,"Midlothian","Private rented - rented from family/friends/employer",1.5,0,280
+"2023",2023,"Midlothian","Private rented - rented from family/friends/employer",2.3,0,250
+"2024",2024,"Midlothian","Private rented - rented from family/friends/employer",0.8,0,240
+"1999-2000",1999,"Midlothian","Social rented",31,10000,610
+"2001-2002",2001,"Midlothian","Social rented",30.5,10000,620
+"2003-2004",2003,"Midlothian","Social rented",30.4,10000,560
+"2005-2006",2005,"Midlothian","Social rented",24.9,10000,550
+"2007-2008",2007,"Midlothian","Social rented",22,10000,520
+"2009-2010",2009,"Midlothian","Social rented",26.6,10000,570
+"2011",2011,"Midlothian","Social rented",25.8,NA,280
+"2012",2012,"Midlothian","Social rented",29.6,10000,230
+"2013",2013,"Midlothian","Social rented",24.9,10000,280
+"2014",2014,"Midlothian","Social rented",26.6,10000,230
+"2015",2015,"Midlothian","Social rented",24.3,10000,220
+"2016",2016,"Midlothian","Social rented",23.2,10000,280
+"2017",2017,"Midlothian","Social rented",24.8,10000,290
+"2018",2018,"Midlothian","Social rented",22.7,10000,280
+"2019",2019,"Midlothian","Social rented",26.7,10000,290
+"2022",2022,"Midlothian","Social rented",24.4,10000,280
+"2023",2023,"Midlothian","Social rented",20.1,10000,250
+"2024",2024,"Midlothian","Social rented",25,10000,240
+"1999-2000",1999,"Midlothian","Social rented - housing assoc./co-op/char. trust",7.4,0,610
+"2001-2002",2001,"Midlothian","Social rented - housing assoc./co-op/char. trust",9.3,0,620
+"2003-2004",2003,"Midlothian","Social rented - housing assoc./co-op/char. trust",11.2,0,560
+"2005-2006",2005,"Midlothian","Social rented - housing assoc./co-op/char. trust",7.4,0,550
+"2007-2008",2007,"Midlothian","Social rented - housing assoc./co-op/char. trust",5.9,0,520
+"2009-2010",2009,"Midlothian","Social rented - housing assoc./co-op/char. trust",7.1,0,570
+"2011",2011,"Midlothian","Social rented - housing assoc./co-op/char. trust",6.9,NA,280
+"2012",2012,"Midlothian","Social rented - housing assoc./co-op/char. trust",10.2,0,230
+"2013",2013,"Midlothian","Social rented - housing assoc./co-op/char. trust",7.1,0,280
+"2014",2014,"Midlothian","Social rented - housing assoc./co-op/char. trust",6.5,0,230
+"2015",2015,"Midlothian","Social rented - housing assoc./co-op/char. trust",6.6,0,220
+"2016",2016,"Midlothian","Social rented - housing assoc./co-op/char. trust",8.6,0,280
+"2017",2017,"Midlothian","Social rented - housing assoc./co-op/char. trust",9.4,0,290
+"2018",2018,"Midlothian","Social rented - housing assoc./co-op/char. trust",5.2,0,280
+"2019",2019,"Midlothian","Social rented - housing assoc./co-op/char. trust",11.3,0,290
+"2022",2022,"Midlothian","Social rented - housing assoc./co-op/char. trust",11.3,0,280
+"2023",2023,"Midlothian","Social rented - housing assoc./co-op/char. trust",7.3,0,250
+"2024",2024,"Midlothian","Social rented - housing assoc./co-op/char. trust",6.8,0,240
+"1999-2000",1999,"Midlothian","Social rented - local authority",23.6,10000,610
+"2001-2002",2001,"Midlothian","Social rented - local authority",21.3,10000,620
+"2003-2004",2003,"Midlothian","Social rented - local authority",19.3,10000,560
+"2005-2006",2005,"Midlothian","Social rented - local authority",17.5,10000,550
+"2007-2008",2007,"Midlothian","Social rented - local authority",16,10000,520
+"2009-2010",2009,"Midlothian","Social rented - local authority",19.5,10000,570
+"2011",2011,"Midlothian","Social rented - local authority",18.9,NA,280
+"2012",2012,"Midlothian","Social rented - local authority",19.3,10000,230
+"2013",2013,"Midlothian","Social rented - local authority",17.8,10000,280
+"2014",2014,"Midlothian","Social rented - local authority",20.1,10000,230
+"2015",2015,"Midlothian","Social rented - local authority",17.8,10000,220
+"2016",2016,"Midlothian","Social rented - local authority",14.6,10000,280
+"2017",2017,"Midlothian","Social rented - local authority",15.4,10000,290
+"2018",2018,"Midlothian","Social rented - local authority",17.5,10000,280
+"2019",2019,"Midlothian","Social rented - local authority",15.4,10000,290
+"2022",2022,"Midlothian","Social rented - local authority",13.1,10000,280
+"2023",2023,"Midlothian","Social rented - local authority",12.8,10000,250
+"2024",2024,"Midlothian","Social rented - local authority",18.3,10000,240
+"1999-2000",1999,"Scotland","Other",1.8,40000,30230
+"2001-2002",2001,"Scotland","Other",1.7,40000,30640
+"2003-2004",2003,"Scotland","Other",1.9,40000,30820
+"2005-2006",2005,"Scotland","Other",2,50000,31010
+"2007-2008",2007,"Scotland","Other",1.8,40000,27220
+"2009-2010",2009,"Scotland","Other",1.5,40000,28400
+"2011",2011,"Scotland","Other",1.6,40000,14360
+"2012",2012,"Scotland","Other",1.6,40000,10640
+"2013",2013,"Scotland","Other",2.2,50000,10650
+"2014",2014,"Scotland","Other",1.7,40000,10630
+"2015",2015,"Scotland","Other",1.4,30000,10330
+"2016",2016,"Scotland","Other",1.2,30000,10470
+"2017",2017,"Scotland","Other",1.4,30000,10680
+"2018",2018,"Scotland","Other",1.1,30000,10530
+"2019",2019,"Scotland","Other",1.1,30000,10580
+"2022",2022,"Scotland","Other",0.9,20000,10550
+"2023",2023,"Scotland","Other",1,20000,10540
+"2024",2024,"Scotland","Other",1,30000,10470
+"1999-2000",1999,"Scotland","Owner occupied",61.8,1350000,30230
+"2001-2002",2001,"Scotland","Owner occupied",64.2,1420000,30640
+"2003-2004",2003,"Scotland","Owner occupied",64.9,1460000,30820
+"2005-2006",2005,"Scotland","Owner occupied",65.6,1510000,31010
+"2007-2008",2007,"Scotland","Owner occupied",65.8,1540000,27220
+"2009-2010",2009,"Scotland","Owner occupied",65.4,1550000,28400
+"2011",2011,"Scotland","Owner occupied",63.9,1520000,14360
+"2012",2012,"Scotland","Owner occupied",62.5,1490000,10640
+"2013",2013,"Scotland","Owner occupied",61.4,1470000,10650
+"2014",2014,"Scotland","Owner occupied",60.3,1450000,10630
+"2015",2015,"Scotland","Owner occupied",60.9,1470000,10330
+"2016",2016,"Scotland","Owner occupied",60.8,1480000,10470
+"2017",2017,"Scotland","Owner occupied",61.6,1510000,10680
+"2018",2018,"Scotland","Owner occupied",61.8,1520000,10530
+"2019",2019,"Scotland","Owner occupied",61.6,1520000,10580
+"2022",2022,"Scotland","Owner occupied",64.6,1630000,10550
+"2023",2023,"Scotland","Owner occupied",63.6,1610000,10540
+"2024",2024,"Scotland","Owner occupied",63.1,1610000,10470
+"1999-2000",1999,"Scotland","Owner occupied - buying with loan/mortgage",38.6,840000,30230
+"2001-2002",2001,"Scotland","Owner occupied - buying with loan/mortgage",39.3,870000,30640
+"2003-2004",2003,"Scotland","Owner occupied - buying with loan/mortgage",38.2,860000,30820
+"2005-2006",2005,"Scotland","Owner occupied - buying with loan/mortgage",37.3,860000,31010
+"2007-2008",2007,"Scotland","Owner occupied - buying with loan/mortgage",36.1,840000,27220
+"2009-2010",2009,"Scotland","Owner occupied - buying with loan/mortgage",35.5,840000,28400
+"2011",2011,"Scotland","Owner occupied - buying with loan/mortgage",33.9,810000,14360
+"2012",2012,"Scotland","Owner occupied - buying with loan/mortgage",32,760000,10640
+"2013",2013,"Scotland","Owner occupied - buying with loan/mortgage",31.9,770000,10650
+"2014",2014,"Scotland","Owner occupied - buying with loan/mortgage",30,720000,10630
+"2015",2015,"Scotland","Owner occupied - buying with loan/mortgage",29.7,720000,10330
+"2016",2016,"Scotland","Owner occupied - buying with loan/mortgage",29.2,710000,10470
+"2017",2017,"Scotland","Owner occupied - buying with loan/mortgage",29.2,720000,10680
+"2018",2018,"Scotland","Owner occupied - buying with loan/mortgage",29.2,720000,10530
+"2019",2019,"Scotland","Owner occupied - buying with loan/mortgage",28.7,710000,10580
+"2022",2022,"Scotland","Owner occupied - buying with loan/mortgage",28.3,710000,10550
+"2023",2023,"Scotland","Owner occupied - buying with loan/mortgage",27.2,690000,10540
+"2024",2024,"Scotland","Owner occupied - buying with loan/mortgage",27.3,7e+05,10470
+"1999-2000",1999,"Scotland","Owner occupied - owned outright",23.3,510000,30230
+"2001-2002",2001,"Scotland","Owner occupied - owned outright",24.9,550000,30640
+"2003-2004",2003,"Scotland","Owner occupied - owned outright",26.7,6e+05,30820
+"2005-2006",2005,"Scotland","Owner occupied - owned outright",28.3,650000,31010
+"2007-2008",2007,"Scotland","Owner occupied - owned outright",29.7,690000,27220
+"2009-2010",2009,"Scotland","Owner occupied - owned outright",29.9,710000,28400
+"2011",2011,"Scotland","Owner occupied - owned outright",30,710000,14360
+"2012",2012,"Scotland","Owner occupied - owned outright",30.5,730000,10640
+"2013",2013,"Scotland","Owner occupied - owned outright",29.5,7e+05,10650
+"2014",2014,"Scotland","Owner occupied - owned outright",30.3,730000,10630
+"2015",2015,"Scotland","Owner occupied - owned outright",31.2,750000,10330
+"2016",2016,"Scotland","Owner occupied - owned outright",31.6,770000,10470
+"2017",2017,"Scotland","Owner occupied - owned outright",32.4,790000,10680
+"2018",2018,"Scotland","Owner occupied - owned outright",32.6,8e+05,10530
+"2019",2019,"Scotland","Owner occupied - owned outright",32.9,810000,10580
+"2022",2022,"Scotland","Owner occupied - owned outright",36.3,910000,10550
+"2023",2023,"Scotland","Owner occupied - owned outright",36.4,920000,10540
+"2024",2024,"Scotland","Owner occupied - owned outright",35.8,910000,10470
+"1999-2000",1999,"Scotland","Private rented",5.5,120000,30230
+"2001-2002",2001,"Scotland","Private rented",6.2,140000,30640
+"2003-2004",2003,"Scotland","Private rented",6.7,150000,30820
+"2005-2006",2005,"Scotland","Private rented",7.7,180000,31010
+"2007-2008",2007,"Scotland","Private rented",9,210000,27220
+"2009-2010",2009,"Scotland","Private rented",10.6,250000,28400
+"2011",2011,"Scotland","Private rented",11.3,270000,14360
+"2012",2012,"Scotland","Private rented",13.2,310000,10640
+"2013",2013,"Scotland","Private rented",13.3,320000,10650
+"2014",2014,"Scotland","Private rented",13.7,330000,10630
+"2015",2015,"Scotland","Private rented",14.4,350000,10330
+"2016",2016,"Scotland","Private rented",14.9,360000,10470
+"2017",2017,"Scotland","Private rented",14.7,360000,10680
+"2018",2018,"Scotland","Private rented",13.8,340000,10530
+"2019",2019,"Scotland","Private rented",13.8,340000,10580
+"2022",2022,"Scotland","Private rented",12.6,320000,10550
+"2023",2023,"Scotland","Private rented",13,330000,10540
+"2024",2024,"Scotland","Private rented",12.6,320000,10470
+"1999-2000",1999,"Scotland","Private rented - private landlord",5.5,120000,30230
+"2001-2002",2001,"Scotland","Private rented - private landlord",6.2,140000,30640
+"2003-2004",2003,"Scotland","Private rented - private landlord",6.7,150000,30820
+"2005-2006",2005,"Scotland","Private rented - private landlord",7.7,180000,31010
+"2007-2008",2007,"Scotland","Private rented - private landlord",9,210000,27220
+"2009-2010",2009,"Scotland","Private rented - private landlord",8.6,2e+05,28400
+"2011",2011,"Scotland","Private rented - private landlord",9.8,230000,14360
+"2012",2012,"Scotland","Private rented - private landlord",11.4,270000,10640
+"2013",2013,"Scotland","Private rented - private landlord",11.4,280000,10650
+"2014",2014,"Scotland","Private rented - private landlord",12,290000,10630
+"2015",2015,"Scotland","Private rented - private landlord",12.7,310000,10330
+"2016",2016,"Scotland","Private rented - private landlord",13,320000,10470
+"2017",2017,"Scotland","Private rented - private landlord",12.8,310000,10680
+"2018",2018,"Scotland","Private rented - private landlord",11.8,290000,10530
+"2019",2019,"Scotland","Private rented - private landlord",12.1,3e+05,10580
+"2022",2022,"Scotland","Private rented - private landlord",11.1,280000,10550
+"2023",2023,"Scotland","Private rented - private landlord",11.4,290000,10540
+"2024",2024,"Scotland","Private rented - private landlord",11.1,280000,10470
+"1999-2000",1999,"Scotland","Private rented - rented from family/friends/employer",0,NA,30230
+"2001-2002",2001,"Scotland","Private rented - rented from family/friends/employer",0,NA,30640
+"2003-2004",2003,"Scotland","Private rented - rented from family/friends/employer",0,NA,30820
+"2005-2006",2005,"Scotland","Private rented - rented from family/friends/employer",0,NA,31010
+"2007-2008",2007,"Scotland","Private rented - rented from family/friends/employer",0,NA,27220
+"2009-2010",2009,"Scotland","Private rented - rented from family/friends/employer",2,50000,28400
+"2011",2011,"Scotland","Private rented - rented from family/friends/employer",1.5,30000,14360
+"2012",2012,"Scotland","Private rented - rented from family/friends/employer",1.8,40000,10640
+"2013",2013,"Scotland","Private rented - rented from family/friends/employer",1.9,50000,10650
+"2014",2014,"Scotland","Private rented - rented from family/friends/employer",1.7,40000,10630
+"2015",2015,"Scotland","Private rented - rented from family/friends/employer",1.7,40000,10330
+"2016",2016,"Scotland","Private rented - rented from family/friends/employer",1.9,50000,10470
+"2017",2017,"Scotland","Private rented - rented from family/friends/employer",1.9,50000,10680
+"2018",2018,"Scotland","Private rented - rented from family/friends/employer",2,50000,10530
+"2019",2019,"Scotland","Private rented - rented from family/friends/employer",1.7,40000,10580
+"2022",2022,"Scotland","Private rented - rented from family/friends/employer",1.5,40000,10550
+"2023",2023,"Scotland","Private rented - rented from family/friends/employer",1.6,40000,10540
+"2024",2024,"Scotland","Private rented - rented from family/friends/employer",1.5,40000,10470
+"1999-2000",1999,"Scotland","Social rented",30.9,670000,30230
+"2001-2002",2001,"Scotland","Social rented",27.9,620000,30640
+"2003-2004",2003,"Scotland","Social rented",26.5,6e+05,30820
+"2005-2006",2005,"Scotland","Social rented",24.7,570000,31010
+"2007-2008",2007,"Scotland","Social rented",23.4,550000,27220
+"2009-2010",2009,"Scotland","Social rented",22.5,530000,28400
+"2011",2011,"Scotland","Social rented",23.2,550000,14360
+"2012",2012,"Scotland","Social rented",22.6,540000,10640
+"2013",2013,"Scotland","Social rented",23.1,550000,10650
+"2014",2014,"Scotland","Social rented",24.3,580000,10630
+"2015",2015,"Scotland","Social rented",23.4,560000,10330
+"2016",2016,"Scotland","Social rented",23,560000,10470
+"2017",2017,"Scotland","Social rented",22.3,550000,10680
+"2018",2018,"Scotland","Social rented",23.4,580000,10530
+"2019",2019,"Scotland","Social rented",23.5,580000,10580
+"2022",2022,"Scotland","Social rented",21.8,550000,10550
+"2023",2023,"Scotland","Social rented",22.4,570000,10540
+"2024",2024,"Scotland","Social rented",23.3,590000,10470
+"1999-2000",1999,"Scotland","Social rented - housing assoc./co-op/char. trust",5.1,110000,30230
+"2001-2002",2001,"Scotland","Social rented - housing assoc./co-op/char. trust",5.5,120000,30640
+"2003-2004",2003,"Scotland","Social rented - housing assoc./co-op/char. trust",7.1,160000,30820
+"2005-2006",2005,"Scotland","Social rented - housing assoc./co-op/char. trust",7.6,170000,31010
+"2007-2008",2007,"Scotland","Social rented - housing assoc./co-op/char. trust",8.1,190000,27220
+"2009-2010",2009,"Scotland","Social rented - housing assoc./co-op/char. trust",8.4,2e+05,28400
+"2011",2011,"Scotland","Social rented - housing assoc./co-op/char. trust",8.6,210000,14360
+"2012",2012,"Scotland","Social rented - housing assoc./co-op/char. trust",9.3,220000,10640
+"2013",2013,"Scotland","Social rented - housing assoc./co-op/char. trust",9.5,230000,10650
+"2014",2014,"Scotland","Social rented - housing assoc./co-op/char. trust",10.5,250000,10630
+"2015",2015,"Scotland","Social rented - housing assoc./co-op/char. trust",10,240000,10330
+"2016",2016,"Scotland","Social rented - housing assoc./co-op/char. trust",10,240000,10470
+"2017",2017,"Scotland","Social rented - housing assoc./co-op/char. trust",9,220000,10680
+"2018",2018,"Scotland","Social rented - housing assoc./co-op/char. trust",9.1,220000,10530
+"2019",2019,"Scotland","Social rented - housing assoc./co-op/char. trust",9.6,240000,10580
+"2022",2022,"Scotland","Social rented - housing assoc./co-op/char. trust",9.4,240000,10550
+"2023",2023,"Scotland","Social rented - housing assoc./co-op/char. trust",10.1,260000,10540
+"2024",2024,"Scotland","Social rented - housing assoc./co-op/char. trust",9.5,240000,10470
+"1999-2000",1999,"Scotland","Social rented - local authority",25.8,560000,30230
+"2001-2002",2001,"Scotland","Social rented - local authority",22.4,5e+05,30640
+"2003-2004",2003,"Scotland","Social rented - local authority",19.4,440000,30820
+"2005-2006",2005,"Scotland","Social rented - local authority",17.1,390000,31010
+"2007-2008",2007,"Scotland","Social rented - local authority",15.3,360000,27220
+"2009-2010",2009,"Scotland","Social rented - local authority",14.1,330000,28400
+"2011",2011,"Scotland","Social rented - local authority",14.5,350000,14360
+"2012",2012,"Scotland","Social rented - local authority",13.3,320000,10640
+"2013",2013,"Scotland","Social rented - local authority",13.7,330000,10650
+"2014",2014,"Scotland","Social rented - local authority",13.8,330000,10630
+"2015",2015,"Scotland","Social rented - local authority",13.3,320000,10330
+"2016",2016,"Scotland","Social rented - local authority",13,320000,10470
+"2017",2017,"Scotland","Social rented - local authority",13.3,330000,10680
+"2018",2018,"Scotland","Social rented - local authority",14.3,350000,10530
+"2019",2019,"Scotland","Social rented - local authority",13.9,340000,10580
+"2022",2022,"Scotland","Social rented - local authority",12.4,310000,10550
+"2023",2023,"Scotland","Social rented - local authority",12.3,310000,10540
+"2024",2024,"Scotland","Social rented - local authority",13.7,350000,10470
+"1999-2000",1999,"West Lothian","Other",0.8,0,820
+"2001-2002",2001,"West Lothian","Other",0.5,0,800
+"2003-2004",2003,"West Lothian","Other",0.9,0,890
+"2005-2006",2005,"West Lothian","Other",0.7,0,910
+"2007-2008",2007,"West Lothian","Other",1.4,0,640
+"2009-2010",2009,"West Lothian","Other",2.1,0,690
+"2011",2011,"West Lothian","Other",5.1,NA,370
+"2012",2012,"West Lothian","Other",0.9,0,280
+"2013",2013,"West Lothian","Other",1.8,0,280
+"2014",2014,"West Lothian","Other",1.6,0,230
+"2015",2015,"West Lothian","Other",0.4,0,250
+"2016",2016,"West Lothian","Other",1,0,260
+"2017",2017,"West Lothian","Other",0.9,0,320
+"2018",2018,"West Lothian","Other",0,NA,270
+"2019",2019,"West Lothian","Other",1.3,0,250
+"2022",2022,"West Lothian","Other",0.9,0,220
+"2023",2023,"West Lothian","Other",0.7,0,240
+"2024",2024,"West Lothian","Other",0.7,0,250
+"1999-2000",1999,"West Lothian","Owner occupied",62.8,40000,820
+"2001-2002",2001,"West Lothian","Owner occupied",63.5,40000,800
+"2003-2004",2003,"West Lothian","Owner occupied",68.6,50000,890
+"2005-2006",2005,"West Lothian","Owner occupied",66.7,50000,910
+"2007-2008",2007,"West Lothian","Owner occupied",66.2,50000,640
+"2009-2010",2009,"West Lothian","Owner occupied",67.6,50000,690
+"2011",2011,"West Lothian","Owner occupied",63,NA,370
+"2012",2012,"West Lothian","Owner occupied",65,50000,280
+"2013",2013,"West Lothian","Owner occupied",57.3,40000,280
+"2014",2014,"West Lothian","Owner occupied",66.6,50000,230
+"2015",2015,"West Lothian","Owner occupied",55.6,40000,250
+"2016",2016,"West Lothian","Owner occupied",67.3,50000,260
+"2017",2017,"West Lothian","Owner occupied",55.4,40000,320
+"2018",2018,"West Lothian","Owner occupied",61.5,50000,270
+"2019",2019,"West Lothian","Owner occupied",63,50000,250
+"2022",2022,"West Lothian","Owner occupied",66.3,50000,220
+"2023",2023,"West Lothian","Owner occupied",64.9,50000,240
+"2024",2024,"West Lothian","Owner occupied",65.1,50000,250
+"1999-2000",1999,"West Lothian","Owner occupied - buying with loan/mortgage",48.8,30000,820
+"2001-2002",2001,"West Lothian","Owner occupied - buying with loan/mortgage",48.4,30000,800
+"2003-2004",2003,"West Lothian","Owner occupied - buying with loan/mortgage",47.3,30000,890
+"2005-2006",2005,"West Lothian","Owner occupied - buying with loan/mortgage",42.3,30000,910
+"2007-2008",2007,"West Lothian","Owner occupied - buying with loan/mortgage",42.6,30000,640
+"2009-2010",2009,"West Lothian","Owner occupied - buying with loan/mortgage",40.9,30000,690
+"2011",2011,"West Lothian","Owner occupied - buying with loan/mortgage",40.2,NA,370
+"2012",2012,"West Lothian","Owner occupied - buying with loan/mortgage",38.6,30000,280
+"2013",2013,"West Lothian","Owner occupied - buying with loan/mortgage",37.5,30000,280
+"2014",2014,"West Lothian","Owner occupied - buying with loan/mortgage",36.1,30000,230
+"2015",2015,"West Lothian","Owner occupied - buying with loan/mortgage",27.2,20000,250
+"2016",2016,"West Lothian","Owner occupied - buying with loan/mortgage",37.5,30000,260
+"2017",2017,"West Lothian","Owner occupied - buying with loan/mortgage",25.7,20000,320
+"2018",2018,"West Lothian","Owner occupied - buying with loan/mortgage",28.9,20000,270
+"2019",2019,"West Lothian","Owner occupied - buying with loan/mortgage",34.4,30000,250
+"2022",2022,"West Lothian","Owner occupied - buying with loan/mortgage",34.9,30000,220
+"2023",2023,"West Lothian","Owner occupied - buying with loan/mortgage",32.7,30000,240
+"2024",2024,"West Lothian","Owner occupied - buying with loan/mortgage",29.7,20000,250
+"1999-2000",1999,"West Lothian","Owner occupied - owned outright",14,10000,820
+"2001-2002",2001,"West Lothian","Owner occupied - owned outright",15.1,10000,800
+"2003-2004",2003,"West Lothian","Owner occupied - owned outright",21.3,10000,890
+"2005-2006",2005,"West Lothian","Owner occupied - owned outright",24.4,20000,910
+"2007-2008",2007,"West Lothian","Owner occupied - owned outright",23.6,20000,640
+"2009-2010",2009,"West Lothian","Owner occupied - owned outright",26.7,20000,690
+"2011",2011,"West Lothian","Owner occupied - owned outright",22.9,NA,370
+"2012",2012,"West Lothian","Owner occupied - owned outright",26.4,20000,280
+"2013",2013,"West Lothian","Owner occupied - owned outright",19.9,10000,280
+"2014",2014,"West Lothian","Owner occupied - owned outright",30.5,20000,230
+"2015",2015,"West Lothian","Owner occupied - owned outright",28.4,20000,250
+"2016",2016,"West Lothian","Owner occupied - owned outright",29.8,20000,260
+"2017",2017,"West Lothian","Owner occupied - owned outright",29.7,20000,320
+"2018",2018,"West Lothian","Owner occupied - owned outright",32.6,30000,270
+"2019",2019,"West Lothian","Owner occupied - owned outright",28.6,20000,250
+"2022",2022,"West Lothian","Owner occupied - owned outright",31.4,30000,220
+"2023",2023,"West Lothian","Owner occupied - owned outright",32.1,30000,240
+"2024",2024,"West Lothian","Owner occupied - owned outright",35.4,30000,250
+"1999-2000",1999,"West Lothian","Private rented",1,0,820
+"2001-2002",2001,"West Lothian","Private rented",2.2,0,800
+"2003-2004",2003,"West Lothian","Private rented",2.9,0,890
+"2005-2006",2005,"West Lothian","Private rented",4,0,910
+"2007-2008",2007,"West Lothian","Private rented",6.1,0,640
+"2009-2010",2009,"West Lothian","Private rented",7.6,10000,690
+"2011",2011,"West Lothian","Private rented",8.3,NA,370
+"2012",2012,"West Lothian","Private rented",12.1,10000,280
+"2013",2013,"West Lothian","Private rented",10.1,10000,280
+"2014",2014,"West Lothian","Private rented",10.1,10000,230
+"2015",2015,"West Lothian","Private rented",20.1,20000,250
+"2016",2016,"West Lothian","Private rented",10.7,10000,260
+"2017",2017,"West Lothian","Private rented",13.9,10000,320
+"2018",2018,"West Lothian","Private rented",10.6,10000,270
+"2019",2019,"West Lothian","Private rented",11.1,10000,250
+"2022",2022,"West Lothian","Private rented",11.3,10000,220
+"2023",2023,"West Lothian","Private rented",7.6,10000,240
+"2024",2024,"West Lothian","Private rented",9.1,10000,250
+"1999-2000",1999,"West Lothian","Private rented - private landlord",1,0,820
+"2001-2002",2001,"West Lothian","Private rented - private landlord",2.2,0,800
+"2003-2004",2003,"West Lothian","Private rented - private landlord",2.9,0,890
+"2005-2006",2005,"West Lothian","Private rented - private landlord",4,0,910
+"2007-2008",2007,"West Lothian","Private rented - private landlord",6.1,0,640
+"2009-2010",2009,"West Lothian","Private rented - private landlord",7.1,10000,690
+"2011",2011,"West Lothian","Private rented - private landlord",7.5,NA,370
+"2012",2012,"West Lothian","Private rented - private landlord",10.7,10000,280
+"2013",2013,"West Lothian","Private rented - private landlord",9,10000,280
+"2014",2014,"West Lothian","Private rented - private landlord",10.1,10000,230
+"2015",2015,"West Lothian","Private rented - private landlord",15.5,10000,250
+"2016",2016,"West Lothian","Private rented - private landlord",10.2,10000,260
+"2017",2017,"West Lothian","Private rented - private landlord",13,10000,320
+"2018",2018,"West Lothian","Private rented - private landlord",8.8,10000,270
+"2019",2019,"West Lothian","Private rented - private landlord",9,10000,250
+"2022",2022,"West Lothian","Private rented - private landlord",10,10000,220
+"2023",2023,"West Lothian","Private rented - private landlord",5.9,0,240
+"2024",2024,"West Lothian","Private rented - private landlord",8.3,10000,250
+"1999-2000",1999,"West Lothian","Private rented - rented from family/friends/employer",0,NA,820
+"2001-2002",2001,"West Lothian","Private rented - rented from family/friends/employer",0,NA,800
+"2003-2004",2003,"West Lothian","Private rented - rented from family/friends/employer",0,NA,890
+"2005-2006",2005,"West Lothian","Private rented - rented from family/friends/employer",0,NA,910
+"2007-2008",2007,"West Lothian","Private rented - rented from family/friends/employer",0,NA,640
+"2009-2010",2009,"West Lothian","Private rented - rented from family/friends/employer",0.5,0,690
+"2011",2011,"West Lothian","Private rented - rented from family/friends/employer",0.8,NA,370
+"2012",2012,"West Lothian","Private rented - rented from family/friends/employer",1.3,0,280
+"2013",2013,"West Lothian","Private rented - rented from family/friends/employer",1.1,0,280
+"2014",2014,"West Lothian","Private rented - rented from family/friends/employer",0,NA,230
+"2015",2015,"West Lothian","Private rented - rented from family/friends/employer",4.6,0,250
+"2016",2016,"West Lothian","Private rented - rented from family/friends/employer",0.5,0,260
+"2017",2017,"West Lothian","Private rented - rented from family/friends/employer",0.8,0,320
+"2018",2018,"West Lothian","Private rented - rented from family/friends/employer",1.8,0,270
+"2019",2019,"West Lothian","Private rented - rented from family/friends/employer",2,0,250
+"2022",2022,"West Lothian","Private rented - rented from family/friends/employer",1.4,0,220
+"2023",2023,"West Lothian","Private rented - rented from family/friends/employer",1.7,0,240
+"2024",2024,"West Lothian","Private rented - rented from family/friends/employer",0.8,0,250
+"1999-2000",1999,"West Lothian","Social rented",35.4,20000,820
+"2001-2002",2001,"West Lothian","Social rented",33.8,20000,800
+"2003-2004",2003,"West Lothian","Social rented",27.6,20000,890
+"2005-2006",2005,"West Lothian","Social rented",28.6,20000,910
+"2007-2008",2007,"West Lothian","Social rented",26.3,20000,640
+"2009-2010",2009,"West Lothian","Social rented",22.7,20000,690
+"2011",2011,"West Lothian","Social rented",23.5,NA,370
+"2012",2012,"West Lothian","Social rented",22,20000,280
+"2013",2013,"West Lothian","Social rented",30.8,20000,280
+"2014",2014,"West Lothian","Social rented",21.7,20000,230
+"2015",2015,"West Lothian","Social rented",23.8,20000,250
+"2016",2016,"West Lothian","Social rented",21,20000,260
+"2017",2017,"West Lothian","Social rented",29.9,20000,320
+"2018",2018,"West Lothian","Social rented",27.9,20000,270
+"2019",2019,"West Lothian","Social rented",24.7,20000,250
+"2022",2022,"West Lothian","Social rented",21.5,20000,220
+"2023",2023,"West Lothian","Social rented",26.8,20000,240
+"2024",2024,"West Lothian","Social rented",25.1,20000,250
+"1999-2000",1999,"West Lothian","Social rented - housing assoc./co-op/char. trust",6.2,0,820
+"2001-2002",2001,"West Lothian","Social rented - housing assoc./co-op/char. trust",7.2,0,800
+"2003-2004",2003,"West Lothian","Social rented - housing assoc./co-op/char. trust",6.1,0,890
+"2005-2006",2005,"West Lothian","Social rented - housing assoc./co-op/char. trust",8.2,10000,910
+"2007-2008",2007,"West Lothian","Social rented - housing assoc./co-op/char. trust",8,10000,640
+"2009-2010",2009,"West Lothian","Social rented - housing assoc./co-op/char. trust",6.3,0,690
+"2011",2011,"West Lothian","Social rented - housing assoc./co-op/char. trust",6.9,NA,370
+"2012",2012,"West Lothian","Social rented - housing assoc./co-op/char. trust",8.2,10000,280
+"2013",2013,"West Lothian","Social rented - housing assoc./co-op/char. trust",6.8,0,280
+"2014",2014,"West Lothian","Social rented - housing assoc./co-op/char. trust",7.2,10000,230
+"2015",2015,"West Lothian","Social rented - housing assoc./co-op/char. trust",9.9,10000,250
+"2016",2016,"West Lothian","Social rented - housing assoc./co-op/char. trust",7.3,10000,260
+"2017",2017,"West Lothian","Social rented - housing assoc./co-op/char. trust",8.5,10000,320
+"2018",2018,"West Lothian","Social rented - housing assoc./co-op/char. trust",7.6,10000,270
+"2019",2019,"West Lothian","Social rented - housing assoc./co-op/char. trust",6,0,250
+"2022",2022,"West Lothian","Social rented - housing assoc./co-op/char. trust",7.1,10000,220
+"2023",2023,"West Lothian","Social rented - housing assoc./co-op/char. trust",10.1,10000,240
+"2024",2024,"West Lothian","Social rented - housing assoc./co-op/char. trust",7.3,10000,250
+"1999-2000",1999,"West Lothian","Social rented - local authority",29.2,20000,820
+"2001-2002",2001,"West Lothian","Social rented - local authority",26.5,20000,800
+"2003-2004",2003,"West Lothian","Social rented - local authority",21.5,10000,890
+"2005-2006",2005,"West Lothian","Social rented - local authority",20.4,10000,910
+"2007-2008",2007,"West Lothian","Social rented - local authority",18.3,10000,640
+"2009-2010",2009,"West Lothian","Social rented - local authority",16.4,10000,690
+"2011",2011,"West Lothian","Social rented - local authority",16.6,NA,370
+"2012",2012,"West Lothian","Social rented - local authority",13.8,10000,280
+"2013",2013,"West Lothian","Social rented - local authority",24,20000,280
+"2014",2014,"West Lothian","Social rented - local authority",14.5,10000,230
+"2015",2015,"West Lothian","Social rented - local authority",13.9,10000,250
+"2016",2016,"West Lothian","Social rented - local authority",13.7,10000,260
+"2017",2017,"West Lothian","Social rented - local authority",21.4,20000,320
+"2018",2018,"West Lothian","Social rented - local authority",20.3,20000,270
+"2019",2019,"West Lothian","Social rented - local authority",18.6,10000,250
+"2022",2022,"West Lothian","Social rented - local authority",14.4,10000,220
+"2023",2023,"West Lothian","Social rented - local authority",16.7,10000,240
+"2024",2024,"West Lothian","Social rented - local authority",17.8,10000,250

@@ -136,7 +136,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     '<div class="group" id="measure"><span class="lab">Measure</span><span class="seg">' + buttons + '</span></div></div>' +
     '<div class="main"><div class="stage"><div class="lmap"></div><div class="legend"></div></div>' +
     '<aside class="side"><div class="detail" aria-live="polite">Loading…</div></aside></div>' +
-    '<p class="credit">Straight-line distances; low traffic areas are experimental. Data: OpenStreetMap contributors, Scotland’s Census 2022, City of Edinburgh Council; map by @edtiss</p>';
+    '<p class="credit">Low traffic areas are experimental. Data: OpenStreetMap contributors, Scotland’s Census 2022, City of Edinburgh Council; map by @edtiss</p>';
   var $ = function (s) { return root.querySelector(s); };
   var map = L.map($(".lmap"), { preferCanvas: true, zoomSnap: 0.25, minZoom: 9, maxZoom: 18, zoomControl: false }).setView([55.94, -3.22], 11.5);
   L.control.zoom({ position: "topright" }).addTo(map); map.attributionControl.setPrefix(false);
@@ -222,6 +222,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
       streets = d.groups.map(function (g) {
         var code = g[0], area = g[1] < 0 ? "" : d.areas[g[1]], name = g[2];
         var layer = L.polyline(g[3].map(unpack), { interactive: code > 0, smoothFactor: 1.2 }).addTo(streetLayer);
+        if (code && area) layer.bindTooltip(esc(area), { sticky: true, direction: "top", className: "edmap-tip" });   // the name shows as the pointer passes over
         if (code) layer.bindPopup(function () {
           return "<b>" + esc(name || "Unnamed street") + "</b><br>Low traffic (experimental)" + (area ? "<br>" + esc(area) : "") +
             (show_ === "both" ? "<br>Basic needs " + (standing(code) === 2 ? "" : "not ") + "within reach, " + by() : "");
@@ -246,7 +247,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
       var key = function (n, text) { return "<div class='key'><i style='background:" + streetTone(n) + "'></i>" + text + "</div>"; };
       $(".legend").hidden = false;
       $(".legend").innerHTML = !streets ? "Loading streets…" : (show_ === "both"
-        ? key(2, "Low traffic, basic needs in reach") + key(1, "Low traffic only") : key(1, "Low traffic street")) + key(0, "Other street");
+        ? key(2, "Low traffic, basic needs in reach") + key(1, "Low traffic only") : key(1, "Low traffic street (point at one for its name)")) + key(0, "Other street");
       return;
     }
     $(".legend").hidden = !!(sel && sel.pc);

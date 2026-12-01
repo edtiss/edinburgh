@@ -1,0 +1,36 @@
+---
+words-version: 197ca397b9edc640df2ddbc18efc9c12
+title: "Cost of collisions by ward"
+subtitle: "What police-reported collisions at junctions cost in each Edinburgh council ward, 2021 to 2025."
+date: 2026-12-01
+date-modified: 2026-09-24
+categories: [Road safety, Walking, Cycling]
+image: thumbnail.png
+description: "What road collisions at junctions cost in each Edinburgh ward, 2021 to 2025, by who was injured."
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/words.R")
+source("R/edchart.R")
+say <- words("collisions")
+gbpm <- function(x, d = 0) paste0("£", formatC(x / 1e6, format = "f", digits = d), "m")
+hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"]], "In a car" = jco_names[["blue"]],
+               "On a motorbike" = jco_names[["light_blue"]], "On a bus" = "#8F7700", "Others" = jco_names[["grey"]])
+d <- read.csv("projects/junction-costs/data/cost_by_ward.csv")
+m <- tapply(d$cost_gbp, list(d$ward, d$hurt), sum); m[is.na(m)] <- 0
+m <- m[order(-rowSums(m)), names(hurt_cols)]
+total <- sum(m); walkcycle <- sum(m[, c("On foot", "On a bike")])
+```
+
+`r say("wards_intro", top = rownames(m)[1], top_cost = gbpm(sum(m[1, ])), top_share = round(100 * sum(m[1, ]) / total), total = gbpm(total), second = rownames(m)[2], second_cost = gbpm(sum(m[2, ])))`
+
+```{r wards}
+edchart_bars(rownames(m), m, colours = hurt_cols, format = function(v) gbpm(v), key_title = "Injured:",
+             title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "police-reported collisions (STATS19)")
+```
+
+`r say("wards_walkcycle", share = round(100 * walkcycle / total))`
+
+[Back to the cost of collisions](index.qmd)

@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-11-29">
-<meta name="description" content="Homes, rents, house prices, pay and bedrooms in Edinburgh.">
+<meta name="description" content="How Edinburgh households own or rent their homes, and homes, rents, house prices, pay and bedrooms.">
 
 <title>Housing – Edinburgh Data Arsenal</title>
 <style>
@@ -127,70 +127,128 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <script>
+
 // A password screen over every page. This only keeps casual visitors out: the site's files are
+
 // public, so it is not security. Only a fingerprint of the password is stored here. To change it,
+
 // replace KEY with the SHA-256 of "edarsenal:" followed by the new password in lower case. @edtiss
+
 (function () {
+
   var KEY = "0c0e7c60caad3b22bfa1c7005c39d92bb3c5d5071c2fbd62850753df44624c2c", STORE = "ed-access";
+
   var open = false;
+
   try { open = localStorage.getItem(STORE) === KEY; } catch (e) {}
+
   if (open) return;
+
   var root = document.documentElement;
+
   root.classList.add("ed-locked");
+
   var style = document.createElement("style");
+
   style.textContent =
+
     "html.ed-locked{overflow:hidden}html.ed-locked body>*:not(.ed-gate){display:none!important}" +
+
     ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#fff;color:#1b2127;font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}" +
+
     ".ed-gate.dark{background:#101316;color:#e8ecef}" +
+
     ".ed-gate form{width:100%;max-width:340px}.ed-gate h1{font-size:22px;margin:0 0 8px}.ed-gate p{margin:0 0 14px}" +
+
     ".ed-gate a{color:#0073C2}.ed-gate.dark a{color:#7AA6DC}" +
+
     ".ed-gate input{display:block;width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;margin:0 0 10px;border:1px solid #868686;border-radius:8px;background:transparent;color:inherit}" +
+
     ".ed-gate button{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radius:8px;background:#0073C2;color:#fff;cursor:pointer}" +
+
     ".ed-gate .wrong{color:#CD534C;min-height:1.5em;margin:10px 0 0}";
+
   document.head.appendChild(style);
+
   function unlock() {
+
     root.classList.remove("ed-locked");
+
     var g = document.querySelector(".ed-gate"); if (g) g.remove();
+
     window.dispatchEvent(new Event("resize"));          // maps and charts measure themselves again
+
   }
+
   function check(word) {
+
     var bytes = new TextEncoder().encode("edarsenal:" + word.trim().toLowerCase());
+
     return crypto.subtle.digest("SHA-256", bytes).then(function (b) {
+
       return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("") === KEY;
+
     });
+
   }
+
   function build() {
+
     var dark = false;
+
     try { dark = localStorage.getItem("quarto-color-scheme") === "alternate" || /[?&]theme=dark/.test(location.search); } catch (e) {}
+
     var g = document.createElement("div");
+
     g.className = "ed-gate" + (dark ? " dark" : "");
+
     g.innerHTML = '<form><h1>Edinburgh Data Arsenal</h1>' +
+
       '<p>This site needs a password. Ask <a href="https://bsky.app/profile/edtiss.bsky.social" target="_top">@edtiss</a> for it.</p>' +
+
       '<input type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autocapitalize="none" required>' +
+
       '<button type="submit">Enter</button><p class="wrong" role="alert"></p></form>';
+
     document.body.appendChild(g);
+
     g.querySelector("form").addEventListener("submit", function (e) {
+
       e.preventDefault();
+
       var input = g.querySelector("input"), wrong = g.querySelector(".wrong");
+
       check(input.value).then(function (ok) {
+
         if (!ok) { wrong.textContent = "That password isn't right."; input.select(); return; }
+
         try { localStorage.setItem(STORE, KEY); } catch (x) {}
+
         unlock();
+
       }, function () { wrong.textContent = "This browser can't check the password."; });
+
     });
+
   }
+
   // unlocked in another tab or in the page around an embedded map
+
   window.addEventListener("storage", function (e) { if (e.key === STORE && e.newValue === KEY) unlock(); });
+
   if (document.body) build(); else document.addEventListener("DOMContentLoaded", build);
+
 })();
+
 </script>
 
 
+
 <meta property="og:title" content="Housing – Edinburgh Data Arsenal">
-<meta property="og:description" content="Homes, rents, house prices, pay and bedrooms in Edinburgh.">
+<meta property="og:description" content="How Edinburgh households own or rent their homes, and homes, rents, house prices, pay and bedrooms.">
 <meta property="og:site_name" content="Edinburgh Data Arsenal">
 <meta name="twitter:title" content="Housing – Edinburgh Data Arsenal">
-<meta name="twitter:description" content="Homes, rents, house prices, pay and bedrooms in Edinburgh.">
+<meta name="twitter:description" content="How Edinburgh households own or rent their homes, and homes, rents, house prices, pay and bedrooms.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -420,6 +478,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="dropdown-item" href="../../projects/junction-costs/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/junction-costs/wards.html">
+ <span class="dropdown-text">By ward</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -465,6 +527,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="dropdown-item" href="../../projects/neighbourhoods/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/neighbourhoods/wards.html">
+ <span class="dropdown-text">By ward</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -490,6 +556,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
         <li>
     <a class="dropdown-item" href="../../projects/justeat/map.html">
+ <span class="dropdown-text">Interactive map</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-path-comfort" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Path comfort</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-path-comfort">    
+        <li>
+    <a class="dropdown-item" href="../../projects/bounce/index.html">
+ <span class="dropdown-text">Analysis</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/bounce/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
     </ul>
@@ -533,7 +614,8 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#people-and-homes" id="toc-people-and-homes" class="nav-link active" data-scroll-target="#people-and-homes">People and homes</a></li>
+  <li><a href="#tenure" id="toc-tenure" class="nav-link active" data-scroll-target="#tenure">Tenure</a></li>
+  <li><a href="#people-and-homes" id="toc-people-and-homes" class="nav-link" data-scroll-target="#people-and-homes">People and homes</a></li>
   <li><a href="#rents-and-pay" id="toc-rents-and-pay" class="nav-link" data-scroll-target="#rents-and-pay">Rents and pay</a></li>
   <li><a href="#house-prices-and-pay" id="toc-house-prices-and-pay" class="nav-link" data-scroll-target="#house-prices-and-pay">House prices and pay</a></li>
   <li><a href="#bedrooms" id="toc-bedrooms" class="nav-link" data-scroll-target="#bedrooms">Bedrooms</a></li>
@@ -547,7 +629,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Housing</h1>
-<p class="subtitle lead">Dwellings, wages, rents, house prices and bedrooms in Edinburgh.</p>
+<p class="subtitle lead">Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Housing</div>
   </div>
@@ -555,7 +637,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 <div>
   <div class="description">
-    Homes, rents, house prices, pay and bedrooms in Edinburgh.
+    How Edinburgh households own or rent their homes, and homes, rents, house prices, pay and bedrooms.
   </div>
 </div>
 
@@ -607,7 +689,31 @@ document.addEventListener("change", function (e) {
   });
 });
 </script>
-<p>Since 2001 the number of homes in Edinburgh’s commuter area has grown faster than the population. Rents have kept pace with the minimum wage but risen much faster than median pay. There are around 175,000 spare bedrooms in Edinburgh, an average of 0.7 per household, but their distribution is uneven.</p>
+<p>The biggest change in Edinburgh’s housing is tenure. Since 1999 home ownership has fallen from about two thirds of households to about three in five, and private renting has doubled to around a quarter. By comparison, the number of homes has grown faster than the population, and rents have kept pace with the minimum wage but risen much faster than median pay. There are around 175,000 spare bedrooms in Edinburgh, an average of 0.7 per household, but their distribution is uneven.</p>
+<section id="tenure" class="level2">
+<h2 class="anchored" data-anchor-id="tenure">Tenure</h2>
+<p>In 1999, 68% of Edinburgh households owned their home and 12% rented privately. By 2024 ownership was 59% and private renting 25%, having reached 29% in 2014. Social renting fell from 19% to 16%.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Owning and renting</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Owners</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc side figure" role="group" aria-label="Households by tenure. Owned 59 latest; Private rented 25 latest; Social rented 16 latest"><figcaption><b class="edc-title">Households by tenure</b><span class="edc-sub">Share of Edinburgh households; Scottish Household Survey, no data for 2020 and 2021</span></figcaption><ul class="edc-key"><li><i style="background:#0073C2"></i>Owned</li><li><i style="background:#CD534C"></i>Private rented</li><li><i style="background:#8F7700"></i>Social rented</li></ul><div class="edc-lines"><div class="edc-plot"><span class="edc-gy" style="top:100.00%"><em>0</em></span><span class="edc-gy" style="top:75.00%"><em>20</em></span><span class="edc-gy" style="top:50.00%"><em>40</em></span><span class="edc-gy" style="top:25.00%"><em>60</em></span><span class="edc-gy" style="top:0.00%"><em>80</em></span><svg viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true"><polyline points="0.00,15.00 8.01,15.25 16.00,14.62 24.01,20.25 32.00,19.63 40.01,22.88 48.00,26.50 52.00,27.50 56.01,26.38 60.00,30.12 64.00,27.87 68.00,28.12 72.01,25.50 76.00,25.75 80.00,26.88 92.01,24.63 96.00,23.00 100.00,26.62" style="stroke:#0073C2"></polyline><polyline points="0.00,85.00 8.01,82.75 16.00,81.25 24.01,76.75 32.00,75.88 40.01,72.00 48.00,70.25 52.00,66.25 56.01,67.25 60.00,63.62 64.00,66.50 68.00,67.75 72.01,67.62 76.00,68.75 80.00,69.00 92.01,69.62 96.00,70.88 100.00,68.62" style="stroke:#CD534C"></polyline><polyline points="0.00,76.75 8.01,79.12 16.00,80.75 24.01,80.38 32.00,80.38 40.01,81.25 48.00,79.62 52.00,82.75 56.01,83.75 60.00,83.25 64.00,82.62 68.00,80.75 72.01,83.12 76.00,82.50 80.00,79.62 92.01,81.50 96.00,81.88 100.00,80.38" style="stroke:#8F7700"></polyline></svg><i style="left:0.00%;top:15.00%;background:#0073C2" title="Owned January 1999: 68"></i><i style="left:8.01%;top:15.25%;background:#0073C2" title="Owned January 2001: 68"></i><i style="left:16.00%;top:14.62%;background:#0073C2" title="Owned January 2003: 68"></i><i style="left:24.01%;top:20.25%;background:#0073C2" title="Owned January 2005: 64"></i><i style="left:32.00%;top:19.63%;background:#0073C2" title="Owned January 2007: 64"></i><i style="left:40.01%;top:22.88%;background:#0073C2" title="Owned January 2009: 62"></i><i style="left:48.00%;top:26.50%;background:#0073C2" title="Owned January 2011: 59"></i><i style="left:52.00%;top:27.50%;background:#0073C2" title="Owned January 2012: 58"></i><i style="left:56.01%;top:26.38%;background:#0073C2" title="Owned January 2013: 59"></i><i style="left:60.00%;top:30.12%;background:#0073C2" title="Owned January 2014: 56"></i><i style="left:64.00%;top:27.87%;background:#0073C2" title="Owned January 2015: 58"></i><i style="left:68.00%;top:28.12%;background:#0073C2" title="Owned January 2016: 58"></i><i style="left:72.01%;top:25.50%;background:#0073C2" title="Owned January 2017: 60"></i><i style="left:76.00%;top:25.75%;background:#0073C2" title="Owned January 2018: 59"></i><i style="left:80.00%;top:26.88%;background:#0073C2" title="Owned January 2019: 58"></i><i style="left:92.01%;top:24.63%;background:#0073C2" title="Owned January 2022: 60"></i><i style="left:96.00%;top:23.00%;background:#0073C2" title="Owned January 2023: 62"></i><i style="left:100.00%;top:26.62%;background:#0073C2" title="Owned January 2024: 59"></i><i style="left:0.00%;top:85.00%;background:#CD534C" title="Private rented January 1999: 12"></i><i style="left:8.01%;top:82.75%;background:#CD534C" title="Private rented January 2001: 14"></i><i style="left:16.00%;top:81.25%;background:#CD534C" title="Private rented January 2003: 15"></i><i style="left:24.01%;top:76.75%;background:#CD534C" title="Private rented January 2005: 19"></i><i style="left:32.00%;top:75.88%;background:#CD534C" title="Private rented January 2007: 19"></i><i style="left:40.01%;top:72.00%;background:#CD534C" title="Private rented January 2009: 22"></i><i style="left:48.00%;top:70.25%;background:#CD534C" title="Private rented January 2011: 24"></i><i style="left:52.00%;top:66.25%;background:#CD534C" title="Private rented January 2012: 27"></i><i style="left:56.01%;top:67.25%;background:#CD534C" title="Private rented January 2013: 26"></i><i style="left:60.00%;top:63.62%;background:#CD534C" title="Private rented January 2014: 29"></i><i style="left:64.00%;top:66.50%;background:#CD534C" title="Private rented January 2015: 27"></i><i style="left:68.00%;top:67.75%;background:#CD534C" title="Private rented January 2016: 26"></i><i style="left:72.01%;top:67.62%;background:#CD534C" title="Private rented January 2017: 26"></i><i style="left:76.00%;top:68.75%;background:#CD534C" title="Private rented January 2018: 25"></i><i style="left:80.00%;top:69.00%;background:#CD534C" title="Private rented January 2019: 25"></i><i style="left:92.01%;top:69.62%;background:#CD534C" title="Private rented January 2022: 24"></i><i style="left:96.00%;top:70.88%;background:#CD534C" title="Private rented January 2023: 23"></i><i style="left:100.00%;top:68.62%;background:#CD534C" title="Private rented January 2024: 25"></i><i style="left:0.00%;top:76.75%;background:#8F7700" title="Social rented January 1999: 19"></i><i style="left:8.01%;top:79.12%;background:#8F7700" title="Social rented January 2001: 17"></i><i style="left:16.00%;top:80.75%;background:#8F7700" title="Social rented January 2003: 15"></i><i style="left:24.01%;top:80.38%;background:#8F7700" title="Social rented January 2005: 16"></i><i style="left:32.00%;top:80.38%;background:#8F7700" title="Social rented January 2007: 16"></i><i style="left:40.01%;top:81.25%;background:#8F7700" title="Social rented January 2009: 15"></i><i style="left:48.00%;top:79.62%;background:#8F7700" title="Social rented January 2011: 16"></i><i style="left:52.00%;top:82.75%;background:#8F7700" title="Social rented January 2012: 14"></i><i style="left:56.01%;top:83.75%;background:#8F7700" title="Social rented January 2013: 13"></i><i style="left:60.00%;top:83.25%;background:#8F7700" title="Social rented January 2014: 13"></i><i style="left:64.00%;top:82.62%;background:#8F7700" title="Social rented January 2015: 14"></i><i style="left:68.00%;top:80.75%;background:#8F7700" title="Social rented January 2016: 15"></i><i style="left:72.01%;top:83.12%;background:#8F7700" title="Social rented January 2017: 14"></i><i style="left:76.00%;top:82.50%;background:#8F7700" title="Social rented January 2018: 14"></i><i style="left:80.00%;top:79.62%;background:#8F7700" title="Social rented January 2019: 16"></i><i style="left:92.01%;top:81.50%;background:#8F7700" title="Social rented January 2022: 15"></i><i style="left:96.00%;top:81.88%;background:#8F7700" title="Social rented January 2023: 14"></i><i style="left:100.00%;top:80.38%;background:#8F7700" title="Social rented January 2024: 16"></i></div><div class="edc-x"><span style="left:4.00%">2000</span><span style="left:44.00%">2010</span><span style="left:84.00%">2020</span></div></div><div class="edc-src">Data: Scottish Household Survey; graph by @edtiss</div></figure>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc side figure" role="group" aria-label="Owners with a mortgage and owners outright. With a mortgage 29 latest; Owned outright 29 latest"><figcaption><b class="edc-title">Owners with a mortgage and owners outright</b><span class="edc-sub">Share of Edinburgh households; Scottish Household Survey, no data for 2020 and 2021</span></figcaption><ul class="edc-key"><li><i style="background:#0073C2"></i>With a mortgage</li><li><i style="background:#7AA6DC"></i>Owned outright</li></ul><div class="edc-lines"><div class="edc-plot"><span class="edc-gy" style="top:100.00%"><em>0</em></span><span class="edc-gy" style="top:80.00%"><em>10</em></span><span class="edc-gy" style="top:60.00%"><em>20</em></span><span class="edc-gy" style="top:40.00%"><em>30</em></span><span class="edc-gy" style="top:20.00%"><em>40</em></span><span class="edc-gy" style="top:0.00%"><em>50</em></span><svg viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true"><polyline points="0.00,16.00 8.01,18.20 16.00,21.20 24.01,34.60 32.00,31.60 40.01,36.20 48.00,40.00 52.00,34.60 56.01,40.60 60.00,44.00 64.00,38.80 68.00,38.20 72.01,36.60 76.00,39.40 80.00,42.20 92.01,42.00 96.00,39.40 100.00,41.40" style="stroke:#0073C2"></polyline><polyline points="0.00,48.00 8.01,46.20 16.00,42.40 24.01,37.80 32.00,39.80 40.01,40.40 48.00,42.20 52.00,49.40 56.01,41.60 60.00,44.20 64.00,45.80 68.00,46.80 72.01,44.20 76.00,41.80 80.00,40.80 92.01,37.40 96.00,37.40 100.00,41.20" style="stroke:#7AA6DC"></polyline></svg><i style="left:0.00%;top:16.00%;background:#0073C2" title="With a mortgage January 1999: 42"></i><i style="left:8.01%;top:18.20%;background:#0073C2" title="With a mortgage January 2001: 41"></i><i style="left:16.00%;top:21.20%;background:#0073C2" title="With a mortgage January 2003: 39"></i><i style="left:24.01%;top:34.60%;background:#0073C2" title="With a mortgage January 2005: 33"></i><i style="left:32.00%;top:31.60%;background:#0073C2" title="With a mortgage January 2007: 34"></i><i style="left:40.01%;top:36.20%;background:#0073C2" title="With a mortgage January 2009: 32"></i><i style="left:48.00%;top:40.00%;background:#0073C2" title="With a mortgage January 2011: 30"></i><i style="left:52.00%;top:34.60%;background:#0073C2" title="With a mortgage January 2012: 33"></i><i style="left:56.01%;top:40.60%;background:#0073C2" title="With a mortgage January 2013: 30"></i><i style="left:60.00%;top:44.00%;background:#0073C2" title="With a mortgage January 2014: 28"></i><i style="left:64.00%;top:38.80%;background:#0073C2" title="With a mortgage January 2015: 31"></i><i style="left:68.00%;top:38.20%;background:#0073C2" title="With a mortgage January 2016: 31"></i><i style="left:72.01%;top:36.60%;background:#0073C2" title="With a mortgage January 2017: 32"></i><i style="left:76.00%;top:39.40%;background:#0073C2" title="With a mortgage January 2018: 30"></i><i style="left:80.00%;top:42.20%;background:#0073C2" title="With a mortgage January 2019: 29"></i><i style="left:92.01%;top:42.00%;background:#0073C2" title="With a mortgage January 2022: 29"></i><i style="left:96.00%;top:39.40%;background:#0073C2" title="With a mortgage January 2023: 30"></i><i style="left:100.00%;top:41.40%;background:#0073C2" title="With a mortgage January 2024: 29"></i><i style="left:0.00%;top:48.00%;background:#7AA6DC" title="Owned outright January 1999: 26"></i><i style="left:8.01%;top:46.20%;background:#7AA6DC" title="Owned outright January 2001: 27"></i><i style="left:16.00%;top:42.40%;background:#7AA6DC" title="Owned outright January 2003: 29"></i><i style="left:24.01%;top:37.80%;background:#7AA6DC" title="Owned outright January 2005: 31"></i><i style="left:32.00%;top:39.80%;background:#7AA6DC" title="Owned outright January 2007: 30"></i><i style="left:40.01%;top:40.40%;background:#7AA6DC" title="Owned outright January 2009: 30"></i><i style="left:48.00%;top:42.20%;background:#7AA6DC" title="Owned outright January 2011: 29"></i><i style="left:52.00%;top:49.40%;background:#7AA6DC" title="Owned outright January 2012: 25"></i><i style="left:56.01%;top:41.60%;background:#7AA6DC" title="Owned outright January 2013: 29"></i><i style="left:60.00%;top:44.20%;background:#7AA6DC" title="Owned outright January 2014: 28"></i><i style="left:64.00%;top:45.80%;background:#7AA6DC" title="Owned outright January 2015: 27"></i><i style="left:68.00%;top:46.80%;background:#7AA6DC" title="Owned outright January 2016: 27"></i><i style="left:72.01%;top:44.20%;background:#7AA6DC" title="Owned outright January 2017: 28"></i><i style="left:76.00%;top:41.80%;background:#7AA6DC" title="Owned outright January 2018: 29"></i><i style="left:80.00%;top:40.80%;background:#7AA6DC" title="Owned outright January 2019: 30"></i><i style="left:92.01%;top:37.40%;background:#7AA6DC" title="Owned outright January 2022: 31"></i><i style="left:96.00%;top:37.40%;background:#7AA6DC" title="Owned outright January 2023: 31"></i><i style="left:100.00%;top:41.20%;background:#7AA6DC" title="Owned outright January 2024: 29"></i></div><div class="edc-x"><span style="left:4.00%">2000</span><span style="left:44.00%">2010</span><span style="left:84.00%">2020</span></div></div><div class="edc-src">Data: Scottish Household Survey; graph by @edtiss</div></figure>
+</div>
+</div>
+<p>Most of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful.</p>
+</div>
+</div>
+</div>
+</section>
 <section id="people-and-homes" class="level2">
 <h2 class="anchored" data-anchor-id="people-and-homes">People and homes</h2>
 <div class="cell">
@@ -691,9 +797,9 @@ Area shown
 </div>
 </div>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
-<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Basic need</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Spare room: families</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Spare room: everyone</a></li></ul>
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">Basic need</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">Spare room: families</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">Spare room: everyone</a></li></ul>
 <div class="tab-content">
-<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="cell">
 <div class="cell-output-display">
 <div data-group="rooms" data-view="edinburgh"><figure class="edc figure" role="group" aria-label="Bedrooms needed and bedrooms lived in. Need: 1 bed 64%, 2 bed 10%, 3 bed 22%, 4+ bed 4%. Live in: 1 bed 19%, 2 bed 41%, 3 bed 25%, 4+ bed 15%"><figcaption><b class="edc-title">Bedrooms needed and bedrooms lived in</b><span class="edc-sub">Edinburgh. Households in 2022; DWP size rules with a room for every child</span></figcaption><div class="edc-sankey"><div class="edc-sk-head"><b>Need</b><b>Live in</b></div><div class="edc-sk-body" style="height:520px"><div class="edc-sk-left"><span style="top:145.98px" title="1 bed, need: 153,700 households">1 bed <b>64%</b></span><span style="top:335.91px" title="2 bed, need: 23,100 households">2 bed <b>10%</b></span><span style="top:428.75px" title="3 bed, need: 51,500 households">3 bed <b>22%</b></span><span style="top:509.82px" title="4+ bed, need: 10,700 households">4+ bed <b>4%</b></span></div><div class="edc-sk-flow"><svg viewbox="0 0 100 520" preserveaspectratio="none" aria-hidden="true"><path class="same" style="fill:#0073C2" title="Need 1 bed, live in 1 bed: 42,700 households" d="M0,0.00C50,0.00 50,0.00 100,0.00L100,81.11C50,81.11 50,81.11 0,81.11Z"></path><path class="same" style="fill:#EFC000" title="Need 2 bed, live in 2 bed: 9,100 households" d="M0,315.97C50,315.97 50,242.57 100,242.57L100,259.87C50,259.87 50,333.27 0,333.27Z"></path><path class="same" style="fill:#7AA6DC" title="Need 3 bed, live in 3 bed: 19,100 households" d="M0,411.31C50,411.31 50,388.53 100,388.53L100,424.82C50,424.82 50,447.60 0,447.60Z"></path><path class="same" style="fill:#A73030" title="Need 4+ bed, live in 4+ bed: 3,200 households" d="M0,513.93C50,513.93 50,513.93 100,513.93L100,520.00C50,520.00 50,520.00 0,520.00Z"></path><path class="" style="fill:#EFC000" title="Need 2 bed, live in 1 bed: 1,100 households" d="M0,313.96C50,313.96 50,81.11 100,81.11L100,83.13C50,83.13 50,315.97 0,315.97Z"></path><path class="" style="fill:#7AA6DC" title="Need 3 bed, live in 1 bed: 1,700 households" d="M0,379.86C50,379.86 50,83.13 100,83.13L100,86.37C50,86.37 50,383.11 0,383.11Z"></path><path class="" style="fill:#A73030" title="Need 4+ bed, live in 1 bed: 500 households" d="M0,499.65C50,499.65 50,86.37 100,86.37L100,87.32C50,87.32 50,500.59 0,500.59Z"></path><path class="" style="fill:#0073C2" title="Need 1 bed, live in 2 bed: 70,100 households" d="M0,81.11C50,81.11 50,109.32 100,109.32L100,242.57C50,242.57 50,214.37 0,214.37Z"></path><path class="" style="fill:#7AA6DC" title="Need 3 bed, live in 2 bed: 14,800 households" d="M0,383.11C50,383.11 50,259.87 100,259.87L100,288.07C50,288.07 50,411.31 0,411.31Z"></path><path class="" style="fill:#A73030" title="Need 4+ bed, live in 2 bed: 3,300 households" d="M0,500.59C50,500.59 50,288.07 100,288.07L100,294.31C50,294.31 50,506.82 0,506.82Z"></path><path class="" style="fill:#0073C2" title="Need 1 bed, live in 3 bed: 29,200 households" d="M0,214.37C50,214.37 50,316.31 100,316.31L100,371.83C50,371.83 50,269.89 0,269.89Z"></path><path class="" style="fill:#EFC000" title="Need 2 bed, live in 3 bed: 8,800 households" d="M0,333.27C50,333.27 50,371.83 100,371.83L100,388.53C50,388.53 50,349.97 0,349.97Z"></path><path class="" style="fill:#A73030" title="Need 4+ bed, live in 3 bed: 3,700 households" d="M0,506.82C50,506.82 50,424.82 100,424.82L100,431.93C50,431.93 50,513.93 0,513.93Z"></path><path class="" style="fill:#0073C2" title="Need 1 bed, live in 4+ bed: 11,600 households" d="M0,269.89C50,269.89 50,453.93 100,453.93L100,475.99C50,475.99 50,291.96 0,291.96Z"></path><path class="" style="fill:#EFC000" title="Need 2 bed, live in 4+ bed: 4,200 households" d="M0,349.97C50,349.97 50,475.99 100,475.99L100,483.88C50,483.88 50,357.86 0,357.86Z"></path><path class="" style="fill:#7AA6DC" title="Need 3 bed, live in 4+ bed: 15,800 households" d="M0,447.60C50,447.60 50,483.88 100,483.88L100,513.93C50,513.93 50,477.65 0,477.65Z"></path></svg><i class="l" style="top:0.00px;height:291.96px;background:#0073C2"></i><i class="l" style="top:313.96px;height:43.90px;background:#EFC000"></i><i class="l" style="top:379.86px;height:97.79px;background:#7AA6DC"></i><i class="l" style="top:499.65px;height:20.35px;background:#A73030"></i><i class="r" style="top:0.00px;height:87.32px;background:#0073C2"></i><i class="r" style="top:109.32px;height:184.99px;background:#EFC000"></i><i class="r" style="top:316.31px;height:115.62px;background:#7AA6DC"></i><i class="r" style="top:453.93px;height:66.07px;background:#A73030"></i></div><div class="edc-sk-right"><span style="top:43.66px" title="1 bed, live in: 46,000 households">1 bed <b>19%</b></span><span style="top:201.81px" title="2 bed, live in: 97,400 households">2 bed <b>41%</b></span><span style="top:374.12px" title="3 bed, live in: 60,900 households">3 bed <b>25%</b></span><span style="top:486.96px" title="4+ bed, live in: 34,800 households">4+ bed <b>15%</b></span></div></div></div><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure></div>
@@ -702,7 +808,7 @@ Area shown
 </div>
 </div>
 </div>
-<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
 <div class="cell">
 <div class="cell-output-display">
 <div data-group="rooms" data-view="edinburgh"><figure class="edc figure" role="group" aria-label="Bedrooms with a spare room for households with children. Need: 1 bed 64%, 2 bed 0%, 3 bed 21%, 4+ bed 14%. Live in: 1 bed 19%, 2 bed 41%, 3 bed 25%, 4+ bed 15%"><figcaption><b class="edc-title">Bedrooms with a spare room for households with children</b><span class="edc-sub">Edinburgh. Households in 2022; a room for every child, plus one spare where there are children</span></figcaption><div class="edc-sankey"><div class="edc-sk-head"><b>Need</b><b>Live in</b></div><div class="edc-sk-body" style="height:520px"><div class="edc-sk-left"><span style="top:145.98px" title="1 bed, need: 153,700 households">1 bed <b>64%</b></span><span style="top:314.21px" title="2 bed, need: 300 households">2 bed <b>&lt;1%</b></span><span style="top:385.16px" title="3 bed, need: 51,200 households">3 bed <b>21%</b></span><span style="top:487.92px" title="4+ bed, need: 33,800 households">4+ bed <b>14%</b></span></div><div class="edc-sk-flow"><svg viewbox="0 0 100 520" preserveaspectratio="none" aria-hidden="true"><path class="same" style="fill:#0073C2" title="Need 1 bed, live in 1 bed: 42,700 households" d="M0,0.00C50,0.00 50,0.00 100,0.00L100,81.11C50,81.11 50,81.11 0,81.11Z"></path><path class="same" style="fill:#EFC000" title="Need 2 bed, live in 2 bed: 100 households" d="M0,314.00C50,314.00 50,242.57 100,242.57L100,242.81C50,242.81 50,314.24 0,314.24Z"></path><path class="same" style="fill:#7AA6DC" title="Need 3 bed, live in 3 bed: 18,700 households" d="M0,378.25C50,378.25 50,371.98 100,371.98L100,407.45C50,407.45 50,413.71 0,413.71Z"></path><path class="same" style="fill:#A73030" title="Need 4+ bed, live in 4+ bed: 12,500 households" d="M0,496.20C50,496.20 50,496.20 100,496.20L100,520.00C50,520.00 50,520.00 0,520.00Z"></path><path class="" style="fill:#EFC000" title="Need 2 bed, live in 1 bed: 0 households" d="M0,313.95C50,313.95 50,81.11 100,81.11L100,81.16C50,81.16 50,314.00 0,314.00Z"></path><path class="" style="fill:#7AA6DC" title="Need 3 bed, live in 1 bed: 2,600 households" d="M0,336.47C50,336.47 50,81.16 100,81.16L100,86.12C50,86.12 50,341.43 0,341.43Z"></path><path class="" style="fill:#A73030" title="Need 4+ bed, live in 1 bed: 600 households" d="M0,455.84C50,455.84 50,86.12 100,86.12L100,87.32C50,87.32 50,457.04 0,457.04Z"></path><path class="" style="fill:#0073C2" title="Need 1 bed, live in 2 bed: 70,100 households" d="M0,81.11C50,81.11 50,109.32 100,109.32L100,242.57C50,242.57 50,214.37 0,214.37Z"></path><path class="" style="fill:#7AA6DC" title="Need 3 bed, live in 2 bed: 19,400 households" d="M0,341.43C50,341.43 50,242.81 100,242.81L100,279.63C50,279.63 50,378.25 0,378.25Z"></path><path class="" style="fill:#A73030" title="Need 4+ bed, live in 2 bed: 7,700 households" d="M0,457.04C50,457.04 50,279.63 100,279.63L100,294.31C50,294.31 50,471.72 0,471.72Z"></path><path class="" style="fill:#0073C2" title="Need 1 bed, live in 3 bed: 29,200 households" d="M0,214.37C50,214.37 50,316.31 100,316.31L100,371.83C50,371.83 50,269.89 0,269.89Z"></path><path class="" style="fill:#EFC000" title="Need 2 bed, live in 3 bed: 100 households" d="M0,314.24C50,314.24 50,371.83 100,371.83L100,371.98C50,371.98 50,314.39 0,314.39Z"></path><path class="" style="fill:#A73030" title="Need 4+ bed, live in 3 bed: 12,900 households" d="M0,471.72C50,471.72 50,407.45 100,407.45L100,431.93C50,431.93 50,496.20 0,496.20Z"></path><path class="" style="fill:#0073C2" title="Need 1 bed, live in 4+ bed: 11,600 households" d="M0,269.89C50,269.89 50,453.93 100,453.93L100,475.99C50,475.99 50,291.95 0,291.95Z"></path><path class="" style="fill:#EFC000" title="Need 2 bed, live in 4+ bed: 0 households" d="M0,314.39C50,314.39 50,475.99 100,475.99L100,476.07C50,476.07 50,314.47 0,314.47Z"></path><path class="" style="fill:#7AA6DC" title="Need 3 bed, live in 4+ bed: 10,600 households" d="M0,413.71C50,413.71 50,476.07 100,476.07L100,496.20C50,496.20 50,433.84 0,433.84Z"></path></svg><i class="l" style="top:0.00px;height:291.95px;background:#0073C2"></i><i class="l" style="top:313.95px;height:0.51px;background:#EFC000"></i><i class="l" style="top:336.47px;height:97.37px;background:#7AA6DC"></i><i class="l" style="top:455.84px;height:64.16px;background:#A73030"></i><i class="r" style="top:0.00px;height:87.32px;background:#0073C2"></i><i class="r" style="top:109.32px;height:184.99px;background:#EFC000"></i><i class="r" style="top:316.31px;height:115.62px;background:#7AA6DC"></i><i class="r" style="top:453.93px;height:66.07px;background:#A73030"></i></div><div class="edc-sk-right"><span style="top:43.66px" title="1 bed, live in: 46,000 households">1 bed <b>19%</b></span><span style="top:201.81px" title="2 bed, live in: 97,400 households">2 bed <b>41%</b></span><span style="top:374.12px" title="3 bed, live in: 60,900 households">3 bed <b>25%</b></span><span style="top:486.96px" title="4+ bed, live in: 34,800 households">4+ bed <b>15%</b></span></div></div></div><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure></div>
@@ -712,7 +818,7 @@ Area shown
 </div>
 <p>If households with children are also allowed a spare room, 64% of households need one bedroom (19% live in one), fewer than 1% need two (41% live in two), 21% three (25% live in three) and 14% four or more (15% live in four or more). Of the roughly 50,000 households with dependent children, about half do not have that spare room, including around 16% with fewer bedrooms than they need.</p>
 </div>
-<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
 <div class="cell">
 <div class="cell-output-display">
 <div data-group="rooms" data-view="edinburgh"><figure class="edc figure" role="group" aria-label="Bedrooms with a spare room for everyone. Need + 1: 2 bed 64%, 3 bed 10%, 4+ bed 26%. Live in: 1 bed 19%, 2 bed 41%, 3 bed 25%, 4+ bed 15%"><figcaption><b class="edc-title">Bedrooms with a spare room for everyone</b><span class="edc-sub">Edinburgh. Households in 2022; a room for every child plus one spare</span></figcaption><div class="edc-sankey"><div class="edc-sk-head"><b>Need + 1</b><b>Live in</b></div><div class="edc-sk-body" style="height:520px"><div class="edc-sk-left"><span style="top:156.98px" title="2 bed, need + 1: 153,700 households">2 bed <b>64%</b></span><span style="top:346.91px" title="3 bed, need + 1: 23,100 households">3 bed <b>10%</b></span><span style="top:449.93px" title="4+ bed, need + 1: 62,200 households">4+ bed <b>26%</b></span></div><div class="edc-sk-flow"><svg viewbox="0 0 100 520" preserveaspectratio="none" aria-hidden="true"><path class="same" style="fill:#EFC000" title="Need + 1 2 bed, live in 2 bed: 70,100 households" d="M0,92.11C50,92.11 50,109.32 100,109.32L100,242.57C50,242.57 50,225.37 0,225.37Z"></path><path class="same" style="fill:#7AA6DC" title="Need + 1 3 bed, live in 3 bed: 8,800 households" d="M0,344.27C50,344.27 50,371.83 100,371.83L100,388.53C50,388.53 50,360.97 0,360.97Z"></path><path class="same" style="fill:#A73030" title="Need + 1 4+ bed, live in 4+ bed: 19,000 households" d="M0,472.88C50,472.88 50,483.88 100,483.88L100,520.00C50,520.00 50,509.00 0,509.00Z"></path><path class="" style="fill:#EFC000" title="Need + 1 2 bed, live in 1 bed: 42,700 households" d="M0,11.00C50,11.00 50,0.00 100,0.00L100,81.11C50,81.11 50,92.11 0,92.11Z"></path><path class="" style="fill:#7AA6DC" title="Need + 1 3 bed, live in 1 bed: 1,100 households" d="M0,324.96C50,324.96 50,81.11 100,81.11L100,83.13C50,83.13 50,326.97 0,326.97Z"></path><path class="" style="fill:#A73030" title="Need + 1 4+ bed, live in 1 bed: 2,200 households" d="M0,390.86C50,390.86 50,83.13 100,83.13L100,87.32C50,87.32 50,395.05 0,395.05Z"></path><path class="" style="fill:#7AA6DC" title="Need + 1 3 bed, live in 2 bed: 9,100 households" d="M0,326.97C50,326.97 50,242.57 100,242.57L100,259.87C50,259.87 50,344.27 0,344.27Z"></path><path class="" style="fill:#A73030" title="Need + 1 4+ bed, live in 2 bed: 18,100 households" d="M0,395.05C50,395.05 50,259.87 100,259.87L100,294.31C50,294.31 50,429.48 0,429.48Z"></path><path class="" style="fill:#EFC000" title="Need + 1 2 bed, live in 3 bed: 29,200 households" d="M0,225.37C50,225.37 50,316.31 100,316.31L100,371.83C50,371.83 50,280.89 0,280.89Z"></path><path class="" style="fill:#A73030" title="Need + 1 4+ bed, live in 3 bed: 22,800 households" d="M0,429.48C50,429.48 50,388.53 100,388.53L100,431.93C50,431.93 50,472.88 0,472.88Z"></path><path class="" style="fill:#EFC000" title="Need + 1 2 bed, live in 4+ bed: 11,600 households" d="M0,280.89C50,280.89 50,453.93 100,453.93L100,475.99C50,475.99 50,302.96 0,302.96Z"></path><path class="" style="fill:#7AA6DC" title="Need + 1 3 bed, live in 4+ bed: 4,200 households" d="M0,360.97C50,360.97 50,475.99 100,475.99L100,483.88C50,483.88 50,368.86 0,368.86Z"></path></svg><i class="l" style="top:11.00px;height:291.96px;background:#EFC000"></i><i class="l" style="top:324.96px;height:43.90px;background:#7AA6DC"></i><i class="l" style="top:390.86px;height:118.14px;background:#A73030"></i><i class="r" style="top:0.00px;height:87.32px;background:#0073C2"></i><i class="r" style="top:109.32px;height:184.99px;background:#EFC000"></i><i class="r" style="top:316.31px;height:115.62px;background:#7AA6DC"></i><i class="r" style="top:453.93px;height:66.07px;background:#A73030"></i></div><div class="edc-sk-right"><span style="top:43.66px" title="1 bed, live in: 46,000 households">1 bed <b>19%</b></span><span style="top:201.81px" title="2 bed, live in: 97,400 households">2 bed <b>41%</b></span><span style="top:374.12px" title="3 bed, live in: 60,900 households">3 bed <b>25%</b></span><span style="top:486.96px" title="4+ bed, live in: 34,800 households">4+ bed <b>15%</b></span></div></div></div><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure></div>
@@ -734,7 +840,7 @@ Area shown
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Data from the Scottish Government, the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland’s Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need and the homes lived in are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules’ exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by <span class="citation" data-cites="edtiss">@edtiss</span>.</p>
+<p>Data from the Scottish Government, the Scottish Household Survey (tenure), the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland’s Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need and the homes lived in are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules’ exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by <span class="citation" data-cites="edtiss">@edtiss</span>.</p>
 </div>
 </div>
 
