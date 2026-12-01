@@ -222,13 +222,13 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   }
   var nameItems = [], picked_ = null, lit = L.layerGroup();
   function placeNames() {
-    if (map.getZoom() < 13) { nameLayer.remove(); return; }              // names only once zoomed in far enough to read
+    var z = map.getZoom(), most = z < 11 ? 6 : z < 12 ? 10 : z < 13 ? 20 : 1e6;   // zoomed out, only the few biggest areas are named
     if (!map.hasLayer(nameLayer)) nameLayer.addTo(map);
-    var taken = [];
+    var taken = [], shown = 0;
     nameItems.forEach(function (it) {
       var p = map.latLngToContainerPoint(it.at), w = it.name.length * 6.4 + 18, r = [p.x - w / 2, p.y - 11, p.x + w / 2, p.y + 11];
-      var clash = it.name !== picked_ && taken.some(function (t) { return r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1]; });
-      if (clash) nameLayer.removeLayer(it.marker); else { taken.push(r); if (!nameLayer.hasLayer(it.marker)) nameLayer.addLayer(it.marker); }
+      var clash = it.name !== picked_ && (shown >= most || taken.some(function (t) { return r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1]; }));
+      if (clash) nameLayer.removeLayer(it.marker); else { shown++; taken.push(r); if (!nameLayer.hasLayer(it.marker)) nameLayer.addLayer(it.marker); }
     });
   }
   function clearArea() { picked_ = null; lit.clearLayers(); lit.remove(); }
