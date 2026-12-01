@@ -54,11 +54,7 @@ website:
           - text: "By ward"
             href: projects/commuting/wards.qmd
       - text: "Car ownership"
-        menu:
-          - text: "Analysis"
-            href: projects/cars/index.qmd
-          - text: "Interactive map"
-            href: projects/cars/map.qmd
+        href: projects/cars/index.qmd
       - text: "Energy"
         menu:
           - text: "Analysis"

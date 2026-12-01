@@ -308,74 +308,11 @@
     "text": "Commutes to and from each area, from the 2022 census adjusted to 2024.\n\n\n\nFull screen"
   },
   {
-    "objectID": "projects/cars/map.html",
-    "href": "projects/cars/map.html",
-    "title": "Car ownership: how much space cars take up",
-    "section": "",
-    "text": "An illustration of the land that Edinburgh’s cars and vans take up. A parking area is usually planned at about 100 cars to an acre, which is about 40 square metres each, allowing for the space to get in and out. Each circle covers that much ground for the cars owned by households in the ward (blue), with the cars driven to work shown inside it (yellow). Circles are drawn at their real size, but they are only an illustration of the area, not where cars are parked.\n\n\n\nFull screen"
-  },
-  {
-    "objectID": "projects/bus-speeds/index.html",
-    "href": "projects/bus-speeds/index.html",
-    "title": "Bus speeds",
-    "section": "",
-    "text": "Coming soon.\n\n\n\nThe plan is to analyse bus speeds across Edinburgh."
-  },
-  {
-    "objectID": "projects/bounce/index.html",
-    "href": "projects/bounce/index.html",
-    "title": "How comfortable are Edinburgh’s cycle paths?",
-    "section": "",
-    "text": "Every 20 m of the paths I rode, coloured by how uncomfortable the surface is. Open the map →\nCycling down Leith Walk’s cycle lane, I realised I was having a deeply unpleasant time, and it was the surface. That seemed worth quantifying, so I rode 49 km of Edinburgh’s cycle paths and quiet streets with a phone logging its accelerometer, and scored every 20 m.\nEach stretch is rated against McKelvie Parade, the new path beside Lower Granton Road, which I treat as the benchmark for a good surface. 31% of the distance is as comfortable as McKelvie Parade, and 24% is fairly uncomfortable or worse.\nI first wrote about this in Paths for posteriors."
-  },
-  {
-    "objectID": "projects/bounce/index.html#path-by-path",
-    "href": "projects/bounce/index.html#path-by-path",
-    "title": "How comfortable are Edinburgh’s cycle paths?",
-    "section": "Path by path",
-    "text": "Path by path\nPaths are listed roughest first. The comfort rating is the typical rating along the path.\n\n\n\n\n\n\n\n\n\n\n\nRank\nPath\nType\nComfort\n\n\n\n\n1\nMcDonald Road\nMain road\nFairly uncomfortable\n\n\n2\nLeith Walk cycle lane (northbound)\nCycle path\nFairly uncomfortable\n\n\n3\nWater of Leith Path\nCycle path\nFairly uncomfortable\n\n\n4\nLeith Walk carriageway\nMain road\nFairly uncomfortable\n\n\n5\nHope Lane cycle path (to Portobello)\nCycle path\nFairly uncomfortable\n\n\n6\nKings Buildings to central campus\nMain road\nA little uncomfortable\n\n\n7\nLeith Walk cycle lane (southbound)\nCycle path\nA little uncomfortable\n\n\n8\nElm Row cycle lane (northbound)\nCycle path\nA little uncomfortable\n\n\n9\nSouth Meadow Walk\nCycle path\nA little uncomfortable\n\n\n10\nUnion Canal Towpath\nCycle path\nA little uncomfortable\n\n\n11\nTrinity Path\nCycle path\nA little uncomfortable\n\n\n12\nPortobello Promenade\nCycle path\nA little uncomfortable\n\n\n13\nSt Mark’s Path\nCycle path\nA little uncomfortable\n\n\n14\nGreenside Lane (Omni Centre)\nCycle path\nA little uncomfortable\n\n\n15\nRoseburn Path\nCycle path\nA little uncomfortable\n\n\n16\nInnocent Railway Path\nCycle path\nA little uncomfortable\n\n\n17\nFerry Road Path\nCycle path\nA little uncomfortable\n\n\n18\nCCWEL (Lansdowne Crescent to Melville Street)\nCycle path\nA little uncomfortable\n\n\n19\nVictoria Path\nCycle path\nA little uncomfortable\n\n\n20\nYork Place\nMain road\nA little uncomfortable\n\n\n21\nGoldenacre Path\nCycle path\nA little uncomfortable\n\n\n22\nMiddle Meadow Walk\nCycle path\nA little uncomfortable\n\n\n23\nNorth Meadow Walk\nCycle path\nA little uncomfortable\n\n\n24\nWarriston Path\nCycle path\nA little uncomfortable\n\n\n25\nQuiet route (Whitehouse Loan, Braid Avenue, Canaan Lane)\nQuiet street\nA little uncomfortable\n\n\n26\nCCWEL (Roseburn to Haymarket)\nCycle path\nA little uncomfortable\n\n\n27\nTelford Path\nCycle path\nA little uncomfortable\n\n\n28\nQueen’s Drive (Holyrood Park)\nCycle path\nA little uncomfortable\n\n\n29\nBlackhall Path\nCycle path\nA little uncomfortable\n\n\n30\nHawthornvale Path\nCycle path\nNot uncomfortable\n\n\n31\nRestalrig Railway Path\nCycle path\nNot uncomfortable\n\n\n32\nSeafield Road (cycleway)\nCycle path\nNot uncomfortable\n\n\n33\nLeamington Walk\nCycle path\nNot uncomfortable\n\n\n34\nMcKelvie Parade (Lower Granton Road)\nCycle path\nNot uncomfortable\n\n\n35\nChancelot Path\nCycle path\nNot uncomfortable"
-  },
-  {
-    "objectID": "projects/bounce/index.html#method",
-    "href": "projects/bounce/index.html#method",
-    "title": "How comfortable are Edinburgh’s cycle paths?",
-    "section": "Method",
-    "text": "Method\nI used a Google Pixel phone in a Quad Lock mount and the Physics Toolbox app, recording linear acceleration and GPS position about 50 times a second. The phone was in the same mount on every ride, so its vertical direction is the same in every file. I took the vertical acceleration and weighted it by frequency using the ISO 2631-1 vertical curve, which counts the vibration frequencies people find most uncomfortable more heavily. Each 20 m stretch is scored by the root mean square of that weighted vibration. Stretches below 10 km/h, and stretches where the phone stopped logging, are left out. Faster riding is bumpier, so every score is adjusted to 20 km/h, using how scores change with speed on stretches I rode more than once.\nThe six comfort ratings come from the ISO 2631-1 comfort bands, whose edges are fixed multiples of one another. The standard is written for vibration through a seat, and a phone on the handlebars shakes far more, so I anchored the bands on McKelvie Parade, a newly laid path. A stretch is “not uncomfortable” if it is as smooth as 90% of McKelvie Parade, and each rating after that is a step rougher. The ratings say how much rougher a path is than McKelvie Parade, not how a rider would rate it.\nPath names are mine, checked against the street names in OpenStreetMap. Rides on the same path are combined. The Roseburn link is left out because the path has deteriorated since I recorded it.\nMy phone isn’t the best measurement tool, and these ratings are indicative only.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRecordings: my own, October 2024. Path names: OpenStreetMap contributors (ODbL). Map background: Esri light and dark grey canvas."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Text and charts are licensed CC BY 4.0, and each dataset keeps its own licence, given on its page.\nIf you spot a mistake, please let me know on Bluesky."
-  },
-  {
-    "objectID": "about.html#acknowledgements",
-    "href": "about.html#acknowledgements",
-    "title": "About",
-    "section": "Acknowledgements",
-    "text": "Acknowledgements\n\nBen, who runs edi.bike, and Michael MacLeod’s Edinburgh Minute, for sharing this work.\nCllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road:\n\nThe petition: Improve road safety on Easter Road\nTraffic lights set to come to St Clair Street (Edinburgh Liberal Democrats, 3 July 2026)\nTraffic lights approved for notorious Easter Road junction (Edinburgh News)\n\nAndy Arthur and Chris Hill, who run the Powderhall.Link campaign. Andy is also behind the excellent Threadinburgh history site.\nRobin Hawkes, whose energy maps inspired the one here.\nRobin Lovelace, Malcolm Morgan, Layik Hama, Mark Padgham, Blaise Kelly, Roger Beecham and contributors, who make the stats19 package for road collision data.\nCycling Scotland, for open cycle counter data.\nNESO, Elexon and SP Energy Networks, for open electricity data.\nThe volunteers who map Edinburgh on OpenStreetMap."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Edinburgh Data Arsenal",
-    "section": "",
-    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025EvidenceMap\nWalking and cycling72,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,800Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; about 1,700 spaces provided.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nWalking and cycling98%Households in a 20-minute neighbourhood, cycling.Basic needs, 2022 censusEvidenceMap\nTraffic52%Households on a low traffic street (experimental).Experimental estimate, 2022 censusEvidenceMap\nHousing2.2xThe number of households renting privately, compared with 2001.Survey estimate, 2024 against 2001Evidence\nThis is my analysis of open data, done in my spare time. It is indicative only and subject to error. Analysts who are paid to work on a topic will have more experience in it, better data and more checking, and decisions should be based on their work.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. About."
-  },
-  {
-    "objectID": "projects/bounce/map.html",
-    "href": "projects/bounce/map.html",
-    "title": "Cycle path comfort: interactive map",
-    "section": "",
-    "text": "Every 20 m of the paths I rode, coloured by how uncomfortable the surface is compared with McKelvie Parade. Click a stretch to see its path.\n\n\n\nFull screen"
-  },
-  {
     "objectID": "projects/cars/index.html",
     "href": "projects/cars/index.html",
     "title": "Car ownership",
     "section": "",
-    "text": "In 2022, 38% of Edinburgh households (90,171) had no car or van. Edinburgh households had at least 200,783 cars and vans between them, 0.84 per household.\nHow much space Edinburgh’s cars would take up, parked at the usual rule of thumb of 100 cars to an acre. Open the map →"
+    "text": "In 2022, 38% of Edinburgh households (90,171) had no car or van. Edinburgh households had at least 200,783 cars and vans between them, 0.84 per household."
   },
   {
     "objectID": "projects/cars/index.html#by-ward",
@@ -404,6 +341,62 @@
     "title": "Car ownership",
     "section": "How it is worked out",
     "text": "How it is worked out\n\nThe census asks how many cars or vans are available to each household for use by household members, including company vehicles, and excludes vans used only for business. Households with four or more are counted as four, so every count of cars here is a minimum.\nA ward is made up of census output areas, each placed in the ward most of its households’ postcodes fall in.\nCommuting is the census question on how people travelled to work in the week before the census. A person is counted as driving if they drove a car or van, whatever the length of the journey.\nThe share of cars driven to work counts one car for each person who drives, so it is an upper limit: where two commuters share a household car it is overstated.\n\n\n\n\n\n\n\nNoteData\n\n\n\nScotland’s Census 2022, National Records of Scotland: car or van availability (UV405), accommodation type (UV402), household tenure (UV404) and method of travel to work (UV701), all by output area."
+  },
+  {
+    "objectID": "projects/bounce/map.html",
+    "href": "projects/bounce/map.html",
+    "title": "Cycle path comfort: interactive map",
+    "section": "",
+    "text": "Every 20 m of the paths I rode, coloured by how uncomfortable the surface is compared with McKelvie Parade. Click a stretch to see its path.\n\n\n\nFull screen"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Edinburgh Data Arsenal",
+    "section": "",
+    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025EvidenceMap\nWalking and cycling72,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,800Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; about 1,700 spaces provided.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nWalking and cycling98%Households in a 20-minute neighbourhood, cycling.Basic needs, 2022 censusEvidenceMap\nTraffic52%Households on a low traffic street (experimental).Experimental estimate, 2022 censusEvidenceMap\nHousing2.2xThe number of households renting privately, compared with 2001.Survey estimate, 2024 against 2001Evidence\nThis is my analysis of open data, done in my spare time. It is indicative only and subject to error. Analysts who are paid to work on a topic will have more experience in it, better data and more checking, and decisions should be based on their work.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. About."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Text and charts are licensed CC BY 4.0, and each dataset keeps its own licence, given on its page.\nIf you spot a mistake, please let me know on Bluesky."
+  },
+  {
+    "objectID": "about.html#acknowledgements",
+    "href": "about.html#acknowledgements",
+    "title": "About",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\n\nBen, who runs edi.bike, and Michael MacLeod’s Edinburgh Minute, for sharing this work.\nCllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road:\n\nThe petition: Improve road safety on Easter Road\nTraffic lights set to come to St Clair Street (Edinburgh Liberal Democrats, 3 July 2026)\nTraffic lights approved for notorious Easter Road junction (Edinburgh News)\n\nAndy Arthur and Chris Hill, who run the Powderhall.Link campaign. Andy is also behind the excellent Threadinburgh history site.\nRobin Hawkes, whose energy maps inspired the one here.\nRobin Lovelace, Malcolm Morgan, Layik Hama, Mark Padgham, Blaise Kelly, Roger Beecham and contributors, who make the stats19 package for road collision data.\nCycling Scotland, for open cycle counter data.\nNESO, Elexon and SP Energy Networks, for open electricity data.\nThe volunteers who map Edinburgh on OpenStreetMap."
+  },
+  {
+    "objectID": "projects/bounce/index.html",
+    "href": "projects/bounce/index.html",
+    "title": "How comfortable are Edinburgh’s cycle paths?",
+    "section": "",
+    "text": "Every 20 m of the paths I rode, coloured by how uncomfortable the surface is. Open the map →\nCycling down Leith Walk’s cycle lane, I realised I was having a deeply unpleasant time, and it was the surface. That seemed worth quantifying, so I rode 49 km of Edinburgh’s cycle paths and quiet streets with a phone logging its accelerometer, and scored every 20 m.\nEach stretch is rated against McKelvie Parade, the new path beside Lower Granton Road, which I treat as the benchmark for a good surface. 31% of the distance is as comfortable as McKelvie Parade, and 24% is fairly uncomfortable or worse.\nI first wrote about this in Paths for posteriors."
+  },
+  {
+    "objectID": "projects/bounce/index.html#path-by-path",
+    "href": "projects/bounce/index.html#path-by-path",
+    "title": "How comfortable are Edinburgh’s cycle paths?",
+    "section": "Path by path",
+    "text": "Path by path\nPaths are listed roughest first. The comfort rating is the typical rating along the path.\n\n\n\n\n\n\n\n\n\n\n\nRank\nPath\nType\nComfort\n\n\n\n\n1\nMcDonald Road\nMain road\nFairly uncomfortable\n\n\n2\nLeith Walk cycle lane (northbound)\nCycle path\nFairly uncomfortable\n\n\n3\nWater of Leith Path\nCycle path\nFairly uncomfortable\n\n\n4\nLeith Walk carriageway\nMain road\nFairly uncomfortable\n\n\n5\nHope Lane cycle path (to Portobello)\nCycle path\nFairly uncomfortable\n\n\n6\nKings Buildings to central campus\nMain road\nA little uncomfortable\n\n\n7\nLeith Walk cycle lane (southbound)\nCycle path\nA little uncomfortable\n\n\n8\nElm Row cycle lane (northbound)\nCycle path\nA little uncomfortable\n\n\n9\nSouth Meadow Walk\nCycle path\nA little uncomfortable\n\n\n10\nUnion Canal Towpath\nCycle path\nA little uncomfortable\n\n\n11\nTrinity Path\nCycle path\nA little uncomfortable\n\n\n12\nPortobello Promenade\nCycle path\nA little uncomfortable\n\n\n13\nSt Mark’s Path\nCycle path\nA little uncomfortable\n\n\n14\nGreenside Lane (Omni Centre)\nCycle path\nA little uncomfortable\n\n\n15\nRoseburn Path\nCycle path\nA little uncomfortable\n\n\n16\nInnocent Railway Path\nCycle path\nA little uncomfortable\n\n\n17\nFerry Road Path\nCycle path\nA little uncomfortable\n\n\n18\nCCWEL (Lansdowne Crescent to Melville Street)\nCycle path\nA little uncomfortable\n\n\n19\nVictoria Path\nCycle path\nA little uncomfortable\n\n\n20\nYork Place\nMain road\nA little uncomfortable\n\n\n21\nGoldenacre Path\nCycle path\nA little uncomfortable\n\n\n22\nMiddle Meadow Walk\nCycle path\nA little uncomfortable\n\n\n23\nNorth Meadow Walk\nCycle path\nA little uncomfortable\n\n\n24\nWarriston Path\nCycle path\nA little uncomfortable\n\n\n25\nQuiet route (Whitehouse Loan, Braid Avenue, Canaan Lane)\nQuiet street\nA little uncomfortable\n\n\n26\nCCWEL (Roseburn to Haymarket)\nCycle path\nA little uncomfortable\n\n\n27\nTelford Path\nCycle path\nA little uncomfortable\n\n\n28\nQueen’s Drive (Holyrood Park)\nCycle path\nA little uncomfortable\n\n\n29\nBlackhall Path\nCycle path\nA little uncomfortable\n\n\n30\nHawthornvale Path\nCycle path\nNot uncomfortable\n\n\n31\nRestalrig Railway Path\nCycle path\nNot uncomfortable\n\n\n32\nSeafield Road (cycleway)\nCycle path\nNot uncomfortable\n\n\n33\nLeamington Walk\nCycle path\nNot uncomfortable\n\n\n34\nMcKelvie Parade (Lower Granton Road)\nCycle path\nNot uncomfortable\n\n\n35\nChancelot Path\nCycle path\nNot uncomfortable"
+  },
+  {
+    "objectID": "projects/bounce/index.html#method",
+    "href": "projects/bounce/index.html#method",
+    "title": "How comfortable are Edinburgh’s cycle paths?",
+    "section": "Method",
+    "text": "Method\nI used a Google Pixel phone in a Quad Lock mount and the Physics Toolbox app, recording linear acceleration and GPS position about 50 times a second. The phone was in the same mount on every ride, so its vertical direction is the same in every file. I took the vertical acceleration and weighted it by frequency using the ISO 2631-1 vertical curve, which counts the vibration frequencies people find most uncomfortable more heavily. Each 20 m stretch is scored by the root mean square of that weighted vibration. Stretches below 10 km/h, and stretches where the phone stopped logging, are left out. Faster riding is bumpier, so every score is adjusted to 20 km/h, using how scores change with speed on stretches I rode more than once.\nThe six comfort ratings come from the ISO 2631-1 comfort bands, whose edges are fixed multiples of one another. The standard is written for vibration through a seat, and a phone on the handlebars shakes far more, so I anchored the bands on McKelvie Parade, a newly laid path. A stretch is “not uncomfortable” if it is as smooth as 90% of McKelvie Parade, and each rating after that is a step rougher. The ratings say how much rougher a path is than McKelvie Parade, not how a rider would rate it.\nPath names are mine, checked against the street names in OpenStreetMap. Rides on the same path are combined. The Roseburn link is left out because the path has deteriorated since I recorded it.\nMy phone isn’t the best measurement tool, and these ratings are indicative only.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRecordings: my own, October 2024. Path names: OpenStreetMap contributors (ODbL). Map background: Esri light and dark grey canvas."
+  },
+  {
+    "objectID": "projects/bus-speeds/index.html",
+    "href": "projects/bus-speeds/index.html",
+    "title": "Bus speeds",
+    "section": "",
+    "text": "Coming soon.\n\n\n\nThe plan is to analyse bus speeds across Edinburgh."
   },
   {
     "objectID": "projects/commuting/index.html",

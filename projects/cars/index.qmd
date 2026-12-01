@@ -1,5 +1,5 @@
 ---
-words-version: 25b4834cbc5480bc8fb4b9a9990ec1eb
+words-version: 938edd0f9230a6daf8275e33fd3682b0
 title: "Car ownership"
 subtitle: "How many Edinburgh households have a car or van, where, and how many of those cars are driven to work."
 date: 2026-12-01
@@ -27,8 +27,6 @@ rent_hi <- with(ar[ar$measure == "Households renting privately" & ar$group %in% 
 ```
 
 `r say("intro", none_pct = pc(e[["none"]] / e[["households"]]), none = n(e[["none"]]), cars = n(e[["cars"]]), cph = formatC(e[["cars"]] / e[["households"]], format = "f", digits = 2))`
-
-[`r say("map_link")` Open the map &rarr;](map.html)
 
 ## `r say("heading_wards")`
 

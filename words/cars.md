@@ -59,12 +59,3 @@ How it is worked out
 
 @@ sources
 Scotland's Census 2022, National Records of Scotland: car or van availability (UV405), accommodation type (UV402), household tenure (UV404) and method of travel to work (UV701), all by output area.
-
-@@ map_link
-How much space Edinburgh's cars would take up, parked at the usual rule of thumb of 100 cars to an acre.
-
-@@ map_intro
-An illustration of the land that Edinburgh's cars and vans take up. A parking area is usually planned at about 100 cars to an acre, which is about 40 square metres each, allowing for the space to get in and out. Each circle covers that much ground for the cars owned by households in the ward (blue), with the cars driven to work shown inside it (yellow). Circles are drawn at their real size, but they are only an illustration of the area, not where cars are parked.
-
-@@ map_note
-At 100 cars to an acre, so 40 square metres each, which includes access. Cars are those owned by households living in each ward, at least one for each household with one car and so on, with four or more counted as four. Cars driven to work assume one car for each person who drives to work.
