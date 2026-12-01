@@ -1,19 +1,239 @@
-"ward","workers","home","drive","passenger","walk","cycle","bus","rail","other"
-"Almond",16771,39,37.1,2.4,4.7,2.3,11.1,2.2,1.4
-"City Centre",14173,41.8,13.3,1,24.9,3.7,10.1,3.2,2.3
-"Colinton / Fairmilehead",11175,40.3,34,2.2,4.6,3.4,13.9,0.6,1.4
-"Corstorphine / Murrayfield",11190,42.3,27.1,2.2,8.9,3.1,11.2,3.8,1.6
-"Craigentinny / Duddingston",15438,37.3,24.2,2.3,11.7,3.9,17.8,1.5,1.1
-"Drum Brae / Gyle",11845,39.1,32.9,2.5,5.3,2,15,1.8,1
-"Forth",16474,35.5,25.6,2.5,9.6,4.4,20.3,0.9,1.2
-"Fountainbridge / Craiglockhart",11700,40.8,20.5,1.9,12.8,5,16.2,1.5,1.2
-"Inverleith",15509,41.5,21.6,1.9,18.1,3.8,9.5,1.7,1.8
-"Leith",14372,39.9,19.3,1.6,13.6,4.1,18.4,1.2,1.3
-"Leith Walk",20409,39.9,15.6,1.1,21.5,4.1,15.1,2,1.2
-"Liberton / Gilmerton",18183,34.9,32.5,3.5,6.4,2.5,18.2,0.6,1.1
-"Morningside",14286,42.9,17.4,1.1,17.8,6.9,10.5,1.8,1.4
-"Pentland Hills",14073,37.8,35,2.5,4.8,2.5,14.4,1.8,1.2
-"Portobello / Craigmillar",16678,36.2,30.5,2.5,6.5,3.9,17.9,1.5,1
-"Sighthill / Gorgie",16037,36.1,22.6,2.6,12.1,2.7,20.6,2.1,1
-"Southside / Newington",12285,40.9,17.1,1.8,18.8,7,11.2,1.7,1.4
-"Edinburgh",250598,39,25,2.1,12.1,3.8,15,1.7,1.3
+"direction","ward","mode","n"
+"from","Almond","Bus",1719
+"from","Almond","Cycle",378
+"from","Almond","Drive",5986
+"from","Almond","Other",183
+"from","Almond","Passenger",381
+"from","Almond","Train or tram",377
+"from","Almond","Walk",711
+"from","City Centre","Bus",1204
+"from","City Centre","Cycle",480
+"from","City Centre","Drive",1694
+"from","City Centre","Other",177
+"from","City Centre","Passenger",109
+"from","City Centre","Train or tram",424
+"from","City Centre","Walk",3076
+"from","Colinton / Fairmilehead","Bus",1603
+"from","Colinton / Fairmilehead","Cycle",430
+"from","Colinton / Fairmilehead","Drive",4027
+"from","Colinton / Fairmilehead","Other",121
+"from","Colinton / Fairmilehead","Passenger",234
+"from","Colinton / Fairmilehead","Train or tram",81
+"from","Colinton / Fairmilehead","Walk",526
+"from","Corstorphine / Murrayfield","Bus",1171
+"from","Corstorphine / Murrayfield","Cycle",310
+"from","Corstorphine / Murrayfield","Drive",2754
+"from","Corstorphine / Murrayfield","Other",110
+"from","Corstorphine / Murrayfield","Passenger",234
+"from","Corstorphine / Murrayfield","Train or tram",402
+"from","Corstorphine / Murrayfield","Walk",838
+"from","Craigentinny / Duddingston","Bus",2625
+"from","Craigentinny / Duddingston","Cycle",605
+"from","Craigentinny / Duddingston","Drive",3657
+"from","Craigentinny / Duddingston","Other",131
+"from","Craigentinny / Duddingston","Passenger",326
+"from","Craigentinny / Duddingston","Train or tram",228
+"from","Craigentinny / Duddingston","Walk",1820
+"from","Drum Brae / Gyle","Bus",1776
+"from","Drum Brae / Gyle","Cycle",264
+"from","Drum Brae / Gyle","Drive",4173
+"from","Drum Brae / Gyle","Other",99
+"from","Drum Brae / Gyle","Passenger",278
+"from","Drum Brae / Gyle","Train or tram",185
+"from","Drum Brae / Gyle","Walk",667
+"from","Forth","Bus",3109
+"from","Forth","Cycle",641
+"from","Forth","Drive",3995
+"from","Forth","Other",138
+"from","Forth","Passenger",388
+"from","Forth","Train or tram",136
+"from","Forth","Walk",1461
+"from","Fountainbridge / Craiglockhart","Bus",1947
+"from","Fountainbridge / Craiglockhart","Cycle",689
+"from","Fountainbridge / Craiglockhart","Drive",2293
+"from","Fountainbridge / Craiglockhart","Other",100
+"from","Fountainbridge / Craiglockhart","Passenger",186
+"from","Fountainbridge / Craiglockhart","Train or tram",214
+"from","Fountainbridge / Craiglockhart","Walk",1765
+"from","Inverleith","Bus",1437
+"from","Inverleith","Cycle",575
+"from","Inverleith","Drive",3281
+"from","Inverleith","Other",190
+"from","Inverleith","Passenger",258
+"from","Inverleith","Train or tram",278
+"from","Inverleith","Walk",2697
+"from","Leith","Bus",2602
+"from","Leith","Cycle",630
+"from","Leith","Drive",2880
+"from","Leith","Other",149
+"from","Leith","Passenger",229
+"from","Leith","Train or tram",170
+"from","Leith","Walk",1880
+"from","Leith Walk","Bus",3137
+"from","Leith Walk","Cycle",856
+"from","Leith Walk","Drive",3386
+"from","Leith Walk","Other",172
+"from","Leith Walk","Passenger",251
+"from","Leith Walk","Train or tram",411
+"from","Leith Walk","Walk",4379
+"from","Liberton / Gilmerton","Bus",3238
+"from","Liberton / Gilmerton","Cycle",450
+"from","Liberton / Gilmerton","Drive",5837
+"from","Liberton / Gilmerton","Other",150
+"from","Liberton / Gilmerton","Passenger",631
+"from","Liberton / Gilmerton","Train or tram",95
+"from","Liberton / Gilmerton","Walk",1122
+"from","Morningside","Bus",1482
+"from","Morningside","Cycle",973
+"from","Morningside","Drive",2646
+"from","Morningside","Other",139
+"from","Morningside","Passenger",167
+"from","Morningside","Train or tram",273
+"from","Morningside","Walk",2652
+"from","Pentland Hills","Bus",2035
+"from","Pentland Hills","Cycle",350
+"from","Pentland Hills","Drive",4918
+"from","Pentland Hills","Other",142
+"from","Pentland Hills","Passenger",351
+"from","Pentland Hills","Train or tram",213
+"from","Pentland Hills","Walk",693
+"from","Portobello / Craigmillar","Bus",2910
+"from","Portobello / Craigmillar","Cycle",649
+"from","Portobello / Craigmillar","Drive",5030
+"from","Portobello / Craigmillar","Other",140
+"from","Portobello / Craigmillar","Passenger",415
+"from","Portobello / Craigmillar","Train or tram",243
+"from","Portobello / Craigmillar","Walk",1074
+"from","Sighthill / Gorgie","Bus",3115
+"from","Sighthill / Gorgie","Cycle",390
+"from","Sighthill / Gorgie","Drive",3482
+"from","Sighthill / Gorgie","Other",121
+"from","Sighthill / Gorgie","Passenger",390
+"from","Sighthill / Gorgie","Train or tram",325
+"from","Sighthill / Gorgie","Walk",1790
+"from","Southside / Newington","Bus",1334
+"from","Southside / Newington","Cycle",787
+"from","Southside / Newington","Drive",2001
+"from","Southside / Newington","Other",104
+"from","Southside / Newington","Passenger",206
+"from","Southside / Newington","Train or tram",199
+"from","Southside / Newington","Walk",2063
+"to","Almond","Bus",826
+"to","Almond","Cycle",198
+"to","Almond","Drive",6688
+"to","Almond","Other",113
+"to","Almond","Passenger",391
+"to","Almond","Train or tram",87
+"to","Almond","Walk",650
+"to","City Centre","Bus",14931
+"to","City Centre","Cycle",2433
+"to","City Centre","Drive",8372
+"to","City Centre","Other",505
+"to","City Centre","Passenger",898
+"to","City Centre","Train or tram",6075
+"to","City Centre","Walk",10197
+"to","Colinton / Fairmilehead","Bus",569
+"to","Colinton / Fairmilehead","Cycle",135
+"to","Colinton / Fairmilehead","Drive",2652
+"to","Colinton / Fairmilehead","Other",64
+"to","Colinton / Fairmilehead","Passenger",153
+"to","Colinton / Fairmilehead","Train or tram",36
+"to","Colinton / Fairmilehead","Walk",369
+"to","Corstorphine / Murrayfield","Bus",666
+"to","Corstorphine / Murrayfield","Cycle",132
+"to","Corstorphine / Murrayfield","Drive",2392
+"to","Corstorphine / Murrayfield","Other",56
+"to","Corstorphine / Murrayfield","Passenger",174
+"to","Corstorphine / Murrayfield","Train or tram",128
+"to","Corstorphine / Murrayfield","Walk",435
+"to","Craigentinny / Duddingston","Bus",974
+"to","Craigentinny / Duddingston","Cycle",220
+"to","Craigentinny / Duddingston","Drive",2495
+"to","Craigentinny / Duddingston","Other",83
+"to","Craigentinny / Duddingston","Passenger",192
+"to","Craigentinny / Duddingston","Train or tram",93
+"to","Craigentinny / Duddingston","Walk",697
+"to","Drum Brae / Gyle","Bus",2374
+"to","Drum Brae / Gyle","Cycle",382
+"to","Drum Brae / Gyle","Drive",12268
+"to","Drum Brae / Gyle","Other",151
+"to","Drum Brae / Gyle","Passenger",579
+"to","Drum Brae / Gyle","Train or tram",1046
+"to","Drum Brae / Gyle","Walk",843
+"to","Forth","Bus",1155
+"to","Forth","Cycle",364
+"to","Forth","Drive",3743
+"to","Forth","Other",92
+"to","Forth","Passenger",232
+"to","Forth","Train or tram",88
+"to","Forth","Walk",778
+"to","Fountainbridge / Craiglockhart","Bus",908
+"to","Fountainbridge / Craiglockhart","Cycle",228
+"to","Fountainbridge / Craiglockhart","Drive",1960
+"to","Fountainbridge / Craiglockhart","Other",68
+"to","Fountainbridge / Craiglockhart","Passenger",151
+"to","Fountainbridge / Craiglockhart","Train or tram",133
+"to","Fountainbridge / Craiglockhart","Walk",641
+"to","Inverleith","Bus",4497
+"to","Inverleith","Cycle",1303
+"to","Inverleith","Drive",6819
+"to","Inverleith","Other",248
+"to","Inverleith","Passenger",503
+"to","Inverleith","Train or tram",1045
+"to","Inverleith","Walk",3649
+"to","Leith","Bus",1413
+"to","Leith","Cycle",533
+"to","Leith","Drive",3814
+"to","Leith","Other",104
+"to","Leith","Passenger",260
+"to","Leith","Train or tram",180
+"to","Leith","Walk",1639
+"to","Leith Walk","Bus",2148
+"to","Leith Walk","Cycle",683
+"to","Leith Walk","Drive",3936
+"to","Leith Walk","Other",149
+"to","Leith Walk","Passenger",274
+"to","Leith Walk","Train or tram",774
+"to","Leith Walk","Walk",2498
+"to","Liberton / Gilmerton","Bus",3440
+"to","Liberton / Gilmerton","Cycle",936
+"to","Liberton / Gilmerton","Drive",7661
+"to","Liberton / Gilmerton","Other",146
+"to","Liberton / Gilmerton","Passenger",681
+"to","Liberton / Gilmerton","Train or tram",89
+"to","Liberton / Gilmerton","Walk",1199
+"to","Morningside","Bus",1607
+"to","Morningside","Cycle",491
+"to","Morningside","Drive",3861
+"to","Morningside","Other",116
+"to","Morningside","Passenger",312
+"to","Morningside","Train or tram",184
+"to","Morningside","Walk",1480
+"to","Pentland Hills","Bus",1123
+"to","Pentland Hills","Cycle",245
+"to","Pentland Hills","Drive",4831
+"to","Pentland Hills","Other",82
+"to","Pentland Hills","Passenger",310
+"to","Pentland Hills","Train or tram",101
+"to","Pentland Hills","Walk",540
+"to","Portobello / Craigmillar","Bus",1855
+"to","Portobello / Craigmillar","Cycle",316
+"to","Portobello / Craigmillar","Drive",5768
+"to","Portobello / Craigmillar","Other",87
+"to","Portobello / Craigmillar","Passenger",425
+"to","Portobello / Craigmillar","Train or tram",103
+"to","Portobello / Craigmillar","Walk",860
+"to","Sighthill / Gorgie","Bus",1600
+"to","Sighthill / Gorgie","Cycle",313
+"to","Sighthill / Gorgie","Drive",4710
+"to","Sighthill / Gorgie","Other",111
+"to","Sighthill / Gorgie","Passenger",342
+"to","Sighthill / Gorgie","Train or tram",250
+"to","Sighthill / Gorgie","Walk",1017
+"to","Southside / Newington","Bus",2443
+"to","Southside / Newington","Cycle",938
+"to","Southside / Newington","Drive",4150
+"to","Southside / Newington","Other",145
+"to","Southside / Newington","Passenger",314
+"to","Southside / Newington","Train or tram",595
+"to","Southside / Newington","Walk",1965

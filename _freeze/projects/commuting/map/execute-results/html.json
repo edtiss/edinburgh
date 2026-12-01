@@ -1,8 +1,8 @@
 {
-  "hash": "74c97bb85adcbc3bceebf95949cce0ca",
+  "hash": "6b901f100bbde12df9a3e5ceeb56824b",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: c47b404656c0ffacd92abbc23837bedd\ntitle: \"Commuting into Edinburgh: interactive map\"\ndescription: \"Pick any area to see where people commute to and from in Edinburgh, and how they travel.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nCommutes to and from each area, from the 2022 census adjusted to 2024.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/commuting.html?embed=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"commuting\" style=\"height:820px\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\nwords-version: f70472f3b819eab4cfcb8b65107bc44b\ntitle: \"Commuting into Edinburgh: interactive map\"\ndescription: \"Pick any area to see where people commute to and from in Edinburgh, and how they travel.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nCommutes to and from each area, from the 2022 census adjusted to 2024.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/commuting.html?embed=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"commuting\" style=\"height:820px\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
     "supporting": [
       "map_files"
     ],

@@ -29,6 +29,12 @@ evidence_cards <- function() {
   near_pct <- function(m) paste0(round(100 * near20$counted[near20$mode == m] / near20$households[near20$mode == m]), "%")
   low <- csv("neighbourhoods", "data", "low_traffic_summary.csv"); low <- low[low$mode == "cycle", ]
 
+  # private renting: households in the sector (survey share of all households), 2024 against 2001
+  ten <- csv("housing", "data", "tenure_survey.csv"); ten <- ten[ten$area == "City of Edinburgh" & ten$tenure == "Private rented", ]
+  dw <- csv("housing", "data", "dwellings.csv"); dw <- dw[dw$area == "City of Edinburgh", ]
+  renters <- function(y) ten$percent[ten$year == y] / 100 * dw$households[dw$year == y]
+  rent_x <- paste0(formatC(renters(2024) / renters(2001), format = "f", digits = 1), "x")
+
   # the commuting headline figures are fixed in the analysis repo
   card <- function(topic, figure, claim, note, slug, map = TRUE)
     list(topic = topic, figure = figure, claim = claim, note = note, slug = slug, map = map)
@@ -40,7 +46,7 @@ evidence_cards <- function() {
     card("Safer streets", paste(pave$drivers, "v", pave$cyclists), say("card_pavement", drivers = pave$drivers, cyclists = pave$cyclists),
          "2021 to 2025", "junction-costs"),
     card("Safer streets", paste0("\u00a3", n(tot$cost_raw_gbp / 1e6), "m"), say("card_cost", cost = n(tot$cost_raw_gbp / 1e6)),
-         "2021 to 2025, 2027 prices", "junction-costs"),
+         "2021 to 2025", "junction-costs"),
     card("Walking and cycling", n(near$people_5min_cycle, 100), say("card_powderhall_people", people = n(near$people_5min_cycle, 100)),
          "2022 census", "powderhall"),
     card("Walking and cycling", n(ph$all_path_users_per_day, 100), say("card_powderhall_trips", trips = n(ph$all_path_users_per_day, 100)),
@@ -49,10 +55,10 @@ evidence_cards <- function() {
          "2026 estimate", "hangars"),
     card("Traffic", "86%", say("card_commute_centre"), "2022 census", "commuting"),
     card("Traffic", "41,000", say("card_commute_city"), "2022 census", "commuting"),
-    card("Walking and cycling", near_pct("walk"), say("card_near_walk"), "Basic needs, 2022 census", "neighbourhoods"),
     card("Walking and cycling", near_pct("cycle"), say("card_near_cycle"), "Basic needs, 2022 census", "neighbourhoods"),
     card("Traffic", paste0(round(100 * low$low_traffic / low$households), "%"), say("card_low_traffic"),
-         "Experimental estimate, 2022 census", "neighbourhoods"))
+         "Experimental estimate, 2022 census", "neighbourhoods"),
+    card("Housing", rent_x, say("card_private_rent"), "Survey estimate, 2024 against 2001", "housing", map = FALSE))
 
   one <- function(x) {
     page <- paste0("projects/", x$slug, "/index.html")

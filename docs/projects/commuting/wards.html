@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-12-01">
-<meta name="description" content="How people in each Edinburgh ward get to work: driving, walking, cycling, bus, rail or from home, from the 2022 census.">
+<meta name="description" content="How many people get to work by each method in every Edinburgh ward, by home ward or workplace ward, from the 2022 census.">
 
 <title>How people get to work, by ward – Edinburgh Data Arsenal</title>
 <style>
@@ -245,10 +245,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 
 <meta property="og:title" content="How people get to work, by ward – Edinburgh Data Arsenal">
-<meta property="og:description" content="How people in each Edinburgh ward get to work: driving, walking, cycling, bus, rail or from home, from the 2022 census.">
+<meta property="og:description" content="How many people get to work by each method in every Edinburgh ward, by home ward or workplace ward, from the 2022 census.">
 <meta property="og:site_name" content="Edinburgh Data Arsenal">
 <meta name="twitter:title" content="How people get to work, by ward – Edinburgh Data Arsenal">
-<meta name="twitter:description" content="How people in each Edinburgh ward get to work: driving, walking, cycling, bus, rail or from home, from the 2022 census.">
+<meta name="twitter:description" content="How many people get to work by each method in every Edinburgh ward, by home ward or workplace ward, from the 2022 census.">
 <meta name="twitter:card" content="summary">
 </head>
 
@@ -503,6 +503,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
     </ul>
   </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../../projects/cars/index.html"> 
+<span class="menu-text">Car ownership</span></a>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-energy" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Energy</span>
@@ -634,7 +638,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">How people get to work, by ward</h1>
-<p class="subtitle lead">Method of travel to work for residents of each Edinburgh council ward, Scotland’s Census 2022.</p>
+<p class="subtitle lead">Method of travel to work for each Edinburgh council ward, by where people live and where they work, Scotland’s Census 2022.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Commuting</div>
   </div>
@@ -642,7 +646,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 <div>
   <div class="description">
-    How people in each Edinburgh ward get to work: driving, walking, cycling, bus, rail or from home, from the 2022 census.
+    How many people get to work by each method in every Edinburgh ward, by home ward or workplace ward, from the 2022 census.
   </div>
 </div>
 
@@ -671,12 +675,36 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </header>
 
 
-<p>Across Edinburgh, 25% of people in work drive to work, 12% walk, 4% cycle and 15% go by bus. 39% mainly work from home. Cycling ranges from 7% of workers in Southside / Newington to 2% in Drum Brae / Gyle, and driving from 13% in City Centre to 37% in Almond.</p>
+<style>
+.area-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; }
+.area-label select { width: auto; max-width: 100%; }
+body.quarto-dark .area-label select { background-color: #101316; color: #e8ecef; border-color: #5d6a75; color-scheme: dark; }
+@media (max-width: 575.98px) { .area-label select { width: 100%; font-size: .8rem; } }
+</style>
+<script>
+document.addEventListener("change", function (e) {
+  var s = e.target;
+  if (!s.classList || !s.classList.contains("area-pick")) return;
+  document.querySelectorAll('[data-view][data-group="' + s.dataset.group + '"]').forEach(function (d) {
+    d.style.display = d.dataset.view === s.value ? "" : "none";
+  });
+});
+</script>
+<p>148,809 people who live in Edinburgh travel to work, 62,040 of them by driving. 187,474 people travel to workplaces in Edinburgh, 86,120 of them driving. The most workplaces are in City Centre ward (43,411 people), and the most commuters live in Leith Walk (12,592). Use the drop-down to switch between where people live and where they work.</p>
 <div class="cell">
-<div class="cell-output-display">
-<figure class="edc figure" role="group" aria-label="How people get to work, by ward of home. Almond 100%; Pentland Hills 100%; Colinton / Fairmilehead 100%; Drum Brae / Gyle 100%; Liberton / Gilmerton 100%; Portobello / Craigmillar 100%; Corstorphine / Murrayfield 100%; Forth 100%; Craigentinny / Duddingston 100%; Sighthill / Gorgie 100%; Inverleith 100%; Fountainbridge / Craiglockhart 100%; Leith 99%; Morningside 100%; Southside / Newington 100%; Leith Walk 100%; City Centre 100%"><figcaption><b class="edc-title">How people get to work, by ward of home</b><span class="edc-sub">Share of people aged 16 and over in work, 2022 census; wards ordered by share who drive</span></figcaption><ul class="edc-key"><li>How people travel:</li><li><i style="background:#4A6990"></i>Work from home</li><li><i style="background:#0073C2"></i>Walk</li><li><i style="background:#EFC000"></i>Cycle</li><li><i style="background:#8F7700"></i>Bus</li><li><i style="background:#7AA6DC"></i>Train or tram</li><li><i style="background:#868686"></i>Passenger</li><li><i style="background:#CD534C"></i>Drive</li><li><i style="background:#C9CDD1"></i>Other</li></ul><ol class="edc-bars"><li title="Almond: Work from home 39%, Walk 5%, Cycle 2%, Bus 11%, Train or tram 2%, Passenger 2%, Drive 37%, Other 1%"><span class="edc-lab">Almond</span><span class="edc-track"><span class="edc-bar" style="--w:0.9970"><i style="flex:0.38922 0 0;background:#4A6990"></i><i style="flex:0.04691 0 0;background:#0073C2"></i><i style="flex:0.02295 0 0;background:#EFC000"></i><i style="flex:0.11078 0 0;background:#8F7700"></i><i style="flex:0.02196 0 0;background:#7AA6DC"></i><i style="flex:0.02395 0 0;background:#868686"></i><i style="flex:0.37026 0 0;background:#CD534C"></i><i style="flex:0.01397 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Pentland Hills: Work from home 38%, Walk 5%, Cycle 2%, Bus 14%, Train or tram 2%, Passenger 2%, Drive 35%, Other 1%"><span class="edc-lab">Pentland Hills</span><span class="edc-track"><span class="edc-bar" style="--w:0.9950"><i style="flex:0.37800 0 0;background:#4A6990"></i><i style="flex:0.04800 0 0;background:#0073C2"></i><i style="flex:0.02500 0 0;background:#EFC000"></i><i style="flex:0.14400 0 0;background:#8F7700"></i><i style="flex:0.01800 0 0;background:#7AA6DC"></i><i style="flex:0.02500 0 0;background:#868686"></i><i style="flex:0.35000 0 0;background:#CD534C"></i><i style="flex:0.01200 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Colinton / Fairmilehead: Work from home 40%, Walk 5%, Cycle 3%, Bus 14%, Train or tram 1%, Passenger 2%, Drive 34%, Other 1%"><span class="edc-lab">Colinton / Fairmilehead</span><span class="edc-track"><span class="edc-bar" style="--w:0.9990"><i style="flex:0.40139 0 0;background:#4A6990"></i><i style="flex:0.04582 0 0;background:#0073C2"></i><i style="flex:0.03386 0 0;background:#EFC000"></i><i style="flex:0.13845 0 0;background:#8F7700"></i><i style="flex:0.00598 0 0;background:#7AA6DC"></i><i style="flex:0.02191 0 0;background:#868686"></i><i style="flex:0.33865 0 0;background:#CD534C"></i><i style="flex:0.01394 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Drum Brae / Gyle: Work from home 39%, Walk 5%, Cycle 2%, Bus 15%, Train or tram 2%, Passenger 2%, Drive 33%, Other 1%"><span class="edc-lab">Drum Brae / Gyle</span><span class="edc-track"><span class="edc-bar" style="--w:0.9910"><i style="flex:0.39257 0 0;background:#4A6990"></i><i style="flex:0.05321 0 0;background:#0073C2"></i><i style="flex:0.02008 0 0;background:#EFC000"></i><i style="flex:0.15060 0 0;background:#8F7700"></i><i style="flex:0.01807 0 0;background:#7AA6DC"></i><i style="flex:0.02510 0 0;background:#868686"></i><i style="flex:0.33032 0 0;background:#CD534C"></i><i style="flex:0.01004 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Liberton / Gilmerton: Work from home 35%, Walk 6%, Cycle 2%, Bus 18%, Train or tram 1%, Passenger 4%, Drive 32%, Other 1%"><span class="edc-lab">Liberton / Gilmerton</span><span class="edc-track"><span class="edc-bar" style="--w:0.9920"><i style="flex:0.35005 0 0;background:#4A6990"></i><i style="flex:0.06419 0 0;background:#0073C2"></i><i style="flex:0.02508 0 0;background:#EFC000"></i><i style="flex:0.18255 0 0;background:#8F7700"></i><i style="flex:0.00602 0 0;background:#7AA6DC"></i><i style="flex:0.03511 0 0;background:#868686"></i><i style="flex:0.32598 0 0;background:#CD534C"></i><i style="flex:0.01103 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Portobello / Craigmillar: Work from home 36%, Walk 6%, Cycle 4%, Bus 18%, Train or tram 2%, Passenger 2%, Drive 30%, Other 1%"><span class="edc-lab">Portobello / Craigmillar</span><span class="edc-track"><span class="edc-bar" style="--w:0.9950"><i style="flex:0.36200 0 0;background:#4A6990"></i><i style="flex:0.06500 0 0;background:#0073C2"></i><i style="flex:0.03900 0 0;background:#EFC000"></i><i style="flex:0.17900 0 0;background:#8F7700"></i><i style="flex:0.01500 0 0;background:#7AA6DC"></i><i style="flex:0.02500 0 0;background:#868686"></i><i style="flex:0.30500 0 0;background:#CD534C"></i><i style="flex:0.01000 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Corstorphine / Murrayfield: Work from home 42%, Walk 9%, Cycle 3%, Bus 11%, Train or tram 4%, Passenger 2%, Drive 27%, Other 2%"><span class="edc-lab">Corstorphine / Murrayfield</span><span class="edc-track"><span class="edc-bar" style="--w:0.9970"><i style="flex:0.42216 0 0;background:#4A6990"></i><i style="flex:0.08882 0 0;background:#0073C2"></i><i style="flex:0.03094 0 0;background:#EFC000"></i><i style="flex:0.11178 0 0;background:#8F7700"></i><i style="flex:0.03792 0 0;background:#7AA6DC"></i><i style="flex:0.02196 0 0;background:#868686"></i><i style="flex:0.27046 0 0;background:#CD534C"></i><i style="flex:0.01597 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Forth: Work from home 36%, Walk 10%, Cycle 4%, Bus 20%, Train or tram 1%, Passenger 2%, Drive 26%, Other 1%"><span class="edc-lab">Forth</span><span class="edc-track"><span class="edc-bar" style="--w:0.9950"><i style="flex:0.35500 0 0;background:#4A6990"></i><i style="flex:0.09600 0 0;background:#0073C2"></i><i style="flex:0.04400 0 0;background:#EFC000"></i><i style="flex:0.20300 0 0;background:#8F7700"></i><i style="flex:0.00900 0 0;background:#7AA6DC"></i><i style="flex:0.02500 0 0;background:#868686"></i><i style="flex:0.25600 0 0;background:#CD534C"></i><i style="flex:0.01200 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Craigentinny / Duddingston: Work from home 37%, Walk 12%, Cycle 4%, Bus 18%, Train or tram 2%, Passenger 2%, Drive 24%, Other 1%"><span class="edc-lab">Craigentinny / Duddingston</span><span class="edc-track"><span class="edc-bar" style="--w:0.9930"><i style="flex:0.37375 0 0;background:#4A6990"></i><i style="flex:0.11723 0 0;background:#0073C2"></i><i style="flex:0.03908 0 0;background:#EFC000"></i><i style="flex:0.17836 0 0;background:#8F7700"></i><i style="flex:0.01503 0 0;background:#7AA6DC"></i><i style="flex:0.02305 0 0;background:#868686"></i><i style="flex:0.24248 0 0;background:#CD534C"></i><i style="flex:0.01102 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Sighthill / Gorgie: Work from home 36%, Walk 12%, Cycle 3%, Bus 21%, Train or tram 2%, Passenger 3%, Drive 23%, Other 1%"><span class="edc-lab">Sighthill / Gorgie</span><span class="edc-track"><span class="edc-bar" style="--w:0.9930"><i style="flex:0.36172 0 0;background:#4A6990"></i><i style="flex:0.12124 0 0;background:#0073C2"></i><i style="flex:0.02705 0 0;background:#EFC000"></i><i style="flex:0.20641 0 0;background:#8F7700"></i><i style="flex:0.02104 0 0;background:#7AA6DC"></i><i style="flex:0.02605 0 0;background:#868686"></i><i style="flex:0.22645 0 0;background:#CD534C"></i><i style="flex:0.01002 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Inverleith: Work from home 42%, Walk 18%, Cycle 4%, Bus 10%, Train or tram 2%, Passenger 2%, Drive 22%, Other 2%"><span class="edc-lab">Inverleith</span><span class="edc-track"><span class="edc-bar" style="--w:0.9940"><i style="flex:0.41542 0 0;background:#4A6990"></i><i style="flex:0.18118 0 0;background:#0073C2"></i><i style="flex:0.03804 0 0;background:#EFC000"></i><i style="flex:0.09510 0 0;background:#8F7700"></i><i style="flex:0.01702 0 0;background:#7AA6DC"></i><i style="flex:0.01902 0 0;background:#868686"></i><i style="flex:0.21622 0 0;background:#CD534C"></i><i style="flex:0.01802 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Fountainbridge / Craiglockhart: Work from home 41%, Walk 13%, Cycle 5%, Bus 16%, Train or tram 2%, Passenger 2%, Drive 20%, Other 1%"><span class="edc-lab">Fountainbridge / Craiglockhart</span><span class="edc-track"><span class="edc-bar" style="--w:0.9940"><i style="flex:0.40841 0 0;background:#4A6990"></i><i style="flex:0.12813 0 0;background:#0073C2"></i><i style="flex:0.05005 0 0;background:#EFC000"></i><i style="flex:0.16216 0 0;background:#8F7700"></i><i style="flex:0.01502 0 0;background:#7AA6DC"></i><i style="flex:0.01902 0 0;background:#868686"></i><i style="flex:0.20521 0 0;background:#CD534C"></i><i style="flex:0.01201 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Leith: Work from home 40%, Walk 14%, Cycle 4%, Bus 18%, Train or tram 1%, Passenger 2%, Drive 19%, Other 1%"><span class="edc-lab">Leith</span><span class="edc-track"><span class="edc-bar" style="--w:0.9891"><i style="flex:0.40141 0 0;background:#4A6990"></i><i style="flex:0.13682 0 0;background:#0073C2"></i><i style="flex:0.04125 0 0;background:#EFC000"></i><i style="flex:0.18511 0 0;background:#8F7700"></i><i style="flex:0.01207 0 0;background:#7AA6DC"></i><i style="flex:0.01610 0 0;background:#868686"></i><i style="flex:0.19416 0 0;background:#CD534C"></i><i style="flex:0.01308 0 0;background:#C9CDD1"></i></span><span class="edc-val">99%</span></span></li><li title="Morningside: Work from home 43%, Walk 18%, Cycle 7%, Bus 10%, Train or tram 2%, Passenger 1%, Drive 17%, Other 1%"><span class="edc-lab">Morningside</span><span class="edc-track"><span class="edc-bar" style="--w:0.9930"><i style="flex:0.42986 0 0;background:#4A6990"></i><i style="flex:0.17836 0 0;background:#0073C2"></i><i style="flex:0.06914 0 0;background:#EFC000"></i><i style="flex:0.10521 0 0;background:#8F7700"></i><i style="flex:0.01804 0 0;background:#7AA6DC"></i><i style="flex:0.01102 0 0;background:#868686"></i><i style="flex:0.17435 0 0;background:#CD534C"></i><i style="flex:0.01403 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Southside / Newington: Work from home 41%, Walk 19%, Cycle 7%, Bus 11%, Train or tram 2%, Passenger 2%, Drive 17%, Other 1%"><span class="edc-lab">Southside / Newington</span><span class="edc-track"><span class="edc-bar" style="--w:0.9940"><i style="flex:0.40941 0 0;background:#4A6990"></i><i style="flex:0.18819 0 0;background:#0073C2"></i><i style="flex:0.07007 0 0;background:#EFC000"></i><i style="flex:0.11211 0 0;background:#8F7700"></i><i style="flex:0.01702 0 0;background:#7AA6DC"></i><i style="flex:0.01802 0 0;background:#868686"></i><i style="flex:0.17117 0 0;background:#CD534C"></i><i style="flex:0.01401 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="Leith Walk: Work from home 40%, Walk 22%, Cycle 4%, Bus 15%, Train or tram 2%, Passenger 1%, Drive 16%, Other 1%"><span class="edc-lab">Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.39701 0 0;background:#4A6990"></i><i style="flex:0.21393 0 0;background:#0073C2"></i><i style="flex:0.04080 0 0;background:#EFC000"></i><i style="flex:0.15025 0 0;background:#8F7700"></i><i style="flex:0.01990 0 0;background:#7AA6DC"></i><i style="flex:0.01095 0 0;background:#868686"></i><i style="flex:0.15522 0 0;background:#CD534C"></i><i style="flex:0.01194 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li><li title="City Centre: Work from home 42%, Walk 25%, Cycle 4%, Bus 10%, Train or tram 3%, Passenger 1%, Drive 13%, Other 2%"><span class="edc-lab">City Centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.9980"><i style="flex:0.41675 0 0;background:#4A6990"></i><i style="flex:0.24826 0 0;background:#0073C2"></i><i style="flex:0.03689 0 0;background:#EFC000"></i><i style="flex:0.10070 0 0;background:#8F7700"></i><i style="flex:0.03190 0 0;background:#7AA6DC"></i><i style="flex:0.00997 0 0;background:#868686"></i><i style="flex:0.13260 0 0;background:#CD534C"></i><i style="flex:0.02293 0 0;background:#C9CDD1"></i></span><span class="edc-val">100%</span></span></li></ol><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure>
+<div class="cell-output-display no-overflow-x">
+<label class="area-label">
+Show wards by
+<select class="form-select form-select-sm area-pick" data-group="dir">
+<option value="from" selected="">Where people live (home ward)</option>
+<option value="to">Where people work (workplace ward)</option>
+</select>
+</label>
+<div data-group="dir" data-view="from"><figure class="edc figure" role="group" aria-label="How people get to work, by the ward they live in. Leith Walk 12,592; Liberton / Gilmerton 11,523; Portobello / Craigmillar 10,461; Forth 9,868; Almond 9,735; Sighthill / Gorgie 9,613; Craigentinny / Duddingston 9,392; Inverleith 8,716; Pentland Hills 8,702; Leith 8,540; Morningside 8,332; Drum Brae / Gyle 7,442; Fountainbridge / Craiglockhart 7,194; City Centre 7,164; Colinton / Fairmilehead 7,022; Southside / Newington 6,694; Corstorphine / Murrayfield 5,819"><figcaption><b class="edc-title">How people get to work, by the ward they live in</b><span class="edc-sub">Number of people who travel to work, 2022 census; people who mainly work from home are left out</span></figcaption><ul class="edc-key"><li>How people travel:</li><li><i style="background:#0073C2"></i>Walk</li><li><i style="background:#EFC000"></i>Cycle</li><li><i style="background:#8F7700"></i>Bus</li><li><i style="background:#7AA6DC"></i>Train or tram</li><li><i style="background:#868686"></i>Passenger</li><li><i style="background:#CD534C"></i>Drive</li><li><i style="background:#C9CDD1"></i>Other</li></ul><ol class="edc-bars"><li title="Leith Walk: Walk 4,379, Cycle 856, Bus 3,137, Train or tram 411, Passenger 251, Drive 3,386, Other 172"><span class="edc-lab">Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.34776 0 0;background:#0073C2"></i><i style="flex:0.06798 0 0;background:#EFC000"></i><i style="flex:0.24913 0 0;background:#8F7700"></i><i style="flex:0.03264 0 0;background:#7AA6DC"></i><i style="flex:0.01993 0 0;background:#868686"></i><i style="flex:0.26890 0 0;background:#CD534C"></i><i style="flex:0.01366 0 0;background:#C9CDD1"></i></span><span class="edc-val">12,592</span></span></li><li title="Liberton / Gilmerton: Walk 1,122, Cycle 450, Bus 3,238, Train or tram 95, Passenger 631, Drive 5,837, Other 150"><span class="edc-lab">Liberton / Gilmerton</span><span class="edc-track"><span class="edc-bar" style="--w:0.9151"><i style="flex:0.09737 0 0;background:#0073C2"></i><i style="flex:0.03905 0 0;background:#EFC000"></i><i style="flex:0.28100 0 0;background:#8F7700"></i><i style="flex:0.00824 0 0;background:#7AA6DC"></i><i style="flex:0.05476 0 0;background:#868686"></i><i style="flex:0.50655 0 0;background:#CD534C"></i><i style="flex:0.01302 0 0;background:#C9CDD1"></i></span><span class="edc-val">11,523</span></span></li><li title="Portobello / Craigmillar: Walk 1,074, Cycle 649, Bus 2,910, Train or tram 243, Passenger 415, Drive 5,030, Other 140"><span class="edc-lab">Portobello / Craigmillar</span><span class="edc-track"><span class="edc-bar" style="--w:0.8308"><i style="flex:0.10267 0 0;background:#0073C2"></i><i style="flex:0.06204 0 0;background:#EFC000"></i><i style="flex:0.27818 0 0;background:#8F7700"></i><i style="flex:0.02323 0 0;background:#7AA6DC"></i><i style="flex:0.03967 0 0;background:#868686"></i><i style="flex:0.48083 0 0;background:#CD534C"></i><i style="flex:0.01338 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,461</span></span></li><li title="Forth: Walk 1,461, Cycle 641, Bus 3,109, Train or tram 136, Passenger 388, Drive 3,995, Other 138"><span class="edc-lab">Forth</span><span class="edc-track"><span class="edc-bar" style="--w:0.7837"><i style="flex:0.14805 0 0;background:#0073C2"></i><i style="flex:0.06496 0 0;background:#EFC000"></i><i style="flex:0.31506 0 0;background:#8F7700"></i><i style="flex:0.01378 0 0;background:#7AA6DC"></i><i style="flex:0.03932 0 0;background:#868686"></i><i style="flex:0.40484 0 0;background:#CD534C"></i><i style="flex:0.01398 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,868</span></span></li><li title="Almond: Walk 711, Cycle 378, Bus 1,719, Train or tram 377, Passenger 381, Drive 5,986, Other 183"><span class="edc-lab">Almond</span><span class="edc-track"><span class="edc-bar" style="--w:0.7731"><i style="flex:0.07304 0 0;background:#0073C2"></i><i style="flex:0.03883 0 0;background:#EFC000"></i><i style="flex:0.17658 0 0;background:#8F7700"></i><i style="flex:0.03873 0 0;background:#7AA6DC"></i><i style="flex:0.03914 0 0;background:#868686"></i><i style="flex:0.61489 0 0;background:#CD534C"></i><i style="flex:0.01880 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,735</span></span></li><li title="Sighthill / Gorgie: Walk 1,790, Cycle 390, Bus 3,115, Train or tram 325, Passenger 390, Drive 3,482, Other 121"><span class="edc-lab">Sighthill / Gorgie</span><span class="edc-track"><span class="edc-bar" style="--w:0.7634"><i style="flex:0.18621 0 0;background:#0073C2"></i><i style="flex:0.04057 0 0;background:#EFC000"></i><i style="flex:0.32404 0 0;background:#8F7700"></i><i style="flex:0.03381 0 0;background:#7AA6DC"></i><i style="flex:0.04057 0 0;background:#868686"></i><i style="flex:0.36222 0 0;background:#CD534C"></i><i style="flex:0.01259 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,613</span></span></li><li title="Craigentinny / Duddingston: Walk 1,820, Cycle 605, Bus 2,625, Train or tram 228, Passenger 326, Drive 3,657, Other 131"><span class="edc-lab">Craigentinny / Duddingston</span><span class="edc-track"><span class="edc-bar" style="--w:0.7459"><i style="flex:0.19378 0 0;background:#0073C2"></i><i style="flex:0.06442 0 0;background:#EFC000"></i><i style="flex:0.27949 0 0;background:#8F7700"></i><i style="flex:0.02428 0 0;background:#7AA6DC"></i><i style="flex:0.03471 0 0;background:#868686"></i><i style="flex:0.38937 0 0;background:#CD534C"></i><i style="flex:0.01395 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,392</span></span></li><li title="Inverleith: Walk 2,697, Cycle 575, Bus 1,437, Train or tram 278, Passenger 258, Drive 3,281, Other 190"><span class="edc-lab">Inverleith</span><span class="edc-track"><span class="edc-bar" style="--w:0.6922"><i style="flex:0.30943 0 0;background:#0073C2"></i><i style="flex:0.06597 0 0;background:#EFC000"></i><i style="flex:0.16487 0 0;background:#8F7700"></i><i style="flex:0.03190 0 0;background:#7AA6DC"></i><i style="flex:0.02960 0 0;background:#868686"></i><i style="flex:0.37643 0 0;background:#CD534C"></i><i style="flex:0.02180 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,716</span></span></li><li title="Pentland Hills: Walk 693, Cycle 350, Bus 2,035, Train or tram 213, Passenger 351, Drive 4,918, Other 142"><span class="edc-lab">Pentland Hills</span><span class="edc-track"><span class="edc-bar" style="--w:0.6911"><i style="flex:0.07964 0 0;background:#0073C2"></i><i style="flex:0.04022 0 0;background:#EFC000"></i><i style="flex:0.23385 0 0;background:#8F7700"></i><i style="flex:0.02448 0 0;background:#7AA6DC"></i><i style="flex:0.04034 0 0;background:#868686"></i><i style="flex:0.56516 0 0;background:#CD534C"></i><i style="flex:0.01632 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,702</span></span></li><li title="Leith: Walk 1,880, Cycle 630, Bus 2,602, Train or tram 170, Passenger 229, Drive 2,880, Other 149"><span class="edc-lab">Leith</span><span class="edc-track"><span class="edc-bar" style="--w:0.6782"><i style="flex:0.22014 0 0;background:#0073C2"></i><i style="flex:0.07377 0 0;background:#EFC000"></i><i style="flex:0.30468 0 0;background:#8F7700"></i><i style="flex:0.01991 0 0;background:#7AA6DC"></i><i style="flex:0.02681 0 0;background:#868686"></i><i style="flex:0.33724 0 0;background:#CD534C"></i><i style="flex:0.01745 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,540</span></span></li><li title="Morningside: Walk 2,652, Cycle 973, Bus 1,482, Train or tram 273, Passenger 167, Drive 2,646, Other 139"><span class="edc-lab">Morningside</span><span class="edc-track"><span class="edc-bar" style="--w:0.6617"><i style="flex:0.31829 0 0;background:#0073C2"></i><i style="flex:0.11678 0 0;background:#EFC000"></i><i style="flex:0.17787 0 0;background:#8F7700"></i><i style="flex:0.03277 0 0;background:#7AA6DC"></i><i style="flex:0.02004 0 0;background:#868686"></i><i style="flex:0.31757 0 0;background:#CD534C"></i><i style="flex:0.01668 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,332</span></span></li><li title="Drum Brae / Gyle: Walk 667, Cycle 264, Bus 1,776, Train or tram 185, Passenger 278, Drive 4,173, Other 99"><span class="edc-lab">Drum Brae / Gyle</span><span class="edc-track"><span class="edc-bar" style="--w:0.5910"><i style="flex:0.08963 0 0;background:#0073C2"></i><i style="flex:0.03547 0 0;background:#EFC000"></i><i style="flex:0.23865 0 0;background:#8F7700"></i><i style="flex:0.02486 0 0;background:#7AA6DC"></i><i style="flex:0.03736 0 0;background:#868686"></i><i style="flex:0.56074 0 0;background:#CD534C"></i><i style="flex:0.01330 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,442</span></span></li><li title="Fountainbridge / Craiglockhart: Walk 1,765, Cycle 689, Bus 1,947, Train or tram 214, Passenger 186, Drive 2,293, Other 100"><span class="edc-lab">Fountainbridge / Craiglockhart</span><span class="edc-track"><span class="edc-bar" style="--w:0.5713"><i style="flex:0.24534 0 0;background:#0073C2"></i><i style="flex:0.09577 0 0;background:#EFC000"></i><i style="flex:0.27064 0 0;background:#8F7700"></i><i style="flex:0.02975 0 0;background:#7AA6DC"></i><i style="flex:0.02585 0 0;background:#868686"></i><i style="flex:0.31874 0 0;background:#CD534C"></i><i style="flex:0.01390 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,194</span></span></li><li title="City Centre: Walk 3,076, Cycle 480, Bus 1,204, Train or tram 424, Passenger 109, Drive 1,694, Other 177"><span class="edc-lab">City Centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.5689"><i style="flex:0.42937 0 0;background:#0073C2"></i><i style="flex:0.06700 0 0;background:#EFC000"></i><i style="flex:0.16806 0 0;background:#8F7700"></i><i style="flex:0.05918 0 0;background:#7AA6DC"></i><i style="flex:0.01521 0 0;background:#868686"></i><i style="flex:0.23646 0 0;background:#CD534C"></i><i style="flex:0.02471 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,164</span></span></li><li title="Colinton / Fairmilehead: Walk 526, Cycle 430, Bus 1,603, Train or tram 81, Passenger 234, Drive 4,027, Other 121"><span class="edc-lab">Colinton / Fairmilehead</span><span class="edc-track"><span class="edc-bar" style="--w:0.5577"><i style="flex:0.07491 0 0;background:#0073C2"></i><i style="flex:0.06124 0 0;background:#EFC000"></i><i style="flex:0.22828 0 0;background:#8F7700"></i><i style="flex:0.01154 0 0;background:#7AA6DC"></i><i style="flex:0.03332 0 0;background:#868686"></i><i style="flex:0.57348 0 0;background:#CD534C"></i><i style="flex:0.01723 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,022</span></span></li><li title="Southside / Newington: Walk 2,063, Cycle 787, Bus 1,334, Train or tram 199, Passenger 206, Drive 2,001, Other 104"><span class="edc-lab">Southside / Newington</span><span class="edc-track"><span class="edc-bar" style="--w:0.5316"><i style="flex:0.30819 0 0;background:#0073C2"></i><i style="flex:0.11757 0 0;background:#EFC000"></i><i style="flex:0.19928 0 0;background:#8F7700"></i><i style="flex:0.02973 0 0;background:#7AA6DC"></i><i style="flex:0.03077 0 0;background:#868686"></i><i style="flex:0.29892 0 0;background:#CD534C"></i><i style="flex:0.01554 0 0;background:#C9CDD1"></i></span><span class="edc-val">6,694</span></span></li><li title="Corstorphine / Murrayfield: Walk 838, Cycle 310, Bus 1,171, Train or tram 402, Passenger 234, Drive 2,754, Other 110"><span class="edc-lab">Corstorphine / Murrayfield</span><span class="edc-track"><span class="edc-bar" style="--w:0.4621"><i style="flex:0.14401 0 0;background:#0073C2"></i><i style="flex:0.05327 0 0;background:#EFC000"></i><i style="flex:0.20124 0 0;background:#8F7700"></i><i style="flex:0.06908 0 0;background:#7AA6DC"></i><i style="flex:0.04021 0 0;background:#868686"></i><i style="flex:0.47328 0 0;background:#CD534C"></i><i style="flex:0.01890 0 0;background:#C9CDD1"></i></span><span class="edc-val">5,819</span></span></li></ol><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure></div>
+<div data-group="dir" data-view="to" style="display:none"><figure class="edc figure" role="group" aria-label="How people get to work, by the ward they work in. City Centre 43,411; Inverleith 18,064; Drum Brae / Gyle 17,643; Liberton / Gilmerton 14,152; Southside / Newington 10,550; Leith Walk 10,462; Portobello / Craigmillar 9,414; Almond 8,953; Sighthill / Gorgie 8,343; Morningside 8,051; Leith 7,943; Pentland Hills 7,232; Forth 6,452; Craigentinny / Duddingston 4,754; Fountainbridge / Craiglockhart 4,089; Corstorphine / Murrayfield 3,983; Colinton / Fairmilehead 3,978"><figcaption><b class="edc-title">How people get to work, by the ward they work in</b><span class="edc-sub">Number of people who travel to work, 2022 census; people who mainly work from home are left out</span></figcaption><ul class="edc-key"><li>How people travel:</li><li><i style="background:#0073C2"></i>Walk</li><li><i style="background:#EFC000"></i>Cycle</li><li><i style="background:#8F7700"></i>Bus</li><li><i style="background:#7AA6DC"></i>Train or tram</li><li><i style="background:#868686"></i>Passenger</li><li><i style="background:#CD534C"></i>Drive</li><li><i style="background:#C9CDD1"></i>Other</li></ul><ol class="edc-bars"><li title="City Centre: Walk 10,197, Cycle 2,433, Bus 14,931, Train or tram 6,075, Passenger 898, Drive 8,372, Other 505"><span class="edc-lab">City Centre</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.23489 0 0;background:#0073C2"></i><i style="flex:0.05605 0 0;background:#EFC000"></i><i style="flex:0.34395 0 0;background:#8F7700"></i><i style="flex:0.13994 0 0;background:#7AA6DC"></i><i style="flex:0.02069 0 0;background:#868686"></i><i style="flex:0.19285 0 0;background:#CD534C"></i><i style="flex:0.01163 0 0;background:#C9CDD1"></i></span><span class="edc-val">43,411</span></span></li><li title="Inverleith: Walk 3,649, Cycle 1,303, Bus 4,497, Train or tram 1,045, Passenger 503, Drive 6,819, Other 248"><span class="edc-lab">Inverleith</span><span class="edc-track"><span class="edc-bar" style="--w:0.4161"><i style="flex:0.20200 0 0;background:#0073C2"></i><i style="flex:0.07213 0 0;background:#EFC000"></i><i style="flex:0.24895 0 0;background:#8F7700"></i><i style="flex:0.05785 0 0;background:#7AA6DC"></i><i style="flex:0.02785 0 0;background:#868686"></i><i style="flex:0.37749 0 0;background:#CD534C"></i><i style="flex:0.01373 0 0;background:#C9CDD1"></i></span><span class="edc-val">18,064</span></span></li><li title="Drum Brae / Gyle: Walk 843, Cycle 382, Bus 2,374, Train or tram 1,046, Passenger 579, Drive 12,268, Other 151"><span class="edc-lab">Drum Brae / Gyle</span><span class="edc-track"><span class="edc-bar" style="--w:0.4064"><i style="flex:0.04778 0 0;background:#0073C2"></i><i style="flex:0.02165 0 0;background:#EFC000"></i><i style="flex:0.13456 0 0;background:#8F7700"></i><i style="flex:0.05929 0 0;background:#7AA6DC"></i><i style="flex:0.03282 0 0;background:#868686"></i><i style="flex:0.69535 0 0;background:#CD534C"></i><i style="flex:0.00856 0 0;background:#C9CDD1"></i></span><span class="edc-val">17,643</span></span></li><li title="Liberton / Gilmerton: Walk 1,199, Cycle 936, Bus 3,440, Train or tram 89, Passenger 681, Drive 7,661, Other 146"><span class="edc-lab">Liberton / Gilmerton</span><span class="edc-track"><span class="edc-bar" style="--w:0.3260"><i style="flex:0.08472 0 0;background:#0073C2"></i><i style="flex:0.06614 0 0;background:#EFC000"></i><i style="flex:0.24308 0 0;background:#8F7700"></i><i style="flex:0.00629 0 0;background:#7AA6DC"></i><i style="flex:0.04812 0 0;background:#868686"></i><i style="flex:0.54134 0 0;background:#CD534C"></i><i style="flex:0.01032 0 0;background:#C9CDD1"></i></span><span class="edc-val">14,152</span></span></li><li title="Southside / Newington: Walk 1,965, Cycle 938, Bus 2,443, Train or tram 595, Passenger 314, Drive 4,150, Other 145"><span class="edc-lab">Southside / Newington</span><span class="edc-track"><span class="edc-bar" style="--w:0.2430"><i style="flex:0.18626 0 0;background:#0073C2"></i><i style="flex:0.08891 0 0;background:#EFC000"></i><i style="flex:0.23156 0 0;background:#8F7700"></i><i style="flex:0.05640 0 0;background:#7AA6DC"></i><i style="flex:0.02976 0 0;background:#868686"></i><i style="flex:0.39336 0 0;background:#CD534C"></i><i style="flex:0.01374 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,550</span></span></li><li title="Leith Walk: Walk 2,498, Cycle 683, Bus 2,148, Train or tram 774, Passenger 274, Drive 3,936, Other 149"><span class="edc-lab">Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:0.2410"><i style="flex:0.23877 0 0;background:#0073C2"></i><i style="flex:0.06528 0 0;background:#EFC000"></i><i style="flex:0.20531 0 0;background:#8F7700"></i><i style="flex:0.07398 0 0;background:#7AA6DC"></i><i style="flex:0.02619 0 0;background:#868686"></i><i style="flex:0.37622 0 0;background:#CD534C"></i><i style="flex:0.01424 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,462</span></span></li><li title="Portobello / Craigmillar: Walk 860, Cycle 316, Bus 1,855, Train or tram 103, Passenger 425, Drive 5,768, Other 87"><span class="edc-lab">Portobello / Craigmillar</span><span class="edc-track"><span class="edc-bar" style="--w:0.2169"><i style="flex:0.09135 0 0;background:#0073C2"></i><i style="flex:0.03357 0 0;background:#EFC000"></i><i style="flex:0.19705 0 0;background:#8F7700"></i><i style="flex:0.01094 0 0;background:#7AA6DC"></i><i style="flex:0.04515 0 0;background:#868686"></i><i style="flex:0.61270 0 0;background:#CD534C"></i><i style="flex:0.00924 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,414</span></span></li><li title="Almond: Walk 650, Cycle 198, Bus 826, Train or tram 87, Passenger 391, Drive 6,688, Other 113"><span class="edc-lab">Almond</span><span class="edc-track"><span class="edc-bar" style="--w:0.2062"><i style="flex:0.07260 0 0;background:#0073C2"></i><i style="flex:0.02212 0 0;background:#EFC000"></i><i style="flex:0.09226 0 0;background:#8F7700"></i><i style="flex:0.00972 0 0;background:#7AA6DC"></i><i style="flex:0.04367 0 0;background:#868686"></i><i style="flex:0.74701 0 0;background:#CD534C"></i><i style="flex:0.01262 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,953</span></span></li><li title="Sighthill / Gorgie: Walk 1,017, Cycle 313, Bus 1,600, Train or tram 250, Passenger 342, Drive 4,710, Other 111"><span class="edc-lab">Sighthill / Gorgie</span><span class="edc-track"><span class="edc-bar" style="--w:0.1922"><i style="flex:0.12190 0 0;background:#0073C2"></i><i style="flex:0.03752 0 0;background:#EFC000"></i><i style="flex:0.19178 0 0;background:#8F7700"></i><i style="flex:0.02997 0 0;background:#7AA6DC"></i><i style="flex:0.04099 0 0;background:#868686"></i><i style="flex:0.56455 0 0;background:#CD534C"></i><i style="flex:0.01330 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,343</span></span></li><li title="Morningside: Walk 1,480, Cycle 491, Bus 1,607, Train or tram 184, Passenger 312, Drive 3,861, Other 116"><span class="edc-lab">Morningside</span><span class="edc-track"><span class="edc-bar" style="--w:0.1855"><i style="flex:0.18383 0 0;background:#0073C2"></i><i style="flex:0.06099 0 0;background:#EFC000"></i><i style="flex:0.19960 0 0;background:#8F7700"></i><i style="flex:0.02285 0 0;background:#7AA6DC"></i><i style="flex:0.03875 0 0;background:#868686"></i><i style="flex:0.47957 0 0;background:#CD534C"></i><i style="flex:0.01441 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,051</span></span></li><li title="Leith: Walk 1,639, Cycle 533, Bus 1,413, Train or tram 180, Passenger 260, Drive 3,814, Other 104"><span class="edc-lab">Leith</span><span class="edc-track"><span class="edc-bar" style="--w:0.1830"><i style="flex:0.20635 0 0;background:#0073C2"></i><i style="flex:0.06710 0 0;background:#EFC000"></i><i style="flex:0.17789 0 0;background:#8F7700"></i><i style="flex:0.02266 0 0;background:#7AA6DC"></i><i style="flex:0.03273 0 0;background:#868686"></i><i style="flex:0.48017 0 0;background:#CD534C"></i><i style="flex:0.01309 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,943</span></span></li><li title="Pentland Hills: Walk 540, Cycle 245, Bus 1,123, Train or tram 101, Passenger 310, Drive 4,831, Other 82"><span class="edc-lab">Pentland Hills</span><span class="edc-track"><span class="edc-bar" style="--w:0.1666"><i style="flex:0.07467 0 0;background:#0073C2"></i><i style="flex:0.03388 0 0;background:#EFC000"></i><i style="flex:0.15528 0 0;background:#8F7700"></i><i style="flex:0.01397 0 0;background:#7AA6DC"></i><i style="flex:0.04287 0 0;background:#868686"></i><i style="flex:0.66800 0 0;background:#CD534C"></i><i style="flex:0.01134 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,232</span></span></li><li title="Forth: Walk 778, Cycle 364, Bus 1,155, Train or tram 88, Passenger 232, Drive 3,743, Other 92"><span class="edc-lab">Forth</span><span class="edc-track"><span class="edc-bar" style="--w:0.1486"><i style="flex:0.12058 0 0;background:#0073C2"></i><i style="flex:0.05642 0 0;background:#EFC000"></i><i style="flex:0.17901 0 0;background:#8F7700"></i><i style="flex:0.01364 0 0;background:#7AA6DC"></i><i style="flex:0.03596 0 0;background:#868686"></i><i style="flex:0.58013 0 0;background:#CD534C"></i><i style="flex:0.01426 0 0;background:#C9CDD1"></i></span><span class="edc-val">6,452</span></span></li><li title="Craigentinny / Duddingston: Walk 697, Cycle 220, Bus 974, Train or tram 93, Passenger 192, Drive 2,495, Other 83"><span class="edc-lab">Craigentinny / Duddingston</span><span class="edc-track"><span class="edc-bar" style="--w:0.1095"><i style="flex:0.14661 0 0;background:#0073C2"></i><i style="flex:0.04628 0 0;background:#EFC000"></i><i style="flex:0.20488 0 0;background:#8F7700"></i><i style="flex:0.01956 0 0;background:#7AA6DC"></i><i style="flex:0.04039 0 0;background:#868686"></i><i style="flex:0.52482 0 0;background:#CD534C"></i><i style="flex:0.01746 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,754</span></span></li><li title="Fountainbridge / Craiglockhart: Walk 641, Cycle 228, Bus 908, Train or tram 133, Passenger 151, Drive 1,960, Other 68"><span class="edc-lab">Fountainbridge / Craiglockhart</span><span class="edc-track"><span class="edc-bar" style="--w:0.0942"><i style="flex:0.15676 0 0;background:#0073C2"></i><i style="flex:0.05576 0 0;background:#EFC000"></i><i style="flex:0.22206 0 0;background:#8F7700"></i><i style="flex:0.03253 0 0;background:#7AA6DC"></i><i style="flex:0.03693 0 0;background:#868686"></i><i style="flex:0.47933 0 0;background:#CD534C"></i><i style="flex:0.01663 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,089</span></span></li><li title="Corstorphine / Murrayfield: Walk 435, Cycle 132, Bus 666, Train or tram 128, Passenger 174, Drive 2,392, Other 56"><span class="edc-lab">Corstorphine / Murrayfield</span><span class="edc-track"><span class="edc-bar" style="--w:0.0918"><i style="flex:0.10921 0 0;background:#0073C2"></i><i style="flex:0.03314 0 0;background:#EFC000"></i><i style="flex:0.16721 0 0;background:#8F7700"></i><i style="flex:0.03214 0 0;background:#7AA6DC"></i><i style="flex:0.04369 0 0;background:#868686"></i><i style="flex:0.60055 0 0;background:#CD534C"></i><i style="flex:0.01406 0 0;background:#C9CDD1"></i></span><span class="edc-val">3,983</span></span></li><li title="Colinton / Fairmilehead: Walk 369, Cycle 135, Bus 569, Train or tram 36, Passenger 153, Drive 2,652, Other 64"><span class="edc-lab">Colinton / Fairmilehead</span><span class="edc-track"><span class="edc-bar" style="--w:0.0916"><i style="flex:0.09276 0 0;background:#0073C2"></i><i style="flex:0.03394 0 0;background:#EFC000"></i><i style="flex:0.14304 0 0;background:#8F7700"></i><i style="flex:0.00905 0 0;background:#7AA6DC"></i><i style="flex:0.03846 0 0;background:#868686"></i><i style="flex:0.66667 0 0;background:#CD534C"></i><i style="flex:0.01609 0 0;background:#C9CDD1"></i></span><span class="edc-val">3,978</span></span></li></ol><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure></div>
 </div>
 </div>
+<div data-group="dir" data-view="from">
 <table class="caption-top table">
 <colgroup>
 <col style="width: 11%">
@@ -692,218 +720,425 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <thead>
 <tr class="header">
 <th style="text-align: left;">Ward</th>
-<th style="text-align: right;">People in work</th>
-<th style="text-align: right;">Work from home</th>
+<th style="text-align: right;">Total</th>
 <th style="text-align: right;">Walk</th>
 <th style="text-align: right;">Cycle</th>
 <th style="text-align: right;">Bus</th>
 <th style="text-align: right;">Train or tram</th>
 <th style="text-align: right;">Passenger</th>
 <th style="text-align: right;">Drive</th>
+<th style="text-align: right;">Other</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">Almond</td>
-<td style="text-align: right;">16,771</td>
-<td style="text-align: right;">39%</td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">11%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">37%</td>
+<td style="text-align: right;">9,735</td>
+<td style="text-align: right;">711</td>
+<td style="text-align: right;">378</td>
+<td style="text-align: right;">1,719</td>
+<td style="text-align: right;">377</td>
+<td style="text-align: right;">381</td>
+<td style="text-align: right;">5,986</td>
+<td style="text-align: right;">183</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">City Centre</td>
-<td style="text-align: right;">14,173</td>
-<td style="text-align: right;">42%</td>
-<td style="text-align: right;">25%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">3%</td>
-<td style="text-align: right;">1%</td>
-<td style="text-align: right;">13%</td>
+<td style="text-align: right;">7,164</td>
+<td style="text-align: right;">3,076</td>
+<td style="text-align: right;">480</td>
+<td style="text-align: right;">1,204</td>
+<td style="text-align: right;">424</td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">1,694</td>
+<td style="text-align: right;">177</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Colinton / Fairmilehead</td>
-<td style="text-align: right;">11,175</td>
-<td style="text-align: right;">40%</td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;">3%</td>
-<td style="text-align: right;">14%</td>
-<td style="text-align: right;">1%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">34%</td>
+<td style="text-align: right;">7,022</td>
+<td style="text-align: right;">526</td>
+<td style="text-align: right;">430</td>
+<td style="text-align: right;">1,603</td>
+<td style="text-align: right;">81</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">4,027</td>
+<td style="text-align: right;">121</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Corstorphine / Murrayfield</td>
-<td style="text-align: right;">11,190</td>
-<td style="text-align: right;">42%</td>
-<td style="text-align: right;">9%</td>
-<td style="text-align: right;">3%</td>
-<td style="text-align: right;">11%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">27%</td>
+<td style="text-align: right;">5,819</td>
+<td style="text-align: right;">838</td>
+<td style="text-align: right;">310</td>
+<td style="text-align: right;">1,171</td>
+<td style="text-align: right;">402</td>
+<td style="text-align: right;">234</td>
+<td style="text-align: right;">2,754</td>
+<td style="text-align: right;">110</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Craigentinny / Duddingston</td>
-<td style="text-align: right;">15,438</td>
-<td style="text-align: right;">37%</td>
-<td style="text-align: right;">12%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">18%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">24%</td>
+<td style="text-align: right;">9,392</td>
+<td style="text-align: right;">1,820</td>
+<td style="text-align: right;">605</td>
+<td style="text-align: right;">2,625</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">326</td>
+<td style="text-align: right;">3,657</td>
+<td style="text-align: right;">131</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Drum Brae / Gyle</td>
-<td style="text-align: right;">11,845</td>
-<td style="text-align: right;">39%</td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">15%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">33%</td>
+<td style="text-align: right;">7,442</td>
+<td style="text-align: right;">667</td>
+<td style="text-align: right;">264</td>
+<td style="text-align: right;">1,776</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">4,173</td>
+<td style="text-align: right;">99</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Forth</td>
-<td style="text-align: right;">16,474</td>
-<td style="text-align: right;">36%</td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">20%</td>
-<td style="text-align: right;">1%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">26%</td>
+<td style="text-align: right;">9,868</td>
+<td style="text-align: right;">1,461</td>
+<td style="text-align: right;">641</td>
+<td style="text-align: right;">3,109</td>
+<td style="text-align: right;">136</td>
+<td style="text-align: right;">388</td>
+<td style="text-align: right;">3,995</td>
+<td style="text-align: right;">138</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Fountainbridge / Craiglockhart</td>
-<td style="text-align: right;">11,700</td>
-<td style="text-align: right;">41%</td>
-<td style="text-align: right;">13%</td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;">16%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">20%</td>
+<td style="text-align: right;">7,194</td>
+<td style="text-align: right;">1,765</td>
+<td style="text-align: right;">689</td>
+<td style="text-align: right;">1,947</td>
+<td style="text-align: right;">214</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">2,293</td>
+<td style="text-align: right;">100</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Inverleith</td>
-<td style="text-align: right;">15,509</td>
-<td style="text-align: right;">42%</td>
-<td style="text-align: right;">18%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">22%</td>
+<td style="text-align: right;">8,716</td>
+<td style="text-align: right;">2,697</td>
+<td style="text-align: right;">575</td>
+<td style="text-align: right;">1,437</td>
+<td style="text-align: right;">278</td>
+<td style="text-align: right;">258</td>
+<td style="text-align: right;">3,281</td>
+<td style="text-align: right;">190</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Leith</td>
-<td style="text-align: right;">14,372</td>
-<td style="text-align: right;">40%</td>
-<td style="text-align: right;">14%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">18%</td>
-<td style="text-align: right;">1%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">19%</td>
+<td style="text-align: right;">8,540</td>
+<td style="text-align: right;">1,880</td>
+<td style="text-align: right;">630</td>
+<td style="text-align: right;">2,602</td>
+<td style="text-align: right;">170</td>
+<td style="text-align: right;">229</td>
+<td style="text-align: right;">2,880</td>
+<td style="text-align: right;">149</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Leith Walk</td>
-<td style="text-align: right;">20,409</td>
-<td style="text-align: right;">40%</td>
-<td style="text-align: right;">22%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">15%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">1%</td>
-<td style="text-align: right;">16%</td>
+<td style="text-align: right;">12,592</td>
+<td style="text-align: right;">4,379</td>
+<td style="text-align: right;">856</td>
+<td style="text-align: right;">3,137</td>
+<td style="text-align: right;">411</td>
+<td style="text-align: right;">251</td>
+<td style="text-align: right;">3,386</td>
+<td style="text-align: right;">172</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Liberton / Gilmerton</td>
-<td style="text-align: right;">18,183</td>
-<td style="text-align: right;">35%</td>
-<td style="text-align: right;">6%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">18%</td>
-<td style="text-align: right;">1%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">32%</td>
+<td style="text-align: right;">11,523</td>
+<td style="text-align: right;">1,122</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">3,238</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">631</td>
+<td style="text-align: right;">5,837</td>
+<td style="text-align: right;">150</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Morningside</td>
-<td style="text-align: right;">14,286</td>
-<td style="text-align: right;">43%</td>
-<td style="text-align: right;">18%</td>
-<td style="text-align: right;">7%</td>
-<td style="text-align: right;">10%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">1%</td>
-<td style="text-align: right;">17%</td>
+<td style="text-align: right;">8,332</td>
+<td style="text-align: right;">2,652</td>
+<td style="text-align: right;">973</td>
+<td style="text-align: right;">1,482</td>
+<td style="text-align: right;">273</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">2,646</td>
+<td style="text-align: right;">139</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Pentland Hills</td>
-<td style="text-align: right;">14,073</td>
-<td style="text-align: right;">38%</td>
-<td style="text-align: right;">5%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">14%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">35%</td>
+<td style="text-align: right;">8,702</td>
+<td style="text-align: right;">693</td>
+<td style="text-align: right;">350</td>
+<td style="text-align: right;">2,035</td>
+<td style="text-align: right;">213</td>
+<td style="text-align: right;">351</td>
+<td style="text-align: right;">4,918</td>
+<td style="text-align: right;">142</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Portobello / Craigmillar</td>
-<td style="text-align: right;">16,678</td>
-<td style="text-align: right;">36%</td>
-<td style="text-align: right;">6%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">18%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">30%</td>
+<td style="text-align: right;">10,461</td>
+<td style="text-align: right;">1,074</td>
+<td style="text-align: right;">649</td>
+<td style="text-align: right;">2,910</td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;">415</td>
+<td style="text-align: right;">5,030</td>
+<td style="text-align: right;">140</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Sighthill / Gorgie</td>
-<td style="text-align: right;">16,037</td>
-<td style="text-align: right;">36%</td>
-<td style="text-align: right;">12%</td>
-<td style="text-align: right;">3%</td>
-<td style="text-align: right;">21%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">3%</td>
-<td style="text-align: right;">23%</td>
+<td style="text-align: right;">9,613</td>
+<td style="text-align: right;">1,790</td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">3,115</td>
+<td style="text-align: right;">325</td>
+<td style="text-align: right;">390</td>
+<td style="text-align: right;">3,482</td>
+<td style="text-align: right;">121</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Southside / Newington</td>
-<td style="text-align: right;">12,285</td>
-<td style="text-align: right;">41%</td>
-<td style="text-align: right;">19%</td>
-<td style="text-align: right;">7%</td>
-<td style="text-align: right;">11%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">17%</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Edinburgh</td>
-<td style="text-align: right;">250,598</td>
-<td style="text-align: right;">39%</td>
-<td style="text-align: right;">12%</td>
-<td style="text-align: right;">4%</td>
-<td style="text-align: right;">15%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">2%</td>
-<td style="text-align: right;">25%</td>
+<td style="text-align: right;">6,694</td>
+<td style="text-align: right;">2,063</td>
+<td style="text-align: right;">787</td>
+<td style="text-align: right;">1,334</td>
+<td style="text-align: right;">199</td>
+<td style="text-align: right;">206</td>
+<td style="text-align: right;">2,001</td>
+<td style="text-align: right;">104</td>
 </tr>
 </tbody>
 </table>
-<p>Wards are where people live, not where they work. The census was taken in March 2022, when many people were still working from home, and the table counts everyone in work including those who work mainly at home. Passengers include taxis; train includes the tram.</p>
+</div>
+<div data-group="dir" data-view="to" style="display:none">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ward</th>
+<th style="text-align: right;">Total</th>
+<th style="text-align: right;">Walk</th>
+<th style="text-align: right;">Cycle</th>
+<th style="text-align: right;">Bus</th>
+<th style="text-align: right;">Train or tram</th>
+<th style="text-align: right;">Passenger</th>
+<th style="text-align: right;">Drive</th>
+<th style="text-align: right;">Other</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Almond</td>
+<td style="text-align: right;">8,953</td>
+<td style="text-align: right;">650</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: right;">826</td>
+<td style="text-align: right;">87</td>
+<td style="text-align: right;">391</td>
+<td style="text-align: right;">6,688</td>
+<td style="text-align: right;">113</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">City Centre</td>
+<td style="text-align: right;">43,411</td>
+<td style="text-align: right;">10,197</td>
+<td style="text-align: right;">2,433</td>
+<td style="text-align: right;">14,931</td>
+<td style="text-align: right;">6,075</td>
+<td style="text-align: right;">898</td>
+<td style="text-align: right;">8,372</td>
+<td style="text-align: right;">505</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Colinton / Fairmilehead</td>
+<td style="text-align: right;">3,978</td>
+<td style="text-align: right;">369</td>
+<td style="text-align: right;">135</td>
+<td style="text-align: right;">569</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">2,652</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Corstorphine / Murrayfield</td>
+<td style="text-align: right;">3,983</td>
+<td style="text-align: right;">435</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">666</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">174</td>
+<td style="text-align: right;">2,392</td>
+<td style="text-align: right;">56</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Craigentinny / Duddingston</td>
+<td style="text-align: right;">4,754</td>
+<td style="text-align: right;">697</td>
+<td style="text-align: right;">220</td>
+<td style="text-align: right;">974</td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">2,495</td>
+<td style="text-align: right;">83</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Drum Brae / Gyle</td>
+<td style="text-align: right;">17,643</td>
+<td style="text-align: right;">843</td>
+<td style="text-align: right;">382</td>
+<td style="text-align: right;">2,374</td>
+<td style="text-align: right;">1,046</td>
+<td style="text-align: right;">579</td>
+<td style="text-align: right;">12,268</td>
+<td style="text-align: right;">151</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Forth</td>
+<td style="text-align: right;">6,452</td>
+<td style="text-align: right;">778</td>
+<td style="text-align: right;">364</td>
+<td style="text-align: right;">1,155</td>
+<td style="text-align: right;">88</td>
+<td style="text-align: right;">232</td>
+<td style="text-align: right;">3,743</td>
+<td style="text-align: right;">92</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fountainbridge / Craiglockhart</td>
+<td style="text-align: right;">4,089</td>
+<td style="text-align: right;">641</td>
+<td style="text-align: right;">228</td>
+<td style="text-align: right;">908</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">151</td>
+<td style="text-align: right;">1,960</td>
+<td style="text-align: right;">68</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Inverleith</td>
+<td style="text-align: right;">18,064</td>
+<td style="text-align: right;">3,649</td>
+<td style="text-align: right;">1,303</td>
+<td style="text-align: right;">4,497</td>
+<td style="text-align: right;">1,045</td>
+<td style="text-align: right;">503</td>
+<td style="text-align: right;">6,819</td>
+<td style="text-align: right;">248</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Leith</td>
+<td style="text-align: right;">7,943</td>
+<td style="text-align: right;">1,639</td>
+<td style="text-align: right;">533</td>
+<td style="text-align: right;">1,413</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">260</td>
+<td style="text-align: right;">3,814</td>
+<td style="text-align: right;">104</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Leith Walk</td>
+<td style="text-align: right;">10,462</td>
+<td style="text-align: right;">2,498</td>
+<td style="text-align: right;">683</td>
+<td style="text-align: right;">2,148</td>
+<td style="text-align: right;">774</td>
+<td style="text-align: right;">274</td>
+<td style="text-align: right;">3,936</td>
+<td style="text-align: right;">149</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Liberton / Gilmerton</td>
+<td style="text-align: right;">14,152</td>
+<td style="text-align: right;">1,199</td>
+<td style="text-align: right;">936</td>
+<td style="text-align: right;">3,440</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">681</td>
+<td style="text-align: right;">7,661</td>
+<td style="text-align: right;">146</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Morningside</td>
+<td style="text-align: right;">8,051</td>
+<td style="text-align: right;">1,480</td>
+<td style="text-align: right;">491</td>
+<td style="text-align: right;">1,607</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">312</td>
+<td style="text-align: right;">3,861</td>
+<td style="text-align: right;">116</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pentland Hills</td>
+<td style="text-align: right;">7,232</td>
+<td style="text-align: right;">540</td>
+<td style="text-align: right;">245</td>
+<td style="text-align: right;">1,123</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">310</td>
+<td style="text-align: right;">4,831</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Portobello / Craigmillar</td>
+<td style="text-align: right;">9,414</td>
+<td style="text-align: right;">860</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;">1,855</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">425</td>
+<td style="text-align: right;">5,768</td>
+<td style="text-align: right;">87</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sighthill / Gorgie</td>
+<td style="text-align: right;">8,343</td>
+<td style="text-align: right;">1,017</td>
+<td style="text-align: right;">313</td>
+<td style="text-align: right;">1,600</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">342</td>
+<td style="text-align: right;">4,710</td>
+<td style="text-align: right;">111</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Southside / Newington</td>
+<td style="text-align: right;">10,550</td>
+<td style="text-align: right;">1,965</td>
+<td style="text-align: right;">938</td>
+<td style="text-align: right;">2,443</td>
+<td style="text-align: right;">595</td>
+<td style="text-align: right;">314</td>
+<td style="text-align: right;">4,150</td>
+<td style="text-align: right;">145</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The census was taken in March 2022, when many people were still working from home, and people who mainly work from home are left out. People with no fixed place of work are also left out. “Where people live” counts Edinburgh residents wherever they work; “where people work” counts everyone working in Edinburgh, wherever they live. The census publishes these counts for intermediate zones, so each zone is placed in the ward that holds most of its data zones and the ward figures are approximate. Passengers include taxis; train includes the tram.</p>
 <p><a href="../../projects/commuting/index.html">Back to commuting</a></p>
 
 

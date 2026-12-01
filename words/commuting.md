@@ -78,19 +78,31 @@ Commutes to and from each area, from the 2022 census adjusted to 2024.
 How people get to work, by ward
 
 @@ wards_subtitle
-Method of travel to work for residents of each Edinburgh council ward, Scotland's Census 2022.
+Method of travel to work for each Edinburgh council ward, by where people live and where they work, Scotland's Census 2022.
 
 @@ wards_intro
-Across Edinburgh, {car}% of people in work drive to work, {walk}% walk, {cycle}% cycle and {bus}% go by bus. {home}% mainly work from home. Cycling ranges from {cycle_top}% of workers in {cycle_top_ward} to {cycle_bottom}% in {cycle_bottom_ward}, and driving from {car_bottom}% in {car_bottom_ward} to {car_top}% in {car_top_ward}.
-
-@@ chart_wards
-How people get to work, by ward of home
-
-@@ chart_wards_sub
-Share of people aged 16 and over in work, 2022 census; wards ordered by share who drive
+{from_total} people who live in Edinburgh travel to work, {from_drive} of them by driving. {to_total} people travel to workplaces in Edinburgh, {to_drive} of them driving. The most workplaces are in {to_top} ward ({to_top_n} people), and the most commuters live in {from_top} ({from_top_n}). Use the drop-down to switch between where people live and where they work.
 
 @@ wards_note
-Wards are where people live, not where they work. The census was taken in March 2022, when many people were still working from home, and the table counts everyone in work including those who work mainly at home. Passengers include taxis; train includes the tram.
+The census was taken in March 2022, when many people were still working from home, and people who mainly work from home are left out. People with no fixed place of work are also left out. "Where people live" counts Edinburgh residents wherever they work; "where people work" counts everyone working in Edinburgh, wherever they live. The census publishes these counts for intermediate zones, so each zone is placed in the ward that holds most of its data zones and the ward figures are approximate. Passengers include taxis; train includes the tram.
 
 @@ wards_link
 Results by council ward are on their own page: [how people get to work, by ward](wards.qmd).
+
+@@ wards_pick
+Show wards by
+
+@@ wards_view_from
+Where people live (home ward)
+
+@@ wards_view_to
+Where people work (workplace ward)
+
+@@ chart_wards_from
+How people get to work, by the ward they live in
+
+@@ chart_wards_to
+How people get to work, by the ward they work in
+
+@@ chart_wards_sub
+Number of people who travel to work, 2022 census; people who mainly work from home are left out

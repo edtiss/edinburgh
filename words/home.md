@@ -45,3 +45,6 @@ Households in a 20-minute neighbourhood, cycling.
 
 @@ card_low_traffic
 Households on a low traffic street (experimental).
+
+@@ card_private_rent
+The number of households renting privately, compared with 2001.

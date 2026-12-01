@@ -1,11 +1,11 @@
 ---
-words-version: c47b404656c0ffacd92abbc23837bedd
+words-version: f70472f3b819eab4cfcb8b65107bc44b
 title: "How people get to work, by ward"
-subtitle: "Method of travel to work for residents of each Edinburgh council ward, Scotland's Census 2022."
+subtitle: "Method of travel to work for each Edinburgh council ward, by where people live and where they work, Scotland's Census 2022."
 date: 2026-12-01
 date-modified: 2026-12-01
 categories: [Commuting]
-description: "How people in each Edinburgh ward get to work: driving, walking, cycling, bus, rail or from home, from the 2022 census."
+description: "How many people get to work by each method in every Edinburgh ward, by home ward or workplace ward, from the 2022 census."
 ---
 
 ```{r setup}
@@ -15,29 +15,60 @@ source("R/edtiss_style.R")
 source("R/edchart.R")
 say <- words("commuting")
 d <- read.csv("projects/commuting/data/wards.csv")
-e <- d[d$ward == "Edinburgh", ]; w <- d[d$ward != "Edinburgh", ]
-pc <- function(v) paste0(round(v), "%")
-hi <- function(k) w$ward[which.max(w[[k]])]; lo <- function(k) w$ward[which.min(w[[k]])]
-cols <- c("Work from home" = "#4A6990", "Walk" = "#0073C2", "Cycle" = "#EFC000", "Bus" = "#8F7700", "Train or tram" = "#7AA6DC",
+n <- function(x) trimws(format(round(x), big.mark = ",", scientific = FALSE))
+modes <- c("Walk", "Cycle", "Bus", "Train or tram", "Passenger", "Drive", "Other")
+cols <- c("Walk" = "#0073C2", "Cycle" = "#EFC000", "Bus" = "#8F7700", "Train or tram" = "#7AA6DC",
           "Passenger" = "#868686", "Drive" = "#CD534C", "Other" = "#C9CDD1")
+wide <- function(dir) {
+  x <- d[d$direction == dir, ]; m <- tapply(x$n, list(x$ward, x$mode), sum); m[is.na(m)] <- 0
+  m[order(-rowSums(m)), modes]
+}
+m <- list(from = wide("from"), to = wide("to"))
+views <- c("from", "to")
+pick <- htmltools::tags$label(class = "area-label", say("wards_pick"),
+  htmltools::tags$select(class = "form-select form-select-sm area-pick", `data-group` = "dir",
+    lapply(views, function(v) htmltools::tags$option(value = v, selected = if (v == "from") NA, say(paste0("wards_view_", v))))))
+by_view <- function(f) htmltools::tagList(lapply(views, function(v)
+  htmltools::div(`data-group` = "dir", `data-view` = v, style = if (v != "from") "display:none", f(v))))
+top <- function(v, mode = NULL) { s <- if (is.null(mode)) rowSums(m[[v]]) else m[[v]][, mode]; s <- sort(s, decreasing = TRUE); list(ward = names(s)[1], n = s[[1]]) }
 ```
 
-`r say("wards_intro", car = round(e$drive), walk = round(e$walk), cycle = round(e$cycle), bus = round(e$bus), home = round(e$home), cycle_top = round(max(w$cycle)), cycle_top_ward = hi("cycle"), cycle_bottom = round(min(w$cycle)), cycle_bottom_ward = lo("cycle"), car_top = round(max(w$drive)), car_top_ward = hi("drive"), car_bottom = round(min(w$drive)), car_bottom_ward = lo("drive"))`
+```{=html}
+<style>
+.area-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; }
+.area-label select { width: auto; max-width: 100%; }
+body.quarto-dark .area-label select { background-color: #101316; color: #e8ecef; border-color: #5d6a75; color-scheme: dark; }
+@media (max-width: 575.98px) { .area-label select { width: 100%; font-size: .8rem; } }
+</style>
+<script>
+document.addEventListener("change", function (e) {
+  var s = e.target;
+  if (!s.classList || !s.classList.contains("area-pick")) return;
+  document.querySelectorAll('[data-view][data-group="' + s.dataset.group + '"]').forEach(function (d) {
+    d.style.display = d.dataset.view === s.value ? "" : "none";
+  });
+});
+</script>
+```
+
+`r say("wards_intro", from_total = n(sum(m$from)), from_drive = n(sum(m$from[, "Drive"])), to_total = n(sum(m$to)), to_drive = n(sum(m$to[, "Drive"])), to_top = top("to")$ward, to_top_n = n(top("to")$n), from_top = top("from")$ward, from_top_n = n(top("from")$n))`
 
 ```{r modes}
-o <- w[order(-w$drive), ]
-m <- as.matrix(o[, c("home", "walk", "cycle", "bus", "rail", "passenger", "drive", "other")]); colnames(m) <- names(cols)
-edchart_bars(o$ward, m, colours = cols, format = pc, key_title = "How people travel:",
-             title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")
+htmltools::tagList(pick, by_view(function(v)
+  edchart_bars(rownames(m[[v]]), m[[v]], colours = cols, format = n, key_title = "How people travel:",
+               title = say(paste0("chart_wards_", v)), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")))
 ```
 
 ```{r table}
 #| output: asis
-t <- d[order(d$ward == "Edinburgh", d$ward), ]
-cat("| Ward | People in work | Work from home | Walk | Cycle | Bus | Train or tram | Passenger | Drive |\n|:--|--:|--:|--:|--:|--:|--:|--:|--:|\n",
-    paste0("| ", t$ward, " | ", format(t$workers, big.mark = ","), " | ", pc(t$home), " | ", pc(t$walk), " | ", pc(t$cycle), " | ", pc(t$bus), " | ",
-           pc(t$rail), " | ", pc(t$passenger), " | ", pc(t$drive), " |", collapse = "\n"), "\n\n", sep = "")
-cat(say("wards_note"), "\n", sep = "")
+for (v in views) {
+  t <- m[[v]][order(rownames(m[[v]])), ]
+  cat('\n::: {data-group="dir" data-view="', v, '"', if (v != "from") ' style="display:none"', '}\n\n', sep = "")
+  cat("| Ward | Total | ", paste(modes, collapse = " | "), " |\n|:--|", paste(rep("--:", length(modes) + 1), collapse = "|"), "|\n", sep = "")
+  cat(paste0("| ", rownames(t), " | ", n(rowSums(t)), " | ", apply(t, 1, function(r) paste(n(r), collapse = " | ")), " |", collapse = "\n"), "\n\n", sep = "")
+  cat(":::\n")
+}
+cat("\n", say("wards_note"), "\n", sep = "")
 ```
 
 [Back to commuting](index.qmd)
