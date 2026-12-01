@@ -1,9 +1,9 @@
 ---
-words-version: f3a83b9ba9ceb5c5a4c46a3752b965b2
+words-version: 42dec969c6a3b10f8e55bf2c7477ed95
 title: "Housing"
 subtitle: "Dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
-date-modified: 2026-11-30
+date-modified: 2026-12-01
 categories: [Housing]
 description: "Homes, rents, house prices, pay and bedrooms in Edinburgh."
 ---
@@ -19,16 +19,23 @@ col <- c("Median pay" = "#CD534C", "Minimum wage" = "#868686", "Average house pr
          "1 bed" = "#0073C2", "2 bed" = "#EFC000", "3 bed" = "#7AA6DC", "4+ bed" = "#A73030",
          "Population" = "#7AA6DC", "Dwellings" = "#8F7700", "Households" = "#4A6990")
 col[c("1 bed rent", "2 bed rent")] <- col[c("1 bed", "2 bed")]
-# lines from a table of years, each 100 in its first year
-indexed <- function(years, series, ..., base = 50) {
-  d <- do.call(rbind, lapply(names(series), function(n) data.frame(year = years, series = n, value = round(100 * series[[n]] / series[[n]][1]))))
-  stopifnot(!anyNA(d$value))
-  edchart_lines(as.Date(paste0(d$year, "-01-01")), d$series, d$value, ..., ends = FALSE, base = base, side = TRUE,
-                years = if (length(years) > 20) c(2005, 2015, 2025) else c(2010, 2015, 2020, 2025))
+views <- c("edinburgh", "weighted", "neighbours")
+
+# a drop-down, and one copy of a chart for each area; only the chosen one shows
+pick_area <- function(group, default) htmltools::tags$label(class = "area-label", say("pick_area"),
+  htmltools::tags$select(class = "form-select form-select-sm area-pick", `data-group` = group,
+    lapply(views, function(v) htmltools::tags$option(value = v, selected = if (v == default) NA, say(paste0("view_", v))))))
+by_area <- function(group, default, chart) htmltools::tagList(lapply(views, function(v)
+  htmltools::div(`data-group` = group, `data-view` = v, style = if (v != default) "display:none", chart(v))))
+
+series <- r("area_series.csv")
+line_chart <- function(what, view, lines, title, sub, source, base = 50) {
+  d <- series[series$chart == what & series$view == view & series$series %in% lines, ]
+  years <- range(d$year)
+  edchart_lines(as.Date(paste0(d$year, "-01-01")), d$series, round(d$index), title = title, subtitle = sub, source = source,
+                colours = col[lines], ends = FALSE, base = base, side = TRUE,
+                years = if (diff(years) > 19) c(2005, 2015, 2025) else c(2010, 2015, 2020, 2025))
 }
-pick <- function(d, column, years) d[[column]][match(years, d$year)]
-pay <- r("earnings.csv"); pay <- pay[pay$area == "City of Edinburgh" & pay$basis == "resident", ]
-wage <- r("minimum_wage.csv")
 ```
 
 ```{=html}
@@ -36,7 +43,25 @@ wage <- r("minimum_wage.csv")
 /* many close lines on this page: show each point only on hover */
 .edc-plot > i { opacity: 0; }
 .edc-plot > i:hover { opacity: 1; }
+.area-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; }
+.area-label select { width: auto; max-width: 100%; }
+body.quarto-dark .area-label select { background-color: #101316; color: #e8ecef; border-color: #5d6a75; color-scheme: dark; }
+@media (max-width: 575.98px) { .area-label select { width: 100%; font-size: .8rem; } }
+/* the commuter map is a smaller card, set to the left, with the same text sizes as the other charts */
+#commute-map figure.edc { max-width: 460px; margin-left: 0; margin-right: auto; }
+#commute-map .edc-map text { font-size: 14.45px; }
+/* on a phone the drawing shrinks to fit, so its text is set larger to come out the same size */
+@media (max-width: 575.98px) { #commute-map .edc-map text { font-size: 19px; } }
 </style>
+<script>
+document.addEventListener("change", function (e) {
+  var s = e.target;
+  if (!s.classList || !s.classList.contains("area-pick")) return;
+  document.querySelectorAll('[data-view][data-group="' + s.dataset.group + '"]').forEach(function (d) {
+    d.style.display = d.dataset.view === s.value ? "" : "none";
+  });
+});
+</script>
 ```
 
 `r say("summary")`
@@ -44,24 +69,28 @@ wage <- r("minimum_wage.csv")
 ## `r say("heading_homes")`
 
 ```{r homes}
-a <- r("commuter_area.csv"); a <- a[a$area == "Commuter area (weighted)", ]; y <- 2001:2025
-measures <- c("Population", "Dwellings", "Households")
-lines <- setNames(lapply(measures, function(m) pick(a[a$series == m, ], "index", y)), measures)
-indexed(y, lines, base = 90, title = say("chart_homes"), subtitle = say("chart_homes_sub"),
-        source = "National Records of Scotland and the census", colours = col[measures])
+htmltools::tagList(pick_area("homes", "weighted"), by_area("homes", "weighted", function(v)
+  line_chart("homes", v, c("Population", "Dwellings", "Households"), say("chart_homes"),
+             paste0(say(paste0("area_", v)), "; ", say("chart_homes_sub")), "National Records of Scotland and the census", base = 90)))
 ```
 
 `r say("homes")`
 
+::: {#commute-map}
+
+```{r commute-map-chart}
+edchart_svg("projects/housing/data/commute_map.svg", say("chart_map"), say("chart_map_sub"),
+            "Census 2022, Transport and Travel in Scotland and Scottish Government boundaries")
+```
+
+:::
+
 ## `r say("heading_rents")`
 
 ```{r rents}
-rent <- r("rents.csv"); rent <- rent[rent$rental_area == "Lothian", ]; y <- 2010:2025
-lines <- list("2 bed rent" = pick(rent[rent$bedrooms == "2 Bedroom", ], "mean_rent", y),
-              "1 bed rent" = pick(rent[rent$bedrooms == "1 Bedroom", ], "mean_rent", y),
-              "Minimum wage" = pick(wage, "adult_hourly_rate", y), "Median pay" = pick(pay, "median_annual", y))
-indexed(y, lines, title = say("chart_rents"), subtitle = say("chart_rents_sub"), source = "Scottish Government, Low Pay Commission and ONS",
-        colours = col[names(lines)])
+htmltools::tagList(pick_area("rents", "edinburgh"), by_area("rents", "edinburgh", function(v)
+  line_chart("rents", v, c("2 bed rent", "1 bed rent", "Minimum wage", "Median pay"), say("chart_rents"),
+             paste0(say(paste0("area_", v, "_rents")), ". ", say("chart_rents_sub")), "Scottish Government, Low Pay Commission and ONS")))
 ```
 
 `r say("rents")`
@@ -69,11 +98,9 @@ indexed(y, lines, title = say("chart_rents"), subtitle = say("chart_rents_sub"),
 ## `r say("heading_prices")`
 
 ```{r prices}
-price <- r("house_prices_long.csv"); price <- price[price$area == "City of Edinburgh", ]; y <- 2002:2025
-lines <- list("Average house price" = pick(price, "average_price", y), "Minimum wage" = pick(wage, "adult_hourly_rate", y),
-              "Median pay" = pick(pay, "median_annual", y))
-indexed(y, lines, title = say("chart_prices"), subtitle = say("chart_prices_sub"), source = "Registers of Scotland, UK HPI, Low Pay Commission and ONS",
-        colours = col[names(lines)])
+htmltools::tagList(pick_area("prices", "edinburgh"), by_area("prices", "edinburgh", function(v)
+  line_chart("prices", v, c("Average house price", "Minimum wage", "Median pay"), say("chart_prices"),
+             paste0(say(paste0("area_", v)), ". ", say("chart_prices_sub")), "Registers of Scotland, UK HPI, Low Pay Commission and ONS")))
 ```
 
 `r say("prices")`
@@ -85,14 +112,20 @@ indexed(y, lines, title = say("chart_prices"), subtitle = say("chart_prices_sub"
 ```{r rooms-function}
 #| include: false
 sizes <- c("1 bed", "2 bed", "3 bed", "4+ bed")
-rooms <- function(spare, title, subtitle, head, file = "bedroom_flows.csv") {
-  f <- r(file)
-  f <- aggregate(households ~ from + lived_in, transform(f, from = pmin(needed + spare, 4)), sum)
-  flows <- data.frame(from = sizes[f$from], to = sizes[f$lived_in], n = f$households)
-  edchart_sankey(flows, left = sizes[sort(unique(f$from))], right = sizes, colours = col[sizes], title = title, subtitle = subtitle,
-                 source = "Scotland's Census 2022", heads = c(head, "Live in"), unit = "households", colour_by = "from",
+all_flows <- r("bedroom_flows_by_area.csv")
+rooms <- function(case, title, sub, head) by_area("rooms", "edinburgh", function(v) {
+  f <- all_flows[all_flows$view == v & all_flows$scenario == case & all_flows$households > 0, ]
+  flows <- data.frame(from = sizes[f$needed], to = sizes[f$lived_in], n = f$households)
+  edchart_sankey(flows, left = sizes[sort(unique(f$needed))], right = sizes, colours = col[sizes], title = title,
+                 subtitle = paste0(say(paste0("area_", v)), ". ", sub), source = "Scotland's Census 2022",
+                 heads = c(head, "Live in"), colour_by = "from",
+                 unit = if (v == "edinburgh") "households" else "of every 100,000 households",
                  tip_text = function(need, live) paste0(head, " ", need, ", live in ", live))
-}
+})
+```
+
+```{r rooms-pick}
+pick_area("rooms", "edinburgh")
 ```
 
 ::: {.panel-tabset}
@@ -100,13 +133,13 @@ rooms <- function(spare, title, subtitle, head, file = "bedroom_flows.csv") {
 ## `r say("tab_rules")`
 
 ```{r rooms}
-rooms(0, say("chart_rooms"), say("chart_rooms_sub"), "Need")
+rooms("basic", say("chart_rooms"), say("chart_rooms_sub"), "Need")
 ```
 
 ## `r say("tab_children")`
 
 ```{r rooms-children}
-rooms(0, say("chart_children"), say("chart_children_sub"), "Need", file = "bedroom_flows_children.csv")
+rooms("families", say("chart_children"), say("chart_children_sub"), "Need")
 ```
 
 `r say("rooms_children")`
@@ -114,7 +147,7 @@ rooms(0, say("chart_children"), say("chart_children_sub"), "Need", file = "bedro
 ## `r say("tab_spare")`
 
 ```{r rooms-spare}
-rooms(1, say("chart_spare"), say("chart_spare_sub"), "Need + 1")
+rooms("everyone", say("chart_spare"), say("chart_spare_sub"), "Need + 1")
 ```
 
 `r say("rooms_spare")`

@@ -18,11 +18,17 @@ Many people who work in Edinburgh live in neighbouring council areas, which form
 
 Between 2001 and 2025, the number of homes across this area rose by 26% and households by 23%, while the population rose by only 19%.
 
+@@ chart_map
+Where people who work in Edinburgh live
+
+@@ chart_map_sub
+Share of the seven council areas' Edinburgh workers; 2022 census, adjusted for the return to the office
+
 @@ chart_homes
-People and homes in Edinburgh's commuter area
+People and homes
 
 @@ chart_homes_sub
-Councils where Edinburgh's workers live, weighted by how many (Edinburgh 70%); 2001 = 100
+2001 = 100
 
 @@ heading_rents
 Rents and pay
@@ -36,7 +42,7 @@ The gap between the minimum wage and median pay has narrowed. In 2002 median ful
 Rents, the minimum wage and median pay
 
 @@ chart_rents_sub
-Mean advertised rent in Lothian, adult minimum wage and median full-time pay; 2010 = 100
+Mean advertised rent, adult minimum wage and median full-time pay; 2010 = 100
 
 @@ heading_prices
 House prices and pay
@@ -71,7 +77,7 @@ Spare room: families
 Bedrooms with a spare room for households with children
 
 @@ chart_children_sub
-Edinburgh households, 2022; a room for every child, plus one spare where there are children
+Households in 2022; a room for every child, plus one spare where there are children
 
 @@ rooms_children
 If households with children are also allowed a spare room, 64% of households need one bedroom (19% live in one), fewer than 1% need two (41% live in two), 21% three (25% live in three) and 14% four or more (15% live in four or more). Of the roughly 50,000 households with dependent children, about half do not have that spare room, including around 16% with fewer bedrooms than they need.
@@ -83,13 +89,43 @@ Spare room: everyone
 Bedrooms needed and bedrooms lived in
 
 @@ chart_rooms_sub
-Edinburgh households, 2022; DWP size rules with a room for every child
+Households in 2022; DWP size rules with a room for every child
 
 @@ chart_spare
 Bedrooms with a spare room for everyone
 
 @@ chart_spare_sub
-Edinburgh households, 2022; a room for every child plus one spare
+Households in 2022; a room for every child plus one spare
+
+@@ pick_area
+Area shown
+
+@@ view_edinburgh
+Edinburgh
+
+@@ view_weighted
+Edinburgh + neighbouring areas (weighted)
+
+@@ view_neighbours
+Neighbouring areas (unweighted)
+
+@@ area_edinburgh
+Edinburgh
+
+@@ area_weighted
+Edinburgh and six neighbouring councils, weighted by where Edinburgh's workers live (Edinburgh 70%)
+
+@@ area_neighbours
+Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders, each counted equally
+
+@@ area_edinburgh_rents
+Edinburgh pay; rents for the Lothian rental area
+
+@@ area_weighted_rents
+Edinburgh and six neighbouring councils, weighted by where Edinburgh's workers live; rents by rental area
+
+@@ area_neighbours_rents
+Neighbouring councils' pay; rents for West Lothian, Fife, Forth Valley and the Borders (Midlothian and East Lothian are only published with Edinburgh)
 
 @@ sources
 Data from the Scottish Government, the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need and the homes lived in are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules' exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.

@@ -2,7 +2,6 @@
 # the repository root: source("projects/housing/pipeline/copy_data.R")  @edtiss
 src <- "E:/emtis/Documents/R code/on GitHub/edinburgh-housing/data"
 out <- "projects/housing/data"; dir.create(out, showWarnings = FALSE)
-for (f in c("commuter_area.csv", "earnings.csv", "minimum_wage.csv", "rents.csv", "house_prices_long.csv",
-            "bedroom_flows.csv"))
+for (f in c("area_series.csv", "bedroom_flows_by_area.csv"))
   stopifnot(file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE))
-source("projects/housing/pipeline/children_spare.R")      # a spare room for households with children
+stopifnot(file.copy(file.path(dirname(src), "charts/website/commute_map.svg"), file.path(out, "commute_map.svg"), overwrite = TRUE))
