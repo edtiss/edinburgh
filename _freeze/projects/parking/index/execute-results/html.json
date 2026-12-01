@@ -1,8 +1,8 @@
 {
-  "hash": "390f7479906f0e602cbe7bec8ffb9e36",
+  "hash": "ee648aecc2c7f847ee0aac67295dd103",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: dbc530ce390d5a42c304346ef606cf06\ntitle: \"Parking\"\nsubtitle: \"Parking offences reported by the public, and parking fines, by location.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\n<aside class=\"elsewhere\"><b>Also published</b><ul><li><a href=\"https://medium.com/@edward.tissiman/is-edinburgh-getting-soft-on-illegal-parking-b70a358c6536\">Read the article on Medium</a></li></ul></aside>\n\nParking enforcement in Edinburgh appears to have declined significantly. In 2011, 2,900 vehicles were removed to the pound and 200,000 were issued with a ticket. By 2023, those figures had fallen to 1,700 and 170,000.\n\nI plan to map the parking offences reported by the public and the parking fines issued, and to compare the council's parking charges with those of private car parks, to estimate how far parking is subsidised.\n",
+    "markdown": "---\nwords-version: 84f705edc6faf958bbf489538aaadd06\ntitle: \"Parking\"\nsubtitle: \"Parking offences and fines in Edinburgh.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse parking enforcement in Edinburgh.\n",
     "supporting": [
       "index_files"
     ],
