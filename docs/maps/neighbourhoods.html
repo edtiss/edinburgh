@@ -193,7 +193,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     return near.sort(function (a, b) { return a.m - b.m; });
   }
   // the Low traffic and Both views draw streets; the file is only fetched when one of them is first opened
-  var streets = null, streetsAsked = false, streetLayer = L.layerGroup();
+  var streets = null, streetsAsked = false, streetLayer = L.layerGroup(), nameLayer = L.layerGroup();   // nameLayer: each named low traffic area labelled where it is
   function unpack(text) {                    // "encoded polyline" text to [lat, lon] pairs
     var out = [], i = 0, at = [0, 0];
     while (i < text.length) for (var k = 0; k < 2; k++) {
@@ -209,6 +209,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
   var streetTone = function (n) { return n === 0 ? (dark ? "#666c73" : "#b4b4b4") : SHOWS[n === 2 ? "both" : "ltn"][dark ? "dark" : "light"]; };
   function paintStreets() {
     var z = map.getZoom(), w = Math.max(0.8, Math.min(5, 1.1 * Math.pow(1.45, z - 11.5)));
+    if (z >= 13 && !map.hasLayer(nameLayer)) nameLayer.addTo(map); else if (z < 13 && map.hasLayer(nameLayer)) nameLayer.remove();   // names once zoomed in enough to read
     streets.forEach(function (g) {
       var n = standing(g.code);
       g.layer.setStyle({ color: streetTone(n), weight: n ? w : w * 0.6, opacity: n ? 0.95 : 0.8 });
@@ -219,15 +220,23 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     if (streetsAsked) return; streetsAsked = true;
     fetch("neighbourhoods-streets.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       d.groups.sort(function (a, b) { return Math.min(a[0], 1) - Math.min(b[0], 1); });   // low traffic on top
+      var centre = {};                                                   // where each named area sits: the middle of its streets
       streets = d.groups.map(function (g) {
         var code = g[0], area = g[1] < 0 ? "" : d.areas[g[1]], name = g[2];
-        var layer = L.polyline(g[3].map(unpack), { interactive: code > 0, smoothFactor: 1.2 }).addTo(streetLayer);
+        var lines = g[3].map(unpack);
+        if (code && area) lines.forEach(function (l) { var c = centre[area] || (centre[area] = [0, 0, 0]); l.forEach(function (p) { c[0] += p[0]; c[1] += p[1]; c[2]++; }); });
+        var layer = L.polyline(lines, { interactive: code > 0, smoothFactor: 1.2 }).addTo(streetLayer);
         if (code && area) layer.bindTooltip(esc(area), { sticky: true, direction: "top", className: "edmap-tip" });   // the name shows as the pointer passes over
         if (code) layer.bindPopup(function () {
           return "<b>" + esc(name || "Unnamed street") + "</b><br>Low traffic (experimental)" + (area ? "<br>" + esc(area) : "") +
             (show_ === "both" ? "<br>Basic needs " + (standing(code) === 2 ? "" : "not ") + "within reach, " + by() : "");
         });
         return { code: code, layer: layer };
+      });
+      Object.keys(centre).forEach(function (a) {                          // each name is written on the map, with no need to click
+        var c = centre[a];
+        L.circleMarker([c[0] / c[2], c[1] / c[2]], { radius: 0, opacity: 0, fillOpacity: 0, interactive: false })
+          .bindTooltip(esc(a), { permanent: true, direction: "center", className: "edmap-label" }).addTo(nameLayer);
       });
       refresh();
     }).catch(function () { streetsAsked = false; $(".detail").textContent = "The street data could not be loaded. Choose the view again to retry."; });
@@ -262,7 +271,7 @@ body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#10
     extra.clearLayers(); spot.clearLayers(); found = {}; turn = {};
     var picked = sel && sel.pc, lines_ = show_ !== "near";
     if (lines_) { loadStreets(); if (!map.hasLayer(streetLayer)) streetLayer.addTo(map); }
-    else if (map.hasLayer(streetLayer)) streetLayer.remove();
+    else if (map.hasLayer(streetLayer)) { streetLayer.remove(); nameLayer.remove(); }
     dots.forEach(function (d, i) {           // with a postcode chosen, only its own output area stays; none in the street views
       var keep = lines_ ? false : picked ? i === data.postcodes[sel.pc][2] : (!hangarMap() || mostly_flats(data.areas[i]));
       if (keep && !areas.hasLayer(d)) areas.addLayer(d); else if (!keep) areas.removeLayer(d);
