@@ -1,11 +1,11 @@
 ---
-words-version: 42b7d1fc64e507831473cce1e4aeab99
+words-version: 25b4834cbc5480bc8fb4b9a9990ec1eb
 title: "Car ownership"
 subtitle: "How many Edinburgh households have a car or van, where, and how many of those cars are driven to work."
 date: 2026-12-01
 date-modified: 2026-12-01
 categories: [Cars, Census]
-description: "Car and van ownership in Edinburgh from the 2022 census: by ward, against other councils, by type of home, and against commuting."
+description: "Car and van ownership in Edinburgh from the 2022 census: by ward, by type of home, and against commuting."
 ---
 
 ```{r setup}
@@ -15,21 +15,20 @@ source("R/edtiss_style.R")
 source("R/edchart.R")
 say <- words("cars")
 dir <- "projects/cars/data"
-w <- read.csv(file.path(dir, "wards.csv")); cc <- read.csv(file.path(dir, "councils.csv")); ar <- read.csv(file.path(dir, "by_area_type.csv"))
+w <- read.csv(file.path(dir, "wards.csv")); ar <- read.csv(file.path(dir, "by_area_type.csv"))
 n <- function(x) trimws(format(round(x), big.mark = ",", scientific = FALSE))
 pc <- function(x) round(100 * x)
-e <- colSums(w[-1]); scot <- colSums(cc[c("households", "none", "cars")])
+e <- colSums(w[-1])
 w$nocar <- w$none / w$households; w$threeplus <- w$three + w$four_plus
-cc$cph <- cc$cars / cc$households
-edi <- cc[cc$council == "City of Edinburgh", ]
-stopifnot(rank(cc$cph)[cc$council == "City of Edinburgh"] == 2)      # the page says second lowest
 area <- function(m, g) { x <- ar[ar$measure == m, ]; x$none / x$households }
 fl <- area("Households in flats"); rn <- area("Households renting privately")
 ar$nocar <- ar$none / ar$households
 rent_hi <- with(ar[ar$measure == "Households renting privately" & ar$group %in% c("40 to 60%", "60 to 80%", "80% or more"), ], sum(none) / sum(households))
 ```
 
-`r say("intro", none_pct = pc(e[["none"]] / e[["households"]]), none = n(e[["none"]]), scot_none_pct = pc(scot[["none"]] / scot[["households"]]), cars = n(e[["cars"]]), cph = formatC(e[["cars"]] / e[["households"]], format = "f", digits = 2), scot_cph = formatC(scot[["cars"]] / scot[["households"]], format = "f", digits = 2))`
+`r say("intro", none_pct = pc(e[["none"]] / e[["households"]]), none = n(e[["none"]]), cars = n(e[["cars"]]), cph = formatC(e[["cars"]] / e[["households"]], format = "f", digits = 2))`
+
+[`r say("map_link")` Open the map &rarr;](map.html)
 
 ## `r say("heading_wards")`
 
@@ -43,24 +42,8 @@ cat(say("wards", low = o$ward[1], low_pct = pc(o$nocar[1]), high = o$ward[nrow(o
 ```{r wards}
 o <- w[order(-w$none), ]
 m <- cbind("No car" = o$none, "One" = o$one, "Two" = o$two, "Three or more" = o$threeplus); rownames(m) <- o$ward
-edchart_bars(o$ward, m, colours = c("No car" = "#CD534C", "One" = "#7AA6DC", "Two" = "#0073C2", "Three or more" = "#4A6990"), format = n,
+edchart_bars(o$ward, m, colours = c("No car" = "#868686", "One" = "#7AA6DC", "Two" = "#0073C2", "Three or more" = "#4A6990"), format = n,
              key_title = "Cars or vans:", title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")
-```
-
-## `r say("heading_councils")`
-
-```{r councils-text}
-#| output: asis
-top <- cc[which.max(cc$cph), ]; gl <- cc[cc$council == "Glasgow City", ]
-cat(say("councils", edi_cph = formatC(edi$cph, format = "f", digits = 2), glasgow_cph = formatC(gl$cph, format = "f", digits = 2),
-        top_cph = formatC(top$cph, format = "f", digits = 2), top = top$council))
-```
-
-```{r councils}
-o <- cc[order(cc$cph), ]
-edchart_bars(o$council, o$cph, colours = ifelse(o$council == "City of Edinburgh", "#CD534C", "#0073C2"),
-             end = formatC(o$cph, format = "f", digits = 2), top = max(o$cph),
-             title = say("chart_councils"), subtitle = say("chart_councils_sub"), source = "Scotland's Census 2022")
 ```
 
 ## `r say("heading_area")`

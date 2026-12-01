@@ -308,74 +308,18 @@
     "text": "Commutes to and from each area, from the 2022 census adjusted to 2024.\n\n\n\nFull screen"
   },
   {
-    "objectID": "projects/cars/index.html",
-    "href": "projects/cars/index.html",
-    "title": "Car ownership",
+    "objectID": "projects/cars/map.html",
+    "href": "projects/cars/map.html",
+    "title": "Car ownership: how much space cars take up",
     "section": "",
-    "text": "In 2022, 38% of Edinburgh households (90,171) had no car or van, compared with 26% across Scotland. Edinburgh households had at least 200,783 cars and vans between them, 0.84 per household. Across Scotland it is 1.13."
+    "text": "An illustration of the land that Edinburgh’s cars and vans take up. A parking area is usually planned at about 100 cars to an acre, which is about 40 square metres each, allowing for the space to get in and out. Each circle covers that much ground for the cars owned by households in the ward (blue), with the cars driven to work shown inside it (yellow). Circles are drawn at their real size, but they are only an illustration of the area, not where cars are parked.\n\n\n\nFull screen"
   },
   {
-    "objectID": "projects/cars/index.html#by-ward",
-    "href": "projects/cars/index.html#by-ward",
-    "title": "Car ownership",
-    "section": "By ward",
-    "text": "By ward\nThe share of households without a car runs from 21% in Colinton / Fairmilehead to 56% in City Centre. Counted in households, Leith Walk has the most car-free households (9,656).\n\n\nHouseholds by number of cars or vans, by wardNumber of households, 2022 census; wards ordered by households with no carCars or vans:No carOneTwoThree or moreLeith Walk18,063City Centre15,494Sighthill / Gorgie15,639Craigentinny / Duddingston15,043Southside / Newington13,819Forth15,083Leith12,594Liberton / Gilmerton17,115Portobello / Craigmillar15,441Inverleith14,905Morningside13,850Fountainbridge / Craiglockhart11,585Pentland Hills13,609Almond14,849Drum Brae / Gyle10,818Corstorphine / Murrayfield10,850Colinton / Fairmilehead10,252Data: Scotland's Census 2022; graph by @edtiss"
-  },
-  {
-    "objectID": "projects/cars/index.html#compared-with-other-council-areas",
-    "href": "projects/cars/index.html#compared-with-other-council-areas",
-    "title": "Car ownership",
-    "section": "Compared with other council areas",
-    "text": "Compared with other council areas\nEdinburgh has the second lowest car ownership of Scotland’s 32 council areas, after Glasgow City, with 0.84 cars and vans per household against 0.76 in Glasgow and 1.49 in Aberdeenshire, the highest.\n\n\nCars and vans per household, by council areaMinimum count, 2022 census; households with four or more counted as fourGlasgow City0.76City of Edinburgh0.84Dundee City0.91Aberdeen City0.98West Dunbartonshire1.00Inverclyde1.04North Ayrshire1.10Renfrewshire1.11North Lanarkshire1.15East Ayrshire1.20South Lanarkshire1.21Fife1.21South Ayrshire1.21Clackmannanshire1.24West Lothian1.24Argyll and Bute1.24Falkirk1.26Midlothian1.26Angus1.27Dumfries and Galloway1.27East Lothian1.27Highland1.30Scottish Borders1.31Stirling1.31Moray1.31Perth and Kinross1.32Na h-Eileanan Siar1.32East Dunbartonshire1.33Orkney Islands1.34East Renfrewshire1.38Shetland Islands1.38Aberdeenshire1.49Data: Scotland's Census 2022; graph by @edtiss"
-  },
-  {
-    "objectID": "projects/cars/index.html#flats-and-renting",
-    "href": "projects/cars/index.html#flats-and-renting",
-    "title": "Car ownership",
-    "section": "Flats and renting",
-    "text": "Flats and renting\nCar ownership is closely tied to the type of home. In neighbourhoods where at least 80% of households live in flats, 52% of households have no car, compared with 14% where fewer than one in five do. Areas where many households rent privately look similar: 56% have no car where at least 40% rent, against 29% where fewer than one in five do. These groups are census output areas of about 120 households each.\n\n\nHouseholds with no car, by the type of neighbourhoodShare of households with no car, 2022 census output areas grouped by how many households live in flats, or rent privatelyFlats: Under 20%14%Flats: 20 to 40%23%Flats: 40 to 60%31%Flats: 60 to 80%36%Flats: 80% or more52%Data: Scotland's Census 2022; graph by @edtiss\n\n\nHouseholds with no car, by the type of neighbourhoodShare of households with no car, 2022 census output areas grouped by how many households live in flats, or rent privatelyRenting privately: Under 20%29%Renting privately: 20 to 40%42%Renting privately: 40 to 60%54%Renting privately: 60 to 80%62%Renting privately: 80% or more67%Data: Scotland's Census 2022; graph by @edtiss"
-  },
-  {
-    "objectID": "projects/cars/index.html#cars-and-commuting",
-    "href": "projects/cars/index.html#cars-and-commuting",
-    "title": "Car ownership",
-    "section": "Cars and commuting",
-    "text": "Cars and commuting\n62,581 Edinburgh residents drive to work, 31% of the 200,783 cars and vans their households own. Even if each driver commuted in a different car, at least 69% of cars and vans, 138,202, are not driven to work. Some will be used for other journeys, some for deliveries or other work, and some will not be used often. Another 5,252 people travel to work as a passenger in a car or van or by taxi.\nCars and vans are counted by household, so they are matched to commuters by where those households live. Commuters who work from home are counted in neither group, and the census was taken in March 2022, when many people still worked from home.\n\n\nCars and vans owned, and how many are driven to work, by wardNumber of cars and vans (minimum), 2022 census; one car assumed for each person who drives to workCars and vans:Driven to workNot driven to workAlmond17,888Liberton / Gilmerton16,299Pentland Hills14,326Portobello / Craigmillar13,937Inverleith13,423Colinton / Fairmilehead12,221Morningside12,018Forth11,984Corstorphine / Murrayfield11,679Drum Brae / Gyle11,264Craigentinny / Duddingston10,925Leith Walk9,859Southside / Newington9,859Sighthill / Gorgie9,324Fountainbridge / Craiglockhart8,955City Centre8,519Leith8,303Data: Scotland's Census 2022; graph by @edtiss\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWard\nHouseholds\nNo car\nOne\nTwo\nThree or more\nCars (minimum)\nDrive to work\n\n\n\n\nAlmond\n14,835\n3,228\n6,554\n4,090\n977\n17,888\n6,223\n\n\nCity Centre\n15,468\n8,615\n5,533\n1,114\n232\n8,519\n1,878\n\n\nColinton / Fairmilehead\n10,263\n2,152\n4,699\n2,809\n592\n12,221\n3,794\n\n\nCorstorphine / Murrayfield\n10,811\n2,515\n5,537\n2,347\n451\n11,679\n3,033\n\n\nCraigentinny / Duddingston\n15,038\n6,521\n6,510\n1,687\n325\n10,925\n3,738\n\n\nDrum Brae / Gyle\n10,823\n2,770\n5,392\n2,192\n464\n11,264\n3,900\n\n\nForth\n15,041\n5,713\n7,097\n1,983\n290\n11,984\n4,217\n\n\nFountainbridge / Craiglockhart\n11,528\n4,724\n5,059\n1,555\n247\n8,955\n2,394\n\n\nInverleith\n14,899\n4,793\n7,303\n2,402\n407\n13,423\n3,343\n\n\nLeith\n12,636\n5,696\n5,654\n1,110\n134\n8,303\n2,774\n\n\nLeith Walk\n18,116\n9,656\n7,142\n1,117\n148\n9,859\n3,175\n\n\nLiberton / Gilmerton\n17,105\n5,287\n8,114\n3,075\n639\n16,299\n5,911\n\n\nMorningside\n13,796\n4,746\n6,623\n2,126\n355\n12,018\n2,482\n\n\nPentland Hills\n13,569\n4,147\n5,570\n3,123\n769\n14,326\n4,919\n\n\nPortobello / Craigmillar\n15,458\n5,171\n7,256\n2,483\n531\n13,937\n5,088\n\n\nSighthill / Gorgie\n15,656\n8,169\n5,912\n1,313\n245\n9,324\n3,617\n\n\nSouthside / Newington\n13,857\n6,268\n5,626\n1,609\n316\n9,859\n2,095\n\n\nEdinburgh\n238,899\n90,171\n105,581\n36,135\n7,122\n200,783\n62,581"
-  },
-  {
-    "objectID": "projects/cars/index.html#how-it-is-worked-out",
-    "href": "projects/cars/index.html#how-it-is-worked-out",
-    "title": "Car ownership",
-    "section": "How it is worked out",
-    "text": "How it is worked out\n\nThe census asks how many cars or vans are available to each household for use by household members, including company vehicles, and excludes vans used only for business. Households with four or more are counted as four, so every count of cars here is a minimum.\nA ward is made up of census output areas, each placed in the ward most of its households’ postcodes fall in.\nCommuting is the census question on how people travelled to work in the week before the census. A person is counted as driving if they drove a car or van, whatever the length of the journey.\nThe share of cars driven to work counts one car for each person who drives, so it is an upper limit: where two commuters share a household car it is overstated.\n\n\n\n\n\n\n\nNoteData\n\n\n\nScotland’s Census 2022, National Records of Scotland: car or van availability (UV405), accommodation type (UV402), household tenure (UV404) and method of travel to work (UV701), all by output area."
-  },
-  {
-    "objectID": "projects/bounce/map.html",
-    "href": "projects/bounce/map.html",
-    "title": "Cycle path comfort: interactive map",
+    "objectID": "projects/bus-speeds/index.html",
+    "href": "projects/bus-speeds/index.html",
+    "title": "Bus speeds",
     "section": "",
-    "text": "Every 20 m of the paths I rode, coloured by how uncomfortable the surface is compared with McKelvie Parade. Click a stretch to see its path.\n\n\n\nFull screen"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Edinburgh Data Arsenal",
-    "section": "",
-    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025EvidenceMap\nWalking and cycling72,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,800Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; about 1,700 spaces provided.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nWalking and cycling98%Households in a 20-minute neighbourhood, cycling.Basic needs, 2022 censusEvidenceMap\nTraffic52%Households on a low traffic street (experimental).Experimental estimate, 2022 censusEvidenceMap\nHousing2.2xThe number of households renting privately, compared with 2001.Survey estimate, 2024 against 2001Evidence\nThis is my analysis of open data, done in my spare time. It is indicative only and subject to error. Analysts who are paid to work on a topic will have more experience in it, better data and more checking, and decisions should be based on their work.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. About."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Text and charts are licensed CC BY 4.0, and each dataset keeps its own licence, given on its page.\nIf you spot a mistake, please let me know on Bluesky."
-  },
-  {
-    "objectID": "about.html#acknowledgements",
-    "href": "about.html#acknowledgements",
-    "title": "About",
-    "section": "Acknowledgements",
-    "text": "Acknowledgements\n\nBen, who runs edi.bike, and Michael MacLeod’s Edinburgh Minute, for sharing this work.\nCllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road:\n\nThe petition: Improve road safety on Easter Road\nTraffic lights set to come to St Clair Street (Edinburgh Liberal Democrats, 3 July 2026)\nTraffic lights approved for notorious Easter Road junction (Edinburgh News)\n\nAndy Arthur and Chris Hill, who run the Powderhall.Link campaign. Andy is also behind the excellent Threadinburgh history site.\nRobin Hawkes, whose energy maps inspired the one here.\nRobin Lovelace, Malcolm Morgan, Layik Hama, Mark Padgham, Blaise Kelly, Roger Beecham and contributors, who make the stats19 package for road collision data.\nCycling Scotland, for open cycle counter data.\nNESO, Elexon and SP Energy Networks, for open electricity data.\nThe volunteers who map Edinburgh on OpenStreetMap."
+    "text": "Coming soon.\n\n\n\nThe plan is to analyse bus speeds across Edinburgh."
   },
   {
     "objectID": "projects/bounce/index.html",
@@ -399,11 +343,67 @@
     "text": "Method\nI used a Google Pixel phone in a Quad Lock mount and the Physics Toolbox app, recording linear acceleration and GPS position about 50 times a second. The phone was in the same mount on every ride, so its vertical direction is the same in every file. I took the vertical acceleration and weighted it by frequency using the ISO 2631-1 vertical curve, which counts the vibration frequencies people find most uncomfortable more heavily. Each 20 m stretch is scored by the root mean square of that weighted vibration. Stretches below 10 km/h, and stretches where the phone stopped logging, are left out. Faster riding is bumpier, so every score is adjusted to 20 km/h, using how scores change with speed on stretches I rode more than once.\nThe six comfort ratings come from the ISO 2631-1 comfort bands, whose edges are fixed multiples of one another. The standard is written for vibration through a seat, and a phone on the handlebars shakes far more, so I anchored the bands on McKelvie Parade, a newly laid path. A stretch is “not uncomfortable” if it is as smooth as 90% of McKelvie Parade, and each rating after that is a step rougher. The ratings say how much rougher a path is than McKelvie Parade, not how a rider would rate it.\nPath names are mine, checked against the street names in OpenStreetMap. Rides on the same path are combined. The Roseburn link is left out because the path has deteriorated since I recorded it.\nMy phone isn’t the best measurement tool, and these ratings are indicative only.\n\n\n\n\n\n\nNoteData\n\n\n\n\nRecordings: my own, October 2024. Path names: OpenStreetMap contributors (ODbL). Map background: Esri light and dark grey canvas."
   },
   {
-    "objectID": "projects/bus-speeds/index.html",
-    "href": "projects/bus-speeds/index.html",
-    "title": "Bus speeds",
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
     "section": "",
-    "text": "Coming soon.\n\n\n\nThe plan is to analyse bus speeds across Edinburgh."
+    "text": "I’m Edward Tissiman (@edtiss). I live in Edinburgh.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Text and charts are licensed CC BY 4.0, and each dataset keeps its own licence, given on its page.\nIf you spot a mistake, please let me know on Bluesky."
+  },
+  {
+    "objectID": "about.html#acknowledgements",
+    "href": "about.html#acknowledgements",
+    "title": "About",
+    "section": "Acknowledgements",
+    "text": "Acknowledgements\n\nBen, who runs edi.bike, and Michael MacLeod’s Edinburgh Minute, for sharing this work.\nCllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road:\n\nThe petition: Improve road safety on Easter Road\nTraffic lights set to come to St Clair Street (Edinburgh Liberal Democrats, 3 July 2026)\nTraffic lights approved for notorious Easter Road junction (Edinburgh News)\n\nAndy Arthur and Chris Hill, who run the Powderhall.Link campaign. Andy is also behind the excellent Threadinburgh history site.\nRobin Hawkes, whose energy maps inspired the one here.\nRobin Lovelace, Malcolm Morgan, Layik Hama, Mark Padgham, Blaise Kelly, Roger Beecham and contributors, who make the stats19 package for road collision data.\nCycling Scotland, for open cycle counter data.\nNESO, Elexon and SP Energy Networks, for open electricity data.\nThe volunteers who map Edinburgh on OpenStreetMap."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Edinburgh Data Arsenal",
+    "section": "",
+    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025EvidenceMap\nWalking and cycling72,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,800Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; about 1,700 spaces provided.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nWalking and cycling98%Households in a 20-minute neighbourhood, cycling.Basic needs, 2022 censusEvidenceMap\nTraffic52%Households on a low traffic street (experimental).Experimental estimate, 2022 censusEvidenceMap\nHousing2.2xThe number of households renting privately, compared with 2001.Survey estimate, 2024 against 2001Evidence\nThis is my analysis of open data, done in my spare time. It is indicative only and subject to error. Analysts who are paid to work on a topic will have more experience in it, better data and more checking, and decisions should be based on their work.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. About."
+  },
+  {
+    "objectID": "projects/bounce/map.html",
+    "href": "projects/bounce/map.html",
+    "title": "Cycle path comfort: interactive map",
+    "section": "",
+    "text": "Every 20 m of the paths I rode, coloured by how uncomfortable the surface is compared with McKelvie Parade. Click a stretch to see its path.\n\n\n\nFull screen"
+  },
+  {
+    "objectID": "projects/cars/index.html",
+    "href": "projects/cars/index.html",
+    "title": "Car ownership",
+    "section": "",
+    "text": "In 2022, 38% of Edinburgh households (90,171) had no car or van. Edinburgh households had at least 200,783 cars and vans between them, 0.84 per household.\nHow much space Edinburgh’s cars would take up, parked at the usual rule of thumb of 100 cars to an acre. Open the map →"
+  },
+  {
+    "objectID": "projects/cars/index.html#by-ward",
+    "href": "projects/cars/index.html#by-ward",
+    "title": "Car ownership",
+    "section": "By ward",
+    "text": "By ward\nThe share of households without a car runs from 21% in Colinton / Fairmilehead to 56% in City Centre. Counted in households, Leith Walk has the most car-free households (9,656).\n\n\nHouseholds by number of cars or vans, by wardNumber of households, 2022 census; wards ordered by households with no carCars or vans:No carOneTwoThree or moreLeith Walk18,063City Centre15,494Sighthill / Gorgie15,639Craigentinny / Duddingston15,043Southside / Newington13,819Forth15,083Leith12,594Liberton / Gilmerton17,115Portobello / Craigmillar15,441Inverleith14,905Morningside13,850Fountainbridge / Craiglockhart11,585Pentland Hills13,609Almond14,849Drum Brae / Gyle10,818Corstorphine / Murrayfield10,850Colinton / Fairmilehead10,252Data: Scotland's Census 2022; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/cars/index.html#flats-and-renting",
+    "href": "projects/cars/index.html#flats-and-renting",
+    "title": "Car ownership",
+    "section": "Flats and renting",
+    "text": "Flats and renting\nCar ownership is closely tied to the type of home. In neighbourhoods where at least 80% of households live in flats, 52% of households have no car, compared with 14% where fewer than one in five do. Areas where many households rent privately look similar: 56% have no car where at least 40% rent, against 29% where fewer than one in five do. These groups are census output areas of about 120 households each.\n\n\nHouseholds with no car, by the type of neighbourhoodShare of households with no car, 2022 census output areas grouped by how many households live in flats, or rent privatelyFlats: Under 20%14%Flats: 20 to 40%23%Flats: 40 to 60%31%Flats: 60 to 80%36%Flats: 80% or more52%Data: Scotland's Census 2022; graph by @edtiss\n\n\nHouseholds with no car, by the type of neighbourhoodShare of households with no car, 2022 census output areas grouped by how many households live in flats, or rent privatelyRenting privately: Under 20%29%Renting privately: 20 to 40%42%Renting privately: 40 to 60%54%Renting privately: 60 to 80%62%Renting privately: 80% or more67%Data: Scotland's Census 2022; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/cars/index.html#cars-and-commuting",
+    "href": "projects/cars/index.html#cars-and-commuting",
+    "title": "Car ownership",
+    "section": "Cars and commuting",
+    "text": "Cars and commuting\n62,581 Edinburgh residents drive to work, 31% of the 200,783 cars and vans their households own. Even if each driver commuted in a different car, at least 69% of cars and vans, 138,202, are not driven to work. Some will be used for other journeys, some for deliveries or other work, and some will not be used often. Another 5,252 people travel to work as a passenger in a car or van or by taxi.\nCars and vans are counted by household, so they are matched to commuters by where those households live. Commuters who work from home are counted in neither group, and the census was taken in March 2022, when many people still worked from home.\n\n\nCars and vans owned, and how many are driven to work, by wardNumber of cars and vans (minimum), 2022 census; one car assumed for each person who drives to workCars and vans:Driven to workNot driven to workAlmond17,888Liberton / Gilmerton16,299Pentland Hills14,326Portobello / Craigmillar13,937Inverleith13,423Colinton / Fairmilehead12,221Morningside12,018Forth11,984Corstorphine / Murrayfield11,679Drum Brae / Gyle11,264Craigentinny / Duddingston10,925Leith Walk9,859Southside / Newington9,859Sighthill / Gorgie9,324Fountainbridge / Craiglockhart8,955City Centre8,519Leith8,303Data: Scotland's Census 2022; graph by @edtiss\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nWard\nHouseholds\nNo car\nOne\nTwo\nThree or more\nCars (minimum)\nDrive to work\n\n\n\n\nAlmond\n14,835\n3,228\n6,554\n4,090\n977\n17,888\n6,223\n\n\nCity Centre\n15,468\n8,615\n5,533\n1,114\n232\n8,519\n1,878\n\n\nColinton / Fairmilehead\n10,263\n2,152\n4,699\n2,809\n592\n12,221\n3,794\n\n\nCorstorphine / Murrayfield\n10,811\n2,515\n5,537\n2,347\n451\n11,679\n3,033\n\n\nCraigentinny / Duddingston\n15,038\n6,521\n6,510\n1,687\n325\n10,925\n3,738\n\n\nDrum Brae / Gyle\n10,823\n2,770\n5,392\n2,192\n464\n11,264\n3,900\n\n\nForth\n15,041\n5,713\n7,097\n1,983\n290\n11,984\n4,217\n\n\nFountainbridge / Craiglockhart\n11,528\n4,724\n5,059\n1,555\n247\n8,955\n2,394\n\n\nInverleith\n14,899\n4,793\n7,303\n2,402\n407\n13,423\n3,343\n\n\nLeith\n12,636\n5,696\n5,654\n1,110\n134\n8,303\n2,774\n\n\nLeith Walk\n18,116\n9,656\n7,142\n1,117\n148\n9,859\n3,175\n\n\nLiberton / Gilmerton\n17,105\n5,287\n8,114\n3,075\n639\n16,299\n5,911\n\n\nMorningside\n13,796\n4,746\n6,623\n2,126\n355\n12,018\n2,482\n\n\nPentland Hills\n13,569\n4,147\n5,570\n3,123\n769\n14,326\n4,919\n\n\nPortobello / Craigmillar\n15,458\n5,171\n7,256\n2,483\n531\n13,937\n5,088\n\n\nSighthill / Gorgie\n15,656\n8,169\n5,912\n1,313\n245\n9,324\n3,617\n\n\nSouthside / Newington\n13,857\n6,268\n5,626\n1,609\n316\n9,859\n2,095\n\n\nEdinburgh\n238,899\n90,171\n105,581\n36,135\n7,122\n200,783\n62,581"
+  },
+  {
+    "objectID": "projects/cars/index.html#how-it-is-worked-out",
+    "href": "projects/cars/index.html#how-it-is-worked-out",
+    "title": "Car ownership",
+    "section": "How it is worked out",
+    "text": "How it is worked out\n\nThe census asks how many cars or vans are available to each household for use by household members, including company vehicles, and excludes vans used only for business. Households with four or more are counted as four, so every count of cars here is a minimum.\nA ward is made up of census output areas, each placed in the ward most of its households’ postcodes fall in.\nCommuting is the census question on how people travelled to work in the week before the census. A person is counted as driving if they drove a car or van, whatever the length of the journey.\nThe share of cars driven to work counts one car for each person who drives, so it is an upper limit: where two commuters share a household car it is overstated.\n\n\n\n\n\n\n\nNoteData\n\n\n\nScotland’s Census 2022, National Records of Scotland: car or van availability (UV405), accommodation type (UV402), household tenure (UV404) and method of travel to work (UV701), all by output area."
   },
   {
     "objectID": "projects/commuting/index.html",

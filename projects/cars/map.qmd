@@ -1,0 +1,78 @@
+---
+words-version: 25b4834cbc5480bc8fb4b9a9990ec1eb
+title: "Car ownership: how much space cars take up"
+description: "An illustration of the ground that Edinburgh's cars and vans would cover at 100 cars to an acre, by ward."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/words.R")
+say <- words("cars")
+library(sf)
+w <- read.csv("projects/cars/data/wards.csv")
+g <- st_read("projects/hangars/data/wards.geojson", quiet = TRUE)
+```
+
+`r say("map_intro")`
+
+```{r map}
+#| output: false
+num <- function(x) format(round(x), big.mark = ",", scientific = FALSE, trim = TRUE)
+m2_per_car <- 4046.856 / 100                                  # 100 cars to an acre
+radius <- function(cars) sqrt(cars * m2_per_car / pi)         # metres of a circle holding that many
+gp <- st_transform(g, 27700); gp$area_m2 <- as.numeric(st_area(gp))
+pt <- st_coordinates(st_transform(st_point_on_surface(gp), 4326))
+d <- data.frame(ward = gp$Ward_Name, lon = pt[, 1], lat = pt[, 2], area_m2 = gp$area_m2)
+d <- merge(d, w, by = "ward")
+acres <- function(cars) cars / 100
+pop <- function(name, cars, drive, area_m2)
+  paste0("<strong>", name, "</strong><br/><b>", num(cars), "</b> cars and vans owned by households here<br/>",
+         "Parked at 100 to an acre: <b>", num(acres(cars)), " acres</b> (", formatC(cars * m2_per_car / 1e6, format = "f", digits = 2), " km&sup2;)<br/>",
+         "That is <b>", formatC(100 * cars * m2_per_car / area_m2, format = "f", digits = 1), "%</b> of the ward's area<br/>",
+         "<b>", num(drive), "</b> people here drive to work")
+tip <- function(name, cars) paste0(name, ": ", num(cars), " cars, ", num(acres(cars)), " acres")
+blue <- "#0073C2"; blue_dk <- "#7AA6DC"; yellow <- "#EFC000"; edge <- "#ffffff"; edge_dk <- "#1b1d20"
+layers <- function(lat, lon, cars, drive, html, tp) list(
+  edmap_layer(lat, lon, radius(cars), blue, 0.5, stroke = edge, weight = 0.8, html = html, tip = tp, fill_dark = blue_dk, stroke_dark = edge_dk),
+  edmap_layer(lat, lon, radius(drive), yellow, 0.9, html = html, tip = tp))
+leg <- list(list(colour = blue, colourDark = blue_dk, label = "Ground covered by all cars and vans owned"),
+            list(colour = yellow, label = "Ground covered by the cars driven to work"))
+
+ward_set <- list(name = "By ward", rankTitle = "Most cars owned",
+  legend = leg,
+  layers = layers(d$lat, d$lon, d$cars, d$drive, pop(d$ward, d$cars, d$drive, d$area_m2), tip(d$ward, d$cars)),
+  rank = lapply(order(-d$cars)[1:15], function(k) list(label = d$ward[k], sub = paste0(num(acres(d$cars[k])), " acres"),
+                tag = paste0(num(d$cars[k]), " cars"), lat = d$lat[k], lon = d$lon[k])))
+
+tot <- colSums(w[-1]); centre <- c(lon = -3.2, lat = 55.945)
+city_html <- paste0("<strong>All of Edinburgh</strong><br/><b>", num(tot[["cars"]]), "</b> cars and vans owned by households<br/>",
+  "Parked at 100 to an acre: <b>", num(acres(tot[["cars"]])), " acres</b> (", formatC(tot[["cars"]] * m2_per_car / 1e6, format = "f", digits = 1), " km&sup2;)<br/>",
+  "That is <b>", formatC(100 * tot[["cars"]] * m2_per_car / sum(d$area_m2), format = "f", digits = 1), "%</b> of the council area<br/>",
+  "<b>", num(tot[["drive"]]), "</b> residents drive to work")
+city_set <- list(name = "Whole city", rankTitle = "All of Edinburgh", legend = leg,
+  layers = layers(centre[["lat"]], centre[["lon"]], tot[["cars"]], tot[["drive"]], city_html, tip("All of Edinburgh", tot[["cars"]])),
+  rank = list(list(label = "All of Edinburgh", sub = paste0(num(acres(tot[["cars"]])), " acres"), tag = paste0(num(tot[["cars"]]), " cars"),
+                   lat = centre[["lat"]], lon = centre[["lon"]])))
+
+edmap_bubbles_write("cars", sets = list(ward_set, city_set), legend = list(), sets_label = "Show",
+  title = "How much space Edinburgh's cars take up",
+  facts = c(sprintf("<b>%s</b> cars and vans owned by households (at least)", num(tot[["cars"]])),
+            sprintf("<b>%s</b> acres at 100 cars to an acre", num(acres(tot[["cars"]]))),
+            sprintf("<b>%s%%</b> of the council area", formatC(100 * tot[["cars"]] * m2_per_car / sum(d$area_m2), format = "f", digits = 1))),
+  views = list(list(label = "Inner city", bbox = c(-3.26, 55.925, -3.12, 55.98)), list(label = "Whole city", bbox = "all")),
+  areas = edmap_areas(g, name = "Ward_Name", tolerance_m = 4),
+  landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
+  rank = list(title = "Most cars owned"),
+  note = say("map_note"),
+  source = "Scotland's Census 2022 (car or van availability, method of travel to work); wards from City of Edinburgh Council")
+```
+
+```{r map-embed}
+#| echo: false
+edmap_embed("cars", fill = TRUE)
+```

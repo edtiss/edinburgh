@@ -1,0 +1,15 @@
+{
+  "hash": "7f08b0b70589e7df4173d00f11d9e383",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nwords-version: 25b4834cbc5480bc8fb4b9a9990ec1eb\ntitle: \"Car ownership: how much space cars take up\"\ndescription: \"An illustration of the ground that Edinburgh's cars and vans would cover at 100 cars to an acre, by ward.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nAn illustration of the land that Edinburgh's cars and vans take up. A parking area is usually planned at about 100 cars to an acre, which is about 40 square metres each, allowing for the space to get in and out. Each circle covers that much ground for the cars owned by households in the ward (blue), with the cars driven to work shown inside it (yellow). Circles are drawn at their real size, but they are only an illustration of the area, not where cars are parked.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/cars.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"cars\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

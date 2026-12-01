@@ -8,7 +8,7 @@ Car ownership
 How many Edinburgh households have a car or van, where, and how many of those cars are driven to work.
 
 @@ intro
-In 2022, {none_pct}% of Edinburgh households ({none}) had no car or van, compared with {scot_none_pct}% across Scotland. Edinburgh households had at least {cars} cars and vans between them, {cph} per household. Across Scotland it is {scot_cph}.
+In 2022, {none_pct}% of Edinburgh households ({none}) had no car or van. Edinburgh households had at least {cars} cars and vans between them, {cph} per household.
 
 @@ heading_wards
 By ward
@@ -21,18 +21,6 @@ Households by number of cars or vans, by ward
 
 @@ chart_wards_sub
 Number of households, 2022 census; wards ordered by households with no car
-
-@@ heading_councils
-Compared with other council areas
-
-@@ councils
-Edinburgh has the second lowest car ownership of Scotland's 32 council areas, after Glasgow City, with {edi_cph} cars and vans per household against {glasgow_cph} in Glasgow and {top_cph} in {top}, the highest.
-
-@@ chart_councils
-Cars and vans per household, by council area
-
-@@ chart_councils_sub
-Minimum count, 2022 census; households with four or more counted as four
 
 @@ heading_area
 Flats and renting
@@ -71,3 +59,12 @@ How it is worked out
 
 @@ sources
 Scotland's Census 2022, National Records of Scotland: car or van availability (UV405), accommodation type (UV402), household tenure (UV404) and method of travel to work (UV701), all by output area.
+
+@@ map_link
+How much space Edinburgh's cars would take up, parked at the usual rule of thumb of 100 cars to an acre.
+
+@@ map_intro
+An illustration of the land that Edinburgh's cars and vans take up. A parking area is usually planned at about 100 cars to an acre, which is about 40 square metres each, allowing for the space to get in and out. Each circle covers that much ground for the cars owned by households in the ward (blue), with the cars driven to work shown inside it (yellow). Circles are drawn at their real size, but they are only an illustration of the area, not where cars are parked.
+
+@@ map_note
+At 100 cars to an acre, so 40 square metres each, which includes access. Cars are those owned by households living in each ward, at least one for each household with one car and so on, with four or more counted as four. Cars driven to work assume one car for each person who drives to work.
