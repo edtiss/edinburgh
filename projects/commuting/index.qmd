@@ -1,5 +1,5 @@
 ---
-words-version: 7242d03883a318b62eb3e29ffbde207b
+words-version: c47b404656c0ffacd92abbc23837bedd
 title: "Commuting into Edinburgh"
 subtitle: "Most car commutes into the city centre could already be made by another method."
 date: 2026-11-28
@@ -32,6 +32,8 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/its-not-only-the-lothian
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}
 :::
+
+`r say("wards_link")`
 
 `r say("intro")`
 

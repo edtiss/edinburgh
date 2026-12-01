@@ -73,3 +73,24 @@ Routing every walking and cycling journey along streets made only a marginal dif
 
 @@ map_intro
 Commutes to and from each area, from the 2022 census adjusted to 2024.
+
+@@ wards_title
+How people get to work, by ward
+
+@@ wards_subtitle
+Method of travel to work for residents of each Edinburgh council ward, Scotland's Census 2022.
+
+@@ wards_intro
+Across Edinburgh, {car}% of people in work drive to work, {walk}% walk, {cycle}% cycle and {bus}% go by bus. {home}% mainly work from home. Cycling ranges from {cycle_top}% of workers in {cycle_top_ward} to {cycle_bottom}% in {cycle_bottom_ward}, and driving from {car_bottom}% in {car_bottom_ward} to {car_top}% in {car_top_ward}.
+
+@@ chart_wards
+How people get to work, by ward of home
+
+@@ chart_wards_sub
+Share of people aged 16 and over in work, 2022 census; wards ordered by share who drive
+
+@@ wards_note
+Wards are where people live, not where they work. The census was taken in March 2022, when many people were still working from home, and the table counts everyone in work including those who work mainly at home. Passengers include taxis; train includes the tram.
+
+@@ wards_link
+Results by council ward are on their own page: [how people get to work, by ward](wards.qmd).

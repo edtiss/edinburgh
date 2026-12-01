@@ -1,0 +1,54 @@
+---
+words-version: c85454d7007ef41720ec7a656ffa9f74
+title: "Housing by ward"
+subtitle: "Tenure and bedrooms for each Edinburgh council ward, Scotland's Census 2022."
+date: 2026-12-01
+date-modified: 2026-12-01
+categories: [Housing]
+description: "How households in each Edinburgh ward own or rent their homes, and how many have spare bedrooms, from the 2022 census."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+source("R/edtiss_style.R")
+source("R/edchart.R")
+say <- words("housing")
+d <- read.csv("projects/housing/data/wards.csv")
+w <- d[d$ward != "Edinburgh", ]
+pc <- function(v) paste0(round(v), "%")
+hi <- function(k) w$ward[which.max(w[[k]])]; lo <- function(k) w$ward[which.min(w[[k]])]
+cols <- c("Owned outright" = "#7AA6DC", "With a mortgage" = "#0073C2", "Private rented" = "#CD534C", "Social rented" = "#8F7700")
+```
+
+`r say("wards_intro", rent_top = round(max(w$private)), rent_top_ward = hi("private"), rent_bottom = round(min(w$private)), rent_bottom_ward = lo("private"), own_top = round(max(w$outright)), own_top_ward = hi("outright"), own_bottom = round(min(w$outright)), own_bottom_ward = lo("outright"))`
+
+```{r tenure}
+o <- w[order(-w$private), ]
+m <- as.matrix(o[, c("outright", "mortgage", "private", "social")]); colnames(m) <- names(cols)
+edchart_bars(o$ward, m, colours = cols, format = pc, key_title = "Tenure:",
+             title = say("chart_wards_tenure"), subtitle = say("chart_wards_tenure_sub"), source = "Scotland's Census 2022")
+```
+
+```{r spare}
+o <- w[order(-w$spare_2plus), ]
+edchart_bars(o$ward, o$spare_2plus, colours = "#0073C2", end = pc(o$spare_2plus), top = 100,
+             title = say("chart_wards_spare"), subtitle = say("chart_wards_bed_sub"), source = "Scotland's Census 2022")
+```
+
+```{r crowded}
+o <- w[order(-w$overcrowded), ]
+edchart_bars(o$ward, o$overcrowded, colours = "#CD534C", end = pc(o$overcrowded), top = 10,
+             title = say("chart_wards_crowded"), subtitle = say("chart_wards_bed_sub"), source = "Scotland's Census 2022")
+```
+
+```{r table}
+#| output: asis
+t <- d[order(d$ward == "Edinburgh", d$ward), ]
+cat("| Ward | Households | Owned outright | With a mortgage | Private rented | Social rented | 2+ spare bedrooms | Too few bedrooms |\n|:--|--:|--:|--:|--:|--:|--:|--:|\n",
+    paste0("| ", t$ward, " | ", format(t$households, big.mark = ","), " | ", pc(t$outright), " | ", pc(t$mortgage), " | ", pc(t$private), " | ",
+           pc(t$social), " | ", pc(t$spare_2plus), " | ", pc(t$overcrowded), " |", collapse = "\n"), "\n\n", sep = "")
+cat(say("wards_note"), "\n", sep = "")
+```
+
+[Back to housing](index.qmd)

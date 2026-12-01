@@ -1,0 +1,43 @@
+---
+words-version: c47b404656c0ffacd92abbc23837bedd
+title: "How people get to work, by ward"
+subtitle: "Method of travel to work for residents of each Edinburgh council ward, Scotland's Census 2022."
+date: 2026-12-01
+date-modified: 2026-12-01
+categories: [Commuting]
+description: "How people in each Edinburgh ward get to work: driving, walking, cycling, bus, rail or from home, from the 2022 census."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+source("R/edtiss_style.R")
+source("R/edchart.R")
+say <- words("commuting")
+d <- read.csv("projects/commuting/data/wards.csv")
+e <- d[d$ward == "Edinburgh", ]; w <- d[d$ward != "Edinburgh", ]
+pc <- function(v) paste0(round(v), "%")
+hi <- function(k) w$ward[which.max(w[[k]])]; lo <- function(k) w$ward[which.min(w[[k]])]
+cols <- c("Work from home" = "#4A6990", "Walk" = "#0073C2", "Cycle" = "#EFC000", "Bus" = "#8F7700", "Train or tram" = "#7AA6DC",
+          "Passenger" = "#868686", "Drive" = "#CD534C", "Other" = "#C9CDD1")
+```
+
+`r say("wards_intro", car = round(e$drive), walk = round(e$walk), cycle = round(e$cycle), bus = round(e$bus), home = round(e$home), cycle_top = round(max(w$cycle)), cycle_top_ward = hi("cycle"), cycle_bottom = round(min(w$cycle)), cycle_bottom_ward = lo("cycle"), car_top = round(max(w$drive)), car_top_ward = hi("drive"), car_bottom = round(min(w$drive)), car_bottom_ward = lo("drive"))`
+
+```{r modes}
+o <- w[order(-w$drive), ]
+m <- as.matrix(o[, c("home", "walk", "cycle", "bus", "rail", "passenger", "drive", "other")]); colnames(m) <- names(cols)
+edchart_bars(o$ward, m, colours = cols, format = pc, key_title = "How people travel:",
+             title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")
+```
+
+```{r table}
+#| output: asis
+t <- d[order(d$ward == "Edinburgh", d$ward), ]
+cat("| Ward | People in work | Work from home | Walk | Cycle | Bus | Train or tram | Passenger | Drive |\n|:--|--:|--:|--:|--:|--:|--:|--:|--:|\n",
+    paste0("| ", t$ward, " | ", format(t$workers, big.mark = ","), " | ", pc(t$home), " | ", pc(t$walk), " | ", pc(t$cycle), " | ", pc(t$bus), " | ",
+           pc(t$rail), " | ", pc(t$passenger), " | ", pc(t$drive), " |", collapse = "\n"), "\n\n", sep = "")
+cat(say("wards_note"), "\n", sep = "")
+```
+
+[Back to commuting](index.qmd)

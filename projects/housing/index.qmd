@@ -1,5 +1,5 @@
 ---
-words-version: a5e3e2e6dfe290141fbab3903a8eb84f
+words-version: c85454d7007ef41720ec7a656ffa9f74
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
@@ -65,6 +65,8 @@ document.addEventListener("change", function (e) {
 ```
 
 `r say("summary")`
+
+`r say("wards_link")`
 
 ## `r say("heading_tenure")`
 

@@ -503,6 +503,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <a class="dropdown-item" href="../../projects/commuting/map.html">
  <span class="dropdown-text">Interactive map</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/commuting/wards.html">
+ <span class="dropdown-text">By ward</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -539,10 +543,21 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../../projects/housing/index.html"> 
-<span class="menu-text">Housing</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-housing" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Housing</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-housing">    
+        <li>
+    <a class="dropdown-item" href="../../projects/housing/index.html">
+ <span class="dropdown-text">Analysis</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/housing/wards.html">
+ <span class="dropdown-text">By ward</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item">
     <a class="nav-link" href="../../projects/parking/index.html"> 
 <span class="menu-text">Parking</span></a>
@@ -683,6 +698,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <p><a href="map.html"><img src="thumbnail.png" class="thumb-light img-fluid" alt="Map of Edinburgh commutes"><img src="thumbnail-dark.png" class="thumb-dark img-fluid" alt="Map of Edinburgh commutes"></a></p>
 <p>Commutes to and from every area, and how people travel.<br> <a href="map.html" class="btn">Open the map →</a></p>
 </div>
+<p>Results by council ward are on their own page: <a href="../../projects/commuting/wards.html">how people get to work, by ward</a>.</p>
 <p>This analysis looks at how people commute into Edinburgh, and how many car journeys could be made another way. It uses the 2022 census, adjusted for changes in working from home since then.</p>
 <p>Around 86% of the 12,000 car commutes into Edinburgh city centre could already be made by walking, cycling or public transport. About two in five of those are made by people who live inside the bypass.</p>
 <div class="cell">

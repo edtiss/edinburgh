@@ -51,6 +51,8 @@ website:
             href: projects/commuting/index.qmd
           - text: "Interactive map"
             href: projects/commuting/map.qmd
+          - text: "By ward"
+            href: projects/commuting/wards.qmd
       - text: "Energy"
         menu:
           - text: "Analysis"
@@ -66,7 +68,11 @@ website:
           - text: "By ward"
             href: projects/neighbourhoods/wards.qmd
       - text: "Housing"
-        href: projects/housing/index.qmd
+        menu:
+          - text: "Analysis"
+            href: projects/housing/index.qmd
+          - text: "By ward"
+            href: projects/housing/wards.qmd
       - text: "Parking"
         href: projects/parking/index.qmd
       - text: "Bus speeds"

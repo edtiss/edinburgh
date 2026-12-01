@@ -32,7 +32,7 @@ Owners
 Owners with a mortgage and owners outright
 
 @@ tenure_owners
-Most of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful.
+Most of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful. The 2022 census, which counts every household, gives 60% owned, 23% private rented and 16% social rented for Edinburgh, in line with the survey.
 
 @@ heading_homes
 People and homes
@@ -153,3 +153,33 @@ Neighbouring councils' pay; rents for West Lothian, Fife, Forth Valley and the B
 
 @@ sources
 Data from the Scottish Government, the Scottish Household Survey (tenure), the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need and the homes lived in are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules' exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.
+
+@@ wards_title
+Housing by ward
+
+@@ wards_subtitle
+Tenure and bedrooms for each Edinburgh council ward, Scotland's Census 2022.
+
+@@ wards_intro
+Tenure differs a great deal by ward. Private renting is {rent_top}% of households in {rent_top_ward} but {rent_bottom}% in {rent_bottom_ward}, and owning outright ranges from {own_bottom}% in {own_bottom_ward} to {own_top}% in {own_top_ward}.
+
+@@ chart_wards_tenure
+Households by tenure and ward
+
+@@ chart_wards_tenure_sub
+Share of households, 2022 census; the remainder live rent free
+
+@@ chart_wards_spare
+Households with two or more spare bedrooms, by ward
+
+@@ chart_wards_crowded
+Households with too few bedrooms, by ward
+
+@@ chart_wards_bed_sub
+Share of households, 2022 census; bedroom standard as in the census occupancy rating
+
+@@ wards_note
+Wards are built from census output areas, each placed in the ward most of its households' postcodes fall in. The census occupancy rating counts bedrooms against the number the household needs under the Bedroom Standard, which differs a little from the rules used on the main Housing page.
+
+@@ wards_link
+Ward results are on their own page: [housing by ward](wards.qmd).
