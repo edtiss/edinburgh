@@ -98,6 +98,14 @@ local({
                             road_user == "Bus occupant" ~ "On a bus", TRUE ~ "Others")) %>%
     group_by(other_party, hurt) %>% summarise(cost_gbp = round(sum(cost)), .groups = "drop")
   write_csv(harm, file.path(out, "cost_by_other_party_and_injured.csv"))
+  # walking and cycling injury costs by financial year (April to March), to set against capital spending
+  cas %>% filter(road_user %in% c("Pedestrian", "Cyclist")) %>%
+    left_join(coll %>% distinct(collision_index, when = as.Date(date)), by = "collision_index") %>%
+    mutate(start = as.integer(format(when, "%Y")) - (as.integer(format(when, "%m")) < 4),
+           year = sprintf("%d/%02d", start, (start + 1) %% 100),
+           hurt = if_else(road_user == "Pedestrian", "On foot", "On a bike")) %>%
+    group_by(year, hurt) %>% summarise(cost_gbp = round(sum(cost)), months = n_distinct(format(when, "%m")), .groups = "drop") %>%
+    write_csv(file.path(out, "walk_cycle_cost_by_financial_year.csv"))
   # each junction's raw cost split by who was injured (the same shares of each collision's cost)
   by_junction <- cas %>%
     inner_join(all_c[at_j, ] %>% select(collision_index, jid), by = "collision_index") %>%

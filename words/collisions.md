@@ -68,19 +68,19 @@ Edinburgh's most dangerous junctions
 Number of injury collisions at each junction, 2021 to 2025
 
 @@ heading_spend
-Walking and cycling: injury costs and investment
+Walking and cycling: injury costs and capital investment
 
 @@ spend
-Injuries to people walking and cycling cost about {injuries} a year: {foot} on foot and {bike} by bike. The council's walking and cycling programme invested about {programme} a year.
+From 2021/22 to 2023/24, injuries to people walking and cycling cost about {injuries} a year: {foot} on foot and {bike} by bike. Over the same years, the council's capital investment in walking and cycling averaged about {programme} a year.
 
 @@ chart_spend
-Edinburgh: walking and cycling injury costs and investment
+Edinburgh: walking and cycling injury costs and capital investment
 
 @@ chart_spend_sub
-Average a year: injuries 2021 to 2025, spending 2020/21 to 2023/24
+Average a year, April 2021 to March 2024
 
 @@ spend_method
-Investment is the council's spending on its Active Travel Investment Programme and its temporary Spaces for People programme, not including the low emission zone. It leaves out walking and cycling work paid for through other council budgets. The years don't quite match, and spending is shown as paid while injury costs are at 2027 prices, so it is only a rough comparison.
+Capital investment is the council's spending through its active travel capital budgets and the temporary Spaces for People programme, not including the low emission zone. It leaves out walking and cycling work paid for through other council programmes. [Transport Scotland](https://www.transport.gov.scot/media/2mehxcw5/active-travel-infrastructure-report-23-24.pdf) reports a higher figure for Scottish Government active travel investment in Edinburgh in 2023/24, £31.5m, on a different basis. Injury costs are at 2027 prices and investment is shown as paid, so the comparison is approximate.
 
 @@ heading_method
 Method
