@@ -1,9 +1,11 @@
 {
-  "hash": "f1729866ec19affaf5814e3e3085939c",
+  "hash": "08c09b95e81b2842cc2348e211749f70",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: aa62d37cd634e469f4e9448d35000b40\ntitle: \"20-minute neighbourhoods: interactive map\"\ndescription: \"Check whether your postcode is in a 20-minute neighbourhood.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEnter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. Each dot is a census output area: the stronger the colour, the more of its households pass. The cycle hangar map shows only areas where at least half of households live in flats.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/neighbourhoods.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"neighbourhoods\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: 3292f90bb4765d16ace62179ff74e1fa\ntitle: \"20-minute neighbourhoods: interactive map\"\ndescription: \"Check whether your postcode is in a 20-minute neighbourhood.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nThe low traffic neighbourhoods are experimental. They are not a list of council schemes, use no traffic counts or speeds, and few have been checked on the ground.\n:::\n\nEnter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. Each dot is a census output area: the stronger the colour, the more of its households pass. The cycle hangar map shows only areas where at least half of households live in flats.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/neighbourhoods.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"neighbourhoods\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

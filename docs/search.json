@@ -126,6 +126,13 @@
     "text": "I estimate that 233,900 households in Edinburgh (98%) can meet their basic needs on foot or by bike in a 20-minute neighbourhood. On foot alone, it is 113,500 (48%).\nBasic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs."
   },
   {
+    "objectID": "projects/neighbourhoods/index.html#low-traffic-neighbourhoods-experimental",
+    "href": "projects/neighbourhoods/index.html#low-traffic-neighbourhoods-experimental",
+    "title": "20-minute neighbourhoods",
+    "section": "Low traffic neighbourhoods (experimental)",
+    "text": "Low traffic neighbourhoods (experimental)\n\n\n\n\n\n\nThe low traffic neighbourhoods are experimental. They are not a list of council schemes, use no traffic counts or speeds, and few have been checked on the ground.\n\n\n\nHere a low traffic neighbourhood means streets that drivers have little reason to use as a way through. I estimate that 123,800 households (52%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.\nThe boxes set this beside the basic needs test, walking or cycling. Households with both are counted in each of the first two figures.\n\n\n52%low traffic\n\n\n98%20-minute neighbourhood\n\n\n51%both\n\n\n1%neither"
+  },
+  {
     "objectID": "projects/neighbourhoods/index.html#how-it-is-worked-out",
     "href": "projects/neighbourhoods/index.html#how-it-is-worked-out",
     "title": "20-minute neighbourhoods",
@@ -214,7 +221,7 @@
     "href": "projects/energy/map.html",
     "title": "Energy: interactive map",
     "section": "",
-    "text": "These are estimates from a model that is a work in progress. Each circle is a source of Edinburgh’s electricity, sized by its share.\n\n\n\nFull screen"
+    "text": "This model is a work in progress. The figures are estimates, not measurements, and Torness’s share of Edinburgh’s supply cannot yet be verified.\n\n\n\nEach circle is a source of Edinburgh’s electricity, sized by its share.\n\n\n\nFull screen"
   },
   {
     "objectID": "projects/commuting/map.html",
@@ -242,14 +249,14 @@
     "href": "about.html#acknowledgements",
     "title": "About",
     "section": "Acknowledgements",
-    "text": "Acknowledgements\n\nedi.bike and Michael MacLeod’s Edinburgh Minute, for sharing this work.\nCllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road:\n\nThe petition: Improve road safety on Easter Road\nTraffic lights set to come to St Clair Street (Edinburgh Liberal Democrats, 3 July 2026)\nTraffic lights approved for notorious Easter Road junction (Edinburgh News)\n\nAndy Arthur and Chris Hill, who run the Powderhall.Link campaign. Andy is also behind the excellent Threadinburgh history site.\nRobin Hawkes, whose energy maps inspired the one here.\nRobin Lovelace, Malcolm Morgan, Layik Hama, Mark Padgham, Blaise Kelly, Roger Beecham and contributors, who make the stats19 package for road collision data.\nCycling Scotland, for open cycle counter data.\nNESO, Elexon and SP Energy Networks, for open electricity data.\nThe volunteers who map Edinburgh on OpenStreetMap."
+    "text": "Acknowledgements\n\nBen, who runs edi.bike, and Michael MacLeod’s Edinburgh Minute, for sharing this work.\nCllr Jack Caldwell, for campaigning to fix the junction of Dalmeny Street and Easter Road:\n\nThe petition: Improve road safety on Easter Road\nTraffic lights set to come to St Clair Street (Edinburgh Liberal Democrats, 3 July 2026)\nTraffic lights approved for notorious Easter Road junction (Edinburgh News)\n\nAndy Arthur and Chris Hill, who run the Powderhall.Link campaign. Andy is also behind the excellent Threadinburgh history site.\nRobin Hawkes, whose energy maps inspired the one here.\nRobin Lovelace, Malcolm Morgan, Layik Hama, Mark Padgham, Blaise Kelly, Roger Beecham and contributors, who make the stats19 package for road collision data.\nCycling Scotland, for open cycle counter data.\nNESO, Elexon and SP Energy Networks, for open electricity data.\nThe volunteers who map Edinburgh on OpenStreetMap."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Edinburgh Data Arsenal",
     "section": "",
-    "text": "We know there is significant latent demand for cycling in Edinburgh. The analysis here examines what puts people off: lack of infrastructure, lack of suitable storage, risk of injury, and the climate and weather.\nWalking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025, 2027 pricesEvidenceMap\nWalking and cycling72,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,800Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; about 1,700 spaces provided.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nThis is my analysis using open data. It is indicative only and subject to error. Professional analysts with more experience will have better methods, quality assurance and access to more detailed data, and that’s what decision making should be based on.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. About."
+    "text": "Walking and cycling0No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.2021 to 2025Evidence\nWalking and cycling2.5xCycling on the Omni Centre cycle lane, compared with 2022.Average daily count, 2026Evidence\nSafer streets58 v 4Pedestrians hit on pavements: drivers v cyclists.2021 to 2025EvidenceMap\nSafer streets£389mThe cost of road collisions.2021 to 2025, 2027 pricesEvidenceMap\nWalking and cycling72,400People living within a five-minute cycle of the proposed Powderhall path.2022 censusEvidenceMap\nWalking and cycling10,800Estimated trips a day on the Powderhall path.Model estimateEvidenceMap\nCycle parking7,100People wanting a cycle hangar spot; about 1,700 spaces provided.2026 estimateEvidenceMap\nTraffic86%City-centre car commutes with an alternative.2022 censusEvidenceMap\nTraffic41,000Car commutes into Edinburgh with an alternative.2022 censusEvidenceMap\nThis is my analysis using open data. It is indicative only and subject to error. Professional analysts with more experience will have better methods, quality assurance and access to more detailed data, and that’s what decision making should be based on.\nPlease reuse any of this analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. About."
   },
   {
     "objectID": "projects/commuting/index.html",
@@ -382,7 +389,7 @@
     "href": "projects/neighbourhoods/map.html",
     "title": "20-minute neighbourhoods: interactive map",
     "section": "",
-    "text": "Enter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. Each dot is a census output area: the stronger the colour, the more of its households pass. The cycle hangar map shows only areas where at least half of households live in flats.\n\n\n\nFull screen"
+    "text": "The low traffic neighbourhoods are experimental. They are not a list of council schemes, use no traffic counts or speeds, and few have been checked on the ground.\n\n\n\nEnter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. Each dot is a census output area: the stronger the colour, the more of its households pass. The cycle hangar map shows only areas where at least half of households live in flats.\n\n\n\nFull screen"
   },
   {
     "objectID": "projects/picardy/index.html",
@@ -432,12 +439,5 @@
     "title": "Powderhall path: interactive map",
     "section": "",
     "text": "The proposed Powderhall path, a walking and cycling route along an old railway, is shown in red. Blue lines show how people would get to it; the thicker the line, the more people.\nCommutes shows journeys to work, now and if some drivers switched. Social trips shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.\n\n\n\nFull screen"
-  },
-  {
-    "objectID": "projects/neighbourhoods/index.html#low-traffic-neighbourhoods-experimental",
-    "href": "projects/neighbourhoods/index.html#low-traffic-neighbourhoods-experimental",
-    "title": "20-minute neighbourhoods",
-    "section": "Low traffic neighbourhoods (experimental)",
-    "text": "Low traffic neighbourhoods (experimental)\nThis is an experimental way of identifying low traffic neighbourhoods: streets that drivers have little reason to use as a way through. It is not a list of council schemes. I estimate that 123,800 households (52%) are on such a street. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of a filter.\nThe boxes set this beside the basic needs test, walking or cycling. Households with both are counted in each of the first two figures.\n\n\n52%low traffic\n\n\n98%20-minute neighbourhood\n\n\n51%both\n\n\n1%neither"
   }
 ]
