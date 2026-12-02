@@ -80,6 +80,21 @@ House prices, the minimum wage and median pay
 @@ chart_prices_sub
 Average house price, adult minimum wage and median full-time pay; 2002 = 100
 
+@@ heading_ratio
+House prices compared with rents
+
+@@ ratio_what
+The price to rent ratio is a common measure of how expensive it is to buy a home compared with renting one. It is the average house price divided by a year's rent, so it can be read as the number of years of rent needed to equal the price. A higher figure means prices are high compared with rents: buyers are paying more for each pound of rent, which can point to cheap borrowing, expected price rises or an overheated market. A lower figure means rents are high compared with prices.
+
+@@ chart_ratio
+Price to rent ratio
+
+@@ chart_ratio_sub
+Average house price divided by a year's rent on a two bedroom home
+
+@@ ratio
+In Edinburgh the ratio fell from 23 years of rent in 2010 to 19 in 2017, rose to 23 in 2021 and 2022 as prices rose and rents did not, and fell to 17 in 2024 after new rents rose by about a third in two years. In 2025 it was 18, against 17 for Scotland; in 2010 the gap was much wider, 23 against 19. It is a rough guide: it compares the price of all types of home with new two bedroom rents (for the Lothian rental area in Edinburgh's case) and leaves out the costs of owning.
+
 @@ heading_rooms
 Bedrooms
 

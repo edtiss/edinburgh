@@ -1,9 +1,9 @@
 ---
-words-version: d57b78ddc3c9e3f74a8c52b13eeddaf6
+words-version: fa606539fe3406b66842c867e55af209
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
-date-modified: 2026-12-01
+date-modified: 2026-12-02
 categories: [Housing]
 description: "How Edinburgh households own or rent their homes, and homes, rents, house prices, pay and bedrooms."
 ---
@@ -130,6 +130,20 @@ htmltools::tagList(pick_area("prices", "edinburgh"), by_area("prices", "edinburg
 ```
 
 `r say("prices")`
+
+## `r say("heading_ratio")`
+
+`r say("ratio_what")`
+
+```{r ratio}
+y <- r("price_to_rent.csv")
+ratio_lines <- c("Edinburgh" = "#0073C2", "Scotland" = "#EFC000")
+edchart_lines(as.Date(paste0(rep(y$year, 2), "-01-01")), rep(names(ratio_lines), each = nrow(y)), c(y$ratio_edinburgh, y$ratio_scotland),
+              title = say("chart_ratio"), subtitle = say("chart_ratio_sub"), source = "Scottish Government and UK HPI", colours = ratio_lines,
+              format = function(v) as.character(round(v, 1)), ends = FALSE, side = TRUE, years = c(2010, 2015, 2020, 2025))
+```
+
+`r say("ratio")`
 
 ## `r say("heading_rooms")`
 
