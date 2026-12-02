@@ -27,7 +27,7 @@ total <- sum(m); walkcycle <- sum(m[, c("On foot", "On a bike")])
 `r say("wards_intro", top = rownames(m)[1], top_cost = gbpm(sum(m[1, ])), top_share = round(100 * sum(m[1, ]) / total), total = gbpm(total), second = rownames(m)[2], second_cost = gbpm(sum(m[2, ])))`
 
 ```{r wards}
-edchart_bars(rownames(m), m, colours = hurt_cols, format = function(v) gbpm(v), key_title = "Injured:",
+edchart_bars(shares = TRUE, rownames(m), m, colours = hurt_cols, format = function(v) gbpm(v), key_title = "Injured:",
              title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "police-reported collisions (STATS19)")
 ```
 

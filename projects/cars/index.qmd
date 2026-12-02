@@ -40,7 +40,7 @@ cat(say("wards", low = o$ward[1], low_pct = pc(o$nocar[1]), high = o$ward[nrow(o
 ```{r wards}
 o <- w[order(-w$none), ]
 m <- cbind("No car" = o$none, "One" = o$one, "Two" = o$two, "Three or more" = o$threeplus); rownames(m) <- o$ward
-edchart_bars(o$ward, m, colours = c("No car" = "#0073C2", "One" = "#EFC000", "Two" = "#CD534C", "Three or more" = "#A73030"), format = n,
+edchart_bars(o$ward, m, shares = TRUE, colours = c("No car" = "#0073C2", "One" = "#EFC000", "Two" = "#CD534C", "Three or more" = "#A73030"), format = n,
              key_title = "Cars or vans:", title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")
 ```
 
@@ -72,7 +72,7 @@ cat(say("commute", drivers = n(e[["drive"]]), drivers_pct = pc(e[["drive"]] / e[
 ```{r commute}
 o <- w[order(-w$cars), ]
 m <- cbind("Driven to work" = o$drive, "Not driven to work" = o$cars - o$drive); rownames(m) <- o$ward
-edchart_bars(o$ward, m, colours = c("Driven to work" = "#CD534C", "Not driven to work" = "#0073C2"), format = n,
+edchart_bars(o$ward, m, shares = TRUE, colours = c("Driven to work" = "#CD534C", "Not driven to work" = "#0073C2"), format = n,
              key_title = "Cars and vans:", title = say("chart_commute"), subtitle = say("chart_commute_sub"), source = "Scotland's Census 2022")
 ```
 

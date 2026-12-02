@@ -55,7 +55,7 @@ document.addEventListener("change", function (e) {
 
 ```{r modes}
 htmltools::tagList(pick, by_view(function(v)
-  edchart_bars(rownames(m[[v]]), m[[v]], colours = cols, format = n, key_title = "How people travel:",
+  edchart_bars(shares = TRUE, rownames(m[[v]]), m[[v]], colours = cols, format = n, key_title = "How people travel:",
                title = say(paste0("chart_wards_", v)), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")))
 ```
 

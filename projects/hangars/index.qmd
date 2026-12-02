@@ -76,7 +76,7 @@ edchart_lines(tr$date, tr$Metric, tr$Value, colours = c("Total demand" = jco_nam
 ```{r wards}
 w <- hang |> group_by(Ward) |> summarise(demand = tot(total_demand_26), filled = tot(spaces_filled_26), .groups = "drop") |>
   filter(demand > 0) |> arrange(desc(demand))
-edchart_bars(w$Ward, cbind("Spaces filled" = w$filled, "Waiting list" = w$demand - w$filled), colours = c(jco_names[["blue"]], jco_names[["red"]]),
+edchart_bars(shares = TRUE, w$Ward, cbind("Spaces filled" = w$filled, "Waiting list" = w$demand - w$filled), colours = c(jco_names[["blue"]], jco_names[["red"]]),
              title = say("chart_ward"), subtitle = say("chart_ward_sub"),
              source = "City of Edinburgh Council (Freedom of Information)")
 ```

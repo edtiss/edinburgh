@@ -57,7 +57,7 @@ edchart_svg(file.path(dir, "switch_map.svg"), title = say("chart_map"), subtitle
 
 ```{r roads}
 rd <- read_csv(file.path(dir, "commute_roads.csv"), show_col_types = FALSE) |> dplyr::arrange(dplyr::desc(avoidable))
-edchart_bars(rd$road, cbind("Could walk, cycle or take public transport" = rd$avoidable, "No alternative" = rd$rest), top = 1,
+edchart_bars(rd$road, cbind("Could walk, cycle or take public transport" = rd$avoidable, "No alternative" = rd$rest), top = 1, format = function(v) paste0(round(100 * v), "%"),
              colours = c(jco_names[["blue"]], jco_names[["red"]]), end = paste0(round(100 * rd$avoidable), "%"),
              title = say("chart_roads"), subtitle = say("chart_roads_sub"),
              source = "census and Transport Scotland")

@@ -31,7 +31,7 @@
 # value: vector, or matrix with series names. `labels_at_end` replaces the printed totals;
 # `top` fixes the full width (use 1 for shares); `key_order` / `key_labels` tidy the key
 edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, colours = "#CD534C",
-                         format = .edc_num, key_title = NULL, end = NULL, top = NULL, key = NULL) {
+                         format = .edc_num, key_title = NULL, end = NULL, top = NULL, key = NULL, shares = FALSE) {
   m <- as.matrix(value); total <- rowSums(m, na.rm = TRUE); if (is.null(top)) top <- max(total)
   series <- colnames(m); stacked <- ncol(m) > 1
   colours <- rep_len(unname(colours), ncol(m))
@@ -42,7 +42,11 @@ edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, co
       if (is.na(m[i, j]) || m[i, j] <= 0) return("")
       sprintf('<i style="flex:%.5f 0 0;background:%s"></i>', m[i, j] / total[i], colours[j])
     }, ""), collapse = "")
-    tip <- if (stacked) paste0(series, " ", vapply(m[i, ], format, ""), collapse = ", ") else end[i]
+    tip <- if (!stacked) end[i] else {                                   # shares = TRUE: counts and money also give each part as a percentage of its bar
+      part <- paste0(series, " ", vapply(m[i, ], format, ""))
+      if (shares) part <- paste0(part, " (", ifelse(m[i, ] > 0 & m[i, ] / total[i] < 0.005, "<1", round(100 * m[i, ] / total[i])), "%)")[!is.na(m[i, ]) & m[i, ] > 0]
+      paste(part, collapse = ", ")
+    }
     paste0('<li title="', .edc_esc(paste0(label[i], ": ", tip)), '"><span class="edc-lab">', .edc_esc(label[i]),
            '</span><span class="edc-track"><span class="edc-bar" style="--w:', sprintf("%.4f", total[i] / top), '">', seg,
            '</span><span class="edc-val">', end[i], "</span></span></li>")

@@ -55,7 +55,7 @@ hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"
 h <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_types = FALSE) |>
   pivot_wider(names_from = hurt, values_from = cost_gbp, values_fill = 0)
 h <- h[order(h$other_party == "Others", -rowSums(h[names(hurt_cols)])), ]
-edchart_bars(h$other_party, as.matrix(h[names(hurt_cols)]), colours = hurt_cols, format = function(v) gbpm(v, 0), key_title = "Injured:",
+edchart_bars(shares = TRUE, h$other_party, as.matrix(h[names(hurt_cols)]), colours = hurt_cols, format = function(v) gbpm(v, 0), key_title = "Injured:",
              title = say("chart_party"),
              subtitle = say("chart_party_sub"), source = src)
 ```
@@ -80,7 +80,7 @@ key <- function(d) paste(round(d$lat, 6), round(d$lon, 6))
 split <- sapply(names(hurt_cols), function(h) { b <- bj[bj$hurt == h, ]; coalesce(b$cost_gbp[match(key(c10), key(b))], 0) })
 stopifnot(all(abs(rowSums(split) - c10$cost_raw) < 5))
 used <- colSums(split) > 0                          # only the groups that appear
-edchart_bars(c10$short, split[, used], format = gbpm, colours = hurt_cols[used], key_title = "Injured:",
+edchart_bars(shares = TRUE, c10$short, split[, used], format = gbpm, colours = hurt_cols[used], key_title = "Injured:",
              title = say("chart_costliest"), subtitle = say("chart_costliest_sub"), source = src)
 ```
 
@@ -90,7 +90,7 @@ edchart_bars(c10$short, split[, used], format = gbpm, colours = hurt_cols[used],
 
 ```{r dangerous}
 d10 <- pl |> arrange(desc(adjusted), desc(collisions)) |> slice_head(n = 10)
-edchart_bars(d10$short, cbind("Deadly or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(jco_names[["red"]], jco_names[["grey"]]),
+edchart_bars(shares = TRUE, d10$short, cbind("Deadly or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(jco_names[["red"]], jco_names[["grey"]]),
              title = say("chart_dangerous"), subtitle = say("chart_dangerous_sub"), source = src,
              end = paste(d10$collisions, "collisions"))
 ```
@@ -119,7 +119,7 @@ programme <- mean((spend$programme_total_gbp - spend$low_emission_zone_gbp) * to
 `r say("spend", injuries = gbpm(foot + bike), foot = gbpm(foot), bike = gbpm(bike), programme = gbpm(programme))`
 
 ```{r spend}
-edchart_bars(c("Injury costs", "Capital investment"),
+edchart_bars(shares = TRUE, c("Injury costs", "Capital investment"),
              cbind("Pedestrians injured" = c(foot, 0), "Cyclists injured" = c(bike, 0), "Capital investment" = c(0, programme)),
              colours = c(jco_names[["red"]], jco_names[["yellow"]], jco_names[["blue"]]), format = gbpm,
              end = c(gbpm(foot + bike), gbpm(programme)),

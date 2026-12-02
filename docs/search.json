@@ -238,6 +238,13 @@
     "text": "House prices and pay\n\n\n\nArea shown\n\nEdinburgh\nEdinburgh + neighbouring areas (weighted)\nNeighbouring areas (unweighted)\n\n\nHouse prices, the minimum wage and median payEdinburgh. Average house price, adult minimum wage and median full-time pay; 2002 = 100Average house priceMinimum wageMedian pay50100150200250300200520152025Data: Registers of Scotland, UK HPI, Low Pay Commission and ONS; graph by @edtiss\nHouse prices, the minimum wage and median payEdinburgh and six neighbouring councils, weighted by where Edinburgh's workers live (Edinburgh 70%). Average house price, adult minimum wage and median full-time pay; 2002 = 100Average house priceMinimum wageMedian pay50100150200250300200520152025Data: Registers of Scotland, UK HPI, Low Pay Commission and ONS; graph by @edtiss\nHouse prices, the minimum wage and median payMidlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders, each counted equally. Average house price, adult minimum wage and median full-time pay; 2002 = 100Average house priceMinimum wageMedian pay50150250350200520152025Data: Registers of Scotland, UK HPI, Low Pay Commission and ONS; graph by @edtiss\n\n\nHouse prices ran well ahead of median pay from 2002 to 2008. Since 2008 the average price has risen 56% and median full-time pay 63%, while the adult minimum wage has risen 121%. Over the whole period from 2002, prices rose 188%, the minimum wage 198% and median pay 102%."
   },
   {
+    "objectID": "projects/housing/index.html#house-prices-compared-with-rents",
+    "href": "projects/housing/index.html#house-prices-compared-with-rents",
+    "title": "Housing",
+    "section": "House prices compared with rents",
+    "text": "House prices compared with rents\nThe price to rent ratio is a common measure of how expensive it is to buy a home compared with renting one. It is the average house price divided by a year’s rent, so it can be read as the number of years of rent needed to equal the price. A higher figure means prices are high compared with rents: buyers are paying more for each pound of rent, which can point to cheap borrowing, expected price rises or an overheated market. A lower figure means rents are high compared with prices.\n\n\nPrice to rent ratioAverage house price divided by a year's rent on a two bedroom homeEdinburghScotland05101520252010201520202025Data: Scottish Government and UK HPI; graph by @edtiss\n\n\nIn Edinburgh the ratio fell from 23 years of rent in 2010 to 19 in 2017, rose to 23 in 2021 and 2022 as prices rose and rents did not, and fell to 17 in 2024 after new rents rose by about a third in two years. In 2025 it was 18, against 17 for Scotland; in 2010 the gap was much wider, 23 against 19. It is a rough guide: it compares the price of all types of home with new two bedroom rents (for the Lothian rental area in Edinburgh’s case) and leaves out the costs of owning."
+  },
+  {
     "objectID": "projects/housing/index.html#bedrooms",
     "href": "projects/housing/index.html#bedrooms",
     "title": "Housing",
@@ -565,12 +572,5 @@
     "title": "Powderhall path: interactive map",
     "section": "",
     "text": "The proposed Powderhall path, a walking and cycling route along an old railway, is shown in red. Blue lines show how people would get to it; the thicker the line, the more people.\nCommutes shows journeys to work, now and if some drivers switched. Social trips shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.\n\n\n\nFull screen"
-  },
-  {
-    "objectID": "projects/housing/index.html#house-prices-compared-with-rents",
-    "href": "projects/housing/index.html#house-prices-compared-with-rents",
-    "title": "Housing",
-    "section": "House prices compared with rents",
-    "text": "House prices compared with rents\nThe price to rent ratio is a common measure of how expensive it is to buy a home compared with renting one. It is the average house price divided by a year’s rent, so it can be read as the number of years of rent needed to equal the price. A higher figure means prices are high compared with rents: buyers are paying more for each pound of rent, which can point to cheap borrowing, expected price rises or an overheated market. A lower figure means rents are high compared with prices.\n\n\nPrice to rent ratioAverage house price divided by a year's rent on a two bedroom homeEdinburghScotland05101520252010201520202025Data: Scottish Government and UK HPI; graph by @edtiss\n\n\nIn Edinburgh the ratio fell from 23 years of rent in 2010 to 19 in 2017, rose to 23 in 2021 and 2022 as prices rose and rents did not, and fell to 17 in 2024 after new rents rose by about a third in two years. In 2025 it was 18, against 17 for Scotland; in 2010 the gap was much wider, 23 against 19. It is a rough guide: it compares the price of all types of home with new two bedroom rents (for the Lothian rental area in Edinburgh’s case) and leaves out the costs of owning."
   }
 ]
