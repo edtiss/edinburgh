@@ -3,6 +3,7 @@ words-version: 86ee945fe34dcae9c797244efe33354a
 title: "About"
 subtitle: "Edinburgh Data Arsenal"
 toc: false
+body-classes: home-map about-map   # the map behind the page: assets/background.css
 ---
 
 ```{r setup}
@@ -12,3 +13,5 @@ say <- words("about")
 ```
 
 `r say("body")`
+
+<p class="map-credit">Map © OpenStreetMap contributors. Heights from Terrain Tiles.</p>

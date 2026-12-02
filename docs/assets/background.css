@@ -1,10 +1,10 @@
-/* A map of central Edinburgh behind the cards on the landing page only (index.qmd sets the
+/* A faint map of Edinburgh behind the landing and About pages only (those pages set the
    home-map class). The pictures are made by R/background_map.R. A plain stylesheet, not the
    theme, so the addresses below are read from this folder. To make the map fainter or
    stronger, change the two opacity numbers. @edtiss */
 body.home-map::before { content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none;
-  background: url("background-light.svg") 55% 50% / cover no-repeat; opacity: .6; }
-body.home-map.quarto-dark::before { background-image: url("background-dark.svg"); opacity: .5; }
+  background: url("background-light.svg") 55% 50% / cover no-repeat; opacity: .22; }
+body.home-map.quarto-dark::before { background-image: url("background-dark.svg"); opacity: .32; }
 /* everything with words on it is solid */
 body.home-map .evidence, body.home-map .finder button:not([aria-pressed="true"]) { background-color: var(--bs-body-bg); }
 body.home-map #title-block-header, body.home-map main > p, body.home-map main > section > p, .map-credit {
@@ -12,4 +12,7 @@ body.home-map #title-block-header, body.home-map main > p, body.home-map main > 
 body.home-map #title-block-header { width: fit-content; max-width: 100%; }
 body.home-map #title-block-header .quarto-title-block, body.home-map #title-block-header h1 { margin-bottom: 0; }
 .map-credit { font-size: .75rem; opacity: .85; width: fit-content; }
+/* the About page is running text, so it all sits on one solid card */
+body.about-map main.content { background: var(--bs-body-bg); border: 1px solid var(--bs-border-color); border-radius: 12px; padding: 20px 28px; align-self: start; margin-bottom: 2rem; }
+body.home-map.about-map #title-block-header, body.home-map.about-map main > p, body.home-map.about-map main > section > p, body.about-map .map-credit { border: 0; padding: 0; background: none; }
 @media print { body.home-map::before { display: none; } }

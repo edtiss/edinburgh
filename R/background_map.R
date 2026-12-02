@@ -1,5 +1,5 @@
 # ==============================================================================
-# background_map.R - the street map behind the cards on the landing page.
+# background_map.R - the faint street map behind the landing and About pages.
 #
 # Run by hand from the site root when the picture should change:
 #   source("R/background_map.R")
@@ -17,8 +17,8 @@ osm_dir <- Sys.getenv("ED_OSM_DIR", "../STATS19/data/osm")
 gpkg <- file.path(osm_dir, "edinburgh_osm.gpkg")
 pbf <- file.path(osm_dir, "geofabrik_scotland-latest.osm.pbf")
 
-# the window on the city centre, from Leith to Arthur's Seat: British National Grid metres, 16:10
-box <- c(xmin = 319000, ymin = 671000, xmax = 330000, ymax = 677875)
+# the window on the whole city, British National Grid metres, 16:10
+box <- c(xmin = 310000, ymin = 664500, xmax = 334000, ymax = 679500)
 wide <- 2400
 scale <- wide / (box[["xmax"]] - box[["xmin"]])
 tall <- round((box[["ymax"]] - box[["ymin"]]) * scale)
@@ -129,10 +129,10 @@ svg <- function(file, col) {
     sprintf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" preserveAspectRatio="xMidYMid slice" stroke-linecap="round" stroke-linejoin="round">', wide, tall, wide, tall),
     "<!-- Map data from OpenStreetMap contributors (ODbL). Heights from Terrain Tiles (AWS Open Data). -->",
     fill("sea", col$water, .5), fill("water", col$water, .6),
-    line("contours", col$hill, 1.8, .85), line("index", col$hill, 3.2, 1),
-    line("coast", col$water, 2.5, 1), line("river", col$water, 3.5, .9),
-    line("mid", col$road, 1.8, .7), line("major", col$road, 3.4, .9),
-    line("cycle", col$cycle, 4, 1),
+    line("contours", col$hill, 1.1, .75), line("index", col$hill, 2, .95),
+    line("coast", col$water, 2, 1), line("river", col$water, 2.6, .9),
+    line("mid", col$road, 1.3, .65), line("major", col$road, 2.4, .8),
+    line("cycle", col$cycle, 2.8, 1),
     "</svg>"), file, useBytes = TRUE)
   message("Wrote ", file, " (", round(file.size(file) / 1024), " KB)")
 }
