@@ -11,7 +11,7 @@ Where Edinburgh's electricity comes from, and what generates it.
 This model is a work in progress. The figures are estimates, not measurements, and Torness's share of Edinburgh's supply cannot yet be verified.
 
 @@ inspired
-The map here was inspired by Robin Hawkes' [energy maps](https://renewables-map.robinhawkes.com/) and built with the same principles. For the picture across Great Britain, see Kate Morley's [National Grid: Live](https://grid.iamkate.com/).
+The map here was inspired by Robin Hawkes' [energy maps](https://renewables-map.robinhawkes.com/). For the picture across Great Britain, see Kate Morley's [National Grid: Live](https://grid.iamkate.com/).
 
 @@ intro
 I estimate that wind supplied {wind}% of Edinburgh's electricity in the 12 months to 18 November 2026, with nuclear supplying {nuclear}% and gas {gas}%.
