@@ -217,6 +217,13 @@
     "text": "Tenure\nIn 1999, 68% of Edinburgh households owned their home and 12% rented privately. By 2024 ownership was 59% and private renting 25%, having reached 29% in 2014. Social renting fell from 19% to 16%.\n\n\nHouseholds by tenureShare of Edinburgh households; Scottish Household Survey, no data for 2020 and 2021Owned outrightWith a mortgagePrivate rentedSocial rented01020304050200020102020Data: Scottish Household Survey; graph by @edtiss\n\n\nMost of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful. The 2022 census, which counts every household, gives 60% owned, 23% private rented and 16% social rented for Edinburgh, in line with the survey."
   },
   {
+    "objectID": "projects/housing/index.html#where-households-would-like-to-live-experimental",
+    "href": "projects/housing/index.html#where-households-would-like-to-live-experimental",
+    "title": "Housing",
+    "section": "Where households would like to live (experimental)",
+    "text": "Where households would like to live (experimental)\n\n\n\n\n\n\nThis section is experimental and based on survey data. The answers are what people say they would most like, without weighing cost or timing, and the samples behind some groups are small.\n\n\n\nThe Scottish Household Survey asks what kind of home people would most like to live in. In Edinburgh almost all owners would choose to own. About two thirds of renters would most like to own too, with about 16% preferring to rent privately and 15% social renting. The survey is too small to show private and social renters in Edinburgh separately, so they are shown together.\n\n\nEdinburgh households now and what they would most likeEdinburgh, 2024 survey; experimentalNowWould most likeOwners 59%Renters 41%Own 85%Social rent 6%Rent privately 6%Other or don't know 2%Data: Scottish Household Survey 2024; graph by @edtiss\n\n\nAs a check, across Scotland about half of renters would most like to own. Part of the difference is that more Edinburgh renters rent privately: with Edinburgh’s mix of private and social renting, the Scottish answers would give a little over half. The Edinburgh figures rest on about 220 answers, of which only about 80 are from renters, so they could be out by 10 points or more. The renters’ answers are worked out from the published figures for owners and for all households."
+  },
+  {
     "objectID": "projects/housing/index.html#people-and-homes",
     "href": "projects/housing/index.html#people-and-homes",
     "title": "Housing",
@@ -572,12 +579,5 @@
     "title": "Powderhall path: interactive map",
     "section": "",
     "text": "The proposed Powderhall path, a walking and cycling route along an old railway, is shown in red. Blue lines show how people would get to it; the thicker the line, the more people.\nCommutes shows journeys to work, now and if some drivers switched. Social trips shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.\n\n\n\nFull screen"
-  },
-  {
-    "objectID": "projects/housing/index.html#where-households-would-like-to-live-experimental",
-    "href": "projects/housing/index.html#where-households-would-like-to-live-experimental",
-    "title": "Housing",
-    "section": "Where households would like to live (experimental)",
-    "text": "Where households would like to live (experimental)\n\n\n\n\n\n\nThis section is experimental and based on survey data. The answers are what people say they would most like, without weighing cost or timing, and the samples behind some groups are small.\n\n\n\nThe Scottish Household Survey asks what kind of home people would most like to live in. In Edinburgh almost all owners would choose to own. About two thirds of renters would most like to own too, with about 16% preferring to rent privately and 15% social renting. The survey is too small to show private and social renters in Edinburgh separately, so they are shown together.\n\n\nEdinburgh households now and what they would most likeEdinburgh, 2024 survey; experimentalNowWould most likeOwners 59%Renters 41%Own 85%Social rent 6%Rent privately 6%Other or don't know 2%Data: Scottish Household Survey 2024; graph by @edtiss\n\n\nAs a check, across Scotland about half of renters would most like to own. Part of the difference is that more Edinburgh renters rent privately: with Edinburgh’s mix of private and social renting, the Scottish answers would give a little over half. The Edinburgh figures rest on about 220 answers, of which only about 80 are from renters, so they could be out by 10 points or more. The renters’ answers are worked out from the published figures for owners and for all households."
   }
 ]

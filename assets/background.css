@@ -1,0 +1,12 @@
+/* A faint map of Edinburgh behind the top of every page, fading away before the reading starts.
+   The pictures are made by R/background_map.R. A plain stylesheet, not the theme, so the
+   addresses below are read from this folder. @edtiss */
+body { position: relative; }
+body::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 620px; z-index: -1; pointer-events: none;
+  background: url("background-light.svg") 55% 42% / cover no-repeat; opacity: .34;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent); mask-image: linear-gradient(to bottom, #000 35%, transparent); }
+body.quarto-dark::before { background-image: url("background-dark.svg"); opacity: .5; }
+/* boxes of numbers that reach into the map sit on solid cards */
+.edc, .ojs-chart, .evidence { background-color: var(--bs-body-bg); }
+@media (max-width: 575.98px) { body::before { height: 440px; } }
+@media print { body::before { display: none; } }
