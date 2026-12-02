@@ -40,7 +40,7 @@ cat(say("wards", low = o$ward[1], low_pct = pc(o$nocar[1]), high = o$ward[nrow(o
 ```{r wards}
 o <- w[order(-w$none), ]
 m <- cbind("No car" = o$none, "One" = o$one, "Two" = o$two, "Three or more" = o$threeplus); rownames(m) <- o$ward
-edchart_bars(o$ward, m, colours = c("No car" = "#0073C2", "One" = "#EFC000", "Two" = "#868686", "Three or more" = "#CD534C"), format = n,
+edchart_bars(o$ward, m, colours = c("No car" = "#0073C2", "One" = "#EFC000", "Two" = "#CD534C", "Three or more" = "#A73030"), format = n,
              key_title = "Cars or vans:", title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")
 ```
 
