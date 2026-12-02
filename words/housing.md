@@ -8,7 +8,7 @@ Housing
 Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh.
 
 @@ summary
-The biggest change in Edinburgh's housing is tenure. Since 1999 home ownership has fallen from about two thirds of households to about three in five, and private renting has doubled to around a quarter. By comparison, the number of homes has grown faster than the population, and rents have kept pace with the minimum wage but risen much faster than median pay. There are around 175,000 spare bedrooms in Edinburgh, an average of 0.7 per household, but their distribution is uneven.
+The biggest change in Edinburgh's housing is tenure. Since 1999 home ownership has fallen from about two thirds of households to about three in five, and private renting has doubled to around a quarter. By comparison, the number of homes has grown faster than the population, and rents have kept pace with the minimum wage but risen much faster than median pay. There are at least 206,000 spare bedrooms in Edinburgh, almost one per household, but their distribution is uneven.
 
 @@ heading_tenure
 Tenure
@@ -33,6 +33,24 @@ Owners with a mortgage and owners outright
 
 @@ tenure_owners
 Most of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful. The 2022 census, which counts every household, gives 60% owned, 23% private rented and 16% social rented for Edinburgh, in line with the survey.
+
+@@ heading_preference
+Where households would like to live (experimental)
+
+@@ preference_warning
+This section is experimental and based on survey data. The answers are what people say they would most like, without weighing cost or timing, and the samples behind some groups are small.
+
+@@ preference
+The Scottish Household Survey asks what kind of home people would most like to live in. Almost all owners would choose to own. Among private renters, 63% would most like to own, 9% to rent from a council or housing association and 21% to rent privately. About half of social renters would choose social renting and 39% owning. The chart is for Scotland, because the Edinburgh sample is too small to split by current tenure.
+
+@@ chart_preference
+Where households live now and where they would most like to
+
+@@ chart_preference_sub
+Scotland, 2024 survey
+
+@@ preference_edinburgh
+In Edinburgh 25% of households rent privately but only 6% would most like to, compared with 13% and 3% across Scotland. 85% in Edinburgh would most like to own, against 80% in Scotland, and 7% would choose social renting, against 13%. The Edinburgh figures rest on about 220 answers, so small differences from Scotland are not meaningful.
 
 @@ heading_homes
 People and homes
@@ -99,12 +117,10 @@ In Edinburgh the ratio fell from 23 years of rent in 2010 to 19 in 2017, rose to
 Bedrooms
 
 @@ rooms
-How does Edinburgh's housing stock match up to our population and household composition? To test this, I use the Department for Work and Pensions' rules on how many bedrooms a household needs, which it uses to calculate help with rent. Couples share a room, everyone else aged 16 or over has their own, and younger children are often expected to share. I have adjusted this approach slightly to give all children their own room.
-
-On that basis, in 2022 64% of Edinburgh households needed one bedroom, but only 19% lived in a one bedroom home. There were about 175,000 spare bedrooms, an average of 0.7 per household and 30% of all bedrooms in occupied homes. They are unevenly spread: about 58% of households had more bedrooms than they needed, including 62% of people living alone, while around 10% had fewer than they needed.
+How does Edinburgh's housing stock match up to our households? The census measures this with the Bedroom Standard. Each couple and each other person aged 21 or over needs a bedroom; two people of the same sex aged 10 to 20 can share, as can two children under 10, or a child under 10 and an older one of the same sex.
 
 @@ rooms_spare
-Even allowing every household one spare room, about 21% would still have a bedroom to spare. On this measure, 64% would need two bedrooms (41% live in a two bedroom home), 10% would need three (25% live in one) and 26% four or more (15% live in one).
+On that standard, in 2022 62% of Edinburgh households had at least one bedroom more than they needed, including 24% with two or more, while about 3% had too few. In all there were at least 206,000 spare bedrooms, more than a third of the bedrooms in occupied homes.
 
 @@ tab_rules
 Basic need
@@ -125,10 +141,10 @@ If households with children are also allowed a spare room, 64% of households nee
 Spare room: everyone
 
 @@ chart_rooms
-Bedrooms needed and bedrooms lived in
+Bedrooms compared with need
 
 @@ chart_rooms_sub
-Households in 2022; DWP size rules with a room for every child
+Share of households, 2022 census Bedroom Standard; the figure is the share with a bedroom to spare
 
 @@ chart_spare
 Bedrooms with a spare room for everyone
@@ -167,7 +183,7 @@ Edinburgh and six neighbouring councils, weighted by where Edinburgh's workers l
 Neighbouring councils' pay; rents for West Lothian, Fife, Forth Valley and the Borders (Midlothian and East Lothian are only published with Edinburgh)
 
 @@ sources
-Data from the Scottish Government, the Scottish Household Survey (tenure), the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom need and the homes lived in are estimated from census household types and sizes; where it was uncertain I assumed the larger number. The rules' exceptions for disability and carers are not applied. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.
+Data from the Scottish Government, the Scottish Household Survey (tenure), the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom figures are the census occupancy rating against the Bedroom Standard. The spare bedroom total counts homes with two or more spare as having two, so it is a minimum. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.
 
 @@ wards_title
 Housing by ward
@@ -194,7 +210,7 @@ Households with too few bedrooms, by ward
 Share of households, 2022 census; bedroom standard as in the census occupancy rating
 
 @@ wards_note
-Wards are built from census output areas, each placed in the ward most of its households' postcodes fall in. The census occupancy rating counts bedrooms against the number the household needs under the Bedroom Standard, which differs a little from the rules used on the main Housing page.
+Wards are built from census output areas, each placed in the ward most of its households' postcodes fall in. The census occupancy rating counts bedrooms against the number the household needs under the Bedroom Standard, as on the main Housing page.
 
 @@ wards_link
 Ward results are on their own page: [housing by ward](wards.qmd).

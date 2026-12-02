@@ -1,5 +1,5 @@
 ---
-words-version: fa606539fe3406b66842c867e55af209
+words-version: e1f791104cc6b736d8703657cce2a0e2
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
@@ -92,6 +92,26 @@ tenure_chart(c("Owner occupied - owned outright", "Owner occupied - buying with 
 
 `r say("tenure_owners")`
 
+## `r say("heading_preference")`
+
+::: {.callout-important appearance="simple"}
+`r say("preference_warning")`
+:::
+
+`r say("preference")`
+
+```{r tenure-preference}
+pf <- r("tenure_preference.csv")
+kinds <- c("Owner occupied", "Social rented", "Private rented")
+edchart_sankey(pf, left = kinds, right = c(kinds, "Other or don't know"),
+               colours = c("Owner occupied" = "#0073C2", "Social rented" = "#EFC000", "Private rented" = "#CD534C", "Other or don't know" = "#868686"),
+               title = say("chart_preference"), subtitle = say("chart_preference_sub"), source = "Scottish Household Survey 2024",
+               heads = c("Live in now", "Would most like"), colour_by = "from", height = 460, unit = "of every 100,000 households",
+               tip_text = function(now, want) paste0("Live in: ", now, "; would most like: ", want))
+```
+
+`r say("preference_edinburgh")`
+
 ## `r say("heading_homes")`
 
 ```{r homes}
@@ -149,50 +169,15 @@ edchart_lines(as.Date(paste0(rep(y$year, 2), "-01-01")), rep(names(ratio_lines),
 
 `r say("rooms")`
 
-```{r rooms-function}
-#| include: false
-sizes <- c("1 bed", "2 bed", "3 bed", "4+ bed")
-all_flows <- r("bedroom_flows_by_area.csv")
-rooms <- function(case, title, sub, head) by_area("rooms", "edinburgh", function(v) {
-  f <- all_flows[all_flows$view == v & all_flows$scenario == case & all_flows$households > 0, ]
-  flows <- data.frame(from = sizes[f$needed], to = sizes[f$lived_in], n = f$households)
-  edchart_sankey(flows, left = sizes[sort(unique(f$needed))], right = sizes, colours = col[sizes], title = title,
-                 subtitle = paste0(say(paste0("area_", v)), ". ", sub), source = "Scotland's Census 2022",
-                 heads = c(head, "Live in"), colour_by = "from",
-                 unit = if (v == "edinburgh") "households" else "of every 100,000 households",
-                 tip_text = function(need, live) paste0(head, " ", need, ", live in ", live))
-})
-```
-
-```{r rooms-pick}
-pick_area("rooms", "edinburgh")
-```
-
-::: {.panel-tabset}
-
-## `r say("tab_rules")`
-
 ```{r rooms}
-rooms("basic", say("chart_rooms"), say("chart_rooms_sub"), "Need")
-```
-
-## `r say("tab_children")`
-
-```{r rooms-children}
-rooms("families", say("chart_children"), say("chart_children_sub"), "Need")
-```
-
-`r say("rooms_children")`
-
-## `r say("tab_spare")`
-
-```{r rooms-spare}
-rooms("everyone", say("chart_spare"), say("chart_spare_sub"), "Need + 1")
+o <- r("census_occupancy.csv")
+m <- as.matrix(o[, -1]); colnames(m) <- gsub("[.]", " ", names(o)[-1])
+edchart_bars(unname(vapply(paste0("view_", o$view), say, "")), m, top = 100.001,
+             colours = c("Too few bedrooms" = "#CD534C", "Number needed" = "#868686", "One spare" = "#7AA6DC", "Two or more spare" = "#0073C2"),
+             format = function(v) paste0(round(v), "%"), end = paste0(round(m[, 3] + m[, 4]), "%"), title = say("chart_rooms"), subtitle = say("chart_rooms_sub"), source = "Scotland's Census 2022")
 ```
 
 `r say("rooms_spare")`
-
-:::
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
