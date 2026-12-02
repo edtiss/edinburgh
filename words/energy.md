@@ -44,9 +44,9 @@ How it is estimated
 The model works through the year half an hour at a time, in four steps.
 
 1. **Generation.** It takes the recorded output of the larger power stations, and estimates the output of smaller sites such as small wind farms and solar panels.
-2. **Demand.** The total used across Scotland is worked out from what was generated and what flowed in or out of the country. I don't have half-hourly figures for every part of the network, so the total is shared between areas in fixed proportions, based on forecasts and, for most of Edinburgh, measured averages.
+2. **Demand.** The total used across Scotland is worked out from what was generated and what flowed in or out of the country. I don't have half-hourly figures for every part of the network, so the total is shared between areas in fixed proportions, based on forecasts.
 3. **Flows.** It calculates how power moves from where it is generated to where it is used. Where there is more than one route, the split depends on the electrical properties of each line.
-4. **Mix.** Where power from different sources meets at a substation, the model assumes it blends evenly. Following this through to the substations serving Edinburgh gives the city's share.
+4. **Mix.** Where power from different sources meets at a substation, the model assumes it blends evenly. Following this through to the substations serving Edinburgh, and combining them mostly according to their measured average demand, gives the city's share.
 
 Electricity from one source can't be told apart from another once it is on the network, so this is an estimate of where Edinburgh's power comes from rather than a measurement. It is unrelated to which supplier or tariff you pay for.
 

@@ -1,12 +1,12 @@
 run,Gas,Nuclear,Wind
 Main model,10.1,12.8,62.6
-Substation busbars joined,9.4,16.2,60.6
-Nothing on the western subsea cable,10.8,9.7,64.2
+Substation busbars joined,9.4,16.2,60.5
+Nothing on the western subsea cable,10.7,9.7,64.2
 60% on the western subsea cable,9.4,16.7,59.6
-Stronger link to the English grid,10.7,11,64.3
+Stronger link to the English grid,10.7,11,64.2
 30% on the western subsea cable,10.4,11.7,63.4
 50% on the western subsea cable,9.8,14.5,61.4
-Smeaton 400 kV joined,10.1,13.6,61.9
+Smeaton 400 kV joined,10.1,13.7,61.9
 Braco West and Tummel not joined,10.1,12.7,62.6
 Forecast instead of measured Edinburgh loads,10.1,13.1,62.8
 Recorded line outages ignored,10.2,12.7,62.7
@@ -15,12 +15,12 @@ Smeaton to Strathaven line out,7.4,21.8,56.9
 Torness to Eccles lines out,10.1,14.5,60.3
 Currie to Kincardine line out,9.2,14.7,61.8
 No line losses,10,13.5,62.6
-Caithness-Moray link off,10.2,12.8,62.2
+Caithness-Moray link off,10.2,12.9,62.2
 All Caithness output on the link,10.1,12.8,63
 Random outages 1,10.4,12.2,62.9
-Random outages 2,10.1,12.8,62.6
+Random outages 2,10.1,12.9,62.6
 Random outages 3,9.3,14,61.3
-Random outages 4,9.6,13.2,62.6
+Random outages 4,9.6,13.2,62.5
 Random outages 5,10.4,11.8,63.9
 Random outages 6,10.1,12.8,62.6
 Random outages 7,10.1,12.8,62.6
@@ -31,9 +31,9 @@ Random outages 11,9.1,16.4,60.5
 Random outages 12,10.3,12.3,62.8
 Random outages 13,9.6,13.8,61.1
 Random outages 14,10.1,12.8,62.7
-Random outages 15,10.2,12.2,63.5
-Random outages 16,10.2,12.8,62.7
+Random outages 15,10.2,12.2,63.4
+Random outages 16,10.1,12.8,62.7
 Random outages 17,9.9,12.3,63.9
-Random outages 18,10.2,12.8,62.6
+Random outages 18,10.1,12.8,62.6
 Random outages 19,10.9,11.1,63.4
 Random outages 20,10.3,12.1,63.9
