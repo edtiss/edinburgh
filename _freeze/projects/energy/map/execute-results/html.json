@@ -1,9 +1,11 @@
 {
-  "hash": "6dffc9bc55da58b4dfa41001542cc522",
+  "hash": "364ee33390127865cf7a9eee37700fca",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: ce8123519d3869cfea4e1bb6ee424b53\ntitle: \"Energy: interactive map\"\ndescription: \"Where Edinburgh's electricity comes from, on a map (work in progress).\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nThis model is a work in progress. The figures are estimates, not measurements, and Torness's share of Edinburgh's supply cannot yet be verified.\n:::\n\nEach circle is a source of Edinburgh's electricity, sized by its share.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/energy.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"energy\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: 7d1726bb961edb7defdc5a70c8d621a6\ntitle: \"Energy: interactive map\"\ndescription: \"Where Edinburgh's electricity comes from, on a map (work in progress).\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nThis model is a work in progress. The figures are estimates, not measurements, and Torness's share of Edinburgh's supply cannot yet be verified.\n:::\n\nEach circle is a source of Edinburgh's electricity, sized by its share.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/energy.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"energy\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

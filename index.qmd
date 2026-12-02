@@ -1,8 +1,7 @@
 ---
-words-version: e72d941be968f4e9204e7ac48755d58d
+words-version: 8979462875d24f42d9aeb28ee67ef7ae
 title: "Edinburgh Data Arsenal"
 toc: false
-body-classes: home-map          # the map behind the cards: assets/background.css
 execute:
   freeze: false
 ---
@@ -22,5 +21,3 @@ evidence_cards()
 `r say("disclaimer")`
 
 `r say("outro")`
-
-<p class="map-credit">Map © OpenStreetMap contributors. Heights from Terrain Tiles.</p>

@@ -1,9 +1,9 @@
 ---
-words-version: 86ee945fe34dcae9c797244efe33354a
+words-version: 935b41c74a349737edde2b35bc87c282
 title: "About"
 subtitle: "Edinburgh Data Arsenal"
 toc: false
-body-classes: home-map about-map   # the map behind the page: assets/background.css
+body-classes: about-map            # the map behind the page: assets/background.css
 ---
 
 ```{r setup}

@@ -1,5 +1,5 @@
 # ==============================================================================
-# background_map.R - the faint street map behind the landing and About pages.
+# background_map.R - the faint street map behind the About page.
 #
 # Run by hand from the site root when the picture should change:
 #   source("R/background_map.R")

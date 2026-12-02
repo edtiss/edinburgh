@@ -1,5 +1,5 @@
 ---
-words-version: ce8123519d3869cfea4e1bb6ee424b53
+words-version: 7d1726bb961edb7defdc5a70c8d621a6
 title: "Energy"
 subtitle: "Where Edinburgh's electricity comes from, and what generates it."
 date: 2026-11-29
@@ -27,6 +27,12 @@ fuel_cols <- c("Wind" = "#0073C2", "Nuclear" = "#EFC000", "Gas" = "#CD534C", "Bi
                "Solar" = "#A73030", "Storage" = "#4A6990", "Hydro" = "#7AA6DC", "Other" = "#868686")
 p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 ```
+
+::: elsewhere
+<b>Inspired by</b>
+
+`r say("inspired")`
+:::
 
 ::: {.callout-important appearance="simple"}
 `r say("status")`

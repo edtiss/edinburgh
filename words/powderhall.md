@@ -7,6 +7,9 @@ How many people would use the Powderhall path?
 @@ subtitle
 A proposed extension to Edinburgh's excellent path network, following the course of a disused railway.
 
+@@ campaign
+The [Powderhall.Link](https://powderhalllink.wordpress.com/) campaign is pushing for a linear park with a walking and cycling route.
+
 @@ map_link
 The routes people would take to use the path.
 
@@ -22,7 +25,7 @@ people live within a five-minute walk
 @@ intro
 The Powderhall path could run from Restalrig Road to St Mark's Park, behind Meadowbank, with its key links at Leith Walk and Easter Road. It would also connect with the Chancelot and Warriston paths.
 
-As a cycle route it would be safer and quieter than the road. The council does not yet own the line. It has been negotiating with Network Rail for several years, and in November 2026 there was still no agreement. Updated estimates put the cost at £10 million to £15 million or more, and the council's transport convener says there is no money for it at present, calling on the Scottish Government to contribute. The SNP pledged its support at the last Scottish Parliament election, and the [Powderhall.Link](https://powderhalllink.wordpress.com/) campaign is pushing for a linear park with a walking and cycling route.
+As a cycle route it would be safer and quieter than the road. The council does not yet own the line. It has been negotiating with Network Rail for several years, and in November 2026 there was still no agreement. Updated estimates put the cost at £10 million to £15 million or more, and the council's transport convener says there is no money for it at present, calling on the Scottish Government to contribute. The SNP pledged its support at the last Scottish Parliament election.
 
 @@ heading_places
 Getting to places

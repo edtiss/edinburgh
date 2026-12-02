@@ -114,7 +114,7 @@ format:
     theme:
       light: [cosmo, assets/edtiss.scss]
       dark: [darkly, assets/edtiss-dark.scss]
-    css: assets/background.css  # the map behind the landing page
+    css: assets/background.css  # the map behind the About page
     toc: true
     toc-location: right
     smooth-scroll: true
