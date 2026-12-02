@@ -1,9 +1,9 @@
 ---
-words-version: d57b78ddc3c9e3f74a8c52b13eeddaf6
+words-version: fa606539fe3406b66842c867e55af209
 title: "Housing by ward"
 subtitle: "Tenure and bedrooms for each Edinburgh council ward, Scotland's Census 2022."
 date: 2026-12-01
-date-modified: 2026-12-01
+date-modified: 2026-12-02
 categories: [Housing]
 description: "How households in each Edinburgh ward own or rent their homes, and how many have spare bedrooms, from the 2022 census."
 ---
@@ -18,7 +18,7 @@ d <- read.csv("projects/housing/data/wards.csv")
 w <- d[d$ward != "Edinburgh", ]
 pc <- function(v) paste0(round(v), "%")
 hi <- function(k) w$ward[which.max(w[[k]])]; lo <- function(k) w$ward[which.min(w[[k]])]
-cols <- c("Private rented" = "#CD534C", "Owned outright" = "#7AA6DC", "With a mortgage" = "#0073C2", "Social rented" = "#8F7700")
+cols <- c("Private rented" = "#CD534C", "Owned outright" = "#7AA6DC", "With a mortgage" = "#0073C2", "Social rented" = "#EFC000")
 ```
 
 `r say("wards_intro", rent_top = round(max(w$private)), rent_top_ward = hi("private"), rent_bottom = round(min(w$private)), rent_bottom_ward = lo("private"), own_top = round(max(w$outright)), own_top_ward = hi("outright"), own_bottom = round(min(w$outright)), own_bottom_ward = lo("outright"))`
