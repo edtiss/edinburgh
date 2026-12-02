@@ -4,7 +4,7 @@
 # Only reads the analysis repo (edtiss/stats19-edinburgh): its settings and helper functions
 # (setup.R sections 2 and 3) and its processed data. Writes to projects/junction-costs/data.
 # "Raw" = DfT's value for the severity the police recorded, with no adjustment.
-# All values are 2025 DfT figures restated in 2027 prices (see below). @edtiss
+# All values are 2025 DfT figures restated in 2026 prices (see below). @edtiss
 local({
   suppressPackageStartupMessages({library(tidyverse); library(scales); library(ggsci)})
   src <- "E:/emtis/Documents/R code/on GitHub/STATS19"
@@ -19,8 +19,8 @@ local({
   environment(average_values) <- environment(value_collisions) <- environment()
 
   # Prices: DfT RAS4001 values for 2025 (per reported collision, published 24 September 2026),
-  # restated in 2027 prices with the GDP deflator (HM Treasury, October 2026 Budget update,
-  # calendar years: OBR forecasts of +2.9607% in 2026 and +2.1716% in 2027). These replace the
+  # restated in 2026 prices with the GDP deflator (HM Treasury, October 2026 Budget update,
+  # calendar years: OBR forecast of +2.9607% in 2026). These replace the
   # analysis repo's 2024 values for the website only. Motorways are valued as non built-up roads,
   # as in the analysis.
   collision_values <- tibble::tribble(
@@ -31,8 +31,8 @@ local({
     "Fatal",   FALSE,      2986301,
     "Serious", FALSE,       363703,
     "Slight",  FALSE,        38882)
-  price_year <- 2027
-  price_uplift <- 1.029607158618887 * 1.021716351676928
+  price_year <- 2026
+  price_uplift <- 1.029607158618887
 
   # junction and street tables: same places and shares as the analysis, re-valued
   suppressPackageStartupMessages(library(sf))

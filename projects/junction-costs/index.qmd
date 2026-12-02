@@ -1,7 +1,7 @@
 ---
-words-version: af1dce69e417f9bd301e23bac0911305
+words-version: 82b28f62ac9ad1435f41651e56af643e
 title: "What road collisions cost Edinburgh"
-subtitle: "Police-reported collisions, 2021 to 2025, at 2027 prices."
+subtitle: "Police-reported collisions, 2021 to 2025, at 2026 prices."
 date: 2026-11-28
 date-modified: 2026-09-24
 categories: [Road safety, Walking, Cycling, Map]
@@ -108,7 +108,12 @@ spend <- filter(spend, year %in% years)
 hurt_year <- function(who) sum(fy$cost_gbp[fy$hurt == who & fy$year %in% years]) / length(years)
 stopifnot(nrow(spend) == length(years))
 foot <- hurt_year("On foot"); bike <- hurt_year("On a bike")
-programme <- mean(spend$programme_total_gbp - spend$low_emission_zone_gbp)
+# investment is cash paid in each financial year: restated in 2026 prices (April to March taken as 3/4 of the first calendar year, 1/4 of the next)
+gd <- read_csv(file.path(dir, "gdp_deflator.csv"), show_col_types = FALSE)
+at <- function(y) gd$index_2025_100[match(y, gd$year)]
+first <- as.integer(substr(spend$year, 1, 4))
+to_2026 <- at(2026) / (0.75 * at(first) + 0.25 * at(first + 1))
+programme <- mean((spend$programme_total_gbp - spend$low_emission_zone_gbp) * to_2026)
 ```
 
 `r say("spend", injuries = gbpm(foot + bike), foot = gbpm(foot), bike = gbpm(bike), programme = gbpm(programme))`
@@ -131,6 +136,6 @@ edchart_bars(c("Injury costs", "Capital investment"),
 ## Data
 - Capital investment: City of Edinburgh Council, [Freedom of Information response 47224](https://edinburgh.axlr8.uk/documents/47224/47224.pdf), Active Travel capital and Spaces for People spending, 2021/22 to 2023/24
 - Road casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025
-- Collision values: Department for Transport, RAS4001 average value of prevention, 2025 prices (September 2026); inflation to 2027: HM Treasury GDP deflators, October 2026
+- Collision values: Department for Transport, RAS4001 average value of prevention, 2025 prices (September 2026); 2026 prices: HM Treasury GDP deflators, October 2026 (2026 is a forecast)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 :::

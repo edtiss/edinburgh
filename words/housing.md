@@ -164,7 +164,7 @@ Tenure and bedrooms for each Edinburgh council ward, Scotland's Census 2022.
 Tenure differs a great deal by ward. Private renting is {rent_top}% of households in {rent_top_ward} but {rent_bottom}% in {rent_bottom_ward}, and owning outright ranges from {own_bottom}% in {own_bottom_ward} to {own_top}% in {own_top_ward}.
 
 @@ chart_wards_tenure
-Households by tenure and ward
+Households by tenure and ward, ordered by private renting
 
 @@ chart_wards_tenure_sub
 Share of households, 2022 census; the remainder live rent free

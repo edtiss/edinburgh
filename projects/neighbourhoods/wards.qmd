@@ -24,10 +24,6 @@ bars <- function(v, colour, title) {
 }
 ```
 
-::: {.callout-important appearance="simple"}
-`r say("ltn_warning")`
-:::
-
 `r say("wards_intro", top = w$ward[1], top_pct = round(w$walking[1]), bottom = w$ward[nrow(w)], bottom_pct = round(w$walking[nrow(w)]))`
 
 ```{r walk}
@@ -37,6 +33,12 @@ bars(w$walking, colours[["basic"]], "chart_wards_walk")
 ```{r cycle}
 bars(w$cycling, colours[["cycle"]], "chart_wards_cycle")
 ```
+
+## `r say("heading_ltn")`
+
+::: {.callout-important appearance="simple"}
+`r say("ltn_warning")`
+:::
 
 ```{r low}
 bars(w$low_traffic, colours[["low"]], "chart_wards_low")

@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 What road collisions cost Edinburgh
 
 @@ subtitle
-Police-reported collisions, 2021 to 2025, at 2027 prices.
+Police-reported collisions, 2021 to 2025, at 2026 prices.
 
 @@ map_link
 Every junction with a collision: the costliest and the most dangerous.
@@ -29,7 +29,7 @@ Police records suggest that contributory factors in collisions between vehicles 
 Edinburgh road injury costs by other party and casualty type
 
 @@ chart_party_sub
-Cost of injuries, 2021 to 2025, at 2027 prices
+Cost of injuries, 2021 to 2025, at 2026 prices
 
 @@ heading_pedestrians
 Pedestrian casualties: drivers v cyclists
@@ -53,7 +53,7 @@ Cycling around Leith Walk has grown significantly. Unless adjacent streets are m
 Edinburgh's costliest junctions
 
 @@ chart_costliest_sub
-Cost of collisions by who was injured, 2021 to 2025, at 2027 prices
+Cost of collisions by who was injured, 2021 to 2025, at 2026 prices
 
 @@ heading_dangerous
 Most dangerous junctions
@@ -77,16 +77,16 @@ From 2021/22 to 2023/24, injuries to people walking and cycling cost about {inju
 Edinburgh: walking and cycling injury costs and capital investment
 
 @@ chart_spend_sub
-Average a year, April 2021 to March 2024
+Average a year, April 2021 to March 2024, in 2026 prices
 
 @@ spend_method
-Capital investment is the council's spending through its active travel capital budgets and the temporary Spaces for People programme, not including the low emission zone. It leaves out walking and cycling work paid for through other council programmes. [Transport Scotland](https://www.transport.gov.scot/media/2mehxcw5/active-travel-infrastructure-report-23-24.pdf) reports a higher figure for Scottish Government active travel investment in Edinburgh in 2023/24, £31.5m, on a different basis. Injury costs are at 2027 prices and investment is shown as paid, so the comparison is approximate.
+Capital investment is the council's spending through its active travel capital budgets and the temporary Spaces for People programme, not including the low emission zone. It leaves out walking and cycling work paid for through other council programmes. [Transport Scotland](https://www.transport.gov.scot/media/2mehxcw5/active-travel-infrastructure-report-23-24.pdf) reports a higher figure for Scottish Government active travel investment in Edinburgh in 2023/24, £31.5m as paid (about £34.5m in 2026 prices), on a different basis. Injury costs and investment are both in 2026 prices; investment is restated from the amounts paid using the Treasury's GDP deflator.
 
 @@ heading_method
 Method
 
 @@ method
-The cost of each collision is the Department for Transport's value of preventing it, which covers medical care, lost output and the human cost of a death or life-changing injury. I use the 2025 values for the severity recorded by police, uprated to 2027 prices using the Treasury's inflation forecast (about 5.2%).
+The cost of each collision is the Department for Transport's value of preventing it, which covers medical care, lost output and the human cost of a death or life-changing injury. I use the 2025 values for the severity recorded by police, uprated to 2026 prices using the Treasury's GDP deflator forecast for 2026 (3.0%).
 
 The cost of each collision is divided between the people injured, according to how badly each was hurt. In the chart by other party, where no one else was involved, the cost is assigned to the vehicle the injured person was in or on. "Drivers" covers cars, vans, lorries, buses and motorbikes.
 
