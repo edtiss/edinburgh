@@ -103,7 +103,7 @@ website:
         aria-label: "@edtiss on Bluesky"
   page-footer:
     left: "Analysis and charts by @edtiss. Text and charts CC BY 4.0."
-    right: "Built in R with [Quarto](https://quarto.org). Header map © OpenStreetMap contributors, heights from Terrain Tiles."
+    right: "Built in R with [Quarto](https://quarto.org)."
 
 language:
   title-block-published: "Published"
@@ -114,7 +114,7 @@ format:
     theme:
       light: [cosmo, assets/edtiss.scss]
       dark: [darkly, assets/edtiss-dark.scss]
-    css: assets/background.css  # the faint street map behind the pages
+    css: assets/background.css  # the map behind the landing page
     toc: true
     toc-location: right
     smooth-scroll: true

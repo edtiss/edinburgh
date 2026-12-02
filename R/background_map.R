@@ -1,5 +1,5 @@
 # ==============================================================================
-# background_map.R - the faint street map behind every page of the site.
+# background_map.R - the street map behind the cards on the landing page.
 #
 # Run by hand from the site root when the picture should change:
 #   source("R/background_map.R")
@@ -17,8 +17,8 @@ osm_dir <- Sys.getenv("ED_OSM_DIR", "../STATS19/data/osm")
 gpkg <- file.path(osm_dir, "edinburgh_osm.gpkg")
 pbf <- file.path(osm_dir, "geofabrik_scotland-latest.osm.pbf")
 
-# the window on the city, British National Grid metres, 16:10
-box <- c(xmin = 310000, ymin = 664500, xmax = 334000, ymax = 679500)
+# the window on the city centre, from Leith to Arthur's Seat: British National Grid metres, 16:10
+box <- c(xmin = 319000, ymin = 671000, xmax = 330000, ymax = 677875)
 wide <- 2400
 scale <- wide / (box[["xmax"]] - box[["xmin"]])
 tall <- round((box[["ymax"]] - box[["ymin"]]) * scale)
@@ -35,6 +35,9 @@ cycle <- st_read(pbf, quiet = TRUE, wkt_filter = st_as_text(st_as_sfc(ll)), quer
   "OR (highway IN ('path','footway','bridleway','pedestrian') AND other_tags LIKE '%\"bicycle\"=>\"designated\"%')",
   "OR (highway IS NOT NULL AND (other_tags LIKE '%\"cycleway%=>\"lane\"%' OR other_tags LIKE '%\"cycleway%=>\"track\"%'))"))
 cycle <- st_transform(cycle, 27700)
+# join the many short OpenStreetMap pieces first, so dropping stubs leaves no gaps in a route
+cycle <- st_line_merge(st_union(st_geometry(cycle)))
+cycle <- st_cast(cycle, "LINESTRING")
 
 # ---- SVG paths ----------------------------------------------------------------
 num <- function(x) sub("[.]0$", "", sprintf("%.1f", x))
@@ -67,9 +70,12 @@ layer <- function(cls) base[base$class %in% cls, ]
 
 # ---- the sea: cut the window along the coastline, keep the northern side -------
 coast <- st_line_merge(st_union(st_geometry(layer("coast"))))
-cut <- st_collection_extract(st_polygonize(st_union(c(st_cast(window, "LINESTRING"), coast))), "POLYGON")
-north <- st_sfc(st_point(c(box[["xmin"]] + 12000, box[["ymax"]] - 20)), crs = 27700)
+# the cut is made on a wider window: the harbour walls would otherwise split the sea in two
+wider <- st_as_sfc(st_bbox(c(xmin = 310000, ymin = 664500, xmax = 334000, ymax = 679500), crs = 27700))
+cut <- st_collection_extract(st_polygonize(st_union(c(st_cast(wider, "LINESTRING"), coast))), "POLYGON")
+north <- st_sfc(st_point(c(322000, 679480)), crs = 27700)
 sea <- cut[lengths(st_intersects(cut, north)) > 0]
+sea <- st_intersection(sea, window)
 message("sea covers ", round(100 * sum(as.numeric(st_area(sea))) / as.numeric(st_area(window))), "% of the window")
 
 # ---- contours from real heights ------------------------------------------------
@@ -98,21 +104,20 @@ contour_set <- function(levels) {
   r <- st_sfc(lapply(r, function(r) st_linestring(cbind(r$x, r$y))), crs = 27700)
   st_difference(r, st_union(sea))
 }
-levels <- seq(15, 495, 15)
-contours <- contour_set(levels[levels %% 75 != 0])
-index <- contour_set(levels[levels %% 75 == 0])          # every fifth line is heavier
+levels <- seq(20, 480, 20)                              # few lines, so the shape reads
+contours <- contour_set(levels[levels %% 100 != 0])
+index <- contour_set(levels[levels %% 100 == 0])         # every fifth line is heavier
 
 d <- list(
   sea      = shapes(sea, "POLYGON", 20, close = TRUE),
   water    = shapes(areas[areas$class == "water", ], "POLYGON", 8, close = TRUE),
   coast    = shapes(layer("coast"), "LINESTRING", 20),
   river    = shapes(layer("river"), "LINESTRING", 8),
-  contours = shapes(contours, "LINESTRING", 12, 300),
-  index    = shapes(index, "LINESTRING", 12, 300),
-  minor    = shapes(layer("road_minor"), "LINESTRING", 10, 40),
-  mid      = shapes(layer("road_mid"), "LINESTRING", 10),
-  major    = shapes(layer("road_major"), "LINESTRING", 10),
-  cycle    = shapes(cycle, "LINESTRING", 8, 40))
+  contours = shapes(contours, "LINESTRING", 5, 300),
+  index    = shapes(index, "LINESTRING", 5, 300),
+  mid      = shapes(layer("road_mid"), "LINESTRING", 4),
+  major    = shapes(layer("road_major"), "LINESTRING", 4),
+  cycle    = shapes(cycle, "LINESTRING", 3, 60))
 
 # ---- write one picture for each theme, JCO colours ----------------------------
 svg <- function(file, col) {
@@ -124,12 +129,12 @@ svg <- function(file, col) {
     sprintf('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" preserveAspectRatio="xMidYMid slice" stroke-linecap="round" stroke-linejoin="round">', wide, tall, wide, tall),
     "<!-- Map data from OpenStreetMap contributors (ODbL). Heights from Terrain Tiles (AWS Open Data). -->",
     fill("sea", col$water, .5), fill("water", col$water, .6),
-    line("contours", col$hill, 1.1, .75), line("index", col$hill, 2, .95),
-    line("coast", col$water, 2, 1), line("river", col$water, 2.6, .9),
-    line("minor", col$road, .7, .45), line("mid", col$road, 1.3, .65), line("major", col$road, 2.4, .8),
-    line("cycle", col$cycle, 2.8, 1),
+    line("contours", col$hill, 1.8, .85), line("index", col$hill, 3.2, 1),
+    line("coast", col$water, 2.5, 1), line("river", col$water, 3.5, .9),
+    line("mid", col$road, 1.8, .7), line("major", col$road, 3.4, .9),
+    line("cycle", col$cycle, 4, 1),
     "</svg>"), file, useBytes = TRUE)
   message("Wrote ", file, " (", round(file.size(file) / 1024), " KB)")
 }
-svg("assets/background-light.svg", list(water = "#7AA6DC", cycle = "#0073C2", road = "#CD534C", hill = "#8F7700"))
-svg("assets/background-dark.svg",  list(water = "#003C67", cycle = "#7AA6DC", road = "#CD534C", hill = "#EFC000"))
+svg("assets/background-light.svg", list(water = "#7AA6DC", cycle = "#0073C2", road = "#868686", hill = "#EFC000"))
+svg("assets/background-dark.svg",  list(water = "#003C67", cycle = "#7AA6DC", road = "#868686", hill = "#EFC000"))
