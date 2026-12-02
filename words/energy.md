@@ -41,13 +41,28 @@ Estimated share by place of generation, 12 months to 18 November 2026
 How it is estimated
 
 @@ method
-The model traces electricity across Scotland's high-voltage network, half hour by half hour. It uses power station output and estimated demand to calculate the flow on each line, and assumes that power leaving a substation has the same mix as the power entering it. This is a way of apportioning the totals: individual electrons cannot be traced, and the results say nothing about who buys what.
+The model works through the year half an hour at a time, in four steps.
+
+1. **Generation.** It takes the recorded output of the larger power stations, and estimates the output of smaller sites such as small wind farms and solar panels.
+2. **Demand.** The total used across Scotland is worked out from what was generated and what flowed in or out of the country. I don't have half-hourly figures for every part of the network, so the total is shared between areas in fixed proportions, based on forecasts and, for most of Edinburgh, measured averages.
+3. **Flows.** It calculates how power moves from where it is generated to where it is used. Where there is more than one route, the split depends on the electrical properties of each line.
+4. **Mix.** Where power from different sources meets at a substation, the model assumes it blends evenly. Following this through to the substations serving Edinburgh gives the city's share.
+
+Electricity from one source can't be told apart from another once it is on the network, so this is an estimate of where Edinburgh's power comes from rather than a measurement. It is unrelated to which supplier or tariff you pay for.
 
 @@ heading_limits
 Uncertainty
 
 @@ limits
-I ran the model 38 times, changing one assumption each time, and the ranges show how far the results move. The largest uncertainty is around Torness: switching off one nearby line raises nuclear from 13% to 22%, and there are no measurements for those lines. Elsewhere the model agrees reasonably well with SP Energy Networks' measurements, although some settings were tuned using part of that data. Figures for single days are much less certain than the yearly average. Published figures for South Scotland show far more nuclear, but they measure something different.
+The model has to make assumptions about how the electricity network is set up. To see how much they matter, I ran it with a number of different assumptions. The ranges near the top of the page show the lowest and highest results.
+
+Nuclear is the least certain figure. It comes mainly from Torness power station in East Lothian, and I have not found any measurements for the power lines next to it. This makes it hard to say how much of its output reaches Edinburgh. For example, if one of those lines is taken out of the model, the estimate for nuclear rises from 13% to 22% (using a sample of days from the year).
+
+Where measurements do exist, from SP Energy Networks, the model is reasonably close to them. This is not a completely independent check, as I used some of the same measurements to adjust the model.
+
+The yearly figures are more reliable than those for any single day.
+
+You may see figures elsewhere showing much more nuclear power in South Scotland. These are calculated in a different way, based mostly on what is generated in the area rather than on where power flows, so they are not directly comparable.
 
 @@ heading_next
 Still to come
