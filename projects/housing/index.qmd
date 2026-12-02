@@ -1,5 +1,5 @@
 ---
-words-version: e1f791104cc6b736d8703657cce2a0e2
+words-version: b6dd46753863bb0afbc32c67c1149c19
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
@@ -102,12 +102,12 @@ tenure_chart(c("Owner occupied - owned outright", "Owner occupied - buying with 
 
 ```{r tenure-preference}
 pf <- r("tenure_preference.csv")
-kinds <- c("Owner occupied", "Social rented", "Private rented")
-edchart_sankey(pf, left = kinds, right = c(kinds, "Other or don't know"),
-               colours = c("Owner occupied" = "#0073C2", "Social rented" = "#EFC000", "Private rented" = "#CD534C", "Other or don't know" = "#868686"),
+wants <- c("Own", "Social rent", "Rent privately", "Other or don't know")
+edchart_sankey(pf, left = c("Owners", "Renters"), right = wants,
+               colours = c("Owners" = "#0073C2", "Renters" = "#CD534C", "Own" = "#0073C2", "Social rent" = "#EFC000", "Rent privately" = "#CD534C", "Other or don't know" = "#868686"),
                title = say("chart_preference"), subtitle = say("chart_preference_sub"), source = "Scottish Household Survey 2024",
-               heads = c("Live in now", "Would most like"), colour_by = "from", height = 460, unit = "of every 100,000 households",
-               tip_text = function(now, want) paste0("Live in: ", now, "; would most like: ", want))
+               heads = c("Now", "Would most like"), colour_by = "from", height = 460, unit = "of every 100,000 households",
+               tip_text = function(now, want) paste0(now, " who would most like to: ", tolower(want)))
 ```
 
 `r say("preference_edinburgh")`

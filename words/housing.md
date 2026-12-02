@@ -41,16 +41,16 @@ Where households would like to live (experimental)
 This section is experimental and based on survey data. The answers are what people say they would most like, without weighing cost or timing, and the samples behind some groups are small.
 
 @@ preference
-The Scottish Household Survey asks what kind of home people would most like to live in. Almost all owners would choose to own. Among private renters, 63% would most like to own, 9% to rent from a council or housing association and 21% to rent privately. About half of social renters would choose social renting and 39% owning. The chart is for Scotland, because the Edinburgh sample is too small to split by current tenure.
+The Scottish Household Survey asks what kind of home people would most like to live in. In Edinburgh almost all owners would choose to own. About two thirds of renters would most like to own too, with about 16% preferring to rent privately and 15% social renting. The survey is too small to show private and social renters in Edinburgh separately, so they are shown together.
 
 @@ chart_preference
-Where households live now and where they would most like to
+Edinburgh households now and what they would most like
 
 @@ chart_preference_sub
-Scotland, 2024 survey
+Edinburgh, 2024 survey; experimental
 
 @@ preference_edinburgh
-In Edinburgh 25% of households rent privately but only 6% would most like to, compared with 13% and 3% across Scotland. 85% in Edinburgh would most like to own, against 80% in Scotland, and 7% would choose social renting, against 13%. The Edinburgh figures rest on about 220 answers, so small differences from Scotland are not meaningful.
+As a check, across Scotland about half of renters would most like to own. Part of the difference is that more Edinburgh renters rent privately: with Edinburgh's mix of private and social renting, the Scottish answers would give a little over half. The Edinburgh figures rest on about 220 answers, of which only about 80 are from renters, so they could be out by 10 points or more. The renters' answers are worked out from the published figures for owners and for all households.
 
 @@ heading_homes
 People and homes

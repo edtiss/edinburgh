@@ -1,13 +1,9 @@
 "from","to","n"
-"Owner occupied","Other or don't know",1020
-"Owner occupied","Owner occupied",62144
-"Owner occupied","Private rented",127
-"Owner occupied","Social rented",446
-"Social rented","Other or don't know",2639
-"Social rented","Owner occupied",9117
-"Social rented","Private rented",47
-"Social rented","Social rented",11732
-"Private rented","Other or don't know",865
-"Private rented","Owner occupied",8031
-"Private rented","Private rented",2673
-"Private rented","Social rented",1158
+"Owners","Own",57933
+"Owners","Social rent",531
+"Owners","Rent privately",0
+"Owners","Other or don't know",531
+"Renters","Own",26802
+"Renters","Social rent",5955
+"Renters","Rent privately",6384
+"Renters","Other or don't know",1864
