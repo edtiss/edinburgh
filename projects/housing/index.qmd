@@ -1,5 +1,5 @@
 ---
-words-version: b6dd46753863bb0afbc32c67c1149c19
+words-version: 9749ffdd6a46f0db7aa2bc05a94fe85e
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
@@ -178,6 +178,45 @@ edchart_bars(unname(vapply(paste0("view_", o$view), say, "")), m, top = 100.001,
 ```
 
 `r say("rooms_spare")`
+
+`r say("flows")`
+
+```{r rooms-function}
+#| include: false
+sizes <- c("1 bed", "2 bed", "3 bed", "4+ bed")
+all_flows <- r("census_bedroom_flows.csv")
+rooms <- function(case, title, sub, head) by_area("rooms", "edinburgh", function(v) {
+  f <- all_flows[all_flows$view == v & all_flows$scenario == case & all_flows$households > 0, ]
+  flows <- data.frame(from = sizes[f$needed], to = sizes[f$lived_in], n = f$households)
+  edchart_sankey(flows, left = sizes[sort(unique(f$needed))], right = sizes, colours = col[sizes], title = title,
+                 subtitle = paste0(say(paste0("area_", v)), ". ", sub), source = "Scotland's Census 2022",
+                 heads = c(head, "Live in"), colour_by = "from",
+                 unit = if (v == "edinburgh") "households" else "of every 100,000 households",
+                 tip_text = function(need, live) paste0(head, " ", need, ", live in ", live))
+})
+```
+
+```{r rooms-pick}
+pick_area("rooms", "edinburgh")
+```
+
+::: {.panel-tabset}
+
+## `r say("tab_rules")`
+
+```{r rooms-basic}
+rooms("basic", say("chart_flows"), say("chart_flows_sub"), "Need")
+```
+
+## `r say("tab_spare")`
+
+```{r rooms-spare}
+rooms("everyone", say("chart_spare"), say("chart_spare_sub"), "Need + 1")
+```
+
+`r say("flows_spare")`
+
+:::
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

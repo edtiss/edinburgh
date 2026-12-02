@@ -150,7 +150,19 @@ Share of households, 2022 census Bedroom Standard; the figure is the share with 
 Bedrooms with a spare room for everyone
 
 @@ chart_spare_sub
-Households in 2022; a room for every child plus one spare
+Households in 2022; census Bedroom Standard plus one spare
+
+@@ flows
+The size of home each household needs differs sharply from the size it lives in. About 61% of Edinburgh households need one bedroom, but only 19% live in a one bedroom home; 28% need two and 41% live in two; 10% need three and 26% live in three; and 2% need four or more while 15% live in them.
+
+@@ chart_flows
+Bedrooms needed and bedrooms lived in
+
+@@ chart_flows_sub
+Households in 2022; census Bedroom Standard
+
+@@ flows_spare
+Allowing every household one spare room, about 61% would need two bedrooms (41% live in two), 28% three (26% live in three) and 12% four or more (15% live in four or more). About a quarter of households would still have a bedroom to spare.
 
 @@ pick_area
 Area shown
@@ -183,7 +195,7 @@ Edinburgh and six neighbouring councils, weighted by where Edinburgh's workers l
 Neighbouring councils' pay; rents for West Lothian, Fife, Forth Valley and the Borders (Midlothian and East Lothian are only published with Edinburgh)
 
 @@ sources
-Data from the Scottish Government, the Scottish Household Survey (tenure), the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom figures are the census occupancy rating against the Bedroom Standard. The spare bedroom total counts homes with two or more spare as having two, so it is a minimum. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.
+Data from the Scottish Government, the Scottish Household Survey (tenure), the Low Pay Commission, Registers of Scotland, the UK House Price Index, ONS, National Records of Scotland and Scotland's Census 2022. House prices before 2004 are estimated from median sale prices. Bedroom figures are the census occupancy rating against the Bedroom Standard. The spare bedroom total counts homes with two or more spare as having two, so it is a minimum. The flow charts take bedrooms needed as bedrooms lived in less the occupancy rating, from a table built with the census flexible table builder; homes short of bedrooms are taken as one short, and for four and five bedroom homes with two or more spare the need is estimated from the number of people, taking the larger figure. The commuter area weights each council by the number of Edinburgh workers living there at the 2022 census, adjusted for the return to the office. Analysis by @edtiss.
 
 @@ wards_title
 Housing by ward
