@@ -1,13 +1,16 @@
 "name","highway","lon","lat"
 "Chancelot Path","cycleway",-3.19274,55.97027
-"Water of Leith Walkway","cycleway",-3.190182,55.968523
-"Easter Road","tertiary",-3.171179,55.961418
-"Marionville Road","tertiary",-3.158416,55.958138
-"Broughton Road","secondary",-3.188047,55.967076
-"Leith Walk","primary",-3.179786,55.961925
-"Restalrig Road South","tertiary",-3.150134,55.956748
-"Dryden Terrace","residential",-3.183312,55.963838
-"Lochend Butterfly Way","residential",-3.164779,55.959665
-"Lochend Park (via Lochend Park View)","service",-3.162479,55.95917
-"Meadowbank Sports Centre","service",-3.154633,55.957333
+"Redbraes","cycleway",-3.189067,55.967775
+"Broughton Road","secondary",-3.188052,55.967079
+"Pilrig Heights","residential",-3.186249,55.96585
+"Dryden Terrace (and Dryden Gait)","residential",-3.183312,55.963838
+"Leith Walk","primary",-3.179675,55.961896
+"Allanfield","service",-3.174903,55.961578
+"Easter Road","tertiary",-3.170932,55.961372
+"Abbeyhill","unclassified",-3.169018,55.955849
 "Crawford Bridge (Albion Road)","path",-3.168508,55.960737
+"London Road","primary",-3.167432,55.957204
+"Lochend Park View and Moray Park Terrace","residential",-3.163554,55.959399
+"Marionville Road","tertiary",-3.158577,55.958179
+"Meadowbank Sports Centre","service",-3.154633,55.957333
+"Smokey Brae (Restalrig Road South)","tertiary",-3.150132,55.956748

@@ -39,7 +39,7 @@ About {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowb
 Method
 
 @@ model
-I adjusted OpenStreetMap to include the new path along the old railway (the Craigentinny and Powderhall Branch), with 12 entrances and a link from its north end to the north Edinburgh path network. 
+I adjusted OpenStreetMap to include the new path along the old railway (the Craigentinny and Powderhall Branch), with 15 entrances and a link from its north end to the north Edinburgh path network. 
 
 I then plotted commutes from the 2022 census twice, with and without the path, and counted everyone whose best route would use it. The model assumes cyclists prioritise speed and safety, avoiding busy roads and favouring cycle lanes and traffic-free paths, while walkers take the shortest route.
 
@@ -62,6 +62,22 @@ Powderhall path, Edinburgh: potential commute trips by section
 
 @@ chart_sections_sub
 Trips a weekday by today's walking and cycling commuters, plus half the drivers who could switch; west to east
+
+@@ heading_roseburn
+Compared with the Roseburn Path
+
+@@ roseburn
+The Powderhall path would likely be significantly busier than the existing Roseburn Path. Modelled the same way, it comes out at about {powderhall} trips a day on foot and by bike, against about {roseburn} on the Roseburn Path.
+
+The main reason is who lives nearby: about {times} times as many people live within 400 metres of each kilometre of the Powderhall line. Today's commuters would make {ph_bike} cycle and {ph_walk} walking trips a weekday on it, compared with {rb_bike} and {rb_walk} on the Roseburn Path. The gap in walking may well be wider than the chart shows, because both paths are given the same number of people on foot for every cyclist.
+
+Treat the totals with care. The automatic counter on the Roseburn Path near Coltbridge recorded about 340,000 trips in 2023, nearly 1,000 a day ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)), while the model puts about {rb_viaduct} cyclists a day there. The figures for both paths may be on the high side, so the comparison between them is the more useful result.
+
+@@ chart_roseburn
+Powderhall and Roseburn paths, Edinburgh: modelled trips a day
+
+@@ chart_roseburn_sub
+All purposes, by bike and on foot; the Powderhall path is proposed, the Roseburn Path exists
 
 @@ heading_limits
 Uncertainty

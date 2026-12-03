@@ -56,6 +56,8 @@ st_write(fl, file.path(out, "flows.geojson"), quiet = TRUE, layer_options = "COO
 file.copy(file.path(src, "corridor_clean.geojson"), file.path(out, "corridor.geojson"), overwrite = TRUE)
 rp <- read.csv(file.path(src, "ramps_clean.csv")); rp <- rp[rp$keep == "yes", c("name", "highway", "path_lon", "path_lat")]
 names(rp)[3:4] <- c("lon", "lat")   # entrances are drawn on the path itself
+rp <- rp[!grepl("ramp from Moray", rp$name), ]   # one dot per entrance; Lochend Park View has two ramps
+rp$name[rp$name == "Lochend Park View"] <- "Lochend Park View and Moray Park Terrace"
 write.csv(rp, file.path(out, "ramps.csv"), row.names = FALSE)
 
 # 4b. Everyone else (model step 04): all cycling and people on foot, from hand counts, today and
@@ -63,6 +65,19 @@ write.csv(rp, file.path(out, "ramps.csv"), row.names = FALSE)
 #     the counts behind them, and how many people live near each entry (model step 05)
 for (f in c("path_users_all_purposes.csv", "count_comparison.csv", "entry_catchments.csv", "path_busiest_stretch.csv", "path_sections.csv"))
   if (file.exists(file.path(src, f))) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)
+
+# 4c. The existing Roseburn Path, modelled the same way (model run with PH_SCHEME=roseburn), beside Powderhall.
+#     viaduct_cyclists: modelled cyclists a day where the path's automatic counter is, near the Coltbridge Viaduct
+rb <- file.path(src, "roseburn")
+den <- read.csv(file.path(rb, "density.csv"))
+one <- function(d, path, per_km) { u <- read.csv(file.path(d, "path_users_all_purposes.csv")); u <- u[u$scenario == "today", ]
+  data.frame(path = path, people_400m_per_km = per_km, cycle_commute_trips = u$cycle_commute_trips_per_weekday, walk_commute_trips = u$walk_commute_trips_per_weekday,
+             cyclists = u$cyclists_per_day, on_foot = u$on_foot_per_day, all_users = u$all_path_users_per_day, cycle_factor = u$cycle_factor) }
+cmp <- rbind(one(src, "Powderhall path (proposed)", den$people_per_km[1]), one(rb, "Roseburn Path (existing)", den$people_per_km[2]))
+rs <- read.csv(file.path(rb, "path_sections.csv"))
+v <- rs$bike[rs$from == "near Wester Coates Terrace" & rs$to == "near Chapelhill Road"]; stopifnot(length(v) == 1)
+cmp$viaduct_cyclists <- c(NA, v * cmp$cycle_factor[2])
+write.csv(cmp, file.path(out, "roseburn_comparison.csv"), row.names = FALSE)
 
 # The street-count ratios compare a whole-street count with one carriageway of the model, so
 # they and the cyclist range built from them are not published
@@ -119,9 +134,12 @@ jsonlite::write_json(list(lines = lines, ramps = lapply(seq_len(nrow(rp)), \(i) 
 file.copy(file.path(src, "poi_summary.csv"), file.path(out, "poi_summary.csv"), overwrite = TRUE)
 ps <- read.csv(file.path(src, "poi_summary.csv")); pp <- read.csv(file.path(src, "poi_points.csv"))
 # only places where the path matters: on the route of at least a fifth of the residents in range (Edward, 2026-11-30)
-pp <- pp[pp$point %in% ps$point[ps$residents_via_path >= 0.2 * ps$residents_within | ps$point %in% c("Waverley station", "Royal Botanic Garden")], ]   # two exceptions
+pp <- pp[pp$point %in% ps$point[ps$residents_via_path >= 0.2 * ps$residents_within | ps$point %in% c("Waverley station", "Royal Botanic Garden", "Foot of the Walk", "Portobello beach", "Portobello High School")], ]   # five exceptions
 pf <- read.csv(file.path(src, "poi_flows.csv")); pf <- pf[pf$point %in% pp$point, ]
-pf$name[is.na(pf$name)] <- ""; pf$k <- match(pf$point, pp$point) - 1L
+if (!"entrance" %in% names(pp)) pp$entrance <- ""
+pp$entrance[is.na(pp$entrance)] <- ""
+names_p <- unique(pp$point)   # a place with several entrances (Waverley) has one row for each
+pf$name[is.na(pf$name)] <- ""; pf$k <- match(pf$point, names_p) - 1L
 for (v in c("all", "path")) pf[[v]] <- as.integer(signif(pf[[v]], 2))
 pf$link <- paste(pf$lon1, pf$lat1, pf$lon2, pf$lat2, pf$type == "path")
 pf <- pf[pf$link %in% pf$link[pf$all >= 500 | pf$path >= 250], ]
@@ -135,7 +153,8 @@ social <- unname(unlist(lapply(split(seq_len(nrow(one)), paste(one$type == "path
   lapply(parts, \(p) list(as.vector(t(round(p[, 1:2], 5))), as.integer(one$type[i[1]] == "path"), one$name[i[1]],
                           as.integer(strsplit(vals[[i[1]]], ",")[[1]])))
 }), recursive = FALSE, use.names = FALSE))
-places <- lapply(seq_len(nrow(pp)), \(k) c(list(name = pp$point[k], lon = pp$lon[k], lat = pp$lat[k]),
-  as.list(ps[ps$point == pp$point[k], c("residents_within", "residents_via_path")])))
+places <- lapply(names_p, \(nm) { x <- pp[pp$point == nm, ]
+  c(list(name = nm, spots = lapply(seq_len(nrow(x)), \(i) list(lon = x$lon[i], lat = x$lat[i], entrance = x$entrance[i]))),
+    as.list(ps[ps$point == nm, c("residents_within", "residents_via_path")])) })
 jsonlite::write_json(list(places = places, lines = social), "maps/powderhall-poi.json", auto_unbox = TRUE, digits = NA)
 message("Wrote the site tables to ", out, ", maps/powderhall.json and maps/powderhall-flows.json (", length(lines), " lines)")

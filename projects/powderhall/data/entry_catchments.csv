@@ -1,14 +1,18 @@
 "entry","highway","lon","lat","people_5min_walk","people_5min_cycle","people_5min_walk_nearest_entry","people_5min_cycle_nearest_entry"
-"Chancelot Path","cycleway",-3.19274,55.97027,724,17182,724,9656
-"Water of Leith Walkway","cycleway",-3.19003163265811,55.968593300207,377,12618,68,479
-"Easter Road","tertiary",-3.17117967492111,55.9614168249597,4288,33140,3685,12978
-"Marionville Road","tertiary",-3.15852906900493,55.9579979219206,1884,22647,1792,4660
-"Broughton Road","secondary",-3.18810005579639,55.9670506593246,1424,26294,1356,10550
-"Leith Walk","primary",-3.17970769271274,55.9620147490241,4767,33273,4373,12088
-"Restalrig Road South","tertiary",-3.15008248639216,55.9569121554496,1360,17130,1360,10017
-"Dryden Terrace","residential",-3.18335,55.96382,3220,30766,2425,4804
-"Lochend Butterfly Way","residential",-3.16472,55.95974,1942,24670,1261,4877
-"Lochend Park (via Lochend Park View)","service",-3.16238,55.9593,1013,20508,341,193
-"Meadowbank Sports Centre","service",-3.15511,55.95648,393,12600,63,1644
+"Chancelot Path","cycleway",-3.19273998737358,55.970269999536,724,18031,724,9468
+"Redbraes","cycleway",-3.19005938737213,55.9682197995337,120,16773,120,816
+"Broughton Road","secondary",-3.18805579341942,55.9670809658261,1424,26697,1424,9580
+"Pilrig Heights","residential",-3.18579818736951,55.965914299531,556,15447,556,1588
+"Dryden Terrace (and Dryden Gait)","residential",-3.18335,55.96382,3220,30859,2425,4037
+"Leith Walk","primary",-3.17979906254342,55.9619457173674,4908,33408,3956,10961
+"Allanfield","service",-3.17506958736249,55.9614400995255,1897,26433,1438,1882
+"Easter Road","tertiary",-3.17118606921737,55.9613896011944,4228,32949,3124,10259
+"Abbeyhill","unclassified",-3.1690218924077,55.9558994002379,2731,18772,1746,5066
 "Crawford Bridge (Albion Road)","path",-3.16855,55.96069,1216,24604,603,440
-"Any entry (each person counted once)",NA,NA,NA,18051,72386,18051,72386
+"London Road","primary",-3.16741571922372,55.9572471551847,2741,16901,2444,1297
+"Lochend Park View","residential",-3.16329468735382,55.9594860995224,1594,23607,1104,3534
+"Lochend Park View (ramp from Moray Park Terrace)","unclassified",-3.16380468735432,55.9591969995221,1730,22150,564,832
+"Marionville Road","tertiary",-3.15843273375662,55.958026936715,1884,22647,1818,4333
+"Meadowbank Sports Centre","service",-3.15511,55.95648,393,12600,63,1300
+"Smokey Brae (Restalrig Road South)","tertiary",-3.15007834948929,55.9567482491747,1262,16555,1170,9129
+"Any entry (each person counted once)",NA,NA,NA,23279,74522,23279,74522

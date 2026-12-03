@@ -68,7 +68,7 @@
     </div>
     <div class="modes" id="places"></div>
     <p id="placeinfo"></p>
-    <p class="note">Counts Edinburgh residents who live close enough to walk or cycle to each place. It shows who could make the trip, not how many do. Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus Waverley station and the Royal Botanic Garden. Click a yellow dot to choose a place.</p>
+    <p class="note">Counts Edinburgh residents who live close enough to walk or cycle to each place. It shows who could make the trip, not how many do. Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus Waverley station, the Royal Botanic Garden and the Foot of the Walk. Social routes favour quiet and traffic-free ways over shorter ones. Waverley is reached by its nearest entrance. Click a yellow dot to choose a place.</p>
   </div>
 </div></div>
 <script src="../assets/sun.js"></script>
@@ -126,9 +126,11 @@
     spots.clearLayers();
     if (!social || tab !== 'social') return;
     social.places.forEach(function (p, i) {
-      var on = !!chosen[i];
-      L.circleMarker([p.lat, p.lon], {renderer: dots, pane: 'entries', radius: on ? 10 : 6, color: css('--fg'), weight: on ? 3 : 1, fillColor: '#EFC000', fillOpacity: on ? 1 : 0.75})
-        .bindTooltip(p.name, {direction: 'top', offset: [0, -8]}).on('click', function () { choose(i); }).addTo(spots);
+      var on = !!chosen[i], small = p.spots.length > 1;   // a place with several entrances: one dot each, all lit together
+      p.spots.forEach(function (s) {
+        L.circleMarker([s.lat, s.lon], {renderer: dots, pane: 'entries', radius: on ? (small ? 8 : 10) : (small ? 4 : 6), color: css('--fg'), weight: on ? 3 : 1, fillColor: '#EFC000', fillOpacity: on ? 1 : 0.75})
+          .bindTooltip(p.name + (s.entrance ? ': ' + s.entrance + ' entrance' : ''), {direction: 'top', offset: [0, -8]}).on('click', function () { choose(i); }).addTo(spots);
+      });
     });
   }
   function describe() {
