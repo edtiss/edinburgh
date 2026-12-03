@@ -13,7 +13,8 @@ evidence_cards <- function() {
   hang <- csv("hangars", "data", "hangars.csv")
   pic  <- csv("picardy", "data", "picardy_counts.csv"); pic$year <- substr(pic$date, 1, 4)
   yr   <- max(pic$year); mean_of <- function(y) mean(pic$count[pic$year == y], na.rm = TRUE)
-  ph   <- csv("powderhall", "data", "path_users_all_purposes.csv"); ph <- ph[ph$scenario == "today", ]
+  ph   <- csv("powderhall", "data", "trips_range.csv"); ph <- ph[ph$scenario == "today", ]
+  ph_range <- paste0(n(round(ph$all_low, -3)), "\u2013", n(round(ph$all_high, -3)))
   ped  <- csv("junction-costs", "data", "pedestrians_by_location.csv")
   pave <- ped[grepl("pavement", ped$place), ]
   tot  <- csv("junction-costs", "data", "totals_all_collisions.csv")
@@ -49,7 +50,7 @@ evidence_cards <- function() {
          "2021 to 2025", "junction-costs"),
     card("Walking and cycling", n(near$people_5min_cycle, 100), say("card_powderhall_people", people = n(near$people_5min_cycle, 100)),
          "2022 census", "powderhall"),
-    card("Walking and cycling", n(ph$all_path_users_per_day, 100), say("card_powderhall_trips", trips = n(ph$all_path_users_per_day, 100)),
+    card("Walking and cycling", ph_range, say("card_powderhall_trips", trips = ph_range),
          "Model estimate", "powderhall"),
     card("Cycle parking", n(want, 100), say("card_hangars", want = n(want, 100), spaces = n(csv("hangars", "data", "provided.csv")$spaces_provided, 100)),
          "2026 estimate", "hangars"),

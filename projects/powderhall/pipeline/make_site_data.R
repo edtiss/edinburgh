@@ -79,6 +79,16 @@ v <- rs$bike[rs$from == "near Wester Coates Terrace" & rs$to == "near Chapelhill
 cmp$viaduct_cyclists <- c(NA, v * cmp$cycle_factor[2])
 write.csv(cmp, file.path(out, "roseburn_comparison.csv"), row.names = FALSE)
 
+# 4d. Powderhall's total is given as a range. Upper: the model's walkers per cyclist (3, a busy running route).
+#     Lower: 2.1, as counted on the Red Bridge path. Cycling is the same in both.
+walkers_low <- 2.1
+ur <- read.csv(file.path(src, "path_users_all_purposes.csv"))
+write.csv(data.frame(scenario = ur$scenario, walkers_low = walkers_low, cyclists = ur$cyclists_per_day,
+                     on_foot_low = ur$on_foot_per_day - (ur$walkers_per_cyclist - walkers_low) * ur$cyclists_per_day[ur$scenario == "today"],
+                     on_foot_high = ur$on_foot_per_day) |>
+            mutate(all_low = cyclists + on_foot_low, all_high = cyclists + on_foot_high),
+          file.path(out, "trips_range.csv"), row.names = FALSE)
+
 # The street-count ratios compare a whole-street count with one carriageway of the model, so
 # they and the cyclist range built from them are not published
 cc_f <- file.path(out, "count_comparison.csv"); cc <- read.csv(cc_f, check.names = FALSE)
