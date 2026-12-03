@@ -25,6 +25,9 @@ $code-block-bg: #181d22;
 .project-tabs { border-bottom-color: #2a3138; }
 .project-tabs a { color: #98a4ae; }
 .project-tabs a.active { color: #e8ecef; border-bottom-color: #7AA6DC; }
+.panel-tabset > .nav-tabs { border-bottom-color: #2a3138; }
+.panel-tabset > .nav-tabs .nav-link { color: #98a4ae; }
+.panel-tabset > .nav-tabs .nav-link.active { background: transparent; color: #e8ecef; border-bottom-color: #7AA6DC; }
 .map-card, .map-cta { border-color: #2a3138; }
 
 .map-cta { background: #14202c; border-color: #2a3138; }

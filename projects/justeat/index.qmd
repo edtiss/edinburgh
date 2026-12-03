@@ -1,5 +1,5 @@
 ---
-words-version: 4b3ca9a0692f5018233f1b683650447c
+words-version: 5a5b12885729866a734ca73fc9121a19
 title: "Hire bikes"
 subtitle: "How people use hire bikes, using data from the Just Eat Cycles scheme."
 date: 2026-11-29
