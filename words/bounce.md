@@ -11,9 +11,9 @@ The surface of Edinburgh's cycle paths, measured with a phone on the handlebars.
 Every 20 m of the paths I rode, coloured by how uncomfortable the surface is.
 
 @@ intro
-Cycling down Leith Walk's cycle lane, I realised I was having a deeply unpleasant time, and it was the surface. That seemed worth quantifying, so I rode {km} km of Edinburgh's cycle paths and quiet streets with a phone logging its accelerometer, and scored every 20 m.
+I rode {km} km of Edinburgh's cycle paths and quiet streets with my phone logging its accelerometer, and scored every 20 m.
 
-Each stretch is rated against McKelvie Parade, the new path beside Lower Granton Road, which I treat as the benchmark for a good surface. {same}% of the distance is as comfortable as McKelvie Parade, and {worse}% is fairly uncomfortable or worse.
+Each stretch is rated against McKelvie Parade, the path beside Lower Granton Road, which I treat as the benchmark for a good surface. {same}% of the distance is as comfortable as McKelvie Parade, and {worse}% is fairly uncomfortable or worse.
 
 I first wrote about this in [Paths for posteriors](https://medium.com/@edward.tissiman/paths-for-posteriors-1b1eb401909c).
 

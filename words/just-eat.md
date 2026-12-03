@@ -8,7 +8,7 @@ Hire bikes
 How people use hire bikes, using data from the Just Eat Cycles scheme.
 
 @@ pending
-This analysis is designed for the new Voi Bikes scheme. So far, as far as I am aware, no data has been shared with me or the council.
+This analysis is designed for the new Voi Bikes scheme. So far, as far as I am aware, no data has been shared with me or the council to allow me to update this for the new scheme.
 
 @@ intro
 Data from hire bike schemes is useful for identifying where latent demand for cycling is. Hire bikes solve the upfront cost issue, storage issues and the fear of theft.

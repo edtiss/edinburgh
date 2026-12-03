@@ -32,13 +32,13 @@ Owners
 Owners with a mortgage and owners outright
 
 @@ tenure_owners
-Most of the fall in ownership is among households buying with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful. The 2022 census, which counts every household, gives 60% owned, 23% private rented and 16% social rented for Edinburgh, in line with the survey.
+Most of the fall in ownership is among households owning with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful. The 2022 census, which counts every household, gives 60% owned, 23% private rented and 16% social rented for Edinburgh, in line with the survey.
 
 @@ heading_preference
-Where households would like to live (experimental)
+Where households would like to live 
 
 @@ preference_warning
-This section is experimental and based on survey data. The answers are what people say they would most like, without weighing cost or timing, and the samples behind some groups are small.
+This section is based on survey data. The answers are what people say they would most like, without weighing cost or timing, and the samples behind some groups are small.
 
 @@ preference
 The Scottish Household Survey asks what kind of home people would most like to live in. In Edinburgh almost all owners would choose to own. About two thirds of renters would most like to own too, with about 16% preferring to rent privately and 15% social renting. The survey is too small to show private and social renters in Edinburgh separately, so they are shown together.
@@ -56,7 +56,7 @@ As a check, across Scotland about half of renters would most like to own. Part o
 People and homes
 
 @@ homes
-Many people who work in Edinburgh live in neighbouring council areas, which form part of the same housing market. I have combined Edinburgh, Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders, weighting each by the number of Edinburgh workers who live there. This gives Edinburgh itself 70% of the weight.
+Many people who work in Edinburgh live in neighbouring council areas, which form part of the same housing market. I have combined Edinburgh, Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders, weighting each by the number of Edinburgh workers who live there. This gives Edinburgh households 70% of the weight in this housing analysis.
 
 Between 2001 and 2025, the number of homes across this area rose by 26% and households by 23%, while the population rose by only 19%.
 
@@ -102,7 +102,7 @@ Average house price, adult minimum wage and median full-time pay; 2002 = 100
 House prices compared with rents
 
 @@ ratio_what
-The price to rent ratio is a common measure of how expensive it is to buy a home compared with renting one. It is the average house price divided by a year's rent, so it can be read as the number of years of rent needed to equal the price. A higher figure means prices are high compared with rents: buyers are paying more for each pound of rent, which can point to cheap borrowing, expected price rises or an overheated market. A lower figure means rents are high compared with prices.
+The price to rent ratio is the average house price divided by a year's rent, so it can be read as the number of years of rent needed to equal the price. A higher figure means prices are high compared with rents: buyers are paying more for each pound of rent, which can point to cheap borrowing, expected price rises or an overheated market. A lower figure means rents are high compared with prices.
 
 @@ chart_ratio
 Price to rent ratio
