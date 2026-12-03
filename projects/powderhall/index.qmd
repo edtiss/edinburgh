@@ -24,14 +24,11 @@ cc   <- read_csv(file.path(dir, "count_comparison.csv"), show_col_types = FALSE)
 u    <- read_csv(file.path(dir, "path_users_all_purposes.csv"), show_col_types = FALSE)
 now  <- u[u$scenario == "today", ]; sw <- u[u$scenario == "drivers_switch", ]
 busy <- read_csv(file.path(dir, "path_busiest_stretch.csv"), show_col_types = FALSE)[1, ]
-tr   <- read_csv(file.path(dir, "trips_range.csv"), show_col_types = FALSE)
-tr_now <- tr[tr$scenario == "today", ]; tr_sw <- tr[tr$scenario == "drivers_switch", ]
 near <- read_csv(file.path(dir, "entry_catchments.csv"), show_col_types = FALSE) |> filter(grepl("^Any", entry))
 commuters <- sm$existing_using_path[1]
 shore <- cc[grepl("Sandport Place bridge", cc$site), ]
 sec  <- read_csv(file.path(dir, "path_sections.csv"), show_col_types = FALSE)
 fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
-rng  <- function(lo, hi, join = " to ") paste0(fmt(lo, 1000), join, fmt(hi, 1000))
 ```
 
 
@@ -50,7 +47,7 @@ rng  <- function(lo, hi, join = " to ") paste0(fmt(lo, 1000), join, fmt(hi, 1000
 
 ::: findings
 <div class="yellow"><b>`r fmt(near$people_5min_cycle)`</b><span>`r say("finding_people")`</span></div>
-<div class="blue"><b>`r rng(tr_now$all_low, tr_now$all_high, "&ndash;")`</b><span>`r say("finding_trips")`</span></div>
+<div class="blue"><b>`r fmt(now$all_path_users_per_day)`</b><span>`r say("finding_trips")`</span></div>
 <div class="red"><b>`r fmt(near$people_5min_walk)`</b><span>`r say("finding_walk")`</span></div>
 :::
 
@@ -58,7 +55,7 @@ rng  <- function(lo, hi, join = " to ") paste0(fmt(lo, 1000), join, fmt(hi, 1000
 
 ## `r say("heading_numbers")`
 
-`r say("numbers", cycle_commuters = fmt(commuters, 10), walk_commuters = fmt(now$walk_commute_trips_per_weekday / 2, 10), bike_trips = fmt(now$cycle_commute_trips_per_weekday), walk_trips = fmt(now$walk_commute_trips_per_weekday), factor = now$cycle_factor, ratio = now$walkers_per_cyclist, bikes = fmt(now$cyclists_per_day), foot = fmt(now$on_foot_per_day), foot_low = fmt(tr_now$on_foot_low), total = rng(tr_now$all_low, tr_now$all_high), switch = rng(tr_sw$all_low, tr_sw$all_high))`
+`r say("numbers", cycle_commuters = fmt(commuters, 10), walk_commuters = fmt(now$walk_commute_trips_per_weekday / 2, 10), bike_trips = fmt(now$cycle_commute_trips_per_weekday), walk_trips = fmt(now$walk_commute_trips_per_weekday), factor = now$cycle_factor, ratio = now$walkers_per_cyclist, bikes = fmt(now$cyclists_per_day), foot = fmt(now$on_foot_per_day), switch = fmt(sw$all_path_users_per_day))`
 
 ```{r sections}
 short <- function(x) x |> sub("Restalrig Road South", "Restalrig Road", x = _) |> sub(" \\(.*\\)", "", x = _)
@@ -75,7 +72,7 @@ rose <- read_csv(file.path(dir, "roseburn_comparison.csv"), show_col_types = FAL
 ph <- rose[1, ]; rb <- rose[2, ]
 ```
 
-`r say("roseburn", powderhall = rng(tr_now$all_low, tr_now$all_high), commute_times = format(round((ph$cycle_commute_trips + ph$walk_commute_trips) / (rb$cycle_commute_trips + rb$walk_commute_trips), 1), nsmall = 1), rb_factor = rb$cycle_factor, rb_ratio = round(rb$on_foot / rb$cyclists, 1), same = fmt(ph$cyclists / ph$cycle_factor * rb$cycle_factor * (1 + rb$on_foot / rb$cyclists)), roseburn = fmt(rb$all_users), times = format(round(ph$people_400m_per_km / rb$people_400m_per_km, 1), nsmall = 1), ph_bike = fmt(ph$cycle_commute_trips), ph_walk = fmt(ph$walk_commute_trips, 10), rb_bike = fmt(rb$cycle_commute_trips), rb_walk = fmt(rb$walk_commute_trips, 10), rb_viaduct = fmt(rb$viaduct_cyclists))`
+`r say("roseburn", powderhall = fmt(ph$all_users), commute_times = format(round((ph$cycle_commute_trips + ph$walk_commute_trips) / (rb$cycle_commute_trips + rb$walk_commute_trips), 1), nsmall = 1), rb_factor = rb$cycle_factor, rb_ratio = round(rb$on_foot / rb$cyclists, 1), same = fmt(ph$cyclists / ph$cycle_factor * rb$cycle_factor * (1 + rb$on_foot / rb$cyclists)), roseburn = fmt(rb$all_users), times = format(round(ph$people_400m_per_km / rb$people_400m_per_km, 1), nsmall = 1), ph_bike = fmt(ph$cycle_commute_trips), ph_walk = fmt(ph$walk_commute_trips, 10), rb_bike = fmt(rb$cycle_commute_trips), rb_walk = fmt(rb$walk_commute_trips, 10), rb_viaduct = fmt(rb$viaduct_cyclists))`
 
 ```{r roseburn-chart}
 edchart_bars(rose$path, cbind(`By bike` = rose$cyclists, `On foot` = rose$on_foot), end = vapply(rose$all_users, fmt, ""),
@@ -97,11 +94,11 @@ reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 100
 
 `r say("model")`
 
-`r say("scaling", factor = now$cycle_factor, ratio = now$walkers_per_cyclist, ratio_low = tr_now$walkers_low)`
+`r say("scaling", factor = now$cycle_factor, ratio = now$walkers_per_cyclist)`
 
 ## `r say("heading_limits")`
 
-`r say("limits", busy = fmt(busy$cyclists + busy$on_foot), busy_low = fmt(busy$cyclists * (1 + tr_now$walkers_low)), busy_bike = fmt(busy$cyclists), counted = fmt(shore$pedestrians + shore$cyclists, 1))`
+`r say("limits", busy = fmt(busy$cyclists + busy$on_foot), busy_bike = fmt(busy$cyclists), counted = fmt(shore$pedestrians + shore$cyclists, 1))`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

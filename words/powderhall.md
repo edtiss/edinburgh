@@ -55,7 +55,7 @@ Who would use it
 @@ numbers
 About {cycle_commuters} people who already cycle to work would find the path their safest route. Commuters would make {bike_trips} trips a weekday on it by bike.
 
-Add in social and leisure trips and the total is roughly {total} trips a day: about {bikes} by bike, and between {foot_low} and {foot} on foot. If half the drivers with a short commute switched, it would be roughly {switch}.
+Add in social and leisure trips and the total is about {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be about {switch}.
 
 @@ chart_sections
 Powderhall path, Edinburgh: potential commute trips by section
@@ -67,7 +67,7 @@ Trips a weekday by today's walking and cycling commuters, plus half the drivers 
 Compared with the Roseburn Path
 
 @@ roseburn
-The Powderhall path would likely be significantly busier than the existing Roseburn Path. I estimate roughly {powderhall} trips a day on foot and by bike, against about {roseburn} on the Roseburn Path.
+The Powderhall path would likely be significantly busier than the existing Roseburn Path. I estimate about {powderhall} trips a day on foot and by bike, against about {roseburn} on the Roseburn Path.
 
 A big reason is who lives nearby: about {times} times as many people live within 400 metres of each kilometre of the Powderhall line. Today's commuters would make {ph_bike} cycle and {ph_walk} walking trips a weekday on it, compared with {rb_bike} and {rb_walk} on the Roseburn Path, or {commute_times} times as many in all.
 
@@ -77,13 +77,13 @@ The rest of the gap comes from how I allow for everyone else. The Roseburn figur
 Powderhall and Roseburn paths, Edinburgh: modelled trips a day
 
 @@ chart_roseburn_sub
-All purposes, by bike and on foot; Powderhall (proposed) at the top of its range, Roseburn (existing) fitted to its counts
+All purposes, by bike and on foot; the Powderhall path is proposed, the Roseburn Path exists and is fitted to its counts
 
 @@ heading_limits
 Uncertainty
 
 @@ limits
-Treat these as rough figures. The busiest stretch comes out at about {busy_low} to {busy} trips a day, about {busy_bike} of them by bike. For cycling, that would be somewhat below Middle Meadow Walk, where the counter had passed 500,000 cyclists in 2017 by early November. There is less to compare walking with: {counted} people were counted over 12 hours on the bridge at the Shore. The walking and running figure is the least certain, but I would expect this to become one of the best places for runners in the city, given the demographics.
+Treat these as rough figures. The busiest stretch comes out at about {busy} trips a day, about {busy_bike} of them by bike. For cycling, that would be somewhat below Middle Meadow Walk, where the counter had passed 500,000 cyclists in 2017 by early November. There is less to compare walking with: {counted} people were counted over 12 hours on the bridge at the Shore. The walking and running figure is the least certain, but I would expect this to become one of the best places for runners in the city, given the demographics.
 
 @@ map_intro
 The proposed Powderhall path, a walking and cycling route along an old railway, is shown in red. Blue lines show how people would get to it; the thicker the line, the more people.
@@ -91,4 +91,4 @@ The proposed Powderhall path, a walking and cycling route along an old railway, 
 **Commutes** shows journeys to work, now and if some drivers switched. **Social trips** shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.
 
 @@ scaling
-Commuting is only part of the picture. I multiply the commuter cycle trips by {factor} to allow for social and leisure cycling, and assume between {ratio_low} and {ratio} people on foot for every cyclist. These are my own judgement, informed by counts. On Leith Walk, south of McDonald Road, Cycling Scotland counted 2,372 cyclists a day in September 2025, against about 1,355 commute trips in my model (1.75 times), though that is one site in a busy month; the counter at Picardy Place suggests about 1.2. Counts on nearby paths show between 1.2 and 3.4 people on foot per cyclist. The lower end of my range is close to the Red Bridge path; the upper end assumes Powderhall becomes a popular running route.
+Commuting is only part of the picture. I multiply the commuter cycle trips by {factor} to allow for social and leisure cycling, and assume {ratio} people on foot for every cyclist. These are my own judgement, informed by counts. On Leith Walk, south of McDonald Road, Cycling Scotland counted 2,372 cyclists a day in September 2025, against about 1,355 commute trips in my model (1.75 times), though that is one site in a busy month; the counter at Picardy Place suggests about 1.2. Counts on nearby paths show between 1.2 and 3.4 people on foot per cyclist. My figure of {ratio} is towards the top of that, because I expect Powderhall to become a popular running route.
