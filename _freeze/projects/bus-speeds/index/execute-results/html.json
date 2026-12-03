@@ -1,9 +1,11 @@
 {
-  "hash": "28b2ba93da4b4dd57e0b01bfb441fd4a",
+  "hash": "26538154214f5cded987a1df290c7536",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 7fe6c55c4093bbefb81d38716cbe0318\ntitle: \"Bus speeds\"\nsubtitle: \"How quickly buses move around Edinburgh.\"\ncategories: [Buses]\ndescription: \"Bus speeds in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse bus speeds across Edinburgh.\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: f23d4ff2d937e1a3e1bf2aa965ecf5cf\ntitle: \"Bus speeds\"\nsubtitle: \"How quickly buses move around Edinburgh.\"\ncategories: [Buses]\ndescription: \"Bus speeds in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse bus speeds across Edinburgh.\n",
+    "supporting": [
+      "index_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

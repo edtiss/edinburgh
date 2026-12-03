@@ -1,5 +1,5 @@
 ---
-words-version: 9749ffdd6a46f0db7aa2bc05a94fe85e
+words-version: 7be503554edd3a689ad4f7c18305e3e2
 title: "Housing by ward"
 subtitle: "Tenure and bedrooms for each Edinburgh council ward, Scotland's Census 2022."
 date: 2026-12-01

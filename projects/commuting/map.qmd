@@ -1,5 +1,5 @@
 ---
-words-version: 76f82482a0117ccf48310632092a9112
+words-version: 07a7d122237cb72d1ac74977491331c7
 title: "Commuting into Edinburgh: interactive map"
 description: "Pick any area to see where people commute to and from in Edinburgh, and how they travel."
 page-layout: full

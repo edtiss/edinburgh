@@ -1,5 +1,5 @@
 ---
-words-version: 7fe6c55c4093bbefb81d38716cbe0318
+words-version: f23d4ff2d937e1a3e1bf2aa965ecf5cf
 title: "Bus speeds"
 subtitle: "How quickly buses move around Edinburgh."
 categories: [Buses]
