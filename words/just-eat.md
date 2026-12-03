@@ -47,4 +47,4 @@ Method
 The trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. The map shows the route CycleStreets suggests between the two docking stations, where it found one.
 
 @@ map_intro
-One day, animated: Saturday 20 June 2020. "All routes" shows every trip with a street route.
+The all-time heat map shows every trip with a street route. The live day replays Saturday 20 June 2020.
