@@ -1,5 +1,5 @@
 ---
-words-version: e327df0e20e6b473f71cc3e56508f594
+words-version: 44a3cbea4b7c0d292c82fac0d0fd9d33
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
