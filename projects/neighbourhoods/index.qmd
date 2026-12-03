@@ -1,5 +1,5 @@
 ---
-words-version: 4bc9ccf8127c235413d8367036839cc9
+words-version: e327df0e20e6b473f71cc3e56508f594
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
@@ -57,6 +57,7 @@ toggle <- function(keys, colour, id) {
 .panel-tabset .nav-item .nav-link { border-bottom: 4px solid var(--tab, transparent); }
 .panel-tabset .nav-item:nth-child(1) { --tab: #0073C2; } .panel-tabset .nav-item:nth-child(2) { --tab: #EFC000; }
 .panel-tabset .nav-item:nth-child(3) { --tab: #CD534C; } .panel-tabset .nav-item:nth-child(4) { --tab: #8F7700; }
+.panel-tabset .nav-item:nth-child(5) { --tab: #4A6990; }
 .mode-pick { display: flex; gap: .5rem; margin-bottom: .5rem; }
 .mode-pick label { border: 1px solid currentColor; border-radius: 4px; padding: .2rem .8rem; cursor: pointer; opacity: .65; }
 .mode-pick label:has(input:checked) { opacity: 1; font-weight: 600; }
@@ -120,9 +121,8 @@ cat("::: findings\n", box(paste0(pct(f$flats_near_hangar, f$households_in_flats)
 #| output: asis
 boxes("pubs")
 ```
-:::
 
-## `r say("heading_ltn")`
+## `r say("tab_ltn")`
 
 ::: {.callout-important appearance="simple"}
 `r say("ltn_warning")`
@@ -152,6 +152,7 @@ edchart_bars(c(say("column_walk"), say("column_cycle")), parts, colours = c("#00
              title = say("chart_ltn"), subtitle = say("chart_ltn_sub", ltn = n(m$low_traffic[1])),
              source = "OpenStreetMap, Census 2022")
 ```
+:::
 
 ## `r say("heading_method")`
 

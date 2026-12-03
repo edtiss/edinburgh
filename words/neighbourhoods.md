@@ -62,6 +62,9 @@ Cycle hangars
 @@ tab_pubs
 Pubs
 
+@@ tab_ltn
+Low traffic (experimental)
+
 @@ about_wider
 The basic needs, plus a post office, library, sports or community centre, nursery and café.
 
