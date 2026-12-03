@@ -1,5 +1,5 @@
 ---
-words-version: 7bfc5d244f5dc596481a1746b5a29127
+words-version: 4b3ca9a0692f5018233f1b683650447c
 title: "Hire bikes: interactive map"
 description: "Edinburgh hire bike trips replayed, and every route."
 page-layout: full
