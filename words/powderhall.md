@@ -8,7 +8,7 @@ How many people would use the Powderhall path?
 A proposed extension to Edinburgh's excellent path network, following the course of a disused railway.
 
 @@ campaign
-The [Powderhall.Link](https://powderhalllink.wordpress.com/) campaign is pushing for a linear park with a walking and cycling route.
+The [Powderhall.Link](https://powderhalllink.wordpress.com/) campaign is pushing for a linear park with a walking and cycling route. For how north Edinburgh got its path network, read Andy Arthur's [Rails to Trails](https://threadinburgh.scot/2026/06/01/rails-to-trails-the-thread-about-how-north-edinburgh-got-its-cycle-paths/).
 
 @@ map_link
 The routes people would take to use the path.
@@ -25,7 +25,7 @@ people live within a five-minute walk
 @@ intro
 The Powderhall path could run from Restalrig Road to St Mark's Park, behind Meadowbank, with its key links at Leith Walk and Easter Road. It would also connect with the Chancelot and Warriston paths.
 
-As a cycle route it would be safer and quieter than the road. The council does not yet own the line. It has been negotiating with Network Rail for several years, and in November 2026 there was still no agreement. Updated estimates put the cost at £10 million to £15 million or more, and the council's transport convener says there is no money for it at present, calling on the Scottish Government to contribute. The SNP pledged its support at the last Scottish Parliament election.
+As a cycle route it would be safer and quieter than the road. The council does not yet own the line. It has been negotiating with Network Rail for several years, and in November 2026 there was still no agreement. Updated estimates put the cost at £10 million to £15 million or more. 
 
 @@ heading_places
 Getting to places
@@ -33,21 +33,21 @@ Getting to places
 @@ places
 The path would benefit journeys across north Edinburgh, for social and leisure trips as well as commuting.
 
-About {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would be able to use the path to get there. For Easter Road stadium the figure is about {easter}, and for Newhaven Harbour about {newhaven}. The map shows more places.
+About {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would be able to use the path to get there. For Easter Road stadium the figure is about {easter}, and for Newhaven Harbour about {newhaven}. See the map for more detail. 
 
 @@ heading_model
 Method
 
 @@ model
-I adjusted OpenStreetMap to include the new path along the old railway (the Craigentinny and Powderhall Branch), with 12 entrances and a link from its north end to the Chancelot path.
+I adjusted OpenStreetMap to include the new path along the old railway (the Craigentinny and Powderhall Branch), with 12 entrances and a link from its north end to the north Edinburgh path network. 
 
 I then plotted commutes from the 2022 census twice, with and without the path, and counted everyone whose best route would use it. The model assumes cyclists prioritise speed and safety, avoiding busy roads and favouring cycle lanes and traffic-free paths, while walkers take the shortest route.
 
 Drivers are counted as potential walkers if their route is 2.7 km or less, and potential cyclists if it is 6.4 km or less. Seven in ten of today's walking and cycling commutes are within those distances.
 
-To keep this manageable, journeys are sampled: they start in the 10 most populated census output areas of each neighbourhood (about 38% of its residents) and end at 10 random street junctions in the workplace neighbourhood.
+To keep this manageable, journeys are sampled: all commutes start in the 10 most populated census output areas of each neighbourhood and end at 10 random street junctions in the workplace neighbourhood, for 100 different combinations between zones. 
 
-For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey.
+For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey, while being significantly safer and more pleasant than the road network. 
 
 @@ heading_numbers
 Who would use it
@@ -67,7 +67,7 @@ Trips a weekday by today's walking and cycling commuters, plus half the drivers 
 Uncertainty
 
 @@ limits
-Treat these as rough figures. The busiest stretch comes out at about {busy} trips a day, around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. The walking and running figure is the least certain, but I would expect this to become one of the best places for runners in the city, given the demographics. Hills, waits at junctions, the quality of the entrances and short local bike trips are not included.
+Treat these as rough figures. The busiest stretch comes out at about {busy} trips a day, around {times} times the {counted} people counted over 12 hours on the bridge at the Shore. The walking and running figure is the least certain, but I would expect this to become one of the best places for runners in the city, given the demographics. 
 
 @@ map_intro
 The proposed Powderhall path, a walking and cycling route along an old railway, is shown in red. Blue lines show how people would get to it; the thicker the line, the more people.

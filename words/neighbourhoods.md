@@ -10,7 +10,7 @@ How many Edinburgh households have everyday services within a short walk or ride
 @@ intro
 I look at two kinds of 20-minute neighbourhood: one for walking and one for cycling. I estimate that {walk} households in Edinburgh ({walk_pct}%) can meet their basic needs on foot, and {cycle} ({cycle_pct}%) by bike.
 
-Basic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list, cycle hangars and pubs.
+Basic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list of services, cycle hangars,  and pubs.
 
 @@ map_link
 Check whether your postcode is in a 20-minute neighbourhood, a low traffic neighbourhood, both or neither.
@@ -22,7 +22,7 @@ Low traffic neighbourhoods (experimental)
 These low traffic areas are my own experimental estimate. They are not the council's list of schemes, they use no traffic counts or speeds, and few have been checked on the ground.
 
 @@ ltn
-A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker. I estimate that {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of traffic filters.
+A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker or because it's impossible to do so. I estimate that {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. Sometimes that means that walking and cycling is inhibited too - which is not a good outcome. 
 
 The table compares this with the basic needs 20-minute test. Households in both are also counted in the first two rows.
 
@@ -37,6 +37,18 @@ Both
 
 @@ finding_neither
 Neither
+
+@@ chart_ltn
+Households on low traffic streets: are they also in a 20-minute neighbourhood? (experimental)
+
+@@ chart_ltn_sub
+Share of the {ltn} households on a low traffic street that pass the basic needs test
+
+@@ key_ltn_near
+In a 20-minute neighbourhood
+
+@@ key_ltn_not
+Not in one
 
 @@ tab_basic
 Basic needs
@@ -102,8 +114,8 @@ How it is worked out
 - A household passes a test only if everything in that test is close enough. Basic needs is the main measure.
 - A 10-minute walk is about 800 m, and a 10-minute ride about 2.4 km. I measure distance in a straight line from the centre of each postcode to places within {walk_m} m on foot, or {cycle_km} km by bike. Routing along the streets instead adds little to the answer, as I found when doing the same for commuting. Bus and tram stops and cycle hangars are always measured as walks: {walk_m} m, and {hangar_m} m for a 5-minute walk to a hangar.
 - Parks and green spaces are those of at least 0.2 hectares, measured to their edge. Places just outside the council boundary count.
-- A street counts as low traffic if a driver gains nothing by cutting through it: every route through it, between two main roads, is more than 10% longer than staying on the main roads. Main roads are those mapped as motorway to tertiary. One-way streets, bollards and other restrictions are taken into account, and each postcode takes the answer for its nearest street. Homes on main roads do not count.
-- Some places are counted whole: the Edinburgh Colonies, the Moray Feu, Portobello between the High Street and the sea, Dalry and Kirkliston. The last three are my own judgement. Names are given only to larger connected areas.
+- A street counts as low traffic if a driver gains nothing by cutting through it: every route through it, between two main roads, is more than 10% longer than staying on the main roads. Main roads are those mapped as motorway to tertiary. One-way streets, bollards and other restrictions are taken into account, and each postcode takes the answer for its nearest street. 
+- The model also picks out groups of low traffic streets. The ones I recognise as low traffic neighbourhoods, I then name.
 - Households are those at the 2022 Census. The census does not say which postcodes are flats, so I apply each output area's share of flats to its postcodes.
 
 @@ heading_limits

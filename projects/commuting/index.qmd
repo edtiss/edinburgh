@@ -1,5 +1,5 @@
 ---
-words-version: f70472f3b819eab4cfcb8b65107bc44b
+words-version: 76f82482a0117ccf48310632092a9112
 title: "Commuting into Edinburgh"
 subtitle: "Most car commutes into the city centre could already be made by another method."
 date: 2026-11-28

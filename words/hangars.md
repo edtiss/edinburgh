@@ -27,8 +27,6 @@ In the year to September 2026, demand for spaces in cycle hangars in Edinburgh r
 
 64% of Edinburgh households live in flats, and a lack of suitable storage is an important barrier to cycling.
 
-Hangars are self-funded and deliver more revenue than parking spaces, and latent demand for them is likely well over 10,000.
-
 @@ heading_trend
 Demand and supply over time
 

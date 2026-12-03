@@ -33,7 +33,7 @@ One square is about 500 commuters, by where they live
 The Dutch scenario: if everyone who could walk or cycle did so
 
 @@ scenario
-This is illustrative only: a picture of what Edinburgh could look like if everyone who lives close enough to walk or cycle to work did so.
+This is illustrative only: a picture of what Edinburgh could look like if everyone who lives close enough to walk or cycle to work did so. Note that some current cyclists are allocated to walking in this model, a result of considerable overlap in the lengths of current walking and cycling commutes. If we had high quality cycle infrastructure, I'd expect more short commutes to be cycled. 
 
 @@ chart_sankey
 How people commute into Edinburgh now, and how they could
@@ -69,7 +69,7 @@ The Dutch scenario chart applies the same rules to everyone, however they travel
 
 For the road chart, each car commute is placed on the quickest main-road route between home and work. The suggested congestion zone covers the central areas where most car commuters could switch, with its edge following main roads.
 
-Routing every walking and cycling journey along streets made only a marginal difference compared with measuring straight lines between census areas, and may not be worth the effort for others doing similar work.
+Routing every walking and cycling journey along streets made only a marginal difference to the results compared with measuring straight lines between census areas, and may not be worth the effort for others doing similar work.
 
 @@ map_intro
 Commutes to and from each area, from the 2022 census adjusted to 2024.

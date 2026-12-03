@@ -1,15 +1,20 @@
 # Renders the Quarto site on GitHub and commits docs/ and _freeze/ back to the branch.
-# Runs on pushes to powderhall-path or by hand (Actions tab > Render site > Run workflow).
+# Runs on changes to main, such as wording merged from a phone, or by hand (Actions tab > Render site > Run workflow).
 name: Render site
 
 on:
   workflow_dispatch:
   push:
-    branches: [powderhall-path]
+    branches: [main]
     paths-ignore: ["docs/**", "_freeze/**"]
 
 permissions:
   contents: write
+  pages: write
+
+# one render at a time, so two quick edits don't collide
+concurrency:
+  group: render-site
 
 jobs:
   render:
@@ -43,8 +48,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A docs _freeze maps
+          git add -A docs _freeze maps index.qmd about.qmd sources.qmd projects
           if git diff --cached --quiet; then echo "Nothing to commit"; else
             git commit -m "Render site (GitHub Actions)"
             git push
           fi
+
+      # a commit made by the workflow does not publish itself, so ask GitHub Pages to
+      - name: Publish
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}

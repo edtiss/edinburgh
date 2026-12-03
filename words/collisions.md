@@ -23,7 +23,7 @@ pedestrians hit on the pavement: drivers v cyclists
 Injury costs by other party
 
 @@ party
-Police records suggest that contributory factors in collisions between vehicles and pedestrians are split roughly equally between the two. Measured by the cost of injuries, the split between drivers and cyclists is {drivers}% to {cyclists}%.
+Police records suggest that contributory factors in collisions between vehicles and pedestrians are split roughly equally between the two, with many collisions subject to multiple contributory factors. This is not a measure of culpability but rather involvement; naturally, driving a heavy, fast vehicle in Edinburgh incurs significant risk to other parties regardless of direct fault.  Measured by the cost of injuries, the split between drivers and cyclists is {drivers}% to {cyclists}%.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type
@@ -47,7 +47,7 @@ Pedestrians hurt, by where they were, 2021 to 2025
 Costliest junctions
 
 @@ costliest
-Cycling around Leith Walk has grown significantly. Unless adjacent streets are made safe, we can expect injuries to rise at junctions such as Dalmeny Street and Easter Road. A single death, valued at about £3 million, can place a junction near the top of the ranking.
+Cycling around Leith Walk has grown fasy. Unless adjacent streets are made safe, we can expect injuries to rise at junctions such as Dalmeny Street and Easter Road. A single death, valued at about £3 million, can place a junction near the top of the ranking - so some of this analysis is down to chance rather than underlying risk. 
 
 @@ chart_costliest
 Edinburgh's costliest junctions
@@ -71,7 +71,7 @@ Number of injury collisions at each junction, 2021 to 2025
 Walking and cycling: injury costs and capital investment
 
 @@ spend
-From 2021/22 to 2023/24, injuries to people walking and cycling cost about {injuries} a year: {foot} to pedestrians and {bike} to cyclists. Over the same years, the council's capital investment in walking and cycling averaged about {programme} a year.
+From 2021/22 to 2023/24, injuries to people walking and cycling cost about {injuries} a year: {foot} to pedestrians and {bike} to cyclists. Over the same years, the council's capital investment in walking and cycling infrastructure averaged about {programme} a year.
 
 @@ chart_spend
 Edinburgh: walking and cycling injury costs and capital investment
@@ -90,7 +90,7 @@ The cost of each collision is the Department for Transport's value of preventing
 
 The cost of each collision is divided between the people injured, according to how badly each was hurt. In the chart by other party, where no one else was involved, the cost is assigned to the vehicle the injured person was in or on. "Drivers" covers cars, vans, lorries, buses and motorbikes.
 
-Junction rankings count collisions within 20 metres of a junction, while the headline totals count all collisions. The "most dangerous" ranking treats deadly and serious collisions equally, because whether a serious crash proves fatal is largely down to chance.
+Junction rankings count collisions within 20 metres of a junction, while the headline totals count all collisions. The "most dangerous" ranking treats deadly and serious collisions equally, because whether a serious crash proves fatal might be down to chance.
 
 The figures show who was involved, not who was at fault. They include only collisions reported to the police, and many walking and cycling injuries are never reported.
 

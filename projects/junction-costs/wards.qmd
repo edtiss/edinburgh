@@ -1,5 +1,5 @@
 ---
-words-version: 82b28f62ac9ad1435f41651e56af643e
+words-version: b2f42e08fcfbb4b5cd6779b9c9770680
 title: "Cost of collisions by ward"
 subtitle: "What police-reported collisions cost in each Edinburgh council ward, 2021 to 2025."
 date: 2026-12-01
