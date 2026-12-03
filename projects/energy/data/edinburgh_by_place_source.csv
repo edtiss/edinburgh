@@ -1,32 +1,33 @@
 place,source,percent
-Sea off north-east Scotland,Wind,32.1
-North of Scotland,Wind,20.1
-East Lothian,Nuclear,13.17
-North of Scotland,Gas,9.06
-"Edinburgh, Midlothian & West Lothian",Biomass & waste,4.49
-Small solar across Scotland,Solar,4.3
-Sea off Fife and East Lothian,Wind,3.83
-South and central Scotland,Wind,2.48
-North of Scotland,Storage,1.7
-"Edinburgh, Midlothian & West Lothian",Wind,1.3
-East Lothian,Wind,1.27
-North of Scotland,Hydro,0.93
+Sea off north-east Scotland,Wind,32.8
+North of Scotland,Wind,19.68
+East Lothian,Nuclear,12.92
+North of Scotland,Gas,9.16
+"Edinburgh, Midlothian & West Lothian",Biomass & waste,4.88
+Small solar across Scotland,Solar,4.55
+Sea off Fife and East Lothian,Wind,3.75
+South and central Scotland,Wind,1.96
+North of Scotland,Storage,1.64
+"Edinburgh, Midlothian & West Lothian",Wind,1.6
+East Lothian,Wind,1.02
 England & Wales,Gas,0.92
 England & Wales,Imports from abroad,0.85
-North of Scotland,Biomass & waste,0.72
-England & Wales,Wind,0.61
+North of Scotland,Hydro,0.77
+North of Scotland,Biomass & waste,0.68
+England & Wales,Wind,0.62
 England & Wales,Solar,0.51
+"Edinburgh, Midlothian & West Lothian",Storage,0.46
 England & Wales,Nuclear,0.43
-"Edinburgh, Midlothian & West Lothian",Storage,0.41
 England & Wales,Biomass & waste,0.32
 East Lothian,Biomass & waste,0.18
-South and central Scotland,Biomass & waste,0.13
-"Scotland, area not known",Wind,0.08
+South and central Scotland,Biomass & waste,0.12
 England & Wales,Other,0.07
+"Scotland, area not known",Wind,0.05
 England & Wales,Hydro,0.02
-"Scotland, area not known",Hydro,0.01
 South and central Scotland,Storage,0.01
 England & Wales,Storage,0.01
+"Scotland, area not known",Hydro,0
 Northern Ireland,Imports from abroad,0
 South and central Scotland,Hydro,0
 "Scotland, area not known",Other,0
+"Scotland, area not known",Storage,0
