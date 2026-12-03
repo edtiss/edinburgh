@@ -36,7 +36,7 @@ jobs:
       - name: R packages
         run: |
           install.packages(c("data.table", "ggplot2", "scales", "jsonlite", "htmltools", "ragg",
-                             "systemfonts", "svglite", "sf", "tidyverse", "yaml", "knitr", "rmarkdown", "mice", "terra", "png"))
+                             "systemfonts", "svglite", "sf", "tidyverse", "yaml", "knitr", "rmarkdown", "mice", "glmnet", "terra", "png"))
         shell: Rscript {0}
 
       - uses: quarto-dev/quarto-actions/setup@v2
