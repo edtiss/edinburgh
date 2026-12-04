@@ -39,7 +39,7 @@ About {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowb
 Method
 
 @@ model
-I adjusted OpenStreetMap to include the new path along the old railway (the Craigentinny and Powderhall Branch), with 15 entrances and a link from its north end to the north Edinburgh path network. 
+I adjusted OpenStreetMap to include the new path along the old railway (the Craigentinny and Powderhall Branch), with 15 entrances and a link from its north end to the north Edinburgh path network. Where a street crosses this path or the Roseburn Path, people can step straight between the two. 
 
 I then plotted commutes from the 2022 census twice, with and without the path, and counted everyone whose best route would use it. The model assumes cyclists prioritise speed and safety, avoiding busy roads and favouring cycle lanes and traffic-free paths, while walkers take the shortest route.
 
@@ -71,13 +71,15 @@ The Powderhall path would likely be significantly busier than the existing Roseb
 
 A big reason is who lives nearby: about {times} times as many people live within 400 metres of each kilometre of the Powderhall line. Today's commuters would make {ph_bike} cycle and {ph_walk} walking trips a weekday on it, compared with {rb_bike} and {rb_walk} on the Roseburn Path, or {commute_times} times as many in all.
 
-The rest of the gap comes from how I allow for everyone else. The Roseburn figure is fitted to counts. Cycling at {rb_factor} times commute trips matches the automatic counter near Coltbridge, which recorded about 340,000 trips in 2023, taken here to be bicycles ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)). Adding {rb_ratio} people on foot for every cyclist gives about 600,000 trips a year, the figure found by the Walk Wheel Cycle Trust (formerly Sustrans). I have assumed more of both for Powderhall. With the Roseburn figures it would come out at about {same} trips a day, still well above the Roseburn Path.
+The rest of the gap comes from how I allow for everyone else. For Roseburn, cycling at {rb_factor} times commute trips matches the automatic counter near Coltbridge, which recorded about 340,000 trips in 2023, taken here to be bicycles ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)). I assume {rb_ratio} people on foot for every cyclist, as counted on the path over Ferry Road, which also follows an old railway. That makes about {rb_year} million trips a year, well above the 600,000 reported by the Walk Wheel Cycle Trust (formerly Sustrans).
+
+I have assumed more of both for Powderhall. With the Roseburn figures it would come out at about {same} trips a day, still above the Roseburn Path.
 
 @@ chart_roseburn
 Powderhall and Roseburn paths, Edinburgh: modelled trips a day
 
 @@ chart_roseburn_sub
-All purposes, by bike and on foot; the Powderhall path is proposed, the Roseburn Path exists and is fitted to its counts
+All purposes, by bike and on foot; the Powderhall path is proposed, the Roseburn Path exists and its cycling is fitted to a counter
 
 @@ heading_limits
 Uncertainty

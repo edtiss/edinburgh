@@ -75,7 +75,8 @@ one <- function(d, path, per_km) { u <- read.csv(file.path(d, "path_users_all_pu
              cyclists = u$cyclists_per_day, on_foot = u$on_foot_per_day, all_users = u$all_path_users_per_day, cycle_factor = u$cycle_factor) }
 cmp <- rbind(one(src, "Powderhall path (proposed)", den$people_per_km[1]), one(rb, "Roseburn Path (existing)", den$people_per_km[2]))
 rs <- read.csv(file.path(rb, "path_sections.csv"))
-v <- rs$bike[rs$from == "near Wester Coates Terrace" & rs$to == "near Chapelhill Road"]; stopifnot(length(v) == 1)
+i <- which(rs$from == "near Wester Coates Terrace"); j <- which(rs$to == "near Chapelhill Road"); stopifnot(length(i) == 1, length(j) == 1, i <= j)
+v <- weighted.mean(rs$bike[i:j], rs$length_m[i:j])   # a street crossing now splits the stretch
 cmp$viaduct_cyclists <- c(NA, v * cmp$cycle_factor[2])
 write.csv(cmp, file.path(out, "roseburn_comparison.csv"), row.names = FALSE)
 

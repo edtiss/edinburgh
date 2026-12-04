@@ -72,7 +72,7 @@ rose <- read_csv(file.path(dir, "roseburn_comparison.csv"), show_col_types = FAL
 ph <- rose[1, ]; rb <- rose[2, ]
 ```
 
-`r say("roseburn", powderhall = fmt(ph$all_users), commute_times = format(round((ph$cycle_commute_trips + ph$walk_commute_trips) / (rb$cycle_commute_trips + rb$walk_commute_trips), 1), nsmall = 1), rb_factor = rb$cycle_factor, rb_ratio = round(rb$on_foot / rb$cyclists, 1), same = fmt(ph$cyclists / ph$cycle_factor * rb$cycle_factor * (1 + rb$on_foot / rb$cyclists)), roseburn = fmt(rb$all_users), times = format(round(ph$people_400m_per_km / rb$people_400m_per_km, 1), nsmall = 1), ph_bike = fmt(ph$cycle_commute_trips), ph_walk = fmt(ph$walk_commute_trips, 10), rb_bike = fmt(rb$cycle_commute_trips), rb_walk = fmt(rb$walk_commute_trips, 10), rb_viaduct = fmt(rb$viaduct_cyclists))`
+`r say("roseburn", powderhall = fmt(ph$all_users), commute_times = format(round((ph$cycle_commute_trips + ph$walk_commute_trips) / (rb$cycle_commute_trips + rb$walk_commute_trips), 1), nsmall = 1), rb_factor = rb$cycle_factor, rb_ratio = round(rb$on_foot / rb$cyclists, 1), same = fmt(ph$cyclists / ph$cycle_factor * rb$cycle_factor * (1 + rb$on_foot / rb$cyclists)), roseburn = fmt(rb$all_users), times = format(round(ph$people_400m_per_km / rb$people_400m_per_km, 1), nsmall = 1), ph_bike = fmt(ph$cycle_commute_trips), ph_walk = fmt(ph$walk_commute_trips, 10), rb_bike = fmt(rb$cycle_commute_trips), rb_walk = fmt(rb$walk_commute_trips, 10), rb_viaduct = fmt(rb$viaduct_cyclists), rb_year = format(round(rb$all_users * 365 / 1e6, 1), nsmall = 1))`
 
 ```{r roseburn-chart}
 edchart_bars(rose$path, cbind(`By bike` = rose$cyclists, `On foot` = rose$on_foot), end = vapply(rose$all_users, fmt, ""),
@@ -104,7 +104,7 @@ reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 100
 ## Data
 - Journey to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)
 - Roads, paths and the old railway line: © OpenStreetMap contributors (ODbL)
-- Counts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Walk Wheel Cycle Trust (formerly Sustrans) research on use of the Roseburn Path; Middle Meadow Walk counter, [reported by the Walk Wheel Cycle Trust (2017)](https://x.com/WWCTrustScot/status/927475571478749184); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024); [Roseburn Path counter, reported by Spokes (2024)](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)
+- Counts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Walk Wheel Cycle Trust (formerly Sustrans) research on use of the Roseburn Path; Middle Meadow Walk counter, [reported by the Walk Wheel Cycle Trust (2017)](https://x.com/WWCTrustScot/status/927475571478749184); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024); NEAT Connections report, count on the path over Ferry Road (City of Edinburgh Council / Sustrans, 2021); [Roseburn Path counter, reported by Spokes (2024)](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)
 - Status of the project: [Edinburgh Inquirer, 19 November 2026](https://www.edinburghinquirer.co.uk/p/the-filth-of-forth-were-home-to-all); [The Edinburgh Reporter, July 2026](https://theedinburghreporter.co.uk/2026/07/powderhall-railway-line-gains-momentum-after-snp-pledge/); [Powderhall.Link](https://powderhalllink.wordpress.com/)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 :::
