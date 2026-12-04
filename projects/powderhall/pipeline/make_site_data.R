@@ -129,22 +129,24 @@ lines <- unlist(lapply(split(seq_len(nrow(cw)), key), \(i) {
 jsonlite::write_json(list(lines = lines, ramps = lapply(seq_len(nrow(rp)), \(i) as.list(rp[i, ]))),
                      "maps/powderhall-flows.json", auto_unbox = TRUE, digits = NA)
 # 8. Points of interest (model step 08): the summary for the page and one file for the map. One list of lines,
-#    each with the residents on it for every place: [place number, all, using the path, ...]. Links under 500
-#    residents (250 on a path user route) for every place are left out.
+#    each with the residents on it for every place: [place number, then pairs of (all, using the path) for walking
+#    and cycling together, walking alone and cycling alone, ...]. Links under 500 residents (250 on a path user
+#    route) for every place, in all three, are left out.
 file.copy(file.path(src, "poi_summary.csv"), file.path(out, "poi_summary.csv"), overwrite = TRUE)
 ps <- read.csv(file.path(src, "poi_summary.csv")); pp <- read.csv(file.path(src, "poi_points.csv"))
 # only places where the path matters: on the route of at least a fifth of the residents in range (Edward, 2026-11-30)
-pp <- pp[pp$point %in% ps$point[ps$residents_via_path >= 0.2 * ps$residents_within | ps$point %in% c("Waverley station", "Royal Botanic Garden", "Foot of the Walk", "Portobello beach", "Portobello High School")], ]   # five exceptions
+pp <- pp[pp$point %in% ps$point[ps$residents_via_path >= 0.2 * ps$residents_within | ps$point %in% c("Waverley station", "Royal Botanic Garden", "Foot of the Walk", "Portobello beach", "Portobello High School", "The Pitt, Granton", "Alien Bloc climbing centre", "Holyrood parkrun", "Portobello parkrun")], ]   # exceptions asked for
 pf <- read.csv(file.path(src, "poi_flows.csv")); pf <- pf[pf$point %in% pp$point, ]
 if (!"entrance" %in% names(pp)) pp$entrance <- ""
 pp$entrance[is.na(pp$entrance)] <- ""
 names_p <- unique(pp$point)   # a place with several entrances (Waverley) has one row for each
 pf$name[is.na(pf$name)] <- ""; pf$k <- match(pf$point, names_p) - 1L
-for (v in c("all", "path")) pf[[v]] <- as.integer(signif(pf[[v]], 2))
+pv <- c("all", "path", "walk", "walk_path", "bike", "bike_path")
+for (v in pv) pf[[v]] <- as.integer(signif(pf[[v]], 2))
 pf$link <- paste(pf$lon1, pf$lat1, pf$lon2, pf$lat2, pf$type == "path")
-pf <- pf[pf$link %in% pf$link[pf$all >= 500 | pf$path >= 250], ]
+pf <- pf[pf$link %in% pf$link[pmax(pf$all, pf$walk, pf$bike) >= 500 | pmax(pf$path, pf$walk_path, pf$bike_path) >= 250], ]
 pf <- pf[order(pf$link, pf$k), ]
-vals <- vapply(split(paste(pf$k, pf$all, pf$path, sep = ","), pf$link), paste, "", collapse = ",")
+vals <- vapply(split(do.call(paste, c(pf[c("k", pv)], sep = ",")), pf$link), paste, "", collapse = ",")
 one <- pf[match(names(vals), pf$link), ]
 s <- st_sfc(lapply(seq_len(nrow(one)), \(i) st_linestring(rbind(c(one$lon1[i], one$lat1[i]), c(one$lon2[i], one$lat2[i])))))
 social <- unname(unlist(lapply(split(seq_len(nrow(one)), paste(one$type == "path", one$name, vals, sep = "|")), \(i) {
@@ -155,6 +157,6 @@ social <- unname(unlist(lapply(split(seq_len(nrow(one)), paste(one$type == "path
 }), recursive = FALSE, use.names = FALSE))
 places <- lapply(names_p, \(nm) { x <- pp[pp$point == nm, ]
   c(list(name = nm, spots = lapply(seq_len(nrow(x)), \(i) list(lon = x$lon[i], lat = x$lat[i], entrance = x$entrance[i]))),
-    as.list(ps[ps$point == nm, c("residents_within", "residents_via_path")])) })
+    as.list(ps[ps$point == nm, c("residents_within", "residents_via_path", "on_foot", "on_foot_via_path", "cycle_within", "cycle_via_path")])) })
 jsonlite::write_json(list(places = places, lines = social), "maps/powderhall-poi.json", auto_unbox = TRUE, digits = NA)
 message("Wrote the site tables to ", out, ", maps/powderhall.json and maps/powderhall-flows.json (", length(lines), " lines)")

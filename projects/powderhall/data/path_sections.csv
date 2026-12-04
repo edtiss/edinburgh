@@ -1,16 +1,16 @@
 "id","line","from","to","length_m","bike","car","walk","cwalk","total_potential"
-1,"Powderhall path","Chancelot Path","Redbraes",358,568,669,26,2,930
-2,"Powderhall path","Redbraes","Broughton Road",99,616,730,257,32,1254
-3,"Powderhall path","Broughton Road","Pilrig Heights",180,646,779,137,13,1179
-4,"Powderhall path","Pilrig Heights","Dryden Terrace (and Dryden Gait)",287,638,764,223,15,1251
-5,"Powderhall path","Dryden Terrace (and Dryden Gait)","Leith Walk",322,676,813,75,16,1165
-6,"Powderhall path","Leith Walk","Allanfield",304,1002,1135,272,41,1862
-7,"Powderhall path","Allanfield","Easter Road",250,1009,1136,283,43,1882
-8,"Powderhall path","Easter Road","Crawford Bridge (Albion Road)",164,894,1006,171,38,1587
-9,"Powderhall path","Crawford Bridge (Albion Road)","Lochend Park View and Moray Park Terrace",344,900,1014,110,24,1529
-10,"Powderhall path","Lochend Park View and Moray Park Terrace","Marionville Road",340,855,997,82,23,1447
-11,"Powderhall path","Marionville Road","Meadowbank Sports Centre",265,858,996,22,11,1384
-12,"Powderhall path","Meadowbank Sports Centre","Smokey Brae (Restalrig Road South)",290,845,975,27,12,1366
-13,"Abbeyhill western leg","Loop junction","Abbeyhill legs meet",472,63,72,150,35,267
-14,"Abbeyhill eastern leg","Loop junction","Abbeyhill legs meet",524,95,146,0,0,168
-15,"Abbeyhill extension","Loop junction / London Road","Abbeyhill",203,151,213,0,0,257
+1,"Powderhall path","Chancelot Path","Redbraes",358,603,712,148,23,1119
+2,"Powderhall path","Redbraes","Broughton Road",99,595,696,124,19,1077
+3,"Powderhall path","Broughton Road","Pilrig Heights",180,723,865,152,14,1315
+4,"Powderhall path","Pilrig Heights","Dryden Terrace (and Dryden Gait)",287,707,849,238,17,1378
+5,"Powderhall path","Dryden Terrace (and Dryden Gait)","Leith Walk",310,763,920,189,26,1425
+6,"Powderhall path","Leith Walk","Allanfield",316,1055,1173,433,60,2104
+7,"Powderhall path","Allanfield","Easter Road",233,1059,1171,448,64,2125
+8,"Powderhall path","Easter Road","Crawford Bridge (Albion Road)",184,1029,1142,313,66,1946
+9,"Powderhall path","Crawford Bridge (Albion Road)","Lochend Park View and Moray Park Terrace",342,952,1051,112,26,1602
+10,"Powderhall path","Lochend Park View and Moray Park Terrace","Marionville Road",367,994,1184,91,26,1690
+11,"Powderhall path","Marionville Road","Meadowbank Sports Centre",237,938,1083,49,16,1537
+12,"Powderhall path","Meadowbank Sports Centre","Smokey Brae (Restalrig Road South)",290,923,1064,39,15,1502
+13,"Abbeyhill western leg","Loop junction / Crawford Bridge (Albion Road)","Abbeyhill legs meet",394,88,96,128,24,276
+14,"Abbeyhill eastern leg","Loop junction / Lochend Park View and Moray Park Terrace","Abbeyhill legs meet",297,276,375,480,30,958
+15,"Abbeyhill extension","Loop junction / London Road","Abbeyhill",193,310,395,406,12,920
