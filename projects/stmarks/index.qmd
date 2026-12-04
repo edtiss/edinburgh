@@ -1,5 +1,5 @@
 ---
-words-version: 95794ef7c5a5bb1eceb964d8efa4385a
+words-version: fe2c0527f9f8dcb6c4c3b539f34ecda2
 title: "Who relies on St Mark's footbridge?"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
 date: 2026-12-03
