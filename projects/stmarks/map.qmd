@@ -1,0 +1,24 @@
+---
+words-version: 95794ef7c5a5bb1eceb964d8efa4385a
+title: "St Mark's footbridge: interactive map"
+description: "Routes to places across St Mark's footbridge, with it open and closed."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/words.R")
+say <- words("stmarks")
+source("R/site.R")
+```
+
+`r say("map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("stmarks", fill = TRUE)
+```

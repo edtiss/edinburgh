@@ -3,7 +3,7 @@
 source("R/words.R")
 source("R/dark_thumbnails.R")
 pages <- c(home = "index.qmd", about = "about.qmd", hangars = "projects/hangars/index.qmd",
-           `leith-walk` = "projects/picardy/index.qmd", powderhall = "projects/powderhall/index.qmd",
+           `leith-walk` = "projects/picardy/index.qmd", powderhall = "projects/powderhall/index.qmd", stmarks = "projects/stmarks/index.qmd",
            collisions = "projects/junction-costs/index.qmd", commuting = "projects/commuting/index.qmd",
            `just-eat` = "projects/justeat/index.qmd",
            energy = "projects/energy/index.qmd", housing = "projects/housing/index.qmd",

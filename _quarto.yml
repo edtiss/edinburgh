@@ -37,6 +37,12 @@ website:
             href: projects/powderhall/index.qmd
           - text: "Interactive map"
             href: projects/powderhall/map.qmd
+      - text: "St Mark's footbridge"
+        menu:
+          - text: "Analysis"
+            href: projects/stmarks/index.qmd
+          - text: "Interactive map"
+            href: projects/stmarks/map.qmd
       - text: "Cost of collisions"
         menu:
           - text: "Analysis"

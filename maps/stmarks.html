@@ -1,0 +1,149 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>St Mark's footbridge: routes to places</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<style>
+  /* Routes over the same grey background map as the cycle hangar map */
+  .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
+  :root{--bg:#f4f5f6;--panel:#fff;--fg:#1b2127;--muted:#5d6a75;--line:#cfd5da;--ramp:#1b2127;
+    --c-all:#CD534C;--c-pbike:#4A6990;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#0073C2;--c-detour:#EFC000}
+  body.ui-dark{--bg:#101316;--panel:#14171c;--fg:#e8ecef;--muted:#a9b3bc;--line:#38414a;--ramp:#e8ecef;
+    --c-all:#CD534C;--c-pbike:#7AA6DC;--c-pwalk:#EFC000;--c-walk:#8F7700;--c-bike:#7AA6DC;--c-detour:#EFC000;color-scheme:dark}
+  html,body{height:100%;margin:0;font-family:Inter,system-ui,sans-serif;color:var(--fg);background:var(--bg)}
+  #wrap{position:relative;height:100%;min-height:480px}
+  #map{position:absolute;inset:0;background:var(--bg);font-family:inherit}
+  .panel{position:absolute;z-index:1000;top:12px;left:12px;width:290px;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);
+    border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:13px;line-height:1.35}
+  .modes{display:flex;flex-direction:column;gap:6px}
+  .modes label{display:flex;align-items:center;gap:8px;cursor:pointer}
+  .modes input{margin:0;accent-color:var(--c-bike)}
+  .key{display:flex;align-items:center;gap:8px}
+  .key .sw:nth-of-type(2){margin-left:8px}
+  .sw{width:18px;height:5px;border-radius:3px;flex:none}
+  #modes,#places{border-top:1px solid var(--line);padding-top:8px}
+  .tabs{display:flex;border-bottom:1px solid var(--line);gap:4px}
+  .tabs button{flex:1;font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:2px 0 6px;cursor:pointer}
+  .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--c-bike)}
+  .tabs #t-social[aria-selected=true]{border-bottom-color:var(--c-bike)}
+  .tab{display:flex;flex-direction:column;gap:8px;min-height:0}
+  #places{max-height:min(230px,30vh);overflow:auto;border-top:1px solid var(--line);padding-top:8px}
+  .key{flex-wrap:wrap}.key span.item{display:flex;align-items:center;gap:8px;margin-right:6px}
+  #placeinfo{margin:0;max-height:18vh;overflow:auto}
+  [hidden]{display:none!important}
+  .note{margin:0;font-size:12px;line-height:1.4;color:var(--muted)}
+  .leaflet-tooltip{font-family:Inter,system-ui,sans-serif;background:var(--panel);color:var(--fg);border-color:var(--line)}
+  .leaflet-tooltip::before{display:none}
+  .leaflet-bar a{background:var(--panel);color:var(--fg);border-color:var(--line)}
+  .leaflet-container .leaflet-control-attribution{background:var(--panel);color:var(--muted);font-size:11px}
+  @media (max-width:560px){.panel{width:auto;right:auto;max-width:calc(100% - 24px);font-size:12px;padding:8px 10px;gap:6px}.modes{gap:3px}.note{display:none}#places{max-height:20vh}#placeinfo{max-height:10vh}}
+  body.max .panel{top:56px}
+</style></head><body>
+</head><body>
+<div id="wrap"><div id="map" role="region" aria-label="Map of routes to places across St Mark's footbridge"></div>
+<div class="panel">
+  <div class="tabs" id="state" role="tablist" aria-label="Footbridge"><button type="button" role="tab" data-closed="0" aria-selected="true">Bridge open</button><button type="button" role="tab" data-closed="1" aria-selected="false">Bridge closed</button></div>
+  <div class="key"><span class="item"><span class="sw" style="background:var(--c-all)"></span>St Mark&rsquo;s footbridge</span><span class="item"><span class="sw" style="background:var(--c-bike)"></span>Social trips</span><span class="item" id="key-detour" hidden><span class="sw" style="background:var(--c-detour)"></span>Extra on the way round</span></div>
+  <div class="modes" id="places"></div>
+  <p id="placeinfo"></p>
+  <p class="note">Counts Edinburgh residents who live close enough to walk or cycle to each place and whose best route crosses the footbridge, traced from home. Switch to closed to see the same people&rsquo;s routes without it. It shows who could make the trip, not how many do. Widths are scaled to the busiest street in view. Click a yellow dot to choose a place.</p>
+</div></div>
+<script src="../assets/sun.js"></script>
+<script src="../assets/leaflet/leaflet.js"></script>
+<script src="../assets/edmap/edmap.js"></script>
+<script>
+(function () {
+  if (/[?&]embed=1/.test(location.search)) document.body.classList.add('embed');
+  var data, place = 0, closed = false;
+  var el = function (id) { return document.getElementById(id); };
+  var css = function (n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); };
+  var fmt = function (n) { return Math.round(n).toLocaleString('en-GB'); };
+  var hundred = function (n) { return fmt(Math.round(n / 100) * 100); };
+  var map = L.map('map', {zoomControl: false, preferCanvas: true, zoomSnap: 0.25}).setView([55.955, -3.17], 13);
+  L.control.zoom({position: 'topright'}).addTo(map);
+  map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution('Routes from OpenStreetMap data and the 2022 census; model and map by @edtiss');
+  map.createPane('entries').style.zIndex = 430;
+  var renderer = L.canvas({padding: 0.5, tolerance: 4}), dots = L.svg({pane: 'entries'});
+  var lines = L.featureGroup().addTo(map), spots = L.featureGroup().addTo(map);
+  // line = [coordinates, is the bridge, name, [place, residents with the bridge open, residents with it closed, ...]]
+  function counts(l) {
+    var v = l[3];
+    for (var i = 0; i < v.length; i += 3) if (v[i] === place) return [v[i + 1], v[i + 2]];
+    return [0, 0];
+  }
+  var points = function (c) { var p = []; for (var i = 0; i < c.length; i += 2) p.push([c[i + 1], c[i]]); return p; };
+  // blue: every route from home, with the bridge open or closed; closed also has yellow on top for what each street gains; red: the bridge (dashed when closed)
+  function draw() {
+    if (!data) return;
+    lines.clearLayers();
+    var blue = css('--c-bike'), yellow = css('--c-detour'), red = css('--c-all'), bridge = [];
+    var shown = data.lines.map(function (l) { return [l, counts(l)]; });
+    shown.filter(function (d) { return d[0][1] === 1; }).forEach(function (d) { bridge.push(d[0]); });
+    shown = shown.filter(function (d) { return d[0][1] !== 1 && (d[1][0] > 0 || d[1][1] > 0); });
+    var max = shown.reduce(function (m, d) { return Math.max(m, d[1][0], d[1][1]); }, 1);
+    function stroke(d, n, colour) {
+      var l = d[0];
+      L.polyline(points(l[0]), {renderer: renderer, color: colour, weight: (colour === yellow ? 1.1 : 0.4) + 9 * n / max, opacity: 0.85, lineCap: 'round'})
+        .bindTooltip('<b>' + String(l[2] || 'Unnamed street or path').replace(/[<&]/g, '') + '</b><br>Bridge open: ' + fmt(d[1][0]) + '<br>Bridge closed: ' + fmt(d[1][1]) +
+          '<br><span style="opacity:.75">resident routes to this place</span>', {sticky: true}).addTo(lines);
+    }
+    var now = closed ? 1 : 0;
+    shown.filter(function (d) { return d[1][now] > 0; }).sort(function (p, q) { return p[1][now] - q[1][now]; }).forEach(function (d) { stroke(d, d[1][now], blue); });
+    if (closed) shown.filter(function (d) { return d[1][1] - d[1][0] > 0.05 * d[1][1]; }).sort(function (p, q) { return (p[1][1] - p[1][0]) - (q[1][1] - q[1][0]); })
+      .forEach(function (d) { stroke(d, d[1][1] - d[1][0], yellow); });
+    bridge.forEach(function (l) { L.polyline(points(l[0]), {renderer: dots, pane: 'entries', color: red, weight: closed ? 4 : 8, opacity: 1, lineCap: closed ? 'butt' : 'round', dashArray: closed ? '4 4' : null}).addTo(lines); });
+    L.circleMarker(data.bridge, {renderer: dots, pane: 'entries', radius: 12, color: red, weight: 2.5, fillOpacity: 0})
+      .bindTooltip('St Mark\u2019s footbridge (' + (closed ? 'closed' : 'open') + ')', {direction: 'top', offset: [0, -10]}).addTo(lines);
+  }
+  function paintSpots() {
+    spots.clearLayers();
+    if (!data) return;
+    data.places.forEach(function (p, i) {
+      var on = i === place;
+      L.circleMarker([p.lat, p.lon], {renderer: dots, pane: 'entries', radius: on ? 10 : 6, color: css('--fg'), weight: on ? 3 : 1, fillColor: '#EFC000', fillOpacity: on ? 1 : 0.75})
+        .bindTooltip(p.name, {direction: 'top', offset: [0, -8]}).on('click', function () { choose(i); }).addTo(spots);
+    });
+  }
+  function describe() {
+    var p = data.places[place], text = '<b>' + p.name + '</b>: ' + hundred(p.residents_within_open) + ' residents in range, ' + hundred(p.residents_via_bridge) + ' using the footbridge.';
+    if (p.walk_via_bridge >= 100) text += ' With it closed, walking is ' + fmt(Math.abs(p.walk_extra_m)) + ' m ' + (p.walk_extra_m < 0 ? 'shorter on average, along busier streets.' : 'further on average.');
+    if (p.cycle_via_bridge >= 100) text += ' By bike it is ' + fmt(Math.abs(p.cycle_extra_m)) + ' m ' + (p.cycle_extra_m < 0 ? 'shorter, along busier streets.' : 'further.');
+    el('placeinfo').innerHTML = text;
+  }
+  function choose(i) {   // one place at a time
+    place = i;
+    var box = el('places').querySelector('input[value="' + i + '"]');
+    if (box) box.checked = true;
+    describe(); draw(); paintSpots();
+  }
+  function open_view() {   // open on north and east Edinburgh, as the Powderhall map does
+    var narrow = window.innerWidth < 560, h = document.querySelector('.panel').offsetHeight;
+    map.fitBounds([[55.925, -3.255], [55.99, -3.095]], narrow ? {paddingTopLeft: [6, h + 16], animate: false} : {paddingTopLeft: [300, 10], animate: false});
+  }
+  var ground = EdMap.plainBase(map, map.getContainer());
+  function theme(dark) { document.body.classList.toggle('ui-dark', dark); ground.show(dark ? 'dark' : 'light'); draw(); paintSpots(); }
+  theme((EdMap.urlTheme() || (EdMap.systemDark() ? 'dark' : 'light')) === 'dark');
+  window.addEventListener('message', function (e) { if (e.data && e.data.edmapTheme && !EdMap.urlTheme()) theme(e.data.edmapTheme === 'dark'); });
+  fetch('stmarks.json').then(function (r) { return r.json(); }).then(function (d) {
+    data = d;
+    d.places.forEach(function (p, i) {
+      var label = document.createElement('label'), box = document.createElement('input');
+      box.type = 'radio'; box.name = 'place'; box.value = i;
+      label.appendChild(box); label.appendChild(document.createTextNode(p.name)); el('places').appendChild(label);
+    });
+    choose(0); open_view();
+  }).catch(function () { var n = document.querySelector('.note'); n.style.display = 'block'; n.textContent = 'The route data did not load. Reload the page to try again.'; });
+  el('places').addEventListener('change', function (e) { choose(+e.target.value); });
+  el('state').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    closed = b.dataset.closed === '1';
+    el('state').querySelectorAll('button').forEach(function (o) { o.setAttribute('aria-selected', o === b); });
+    el('key-detour').hidden = !closed;
+    draw();
+  });
+  if (window.parent !== window) window.parent.postMessage({edmapReady: true}, '*');
+})();
+</script></body></html>

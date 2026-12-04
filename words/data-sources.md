@@ -62,6 +62,14 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Cycle survey, Leith Walk | [Cycling Scotland](https://www.cycling.scot/opendata) 48-hour survey | September 2025 |
 | Walking and cycling counts | Leith Connections 12-month data report, City of Edinburgh Council and AECOM | 2024 |
 
+## St Mark's footbridge
+
+| Data | Source | Dates |
+|---|---|---|
+| Population by output area | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022 |
+| Roads and paths | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | |
+| Closure of the footbridge | [The Edinburgh Reporter](https://theedinburghreporter.co.uk/2026/10/community-councils-want-council-to-move-more-quickly-on-st-marks-footbridge/) | October 2026 |
+
 ## Cost of collisions
 
 | Data | Source | Dates |

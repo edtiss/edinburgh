@@ -16,6 +16,12 @@
   image: thumbnail.png
   date: 2026-11-28
 
+- slug: stmarks
+  title: "St Mark's footbridge"
+  description: "Who relies on the closed footbridge in St Mark's Park."
+  image: thumbnail.png
+  date: 2026-12-03
+
 - slug: junction-costs
   title: "Cost of collisions"
   description: "What road collisions cost Edinburgh, who does the hurting, and the most dangerous places."

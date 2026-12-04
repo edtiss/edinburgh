@@ -1,0 +1,80 @@
+---
+words-version: 95794ef7c5a5bb1eceb964d8efa4385a
+title: "Who relies on St Mark's footbridge?"
+subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
+date: 2026-12-03
+date-modified: 2026-12-04
+categories: [Walking, Cycling, Map]
+image: thumbnail.png
+description: "Who lives near the closed footbridge in St Mark's Park, which places it serves, and how much further the other way is."
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/site.R")
+source("R/words.R")
+say <- words("stmarks")
+source("R/edchart.R")
+library(tidyverse)
+dir <- "projects/stmarks/data"
+poi <- read_csv(file.path(dir, "poi_summary.csv"), show_col_types = FALSE)
+pe  <- read_csv(file.path(dir, "people.csv"), show_col_types = FALSE)
+val <- function(m) pe$value[pe$measure == m]
+fmt <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
+at  <- function(p, col = "residents_via_bridge") poi[[col]][poi$point == p]
+top <- poi |> filter(residents_via_bridge >= 500) |> arrange(desc(residents_via_bridge))
+walked <- top |> filter(walk_via_bridge >= 500)
+```
+
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of routes across St Mark's footbridge and the way round"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of routes across St Mark's footbridge and the way round"}](map.html)
+
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
+:::
+
+::: findings
+<div class="yellow"><b>`r fmt(val("within_5min_cycle"))`</b><span>`r say("finding_cycle")`</span></div>
+<div class="blue"><b>`r fmt(val("bridge_on_route_to_a_place"), 1000)`</b><span>`r say("finding_places", places = val("places"))`</span></div>
+<div class="red"><b>`r fmt(val("within_5min_walk"))`</b><span>`r say("finding_walk")`</span></div>
+:::
+
+`r say("intro")`
+
+## `r say("heading_places")`
+
+`r say("places", park = fmt(at("St Mark's Park"), 1000), park_lose = fmt(at("St Mark's Park", "lose_reach"), 1000), crematorium = fmt(at("Warriston Crematorium"), 1000), easter = fmt(at("Easter Road stadium"), 1000), fiveways = fmt(at("Fiveways Junction"), 1000), tram = fmt(at("McDonald Road tram stop"), 1000))`
+
+```{r places-chart}
+edchart_bars(top$point, top$residents_via_bridge, format = function(v) fmt(v), colours = jco_names[["red"]],
+             title = say("chart_places"), subtitle = say("chart_places_sub"), source = "2022 census, OpenStreetMap")
+```
+
+## `r say("heading_detour")`
+
+`r say("detour", high = fmt(max(walked$walk_extra_m), 10), park_walk = fmt(at("St Mark's Park", "walk_extra_m"), 10), park_cycle = fmt(at("St Mark's Park", "cycle_extra_m"), 10))`
+
+```{r detour-table}
+metres <- function(m, n) ifelse(n >= 100, paste(fmt(m, 10), "m"), "")
+count <- function(n) ifelse(n >= 100, fmt(n), "–")
+top |> transmute(Place = point, `Walking across` = count(walk_via_bridge), `Extra walk` = metres(walk_extra_m, walk_via_bridge),
+                 `Cycling across` = count(cycle_via_bridge), `Extra ride` = metres(cycle_extra_m, cycle_via_bridge)) |>
+  knitr::kable(align = "lrrrr", caption = say("table_caption"))
+```
+
+## `r say("heading_model")`
+
+`r say("model", places = val("places"), walk_limit = "3.4", cycle_limit = "8")`
+
+## `r say("heading_limits")`
+
+`r say("limits", any = fmt(val("bridge_on_route_to_a_place"), 1000))`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- Population by output area: 2022 Census, National Records of Scotland (OGL)
+- Roads and paths: © OpenStreetMap contributors (ODbL)
+- Closure: [The Edinburgh Reporter, October 2026](https://theedinburghreporter.co.uk/2026/10/community-councils-want-council-to-move-more-quickly-on-st-marks-footbridge/)
+- Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
+:::
