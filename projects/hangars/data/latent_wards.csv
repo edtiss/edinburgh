@@ -1,18 +1,18 @@
-"ward","flats","want_today","could_want_lower","could_want_upper"
-"Leith Walk",16486,1456,1535,3225
-"City Centre",14259,608,1257,2789
-"Sighthill / Gorgie",12751,256,826,2494
-"Forth",11106,364,1024,2172
-"Leith",11031,679,1017,2158
-"Craigentinny / Duddingston",10634,353,917,2080
-"Southside / Newington",10394,672,1591,2033
-"Morningside",10355,1316,1686,2025
-"Inverleith",9821,527,825,1921
-"Fountainbridge / Craiglockhart",8637,352,955,1689
-"Portobello / Craigmillar",7375,385,661,1443
-"Pentland Hills",5568,10,236,1089
-"Liberton / Gilmerton",5487,6,287,1073
-"Corstorphine / Murrayfield",5106,72,435,999
-"Almond",4563,11,203,892
-"Drum Brae / Gyle",3902,7,122,763
-"Colinton / Fairmilehead",3412,9,223,667
+"ward","flats","spaces_now","want_today","could_want_lower","could_want_upper"
+"Leith Walk",16486,318,1456,1535,3225
+"City Centre",14259,114,608,1257,2789
+"Sighthill / Gorgie",12751,66,256,826,2494
+"Forth",11106,102,364,1024,2172
+"Leith",11031,162,679,1017,2158
+"Craigentinny / Duddingston",10634,78,353,917,2080
+"Southside / Newington",10394,180,672,1591,2033
+"Morningside",10355,336,1316,1686,2025
+"Inverleith",9821,84,527,825,1921
+"Fountainbridge / Craiglockhart",8637,60,352,955,1689
+"Portobello / Craigmillar",7375,126,385,661,1443
+"Pentland Hills",5568,24,10,236,1089
+"Liberton / Gilmerton",5487,0,6,287,1073
+"Corstorphine / Murrayfield",5106,12,72,435,999
+"Almond",4563,0,11,203,892
+"Drum Brae / Gyle",3902,0,7,122,763
+"Colinton / Fairmilehead",3412,0,9,223,667

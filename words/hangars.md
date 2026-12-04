@@ -81,17 +81,17 @@ Latent demand, upper estimate
 @@ key_lower
 Latent demand, lower estimate
 
+@@ key_provided
+Spaces provided now
+
 @@ key_now
 Demand now
-
-@@ chart_trend_latent_sub
-Spaces filled plus waiting lists, 2016 to 2026. The latent estimates also count requests for new hangars
 
 @@ chart_ward_latent
 Latent demand for cycle hangars by Edinburgh ward
 
 @@ chart_ward_latent_sub
-Households wanting a space now (including requests, adjusted for duplication) and how many could, 2026
+Spaces provided, households wanting one now (including requests, adjusted for duplication) and how many could, 2026
 
 @@ heading_latent
 Latent demand

@@ -92,7 +92,9 @@ bounds <- rbind(head_range$row, range_at(300)$row)          # at 800 m almost no
 wards <- st_make_valid(st_transform(st_read("projects/hangars/data/wards.geojson", quiet = TRUE), 27700))
 ward_of <- function(d) factor(wards$Ward_Name[st_nearest_feature(st_as_sf(d[, c("x", "y")], coords = c("x", "y"), crs = 27700), wards)], wards$Ward_Name)
 by_ward <- function(v, w) { t <- tapply(v, w, sum); t[is.na(t)] <- 0; round(as.vector(t)) }
+each <- read.csv("projects/hangars/data/provided.csv")$spaces_each                      # spaces in a hangar
 ward <- data.frame(ward = wards$Ward_Name, flats = by_ward(o$flats, ward_of(o)),
+                   spaces_now = by_ward(rep(each, nrow(x)), ward_of(as.data.frame(x))),
                    want_today = by_ward(c(s$total_demand_26_adj, r$Requests_26), c(ward_of(s), ward_of(r))))
 ward$could_want_lower <- by_ward(head_range$lower, ward_of(o))
 ward$could_want_upper <- by_ward(head_range$upper, ward_of(o))
