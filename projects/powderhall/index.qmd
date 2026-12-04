@@ -1,5 +1,5 @@
 ---
-words-version: 111fbb782aeecbc1950549e29c67e6a0
+words-version: 063ba6d83a1f6f761cb48267f5c118a5
 title: "How many people would use the Powderhall path?"
 subtitle: "A proposed extension to Edinburgh's excellent path network, following the course of a disused railway."
 date: 2026-11-28
