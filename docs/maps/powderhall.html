@@ -77,10 +77,11 @@
   .modes{display:flex;flex-direction:column;gap:6px}
   .modes label{display:flex;align-items:center;gap:8px;cursor:pointer}
   .modes input{margin:0;accent-color:var(--c-bike)}
+  .modes.row{flex-direction:row;gap:16px}
   .key{display:flex;align-items:center;gap:8px}
   .key .sw:nth-of-type(2){margin-left:8px}
   .sw{width:18px;height:5px;border-radius:3px;flex:none}
-  #modes,#places{border-top:1px solid var(--line);padding-top:8px}
+  #modes,#sscope,#places{border-top:1px solid var(--line);padding-top:8px}
   .tabs{display:flex;border-bottom:1px solid var(--line);gap:4px}
   .tabs button{flex:1;font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:2px 0 6px;cursor:pointer}
   .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--c-bike)}
@@ -120,13 +121,18 @@
   </div>
   <div class="tab" id="social" hidden>
     <div class="key"><span class="sw" style="background:var(--c-all)"></span>Powderhall path<span class="sw" style="background:var(--c-bike)"></span>Social trips</div>
+    <div class="modes row" id="smode" role="radiogroup" aria-label="How people travel">
+      <label><input type="radio" name="smode" value="1" checked>All</label>
+      <label><input type="radio" name="smode" value="3">Walking</label>
+      <label><input type="radio" name="smode" value="5">Cycling</label>
+    </div>
     <div class="modes" id="sscope">
       <label><input type="radio" name="sscope" value="0">All social trips</label>
       <label><input type="radio" name="sscope" value="1" checked>Only social trips using the Powderhall path</label>
     </div>
     <div class="modes" id="places"></div>
     <p id="placeinfo"></p>
-    <p class="note">Counts Edinburgh residents who live close enough to walk or cycle to each place. It shows who could make the trip, not how many do. Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus Waverley station, the Royal Botanic Garden and the Foot of the Walk. Social routes favour quiet and traffic-free ways over shorter ones. Waverley is reached by its nearest entrance. Click a yellow dot to choose a place.</p>
+    <p class="note">Counts Edinburgh residents who live close enough to walk or cycle to each place. It shows who could make the trip, not how many do. Walking is everyone within 3.4 km on foot; cycling is everyone within 8 km by bike. All counts each person once: on foot if close enough to walk, otherwise by bike. Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus a few chosen others such as Waverley station and the parkruns. Social routes favour quiet and traffic-free ways over shorter ones. Waverley is reached by its nearest entrance. Click a yellow dot to choose a place.</p>
   </div>
 </div></div>
 <script src="../assets/sun.js"></script>
@@ -160,7 +166,8 @@
   var lines = L.featureGroup().addTo(map), entries = L.featureGroup().addTo(map);
 
   // social trips: residents routes to the chosen places, on one width scale for every place
-  var social = null, tab = 'commutes', chosen = {}, spath = 1, spots = L.featureGroup().addTo(map);
+  // each place has 7 numbers on a line: its number, then (all, using the path) for all, walking and cycling
+  var social = null, tab = 'commutes', chosen = {}, spath = 1, smode = 1, spots = L.featureGroup().addTo(map);
   var el = function (id) { return document.getElementById(id); };
   var hundred = function (n) { return fmt(Math.round(n / 100) * 100); };
   function drawSocial() {
@@ -168,7 +175,7 @@
     var col = css('--c-bike'), red = css('--c-all');   // same widths as the commute views
     var shown = social.lines.map(function (l) {
       var v = l[3], n = 0;
-      for (var i = 0; i < v.length; i += 3) if (chosen[v[i]]) n += v[i + 1 + spath];
+      for (var i = 0; i < v.length; i += 7) if (chosen[v[i]]) n += v[i + smode + spath];
       return [l, n];
     }).filter(function (d) { return d[1] >= 250; });
     var max = shown.reduce(function (m, d) { return Math.max(m, d[1]); }, 1);   // widths scaled to the busiest street in view
@@ -194,7 +201,9 @@
   function describe() {
     if (!social) return;
     var text = social.places.filter(function (p, i) { return chosen[i]; }).map(function (p) {
-      return '<b>' + p.name + '</b>: ' + hundred(p.residents_within) + ' residents in range, ' + hundred(p.residents_via_path) + ' using the path';
+      var c = {1: ['residents_within', 'residents_via_path', 'in range'], 3: ['on_foot', 'on_foot_via_path', 'in walking range'],
+        5: ['cycle_within', 'cycle_via_path', 'in cycling range']}[smode];
+      return '<b>' + p.name + '</b>: ' + hundred(p[c[0]]) + ' residents ' + c[2] + ', ' + hundred(p[c[1]]) + ' using the path';
     });
     el('placeinfo').innerHTML = text.join('<br>') || 'Choose a place.';
   }
@@ -270,6 +279,7 @@
   el('t-social').addEventListener('click', function () { show('social'); });
   el('places').addEventListener('change', function (e) { choose(+e.target.value); });
   el('sscope').addEventListener('change', function (e) { spath = +e.target.value; draw(); });
+  el('smode').addEventListener('change', function (e) { smode = +e.target.value; describe(); draw(); });
   document.getElementById('modes').addEventListener('change', function (e) { mode = e.target.value; draw(); });
   document.getElementById('scope').addEventListener('change', function (e) { off = +e.target.value; draw(); });
   if (window.parent !== window) window.parent.postMessage({edmapReady: true}, '*');
