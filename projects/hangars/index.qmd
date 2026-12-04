@@ -1,5 +1,5 @@
 ---
-words-version: f235afe7ffebea43e4d83ac426d93eeb
+words-version: fad2ada1011a371dd213922577f3808c
 title: "Edinburgh's cycle storage challenge"
 subtitle: "Around 7,000 people want a spot in a cycle hangar. Only about 1,700 spaces are provided."
 date: 2026-11-28
@@ -29,6 +29,28 @@ fmt <- function(x) format(round(x), big.mark = ",")
 want <- function(y) tot(hang[[paste0("total_demand_", y, "_adj")]]) + tot(req[[paste0("Requests_", y)]])
 h100 <- function(x) fmt(round(x, -2))
 prov <- read_csv(file.path(dir, "provided.csv"), show_col_types = FALSE)
+# latent demand (pipeline/latent_demand.R): the 500 m row is the headline, the 300 m row a check
+lat <- read_csv(file.path(dir, "latent_range.csv"), show_col_types = FALSE)
+main <- lat[lat$metres_around == 500, ]; check <- lat[lat$metres_around == 300, ]
+# a demand chart with an option to show latent demand
+option <- function(id, now, latent) {
+  button <- function(pick, label, on) paste0('<label><input type="radio" name="', id, '" class="pick-', pick, '"', if (on) " checked", "> ", label, "</label>")
+  raw <- function(x) paste0("```{=html}\n", paste(as.character(x), collapse = "\n"), "\n```\n\n")
+  cat("::::: {.mode-toggle}\n\n",
+      raw(paste0('<div class="mode-pick">', button("now", say("option_now"), TRUE), button("latent", say("option_latent"), FALSE), "</div>")),
+      ":::: {.view-now}\n\n", raw(now), "::::\n\n",
+      ":::: {.view-latent}\n\n::: {.callout-important appearance=\"simple\"}\n", say("latent_warning"), "\n:::\n\n", raw(latent), "::::\n\n:::::\n", sep = "")
+}
+```
+
+```{=html}
+<style>
+.mode-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+.mode-pick label { border: 1px solid currentColor; border-radius: 4px; padding: .2rem .8rem; cursor: pointer; opacity: .65; }
+.mode-pick label:has(input:checked) { opacity: 1; font-weight: 600; }
+.mode-toggle .view-latent, .mode-toggle:has(.pick-latent:checked) .view-now { display: none; }
+.mode-toggle:has(.pick-latent:checked) .view-latent { display: block; }
+</style>
 ```
 
 
@@ -60,13 +82,18 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage
 `r say("trend")`
 
 ```{r trend}
+#| output: asis
 # the council's yearly log records total demand (spaces filled + waiting list)
 tr <- read_csv(file.path(dir, "trend.csv"), show_col_types = FALSE) |>
   filter(!is.na(Value), Metric %in% c("Spaces filled", "Total demand (spaces filled + waiting list)")) |>
   mutate(Metric = recode(Metric, "Total demand (spaces filled + waiting list)" = "Total demand"))
-edchart_lines(tr$date, tr$Metric, tr$Value, colours = c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]]),
-              title = say("chart_trend"), subtitle = say("chart_trend_sub"),
-              source = "City of Edinburgh Council (Freedom of Information)", years = seq(2018, 2026, 2))
+base <- c("Total demand" = jco_names[["red"]], "Spaces filled" = jco_names[["blue"]])
+trend_chart <- function(d, colours, subtitle, extra_source = NULL) edchart_lines(d$date, d$Metric, d$Value, colours = colours, title = say("chart_trend"),
+  subtitle = subtitle, source = paste(c("City of Edinburgh Council (Freedom of Information)", extra_source), collapse = ", "), years = seq(2018, 2026, 2))
+# the two latent estimates are single points at the latest date, not a trend
+extra <- tibble(date = max(tr$date), Metric = c(say("key_upper"), say("key_lower")), Value = c(main$upper, main$lower))
+option("trend-option", trend_chart(tr, base, say("chart_trend_sub")),
+       trend_chart(bind_rows(tr, extra), c(base, setNames(c(jco_names[["yellow"]], jco_names[["grey"]]), c(say("key_upper"), say("key_lower")))), say("chart_trend_latent_sub"), "Scotland's Census 2022"))
 ```
 
 ## `r say("heading_ward")`
@@ -74,20 +101,34 @@ edchart_lines(tr$date, tr$Metric, tr$Value, colours = c("Total demand" = jco_nam
 `r say("ward")`
 
 ```{r wards}
+#| output: asis
 w <- hang |> group_by(Ward) |> summarise(demand = tot(total_demand_26), filled = tot(spaces_filled_26), .groups = "drop") |>
   filter(demand > 0) |> arrange(desc(demand))
-edchart_bars(shares = TRUE, w$Ward, cbind("Spaces filled" = w$filled, "Waiting list" = w$demand - w$filled), colours = c(jco_names[["blue"]], jco_names[["red"]]),
+now <- edchart_bars(shares = TRUE, w$Ward, cbind("Spaces filled" = w$filled, "Waiting list" = w$demand - w$filled), colours = c(jco_names[["blue"]], jco_names[["red"]]),
              title = say("chart_ward"), subtitle = say("chart_ward_sub"),
              source = "City of Edinburgh Council (Freedom of Information)")
+lw <- read_csv(file.path(dir, "latent_wards.csv"), show_col_types = FALSE)
+vals <- cbind(lw$want_today, lw$could_want_lower, lw$could_want_upper)
+colnames(vals) <- c(say("key_now"), say("key_lower"), say("key_upper"))
+later <- edchart_groups(lw$ward, vals, colours = c(jco_names[["blue"]], jco_names[["grey"]], jco_names[["yellow"]]),
+             format = function(v) format(v, big.mark = ",", trim = TRUE),
+             title = say("chart_ward_latent"), subtitle = say("chart_ward_latent_sub"),
+             source = "City of Edinburgh Council (Freedom of Information), Scotland's Census 2022")
+option("ward-option", now, later)
 ```
 
 ## `r say("heading_limits")`
 
 `r say("limits", want = h100(want("26")), raw = fmt(tot(hang$waiting_list_26)), adjusted = fmt(tot(hang$waiting_list_26_adj)), inuse = fmt(tot(hang$spaces_filled_26)), requests = fmt(tot(req$Requests_26)), hangars = prov$hangars)`
 
+## `r say("heading_latent")`
+
+`r say("latent_method", lower = fmt(main$lower), upper = fmt(main$upper), rate = main$want_per_100_flats, areas = main$areas, flats = fmt(main$flats_in_those_areas), cycle_there = round(100 * main$cycle_to_work_there, 1), cycle_all = round(100 * main$cycle_to_work_all_flats, 1), lower300 = fmt(check$lower), upper300 = fmt(check$upper))`
+
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Hangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)
+- Households in flats and cycling to work by census output area: Scotland's Census 2022, National Records of Scotland (OGL)
 - Ward boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 :::

@@ -48,6 +48,7 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Data | Source | Dates |
 |---|---|---|
 | Spaces, waiting lists and requests | City of Edinburgh Council, Freedom of Information (above); [my earlier analysis](https://rpubs.com/edtiss/hangars) | 2016 to 2026 |
+| Households in flats and cycling to work | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022 |
 | Ward boundaries | City of Edinburgh Council (Open Government Licence) | |
 | Postcode locations | [Office for National Statistics](https://geoportal.statistics.gov.uk/) (Open Government Licence) | |
 

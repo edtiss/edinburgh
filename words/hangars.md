@@ -65,3 +65,40 @@ Spaces filled and waiting list, 2026
 
 @@ map_intro
 Red circles show demand at each hangar (spaces filled plus waiting list); blue circles show spaces filled. Switch to see where people have requested a new hangar.
+
+@@ option_now
+Current demand
+
+@@ option_latent
+Show latent demand
+
+@@ latent_warning
+Experimental: an estimate of what demand could be if there were many more hangars, not a forecast.
+
+@@ key_upper
+Latent demand, upper estimate
+
+@@ key_lower
+Latent demand, lower estimate
+
+@@ key_now
+Demand now
+
+@@ chart_trend_latent_sub
+Spaces filled plus waiting lists, 2016 to 2026. The latent estimates also count requests for new hangars
+
+@@ chart_ward_latent
+Latent demand for cycle hangars by Edinburgh ward
+
+@@ chart_ward_latent_sub
+Households wanting a space now (including requests, adjusted for duplication) and how many could, 2026
+
+@@ heading_latent
+Latent demand
+
+@@ latent_method
+Demand is much higher where there are already lots of hangars. If seeing them on the street is what leads people to want one, I estimate that between {lower} and {upper} households in flats could want a space with many more hangars across the city.
+
+For each census output area, I count the hangars and the households in flats within 500 metres. Where there are more than 10 hangars for every 1,000 such households, {rate} in every 100 want a space. The upper estimate applies that rate to every household in a flat. The lower estimate scales it by how much each area cycles to work: {cycle_there}% of people travelling to work cycle in those best supplied areas, against {cycle_all}% for households in flats across the city.
+
+The best supplied areas are a small sample: {areas} output areas with {flats} households in flats. Counting within 300 metres instead gives {lower300} to {upper300}. The council tends to put hangars where people ask for them, so some of the link will run that way round, and the true figure could be below the lower estimate. People can also only join a waiting list where there is a hangar.
