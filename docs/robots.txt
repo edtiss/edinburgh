@@ -1,1 +1,1 @@
-Sitemap: https://edtiss.github.io/edinburgh-analysis/sitemap.xml
+Sitemap: https://edtiss.github.io/edinburgh/sitemap.xml
