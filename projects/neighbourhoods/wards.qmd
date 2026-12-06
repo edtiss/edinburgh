@@ -1,5 +1,5 @@
 ---
-words-version: d41b5177bf602ff1f3f02344e8b41e3d
+words-version: 587fd5d73dcab1b86416d598cfb5e2e7
 title: "20-minute neighbourhoods by ward"
 subtitle: "How the walking, cycling and low traffic results differ across Edinburgh's 17 council wards."
 date: 2026-12-01
