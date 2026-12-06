@@ -8,7 +8,7 @@ src <- "E:/emtis/Documents/R code/on GitHub/powderhall/stmarks/data"
 if (exists("SM_SRC")) src <- SM_SRC
 out <- "projects/stmarks/data"
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
-for (f in c("poi_summary.csv", "people.csv")) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)
+for (f in c("poi_summary.csv", "people.csv", "commuting.csv", "with_powderhall.csv", "near_bridge.csv")) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)
 ps <- read.csv(file.path(src, "poi_summary.csv")); pp <- read.csv(file.path(src, "poi_points.csv"))
 pf <- read.csv(file.path(src, "poi_flows.csv")); pf$name[is.na(pf$name)] <- ""
 po <- read.csv(file.path(src, "poi_origins.csv"))

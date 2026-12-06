@@ -1,5 +1,5 @@
 ---
-words-version: ce859707f3778a4bccb2c8e03f8cce5b
+words-version: 5c213dd11dc79962d6ee53afdf139528
 title: "Who relies on St Mark's footbridge?"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
 date: 2026-12-03
@@ -20,6 +20,11 @@ library(tidyverse)
 dir <- "projects/stmarks/data"
 poi <- read_csv(file.path(dir, "poi_summary.csv"), show_col_types = FALSE)
 pe  <- read_csv(file.path(dir, "people.csv"), show_col_types = FALSE)
+nb  <- read_csv(file.path(dir, "near_bridge.csv"), show_col_types = FALSE)
+cm  <- read_csv(file.path(dir, "commuting.csv"), show_col_types = FALSE)
+pw  <- read_csv(file.path(dir, "with_powderhall.csv"), show_col_types = FALSE)
+nbv <- function(m) nb$people[nb$measure == m]
+com  <- function(g, col = "commuters") cm[[col]][cm$group == g]
 val <- function(m) pe$value[pe$measure == m]
 fmt <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
 at  <- function(p, col = "residents_via_bridge") poi[[col]][poi$point == p]
@@ -37,9 +42,14 @@ walked <- top |> filter(walk_via_bridge >= 500)
 ::: findings
 <div class="yellow"><b>`r fmt(val("within_5min_cycle"))`</b><span>`r say("finding_cycle")`</span></div>
 <div class="red"><b>`r fmt(val("within_5min_walk"))`</b><span>`r say("finding_walk")`</span></div>
+<div class="blue"><b>`r fmt(nbv("walk_800m"))`</b><span>`r say("finding_walk10")`</span></div>
 :::
 
 `r say("intro")`
+
+## `r say("heading_near")`
+
+`r say("near", walk5 = fmt(nbv("walk_400m")), walk10 = fmt(nbv("walk_800m")), walk15 = fmt(nbv("walk_1200m")), cycle5 = fmt(nbv("cycle_1250m")), cycle10 = fmt(nbv("cycle_2500m")))`
 
 ## `r say("heading_places")`
 
@@ -60,6 +70,25 @@ count <- function(n) ifelse(n >= 100, fmt(n), "–")
 top |> transmute(Place = point, `Walking across` = count(walk_via_bridge), `Extra walk` = metres(walk_extra_m, walk_via_bridge),
                  `Cycling across` = count(cycle_via_bridge), `Extra ride` = metres(cycle_extra_m, cycle_via_bridge)) |>
   knitr::kable(align = "lrrrr", caption = say("table_caption"))
+```
+
+## `r say("heading_commute")`
+
+`r say("commute", cycle = fmt(com("cycle commuters today"), 10), walk = fmt(com("walking commuters today"), 10), drive = fmt(com("drivers who could cycle"), 10), drive_walk = fmt(com("drivers who could walk"), 10), cycle_extra = fmt(com("cycle commuters today", "extra_m_mean"), 10), walk_extra = fmt(com("walking commuters today", "extra_m_mean"), 10), over250 = fmt(com("cycle commuters today", "commuters_over_250m_further") + com("drivers who could cycle", "commuters_over_250m_further"), 10))`
+
+## `r say("heading_powderhall")`
+
+```{r powderhall-table}
+pt <- pw |> filter(users >= 5000) |> arrange(desc(users))
+share <- pt$same_or_shorter / pt$users
+```
+
+`r say("powderhall", same_n = sum(share >= 0.9), n = nrow(pt), park = fmt(at("St Mark's Park"), 1000), park_same = fmt(pw$same_or_shorter[pw$point == "St Mark's Park"], 1000), park_far = fmt(pw$further_over_250[pw$point == "St Mark's Park"], 1000), park_lose = fmt(pw$lose_reach[pw$point == "St Mark's Park"], 100), warr = round(10 * (1 - share[pt$point == "Warriston Crematorium"])), pil = round(10 * (1 - share[pt$point == "Pilrig Park"])))`
+
+```{r powderhall-chart}
+pt |> transmute(Place = point, `Cross today` = fmt(users), `Within 100 m of today's route` = paste0(round(100 * share), "%"),
+                `More than 250 m further` = fmt(further_over_250, 10), `Out of range` = ifelse(lose_reach > 0, fmt(lose_reach, 10), "–")) |>
+  knitr::kable(align = "lrrrr", caption = say("table_caption_powderhall"))
 ```
 
 ## `r say("heading_model")`
