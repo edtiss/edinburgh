@@ -13,9 +13,6 @@ The routes from home to places across the bridge, and the way round.
 @@ finding_cycle
 people live within a five-minute cycle of the bridge
 
-@@ finding_places
-people have the bridge on their best route to at least one of {places} places
-
 @@ finding_walk
 people live within a five-minute walk
 
@@ -57,7 +54,8 @@ The old railway bridge nearby, on the line of the proposed Powderhall path, is g
 Uncertainty
 
 @@ limits
-This shows who could make each trip, not how many do. The total of {any} people depends on which places are on the list, and most of them are there because of St Mark's Park itself. I have not tried to estimate journeys across the bridge: commuting data misses most of what a park footbridge is used for. Lighting, steps, hills, road crossings and signs on the diversion are not included.
+This shows who could make each trip, not how many do. I have not tried to estimate journeys across the bridge: commuting data misses most of what a park footbridge is used for. Lighting, steps, hills, road crossings and signs on the diversion are not included.
 
 @@ map_intro
 St Mark's footbridge is shown in red. Blue lines show how people would get from home to a place across it; the thicker the line, the more people. Switch between bridge open and bridge closed; when closed, yellow marks the streets that gain people. Click a yellow dot to pick a place.
+

@@ -1,5 +1,5 @@
 ---
-words-version: fe2c0527f9f8dcb6c4c3b539f34ecda2
+words-version: ce859707f3778a4bccb2c8e03f8cce5b
 title: "Who relies on St Mark's footbridge?"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
 date: 2026-12-03
@@ -36,7 +36,6 @@ walked <- top |> filter(walk_via_bridge >= 500)
 
 ::: findings
 <div class="yellow"><b>`r fmt(val("within_5min_cycle"))`</b><span>`r say("finding_cycle")`</span></div>
-<div class="blue"><b>`r fmt(val("bridge_on_route_to_a_place"), 1000)`</b><span>`r say("finding_places", places = val("places"))`</span></div>
 <div class="red"><b>`r fmt(val("within_5min_walk"))`</b><span>`r say("finding_walk")`</span></div>
 :::
 
@@ -69,7 +68,7 @@ top |> transmute(Place = point, `Walking across` = count(walk_via_bridge), `Extr
 
 ## `r say("heading_limits")`
 
-`r say("limits", any = fmt(val("bridge_on_route_to_a_place"), 1000))`
+`r say("limits")`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
