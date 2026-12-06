@@ -1,5 +1,5 @@
 ---
-words-version: 1cbb75017ee8f5ebf55d7768a6959fd8
+words-version: 0d91cdbfc6b964afe77f46f6af0a8116
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
@@ -147,7 +147,7 @@ wants <- c("Own", "Social rent", "Rent privately", "Other or don't know")
 edchart_sankey(pf, left = c("Owners", "Renters"), right = wants,
                colours = c("Owners" = "#0073C2", "Renters" = "#CD534C", "Own" = "#0073C2", "Social rent" = "#EFC000", "Rent privately" = "#CD534C", "Other or don't know" = "#868686"),
                title = say("chart_preference"), subtitle = say("chart_preference_sub"), source = "Scottish Household Survey 2024",
-               heads = c("Now", "Would most like"), colour_by = "from", height = 460, unit = "of every 100,000 households",
+               heads = c("Now", "Would most like"), colour_by = "from", height = 460, unit = "of all households", as_share = TRUE,
                tip_text = function(now, want) paste0(now, " who would most like to: ", tolower(want)))
 ```
 

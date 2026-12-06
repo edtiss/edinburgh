@@ -128,7 +128,7 @@ edchart_waffle <- function(data, panels, colours, title, subtitle = NULL, source
 # `right` give each side's order, top down; `colours` named by node (ribbons take the
 # colour of where they end up, faint if nothing changes)
 edchart_sankey <- function(flows, left, right, colours, title, subtitle = NULL, source = NULL,
-                           heads = c("Now", "Could"), height = 520, gap = 22, unit = "commuters", tip_text = NULL, colour_by = "to") {
+                           heads = c("Now", "Could"), height = 520, gap = 22, unit = "commuters", tip_text = NULL, colour_by = "to", as_share = FALSE) {
   total <- sum(flows$n)
   stopifnot(all(flows$from %in% left), all(flows$to %in% right))
   scale <- (height - gap * (max(length(left), length(right)) - 1)) / total
@@ -144,16 +144,17 @@ edchart_sankey <- function(flows, left, right, colours, title, subtitle = NULL, 
   f <- f[order(match(f$to, right), match(f$from, left)), ]
   f$y1 <- R$top[match(f$to, right)] + (ave(f$n, f$to, FUN = cumsum) - f$n) * scale
   num <- function(x) .edc_num(round(x, -2))
+  amount <- function(x) if (as_share) paste0(ifelse(x / total < 0.005 & x > 0, "<1", round(100 * x / total)), "% ", unit) else paste(num(x), unit)   # as_share: show a share of the total, not a count
   same <- f$from == f$to
   ribbons <- paste0(vapply(order(!same), function(i) {          # unchanged ones underneath
-    tip <- paste0(f$from[i], if (same[i]) " now and could: " else paste0(" now, could be ", tolower(f$to[i]), ": "), num(f$n[i]), " ", unit)
-    if (!is.null(tip_text)) tip <- paste0(tip_text(f$from[i], f$to[i]), ": ", num(f$n[i]), " ", unit)
+    tip <- paste0(f$from[i], if (same[i]) " now and could: " else paste0(" now, could be ", tolower(f$to[i]), ": "), amount(f$n[i]))
+    if (!is.null(tip_text)) tip <- paste0(tip_text(f$from[i], f$to[i]), ": ", amount(f$n[i]))
     h <- f$n[i] * scale; a <- f$y0[i]; b <- f$y1[i]
     sprintf('<path class="%s" style="fill:%s" title="%s" d="M0,%.2fC50,%.2f 50,%.2f 100,%.2fL100,%.2fC50,%.2f 50,%.2f 0,%.2fZ"/>',
             if (same[i]) "same" else "", colours[[f[[colour_by]][i]]], .edc_esc(tip), a, a, b, b, b + h, b + h, a + h, a + h)
   }, ""), collapse = "")
   side <- function(B, cls, head) paste0('<div class="edc-sk-', cls, '">', paste0(
-    '<span style="top:', sprintf("%.2f", B$top + B$h / 2), 'px" title="', .edc_esc(paste0(B$node, ", ", tolower(head), ": ", num(B$n), " ", unit)), '">',
+    '<span style="top:', sprintf("%.2f", B$top + B$h / 2), 'px" title="', .edc_esc(paste0(B$node, ", ", tolower(head), ": ", amount(B$n))), '">',
     .edc_esc(B$node), " <b>", ifelse(B$n / total < 0.005 & B$n > 0, "&lt;1", round(100 * B$n / total)), "%</b></span>", collapse = ""), "</div>")
   bars <- function(B, cls) paste0('<i class="', cls, '" style="top:', sprintf("%.2f", B$top), "px;height:", sprintf("%.2f", B$h),
                                   "px;background:", unname(colours[B$node]), '"></i>', collapse = "")
