@@ -1,5 +1,5 @@
 ---
-words-version: 1cbb75017ee8f5ebf55d7768a6959fd8
+words-version: 5e1a72fad28eaeaae67739b5096e74c0
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
@@ -15,7 +15,7 @@ source("R/edchart.R")
 say <- words("housing")
 r <- function(f) read.csv(file.path("projects/housing/data", f))
 # one JCO colour for each thing on every chart, readable in light and dark mode
-col <- c("Median pay" = "#EFC000", "Minimum wage" = "#CD534C", "Average house price" = "#003C67",
+col <- c("Median pay" = "#CD534C", "Minimum wage" = "#A73030", "Average house price" = "#EFC000",
          "1 bed" = "#7AA6DC", "2 bed" = "#0073C2", "3 bed" = "#EFC000", "4+ bed" = "#CD534C",
          "Population" = "#0073C2", "Dwellings" = "#EFC000", "Households" = "#CD534C")
 col[c("1 bed rent", "2 bed rent")] <- col[c("1 bed", "2 bed")]
