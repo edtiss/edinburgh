@@ -539,6 +539,13 @@
     "text": "I look at two kinds of 20-minute neighbourhood: one for walking and one for cycling. I estimate that 113,500 households in Edinburgh (48%) can meet their basic needs on foot, and 233,900 (98%) by bike.\nBasic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop, each within 10 minutes of home. The other tabs look at a wider list of services, cycle hangars, and pubs.\nWard results are on their own page: 20-minute neighbourhoods by ward."
   },
   {
+    "objectID": "projects/neighbourhoods/index.html#low-traffic-streets-and-20-minute-neighbourhoods-experimental",
+    "href": "projects/neighbourhoods/index.html#low-traffic-streets-and-20-minute-neighbourhoods-experimental",
+    "title": "20-minute neighbourhoods",
+    "section": "Low traffic streets and 20-minute neighbourhoods (experimental)",
+    "text": "Low traffic streets and 20-minute neighbourhoods (experimental)\n\n\n\n\n\n\nThese low traffic areas are my own experimental estimate. They are not the council’s list of schemes, they use no traffic counts or speeds, and few have been checked on the ground.\n\n\n\nThe same two tests side by side: how many Edinburgh households are in both, in only one, or in neither.\n\n\n Walking CyclingLow traffic streets and 20-minute neighbourhoods (experimental)Edinburgh households by whether they are on a low traffic street, in a 20-minute neighbourhood, both or neither; basic needs test, walking; circle areas are in proportionIn a 20-minute neighbourhood 113,460 (48%)On a low traffic street 123,780 (52%)25%60,12022%53,34029%70,44023%54,940Data: OpenStreetMap, Census 2022; graph by @edtissLow traffic streets and 20-minute neighbourhoods (experimental)Edinburgh households by whether they are on a low traffic street, in a 20-minute neighbourhood, both or neither; basic needs test, cycling; circle areas are in proportionIn a 20-minute neighbourhood 233,920 (98%)On a low traffic street 123,780 (52%)47%113,31051%120,6101%3,1701%1,750Data: OpenStreetMap, Census 2022; graph by @edtiss"
+  },
+  {
     "objectID": "projects/neighbourhoods/index.html#how-it-is-worked-out",
     "href": "projects/neighbourhoods/index.html#how-it-is-worked-out",
     "title": "20-minute neighbourhoods",
