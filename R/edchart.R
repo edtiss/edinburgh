@@ -193,7 +193,7 @@ edchart_venn <- function(a, b, counts, colours, title, subtitle = NULL, source =
   mid <- c(((x1 - r1) + (x2 - r2)) / 2, ((x2 - r2) + (x1 + r1)) / 2, ((x1 + r1) + (x2 + r2)) / 2)
   if (counts[1] <= 0 || x2 - r2 < x1 - r1) mid[1] <- NA
   if (counts[3] <= 0 || x1 + r1 > x2 + r2) mid[3] <- NA
-  num <- function(v) trimws(format(round(v, -1), big.mark = ",", scientific = FALSE))
+  num <- function(v) trimws(format(signif(v, 2), big.mark = ",", scientific = FALSE))  # modelled estimates: two significant figures
   pc <- function(v) paste0(ifelse(v > 0 & v / total < 0.005, "<1", round(100 * v / total)), "%")
   label <- function(v, left, top, what, cls = "") paste0('<span class="edc-vn ', cls, '" style="left:', sprintf("%.2f", left), "%;top:", sprintf("%.2f", top),
     '%" title="', .edc_esc(paste0(what, ": ", num(v), " ", unit, " (", pc(v), ")")), '"><b>', pc(v), "</b><em>", num(v), "</em></span>")

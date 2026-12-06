@@ -1,5 +1,5 @@
 ---
-words-version: 07a7d122237cb72d1ac74977491331c7
+words-version: 85a700ce15f9c02615728a0d303df7c6
 title: "How people get to work, by ward"
 subtitle: "Method of travel to work for each Edinburgh council ward, by where people live and where they work, Scotland's Census 2022."
 date: 2026-12-01
@@ -15,7 +15,7 @@ source("R/edtiss_style.R")
 source("R/edchart.R")
 say <- words("commuting")
 d <- read.csv("projects/commuting/data/wards.csv")
-n <- function(x) trimws(format(round(x), big.mark = ",", scientific = FALSE))
+n <- function(x) trimws(format(round(x, -2), big.mark = ",", scientific = FALSE))  # census flows are estimates: nearest 100
 modes <- c("Walk", "Cycle", "Bus", "Train or tram", "Passenger", "Drive", "Other")
 cols <- c("Walk" = "#0073C2", "Cycle" = "#EFC000", "Bus" = "#8F7700", "Train or tram" = "#7AA6DC",
           "Passenger" = "#868686", "Drive" = "#CD534C", "Other" = "#C9CDD1")
