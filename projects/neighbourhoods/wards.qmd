@@ -1,5 +1,5 @@
 ---
-words-version: 587fd5d73dcab1b86416d598cfb5e2e7
+words-version: d41b5177bf602ff1f3f02344e8b41e3d
 title: "20-minute neighbourhoods by ward"
 subtitle: "How the walking, cycling and low traffic results differ across Edinburgh's 17 council wards."
 date: 2026-12-01
@@ -16,7 +16,7 @@ source("R/edtiss_style.R")
 source("R/edchart.R")
 say <- words("neighbourhoods")
 w <- read.csv("projects/neighbourhoods/data/wards.csv")
-colours <- c(basic = "#0073C2", cycle = "#0073C2", low = "#4A6990")
+colours <- c(basic = "#0073C2", cycle = "#0073C2", low = "#EFC000")
 bars <- function(v, colour, title) {
   o <- order(-v)
   edchart_bars(w$ward[o], v[o], colours = colour, end = paste0(round(v[o]), "%"), top = 100,
@@ -26,12 +26,12 @@ bars <- function(v, colour, title) {
 
 `r say("wards_intro", top = w$ward[1], top_pct = round(w$walking[1]), bottom = w$ward[nrow(w)], bottom_pct = round(w$walking[nrow(w)]))`
 
-```{r walk}
-bars(w$walking, colours[["basic"]], "chart_wards_walk")
-```
-
-```{r cycle}
-bars(w$cycling, colours[["cycle"]], "chart_wards_cycle")
+```{r walk-cycle}
+# one chart with a walking / cycling switch
+button <- function(mode, label, on) paste0('<label><input type="radio" name="bars-mode" class="pick-', mode, '"', if (on) " checked", "> ", label, "</label>")
+htmltools::HTML(paste0('<div class="mode-toggle"><div class="mode-pick">', button("walk", say("column_walk"), TRUE), button("cycle", say("column_cycle"), FALSE),
+                       '</div><div class="view-walk">', bars(w$walking, colours[["basic"]], "chart_wards_walk"), '</div><div class="view-cycle">',
+                       bars(w$cycling, colours[["cycle"]], "chart_wards_cycle"), "</div></div>"))
 ```
 
 ## `r say("heading_ltn")`
@@ -86,6 +86,8 @@ body.quarto-dark .area-label select { background-color: #101316; color: #e8ecef;
 .mode-pick label { border: 1px solid currentColor; border-radius: 4px; padding: .2rem .8rem; cursor: pointer; opacity: .65; }
 .mode-pick label:has(input:checked) { opacity: 1; font-weight: 600; }
 .mode-pick input { margin-right: .4rem; }
+.mode-toggle .view-cycle, .mode-toggle:has(.pick-cycle:checked) .view-walk { display: none; }
+.mode-toggle:has(.pick-cycle:checked) .view-cycle { display: block; }
 </style>
 <script>
 (function () {
