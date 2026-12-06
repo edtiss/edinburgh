@@ -1,8 +1,8 @@
 {
-  "hash": "103770043ef13cac52f0b88b7bb2181d",
+  "hash": "e6de04ab6acfa58e1bbea2408ab069a3",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: ce859707f3778a4bccb2c8e03f8cce5b\ntitle: \"St Mark's footbridge: interactive map\"\ndescription: \"Routes to places across St Mark's footbridge, with it open and closed.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nSt Mark's footbridge is shown in red. Blue lines show how people would get from home to a place across it; the thicker the line, the more people. Switch between bridge open and bridge closed; when closed, yellow marks the streets that gain people. Click a yellow dot to pick a place.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/stmarks.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"stmarks\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\nwords-version: 5c213dd11dc79962d6ee53afdf139528\ntitle: \"St Mark's footbridge: interactive map\"\ndescription: \"Routes to places across St Mark's footbridge, with it open and closed.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nSt Mark's footbridge is shown in red. Blue lines show how people would get from home to a place across it; the thicker the line, the more people. Switch between bridge open and bridge closed; when closed, yellow marks the streets that gain people. Click a yellow dot to pick a place.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/stmarks.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"stmarks\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
     "supporting": [
       "map_files"
     ],

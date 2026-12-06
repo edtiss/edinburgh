@@ -1,5 +1,5 @@
 ---
-words-version: 85a700ce15f9c02615728a0d303df7c6
+words-version: 07a7d122237cb72d1ac74977491331c7
 title: "How people get to work, by ward"
 subtitle: "Method of travel to work for each Edinburgh council ward, by where people live and where they work, Scotland's Census 2022."
 date: 2026-12-01
