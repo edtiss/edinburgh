@@ -4,7 +4,7 @@
 # To add evidence, add one card() to the list in evidence_cards(). @edtiss
 # ==============================================================================
 evidence_cards <- function() {
-  site <- "https://edtiss.github.io/edinburgh-analysis/"
+  site <- "https://edtiss.github.io/edinburgh/"
   source("R/words.R", local = TRUE); say <- words("home")
   csv  <- function(...) utils::read.csv(file.path("projects", ...), check.names = FALSE)
   n    <- function(x, to = 1) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))

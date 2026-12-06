@@ -15,7 +15,7 @@ project:
 website:
   title: "Edinburgh Data Arsenal"
   description: "Evidence for active travel in Edinburgh. By @edtiss."
-  site-url: "https://edtiss.github.io/edinburgh-analysis/"
+  site-url: "https://edtiss.github.io/edinburgh/"
   open-graph: true
   twitter-card: true
   page-navigation: true
