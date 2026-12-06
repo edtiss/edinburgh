@@ -1,5 +1,5 @@
 ---
-words-version: 464f7143e3a7db034b15c56f8ad2c506
+words-version: 26674f3dc7981e57f6bda11a8dea3953
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
@@ -144,6 +144,16 @@ cat("\n", paste("| |", say("column_walk"), "|", say("column_cycle"), "|"), "|:--
     row(say("finding_both"), "both"), row(say("finding_neither"), "neither"), "", sep = "\n")
 ```
 
+:::
+
+## `r say("heading_venn")`
+
+::: {.callout-important appearance="simple"}
+`r say("ltn_warning")`
+:::
+
+`r say("venn_intro")`
+
 ```{r ltn-chart}
 # one Venn diagram with a walking / cycling switch
 venn <- function(m) {
@@ -156,8 +166,6 @@ button <- function(mode, label, on) paste0('<label><input type="radio" name="ven
 htmltools::HTML(paste0('<div class="mode-toggle"><div class="mode-pick">', button("walk", say("column_walk"), TRUE), button("cycle", say("column_cycle"), FALSE),
                        '</div><div class="view-walk">', venn("walk"), '</div><div class="view-cycle">', venn("cycle"), "</div></div>"))
 ```
-:::
-
 ## `r say("heading_method")`
 
 `r say("method", walk_m = walk_m, cycle_km = cycle_km, hangar_m = f$limit_m)`

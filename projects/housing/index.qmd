@@ -15,7 +15,7 @@ source("R/edchart.R")
 say <- words("housing")
 r <- function(f) read.csv(file.path("projects/housing/data", f))
 # one JCO colour for each thing on every chart, readable in light and dark mode
-col <- c("Median pay" = "#EFC000", "Minimum wage" = "#868686", "Average house price" = "#0073C2",
+col <- c("Median pay" = "#EFC000", "Minimum wage" = "#CD534C", "Average house price" = "#003C67",
          "1 bed" = "#7AA6DC", "2 bed" = "#0073C2", "3 bed" = "#EFC000", "4+ bed" = "#CD534C",
          "Population" = "#0073C2", "Dwellings" = "#EFC000", "Households" = "#CD534C")
 col[c("1 bed rent", "2 bed rent")] <- col[c("1 bed", "2 bed")]
