@@ -323,11 +323,8 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 .edc-venn { position: relative; max-width: 640px; margin: 0 auto; }
 .edc-venn svg { display: block; width: 100%; height: auto; }
 .edc-venn circle { fill-opacity: .45; stroke-width: .5; stroke-opacity: .9; }
-.edc-venn .box { fill: none; stroke: rgba(128,140,150,.45); stroke-width: .5; }
 .edc-vn { position: absolute; transform: translate(-50%, -50%); text-align: center; line-height: 1.2; }
 .edc-vn b { display: block; font-size: 1.15rem; }
 .edc-vn em { display: block; font-style: normal; font-size: .8rem; opacity: .75; }
-.edc-vn.neither { transform: translate(0, -100%); text-align: left; }
-.edc-vn.neither::before { content: "Neither"; display: block; font-size: .8rem; opacity: .75; }
-.edc-vn.neither b { font-size: 1rem; }
+.edc-vn.under { transform: translate(-50%, 0); }
 @media (max-width: 575.98px) { .edc-vn b { font-size: .95rem; } .edc-vn em { font-size: .7rem; } }
