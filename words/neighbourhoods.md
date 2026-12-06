@@ -24,7 +24,7 @@ These low traffic areas are my own experimental estimate. They are not the counc
 @@ ltn
 A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker or because it's impossible to do so. I estimate that {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. Sometimes that means that walking and cycling is inhibited too - which is not a good outcome. 
 
-The table compares this with the basic needs 20-minute test. Households in both are also counted in the first two rows.
+The table and diagram compare this with the basic needs 20-minute test. Households in both are also counted in the first two rows of the table.
 
 @@ finding_low
 On a low traffic street
@@ -39,16 +39,10 @@ Both
 Neither
 
 @@ chart_ltn
-Households on low traffic streets: are they also in a 20-minute neighbourhood? (experimental)
+Low traffic streets and 20-minute neighbourhoods (experimental)
 
 @@ chart_ltn_sub
-Share of the {ltn} households on a low traffic street that pass the basic needs test
-
-@@ key_ltn_near
-In a 20-minute neighbourhood
-
-@@ key_ltn_not
-Not in one
+Edinburgh households by whether they are on a low traffic street, in a 20-minute neighbourhood, both or neither; basic needs test, {mode}; circle areas are in proportion
 
 @@ tab_basic
 Basic needs
@@ -153,6 +147,24 @@ Households on low traffic streets, by ward (experimental)
 
 @@ chart_wards_sub
 Share of households in each ward
+
+@@ heading_wards_venn
+Low traffic streets and 20-minute neighbourhoods in one ward (experimental)
+
+@@ wards_venn
+Pick a ward to see how many of its households are on a low traffic street, in a 20-minute neighbourhood, both or neither.
+
+@@ pick_ward
+Ward
+
+@@ ward_all
+Edinburgh
+
+@@ chart_wards_venn
+Low traffic streets and 20-minute neighbourhoods: {ward}
+
+@@ chart_wards_venn_sub
+{ward} households by whether they are on a low traffic street, in a 20-minute neighbourhood, both or neither; basic needs test, {mode}; circle areas are in proportion
 
 @@ wards_table_note
 Households are those at the 2022 Census. The last column is households that are both on a low traffic street and have their basic needs within a 10-minute walk.

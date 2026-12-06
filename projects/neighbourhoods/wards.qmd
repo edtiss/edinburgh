@@ -1,9 +1,9 @@
 ---
-words-version: 44a3cbea4b7c0d292c82fac0d0fd9d33
+words-version: 43a6c22da3e4d2299cb99a7b4c4fccae
 title: "20-minute neighbourhoods by ward"
 subtitle: "How the walking, cycling and low traffic results differ across Edinburgh's 17 council wards."
 date: 2026-12-01
-date-modified: 2026-11-12
+date-modified: 2026-12-06
 categories: [Neighbourhoods]
 description: "Share of households in each Edinburgh ward with everyday services within a 10-minute walk or ride, and on low traffic streets."
 image: thumbnail.png
@@ -43,6 +43,66 @@ bars(w$cycling, colours[["cycle"]], "chart_wards_cycle")
 ```{r low}
 bars(w$low_traffic, colours[["low"]], "chart_wards_low")
 ```
+
+## `r say("heading_wards_venn")`
+
+`r say("wards_venn")`
+
+```{r venn}
+# counts for each ward come from its household total and the shares in each group
+mix <- read.csv("projects/neighbourhoods/data/low_traffic_summary.csv")
+cnt <- function(ward, m) {
+  if (ward == "all") { x <- mix[mix$mode == m, ]; return(c(x$neighbourhood_only, x$both, x$low_traffic_only, x$neither)) }
+  r <- w[w$ward == ward, ]; h <- r$households
+  near <- h * r[[if (m == "walk") "walking" else "cycling"]] / 100; low <- h * r$low_traffic / 100
+  both <- h * r[[if (m == "walk") "both_walking" else "both_cycling"]] / 100
+  c(near - both, both, low - both, h - near - low + both)
+}
+wards <- c(all = say("ward_all"), setNames(sort(w$ward), sort(w$ward)))
+venn <- function(ward, m) {
+  name <- wards[[ward]]; mode <- tolower(say(paste0("column_", m)))
+  htmltools::div(class = "ward-venn", `data-ward` = ward, `data-mode` = m, style = if (ward != "all" || m != "walk") "display:none",
+    edchart_venn(say("finding_near"), say("finding_low"), cnt(ward, m), colours = c("#0073C2", "#EFC000"),
+                 title = say("chart_wards_venn", ward = name), subtitle = say("chart_wards_venn_sub", ward = name, mode = mode),
+                 source = "OpenStreetMap, Census 2022"))
+}
+htmltools::tagList(
+  htmltools::div(class = "ward-pick",
+    htmltools::tags$label(class = "area-label", say("pick_ward"),
+      htmltools::tags$select(class = "form-select form-select-sm", id = "ward-select",
+        lapply(names(wards), function(k) htmltools::tags$option(value = k, wards[[k]])))),
+    htmltools::div(class = "mode-pick",
+      htmltools::tags$label(htmltools::tags$input(type = "radio", name = "ward-mode", value = "walk", checked = NA), say("column_walk")),
+      htmltools::tags$label(htmltools::tags$input(type = "radio", name = "ward-mode", value = "cycle"), say("column_cycle")))),
+  lapply(names(wards), function(k) lapply(c("walk", "cycle"), function(m) venn(k, m))))
+```
+
+```{=html}
+<style>
+.area-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; }
+.area-label select { width: auto; max-width: 100%; }
+body.quarto-dark .area-label select { background-color: #101316; color: #e8ecef; border-color: #5d6a75; color-scheme: dark; }
+.mode-pick { display: flex; gap: .5rem; margin-bottom: .5rem; }
+.mode-pick label { border: 1px solid currentColor; border-radius: 4px; padding: .2rem .8rem; cursor: pointer; opacity: .65; }
+.mode-pick label:has(input:checked) { opacity: 1; font-weight: 600; }
+.mode-pick input { margin-right: .4rem; }
+</style>
+<script>
+(function () {
+  function show() {
+    var ward = document.getElementById("ward-select").value;
+    var mode = document.querySelector('input[name="ward-mode"]:checked').value;
+    document.querySelectorAll(".ward-venn").forEach(function (d) {
+      d.style.display = d.dataset.ward === ward && d.dataset.mode === mode ? "" : "none";
+    });
+  }
+  document.addEventListener("change", function (e) {
+    if (e.target.id === "ward-select" || e.target.name === "ward-mode") show();
+  });
+})();
+</script>
+```
+
 
 ```{r table}
 #| output: asis

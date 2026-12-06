@@ -1,9 +1,9 @@
 ---
-words-version: 751d2ecdeecafaa49dece713556b69e6
+words-version: 5e1a72fad28eaeaae67739b5096e74c0
 title: "Housing"
 subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
 date: 2026-11-29
-date-modified: 2026-12-02
+date-modified: 2026-12-06
 categories: [Housing]
 description: "How Edinburgh households own or rent their homes, and homes, rents, house prices, pay and bedrooms."
 ---
@@ -68,6 +68,47 @@ document.addEventListener("change", function (e) {
 
 `r say("wards_link")`
 
+`r say("area_intro")`
+
+## `r say("heading_costs")`
+
+```{r costs}
+# every line rebased to 2010 = 100, the first year with rents
+rebase <- function(d) { d$index <- 100 * d$index / d$index[d$year == 2010]; d[d$year >= 2010, ] }
+costs_chart <- function(view) {
+  d <- rbind(series[series$chart == "rents" & series$view == view & series$series %in% c("2 bed rent", "1 bed rent"), ],
+             series[series$chart == "prices" & series$view == view & series$series %in% c("Average house price", "Minimum wage", "Median pay"), ])
+  d <- do.call(rbind, lapply(split(d, d$series), rebase))
+  lines <- c("2 bed rent", "1 bed rent", "Average house price", "Minimum wage", "Median pay")
+  edchart_lines(as.Date(paste0(d$year, "-01-01")), d$series, round(d$index), title = say("chart_costs"),
+                subtitle = paste0(say(paste0("area_", view)), ". ", say("chart_costs_sub")),
+                source = "Scottish Government, Registers of Scotland, UK HPI, Low Pay Commission and ONS",
+                colours = col[lines], ends = FALSE, base = 50, side = TRUE, years = c(2010, 2015, 2020, 2025))
+}
+htmltools::tagList(pick_area("costs", "edinburgh"), by_area("costs", "edinburgh", costs_chart))
+```
+
+`r say("costs")`
+
+## `r say("heading_homes")`
+
+```{r homes}
+htmltools::tagList(pick_area("homes", "weighted"), by_area("homes", "weighted", function(v)
+  line_chart("homes", v, c("Population", "Dwellings", "Households"), say("chart_homes"),
+             paste0(say(paste0("area_", v)), "; ", say("chart_homes_sub")), "National Records of Scotland and the census", base = 90)))
+```
+
+`r say("homes")`
+
+::: {#commute-map}
+
+```{r commute-map-chart}
+edchart_svg("projects/housing/data/commute_map.svg", say("chart_map"), say("chart_map_sub"),
+            "Census 2022, Transport and Travel in Scotland and Scottish Government boundaries")
+```
+
+:::
+
 ## `r say("heading_tenure")`
 
 ```{r tenure}
@@ -112,59 +153,6 @@ edchart_sankey(pf, left = c("Owners", "Renters"), right = wants,
 
 `r say("preference_edinburgh")`
 
-## `r say("heading_homes")`
-
-```{r homes}
-htmltools::tagList(pick_area("homes", "weighted"), by_area("homes", "weighted", function(v)
-  line_chart("homes", v, c("Population", "Dwellings", "Households"), say("chart_homes"),
-             paste0(say(paste0("area_", v)), "; ", say("chart_homes_sub")), "National Records of Scotland and the census", base = 90)))
-```
-
-`r say("homes")`
-
-::: {#commute-map}
-
-```{r commute-map-chart}
-edchart_svg("projects/housing/data/commute_map.svg", say("chart_map"), say("chart_map_sub"),
-            "Census 2022, Transport and Travel in Scotland and Scottish Government boundaries")
-```
-
-:::
-
-## `r say("heading_rents")`
-
-```{r rents}
-htmltools::tagList(pick_area("rents", "edinburgh"), by_area("rents", "edinburgh", function(v)
-  line_chart("rents", v, c("2 bed rent", "1 bed rent", "Minimum wage", "Median pay"), say("chart_rents"),
-             paste0(say(paste0("area_", v, "_rents")), ". ", say("chart_rents_sub")), "Scottish Government, Low Pay Commission and ONS")))
-```
-
-`r say("rents")`
-
-## `r say("heading_prices")`
-
-```{r prices}
-htmltools::tagList(pick_area("prices", "edinburgh"), by_area("prices", "edinburgh", function(v)
-  line_chart("prices", v, c("Average house price", "Minimum wage", "Median pay"), say("chart_prices"),
-             paste0(say(paste0("area_", v)), ". ", say("chart_prices_sub")), "Registers of Scotland, UK HPI, Low Pay Commission and ONS")))
-```
-
-`r say("prices")`
-
-## `r say("heading_ratio")`
-
-`r say("ratio_what")`
-
-```{r ratio}
-y <- r("price_to_rent.csv")
-ratio_lines <- c("Edinburgh" = "#0073C2", "Scotland" = "#EFC000")
-edchart_lines(as.Date(paste0(rep(y$year, 2), "-01-01")), rep(names(ratio_lines), each = nrow(y)), c(y$ratio_edinburgh, y$ratio_scotland),
-              title = say("chart_ratio"), subtitle = say("chart_ratio_sub"), source = "Scottish Government and UK HPI", colours = ratio_lines,
-              format = function(v) as.character(round(v, 1)), ends = FALSE, side = TRUE, years = c(2010, 2015, 2020, 2025))
-```
-
-`r say("ratio")`
-
 ## `r say("heading_rooms")`
 
 `r say("rooms")`
@@ -178,45 +166,6 @@ edchart_bars(unname(vapply(paste0("view_", o$view), say, "")), m, top = 100.001,
 ```
 
 `r say("rooms_spare")`
-
-`r say("flows")`
-
-```{r rooms-function}
-#| include: false
-sizes <- c("1 bed", "2 bed", "3 bed", "4+ bed")
-all_flows <- r("census_bedroom_flows.csv")
-rooms <- function(case, title, sub, head) by_area("rooms", "edinburgh", function(v) {
-  f <- all_flows[all_flows$view == v & all_flows$scenario == case & all_flows$households > 0, ]
-  flows <- data.frame(from = sizes[f$needed], to = sizes[f$lived_in], n = f$households)
-  edchart_sankey(flows, left = sizes[sort(unique(f$needed))], right = sizes, colours = col[sizes], title = title,
-                 subtitle = paste0(say(paste0("area_", v)), ". ", sub), source = "Scotland's Census 2022",
-                 heads = c(head, "Live in"), colour_by = "from",
-                 unit = if (v == "edinburgh") "households" else "of every 100,000 households",
-                 tip_text = function(need, live) paste0(head, " ", need, ", live in ", live))
-})
-```
-
-```{r rooms-pick}
-pick_area("rooms", "edinburgh")
-```
-
-::: {.panel-tabset}
-
-## `r say("tab_rules")`
-
-```{r rooms-basic}
-rooms("basic", say("chart_flows"), say("chart_flows_sub"), "Need")
-```
-
-## `r say("tab_spare")`
-
-```{r rooms-spare}
-rooms("everyone", say("chart_spare"), say("chart_spare_sub"), "Need + 1")
-```
-
-`r say("flows_spare")`
-
-:::
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
