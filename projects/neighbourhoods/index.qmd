@@ -1,5 +1,5 @@
 ---
-words-version: 26674f3dc7981e57f6bda11a8dea3953
+words-version: d41b5177bf602ff1f3f02344e8b41e3d
 title: "20-minute neighbourhoods"
 subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
 date: 2026-11-30
@@ -134,14 +134,11 @@ mix <- read.csv(file.path(dir, "low_traffic_summary.csv"))
 cat(say("ltn", ltn = n(mix$low_traffic[1]), ltn_pct = pct(mix$low_traffic[1], mix$households[1])))
 ```
 
-```{r ltn-table}
+```{r ltn-boxes}
 #| output: asis
-share <- function(k, m) paste0(pct(mix[mix$mode == m, k], mix$households[mix$mode == m]), "%")
-row <- function(label, k) paste("|", label, "|", share(k, "walk"), "|", share(k, "cycle"), "|")
-twenty <- function(m) { x <- if (m == "walk") walk else cycle; paste0(pct(x$counted, x$households), "%") }
-cat("\n", paste("| |", say("column_walk"), "|", say("column_cycle"), "|"), "|:--|--:|--:|", row(say("finding_low"), "low_traffic"),
-    paste("|", say("finding_near"), "|", twenty("walk"), "|", twenty("cycle"), "|"),
-    row(say("finding_both"), "both"), row(say("finding_neither"), "neither"), "", sep = "\n")
+cat("::: findings
+", box(paste0(pct(mix$low_traffic[1], mix$households[1]), "%"), say("finding_ltn"), colours[["basic"]]), ":::
+", sep = "")
 ```
 
 :::
@@ -158,8 +155,8 @@ cat("\n", paste("| |", say("column_walk"), "|", say("column_cycle"), "|"), "|:--
 # one Venn diagram with a walking / cycling switch
 venn <- function(m) {
   x <- mix[mix$mode == m, ]
-  edchart_venn(say("finding_near"), say("finding_low"), c(x$neighbourhood_only, x$both, x$low_traffic_only, x$neither),
-               colours = c(colours[["basic"]], colours[["wider"]]), title = say("chart_ltn"),
+  edchart_venn(say("finding_near"), say("finding_low"), neither = say("finding_neither"), c(x$neighbourhood_only, x$both, x$low_traffic_only, x$neither),
+               colours = c(colours[["basic"]], colours[["wider"]], "#CD534C"), title = say("chart_ltn"),
                subtitle = say("chart_ltn_sub", mode = tolower(say(paste0("column_", m)))), source = "OpenStreetMap, Census 2022")
 }
 button <- function(mode, label, on) paste0('<label><input type="radio" name="venn-mode" class="pick-', mode, '"', if (on) " checked", "> ", label, "</label>")

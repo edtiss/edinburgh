@@ -169,12 +169,13 @@ edchart_svg <- function(file, title, subtitle = NULL, source = NULL, key_labels 
   .edc_card(title, subtitle, if (!is.null(key_labels)) .edc_key(key_labels, key_colours, key_title),
             paste(readLines(file, encoding = "UTF-8", warn = FALSE), collapse = ""), source, title)
 
-# Venn diagram of two overlapping groups of households, circles drawn with areas in proportion.
-# a, b: names of the two groups; counts: c(a_only, both, b_only, neither). Written as a card like the others
-edchart_venn <- function(a, b, counts, colours, title, subtitle = NULL, source = NULL, unit = "households") {
-  stopifnot(length(counts) == 4, length(colours) == 2)
+# Venn diagram of two overlapping groups of households, with a third, separate circle for those in neither.
+# Every circle is drawn with its area in proportion to its count.
+# a, b: names of the two groups; counts: c(a_only, both, b_only, neither); colours: a, b and neither
+edchart_venn <- function(a, b, counts, colours, title, subtitle = NULL, source = NULL, unit = "households", neither = "Neither") {
+  stopifnot(length(counts) == 4, length(colours) == 3)
   n_a <- counts[1] + counts[2]; n_b <- counts[3] + counts[2]; total <- sum(counts)
-  r1 <- sqrt(n_a / pi); r2 <- sqrt(n_b / pi)
+  r1 <- sqrt(n_a / pi); r2 <- sqrt(n_b / pi); rn <- sqrt(max(counts[4], 0) / pi)
   lens <- function(d) {
     if (d >= r1 + r2) return(0)
     if (d <= abs(r1 - r2)) return(pi * min(r1, r2)^2)
@@ -183,14 +184,15 @@ edchart_venn <- function(a, b, counts, colours, title, subtitle = NULL, source =
   }
   d <- if (counts[2] <= 0) r1 + r2 else if (counts[2] >= min(n_a, n_b)) abs(r1 - r2) else
     uniroot(function(x) lens(x) - counts[2], c(abs(r1 - r2), r1 + r2))$root
-  k <- min(50 / (2 * max(r1, r2)), 90 / (r1 + d + r2))          # fit a 100 x 66 drawing
-  r1 <- r1 * k; r2 <- r2 * k; d <- d * k
-  x1 <- 50 - (r1 + d + r2) / 2 + r1; x2 <- x1 + d; y <- 33
+  gap <- 0.35 * max(r1, r2)
+  k <- min(46 / (2 * max(r1, r2, rn)), 94 / (r1 + d + r2 + gap + 2 * rn))          # fit a 100 x 66 drawing
+  r1 <- r1 * k; r2 <- r2 * k; rn <- rn * k; d <- d * k; gap <- gap * k
+  x0 <- 50 - (r1 + d + r2 + gap + 2 * rn) / 2
+  x1 <- x0 + r1; x2 <- x1 + d; xn <- x2 + r2 + gap + rn; y <- 30
   # the middle of each region, along the line through the two centres
   mid <- c(((x1 - r1) + (x2 - r2)) / 2, ((x2 - r2) + (x1 + r1)) / 2, ((x1 + r1) + (x2 + r2)) / 2)
-  if (counts[1] <= 0) mid[1] <- NA
-  if (x2 - r2 < x1 - r1) mid[1] <- NA
-  if (x1 + r1 > x2 + r2) mid[3] <- NA
+  if (counts[1] <= 0 || x2 - r2 < x1 - r1) mid[1] <- NA
+  if (counts[3] <= 0 || x1 + r1 > x2 + r2) mid[3] <- NA
   num <- function(v) trimws(format(round(v, -1), big.mark = ",", scientific = FALSE))
   pc <- function(v) paste0(ifelse(v > 0 & v / total < 0.005, "<1", round(100 * v / total)), "%")
   label <- function(v, left, top, what, cls = "") paste0('<span class="edc-vn ', cls, '" style="left:', sprintf("%.2f", left), "%;top:", sprintf("%.2f", top),
@@ -200,13 +202,13 @@ edchart_venn <- function(a, b, counts, colours, title, subtitle = NULL, source =
     if (!is.na(mid[1])) label(counts[1], mid[1], top, paste("Only", a)),
     label(counts[2], mid[2], top, "Both"),
     if (!is.na(mid[3])) label(counts[3], mid[3], top, paste("Only", b)),
-    label(counts[4], 2, 94, "Neither", "neither"), collapse = "")
-  svg <- paste0('<svg viewBox="0 0 100 66" aria-hidden="true"><rect class="box" x=".4" y=".4" width="99.2" height="65.2" rx="3"/>',
-                sprintf('<circle cx="%.2f" cy="%d" r="%.2f" style="fill:%s;stroke:%s"/>', x1, y, r1, colours[1], colours[1]),
-                sprintf('<circle cx="%.2f" cy="%d" r="%.2f" style="fill:%s;stroke:%s"/></svg>', x2, y, r2, colours[2], colours[2]))
-  head <- paste0('<div class="edc-vn-head"><span><i style="background:', colours[1], '"></i><b>', .edc_esc(a), "</b> ", num(n_a), " (", pc(n_a), ")</span>",
-                 '<span><i style="background:', colours[2], '"></i><b>', .edc_esc(b), "</b> ", num(n_b), " (", pc(n_b), ")</span></div>")
+    label(counts[4], xn, 100 * (y + rn) / 66 + 2, neither, "under"), collapse = "")
+  circle <- function(x, r, col) sprintf('<circle cx="%.2f" cy="%d" r="%.2f" style="fill:%s;stroke:%s"/>', x, y, r, col, col)
+  svg <- paste0('<svg viewBox="0 0 100 66" aria-hidden="true">', circle(x1, r1, colours[1]), circle(x2, r2, colours[2]), circle(xn, rn, colours[3]), "</svg>")
+  chip <- function(col, name, n) paste0('<span><i style="background:', col, '"></i><b>', .edc_esc(name), "</b> ", num(n), " (", pc(n), ")</span>")
+  head <- paste0('<div class="edc-vn-head">', chip(colours[1], a, n_a), chip(colours[2], b, n_b), chip(colours[3], neither, counts[4]), "</div>")
   body <- paste0(head, '<div class="edc-venn">', svg, labels, "</div>")
-  alt <- paste0(title, ". ", a, " and ", b, ": ", num(counts[2]), ". Only ", a, ": ", num(counts[1]), ". Only ", b, ": ", num(counts[3]), ". Neither: ", num(counts[4]), ".")
+  alt <- paste0(title, ". ", a, " and ", b, ": ", num(counts[2]), ". Only ", a, ": ", num(counts[1]), ". Only ", b, ": ", num(counts[3]), ". ", neither, ": ", num(counts[4]), ".")
   .edc_card(title, subtitle, NULL, body, source, alt)
 }
+

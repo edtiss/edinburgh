@@ -1,5 +1,5 @@
 ---
-words-version: 26674f3dc7981e57f6bda11a8dea3953
+words-version: d41b5177bf602ff1f3f02344e8b41e3d
 title: "20-minute neighbourhoods by ward"
 subtitle: "How the walking, cycling and low traffic results differ across Edinburgh's 17 council wards."
 date: 2026-12-01
@@ -62,7 +62,7 @@ wards <- c(all = say("ward_all"), setNames(sort(w$ward), sort(w$ward)))
 venn <- function(ward, m) {
   name <- wards[[ward]]; mode <- tolower(say(paste0("column_", m)))
   htmltools::div(class = "ward-venn", `data-ward` = ward, `data-mode` = m, style = if (ward != "all" || m != "walk") "display:none",
-    edchart_venn(say("finding_near"), say("finding_low"), cnt(ward, m), colours = c("#0073C2", "#EFC000"),
+    edchart_venn(say("finding_near"), say("finding_low"), neither = say("finding_neither"), cnt(ward, m), colours = c("#0073C2", "#EFC000", "#CD534C"),
                  title = say("chart_wards_venn", ward = name), subtitle = say("chart_wards_venn_sub", ward = name, mode = mode),
                  source = "OpenStreetMap, Census 2022"))
 }

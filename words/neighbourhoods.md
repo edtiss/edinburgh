@@ -24,7 +24,10 @@ These low traffic areas are my own experimental estimate. They are not the counc
 @@ ltn
 A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker or because it's impossible to do so. I estimate that {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. Sometimes that means that walking and cycling is inhibited too - which is not a good outcome. 
 
-The table compares this with the basic needs 20-minute test. Households in both are also counted in the first two rows. A diagram of the same figures is further down the page.
+The diagram further down the page compares this with the basic needs 20-minute test.
+
+@@ finding_ltn
+of households live on a low traffic street
 
 @@ finding_low
 On a low traffic street
