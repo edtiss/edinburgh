@@ -53,9 +53,9 @@ evidence_cards <- function() {
          "Model estimate", "powderhall"),
     card("Cycle parking", n(want, 100), say("card_hangars", want = n(want, 100), spaces = n(csv("hangars", "data", "provided.csv")$spaces_provided, 100)),
          "2026 estimate", "hangars"),
-    card("Traffic", "86%", say("card_commute_centre"), "2022 census", "commuting"),
-    card("Traffic", "41,000", say("card_commute_city"), "2022 census", "commuting"),
-    card("Walking and cycling", near_pct("cycle"), say("card_near_cycle"), "Basic needs, 2022 census", "neighbourhoods"),
+    card("Traffic", "86%", say("card_commute_centre"), "2022 census, adjusted to 2024", "commuting"),
+    card("Traffic", "41,000", say("card_commute_city"), "2022 census, adjusted to 2024", "commuting"),
+    card("Walking and cycling", near_pct("walk"), say("card_near_walk"), "Basic needs, 2022 census", "neighbourhoods"),
     card("Traffic", paste0(round(100 * low$low_traffic / low$households), "%"), say("card_low_traffic"),
          "Experimental estimate, 2022 census", "neighbourhoods"),
     card("Housing", rent_x, say("card_private_rent"), "Survey estimate, 2024 against 2001", "housing", map = FALSE))

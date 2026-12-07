@@ -2,10 +2,10 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Edinburgh's cycle storage challenge
+Around 7,100 people in Edinburgh want a space in a cycle hangar, but only about 1,700 are currently provided
 
 @@ subtitle
-Around 7,000 people want a spot in a cycle hangar. Only about 1,700 spaces are provided.
+Edinburgh's cycle storage challenge: demand for cycle hangars against the spaces provided.
 
 @@ map_link
 Hangars, waiting lists and requests, street by street.
@@ -37,13 +37,13 @@ The number of spaces has increased slightly, while demand has grown significantl
 Demand by ward
 
 @@ ward
-Morningside and Leith Walk each have more than 1,000 people on a waiting list.
+Morningside and Leith Walk each have more than 1,000 people on waiting lists.
 
 @@ heading_limits
-Measuring demand
+Method
 
 @@ limits
-Demand is measured as the spaces in use plus the people on waiting lists. Many people join the lists for more than one nearby hangar, so simply adding the lists together would count them more than once.
+Demand is measured as the spaces in use plus the people on waiting lists for existing hangars, as well as those who have made requests for additional hangars. Many people join the lists for more than one nearby hangar, so simply adding the lists together would count them more than once.
 
 To correct for this, I assume that nearby hangars share some of the same people. Where hangars are within 25 metres of each other, I assume everyone on the shorter list is on both. The figure is 75% within 100 metres and 25% within 200 metres, with no overlap beyond that. People shared between two hangars are split between them, and hangars recorded at the same spot are combined first.
 
@@ -73,7 +73,7 @@ Current demand
 Show latent demand
 
 @@ latent_warning
-Experimental: an estimate of what demand could be if there were many more hangars, not a forecast.
+Experimental: an estimate of what demand for hangars could end up looking like as provision increases. 
 
 @@ key_upper
 Latent demand, upper estimate
@@ -91,14 +91,14 @@ Demand now
 Latent demand for cycle hangars by Edinburgh ward
 
 @@ chart_ward_latent_sub
-Spaces provided, households wanting one now (including requests, adjusted for duplication) and how many could, 2026
+Spaces provided, people wanting one now (including requests, adjusted for duplication) and how many could, 2026
 
 @@ heading_latent
 Latent demand
 
 @@ latent_method
-Demand is much higher where there are already lots of hangars. If seeing them on the street is what leads people to want one, I estimate that between {lower} and {upper} households in flats could want a space with many more hangars across the city.
+Demand is much higher where there are already hangars present. Assuming that seeing them on the street is what leads people to consider using them, I estimate that between {lower} and {upper} people living in flats could want a space as hangars spread across the city.
 
-For each census output area, I count the hangars and the households in flats within 500 metres. Where there is more than one hangar for every 100 such households, {rate} in every 100 of those households want a space. The upper estimate applies that rate to every household in a flat. The lower estimate scales it by how much each area cycles to work: {cycle_there}% of people travelling to work cycle in those best supplied areas, against {cycle_all}% for households in flats across the city.
+For each census output area, I count the hangars and the households in flats within 500 metres. Where there is more than one hangar for every 100 such households, there are {rate} people wanting a space for every 100 of those households. The upper estimate applies that rate to every household in a flat, so the result is a number of people, like the {want} wanting a space today. The lower estimate scales it by how much each area cycles to work: {cycle_there}% of people travelling to work cycle in those best supplied areas, against {cycle_all}% for households in flats across the city.
 
-The best supplied areas are a small sample: {areas} output areas with {flats} households in flats. Counting within 300 metres instead gives {lower300} to {upper300}. The council tends to put hangars where people ask for them, so some of the link will run that way round, and the true figure could be below the lower estimate. People can also only join a waiting list where there is a hangar.
+The best supplied areas are a small sample: {areas} output areas with {flats} households in flats. Counting within 300 metres instead gives {lower300} to {upper300}. The council tends to put hangars where people ask for them, so the direction of causation may be unclear, and the true figure could be below the lower estimate. 

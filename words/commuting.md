@@ -2,10 +2,10 @@ Change any wording you like. Each piece starts with a line beginning @@ . Leave 
 Save, then double-click "Publish my words".
 
 @@ title
-Commuting into Edinburgh
+Around 86% of car commutes into Edinburgh city centre could be made another way
 
 @@ subtitle
-Most car commutes into the city centre could already be made by another method.
+Who drives into Edinburgh, who could switch, and which roads that traffic uses.
 
 @@ map_link
 Commutes to and from every area, and how people travel.
@@ -16,12 +16,12 @@ This analysis looks at how people commute into Edinburgh, and how many car journ
 Around 86% of the 12,000 car commutes into Edinburgh city centre could already be made by walking, cycling or public transport. About two in five of those are made by people who live inside the bypass.
 
 @@ middle
-Surrounding council areas are therefore not the only source of city centre congestion. Much of this traffic comes from people who live within the council boundary and have a ready alternative. I think that justifies pairing a stick with the existing carrots: a limited congestion zone, stretching from Stockbridge to the Meadows and from Haymarket to Leith Walk, could significantly reduce city centre congestion.
+Surrounding council areas are therefore not the only source of city centre congestion. Much of this traffic comes from people who live within the council boundary and have a ready alternative. Measures aimed at these commuters could work alongside existing incentives: for example, a limited congestion zone, stretching from Stockbridge to the Meadows and from Haymarket to Leith Walk, could significantly reduce city centre congestion.
 
 @@ after_map
-However, the city centre accounts for only 12,000 of some 87,000 car commutes into Edinburgh. Across the whole city, 41,000 are avoidable, many in more than one way: about 60% could be made by bus, 55% by bicycle, 20% on foot and 10% by train. About 7,500 could easily be walked.
+However, the city centre accounts for only 12,000 of some 87,000 car commutes into Edinburgh. Across the whole city, 41,000 are avoidable, many in more than one way: about 60% could be made by bus, 55% by bicycle and 10% by train, and about 7,500, around a fifth, are short enough to walk.
 
-The same data suggests that the council's aim of cutting car mileage in Edinburgh by 30% would be very hard to meet, if we consider commuting patterns alone. By my estimate, about 46,000 car commutes currently have no alternative. They tend to be the long ones, using the Bypass, Queensferry Road, the A1 and the A702. Even adding theoretical new tram lines, train stations and park and rides, I cannot find a way to move most of them.
+The same data suggests that the council's aim of cutting car mileage in Edinburgh by 30% would be very hard to meet, if we consider commuting patterns alone. By my estimate, about 46,000 car commutes currently have no alternative. They tend to be the long ones, using the bypass, Queensferry Road, the A1 and the A702. Even adding theoretical new tram lines, train stations and park and rides, I cannot find a way to move most of them.
 
 @@ chart_waffle
 How people commute into Edinburgh, now and if avoidable car commutes switched
@@ -61,7 +61,7 @@ The figures come from the 2022 census, which asked where people live, where they
 
 A car commute counts as avoidable if it is short enough to walk or cycle, or if at least one in four people making a similar journey already use public transport.
 
-"Short enough" is based on what people already do. Seven in ten walking commutes are 2.7 km or less, and seven in ten cycling commutes are 6.4 km or less, so car journeys within those distances count. This leaves out the longest three in ten, so nobody is expected to travel unusually far.
+"Short enough" is based on what people already do. Seven in ten walking commutes are 2.7 km or less, and seven in ten cycling commutes are 6.4 km or less, so car journeys within those distances count. These are the 70th percentiles of current walking and cycling commutes, so the model assumes a reasonable length of commute, not an unusually long one.
 
 Distances follow streets and paths in OpenStreetMap, with walkers taking the shortest route and cyclists preferring safer streets. Ten sample journeys are measured between each home area and workplace area. If six are short enough, 60% of the people making that commute are counted.
 
@@ -69,7 +69,7 @@ The Dutch scenario chart applies the same rules to everyone, however they travel
 
 For the road chart, each car commute is placed on the quickest main-road route between home and work. The suggested congestion zone covers the central areas where most car commuters could switch, with its edge following main roads.
 
-Routing every walking and cycling journey along streets made only a marginal difference to the results compared with measuring straight lines between census areas, and may not be worth the effort for others doing similar work.
+Routing every walking and cycling journey along streets made only a marginal difference to the results compared with straight-line distances between census areas.
 
 @@ map_intro
 Commutes to and from each area, from the 2022 census adjusted to 2024.
@@ -84,7 +84,7 @@ Method of travel to work for each Edinburgh council ward, by where people live a
 {from_total} people who live in Edinburgh travel to work, {from_drive} of them by driving. {to_total} people travel to workplaces in Edinburgh, {to_drive} of them driving. The most workplaces are in {to_top} ward ({to_top_n} people), and the most commuters live in {from_top} ({from_top_n}). Use the drop-down to switch between where people live and where they work.
 
 @@ wards_note
-The census was taken in March 2022, when many people were still working from home, and people who mainly work from home are left out. People with no fixed place of work are also left out. "Where people live" counts Edinburgh residents wherever they work; "where people work" counts everyone working in Edinburgh, wherever they live. The census publishes these counts for intermediate zones, so each zone is placed in the ward that holds most of its data zones and the ward figures are approximate. Passengers include taxis; train includes the tram.
+The census was taken in March 2022, when many people were still working from home, and people who mainly work from home are left out. Unlike the main commuting page, these figures are not adjusted to 2024. People with no fixed place of work are also left out. "Where people live" counts Edinburgh residents wherever they work; "where people work" counts everyone working in Edinburgh, wherever they live. The census publishes these counts for intermediate zones, so each zone is placed in the ward that holds most of its data zones and the ward figures are approximate. Passengers include taxis; train includes the tram.
 
 @@ wards_link
 Results by council ward are on their own page: [how people get to work, by ward](wards.qmd).
@@ -106,3 +106,4 @@ How people get to work, by the ward they work in
 
 @@ chart_wards_sub
 Number of people who travel to work, 2022 census; people who mainly work from home are left out
+

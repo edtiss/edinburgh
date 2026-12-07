@@ -1,7 +1,8 @@
 ---
-words-version: 587fd5d73dcab1b86416d598cfb5e2e7
-title: "20-minute neighbourhoods"
-subtitle: "How many Edinburgh households have everyday services within a short walk or ride."
+words-version: bbcf7aa9d58b0397926895a38617b06b
+title: "About half of Edinburgh households can meet their basic needs within a 10-minute walk"
+pagetitle: "20-minute neighbourhoods"
+subtitle: "20-minute neighbourhoods: everyday services within a short walk or ride, and low traffic streets."
 date: 2026-11-30
 date-modified: 2026-12-06
 categories: [Neighbourhoods]
@@ -24,7 +25,7 @@ f <- read.csv(file.path(dir, "flats.csv"))
 pick <- function(l, m) s[s$level == l & s$mode == m, ]
 walk <- pick("basic", "walk"); cycle <- pick("basic", "cycle")
 pct <- function(x, y) round(100 * x / y)
-n <- function(x) format(round(x, -2), big.mark = ",")
+n <- function(x) format(signif(x, 2), big.mark = ",", scientific = FALSE)  # modelled estimates: two significant figures, as in the diagrams
 walk_m <- v$limit_m[v$mode == "walk" & v$key == "food"]
 cycle_km <- v$limit_m[v$mode == "cycle" & v$key == "food"] / 1000
 # each test's colour, as on the map

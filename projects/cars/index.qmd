@@ -1,6 +1,7 @@
 ---
-words-version: 938edd0f9230a6daf8275e33fd3682b0
-title: "Car ownership"
+words-version: ad1dc7904a4cbcc4945fe271192fc3ab
+title: "Almost two in five Edinburgh households have no car or van"
+pagetitle: "Car ownership"
 subtitle: "How many Edinburgh households have a car or van, where, and how many of those cars are driven to work."
 date: 2026-12-01
 date-modified: 2026-12-01
@@ -17,6 +18,7 @@ say <- words("cars")
 dir <- "projects/cars/data"
 w <- read.csv(file.path(dir, "wards.csv")); ar <- read.csv(file.path(dir, "by_area_type.csv"))
 n <- function(x) trimws(format(round(x), big.mark = ",", scientific = FALSE))
+r100 <- function(x) n(round(x, -2))  # figures in the text: nearest 100, as on the commuting pages; the table keeps the census counts
 pc <- function(x) round(100 * x)
 e <- colSums(w[-1])
 w$nocar <- w$none / w$households; w$threeplus <- w$three + w$four_plus
@@ -26,7 +28,7 @@ ar$nocar <- ar$none / ar$households
 rent_hi <- with(ar[ar$measure == "Households renting privately" & ar$group %in% c("40 to 60%", "60 to 80%", "80% or more"), ], sum(none) / sum(households))
 ```
 
-`r say("intro", none_pct = pc(e[["none"]] / e[["households"]]), none = n(e[["none"]]), cars = n(e[["cars"]]), cph = formatC(e[["cars"]] / e[["households"]], format = "f", digits = 2))`
+`r say("intro", none_pct = pc(e[["none"]] / e[["households"]]), none = r100(e[["none"]]), cars = r100(e[["cars"]]), cph = formatC(e[["cars"]] / e[["households"]], format = "f", digits = 2))`
 
 ## `r say("heading_wards")`
 
@@ -34,7 +36,7 @@ rent_hi <- with(ar[ar$measure == "Households renting privately" & ar$group %in% 
 #| output: asis
 o <- w[order(w$nocar), ]
 cat(say("wards", low = o$ward[1], low_pct = pc(o$nocar[1]), high = o$ward[nrow(o)], high_pct = pc(o$nocar[nrow(o)]),
-        most = w$ward[which.max(w$none)], most_n = n(max(w$none))))
+        most = w$ward[which.max(w$none)], most_n = r100(max(w$none))))
 ```
 
 ```{r wards}
@@ -65,8 +67,8 @@ edchart_bars(paste("Renting privately:", g), p$nocar * 100, colours = "#EFC000",
 
 ```{r commute-text}
 #| output: asis
-cat(say("commute", drivers = n(e[["drive"]]), drivers_pct = pc(e[["drive"]] / e[["cars"]]), cars = n(e[["cars"]]),
-        unused_pct = 100 - pc(e[["drive"]] / e[["cars"]]), unused = n(e[["cars"]] - e[["drive"]]), passengers = n(e[["passenger"]])))
+cat(say("commute", drivers = r100(e[["drive"]]), drivers_pct = pc(e[["drive"]] / e[["cars"]]), cars = r100(e[["cars"]]),
+        unused_pct = 100 - pc(e[["drive"]] / e[["cars"]]), unused = r100(e[["cars"]] - e[["drive"]]), passengers = r100(e[["passenger"]])))
 ```
 
 ```{r commute}

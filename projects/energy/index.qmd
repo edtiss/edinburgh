@@ -1,7 +1,8 @@
 ---
-words-version: ab9d69802277dc14580ecbe17ec92892
-title: "Energy"
-subtitle: "Where Edinburgh's electricity comes from, and what generates it."
+words-version: 175da540d2743949f8c63352f593d6fd
+title: "Wind supplies most of Edinburgh's electricity"
+pagetitle: "Energy"
+subtitle: "An estimate of where Edinburgh's electricity comes from, and what generates it."
 date: 2026-11-29
 date-modified: 2026-11-18
 categories: [Energy]

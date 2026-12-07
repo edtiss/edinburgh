@@ -12,37 +12,23 @@ Where the figures come from, including Freedom of Information requests.
 
 | Requested | Who | What was asked for | Reference | Outcome |
 |---|---|---|---|---|
+| 1 December 2026 | City of Edinburgh Council | Where parking reports are made and enforcement happens | | Awaiting a response |
+| 31 August 2026 | Lothian Buses | Passenger numbers at the Leith Street bus stops | | Refused, 28 September 2026 |
 | 30 August 2026 | City of Edinburgh Council | Collisions between cyclists and pedestrians at the Leith Street floating bus stops | 64373 | [Response, 25 September 2026](https://edinburgh.axlr8.uk/documents/64373/64373%20response.pdf) |
 | 11 August 2026 | City of Edinburgh Council | Cycle hangar data | 63936 | [Response, 7 September 2026](https://edinburgh.axlr8.uk/documents/63936/63936%20response.pdf), [data](https://edinburgh.axlr8.uk/documents/63936/63936%20data.xlsx) |
+| 4 June 2026 | City of Edinburgh Council | Voi hire bike origin and destination data | 62471 | The council does not hold it (reply, 3 July 2026) |
 | 11 August 2025 | City of Edinburgh Council | Cycle hangars, waiting lists and requests | 56764 | [Response, 8 September 2025](https://edinburgh.axlr8.uk/documents/56764/56764%20Cycle%20Hangar%20Data%20-%20Response.pdf), [data](https://edinburgh.axlr8.uk/documents/56764/56764%20Cycle%20Hangar%20Data-Aug%202025.xlsx) |
 | 13 August 2024 | City of Edinburgh Council | Cycle hangars, waiting lists and requests | 50231 | [Response, 11 September 2024](https://edinburgh.axlr8.uk/documents/50231/50231.pdf), [data](https://edinburgh.axlr8.uk/documents/50231/50231%20Information.zip) |
-| | City of Edinburgh Council | Voi hire bike origin and destination data | 62471 | The council does not have access to it |
-| | City of Edinburgh Council | Where parking reports are made and enforcement happens | | The council keeps no record of the location |
-| | Lothian Buses | Passenger numbers at the Leith Street bus stops | | Refused |
+
+Other requests for data:
+
+| Requested | Who | What was asked for | Outcome |
+|---|---|---|---|
+| 9 January 2026 and 27 November 2026 | Edinburgh Travel Tracker (City of Edinburgh Council) | Access to the live bus departures API | No response yet |
 
 Council responses are listed in its [disclosure log](https://www.edinburgh.gov.uk/homepage/10467/freedom-of-information-foi-disclosure-log) and [disclosure site](https://edinburgh.axlr8.uk/disclose/).
 
 @@ pages
-## 20-minute neighbourhoods
-
-| Data | Source | Dates |
-|---|---|---|
-| Shops, services and green spaces | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | November 2026 |
-| Households, flats and postcodes | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022 |
-| Postcode locations | [Office for National Statistics](https://geoportal.statistics.gov.uk/) (Open Government Licence) | 2025 |
-| Cycle hangars | City of Edinburgh Council, Freedom of Information (above) | 2026 |
-
-## Omni Centre cycle lane
-
-| Data | Source | Dates |
-|---|---|---|
-| Daily cycle counts, Picardy Place | [Cycling Scotland open data](https://umove.usmart.ai/organisation/cyclingscotland/dashboard/cycle-open-data) | August 2021 to November 2026 |
-| Hand count at the top of Leith Walk | My own count | 5 September 2024 |
-| Street map of Picardy Place | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | November 2026 |
-| Injuries near the bus stops | Police-reported collisions, [STATS19](https://www.gov.uk/government/statistics/road-safety-data) (Open Government Licence) | 2021 to 2025 |
-| Bus stop positions | [bustimes.org](https://bustimes.org) | |
-| Bus passengers | My estimate, based on timetables | 2021 to 2025 |
-
 ## Cycle hangars
 
 | Data | Source | Dates |
@@ -51,6 +37,18 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Households in flats and cycling to work | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022 |
 | Ward boundaries | City of Edinburgh Council (Open Government Licence) | |
 | Postcode locations | [Office for National Statistics](https://geoportal.statistics.gov.uk/) (Open Government Licence) | |
+
+## Omni Centre cycle lane
+
+| Data | Source | Dates |
+|---|---|---|
+| Daily cycle counts, Picardy Place | [Cycling Scotland open data](https://umove.usmart.ai/organisation/cyclingscotland/dashboard/cycle-open-data) | August 2021 to November 2026 |
+| Hand count at the top of Leith Walk | My own count | 5 September 2024 |
+| Voi share of bikes in the city centre | [Spokes traffic count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/), Princes Street and George Street | 24 September 2026 |
+| Street map of Picardy Place | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | November 2026 |
+| Injuries near the bus stops | Police-reported collisions, [STATS19](https://www.gov.uk/government/statistics/road-safety-data) (Open Government Licence) | 2021 to 2025 |
+| Bus stop positions | [bustimes.org](https://bustimes.org) | |
+| Bus passengers | My estimate, based on timetables | 2021 to 2025 |
 
 ## Powderhall path
 
@@ -88,25 +86,6 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Roads | [OpenStreetMap](https://www.openstreetmap.org/copyright) and [OS Open Roads](https://osdatahub.os.uk/downloads/open/OpenRoads) | |
 | Boundaries | Scottish Government (Open Government Licence) | |
 
-## Housing
-
-| Data | Source | Dates |
-|---|---|---|
-| House prices | [UK House Price Index](https://landregistry.data.gov.uk/app/ukhpi/), HM Land Registry and Registers of Scotland | 2004 to 2025 |
-| Earlier house prices (estimated) | [Registers of Scotland sales prices](https://data.gov.scot/dataset/house_prices), data.gov.scot | 1993 to 2003 |
-| Rents | [Scottish Government private rent statistics](https://www.gov.scot/publications/private-sector-rent-statistics-scotland-2010-to-2025/) | 2010 to 2025 |
-| Pay | ONS Annual Survey of Hours and Earnings, via [Nomis](https://www.nomisweb.co.uk/) | 2002 to 2025 |
-| Minimum wage | Low Pay Commission and [GOV.UK](https://www.gov.uk/national-minimum-wage-rates) | 2002 to 2025 |
-| Population, dwellings and households | [National Records of Scotland](https://www.nrscotland.gov.uk/) | 2001 to 2025 |
-| Where Edinburgh workers live | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/) | 2022 |
-
-## Hire bikes
-
-| Data | Source | Dates |
-|---|---|---|
-| Trips | Just Eat Cycles open trip data | September 2018 to September 2021 |
-| Routes | [CycleStreets](https://www.cyclestreets.net/), from OpenStreetMap data | |
-
 ## Energy
 
 | Data | Source | Dates |
@@ -117,6 +96,45 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Solar output | Sheffield Solar PV_Live | |
 | Published regional mix, for comparison | [Carbon Intensity API](https://carbonintensity.org.uk/) | |
 | Station and line positions | Renewables register and [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) | |
+| Power station details | Power Station Dictionary | |
+
+## 20-minute neighbourhoods
+
+| Data | Source | Dates |
+|---|---|---|
+| Shops, services and green spaces | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | November 2026 |
+| Households, flats and postcodes | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022 |
+| Postcode locations | [Office for National Statistics](https://geoportal.statistics.gov.uk/) (Open Government Licence) | 2025 |
+| Cycle hangars | City of Edinburgh Council, Freedom of Information (above) | 2026 |
+| Dates of the colonies | [Council conservation area appraisal](https://www.edinburgh.gov.uk/downloads/file/23354/colonies-conservation-area-character-appraisal) | |
+
+## Housing
+
+| Data | Source | Dates |
+|---|---|---|
+| House prices | [UK House Price Index](https://landregistry.data.gov.uk/app/ukhpi/), HM Land Registry and Registers of Scotland | 2004 to 2025 |
+| Earlier house prices (estimated) | [Registers of Scotland sales prices](https://data.gov.scot/dataset/house_prices), data.gov.scot | 1993 to 2003 |
+| Rents | [Scottish Government private rent statistics](https://www.gov.scot/publications/private-sector-rent-statistics-scotland-2010-to-2025/) | 2010 to 2025 |
+| Tenure and preferred tenure | [Scottish Household Survey](https://www.gov.scot/collections/scottish-household-survey/), Scottish Government | 1999 to 2024 |
+| Pay | ONS Annual Survey of Hours and Earnings, via [Nomis](https://www.nomisweb.co.uk/) | 2002 to 2025 |
+| Minimum wage | Low Pay Commission and [GOV.UK](https://www.gov.uk/national-minimum-wage-rates) | 2002 to 2025 |
+| Population, dwellings and households | [National Records of Scotland](https://www.nrscotland.gov.uk/) | 2001 to 2025 |
+| Where Edinburgh workers live | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/) | 2022 |
+| Return to the office | [Transport Scotland](https://www.transport.gov.scot/our-approach/statistics/) | 2024 |
+
+## Hire bikes
+
+| Data | Source | Dates |
+|---|---|---|
+| Trips | Just Eat Cycles open trip data | September 2018 to September 2021 |
+| Routes | [CycleStreets](https://www.cyclestreets.net/), from OpenStreetMap data | |
+
+## Car ownership
+
+| Data | Source | Dates |
+|---|---|---|
+| Cars and vans, type of home, tenure and travel to work, by output area | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland (UV405, UV402, UV404, UV701) | 2022 |
+| Ward boundaries | City of Edinburgh Council (Open Government Licence) | |
 
 ## Cycle path comfort
 
@@ -128,3 +146,4 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 ## Maps
 
 Background maps are Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors).
+

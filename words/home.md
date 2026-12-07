@@ -5,16 +5,16 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Edinburgh Data Arsenal
 
 @@ disclaimer
-My analysis is indicative only and subject to error. Those with subject matter expertise will have more experience, better data and quality assurance processes; decisions should be based on their work.
+The analysis presented here is indicative only and subject to error. Others will have access to subject matter expertise, better data, and quality assurance processes; decisions should be based on their work.
 
 @@ outro
-Please reuse any of my analysis, giving credit to me, Edward Tissiman, @edtiss. Most charts can be easily copied into documents, and maps can be linked to. [About](about.qmd).
+Please feel free to reuse any of my analysis, while giving credit to Edward Tissiman or @edtiss. Most charts can be easily copied into documents, and maps can be linked to. If there is additional detail or further analysis that would be helpful, please get in touch. [About](about.qmd).
 
 @@ card_floating
-No pedestrian injuries recorded at Leith Street's floating bus stops.
+No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.
 
 @@ card_pavement
-Pedestrians hit on pavements: drivers v cyclists.
+Pedestrians injured on pavements: drivers v cyclists.
 
 @@ card_cost
 The total cost of road collisions in Edinburgh. 
@@ -32,19 +32,19 @@ Estimated trips a day on the Powderhall path.
 City-centre car commutes with a ready alternative. 
 
 @@ card_commute_city
-All car commutes into Edinburgh with an alternative.
+All car commutes into Edinburgh with an alternative option available.
 
 @@ card_hangars
 People who want a spot in a cycle hangar; about {spaces} spaces provided.
 
 @@ card_near_walk
-Households currently in a 20-minute neighbourhood, walking.
+Households that can meet their basic needs within a 10-minute walk.
 
 @@ card_near_cycle
 Households currently in a 20-minute neighbourhood, cycling.
 
 @@ card_low_traffic
-Households on a low traffic street or area (experimental).
+Households living on a low traffic street (experimental).
 
 @@ card_private_rent
 The number of households renting privately, compared with 2001.

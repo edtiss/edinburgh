@@ -1,11 +1,9 @@
 {
-  "hash": "7b900645cf56975f892e003bb80f6478",
+  "hash": "c69e176597589d30e43ca719c3dd984a",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 7c1e34936d6274795ff4e29a6720455f\ntitle: \"Parking\"\nsubtitle: \"Parking offences and fines in Edinburgh.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse parking enforcement in Edinburgh.\n",
-    "supporting": [
-      "index_files"
-    ],
+    "markdown": "---\nwords-version: 84f705edc6faf958bbf489538aaadd06\ntitle: \"Parking\"\npagetitle: \"Parking\"\nsubtitle: \"Parking offences and fines in Edinburgh.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse parking enforcement in Edinburgh.\n",
+    "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

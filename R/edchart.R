@@ -175,6 +175,7 @@ edchart_svg <- function(file, title, subtitle = NULL, source = NULL, key_labels 
 # a, b: names of the two groups; counts: c(a_only, both, b_only, neither); colours: a, b and neither
 edchart_venn <- function(a, b, counts, colours, title, subtitle = NULL, source = NULL, unit = "households", neither = "Neither") {
   stopifnot(length(counts) == 4, length(colours) == 3)
+  counts <- pmax(round(counts), 0)                                                 # no "-0.000001" from rounding in the inputs
   n_a <- counts[1] + counts[2]; n_b <- counts[3] + counts[2]; total <- sum(counts)
   r1 <- sqrt(n_a / pi); r2 <- sqrt(n_b / pi); rn <- sqrt(max(counts[4], 0) / pi)
   lens <- function(d) {

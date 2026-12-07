@@ -1,6 +1,7 @@
 ---
-words-version: 1cbb75017ee8f5ebf55d7768a6959fd8
-title: "Housing by ward"
+words-version: 1b4ea22b4c4e8b6458137a180e776ed5
+title: "Private renting ranges from 44% of households in City Centre ward to 9% in Pentland Hills"
+pagetitle: "Housing by ward"
 subtitle: "Tenure and bedrooms for each Edinburgh council ward, Scotland's Census 2022."
 date: 2026-12-01
 date-modified: 2026-12-02

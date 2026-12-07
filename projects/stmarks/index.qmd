@@ -1,6 +1,7 @@
 ---
-words-version: 5c213dd11dc79962d6ee53afdf139528
-title: "Who relies on St Mark's footbridge?"
+words-version: fc7f25491a2e507e55b4d50e7c40bac0
+title: "Over 20,000 people live within a five-minute cycle of the closed St Mark's footbridge"
+pagetitle: "St Mark's footbridge"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
 date: 2026-12-03
 date-modified: 2026-12-04
@@ -23,6 +24,9 @@ pe  <- read_csv(file.path(dir, "people.csv"), show_col_types = FALSE)
 nb  <- read_csv(file.path(dir, "near_bridge.csv"), show_col_types = FALSE)
 cm  <- read_csv(file.path(dir, "commuting.csv"), show_col_types = FALSE)
 pw  <- read_csv(file.path(dir, "with_powderhall.csv"), show_col_types = FALSE)
+# the crematorium is left out (not an everyday trip); "junction" in lower case, as in the text
+tidy_places <- function(d) d |> filter(point != "Warriston Crematorium") |> mutate(point = sub("Fiveways Junction", "Fiveways junction", point, fixed = TRUE))
+poi <- tidy_places(poi); pw <- tidy_places(pw)
 nbv <- function(m) nb$people[nb$measure == m]
 com  <- function(g, col = "commuters") cm[[col]][cm$group == g]
 val <- function(m) pe$value[pe$measure == m]
@@ -53,7 +57,7 @@ walked <- top |> filter(walk_via_bridge >= 500)
 
 ## `r say("heading_places")`
 
-`r say("places", park = fmt(at("St Mark's Park"), 1000), park_lose = fmt(at("St Mark's Park", "lose_reach"), 1000), crematorium = fmt(at("Warriston Crematorium"), 1000), easter = fmt(at("Easter Road stadium"), 1000), fiveways = fmt(at("Fiveways Junction"), 1000), tram = fmt(at("McDonald Road tram stop"), 1000))`
+`r say("places", park = fmt(at("St Mark's Park"), 1000), park_lose = fmt(at("St Mark's Park", "lose_reach"), 1000), easter = fmt(at("Easter Road stadium"), 1000), fiveways = fmt(at("Fiveways junction"), 1000), tram = fmt(at("McDonald Road tram stop"), 1000))`
 
 ```{r places-chart}
 edchart_bars(top$point, top$residents_via_bridge, format = function(v) fmt(v), colours = jco_names[["red"]],
@@ -83,7 +87,7 @@ pt <- pw |> filter(users >= 5000) |> arrange(desc(users))
 share <- pt$same_or_shorter / pt$users
 ```
 
-`r say("powderhall", same_n = sum(share >= 0.9), n = nrow(pt), park = fmt(at("St Mark's Park"), 1000), park_same = fmt(pw$same_or_shorter[pw$point == "St Mark's Park"], 1000), park_far = fmt(pw$further_over_250[pw$point == "St Mark's Park"], 1000), park_lose = fmt(pw$lose_reach[pw$point == "St Mark's Park"], 100), warr = round(10 * (1 - share[pt$point == "Warriston Crematorium"])), pil = round(10 * (1 - share[pt$point == "Pilrig Park"])))`
+`r say("powderhall", same_n = sum(share >= 0.9), n = nrow(pt), park = fmt(at("St Mark's Park"), 1000), park_same = fmt(pw$same_or_shorter[pw$point == "St Mark's Park"], 1000), park_far = fmt(pw$further_over_250[pw$point == "St Mark's Park"], 1000), park_lose = fmt(pw$lose_reach[pw$point == "St Mark's Park"], 100), pil = round(10 * (1 - share[pt$point == "Pilrig Park"])))`
 
 ```{r powderhall-chart}
 pt |> transmute(Place = point, `Cross today` = fmt(users), `Within 100 m of today's route` = paste0(round(100 * share), "%"),

@@ -2,13 +2,13 @@ Change any wording you like. Each piece starts with a line beginning @@ . Leave 
 Save, then double-click "Publish my words".
 
 @@ title
-Housing
+Private renting in Edinburgh has doubled since 1999
 
 @@ subtitle
-Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh.
+Tenure, homes, rents, house prices, pay and bedrooms in Edinburgh.
 
 @@ summary
-The biggest change in Edinburgh's housing is tenure. Since 1999 home ownership has fallen from about two thirds of households to about three in five, and private renting has doubled to around a quarter. By comparison, the number of homes has grown faster than the population, and rents have kept pace with the minimum wage but risen much faster than median pay. There are at least 206,000 spare bedrooms in Edinburgh, almost one per household, but their distribution is uneven.
+The biggest change in Edinburgh's housing is tenure. Since 1999 home ownership has fallen from about two thirds of households to about three in five, and private renting has doubled to around a quarter. Over the same period, the number of homes has grown faster than the population, and rents have kept pace with the minimum wage but risen much faster than median pay. There are at least 206,000 spare bedrooms in Edinburgh, almost one per household, but their distribution is uneven.
 
 @@ heading_costs
 Rents, house prices and pay
@@ -31,7 +31,7 @@ Many people who work in Edinburgh live in neighbouring council areas, which form
 Tenure
 
 @@ tenure
-In 1999, 68% of Edinburgh households owned their home and 12% rented privately. By 2024 ownership was 59% and private renting 25%, having reached 29% in 2014. Social renting fell from 19% to 16%.
+In 1999, 68% of Edinburgh households owned their home and 12% rented privately. By 2024 ownership was 59% and private renting 25%, having reached 29% in 2014. With more households overall, that is about {rent_x} times as many households renting privately as in 2001. Social renting fell from 19% to 16%.
 
 @@ tab_tenure_main
 Owning and renting
@@ -52,7 +52,7 @@ Owners with a mortgage and owners outright
 Most of the fall in ownership is among households owning with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers about 800 Edinburgh households a year recently, so small moves from year to year are not meaningful. The 2022 census, which counts every household, gives 60% owned, 23% private rented and 16% social rented for Edinburgh, in line with the survey.
 
 @@ heading_preference
-Where households would like to live 
+Preferred tenure
 
 @@ preference_warning
 This section is based on survey data. The answers are what people say they would most like, without weighing cost or timing, and the samples behind some groups are small.
@@ -73,7 +73,7 @@ As a check, across Scotland about half of renters would most like to own. Part o
 People and homes
 
 @@ homes
-Between 2001 and 2025, the number of homes across this area rose by 26% and households by 23%, while the population rose by only 19%.
+Between 2001 and 2025, across Edinburgh and its neighbouring areas (weighted), the number of homes rose by 26% and households by 23%, while the population rose by 19%. In Edinburgh alone the figures were 24%, 21% and 18%.
 
 @@ chart_map
 Where people who work in Edinburgh live
@@ -91,7 +91,7 @@ People and homes
 Bedrooms
 
 @@ rooms
-How does Edinburgh's housing stock match up to our households? The census measures this with the Bedroom Standard. Each couple and each other person aged 21 or over needs a bedroom; two people of the same sex aged 10 to 20 can share, as can two children under 10, or a child under 10 and an older one of the same sex.
+How well does Edinburgh's housing stock match the size of its households? The census measures this with the Bedroom Standard. Each couple and each other person aged 21 or over needs a bedroom; two people of the same sex aged 10 to 20 can share, as can two children under 10, or a child under 10 and an older one of the same sex.
 
 @@ rooms_spare
 On that standard, in 2022 62% of Edinburgh households had at least one bedroom more than they needed, including 24% with two or more, while about 3% had too few. In all there were at least 206,000 spare bedrooms, more than a third of the bedrooms in occupied homes.
@@ -155,3 +155,4 @@ Wards are built from census output areas, each placed in the ward most of its ho
 
 @@ wards_link
 Ward results are on their own page: [housing by ward](wards.qmd).
+

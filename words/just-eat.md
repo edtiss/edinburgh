@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Hire bikes
+Edinburgh's Just Eat hire bikes made over 390,000 trips in three years
 
 @@ subtitle
 How people use hire bikes, using data from the Just Eat Cycles scheme.
@@ -38,7 +38,7 @@ September 2018 to September 2021; the first and last months are part months
 Voi Bikes
 
 @@ voi
-I have requested data from Voi several times. The council does not have access to Voi's origin and destination data (Freedom of Information request 62471), and Voi have so far not agreed to make their data public.
+I have requested data from Voi several times, but Voi has not agreed to share it with me. The council has said it does not hold the data (Freedom of Information request 62471).
 
 @@ heading_method
 Method
@@ -47,4 +47,4 @@ Method
 The trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. The map shows the route CycleStreets suggests between the two docking stations, where it found one.
 
 @@ map_intro
-The all-time heat map shows every trip with a street route. The live day replays Saturday 20 June 2020.
+The heat map shows every trip from 2018 to 2021 that has a street route. The live day replays Saturday 20 June 2020.

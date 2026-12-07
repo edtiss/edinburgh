@@ -1,5 +1,5 @@
 ---
-words-version: ab9d69802277dc14580ecbe17ec92892
+words-version: 175da540d2743949f8c63352f593d6fd
 title: "Energy: interactive map"
 description: "Where Edinburgh's electricity comes from, on a map (work in progress)."
 page-layout: full

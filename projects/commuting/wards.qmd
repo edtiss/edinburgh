@@ -1,6 +1,7 @@
 ---
-words-version: 07a7d122237cb72d1ac74977491331c7
-title: "How people get to work, by ward"
+words-version: 27d1ec960c762c58d968031a9b789ba2
+title: "43,400 people travel to work in City Centre ward, far more than in any other ward"
+pagetitle: "Commuting by ward"
 subtitle: "Method of travel to work for each Edinburgh council ward, by where people live and where they work, Scotland's Census 2022."
 date: 2026-12-01
 date-modified: 2026-12-01

@@ -1,7 +1,8 @@
 ---
-words-version: 1cbb75017ee8f5ebf55d7768a6959fd8
-title: "Housing"
-subtitle: "Tenure, dwellings, wages, rents, house prices and bedrooms in Edinburgh."
+words-version: 1b4ea22b4c4e8b6458137a180e776ed5
+title: "Private renting in Edinburgh has doubled since 1999"
+pagetitle: "Housing"
+subtitle: "Tenure, homes, rents, house prices, pay and bedrooms in Edinburgh."
 date: 2026-11-29
 date-modified: 2026-12-06
 categories: [Housing]
@@ -115,6 +116,10 @@ edchart_svg("projects/housing/data/commute_map.svg", say("chart_map"), say("char
 #| include: false
 tn <- r("tenure_survey.csv")
 tn <- tn[tn$area == "City of Edinburgh", ]
+# households renting privately (survey share of all households), 2024 against 2001: the same figure as the home page card
+prs <- tn[tn$tenure == "Private rented", ]; hh <- r("dwellings.csv"); hh <- hh[hh$area == "City of Edinburgh", ]
+renters <- function(y) prs$percent[prs$year == y] / 100 * hh$households[hh$year == y]
+rent_x <- formatC(renters(2024) / renters(2001), format = "f", digits = 1)
 tenure_chart <- function(types, labels, colours, title, sub) {
   d <- tn[tn$tenure %in% types, ]
   edchart_lines(as.Date(paste0(d$year, "-01-01")), labels[match(d$tenure, types)], d$percent, title = title, subtitle = sub,
@@ -122,7 +127,7 @@ tenure_chart <- function(types, labels, colours, title, sub) {
 }
 ```
 
-`r say("tenure")`
+`r say("tenure", rent_x = rent_x)`
 
 ```{r tenure-chart}
 tenure_chart(c("Owner occupied - owned outright", "Owner occupied - buying with loan/mortgage", "Private rented", "Social rented"),

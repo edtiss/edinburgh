@@ -1,7 +1,8 @@
 ---
-words-version: 07a7d122237cb72d1ac74977491331c7
-title: "Commuting into Edinburgh"
-subtitle: "Most car commutes into the city centre could already be made by another method."
+words-version: 27d1ec960c762c58d968031a9b789ba2
+title: "Around 86% of car commutes into Edinburgh city centre could be made another way"
+pagetitle: "Commuting"
+subtitle: "Who drives into Edinburgh, who could switch, and which roads that traffic uses."
 date: 2026-11-28
 date-modified: 2026-11-27
 categories: [Commuting, Traffic, Census]

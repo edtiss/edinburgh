@@ -1,7 +1,8 @@
 ---
-words-version: 8b7e7c9cf433e504be9af37c017b6767
-title: "Omni Centre cycle lane"
-subtitle: "Cycle journeys since 2021."
+words-version: eb452cba457f835005fbe2bf57d9d51b
+title: "Cycling on the Omni Centre cycle lane has more than doubled since 2022"
+pagetitle: "Omni Centre cycle lane"
+subtitle: "Daily cycle counts at Picardy Place since 2021, and the Leith Street floating bus stops."
 date: 2026-11-28
 date-modified: 2026-11-23
 categories: [Cycling, Counts]
@@ -165,7 +166,7 @@ edchart_svg(file.path(dir, "count_map.svg"), title = say("chart_missed"), subtit
 fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 ```
 
-`r say("floating")`
+`r say("floating", ped_hit = format(round(fs$pedestrians_hit_by_motor_vehicles_citywide, -1), big.mark = ","))`
 
 ::: findings
 <div class="yellow"><b>`r fs$cyclist_pedestrian_within_100m`</b><span>`r say("finding_floating_zero")`</span></div>
@@ -182,4 +183,5 @@ fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 - Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), `r format(min(d$date), "%B %Y")` to `r format(last, "%B %Y")`
 - Hand count at the top of Leith Walk, 5 September 2024; street map © OpenStreetMap contributors (ODbL)
 - Injuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org
+- Voi share of bikes in the city centre: [Spokes traffic count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/), Princes Street and George Street, 24 September 2026
 :::

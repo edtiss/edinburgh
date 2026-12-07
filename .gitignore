@@ -19,3 +19,6 @@ rsconnect/
 
 # routed commuting analysis: large working files, rebuilt by projects/commuting/pipeline
 projects/commuting/pipeline/_work/
+
+# private live-data report (no permission to publish)
+live_private/

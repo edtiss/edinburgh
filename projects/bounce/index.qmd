@@ -1,6 +1,7 @@
 ---
-words-version: 05bc2f81442bd878e80af2236f2cd5a5
-title: "How comfortable are Edinburgh's cycle paths?"
+words-version: 5c18790e2dccecc1510f98a54654a985
+title: "Almost a quarter of the cycle paths I measured are fairly uncomfortable or worse"
+pagetitle: "Path comfort"
 subtitle: "The surface of Edinburgh's cycle paths, measured with a phone on the handlebars."
 date: 2026-12-01
 date-modified: 2024-10-31

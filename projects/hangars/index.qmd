@@ -1,7 +1,8 @@
 ---
-words-version: a6a775f3205bf3adba6f1726ea007e41
-title: "Edinburgh's cycle storage challenge"
-subtitle: "Around 7,000 people want a spot in a cycle hangar. Only about 1,700 spaces are provided."
+words-version: 7a0196245c08e209bd5f9ea2f9d88d3f
+title: "Around 7,100 people in Edinburgh want a space in a cycle hangar, but only about 1,700 are currently provided"
+pagetitle: "Cycle hangars"
+subtitle: "Edinburgh's cycle storage challenge: demand for cycle hangars against the spaces provided."
 date: 2026-11-28
 date-modified: 2026-09-07
 categories: [Cycling, Housing, Map]
@@ -112,17 +113,17 @@ later <- edchart_groups(lw$ward, vals, colours = c(jco_names[["blue"]], jco_name
 option("ward-option", now, later)
 ```
 
+## `r say("heading_latent")`
+
+`r say("latent_method", want = h100(want("26")), lower = fmt(main$lower), upper = fmt(main$upper), rate = main$want_per_100_flats, areas = main$areas, flats = fmt(main$flats_in_those_areas), cycle_there = round(100 * main$cycle_to_work_there, 1), cycle_all = round(100 * main$cycle_to_work_all_flats, 1), lower300 = fmt(check$lower), upper300 = fmt(check$upper))`
+
 ## `r say("heading_limits")`
 
 `r say("limits", want = h100(want("26")), raw = fmt(tot(hang$waiting_list_26)), adjusted = fmt(tot(hang$waiting_list_26_adj)), inuse = fmt(tot(hang$spaces_filled_26)), requests = fmt(tot(req$Requests_26)), hangars = prov$hangars)`
 
-## `r say("heading_latent")`
-
-`r say("latent_method", lower = fmt(main$lower), upper = fmt(main$upper), rate = main$want_per_100_flats, areas = main$areas, flats = fmt(main$flats_in_those_areas), cycle_there = round(100 * main$cycle_to_work_there, 1), cycle_all = round(100 * main$cycle_to_work_all_flats, 1), lower300 = fmt(check$lower), upper300 = fmt(check$upper))`
-
 ::: {.callout-note .sources appearance="simple"}
 ## Data
-- Hangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, September 2025, 2026)
+- Hangar spaces, waiting lists and requests: City of Edinburgh Council, Freedom of Information responses (September 2024, 2025 and 2026)
 - Households in flats and cycling to work by census output area: Scotland's Census 2022, National Records of Scotland (OGL)
 - Ward boundaries: City of Edinburgh Council (OGL); postcode locations: ONS (OGL)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
