@@ -1,9 +1,11 @@
 {
-  "hash": "6e190d40e8200bfabdf2000720888ec2",
+  "hash": "7caf24ba47726983d94564cee4c1f802",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: caebc88b0b757d9158befa9412c7da30\ntitle: \"Hire bikes: interactive map\"\ndescription: \"Edinburgh hire bike trips replayed, and every route.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nThe heat map shows every trip from 2018 to 2021 that has a street route. The live day replays Saturday 20 June 2020.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/justeat.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"justeat\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: a640b0e890019f885648121a81514129\ntitle: \"Hire bikes: interactive map\"\ndescription: \"Edinburgh hire bike trips replayed, and every route.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nThe heat map shows every trip from 2018 to 2021 that has a street route. The live day replays Saturday 20 June 2020.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/justeat.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"justeat\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

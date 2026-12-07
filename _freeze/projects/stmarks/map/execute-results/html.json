@@ -1,9 +1,11 @@
 {
-  "hash": "aea7a6e10fc1ebfc344d85553288cd30",
+  "hash": "dd15316b077373b85d37df9ba2ea5fc4",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 4a08053d7d7d519e327887b29b9cd45d\ntitle: \"St Mark's footbridge: interactive map\"\ndescription: \"Routes to places across St Mark's footbridge, with it open and closed.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nSt Mark's footbridge is shown in red. Blue lines show how people would get from home to a place across it; the thicker the line, the more people. Switch between bridge open and bridge closed; when closed, yellow marks the streets that gain people. Click a yellow dot to pick a place.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/stmarks.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"stmarks\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: 3f5b7cf6dae532fc7b59cd50cc96f6b6\ntitle: \"St Mark's footbridge: interactive map\"\ndescription: \"Routes to places across St Mark's footbridge, with it open and closed.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nSt Mark's footbridge is shown in red. Blue lines show how people would get from home to a place across it; the thicker the line, the more people. Switch between bridge open and bridge closed; when closed, yellow marks the streets that gain people. Click a yellow dot to pick a place.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/stmarks.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"stmarks\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

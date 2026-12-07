@@ -1,5 +1,5 @@
 ---
-words-version: bbcf7aa9d58b0397926895a38617b06b
+words-version: fcca9ced201e0092224b38a227631c40
 title: "81% of households in Leith Walk ward can meet their basic needs on foot, against 17% in Pentland Hills"
 pagetitle: "20-minute neighbourhoods by ward"
 subtitle: "How the walking, cycling and low traffic results differ across Edinburgh's 17 council wards."

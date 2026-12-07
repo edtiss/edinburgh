@@ -1,5 +1,5 @@
 ---
-words-version: bbcf7aa9d58b0397926895a38617b06b
+words-version: fcca9ced201e0092224b38a227631c40
 title: "About half of Edinburgh households can meet their basic needs within a 10-minute walk"
 pagetitle: "20-minute neighbourhoods"
 subtitle: "20-minute neighbourhoods: everyday services within a short walk or ride, and low traffic streets."

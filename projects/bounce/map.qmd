@@ -1,5 +1,5 @@
 ---
-words-version: 5c18790e2dccecc1510f98a54654a985
+words-version: 7d321a5220e9e0bff49ec5232b4089a8
 title: "Path comfort: interactive map"
 description: "Every 20 m of the cycle paths I rode in Edinburgh, coloured by how uncomfortable the surface is."
 page-layout: full

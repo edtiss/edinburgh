@@ -1,9 +1,11 @@
 {
-  "hash": "57aa3f01aa0148bade719880557f8208",
+  "hash": "0df753c790793f58139b06218722717a",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: ff9fe7bea9fa8b61358abb62e7f447ae\ntitle: \"Powderhall path: interactive map\"\ndescription: \"Commute routes that would use the proposed Powderhall path, on foot and by bike.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nThe proposed Powderhall path, a walking and cycling route along an old railway, is shown in red. Blue lines show how people would get to it; the thicker the line, the more people.\n\n**Commutes** shows journeys to work, now and if some drivers switched. **Social trips** shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: 1ec49b3e645e3df2621d2a4d996003fa\ntitle: \"Powderhall path: interactive map\"\ndescription: \"Commute routes that would use the proposed Powderhall path, on foot and by bike.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nThe proposed Powderhall path, a walking and cycling route along an old railway, is shown in red. Blue lines show how people would get to it; the thicker the line, the more people.\n\n**Commutes** shows journeys to work, now and if some drivers switched. **Social trips** shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/powderhall.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"powderhall\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],
