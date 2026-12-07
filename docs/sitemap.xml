@@ -1,183 +1,123 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://edtiss.github.io/edinburgh/about.html</loc>
-    <lastmod>2026-12-07T22:15:58.458Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/index.html</loc>
-    <lastmod>2026-12-07T23:40:06.561Z</lastmod>
-  </url>
-  <url>
     <loc>https://edtiss.github.io/edinburgh/sources.html</loc>
-    <lastmod>2026-12-07T22:53:26.912Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/bounce/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.472Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/bus-speeds/index.html</loc>
-    <lastmod>2026-12-07T20:50:02.320Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/cars/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.474Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/commuting/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.458Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/energy/index.html</loc>
-    <lastmod>2026-12-07T22:15:58.469Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/hangars/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.449Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/housing/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.464Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/junction-costs/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.456Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/justeat/index.html</loc>
-    <lastmod>2026-12-07T22:28:02.463Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/neighbourhoods/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.470Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/parking/index.html</loc>
-    <lastmod>2026-12-07T20:50:02.320Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/picardy/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.451Z</lastmod>
-  </url>
-  <url>
-    <loc>https://edtiss.github.io/edinburgh/projects/powderhall/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.452Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.656Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/stmarks/index.html</loc>
-    <lastmod>2026-12-07T23:39:50.454Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.656Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/powderhall/index.html</loc>
-    <lastmod>2026-12-07T23:38:18.633Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.654Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/parking/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.752Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.642Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/neighbourhoods/map.html</loc>
-    <lastmod>2026-12-07T23:39:50.470Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.640Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/justeat/map.html</loc>
-    <lastmod>2026-12-07T23:38:18.634Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.639Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/junction-costs/wards.html</loc>
-    <lastmod>2026-12-07T23:39:50.457Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.637Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/junction-costs/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.746Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.637Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/housing/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.746Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.636Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/hangars/index.html</loc>
-    <lastmod>2026-12-07T23:38:18.632Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.634Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/energy/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.742Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.633Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/commuting/map.html</loc>
-    <lastmod>2026-12-07T23:39:50.459Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.631Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/cars/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.741Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.631Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/bounce/map.html</loc>
-    <lastmod>2026-12-07T23:39:50.473Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.630Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/index.html</loc>
-    <lastmod>2026-12-07T23:38:18.632Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.558Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/about.html</loc>
-    <lastmod>2026-12-07T23:35:38.559Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.451Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/bounce/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.740Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.630Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/bus-speeds/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.740Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.630Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/commuting/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.741Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.631Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/commuting/wards.html</loc>
-    <lastmod>2026-12-07T23:39:50.460Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.632Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/energy/map.html</loc>
-    <lastmod>2026-12-07T23:35:38.742Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.633Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/hangars/map.html</loc>
-    <lastmod>2026-12-07T23:39:50.450Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.634Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/housing/wards.html</loc>
-    <lastmod>2026-12-07T23:39:50.465Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.637Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/junction-costs/map.html</loc>
-    <lastmod>2026-12-07T23:39:50.456Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.637Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/justeat/index.html</loc>
-    <lastmod>2026-12-07T23:38:18.634Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.639Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/neighbourhoods/index.html</loc>
-    <lastmod>2026-12-07T23:35:38.749Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.640Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/neighbourhoods/wards.html</loc>
-    <lastmod>2026-12-07T23:39:50.471Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.642Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/picardy/index.html</loc>
-    <lastmod>2026-12-07T23:38:18.633Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.644Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/powderhall/map.html</loc>
-    <lastmod>2026-12-07T23:39:50.452Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.654Z</lastmod>
   </url>
   <url>
     <loc>https://edtiss.github.io/edinburgh/projects/stmarks/map.html</loc>
-    <lastmod>2026-12-07T23:39:50.454Z</lastmod>
+    <lastmod>2026-12-07T23:44:09.656Z</lastmod>
   </url>
 </urlset>
