@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Road collisions in Edinburgh cost about £380 million from 2021 to 2025
+Road collisions in Edinburgh cost around £380 million from 2021 to 2025
 
 @@ subtitle
 Police-reported collisions at 2026 prices: who was hurt, and where.

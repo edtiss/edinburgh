@@ -2,7 +2,7 @@ Change any wording you like. Each piece starts with a line beginning @@ . Leave 
 Save, then double-click "Publish my words".
 
 @@ title
-Around 86% of car commutes into Edinburgh city centre could be made another way
+Six in seven car commutes into the city centre are avoidable
 
 @@ subtitle
 Who drives into Edinburgh, who could switch, and which roads that traffic uses.

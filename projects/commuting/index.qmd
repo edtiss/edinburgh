@@ -1,6 +1,6 @@
 ---
-words-version: 7bb39764773539c50401995c05369572
-title: "Around 86% of car commutes into Edinburgh city centre could be made another way"
+words-version: 695339b39c5159f844a1717d4a716705
+title: "Six in seven car commutes into the city centre are avoidable"
 pagetitle: "Commuting"
 subtitle: "Who drives into Edinburgh, who could switch, and which roads that traffic uses."
 date: 2026-11-28
