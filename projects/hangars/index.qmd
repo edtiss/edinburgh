@@ -1,5 +1,5 @@
 ---
-words-version: 5d7a082dc3101a844cf9e55ee46aba4f
+words-version: 7a0196245c08e209bd5f9ea2f9d88d3f
 title: "Around 7,100 people in Edinburgh want a space in a cycle hangar, but only about 1,700 are currently provided"
 pagetitle: "Cycle hangars"
 subtitle: "Edinburgh's cycle storage challenge: demand for cycle hangars against the spaces provided."
