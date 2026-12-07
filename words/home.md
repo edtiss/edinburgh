@@ -8,7 +8,7 @@ Edinburgh Data Arsenal
 The analysis presented here is indicative only and subject to error. Others will have access to subject matter expertise, better data, and quality assurance processes; decisions should be based on their work.
 
 @@ outro
-Please feel free to reuse any of my analysis, while giving credit to Edward Tissiman or @edtiss. Most charts can be easily copied into documents, and maps can be linked to. If there is additional detail or further analysis that would be helpful, please get in touch. [About](about.qmd).
+Please feel free to reuse any of my analysis, giving credit to Edward Tissiman or @edtiss. Most charts can be easily copied into documents, and maps can be linked to. More on the approach is on the [About](about.qmd) page, and every dataset used is listed under [Data sources](sources.qmd). If additional detail or further analysis would be helpful, please get in touch.
 
 @@ card_floating
 No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.
@@ -35,7 +35,7 @@ City-centre car commutes with a ready alternative.
 All car commutes into Edinburgh with an alternative option available.
 
 @@ card_hangars
-People who want a spot in a cycle hangar; about {spaces} spaces provided.
+People who want a spot in a cycle hangar; around {spaces} spaces provided.
 
 @@ card_near_walk
 Households that can meet their basic needs within a 10-minute walk.

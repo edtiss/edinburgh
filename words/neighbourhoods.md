@@ -2,7 +2,7 @@ Change any wording you like. Each piece starts with a line beginning @@ . Leave 
 Save, then double-click "Publish my words".
 
 @@ title
-About half of Edinburgh households can meet their basic needs within a 10-minute walk
+Around half of Edinburgh households can meet their basic needs within a 10-minute walk
 
 @@ subtitle
 20-minute neighbourhoods: everyday services within a short walk or ride, and low traffic streets.
@@ -22,7 +22,7 @@ Low traffic neighbourhoods (experimental)
 These low traffic areas are my own experimental estimate. They are not the council's list of schemes, they use no traffic counts or speeds, and few have been checked on the ground.
 
 @@ ltn
-A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker or because it's impossible to do so. I estimate that about {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. In some places this layout also makes walking and cycling routes less direct, so a quieter street can come at the cost of being in a 20-minute neighbourhood. 
+A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker or because it's impossible to do so. I estimate that around {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. In some places this layout also makes walking and cycling routes less direct, so a quieter street can come at the cost of being in a 20-minute neighbourhood. 
 
 The diagram further down the page compares this with the basic needs 20-minute test.
 
@@ -118,7 +118,7 @@ Method
 
 @@ method
 - A household passes a test only if everything in that test is close enough. Basic needs is the main measure.
-- A 10-minute walk is about 800 m, and a 10-minute ride about 2.4 km. I measure distance in a straight line from the centre of each postcode to places within {walk_m} m on foot, or {cycle_km} km by bike. Routing along the streets instead adds little to the answer, as I found when doing the same for commuting. Bus and tram stops and cycle hangars are always measured as walks: {walk_m} m, and {hangar_m} m for a 5-minute walk to a hangar.
+- A 10-minute walk is around 800 m, and a 10-minute ride around 2.4 km. I measure distance in a straight line from the centre of each postcode to places within {walk_m} m on foot, or {cycle_km} km by bike. Routing along the streets instead adds little to the answer, as I found when doing the same for commuting. Bus and tram stops and cycle hangars are always measured as walks: {walk_m} m, and {hangar_m} m for a 5-minute walk to a hangar.
 - Parks and green spaces are those of at least 0.2 hectares, measured to their edge. Places just outside the council boundary count.
 - A street counts as low traffic if a driver gains nothing by cutting through it: every route through it, between two main roads, is more than 10% longer than staying on the main roads. Main roads are those mapped as motorway to tertiary. One-way streets, bollards and other restrictions are taken into account, and each postcode takes the answer for its nearest street. 
 - The model also identifies groups of low traffic streets, and names those that match recognised low traffic neighbourhoods.

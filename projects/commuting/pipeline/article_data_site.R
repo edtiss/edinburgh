@@ -106,7 +106,7 @@ local({
   base <- st_simplify(st_geometry(d$edi_iz), dTolerance = 30, preserveTopology = TRUE)
   circ <- vapply(seq_len(nrow(d$circ_sf)), function(i) {
     bb <- st_bbox(d$circ_sf[i, ]); r <- (bb[["xmax"]] - bb[["xmin"]]) / 2
-    sprintf('<circle class="b%d" cx="%s" cy="%s" r="%s"><title>%d%% could switch, of about %s car commuters</title></circle>',
+    sprintf('<circle class="b%d" cx="%s" cy="%s" r="%s"><title>%d%% could switch, of around %s car commuters</title></circle>',
             as.integer(d$circ_sf$bin[i]), px(bb[["xmin"]] + r), py((bb[["ymin"]] + bb[["ymax"]]) / 2), round(r * k, 1),
             as.integer(round(100 * d$circ_sf$share_A[i])), format(round(d$circ_sf$drivers[i], -1), big.mark = ",", trim = TRUE))
   }, "")

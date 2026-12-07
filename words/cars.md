@@ -26,7 +26,7 @@ Number of households, 2022 census; wards ordered by households with no car
 Flats and renting
 
 @@ area
-Car ownership is closely tied to the type of home. In neighbourhoods where at least 80% of households live in flats, {flats_high}% of households have no car, compared with {flats_low}% where fewer than one in five do. Areas where many households rent privately look similar: {rent_high}% have no car where at least 40% rent, against {rent_low}% where fewer than one in five do. These groups are census output areas of about 120 households each.
+Car ownership is closely tied to the type of home. In neighbourhoods where at least 80% of households live in flats, {flats_high}% of households have no car, compared with {flats_low}% where fewer than one in five do. Areas where many households rent privately look similar: {rent_high}% have no car where at least 40% rent, against {rent_low}% where fewer than one in five do. These groups are census output areas of around 120 households each.
 
 @@ chart_area
 Households with no car, by the type of neighbourhood

@@ -1,5 +1,5 @@
 ---
-words-version: 3f5b7cf6dae532fc7b59cd50cc96f6b6
+words-version: a9cb396aa0782884f3cffdc19139e29c
 title: "St Mark's footbridge: interactive map"
 description: "Routes to places across St Mark's footbridge, with it open and closed."
 page-layout: full

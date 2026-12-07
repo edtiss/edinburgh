@@ -38,7 +38,7 @@ Cyclists counted each day; the lines show the seasonal and annual trends
 Annual totals
 
 @@ annual
-2024 and 2025 were level, at about {y2024} journeys each. The yellow bar for 2026 is a projection of about {y2026}, with the increase likely a result of the new Voi hire bike scheme. In a [Spokes count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/) on Princes Street and George Street in September 2026, about a quarter of all bikes were Voi bikes.
+2024 and 2025 were level, at around {y2024} journeys each. The yellow bar for 2026 is a projection of around {y2026}, with the increase likely a result of the new Voi hire bike scheme. In a [Spokes count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/) on Princes Street and George Street in September 2026, around a quarter of all bikes were Voi bikes.
 
 @@ chart_annual
 Annual cycle traffic on the Omni Centre cycle lane, Edinburgh

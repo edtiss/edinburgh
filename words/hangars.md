@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Around 7,100 people in Edinburgh want a space in a cycle hangar, but only about 1,700 are currently provided
+Around 7,100 people in Edinburgh want a space in a cycle hangar, but only around 1,700 are currently provided
 
 @@ subtitle
 Edinburgh's cycle storage challenge: demand for cycle hangars against the spaces provided.
@@ -23,7 +23,7 @@ on waiting lists for current hangars
 requests for a new hangar
 
 @@ intro
-In the year to September 2026, demand for spaces in cycle hangars in Edinburgh rose by {increase} ({pct}%). After adjusting for duplication across waiting lists, I estimate that around {want} people want a spot in one, but only about {spaces} spaces are provided.
+In the year to September 2026, demand for spaces in cycle hangars in Edinburgh rose by {increase} ({pct}%). After adjusting for duplication across waiting lists, I estimate that around {want} people want a spot in one, but only around {spaces} spaces are provided.
 
 64% of Edinburgh households live in flats, and a lack of suitable storage is an important barrier to cycling.
 
@@ -47,7 +47,7 @@ Demand is measured as the spaces in use plus the people on waiting lists for exi
 
 To correct for this, I assume that nearby hangars share some of the same people. Where hangars are within 25 metres of each other, I assume everyone on the shorter list is on both. The figure is 75% within 100 metres and 25% within 200 metres, with no overlap beyond that. People shared between two hangars are split between them, and hangars recorded at the same spot are combined first.
 
-For 2026, this reduces the waiting lists from {raw} to {adjusted}. Adding the {inuse} spaces in use and the {requests} requests for new hangars, neither of which is adjusted, gives about {want}. The charts and map show spaces in use plus waiting lists before this adjustment.
+For 2026, this reduces the waiting lists from {raw} to {adjusted}. Adding the {inuse} spaces in use and the {requests} requests for new hangars, neither of which is adjusted, gives around {want}. The charts and map show spaces in use plus waiting lists before this adjustment.
 
 The council's 2026 figures do not give the capacity of {hangars} hangars, so I assume six spaces each, as almost every hangar had in 2025.
 

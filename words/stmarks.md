@@ -32,7 +32,7 @@ Counting along today's paths and streets, {walk5} people live within a five-minu
 Getting to places
 
 @@ places
-For about {park} Edinburgh residents within walking or cycling distance of St Mark's Park, the best route there uses the bridge. With the bridge closed, about {park_lose} would no longer be within range of the park. The bridge is also on the best route to Easter Road stadium for about {easter} residents, to the Fiveways junction for {fiveways} and to McDonald Road tram stop for {tram}.
+For around {park} Edinburgh residents within walking or cycling distance of St Mark's Park, the best route there uses the bridge. With the bridge closed, around {park_lose} would no longer be within range of the park. The bridge is also on the best route to Easter Road stadium for around {easter} residents, to the Fiveways junction for {fiveways} and to McDonald Road tram stop for {tram}.
 
 @@ chart_places
 Residents whose best route crosses St Mark's footbridge, by destination
@@ -44,7 +44,7 @@ Residents within walking or cycling distance whose best route uses the bridge wh
 How much further
 
 @@ detour
-With the bridge closed, most of those walking across it would go further, by up to about {high} metres on average for the places below. To St Mark's Park it is about {park_walk} metres more on foot and {park_cycle} metres by bike. For a few places the other way is shorter, but along busier streets. These figures use the best route available in the model; in practice, the diversion people are able to find or willing to use may be longer.
+With the bridge closed, most of those walking across it would go further, by up to around {high} metres on average for the places below. To St Mark's Park it is around {park_walk} metres more on foot and {park_cycle} metres by bike. For a few places the other way is shorter, but along busier streets. These figures use the best route available in the model; in practice, the diversion people are able to find or willing to use may be longer.
 
 @@ table_caption
 Places with at least 500 residents crossing the bridge. Extra distance is the average one way for those who cross it; a minus means the other route is shorter but along busier streets.
@@ -53,7 +53,7 @@ Places with at least 500 residents crossing the bridge. Extra distance is the av
 Getting to work
 
 @@ commute
-Commuting is only part of how the footbridge is used, but it is the only part covered by census data. About {cycle} people who cycle to work today have the bridge on their best route, and about {walk} who walk. Another {drive} people who drive to work live within cycling distance of their job by a route that crosses it, and {drive_walk} within walking distance. With the bridge closed, those cycling to work go {cycle_extra} metres further on average and those walking {walk_extra}. About {over250} cyclists and drivers who could cycle would go more than 250 metres further. For most commuters who use the bridge, the diversion adds a relatively short distance.
+Commuting is only part of how the footbridge is used, but it is the only part covered by census data. Around {cycle} people who cycle to work today have the bridge on their best route, and around {walk} who walk. Another {drive} people who drive to work live within cycling distance of their job by a route that crosses it, and {drive_walk} within walking distance. With the bridge closed, those cycling to work go {cycle_extra} metres further on average and those walking {walk_extra}. Around {over250} cyclists and drivers who could cycle would go more than 250 metres further. For most commuters who use the bridge, the diversion adds a relatively short distance.
 
 @@ heading_powderhall
 If the Powderhall path were built
@@ -70,7 +70,7 @@ Places with at least 5,000 residents crossing the footbridge today. Counts are o
 Method
 
 @@ model
-OpenStreetMap marks the closed footbridge as disused. I added it back for the open case and compared the best routes with and without it, from every census output area in Edinburgh (2022 population, all ages) to {places} places. These are social and leisure routes, so the model assumes people favour quiet and traffic-free ways over busy roads, as long as that adds no more than about a fifth to the shortest route, plus 150 metres. It treats the network the same way as my Powderhall path analysis.
+OpenStreetMap marks the closed footbridge as disused. I added it back for the open case and compared the best routes with and without it, from every census output area in Edinburgh (2022 population, all ages) to {places} places. These are social and leisure routes, so the model assumes people favour quiet and traffic-free ways over busy roads, as long as that adds no more than around a fifth to the shortest route, plus 150 metres. It treats the network the same way as my Powderhall path analysis.
 
 Each resident is counted once per place: on foot if the walk is {walk_limit} km or less, otherwise by bike if the ride is {cycle_limit} km or less. These limits are 25% above the 70th percentile of current walking and cycling commutes.
 

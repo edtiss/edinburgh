@@ -13,21 +13,21 @@ Commutes to and from every area, and how people travel.
 @@ intro
 This analysis looks at how people commute into Edinburgh, and how many car journeys could be made another way. It uses the 2022 census, adjusted for changes in working from home since then.
 
-Around 86% of the 12,000 car commutes into Edinburgh city centre could already be made by walking, cycling or public transport. About two in five of those are made by people who live inside the bypass.
+Around 86% of the 12,000 car commutes into Edinburgh city centre could already be made by walking, cycling or public transport. Around two in five of those are made by people who live inside the bypass.
 
 @@ middle
 Surrounding council areas are therefore not the only source of city centre congestion. Much of this traffic comes from people who live within the council boundary and have a ready alternative. Measures aimed at these commuters could work alongside existing incentives: for example, a limited congestion zone, stretching from Stockbridge to the Meadows and from Haymarket to Leith Walk, could significantly reduce city centre congestion.
 
 @@ after_map
-However, the city centre accounts for only 12,000 of some 87,000 car commutes into Edinburgh. Across the whole city, 41,000 are avoidable, many in more than one way: about 60% could be made by bus, 55% by bicycle and 10% by train, and about 7,500, around a fifth, are short enough to walk.
+However, the city centre accounts for only 12,000 of some 87,000 car commutes into Edinburgh. Across the whole city, 41,000 are avoidable, many in more than one way: around 60% could be made by bus, 55% by bicycle and 10% by train, and around 7,500, around a fifth, are short enough to walk.
 
-The same data suggests that the council's aim of cutting car mileage in Edinburgh by 30% would be very hard to meet, if we consider commuting patterns alone. By my estimate, about 46,000 car commutes currently have no alternative. They tend to be the long ones, using the bypass, Queensferry Road, the A1 and the A702. Even adding theoretical new tram lines, train stations and park and rides, I cannot find a way to move most of them.
+The same data suggests that the council's aim of cutting car mileage in Edinburgh by 30% would be very hard to meet, if we consider commuting patterns alone. By my estimate, around 46,000 car commutes currently have no alternative. They tend to be the long ones, using the bypass, Queensferry Road, the A1 and the A702. Even adding theoretical new tram lines, train stations and park and rides, I cannot find a way to move most of them.
 
 @@ chart_waffle
 How people commute into Edinburgh, now and if avoidable car commutes switched
 
 @@ chart_waffle_sub
-One square is about 500 commuters, by where they live
+One square is around 500 commuters, by where they live
 
 @@ heading_scenario
 The Dutch scenario: if everyone who could walk or cycle did so
