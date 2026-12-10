@@ -5,6 +5,8 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 edtiss/Edinburgh
 
 @@ disclaimer
+This website contains independent analysis undertaken in a personal capacity, using publicly available data that anyone can access. All views, findings and conclusions are my own and do not represent those of my employer or any other organisation.
+
 The analysis presented here is indicative only and subject to error. Others will have access to subject matter expertise, better data, and quality assurance processes; decisions should be based on their work.
 
 @@ outro

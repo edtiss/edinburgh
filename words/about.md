@@ -9,6 +9,8 @@ edtiss/Edinburgh
 @@ body
 I'm Edward Tissiman (**@edtiss**). I live in Edinburgh.
 
+This website contains independent analysis undertaken in a personal capacity, using publicly available data that anyone can access. All views, findings and conclusions are my own and do not represent those of my employer or any other organisation.
+
 Please feel free to reuse any of this analysis, giving credit to Edward Tissiman or @edtiss. Text and charts are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and each dataset keeps its own licence, given on its page.
 
 If you spot a mistake, please let me know on [Bluesky](https://bsky.app/profile/edtiss.bsky.social).

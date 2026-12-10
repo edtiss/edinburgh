@@ -6,6 +6,7 @@ project:
   render:                       # pages only: words/*.md are wording files, not pages
     - "*.qmd"
     - "projects/**/*.qmd"
+    - "!live_private/"           # private work: never part of the public site
   execute-dir: project        # R code runs from the site root, so paths are "projects/...", "R/..."
   resources:
     - assets/
