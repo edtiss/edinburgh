@@ -2,48 +2,53 @@
 $font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 $headings-font-family: "Source Serif 4", Georgia, serif;
 $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap";
-$body-bg: #101316;
+$body-bg: #0C161E;
 $body-color: #e8ecef;
 $primary: #7AA6DC;
+$success: #8F7700;          // JCO olive
+$info: #7AA6DC;             // JCO light blue
 $link-color: #7AA6DC;
-$navbar-bg: #101316;
+$navbar-bg: #0C161E;
 $navbar-fg: #e8ecef;
 $navbar-hl: #7AA6DC;
-$footer-bg: #101316;
+$footer-bg: #0C161E;
 $headings-font-weight: 600;
 $font-size-root: 18px;           // Source Sans runs small
 $border-radius: 8px;
-$code-block-bg: #181d22;
+$code-block-bg: #12212B;
 
 /*-- scss:rules --*/
-.navbar { border-bottom: 1px solid #2a3138; }
+.navbar { border-bottom: 1px solid #253946; }
 .navbar-brand .navbar-title { font-weight: 700; }
 @media (max-width: 575.98px) { .navbar-brand .navbar-title { font-size: clamp(14px, 4.1vw, 1.25rem); letter-spacing: -0.01em; } }
 .findings > div { border-top-color: #7AA6DC; }
 .findings > div.red { border-top-color: #CD534C; }
 .findings > div.yellow { border-top-color: #EFC000; }
-.findings span, .elsewhere b, .map-intro { color: #98a4ae; }
-.project-tabs { border-bottom-color: #2a3138; }
-.project-tabs a { color: #98a4ae; }
+.findings span, .elsewhere b, .map-intro { color: #96A9B6; }
+.project-tabs { border-bottom-color: #253946; }
+.project-tabs a { color: #96A9B6; }
 .project-tabs a.active { color: #e8ecef; border-bottom-color: #7AA6DC; }
-.panel-tabset > .nav-tabs { border-bottom-color: #2a3138; }
-.panel-tabset > .nav-tabs .nav-link { color: #98a4ae; }
+.panel-tabset > .nav-tabs { border-bottom-color: #253946; }
+.panel-tabset > .nav-tabs .nav-link { color: #96A9B6; }
 .panel-tabset > .nav-tabs .nav-link.active { background: transparent; color: #e8ecef; border-bottom-color: #7AA6DC; }
-.map-card, .map-cta { border-color: #2a3138; }
+.map-card, .map-cta { border-color: #253946; }
 
-.map-cta { background: #14202c; border-color: #2a3138; }
-.project-card { background: #181d22; border-color: #2a3138; }
-.project-card p { color: #98a4ae; }
+.map-cta { background: #12212B; border-color: #253946; }
+.project-card { background: #12212B; border-color: #253946; }
+.project-card p { color: #96A9B6; }
 .project-card .btns a { color: #7AA6DC; border-color: #7AA6DC; }
-.project-card .btns a.primary { background: #7AA6DC; color: #101316; }
+.project-card .btns a.primary { background: #7AA6DC; color: #0C161E; }
 
-.ojs-chart .ojs-sub, .ojs-chart .ojs-cap { color: #98a4ae; }
+.ojs-chart .ojs-sub, .ojs-chart .ojs-cap { color: #96A9B6; }
 
 .evidence[data-topic="Cycle parking"] { border-top-color: #7AA6DC; }
-.chart-head span { color: #98a4ae; }
+.chart-head span { color: #96A9B6; }
 
 // walking is navy: lift the Sankey ribbons that would vanish on the dark page
 .edc-sk-flow path.same { opacity: .6; }
 
 // the line under each title was too faint on the dark page
-.quarto-title .subtitle, .lead { color: #98a4ae; }
+.quarto-title .subtitle, .lead { color: #96A9B6; }
+
+// home page cards: a faint outline, not a bright one (the coloured top edge stays)
+.evidence { border-left-color: #253946; border-right-color: #253946; border-bottom-color: #253946; }

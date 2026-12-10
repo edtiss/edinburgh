@@ -4,16 +4,18 @@ $font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", 
 $headings-font-family: "Source Serif 4", Georgia, serif;
 $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap";
 $body-color: #1b2127;
-$body-bg: #FBF9F4;                 // paper
+$body-bg: #FBFAF4;                 // paper
 $primary: #0073C2;          // JCO blue
+$success: #8F7700;          // JCO olive
+$info: #7AA6DC;             // JCO light blue
 $secondary: #868686;        // JCO grey
 $danger: #CD534C;           // JCO red
 $warning: #EFC000;          // JCO yellow
 $link-color: #0073C2;
-$navbar-bg: #FBF9F4;
+$navbar-bg: #FBFAF4;
 $navbar-fg: #1b2127;
 $navbar-hl: #0073C2;
-$footer-bg: #FBF9F4;
+$footer-bg: #FBFAF4;
 $headings-font-weight: 600;
 $font-size-root: 18px;           // Source Sans runs small
 $border-radius: 8px;
@@ -45,7 +47,7 @@ figure img, .figure img, p > img { border-radius: 4px; }
 // Project cards on the home page
 .quarto-grid-item .card-title { font-weight: 600; }
 .quarto-grid-item .card-img-top { object-fit: cover; object-position: top; }
-.listing-categories .listing-category { color: #0073C2; border-color: #cfe1f2; }
+.listing-categories .listing-category { color: #0073C2; border-color: #CFDFF2; }
 
 // Data and code box at the end of each project
 .callout.sources { font-size: .93rem; }
@@ -76,7 +78,7 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .map-card p { margin: 0; }
 
 // Big, obvious link to the interactive map at the top of an analysis page
-.map-cta { display: flex; align-items: center; gap: 16px; border: 1px solid #cfe1f2; background: #f2f8fd; border-radius: 10px; padding: 12px 16px; margin: 0 0 1.4rem; }
+.map-cta { display: flex; align-items: center; gap: 16px; border: 1px solid #CFDFF2; background: #f2f8fd; border-radius: 10px; padding: 12px 16px; margin: 0 0 1.4rem; }
 .map-cta img { width: 150px; border-radius: 6px; flex: none; }
 .map-cta p { margin: 0; }
 .map-cta a.btn { display: inline-block; margin-top: 6px; padding: 7px 16px; border-radius: 8px; background: #0073C2; color: #fff; font-weight: 600; text-decoration: none; }
@@ -259,7 +261,7 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 // the close-up map of the cycle counter (projects/picardy/pipeline/count_map.R)
 .edc-count { display: block; width: 100%; max-width: 680px; height: auto; margin: 0 auto; border-radius: 8px; overflow: hidden; background: rgba(128,140,150,.05); }
 .edc-count path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.edc-count .green { fill: rgba(120,150,90,.22); stroke: none; }
+.edc-count .green { fill: rgba(143,119,0,.22); stroke: none; }
 .edc-count .plaza { fill: rgba(128,140,150,.09); stroke: none; }
 .edc-count .land { fill: rgba(128,140,150,.22); stroke: rgba(128,140,150,.45); stroke-width: .5; }
 .edc-count .foot { stroke: rgba(128,140,150,.42); stroke-width: .8; }
@@ -268,7 +270,7 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 .edc-count .tram { stroke: rgba(128,140,150,.75); stroke-width: .8; stroke-dasharray: 4 2; }
 .edc-count .lane { stroke: rgba(128,140,150,.8); stroke-width: 1.8; }
 .edc-count .arrow { stroke: var(--bs-body-color); stroke-width: 1.2; opacity: .65; }
-.edc-count .tree { fill: rgba(120,150,90,.55); }
+.edc-count .tree { fill: rgba(143,119,0,.55); }
 .edc-count .signal { fill: var(--bs-body-color); opacity: .55; }
 .edc-count .stop { fill: var(--bs-body-bg); stroke: var(--bs-body-color); stroke-width: 1; }
 .edc-count text { fill: var(--bs-body-color); font-size: 10px; }
@@ -332,3 +334,12 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 
 // one rule: serif for the site name and titles only; everything else, numbers included, is Source Sans
 .navbar-brand .navbar-title, .chart-head b, .edc-title, .ojs-chart .ojs-title { font-family: "Source Serif 4", Georgia, serif; letter-spacing: 0; }
+
+// light/dark switch: say what a click will do (moon "Dark" by day, sun "Light" by night)
+.quarto-color-scheme-toggle { display: inline-flex; align-items: center; gap: .35em; padding: .1em .65em !important; border: 1px solid currentColor; border-radius: 999px; font-size: .85rem; font-weight: 600; line-height: 1.5; text-decoration: none; white-space: nowrap; }
+.quarto-color-scheme-toggle .bi { display: none; }
+.quarto-color-scheme-toggle::before { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--ed-icon) center / contain no-repeat; mask: var(--ed-icon) center / contain no-repeat; --ed-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M21 14.5A9 9 0 0 1 9.5 3a9 9 0 1 0 11.5 11.5z'/%3E%3C/svg%3E"); }
+.quarto-color-scheme-toggle::after { content: "Dark"; }
+body.quarto-dark .quarto-color-scheme-toggle::before { --ed-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='5'/%3E%3Cpath stroke='black' stroke-width='2.2' stroke-linecap='round' d='M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1'/%3E%3C/svg%3E"); }
+body.quarto-dark .quarto-color-scheme-toggle::after { content: "Light"; }
+@media (max-width: 420px) { .quarto-color-scheme-toggle { border: 0; padding: 0 .3em !important; font-size: 1.05rem; } .quarto-color-scheme-toggle::after { display: none; } }  // no room for the word on a phone

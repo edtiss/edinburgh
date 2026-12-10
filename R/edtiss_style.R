@@ -121,8 +121,8 @@ theme_edtiss_void <- function() {
 # shows whichever matches the reader's theme. The dark copy only recolours the
 # background, text and axes; data colours stay JCO. Anything you hid with
 # element_blank() stays hidden. Exports for Medium (save_edtiss) stay white.
-ed_dark <- list(bg = "#101316", ink = "#e8ecef", sub = "#a9b3bc",
-                cap = "#7f8a94", line = "#8f9aa4")
+ed_dark <- list(bg = "#0C161E", ink = "#e8ecef", sub = "#A9B4BC",
+                cap = "#7F8B94", line = "#8F9BA4")
 
 edtiss_dark <- function(p) {
   th <- tryCatch(p@theme, error = function(e) p$theme)

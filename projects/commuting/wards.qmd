@@ -38,7 +38,7 @@ top <- function(v, mode = NULL) { s <- if (is.null(mode)) rowSums(m[[v]]) else m
 <style>
 .area-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; }
 .area-label select { width: auto; max-width: 100%; }
-body.quarto-dark .area-label select { background-color: #101316; color: #e8ecef; border-color: #5d6a75; color-scheme: dark; }
+body.quarto-dark .area-label select { background-color: #0C161E; color: #e8ecef; border-color: #5d6a75; color-scheme: dark; }
 @media (max-width: 575.98px) { .area-label select { width: 100%; font-size: .8rem; } }
 </style>
 <script>

@@ -2,7 +2,7 @@
    plain controls above. Used by every map on the site (maps/*.html). */
 .edmap {
   --bg: transparent; --fg: #1b2127; --muted: #5d6a75; --line: #d9dee3; --panel: #ffffff;
-  --accent: #CD534C; --cool: #0073C2; --stage: #14171c; --stage-fg: #cfd6dd;
+  --accent: #CD534C; --cool: #0073C2; --stage: #0E1A23; --stage-fg: #cfd6dd;
   --font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--fg); background: var(--bg);
   display: flex; flex-direction: column; gap: 14px; max-width: 1100px; margin: 0 auto;
@@ -71,15 +71,15 @@
 .edmap .edmap-label, .edmap .edmap-tip { background: rgba(255,255,255,.95); color: #1b2127; border: 1px solid #cfd5da; font: 12px/1.3 var(--font); box-shadow: 0 1px 4px rgba(0,0,0,.2); }
 .edmap .edmap-label { background: transparent; border: 0; box-shadow: none; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; font-weight: 500; color: #333; padding: 0; }
 .edmap .edmap-label::before { display: none; }
-.edmap.bm-dark .leaflet-control-zoom a { background: rgba(20,23,28,.92); color: #e1e6ea; border-color: #38414a; }
-.edmap.bm-dark .leaflet-control-attribution { background: rgba(20,23,28,.8); color: #aab3bb; }
+.edmap.bm-dark .leaflet-control-zoom a { background: rgba(14,26,35,.92); color: #e1e6ea; border-color: #33495A; }
+.edmap.bm-dark .leaflet-control-attribution { background: rgba(14,26,35,.8); color: #AAB4BB; }
 .edmap.bm-dark .leaflet-control-attribution a { color: #8fbfe8; }
-.edmap.bm-dark .edmap-label { color: #d8dee3; text-shadow: 0 0 3px #14171c, 0 0 3px #14171c, 0 0 3px #14171c; }
-.edmap.bm-dark .zoom button, .edmap.bm-dark .view, .edmap.bm-dark .legend { background: rgba(20,23,28,0.88); color: #e1e6ea; border-color: #38414a; box-shadow: none; }
-.edmap.bm-dark .edmap-tip { background: rgba(10,12,15,.95); color: #e8ecef; border-color: #38414a; }
+.edmap.bm-dark .edmap-label { color: #d8dee3; text-shadow: 0 0 3px #0E1A23, 0 0 3px #0E1A23, 0 0 3px #0E1A23; }
+.edmap.bm-dark .zoom button, .edmap.bm-dark .view, .edmap.bm-dark .legend { background: rgba(14,26,35,0.88); color: #e1e6ea; border-color: #33495A; box-shadow: none; }
+.edmap.bm-dark .edmap-tip { background: rgba(7,14,20,.95); color: #e8ecef; border-color: #33495A; }
 /* page chrome in dark mode (follows the reader's system or the site's dark switch) */
-.edmap.ui-dark { --on-fg: #101316; --bg: transparent; --fg: #e8ecef; --muted: #98a4ae; --line: #2a3138; --panel: #181d22; --accent: #CD534C; --cool: #7AA6DC; color-scheme: dark; }
-body.ui-dark { background: #101316; }
+.edmap.ui-dark { --on-fg: #0C161E; --bg: transparent; --fg: #e8ecef; --muted: #96A9B6; --line: #253946; --panel: #12212B; --accent: #CD534C; --cool: #7AA6DC; color-scheme: dark; }
+body.ui-dark { background: #0C161E; }
 
 .edmap .nm small{display:block;color:var(--muted);font-size:11px;line-height:1.25}
 .edmap.bm-dark .nm small{color:var(--muted)}
@@ -93,8 +93,8 @@ body.ui-dark { background: #101316; }
 
 /* full screen: the map takes the whole window */
 body.max { padding: 0 !important; overflow: hidden; }
-body.max .edmap { max-width: none; height: 100vh; height: 100dvh; box-sizing: border-box; padding: 8px; gap: 8px; background: #FBF9F4; }
-body.max .edmap.ui-dark { background: #101316; }
+body.max .edmap { max-width: none; height: 100vh; height: 100dvh; box-sizing: border-box; padding: 8px; gap: 8px; background: #FBFAF4; }
+body.max .edmap.ui-dark { background: #0C161E; }
 body.max .edmap header, body.max .edmap .facts, body.max .edmap .note, body.max .edmap .credit { display: none; }
 body.max .edmap .controls { padding-right: 96px; }
 body.max .edmap .main { flex: 1; min-height: 0; align-items: stretch; grid-template-rows: minmax(0, 1fr); }

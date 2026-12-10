@@ -6,7 +6,7 @@ wd <- st_read("projects/hangars/data/wards.geojson", quiet = TRUE)
 h <- read.csv("projects/hangars/data/hangars.csv"); h <- h[order(-h$total_demand_26), ]
 j <- read.csv("projects/junction-costs/data/junction_costs.csv"); j <- j[order(j$value_raw_gbp), ]
 draw <- function(layers, xlim, ylim, file, dark) {
-  bg <- if (dark) "#101316" else "white"
+  bg <- if (dark) "#0C161E" else "white"
   p <- ggplot() + geom_sf(data = wd, fill = if (dark) "#171b20" else "grey96", colour = if (dark) "#323a43" else "grey80", linewidth = 0.2) +
     layers + coord_sf(xlim = xlim, ylim = ylim, expand = FALSE) + theme_void() + theme(plot.background = element_rect(fill = bg, colour = NA))
   ragg::agg_png(file, width = 900, height = 520, res = 150, background = bg); print(p); invisible(dev.off())

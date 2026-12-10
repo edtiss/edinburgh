@@ -12,9 +12,9 @@ local({
   # ---- styles ----
   swap(":root { --panel: rgba(14,20,30,.93); color-scheme: dark; --ink: #e8eef6; --muted: #8d9bb0; --line: #263246; }",
        paste0(":root { color-scheme: light; --panel: rgba(255,255,255,.95); --ink: #1b2127; --muted: #5d6a75; --line: #cfd5da; --map: #dfe5ea; --box: #f4f5f6; --hover: #e4eef8; }\n",
-              "  body.ui-dark { color-scheme: dark; --panel: rgba(20,23,28,.93); --ink: #e8ecef; --muted: #a9b3bc; --line: #38414a; --map: #101316; --box: #14171c; --hover: #22303f; }\n",
-              "  body.ui-dark .leaflet-control-zoom a { background: #14171c; color: #e8ecef; border-color: #38414a; }\n",
-              "  body.ui-dark .leaflet-control-attribution { background: rgba(20,23,28,.8); color: #a9b3bc; }\n",
+              "  body.ui-dark { color-scheme: dark; --panel: rgba(14,26,35,.93); --ink: #e8ecef; --muted: #A9B4BC; --line: #33495A; --map: #0C161E; --box: #0E1A23; --hover: #22303f; }\n",
+              "  body.ui-dark .leaflet-control-zoom a { background: #0E1A23; color: #e8ecef; border-color: #33495A; }\n",
+              "  body.ui-dark .leaflet-control-attribution { background: rgba(14,26,35,.8); color: #A9B4BC; }\n",
               "  body.ui-dark .leaflet-control-attribution a { color: #7AA6DC; }"))
   swap("background: #0b1018; color: var(--ink);", "background: var(--map); color: var(--ink);")
   swap("#map { position: absolute; inset: 0; background: #0b1018; }", "#map { position: absolute; inset: 0; background: var(--map); }")
@@ -37,8 +37,8 @@ local({
     'const THEMES = {\n',
     '  light: { map: "#dfe5ea", ink: "#1b2127", coast: "#b6c0ca", scot: "#ffffff", other: "#f0f2f4", edge: "#8d9aa8", faint: "#cfd5da",\n',
     '           kv: { 400: "#66788f", 275: "#8090a3", 220: "#97a4b4", 132: "#aeb8c4" }, cable: "#0073C2", sub: "#4A6990" },\n',
-    '  dark:  { map: "#101316", ink: "#ffffff", coast: "#2a3440", scot: "#1b212a", other: "#14181e", edge: "#4a5868", faint: "#242c36",\n',
-    '           kv: { 400: "#5a6d85", 275: "#4a5a6e", 220: "#3f4c5d", 132: "#333e4c" }, cable: "#7AA6DC", sub: "#a9b3bc" }\n',
+    '  dark:  { map: "#0C161E", ink: "#ffffff", coast: "#2a3440", scot: "#1b212a", other: "#14181e", edge: "#4a5868", faint: "#242c36",\n',
+    '           kv: { 400: "#5a6d85", 275: "#4a5a6e", 220: "#3f4c5d", 132: "#333e4c" }, cable: "#7AA6DC", sub: "#A9B4BC" }\n',
     '};\n',
     'const urlTheme = (/[?&]theme=(dark|light)/.exec(location.search) || [])[1];\n',
     'let dark = urlTheme ? urlTheme === "dark" : !!(window.edSun && edSun.isNight()), T = THEMES[dark ? "dark" : "light"];\n',

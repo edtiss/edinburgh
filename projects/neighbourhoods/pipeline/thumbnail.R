@@ -13,6 +13,6 @@ local({
       coord_quickmap(xlim = c(-3.34, -3.08), ylim = c(55.895, 55.99)) + theme_void() +
       theme(strip.text = element_text(size = 18, face = "bold", colour = if (dark) "#e8eaed" else "#1b2127", margin = margin(b = 4)))
     ggsave(paste0("projects/neighbourhoods/thumbnail", if (dark) "-dark" else "", ".png"), p,
-           width = 6, height = 3.9, dpi = 200, bg = if (dark) "#101316" else "white")
+           width = 6, height = 3.9, dpi = 200, bg = if (dark) "#0C161E" else "white")
   }
 })

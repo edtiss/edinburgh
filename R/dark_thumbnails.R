@@ -10,7 +10,7 @@ local({
     r <- as.vector(a[, , 1]); g <- as.vector(a[, , 2]); b <- as.vector(a[, , 3])
     if (dim(a)[3] == 4) { al <- as.vector(a[, , 4]); r <- r * al + 1 - al; g <- g * al + 1 - al; b <- b * al + 1 - al }
     hi <- pmax(r, g, b); lo <- pmin(r, g, b); l <- (hi + lo) / 2
-    new_l <- 0.075 + (1 - l) * 0.72                      # white becomes the page (#101316)
+    new_l <- 0.075 + (1 - l) * 0.72                      # white becomes the page (#0C161E)
     new_l[l < 0.6] <- pmax(new_l[l < 0.6], 0.55)         # strong lines stay bright
     # same hue: keep each pixel's colour offsets, scaled to what the new lightness allows
     room <- function(l) 1 - abs(2 * l - 1)
