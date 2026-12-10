@@ -1,9 +1,11 @@
 {
-  "hash": "7d30d267e3d234dd1465dcaad3d54718",
+  "hash": "269438314b826d6c11d778f8d191f4a9",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 61492bb94ac33ff81efacd8ac1be1fa3\ntitle: \"Path comfort: interactive map\"\ndescription: \"Every 20 m of the cycle paths I rode in Edinburgh, coloured by how uncomfortable the surface is.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEvery 20 m of the paths I rode, coloured by how uncomfortable the surface is compared with McKelvie Parade. Click a stretch to see its path.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/bounce.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"bounce\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: c2c3469855a1587673c0ee692b60138c\ntitle: \"Path comfort: interactive map\"\ndescription: \"Every 20 m of the cycle paths I rode in Edinburgh, coloured by how uncomfortable the surface is.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEvery 20 m of the paths I rode, coloured by how uncomfortable the surface is compared with McKelvie Parade. Click a stretch to see its path.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/bounce.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"bounce\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

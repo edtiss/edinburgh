@@ -1,7 +1,7 @@
 ---
-words-version: 93365686d173c65d70212d9a4c0a69c7
+words-version: 99c087002a53ccdaa0a87eaa9d741c90
 title: "About"
-subtitle: "Edinburgh Data Arsenal"
+subtitle: "edtiss/Edinburgh"
 toc: false
 body-classes: about-map            # the map behind the page: assets/background.css
 ---

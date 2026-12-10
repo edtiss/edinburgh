@@ -104,7 +104,7 @@ picardyChart = {
   const narrow = w < 560;
   const chart = Plot.plot({
     width: w, height: narrow ? 320 : 420, marginLeft: 46, marginRight: 8,
-    style: {fontFamily: "Inter, system-ui, sans-serif", fontSize: narrow ? "11px" : "13px", background: "transparent", overflow: "visible"},
+    style: {fontFamily: "Source Sans 3, system-ui, sans-serif", fontSize: narrow ? "11px" : "13px", background: "transparent", overflow: "visible"},
     x: {type: "utc", tickFormat: "%b", label: null, ticks: narrow ? d3.utcMonth.every(3) : d3.utcMonth.every(2)},
     y: {grid: true, label: null, tickFormat: d => d.toLocaleString("en-GB"), zero: true},
     color: {domain: picardy_years, range: picardy_cols, legend: true},

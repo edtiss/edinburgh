@@ -1,20 +1,21 @@
 /*-- scss:defaults --*/
-// @edtiss house style for the site: Inter, JCO colours, white, no clutter.
-$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-$web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+// @edtiss house style for the site: Source Serif headings, Source Sans text, JCO colours, paper white, no clutter.
+$font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: "Source Serif 4", Georgia, serif;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap";
 $body-color: #1b2127;
-$body-bg: #ffffff;
+$body-bg: #FBF9F4;                 // paper
 $primary: #0073C2;          // JCO blue
 $secondary: #868686;        // JCO grey
 $danger: #CD534C;           // JCO red
 $warning: #EFC000;          // JCO yellow
 $link-color: #0073C2;
-$navbar-bg: #ffffff;
+$navbar-bg: #FBF9F4;
 $navbar-fg: #1b2127;
 $navbar-hl: #0073C2;
-$footer-bg: #ffffff;
+$footer-bg: #FBF9F4;
 $headings-font-weight: 600;
-$font-size-root: 17px;
+$font-size-root: 18px;           // Source Sans runs small
 $border-radius: 8px;
 $code-block-bg: #f6f7f8;
 
@@ -285,7 +286,7 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 .edc-count .twoway.on-blue { stroke: #fff; }
 .edc-count .twoway.on-yellow { stroke: #1b2127; }
 // lettering as on OpenStreetMap: Noto Sans, street and place names with a thin outline
-.edc-count text { font-family: "Noto Sans", "Inter", system-ui, sans-serif; }
+.edc-count text { font-family: "Noto Sans", "Source Sans 3", system-ui, sans-serif; }
 .edc-count text.street, .edc-count text.place, .edc-count text.name { font-style: normal; opacity: .95; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 2.4px; stroke-linejoin: round; }
 // quieter: light weights, fine outlines
 .edc-count text { font-size: 8.5px; font-weight: 400; }
@@ -328,3 +329,6 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 .edc-vn em { display: block; font-style: normal; font-size: .8rem; opacity: .75; }
 .edc-vn.under { transform: translate(-50%, 0); }
 @media (max-width: 575.98px) { .edc-vn b { font-size: .95rem; } .edc-vn em { font-size: .7rem; } }
+
+// headline figures and chart titles in the same serif as the headings
+.findings b, .evidence .figure, .chart-head b, .edc-title, .ojs-chart .ojs-title { font-family: "Source Serif 4", Georgia, serif; letter-spacing: 0; }

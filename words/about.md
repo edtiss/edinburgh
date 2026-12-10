@@ -4,7 +4,7 @@ Change any wording you like. Each piece starts with a line beginning @@ . Leave 
 About
 
 @@ subtitle
-Edinburgh Data Arsenal
+edtiss/Edinburgh
 
 @@ body
 I'm Edward Tissiman (**@edtiss**). I live in Edinburgh.

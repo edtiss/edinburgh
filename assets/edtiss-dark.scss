@@ -1,6 +1,7 @@
 /*-- scss:defaults --*/
-$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-$web-font-path: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap";
+$font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+$headings-font-family: "Source Serif 4", Georgia, serif;
+$web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap";
 $body-bg: #101316;
 $body-color: #e8ecef;
 $primary: #7AA6DC;
@@ -10,7 +11,7 @@ $navbar-fg: #e8ecef;
 $navbar-hl: #7AA6DC;
 $footer-bg: #101316;
 $headings-font-weight: 600;
-$font-size-root: 17px;
+$font-size-root: 18px;           // Source Sans runs small
 $border-radius: 8px;
 $code-block-bg: #181d22;
 

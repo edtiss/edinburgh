@@ -13,7 +13,8 @@ project:
     - .nojekyll
 
 website:
-  title: "Edinburgh Data Arsenal"
+  title: "edtiss/Edinburgh"
+  favicon: assets/castle.svg
   description: "Evidence for active travel in Edinburgh. By @edtiss."
   site-url: "https://edtiss.github.io/edinburgh/"
   open-graph: true
@@ -21,6 +22,8 @@ website:
   page-navigation: true
   navbar:
     collapse-below: xl          # menu button below 1200 px: six projects need the width
+    logo: assets/castle.svg
+    logo-alt: ""
     left:
       # one menu per project, by name; add a block here when a project goes live
       - text: "Cycle hangars"

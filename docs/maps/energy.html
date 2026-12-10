@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
+<link rel="icon" href="../assets/castle.svg" type="image/svg+xml">
 <script>
 // A password screen over every page. This only keeps casual visitors out: the site's files are
 // public, so it is not security. Only a fingerprint of the password is stored here. To change it,
@@ -15,7 +16,7 @@
   var style = document.createElement("style");
   style.textContent =
     "html.ed-locked{overflow:hidden}html.ed-locked body>*:not(.ed-gate){display:none!important}" +
-    ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#fff;color:#1b2127;font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}" +
+    ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#FBF9F4;color:#1b2127;font:17px/1.5 'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif}" +
     ".ed-gate.dark{background:#101316;color:#e8ecef}" +
     ".ed-gate form{width:100%;max-width:340px}.ed-gate h1{font-size:22px;margin:0 0 8px}.ed-gate p{margin:0 0 14px}" +
     ".ed-gate a{color:#0073C2}.ed-gate.dark a{color:#7AA6DC}" +
@@ -39,7 +40,7 @@
     try { dark = localStorage.getItem("quarto-color-scheme") === "alternate" || /[?&]theme=dark/.test(location.search); } catch (e) {}
     var g = document.createElement("div");
     g.className = "ed-gate" + (dark ? " dark" : "");
-    g.innerHTML = '<form><h1>Edinburgh Data Arsenal</h1>' +
+    g.innerHTML = '<form><h1>edtiss/Edinburgh</h1>' +
       '<p>This site needs a password. Ask <a href="https://bsky.app/profile/edtiss.bsky.social" target="_top">@edtiss</a> for it.</p>' +
       '<input type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autocapitalize="none" required>' +
       '<button type="submit">Enter</button><p class="wrong" role="alert"></p></form>';
@@ -61,7 +62,7 @@
 </script>
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Edinburgh's electricity</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -73,13 +74,13 @@
   body.ui-dark .leaflet-control-attribution { background: rgba(20,23,28,.8); color: #a9b3bc; }
   body.ui-dark .leaflet-control-attribution a { color: #7AA6DC; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--map); color: var(--ink); font: 14px/1.4 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  html, body { margin: 0; height: 100%; background: var(--map); color: var(--ink); font: 14px/1.4 "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; }
   #map { position: absolute; inset: 0; background: var(--map); }
   #panel { position: absolute; z-index: 1000; top: 12px; left: 12px; bottom: 12px; width: 330px; display: flex; flex-direction: column;
            background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: auto; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
   #panel > * { flex: 0 0 auto; }
   header { padding: 12px 16px 4px; }
-  h1 { font-size: 18px; margin: 0 0 2px; }
+  h1 { font-size: 18px; font-family: "Source Serif 4", Georgia, serif; margin: 0 0 2px; }
   .sub { color: var(--muted); font-size: 12px; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
   .stat:only-child { grid-column: 1 / -1; }

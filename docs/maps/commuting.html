@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head>
+<link rel="icon" href="../assets/castle.svg" type="image/svg+xml">
 <script>
 // A password screen over every page. This only keeps casual visitors out: the site's files are
 // public, so it is not security. Only a fingerprint of the password is stored here. To change it,
@@ -13,7 +14,7 @@
   var style = document.createElement("style");
   style.textContent =
     "html.ed-locked{overflow:hidden}html.ed-locked body>*:not(.ed-gate){display:none!important}" +
-    ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#fff;color:#1b2127;font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}" +
+    ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#FBF9F4;color:#1b2127;font:17px/1.5 'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif}" +
     ".ed-gate.dark{background:#101316;color:#e8ecef}" +
     ".ed-gate form{width:100%;max-width:340px}.ed-gate h1{font-size:22px;margin:0 0 8px}.ed-gate p{margin:0 0 14px}" +
     ".ed-gate a{color:#0073C2}.ed-gate.dark a{color:#7AA6DC}" +
@@ -37,7 +38,7 @@
     try { dark = localStorage.getItem("quarto-color-scheme") === "alternate" || /[?&]theme=dark/.test(location.search); } catch (e) {}
     var g = document.createElement("div");
     g.className = "ed-gate" + (dark ? " dark" : "");
-    g.innerHTML = '<form><h1>Edinburgh Data Arsenal</h1>' +
+    g.innerHTML = '<form><h1>edtiss/Edinburgh</h1>' +
       '<p>This site needs a password. Ask <a href="https://bsky.app/profile/edtiss.bsky.social" target="_top">@edtiss</a> for it.</p>' +
       '<input type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autocapitalize="none" required>' +
       '<button type="submit">Enter</button><p class="wrong" role="alert"></p></form>';
@@ -60,11 +61,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Commuting into Edinburgh: who travels where, and how</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="../assets/edmap/edmap.css">
 <style>
-  body{margin:0;padding:20px 16px 28px;background:#fff}body.ui-dark{background:#101316}body.embed{padding:0;background:transparent}
+  body{margin:0;padding:20px 16px 28px;background:#FBF9F4}body.ui-dark{background:#101316}body.embed{padding:0;background:transparent}
   .edmap select,.edmap input[type=search]{font:inherit;font-size:13px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 9px;height:34px;box-sizing:border-box}
   .edmap input[type=search]{width:240px;max-width:100%}
   .edmap select:focus-visible,.edmap .bars button:focus-visible,.edmap .clear:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
@@ -80,7 +81,7 @@
   .edmap .legend .sw{height:4px;width:14px;border-radius:2px;vertical-align:2px}
   .edmap .question{font-size:clamp(17px,2.6vw,23px);font-weight:600;margin:0;line-height:1.25}
   .edmap .question b{color:var(--cool)} .edmap .question small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-  .area-name{font:600 13px Inter,system-ui,sans-serif}
+  .area-name{font:600 13px 'Source Sans 3',system-ui,sans-serif}
   .commute-flow{stroke-dasharray:3 15;animation:commute-flow 1.1s linear infinite;pointer-events:none}
   @keyframes commute-flow{to{stroke-dashoffset:-18}}
   @media (prefers-reduced-motion:reduce){.commute-flow{animation:none}}

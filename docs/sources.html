@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Data sources – Edinburgh Data Arsenal</title>
+<title>Data sources – edtiss/Edinburgh</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,6 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
+<link href="./assets/castle.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -48,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-b8f612449328ced569392931f950efee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-585092933575a471c2c077bac6e77641.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-b8f612449328ced569392931f950efee.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4baf63881e766d2752dd0ba8fc29414c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-7cf9c39df337c1dea6cbc5c3280da940.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-4baf63881e766d2752dd0ba8fc29414c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -116,7 +117,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
   var style = document.createElement("style");
   style.textContent =
     "html.ed-locked{overflow:hidden}html.ed-locked body>*:not(.ed-gate){display:none!important}" +
-    ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#fff;color:#1b2127;font:16px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif}" +
+    ".ed-gate{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:#FBF9F4;color:#1b2127;font:17px/1.5 'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif}" +
     ".ed-gate.dark{background:#101316;color:#e8ecef}" +
     ".ed-gate form{width:100%;max-width:340px}.ed-gate h1{font-size:22px;margin:0 0 8px}.ed-gate p{margin:0 0 14px}" +
     ".ed-gate a{color:#0073C2}.ed-gate.dark a{color:#7AA6DC}" +
@@ -140,7 +141,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     try { dark = localStorage.getItem("quarto-color-scheme") === "alternate" || /[?&]theme=dark/.test(location.search); } catch (e) {}
     var g = document.createElement("div");
     g.className = "ed-gate" + (dark ? " dark" : "");
-    g.innerHTML = '<form><h1>Edinburgh Data Arsenal</h1>' +
+    g.innerHTML = '<form><h1>edtiss/Edinburgh</h1>' +
       '<p>This site needs a password. Ask <a href="https://bsky.app/profile/edtiss.bsky.social" target="_top">@edtiss</a> for it.</p>' +
       '<input type="password" aria-label="Password" placeholder="Password" autocomplete="current-password" autocapitalize="none" required>' +
       '<button type="submit">Enter</button><p class="wrong" role="alert"></p></form>';
@@ -163,10 +164,10 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 
 <link rel="stylesheet" href="assets/background.css">
-<meta property="og:title" content="Data sources – Edinburgh Data Arsenal">
+<meta property="og:title" content="Data sources – edtiss/Edinburgh">
 <meta property="og:description" content="Where the figures come from, including Freedom of Information requests.">
-<meta property="og:site_name" content="Edinburgh Data Arsenal">
-<meta name="twitter:title" content="Data sources – Edinburgh Data Arsenal">
+<meta property="og:site_name" content="edtiss/Edinburgh">
+<meta name="twitter:title" content="Data sources – edtiss/Edinburgh">
 <meta name="twitter:description" content="Where the figures come from, including Freedom of Information requests.">
 <meta name="twitter:card" content="summary">
 </head>
@@ -348,8 +349,12 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./index.html" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/castle.svg" alt="" class="navbar-logo light-content">
+    <img src="./assets/castle.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Edinburgh Data Arsenal</span>
+    <span class="navbar-title">edtiss/Edinburgh</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">

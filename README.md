@@ -1,4 +1,4 @@
-# Edinburgh Data Arsenal
+# edtiss/Edinburgh
 
 Data to support campaigns across Edinburgh, by **@edtiss**: roads, walking, cycling, commuting, housing and more,
 with the R code behind every chart. Live site: <https://edtiss.github.io/edinburgh/>
