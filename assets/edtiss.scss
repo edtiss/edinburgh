@@ -330,5 +330,5 @@ h1.title, .quarto-title h1 { text-wrap: wrap; }
 .edc-vn.under { transform: translate(-50%, 0); }
 @media (max-width: 575.98px) { .edc-vn b { font-size: .95rem; } .edc-vn em { font-size: .7rem; } }
 
-// headline figures and chart titles in the same serif as the headings
-.findings b, .evidence .figure, .chart-head b, .edc-title, .ojs-chart .ojs-title { font-family: "Source Serif 4", Georgia, serif; letter-spacing: 0; }
+// one rule: serif for the site name and titles only; everything else, numbers included, is Source Sans
+.navbar-brand .navbar-title, .chart-head b, .edc-title, .ojs-chart .ojs-title { font-family: "Source Serif 4", Georgia, serif; letter-spacing: 0; }
