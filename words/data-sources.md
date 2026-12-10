@@ -75,7 +75,6 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Road casualties | Department for Transport, [STATS19](https://www.gov.uk/government/statistics/road-safety-data) (Open Government Licence) | 2021 to 2025 |
 | Value of preventing collisions | Department for Transport, [road casualty tables](https://www.gov.uk/government/statistical-data-sets/reported-road-accidents-vehicles-and-casualties-tables-for-great-britain), RAS4001 | 2025 prices |
 | Prices restated to 2026 | [HM Treasury GDP deflators](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp) | October 2026 |
-| Walking and cycling capital investment | City of Edinburgh Council, [Freedom of Information response 47224](https://edinburgh.axlr8.uk/documents/47224/47224.pdf) | 2021/22 to 2023/24 |
 
 ## Commuting
 

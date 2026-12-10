@@ -1,5 +1,5 @@
 ---
-words-version: aebfc2944c6878c69d9a737fb3534e6b
+words-version: 438ff330c164c3b3b082f1706fc78ee5
 title: "Road collisions in Edinburgh cost around £380 million from 2021 to 2025"
 pagetitle: "Cost of collisions"
 subtitle: "Police-reported collisions at 2026 prices: who was hurt, and where."
@@ -98,44 +98,12 @@ edchart_bars(shares = TRUE, d10$short, cbind("Deadly or serious" = d10$serious, 
 
 `r say("dangerous_share", share = round(100 * sum(d10$cost_raw) / tot$cost_raw_gbp))`
 
-## `r say("heading_spend")`
-
-```{r spend-data}
-#| include: false
-spend <- read_csv(file.path(dir, "council_spend.csv"), show_col_types = FALSE)
-fy <- read_csv(file.path(dir, "walk_cycle_cost_by_financial_year.csv"), show_col_types = FALSE)
-years <- c("2021/22", "2022/23", "2023/24")   # full years in both sources
-spend <- filter(spend, year %in% years)
-hurt_year <- function(who) sum(fy$cost_gbp[fy$hurt == who & fy$year %in% years]) / length(years)
-stopifnot(nrow(spend) == length(years))
-foot <- hurt_year("On foot"); bike <- hurt_year("On a bike")
-# investment is cash paid in each financial year: restated in 2026 prices (April to March taken as 3/4 of the first calendar year, 1/4 of the next)
-gd <- read_csv(file.path(dir, "gdp_deflator.csv"), show_col_types = FALSE)
-at <- function(y) gd$index_2025_100[match(y, gd$year)]
-first <- as.integer(substr(spend$year, 1, 4))
-to_2026 <- at(2026) / (0.75 * at(first) + 0.25 * at(first + 1))
-programme <- mean((spend$programme_total_gbp - spend$low_emission_zone_gbp) * to_2026)
-```
-
-`r say("spend", injuries = gbpm(foot + bike, 0), foot = gbpm(foot, 0), bike = gbpm(bike, 0), programme = gbpm(programme, 0))`
-
-```{r spend}
-edchart_bars(shares = TRUE, c("Injury costs", "Capital investment"),
-             cbind("Pedestrians injured" = c(foot, 0), "Cyclists injured" = c(bike, 0), "Capital investment" = c(0, programme)),
-             colours = c(jco_names[["red"]], jco_names[["yellow"]], jco_names[["blue"]]), format = function(v) gbpm(v, 0),
-             end = c(gbpm(foot + bike, 0), gbpm(programme, 0)),
-             title = say("chart_spend"), subtitle = say("chart_spend_sub"), source = "STATS19, City of Edinburgh Council")
-```
-
 ## `r say("heading_method")`
 
 `r say("method")`
 
-`r say("spend_method")`
-
 ::: {.callout-note .sources appearance="simple"}
 ## Data
-- Capital investment: City of Edinburgh Council, [Freedom of Information response 47224](https://edinburgh.axlr8.uk/documents/47224/47224.pdf), Active Travel capital and Spaces for People spending, 2021/22 to 2023/24
 - Road casualties: Department for Transport, STATS19 police-reported road casualty statistics (OGL v3.0), 2021 to 2025
 - Collision values: Department for Transport, RAS4001 average value of prevention, 2025 prices (September 2026); 2026 prices: HM Treasury GDP deflators, October 2026 (2026 is a forecast)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
