@@ -21,6 +21,7 @@ jobs:
             any::sf
             any::mgcv
             any::mice
+            any::glmnet
             any::httr
             any::jsonlite
             any::yaml

@@ -1,0 +1,35 @@
+# Each day: if Cycling Scotland has a newer Omni Centre count than the last post, post it to Bluesky.
+# Needs the repository secrets BLUESKY_HANDLE and BLUESKY_APP_PASSWORD.
+name: Post Omni Centre count to Bluesky
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show the post, do not send it"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: bluesky-omni
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::httr
+            any::jsonlite
+            any::mice
+      - name: Post
+        run: Rscript projects/picardy/pipeline/post_bluesky.R ${{ inputs.dry_run && '--dry-run' || '' }}
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
