@@ -1,5 +1,5 @@
 ---
-words-version: 14984f9f891d02cf33ee1e3552bec32a
+words-version: fe972b2e02558569c659a25535af7e99
 title: "Private renting in Edinburgh has doubled since 1999"
 pagetitle: "Housing"
 subtitle: "Tenure, homes, rents, house prices, pay and bedrooms in Edinburgh."

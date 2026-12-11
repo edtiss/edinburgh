@@ -1,5 +1,5 @@
 ---
-words-version: b3a1e419fcf3922319efcf551480a261
+words-version: 8688f4c8fca96e12b6d8c3d0f6240aa3
 title: "Almost two in five Edinburgh households have no car or van"
 pagetitle: "Car ownership"
 subtitle: "Which parts of the city have the most households without a car, and how many cars are driven to work."

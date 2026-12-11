@@ -1,8 +1,8 @@
 {
-  "hash": "093b528808a5df7795bbea296497c415",
+  "hash": "e0b9f6a699ddfca59e80b8489ba61382",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: f328bce5fcdfde3cdae8ea8bc9b7643b\ntitle: \"Energy: interactive map\"\ndescription: \"Where Edinburgh's electricity comes from, on a map (work in progress).\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nThis model is a work in progress. The figures are estimates, not measurements, and the share from nuclear is the least certain.\n:::\n\nEach circle is a source of Edinburgh's electricity, sized by its share.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/energy.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"energy\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\nwords-version: 816b2453e7ef57884d66060cabc9e407\ntitle: \"Energy: interactive map\"\ndescription: \"Where Edinburgh's electricity comes from, on a map (work in progress).\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nThis model is a work in progress. The figures are estimates, not measurements, and the share from nuclear is the least certain.\n:::\n\nEach circle is a source of Edinburgh's electricity, sized by its share.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/energy.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"energy\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
     "supporting": [
       "map_files"
     ],

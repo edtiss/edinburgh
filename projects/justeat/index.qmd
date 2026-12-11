@@ -1,5 +1,5 @@
 ---
-words-version: d25d2367a398c3704b4185b5446f76ff
+words-version: 87ba04f00e00d8f25dcdedee41061177
 title: "Edinburgh's Just Eat hire bikes made over 390,000 trips in three years"
 pagetitle: "Hire bikes"
 subtitle: "How people use hire bikes, using data from the Just Eat Cycles scheme."
