@@ -150,7 +150,7 @@ upload_video <- function(video, session, auth) tryCatch({
   body <- content(res, as = "parsed", type = "application/json")
   job <- if (!is.null(body$jobStatus)) body$jobStatus else body
   problem <- trimws(paste0("", job$error, " ", body$error, " ", job$message, " ", body$message))
-  if (is.null(job$jobId) || !nzchar(paste0("", job$jobId)) || nzchar(trimws(paste0("", job$error, body$error)))) stop(sprintf("upload refused (%s %s)", status_code(res), problem))
+  if (is.null(job$jobId) || !nzchar(paste0("", job$jobId)) || nzchar(trimws(paste0("", job$error, body$error))) && !identical(body$error, "already_exists") && !identical(job$error, "already_exists")) stop(sprintf("upload refused (%s %s)", status_code(res), problem))
   for (i in 1:120) {
     if (!is.null(job$blob)) return(job$blob)                       # also the answer for a video seen before
     if (identical(job$state, "JOB_STATE_FAILED")) stop("processing failed: ", job$error, " ", job$message)
