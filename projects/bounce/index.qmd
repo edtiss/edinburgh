@@ -1,5 +1,5 @@
 ---
-words-version: a9307002ee649d6e76d48648dd31ab86
+words-version: b691eceeaf83c0154cf178a9db4845b1
 title: "By distance, almost a quarter of the cycle routes I measured are fairly uncomfortable or worse"
 pagetitle: "Path comfort"
 subtitle: "The surface of Edinburgh's cycle paths, measured with a phone on the handlebars."

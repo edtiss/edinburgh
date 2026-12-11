@@ -1,5 +1,5 @@
 ---
-words-version: 4144fa76e6dd13b3e42196435b192812
+words-version: c161b930ee3afa007afdb1925aa9ef41
 title: "Cost of collisions: interactive map"
 description: "Edinburgh junctions with a police-reported injury collision, 2021 to 2025, sized by what those collisions cost."
 page-layout: full
