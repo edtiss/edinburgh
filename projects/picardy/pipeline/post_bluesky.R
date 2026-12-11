@@ -155,8 +155,11 @@ upload_video <- function(video, session, auth) tryCatch({
     if (identical(job$state, "JOB_STATE_FAILED")) stop("processing failed: ", job$error, " ", job$message)
     if (i %% 6 == 1) message("Video job: ", job$state, " ", if (!is.null(job$progress)) paste0(job$progress, "%") else "", " ", job$error, " ", job$message)
     Sys.sleep(5)
-    job <- content(GET("https://video.bsky.app/xrpc/app.bsky.video.getJobStatus", query = list(jobId = job$jobId)),
-                   as = "parsed", type = "application/json")$jobStatus
+    r <- GET("https://video.bsky.app/xrpc/app.bsky.video.getJobStatus", query = list(jobId = job$jobId))
+    txt <- content(r, as = "text", encoding = "UTF-8")
+    parsed <- tryCatch(fromJSON(txt, simplifyVector = FALSE), error = function(e) NULL)
+    if (is.null(parsed$jobStatus)) { message("Video job reply (", status_code(r), "): ", substr(txt, 1, 300)); next }
+    job <- parsed$jobStatus
   }
   stop("still processing after 10 minutes")
 }, error = function(e) { message("Video not attached: ", conditionMessage(e)); NULL })
