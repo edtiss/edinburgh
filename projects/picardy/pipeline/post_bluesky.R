@@ -22,9 +22,6 @@ last <- max(d$date)
 latest <- d$count[d$date == last][1]
 week <- d[d$date > last - 7, ]
 before <- d[d$date > last - 371 & d$date <= last - 364, ]  # same weekdays a year earlier
-best <- week[which.max(week$count), ]
-
-
 # Is a value a record against everything before it? "all" = since counting began, "year" = so far this calendar
 # year (from 31 January, as almost anything is a record in the first few weeks), otherwise "none".
 record_level <- function(value, date, values, dates) {
@@ -37,9 +34,9 @@ record_level <- function(value, date, values, dates) {
 }
 day_label <- function(level, date) switch(level, all = "All-time record: ", none = "",
                                           year = sprintf("Busiest day of %s so far: ", format(date, "%Y")))
-day_record <- record_level(latest, last, d$count, d$date)
-headline <- sprintf("%s%s cyclists on %s.", day_label(day_record, last), fmt(latest), fday(last))
-
+# Bluesky has no bold, so the headline stands apart behind a symbol: a bike, or a trophy under a capitalised record line
+headline_of <- function(level, date, count) sprintf("%s %s%s cyclists on %s", if (level == "none") "\U0001F6B2" else "\U0001F3C6",
+  switch(level, all = "ALL-TIME RECORD\n", year = sprintf("BUSIEST DAY OF %s\n", format(date, "%Y")), none = ""), fmt(count), fday(date))
 # averages only when most of the week was counted; the counter is not always online
 week_line <- character()
 if (nrow(week) >= 5) {
@@ -53,9 +50,6 @@ if (nrow(week) >= 5) {
                              year = sprintf(", the best week of %s so far", format(last, "%Y"))))
 }
 last_year <- if (length(week_line) && nrow(before) >= 5) sprintf("Same week last year: %s", fmt(mean(before$count)))
-# counts can arrive several days at once, so also catch a record day that was never a headline
-best_record <- record_level(best$count, best$date, d$count, d$date)
-
 # This year's total and year-end projection, by the same method as the site (index.qmd): days with no count,
 # both gaps and the rest of the year, are imputed, and the projection is the mean of 20 imputations.
 yr <- as.integer(format(last, "%Y"))
@@ -80,23 +74,36 @@ if (format(last, "%m") == "12" && format(last, "%d") != "31") {
   year_end <- so_far + (year_end - so_far + past * days_left) / 2
 }
 k <- function(v, to) format(round(v / to) * to, big.mark = ",", scientific = FALSE, trim = TRUE)
-totals <- sprintf("Total cyclists so far this year: around %s", k(so_far, 1000))
+totals <- sprintf("Total so far this year: around %s", k(so_far, 1000))
 # projection from the end of January (the earliest date tested against past years) until the year is complete
 if (last >= as.Date(paste0(yr, "-01-31")) && format(last, "%m-%d") != "12-31")
   totals <- c(totals, sprintf("Projected %d total: around %s", yr, k(year_end, 10000)))
 
-wx <- day_weather(last)
-weather <- c(weather_line(wx), daylight_line(wx))
+# Counts can arrive many days at once, after the counter or the feed has been down. Each post records the newest
+# count it had seen, so everything after that is new. Posts made before this was recorded reach 1 December 2026.
+seen_up_to <- function(posts) max(as.Date("2026-12-01"), as.Date(unlist(lapply(posts, `[[`, "countsUpTo"))))
 
-compose <- function(posted = character()) {
-  second <- last_year
-  # an earlier record day takes the place of last year's line, to fit, unless a past post has covered that day
-  if (best$date != last && best_record != "none" && !any(grepl(fday(best$date), posted, fixed = TRUE)))
-    second <- sprintf("%s%s on %s", day_label(best_record, best$date), fmt(best$count), fday(best$date))
+# An all-time record among the new days takes the headline from the newest day.
+lead_day <- function(since) {
+  new <- d[d$date > since | d$date == last, ]
+  best <- new[which.max(new$count), ]
+  level <- record_level(best$count, best$date, d$count, d$date)
+  newest <- list(date = last, count = latest, level = record_level(latest, last, d$count, d$date))
+  if (level == "all") list(date = best$date, count = best$count, level = level, other = NULL)
+  # any other record among the earlier new days gets a line of its own
+  else c(newest, list(other = if (best$date != last && level != "none")
+    sprintf("%s%s on %s", day_label(level, best$date), fmt(best$count), fday(best$date))))
+}
+
+compose <- function(lead) {
+  headline <- headline_of(lead$level, lead$date, lead$count)
+  wx <- day_weather(lead$date)
+  weather <- c(weather_line(wx), daylight_line(wx))
+  second <- if (is.null(lead$other)) last_year else lead$other
   build <- function(second, weather) {
-    lines <- c(week_line, second)
-    paste(c(paste(c(headline, weather), collapse = "\n"), if (length(lines)) paste(lines, collapse = "\n"),
-            paste(totals, collapse = "\n"), "Data: Cycling Scotland\n@edtiss"), collapse = "\n\n")
+    middle <- paste(c(weather, week_line, second), collapse = "\n")
+    paste(c(headline, if (nzchar(middle)) middle, paste(totals, collapse = "\n"), "Data: Cycling Scotland\n@edtiss"),
+          collapse = "\n\n")
   }
   text <- build(second, weather)
   # too long on some record days: drop last year's line first, then daylight, then the weather
@@ -108,7 +115,8 @@ compose <- function(posted = character()) {
 }
 
 # the animation of the same day; NULL if it cannot be made
-make_video <- function() {
+make_video <- function(date) {
+  Sys.setenv(OMNI_DATE = format(date))
   video <- "projects/picardy/animation/omni_day.mp4"
   unlink(video)
   status <- system2(file.path(R.home("bin"), "Rscript"), "projects/picardy/pipeline/animate_day.R")
@@ -153,9 +161,10 @@ upload_video <- function(video, session, auth) tryCatch({
 }, error = function(e) { message("Video not attached: ", conditionMessage(e)); NULL })
 
 if (dry) {
-  cat(compose(), "\n")
+  lead <- lead_day(seen_up_to(list()))
+  cat(compose(lead), "\n")
   if (nzchar(Sys.getenv("CI"))) {                                   # on GitHub, also try the upload; nothing is posted
-    video <- make_video(); session <- sign_in()
+    video <- make_video(lead$date); session <- sign_in()
     blob <- upload_video(video, session, add_headers(Authorization = paste("Bearer", session$accessJwt)))
     if (is.null(blob)) stop("The video could not be processed")
     cat("Video processed:", blob$size, "bytes\n")
@@ -169,10 +178,14 @@ auth <- add_headers(Authorization = paste("Bearer", session$accessJwt))
 
 # skip if one of the recent posts already reports this day
 res <- GET(api("com.atproto.repo.listRecords"), auth,
-           query = list(repo = session$did, collection = "app.bsky.feed.post", limit = 10))
+           query = list(repo = session$did, collection = "app.bsky.feed.post", limit = 30))
 stop_for_status(res, "read earlier posts")
-posted <- vapply(content(res)$records, function(r) r$value$text, "")
-if (any(grepl(paste0("cyclists on ", fday(last), "."), posted, fixed = TRUE))) {
+posts <- lapply(content(res)$records, `[[`, "value")
+since <- seen_up_to(posts)
+# done if the newest count has been seen, or (for posts made before that was recorded) is named in one
+posted <- tolower(gsub("[[:space:]]+", " ", vapply(posts, `[[`, "", "text")))
+if (any(unlist(lapply(posts, `[[`, "countsUpTo")) >= format(last)) ||
+    any(grepl(tolower(paste("cyclists on", fday(last))), posted, fixed = TRUE))) {
   cat("Already posted; nothing to do.\n")
   quit(save = "no")
 }
@@ -180,22 +193,24 @@ if (any(grepl(paste0("cyclists on ", fday(last), "."), posted, fixed = TRUE))) {
 # make the closing @edtiss a real mention
 res <- GET(api("com.atproto.identity.resolveHandle"), auth, query = list(handle = "edtiss.bsky.social"))
 stop_for_status(res, "look up @edtiss")
-text <- compose(posted)
+lead <- lead_day(since)
+text <- compose(lead)
 cat(text, "\n")
 end <- nchar(text, type = "bytes")
 record <- list(`$type` = "app.bsky.feed.post", text = text,
+               countsUpTo = format(last),
                createdAt = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), langs = list("en-GB"),
                facets = list(list(index = list(byteStart = end - nchar("@edtiss"), byteEnd = end),
                                   features = list(list(`$type` = "app.bsky.richtext.facet#mention",
                                                        did = content(res)$did)))))
-video <- make_video()
+video <- make_video(lead$date)
 blob <- if (!is.null(video)) upload_video(video, session, auth)
 if (!is.null(blob)) {
   size <- av::av_media_info(video)$video
   record$embed <- list(`$type` = "app.bsky.embed.video", video = blob,
                        aspectRatio = list(width = size$width, height = size$height),
                        alt = sprintf("Animated map of cyclists at the top of Leith Walk on %s. %s passed the counter.",
-                                     fday(last), fmt(latest)))
+                                     fday(lead$date), fmt(lead$count)))
 }
 res <- POST(api("com.atproto.repo.createRecord"), auth, encode = "json",
             body = list(repo = session$did, collection = "app.bsky.feed.post", record = record))

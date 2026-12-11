@@ -12,10 +12,13 @@ eval(parse(text = src[seq_len(grep("^svg <- paste0", src) - 1)], encoding = "UTF
 rm(text)   # the map script has its own SVG text(); the frames need the drawing one
 
 url <- paste0("https://api.usmart.ai/org/d1b773fa-d2bd-4830-b399-ecfd18e832f3/5421f510-69b1-4deb-a319-135289598388/",
-              "latest/urql?limit(50,0)&sort(-startTime)&eq(location,Edinburgh%2C%20Picardy%20Place)")
+              "latest/urql?limit(10000,0)&sort(-startTime)&eq(location,Edinburgh%2C%20Picardy%20Place)")
 raw <- jsonlite::fromJSON(httr::content(httr::GET(url, httr::timeout(120)), as = "text", encoding = "UTF-8"))
 d <- data.frame(date = as.Date(substr(raw$startTime, 1, 10)), count = raw$count)[raw$class == "cycle" & raw$count > 0, ]
-day <- d[which.max(d$date), ]
+# the newest day, or the one post_bluesky.R asks for when an earlier record takes the headline
+wanted <- Sys.getenv("OMNI_DATE")
+day <- if (nzchar(wanted)) d[d$date == as.Date(wanted), ][1, ] else d[which.max(d$date), ]
+stopifnot(!is.na(day$count))
 wx <- day_weather(day$date)
 col <- c(counter = "#0073C2", york = "#EFC000", road = "#CD534C")
 
