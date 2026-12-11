@@ -1,5 +1,5 @@
 ---
-words-version: f2f3342d3158c62814dff9af4b297cd5
+words-version: 76b83787e3ee7f23dcf11c0727e19fde
 title: "Cycling on the Omni Centre cycle lane has more than doubled since 2022"
 pagetitle: "Omni Centre cycle lane"
 subtitle: "Daily cycle counts at Picardy Place since 2021, and the Leith Street floating bus stops."
@@ -162,13 +162,17 @@ edchart_svg(file.path(dir, "count_map.svg"), title = say("chart_missed"), subtit
 
 ```{r floating}
 fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
+# cyclists passing the stops: the counter from August 2021 (counted days) plus 2022 to 2025 with offline days filled in
+cyc <- sum(d$count[d$year == 2021]) + sum(annual$total)
+bus_days <- as.numeric(as.Date("2025-12-31") - as.Date("2021-01-01")) + 1
+mil <- function(x) sig2(x / 1e6)   # "2"
 ```
 
-`r say("floating", ped_hit = format(round(fs$pedestrians_hit_by_motor_vehicles_citywide, -1), big.mark = ","))`
+`r say("floating", ped_hit = sig2(fs$pedestrians_hit_by_motor_vehicles_citywide), cyclists = mil(cyc), bus = fs$bus_passengers_estimate / 1e6)`
 
 ::: findings
 <div class="yellow"><b>`r fs$cyclist_pedestrian_within_100m`</b><span>`r say("finding_floating_zero")`</span></div>
-<div><b>2 million</b><span>`r say("finding_floating_cyclists")`</span></div>
+<div><b>`r mil(cyc)` million</b><span>`r say("finding_floating_cyclists")`</span></div>
 <div><b>`r fs$bus_passengers_estimate / 1e6` million</b><span>`r say("finding_floating_bus")`</span></div>
 :::
 
@@ -176,7 +180,7 @@ fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 
 `r say("method", last = fdate(last))`
 
-`r say("floating_sources")`
+`r say("floating_sources", bus_day = sig2(fs$bus_passengers_estimate / bus_days))`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

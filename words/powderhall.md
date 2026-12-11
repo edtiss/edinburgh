@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-The Powderhall path would carry over 10,000 walking and cycling trips a day
+The Powderhall path could carry over 10,000 walking and cycling trips a day
 
 @@ subtitle
 A proposed extension to Edinburgh's excellent path network, following the course of a disused railway.
@@ -55,7 +55,7 @@ Who would use it
 @@ numbers
 Around {cycle_commuters} people who already cycle to work would find the path their safest route, and would use it twice each weekday, there and back.
 
-Add in social and leisure trips and the total is around {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be around {switch}.
+Add in social and leisure trips and the total is around {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute near the path switched to walking or cycling, it would be around {switch}.
 
 @@ chart_sections
 Powderhall path, Edinburgh: potential commute trips by section

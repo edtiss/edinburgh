@@ -67,7 +67,7 @@ A car commute counts as avoidable if it is short enough to walk or cycle, or if 
 
 "Short enough" is based on what people already do. Seven in ten walking commutes are 2.7 km or less, and seven in ten cycling commutes are 6.4 km or less, so car journeys within those distances count. These are the 70th percentiles of current walking and cycling commutes, so the model assumes a reasonable length of commute, not an unusually long one.
 
-Distances follow streets and paths in OpenStreetMap, with walkers taking the shortest route and cyclists preferring safer streets. Ten sample journeys are measured between each home area and workplace area. If six are short enough, 60% of the people making that commute are counted.
+Distances follow streets and paths in OpenStreetMap, with walkers taking the shortest route and cyclists preferring safer streets. Between each home area and workplace area I measure ten sample journeys: ten homes in the home area, each paired with one of ten workplaces in the workplace area. If six are short enough, 60% of the people making that commute are counted.
 
 The Dutch scenario chart applies the same rules to everyone, however they travel now. People walk if they can, then cycle, then take public transport, and otherwise drive.
 

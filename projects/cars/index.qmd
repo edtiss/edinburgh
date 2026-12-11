@@ -1,5 +1,5 @@
 ---
-words-version: 8688f4c8fca96e12b6d8c3d0f6240aa3
+words-version: b3a1e419fcf3922319efcf551480a261
 title: "Almost two in five Edinburgh households have no car or van"
 pagetitle: "Car ownership"
 subtitle: "Which parts of the city have the most households without a car, and how many cars are driven to work."
@@ -44,23 +44,6 @@ o <- w[order(-w$none), ]
 m <- cbind("No car" = o$none, "One" = o$one, "Two" = o$two, "Three or more" = o$threeplus); rownames(m) <- o$ward
 edchart_bars(o$ward, m, shares = TRUE, colours = c("No car" = "#0073C2", "One" = "#EFC000", "Two" = "#CD534C", "Three or more" = "#A73030"), format = n, end = paste(sig2(o$none), "no car"),
              key_title = "Cars or vans:", title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")
-```
-
-## `r say("heading_area")`
-
-```{r area-text}
-#| output: asis
-f <- ar[ar$measure == "Households in flats", ]; p <- ar[ar$measure == "Households renting privately", ]
-cat(say("area", flats_high = pc(f$nocar[f$group == "80% or more"]), flats_low = pc(f$nocar[f$group == "Under 20%"]),
-        rent_high = pc(p$nocar[p$group == "80% or more"]), rent_low = pc(p$nocar[p$group == "Under 20%"])))
-```
-
-```{r area}
-g <- ar$group[ar$measure == "Households in flats"]
-edchart_bars(paste("Flats:", g), f$nocar * 100, colours = "#0073C2", end = paste0(pc(f$nocar), "%"), top = 100,
-             title = say("chart_area"), subtitle = say("chart_area_sub"), source = "Scotland's Census 2022")
-edchart_bars(paste("Renting privately:", g), p$nocar * 100, colours = "#EFC000", end = paste0(pc(p$nocar), "%"), top = 100,
-             title = say("chart_area_rent"), subtitle = say("chart_area_rent_sub"), source = "Scotland's Census 2022")
 ```
 
 ## `r say("heading_commute")`

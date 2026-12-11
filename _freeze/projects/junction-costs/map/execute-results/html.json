@@ -1,8 +1,8 @@
 {
-  "hash": "7d01a197b5cfb6ab5ed9bea59f10e3b3",
+  "hash": "9862add287e6bf7462287b4c36ce7053",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 1340cf22ba86363fe507db053c7fff7a\ntitle: \"Cost of collisions: interactive map\"\ndescription: \"Edinburgh junctions with a police-reported injury collision, 2021 to 2025, sized by what those collisions cost.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEach circle is a junction with a police-reported injury collision between 2021 and 2025, sized by the cost of those collisions.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/junction-costs.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"junction-costs\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\nwords-version: 4144fa76e6dd13b3e42196435b192812\ntitle: \"Cost of collisions: interactive map\"\ndescription: \"Edinburgh junctions with a police-reported injury collision, 2021 to 2025, sized by what those collisions cost.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEach circle is a junction with a police-reported injury collision between 2021 and 2025, sized by the cost of those collisions.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/junction-costs.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"junction-costs\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
     "supporting": [
       "map_files"
     ],

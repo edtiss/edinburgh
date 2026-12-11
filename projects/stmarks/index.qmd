@@ -1,5 +1,5 @@
 ---
-words-version: 3b9126686c2a9f81064dff6101d30085
+words-version: a93af11616c80972ce3a3eee45613760
 title: "Over 20,000 people live within a five-minute cycle of the closed St Mark's footbridge"
 pagetitle: "St Mark's footbridge"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -41,19 +41,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../assets/castle.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-b5f85de536ce481db965e2ef34929f52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4961a53ca580d6c282256e7499ec61ce.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-b5f85de536ce481db965e2ef34929f52.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9e82aae6e59f79154f2f9c1ecb058419.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-184c78494f91228554d8b5e334465b56.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-9e82aae6e59f79154f2f9c1ecb058419.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -83,32 +82,69 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 <script>
+
 // Light between sunrise and sunset in Edinburgh, dark otherwise. @edtiss
+
 window.edSun = (function () {
+
   function times(date) {                       // standard sunrise equation, good to a few minutes
+
     var rad = Math.PI / 180, lat = 55.953, lon = -3.188;
+
     var n = Math.round(date.getTime() / 86400000 + 2440587.5 - 2451545.0 + lon / 360);
+
     var J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+
     var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+
     var L = (M + C + 282.9372) % 360;
+
     var noon = 2451545.0 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+
     var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+
     var h = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+
     var ms = function (j) { return (j - 2440587.5) * 86400000; };
+
     return { rise: ms(noon - h), set: ms(noon + h) };
+
   }
+
   return {
+
     times: times,
+
     isNight: function (d) { d = d || new Date(); var t = times(d); return d.getTime() < t.rise || d.getTime() > t.set; }
+
   };
+
 })();
+
 try { if (!sessionStorage.getItem('ed-theme-chosen')) localStorage.setItem('quarto-color-scheme', edSun.isNight() ? 'alternate' : 'default'); } catch (e) {}
+
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);
+
 </script>
+
 <!-- Visitor counts: GoatCounter, no cookies. Dashboard: https://edtiss.goatcounter.com @edtiss -->
 <script data-goatcounter="https://edtiss.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <!-- Proves ownership of the site to Google Search Console, so it can be listed. @edtiss -->
 <meta name="google-site-verification" content="fh042FEbqURbDrEuO4Y3saoIT7cIaUUP2bfaJv4X94Y">
+<script>
+// Show which menu the open page belongs to: Quarto colours a plain menu link, but not the name above a
+// drop-down (Analysis, Interactive map, By ward), so mark that too. Colours in edtiss.scss. @edtiss
+document.addEventListener('DOMContentLoaded', function () {
+  var tidy = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
+  var here = tidy(location.pathname);
+  document.querySelectorAll('.navbar .dropdown-item[href]').forEach(function (a) {
+    if (tidy(new URL(a.getAttribute('href'), location.href).pathname) !== here) return;
+    a.classList.add('active');
+    var top = a.closest('.dropdown');
+    if (top && top.querySelector('.nav-link')) top.querySelector('.nav-link').classList.add('active');
+  });
+});
+</script>
 
 
 <link rel="stylesheet" href="../../assets/background.css">
@@ -120,7 +156,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -143,7 +179,6 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -173,19 +208,13 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -279,7 +308,6 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -294,7 +322,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-xl " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-xl " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../index.html" class="navbar-brand navbar-brand-logo">
@@ -305,7 +333,8 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
     <span class="navbar-title">edtiss/Edinburgh</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -513,9 +542,8 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -524,19 +552,18 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#by-ward" id="toc-by-ward" class="nav-link active" data-scroll-target="#by-ward">By ward</a></li>
-  <li><a href="#flats-and-renting" id="toc-flats-and-renting" class="nav-link" data-scroll-target="#flats-and-renting">Flats and renting</a></li>
   <li><a href="#cars-and-commuting" id="toc-cars-and-commuting" class="nav-link" data-scroll-target="#cars-and-commuting">Cars and commuting</a></li>
   <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">Method</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -587,18 +614,6 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 <div class="cell">
 <div class="cell-output-display">
 <figure class="edc figure" role="group" aria-label="Households by number of cars or vans, by ward. Leith Walk 9,700 no car; City Centre 8,600 no car; Sighthill / Gorgie 8,200 no car; Craigentinny / Duddingston 6,500 no car; Southside / Newington 6,300 no car; Forth 5,700 no car; Leith 5,700 no car; Liberton / Gilmerton 5,300 no car; Portobello / Craigmillar 5,200 no car; Inverleith 4,800 no car; Morningside 4,700 no car; Fountainbridge / Craiglockhart 4,700 no car; Pentland Hills 4,100 no car; Almond 3,200 no car; Drum Brae / Gyle 2,800 no car; Corstorphine / Murrayfield 2,500 no car; Colinton / Fairmilehead 2,200 no car"><figcaption><b class="edc-title">Households by number of cars or vans, by ward</b><span class="edc-sub">Number of households, 2022 census; wards ordered by households with no car</span></figcaption><ul class="edc-key"><li>Cars or vans:</li><li><i style="background:#0073C2"></i>No car</li><li><i style="background:#EFC000"></i>One</li><li><i style="background:#CD534C"></i>Two</li><li><i style="background:#A73030"></i>Three or more</li></ul><ol class="edc-bars"><li title="Leith Walk: No car 9,656 (53%), One 7,142 (40%), Two 1,117 (6%), Three or more 148 (1%)"><span class="edc-lab">Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.53457 0 0;background:#0073C2"></i><i style="flex:0.39539 0 0;background:#EFC000"></i><i style="flex:0.06184 0 0;background:#CD534C"></i><i style="flex:0.00819 0 0;background:#A73030"></i></span><span class="edc-val">9,700 no car</span></span></li><li title="City Centre: No car 8,615 (56%), One 5,533 (36%), Two 1,114 (7%), Three or more 232 (1%)"><span class="edc-lab">City Centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.8578"><i style="flex:0.55602 0 0;background:#0073C2"></i><i style="flex:0.35711 0 0;background:#EFC000"></i><i style="flex:0.07190 0 0;background:#CD534C"></i><i style="flex:0.01497 0 0;background:#A73030"></i></span><span class="edc-val">8,600 no car</span></span></li><li title="Sighthill / Gorgie: No car 8,169 (52%), One 5,912 (38%), Two 1,313 (8%), Three or more 245 (2%)"><span class="edc-lab">Sighthill / Gorgie</span><span class="edc-track"><span class="edc-bar" style="--w:0.8658"><i style="flex:0.52235 0 0;background:#0073C2"></i><i style="flex:0.37803 0 0;background:#EFC000"></i><i style="flex:0.08396 0 0;background:#CD534C"></i><i style="flex:0.01567 0 0;background:#A73030"></i></span><span class="edc-val">8,200 no car</span></span></li><li title="Craigentinny / Duddingston: No car 6,521 (43%), One 6,510 (43%), Two 1,687 (11%), Three or more 325 (2%)"><span class="edc-lab">Craigentinny / Duddingston</span><span class="edc-track"><span class="edc-bar" style="--w:0.8328"><i style="flex:0.43349 0 0;background:#0073C2"></i><i style="flex:0.43276 0 0;background:#EFC000"></i><i style="flex:0.11215 0 0;background:#CD534C"></i><i style="flex:0.02160 0 0;background:#A73030"></i></span><span class="edc-val">6,500 no car</span></span></li><li title="Southside / Newington: No car 6,268 (45%), One 5,626 (41%), Two 1,609 (12%), Three or more 316 (2%)"><span class="edc-lab">Southside / Newington</span><span class="edc-track"><span class="edc-bar" style="--w:0.7650"><i style="flex:0.45358 0 0;background:#0073C2"></i><i style="flex:0.40712 0 0;background:#EFC000"></i><i style="flex:0.11643 0 0;background:#CD534C"></i><i style="flex:0.02287 0 0;background:#A73030"></i></span><span class="edc-val">6,300 no car</span></span></li><li title="Forth: No car 5,713 (38%), One 7,097 (47%), Two 1,983 (13%), Three or more 290 (2%)"><span class="edc-lab">Forth</span><span class="edc-track"><span class="edc-bar" style="--w:0.8350"><i style="flex:0.37877 0 0;background:#0073C2"></i><i style="flex:0.47053 0 0;background:#EFC000"></i><i style="flex:0.13147 0 0;background:#CD534C"></i><i style="flex:0.01923 0 0;background:#A73030"></i></span><span class="edc-val">5,700 no car</span></span></li><li title="Leith: No car 5,696 (45%), One 5,654 (45%), Two 1,110 (9%), Three or more 134 (1%)"><span class="edc-lab">Leith</span><span class="edc-track"><span class="edc-bar" style="--w:0.6972"><i style="flex:0.45228 0 0;background:#0073C2"></i><i style="flex:0.44894 0 0;background:#EFC000"></i><i style="flex:0.08814 0 0;background:#CD534C"></i><i style="flex:0.01064 0 0;background:#A73030"></i></span><span class="edc-val">5,700 no car</span></span></li><li title="Liberton / Gilmerton: No car 5,287 (31%), One 8,114 (47%), Two 3,075 (18%), Three or more 639 (4%)"><span class="edc-lab">Liberton / Gilmerton</span><span class="edc-track"><span class="edc-bar" style="--w:0.9475"><i style="flex:0.30891 0 0;background:#0073C2"></i><i style="flex:0.47409 0 0;background:#EFC000"></i><i style="flex:0.17967 0 0;background:#CD534C"></i><i style="flex:0.03734 0 0;background:#A73030"></i></span><span class="edc-val">5,300 no car</span></span></li><li title="Portobello / Craigmillar: No car 5,171 (33%), One 7,256 (47%), Two 2,483 (16%), Three or more 531 (3%)"><span class="edc-lab">Portobello / Craigmillar</span><span class="edc-track"><span class="edc-bar" style="--w:0.8548"><i style="flex:0.33489 0 0;background:#0073C2"></i><i style="flex:0.46992 0 0;background:#EFC000"></i><i style="flex:0.16081 0 0;background:#CD534C"></i><i style="flex:0.03439 0 0;background:#A73030"></i></span><span class="edc-val">5,200 no car</span></span></li><li title="Inverleith: No car 4,793 (32%), One 7,303 (49%), Two 2,402 (16%), Three or more 407 (3%)"><span class="edc-lab">Inverleith</span><span class="edc-track"><span class="edc-bar" style="--w:0.8252"><i style="flex:0.32157 0 0;background:#0073C2"></i><i style="flex:0.48997 0 0;background:#EFC000"></i><i style="flex:0.16115 0 0;background:#CD534C"></i><i style="flex:0.02731 0 0;background:#A73030"></i></span><span class="edc-val">4,800 no car</span></span></li><li title="Morningside: No car 4,746 (34%), One 6,623 (48%), Two 2,126 (15%), Three or more 355 (3%)"><span class="edc-lab">Morningside</span><span class="edc-track"><span class="edc-bar" style="--w:0.7668"><i style="flex:0.34267 0 0;background:#0073C2"></i><i style="flex:0.47819 0 0;background:#EFC000"></i><i style="flex:0.15350 0 0;background:#CD534C"></i><i style="flex:0.02563 0 0;background:#A73030"></i></span><span class="edc-val">4,700 no car</span></span></li><li title="Fountainbridge / Craiglockhart: No car 4,724 (41%), One 5,059 (44%), Two 1,555 (13%), Three or more 247 (2%)"><span class="edc-lab">Fountainbridge / Craiglockhart</span><span class="edc-track"><span class="edc-bar" style="--w:0.6414"><i style="flex:0.40777 0 0;background:#0073C2"></i><i style="flex:0.43669 0 0;background:#EFC000"></i><i style="flex:0.13423 0 0;background:#CD534C"></i><i style="flex:0.02132 0 0;background:#A73030"></i></span><span class="edc-val">4,700 no car</span></span></li><li title="Pentland Hills: No car 4,147 (30%), One 5,570 (41%), Two 3,123 (23%), Three or more 769 (6%)"><span class="edc-lab">Pentland Hills</span><span class="edc-track"><span class="edc-bar" style="--w:0.7534"><i style="flex:0.30472 0 0;background:#0073C2"></i><i style="flex:0.40929 0 0;background:#EFC000"></i><i style="flex:0.22948 0 0;background:#CD534C"></i><i style="flex:0.05651 0 0;background:#A73030"></i></span><span class="edc-val">4,100 no car</span></span></li><li title="Almond: No car 3,228 (22%), One 6,554 (44%), Two 4,090 (28%), Three or more 977 (7%)"><span class="edc-lab">Almond</span><span class="edc-track"><span class="edc-bar" style="--w:0.8221"><i style="flex:0.21739 0 0;background:#0073C2"></i><i style="flex:0.44138 0 0;background:#EFC000"></i><i style="flex:0.27544 0 0;background:#CD534C"></i><i style="flex:0.06580 0 0;background:#A73030"></i></span><span class="edc-val">3,200 no car</span></span></li><li title="Drum Brae / Gyle: No car 2,770 (26%), One 5,392 (50%), Two 2,192 (20%), Three or more 464 (4%)"><span class="edc-lab">Drum Brae / Gyle</span><span class="edc-track"><span class="edc-bar" style="--w:0.5989"><i style="flex:0.25605 0 0;background:#0073C2"></i><i style="flex:0.49843 0 0;background:#EFC000"></i><i style="flex:0.20263 0 0;background:#CD534C"></i><i style="flex:0.04289 0 0;background:#A73030"></i></span><span class="edc-val">2,800 no car</span></span></li><li title="Corstorphine / Murrayfield: No car 2,515 (23%), One 5,537 (51%), Two 2,347 (22%), Three or more 451 (4%)"><span class="edc-lab">Corstorphine / Murrayfield</span><span class="edc-track"><span class="edc-bar" style="--w:0.6007"><i style="flex:0.23180 0 0;background:#0073C2"></i><i style="flex:0.51032 0 0;background:#EFC000"></i><i style="flex:0.21631 0 0;background:#CD534C"></i><i style="flex:0.04157 0 0;background:#A73030"></i></span><span class="edc-val">2,500 no car</span></span></li><li title="Colinton / Fairmilehead: No car 2,152 (21%), One 4,699 (46%), Two 2,809 (27%), Three or more 592 (6%)"><span class="edc-lab">Colinton / Fairmilehead</span><span class="edc-track"><span class="edc-bar" style="--w:0.5676"><i style="flex:0.20991 0 0;background:#0073C2"></i><i style="flex:0.45835 0 0;background:#EFC000"></i><i style="flex:0.27400 0 0;background:#CD534C"></i><i style="flex:0.05774 0 0;background:#A73030"></i></span><span class="edc-val">2,200 no car</span></span></li></ol><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure>
-</div>
-</div>
-</section>
-<section id="flats-and-renting" class="level2">
-<h2 class="anchored" data-anchor-id="flats-and-renting">Flats and renting</h2>
-<p>Car ownership is closely tied to the type of home. In neighbourhoods where at least 80% of households live in flats, 52% of households have no car, compared with 14% where fewer than one in five do. Renting follows the same pattern: 67% of households have no car where at least 80% rent privately, against 29% where fewer than one in five do. These groups are census output areas of around 120 households each.</p>
-<div class="cell">
-<div class="cell-output-display">
-<figure class="edc figure" role="group" aria-label="Households with no car, by share of flats in the area. Flats: Under 20% 14%; Flats: 20 to 40% 23%; Flats: 40 to 60% 31%; Flats: 60 to 80% 36%; Flats: 80% or more 52%"><figcaption><b class="edc-title">Households with no car, by share of flats in the area</b><span class="edc-sub">Share of households with no car, 2022 census output areas grouped by how many households live in flats</span></figcaption><ol class="edc-bars"><li title="Flats: Under 20%: 14%"><span class="edc-lab">Flats: Under 20%</span><span class="edc-track"><span class="edc-bar" style="--w:0.1442"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">14%</span></span></li><li title="Flats: 20 to 40%: 23%"><span class="edc-lab">Flats: 20 to 40%</span><span class="edc-track"><span class="edc-bar" style="--w:0.2341"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">23%</span></span></li><li title="Flats: 40 to 60%: 31%"><span class="edc-lab">Flats: 40 to 60%</span><span class="edc-track"><span class="edc-bar" style="--w:0.3056"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">31%</span></span></li><li title="Flats: 60 to 80%: 36%"><span class="edc-lab">Flats: 60 to 80%</span><span class="edc-track"><span class="edc-bar" style="--w:0.3621"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">36%</span></span></li><li title="Flats: 80% or more: 52%"><span class="edc-lab">Flats: 80% or more</span><span class="edc-track"><span class="edc-bar" style="--w:0.5213"><i style="flex:1.00000 0 0;background:#0073C2"></i></span><span class="edc-val">52%</span></span></li></ol><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure>
-</div>
-<div class="cell-output-display">
-<figure class="edc figure" role="group" aria-label="Households with no car, by share renting privately in the area. Renting privately: Under 20% 29%; Renting privately: 20 to 40% 42%; Renting privately: 40 to 60% 54%; Renting privately: 60 to 80% 62%; Renting privately: 80% or more 67%"><figcaption><b class="edc-title">Households with no car, by share renting privately in the area</b><span class="edc-sub">Share of households with no car, 2022 census output areas grouped by how many households rent privately</span></figcaption><ol class="edc-bars"><li title="Renting privately: Under 20%: 29%"><span class="edc-lab">Renting privately: Under 20%</span><span class="edc-track"><span class="edc-bar" style="--w:0.2863"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">29%</span></span></li><li title="Renting privately: 20 to 40%: 42%"><span class="edc-lab">Renting privately: 20 to 40%</span><span class="edc-track"><span class="edc-bar" style="--w:0.4200"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">42%</span></span></li><li title="Renting privately: 40 to 60%: 54%"><span class="edc-lab">Renting privately: 40 to 60%</span><span class="edc-track"><span class="edc-bar" style="--w:0.5445"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">54%</span></span></li><li title="Renting privately: 60 to 80%: 62%"><span class="edc-lab">Renting privately: 60 to 80%</span><span class="edc-track"><span class="edc-bar" style="--w:0.6201"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">62%</span></span></li><li title="Renting privately: 80% or more: 67%"><span class="edc-lab">Renting privately: 80% or more</span><span class="edc-track"><span class="edc-bar" style="--w:0.6706"><i style="flex:1.00000 0 0;background:#EFC000"></i></span><span class="edc-val">67%</span></span></li></ol><div class="edc-src">Data: Scotland's Census 2022; graph by @edtiss</div></figure>
 </div>
 </div>
 </section>
@@ -844,175 +859,262 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 
 </main> <!-- /main -->
 <script>
+
 // Embedded maps report their height (so there are no inner scrollbars) and follow the
+
 // site's light/dark switch.
+
 (function () {
+
   var theme = function () { return document.body.classList.contains("quarto-dark") ? "dark" : "light"; };
+
   var send = function (f) { try { f.contentWindow.postMessage({ edmapTheme: theme() }, "*"); } catch (e) {} };
+
   window.addEventListener("message", function (e) {
+
     if (!e.data) return;
+
     document.querySelectorAll("iframe.edmap-frame").forEach(function (f) {
+
       if (f.contentWindow !== e.source) return;
+
       if (typeof e.data.edmapHeight === "number" && !f.dataset.fill) f.style.height = (e.data.edmapHeight + 4) + "px";
+
       if (e.data.edmapReady) send(f);
+
     });
+
   });
+
   // "Full screen": the map frame covers the whole window until Close (or Esc)
+
   var big = null, close = null;
+
   function shut() {
+
     if (!big) return;
+
     big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
+
     big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
+
   }
+
   // large maps load when asked for
+
   document.addEventListener("click", function (e) {
+
     var b = e.target.closest && e.target.closest(".edmap-load"); if (!b) return;
+
     var w = b.parentElement, f = w.querySelector("iframe.edmap-frame");
+
     f.src = f.dataset.src; f.hidden = false; w.querySelector(".edmap-full").hidden = false; b.remove();
+
   });
+
   document.addEventListener("click", function (e) {
+
     var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
+
     big = b.parentElement.querySelector("iframe.edmap-frame");
+
     big.classList.add("edmap-max"); document.documentElement.classList.add("edmap-locked");
+
     big.contentWindow.postMessage({ edmapMax: true }, "*");
+
     close = document.createElement("button"); close.className = "edmap-close"; close.textContent = "Close \u00d7"; close.onclick = shut;
+
     document.body.appendChild(close);
+
   });
+
   window.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+
   window.addEventListener("message", function (e) { if (e.data && e.data.edmapClose) shut(); });
+
   new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
+
     .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
 })();
+
 </script>
+
 <script>
+
 // Hover or tap on a chart to read its numbers. @edtiss
+
 (function () {
+
   var tip = null;
+
   var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+
   var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+
   function show(html, x, y) {
+
     if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+
     tip.innerHTML = html; tip.style.display = "block";
+
     var w = tip.offsetWidth, h = tip.offsetHeight;
+
     tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+
     tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+
   }
+
   var hide = function () { if (tip) tip.style.display = "none"; };
+
   function setup() {
+
     document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+
   }
+
   function move(e) {
+
     var t = e.target.closest ? e.target : null; if (!t) return hide();
+
     var plot = t.closest(".edc-plot");
+
     if (plot) {                                  // lines: every series at the nearest point along the axis
+
       var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+
       dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+
       var rows = [], when = "";
+
       dots.forEach(function (d) {
+
         if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+
         var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+
         when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+
       });
+
       return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+
     }
+
     var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+
     var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+
     show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+
   }
+
   setup();
+
   document.addEventListener("pointermove", move);
+
   document.addEventListener("pointerdown", move);
+
   window.addEventListener("scroll", hide, { passive: true });
+
 })();
+
 </script>
+
 <script>
+
 // A "Copy" button on every chart: puts a picture of it on the clipboard, or saves it where the
+
 // browser can't. The drawing library is only fetched when someone presses the button. @edtiss
+
 (function () {
+
   var library;
+
   function load() {
+
     return library || (library = new Promise(function (ok, fail) {
+
       var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+
       s.onload = function () { ok(window.htmlToImage); }; s.onerror = function () { library = null; fail(new Error("library")); };
+
       document.head.appendChild(s);
+
     }));
+
   }
+
   function picture(card) {
+
     return load().then(function (h) {
+
       var bg = getComputedStyle(document.body).backgroundColor;
+
       return h.toBlob(card, { pixelRatio: 2, backgroundColor: bg, width: card.offsetWidth, height: card.offsetHeight,
+
         style: { margin: "0" }, filter: function (n) { return !(n.classList && n.classList.contains("edc-copy")); } });
+
     }).then(function (b) { if (!b) throw new Error("empty"); return b; });
+
   }
+
   document.querySelectorAll("main figure.edc, main .ojs-chart").forEach(function (card) {
+
     var b = document.createElement("button"); b.type = "button"; b.className = "edc-copy"; b.textContent = "Copy";
+
     b.setAttribute("aria-label", "Copy this chart as a picture");
+
     var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 2500); };
+
     b.addEventListener("click", function () {
+
       b.textContent = "Working\u2026";
+
       var made = picture(card);
+
       var save = function () {
+
         made.then(function (blob) {
+
           var a = document.createElement("a"), t = card.querySelector(".edc-title");
+
           a.href = URL.createObjectURL(blob); a.download = ((t ? t.textContent : "chart").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chart") + ".png";
+
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); say("Saved");
+
         }).catch(function () { say("Didn't work"); });
+
       };
+
       if (!(navigator.clipboard && window.ClipboardItem)) return save();
+
       navigator.clipboard.write([new ClipboardItem({ "image/png": made })]).then(function () { say("Copied"); }, save);
+
     });
+
     card.appendChild(b);
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1091,8 +1193,7 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1101,69 +1202,8 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1177,7 +1217,6 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1340,54 +1379,44 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1485,9 +1514,6 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

@@ -131,10 +131,10 @@ svg <- function(file, col) {
     fill("sea", col$water, .5), fill("water", col$water, .6),
     line("contours", col$hill, 1.1, .75), line("index", col$hill, 2, .95),
     line("coast", col$water, 2, 1), line("river", col$water, 2.6, .9),
-    line("mid", col$road, 1.3, .65), line("major", col$road, 2.4, .8),
+    line("mid", col$road, 1.3, .65), line("major", col$main, 2.4, .8),   # main roads in JCO red
     line("cycle", col$cycle, 2.8, 1),
     "</svg>"), file, useBytes = TRUE)
   message("Wrote ", file, " (", round(file.size(file) / 1024), " KB)")
 }
-svg("assets/background-light.svg", list(water = "#7AA6DC", cycle = "#0073C2", road = "#868686", hill = "#EFC000"))
-svg("assets/background-dark.svg",  list(water = "#003C67", cycle = "#7AA6DC", road = "#868686", hill = "#EFC000"))
+svg("assets/background-light.svg", list(water = "#7AA6DC", cycle = "#0073C2", road = "#868686", main = "#CD534C", hill = "#EFC000"))
+svg("assets/background-dark.svg",  list(water = "#003C67", cycle = "#7AA6DC", road = "#868686", main = "#CD534C", hill = "#EFC000"))

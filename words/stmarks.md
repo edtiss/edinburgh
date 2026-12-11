@@ -44,7 +44,7 @@ Residents within walking or cycling distance whose best route uses the bridge wh
 How much further
 
 @@ detour
-With the bridge closed, the walk to most of the places below gets longer. The longest detour on foot is around {high} metres on average. To St Mark's Park it is around {park_walk} metres more on foot and {park_cycle} metres by bike. For a few places the other way is shorter, but along busier streets. These figures use the best route available in the model; in practice, the diversion people are able to find or willing to use may be longer.
+With the bridge closed, the walk to most of the places below gets longer. The longest detour on foot is around {high} metres on average. To St Mark's Park it is around {park_walk} metres more on foot and {park_cycle} metres by bike. Even where it is not much longer, the diversion is convoluted, and for many people more dangerous, as it uses busier streets. For a few places the other way is shorter, but along those busier streets. These figures use the best route available in the model; in practice, the diversion people are able to find or willing to use may be longer.
 
 @@ table_caption
 Places with at least 500 residents crossing the bridge. Extra distance is the average one way for those who cross it; a minus means the other route is shorter but along busier streets.

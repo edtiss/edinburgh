@@ -1,5 +1,5 @@
 ---
-words-version: c29650a67ad21990794760f51e7a8c4b
+words-version: 2a88930e7b84414f5d272f376e727f46
 title: "20-minute neighbourhoods: interactive map"
 description: "Check whether your postcode is in a 20-minute neighbourhood."
 page-layout: full

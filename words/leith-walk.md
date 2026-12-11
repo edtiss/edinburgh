@@ -38,7 +38,7 @@ Cyclists counted each day; the lines show the seasonal and annual trends
 Annual totals
 
 @@ annual
-2024 and 2025 were level, at around {y2024} journeys each. The yellow bar for 2026 is a projection of around {y2026}. The increase is likely to be due to the new Voi hire bike scheme. In a [Spokes count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/) on Princes Street and George Street in September 2026, around a quarter of all bikes were Voi bikes.
+2024 and 2025 were level, at around {y2024} journeys each. The yellow bar for 2026 is a projection of around {y2026}. The recent increase is likely to be due to the new Voi hire bike scheme, which was introduced in September 2025. In a [Spokes count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/) on Princes Street and George Street in September 2026, around a quarter of all bikes were Voi bikes.
 
 @@ chart_annual
 Annual cycle traffic on the Omni Centre cycle lane, Edinburgh
@@ -65,7 +65,9 @@ Hand count, 5 September 2024, 8 to 9am and 5 to 6pm
 Floating bus stops
 
 @@ floating
-On Leith Street the cycle lane runs between the pavement and the bus stops, so bus passengers cross it to get on and off. Between 2021 and 2025, no injuries between cyclists and pedestrians were recorded at these stops. Over the same period, drivers injured around {ped_hit} pedestrians across Edinburgh, and killed 16.
+On Leith Street the cycle lane runs between the pavement and the bus stops, so bus passengers cross it to get on and off. Floating bus stops like these have been a source of debate, but the evidence is that they are not causing injuries.
+
+Between 2021 and 2025, around {cyclists} million cyclists passed these stops and around {bus} million bus passengers got on or off there, yet no injuries between cyclists and pedestrians were recorded. Over the same period, drivers injured around {ped_hit} pedestrians across Edinburgh, and killed 16.
 
 @@ finding_floating_zero
 injuries resulting from collisions between cyclists and pedestrians recorded at the stops
@@ -77,7 +79,7 @@ cyclists passing
 bus passengers getting on or off
 
 @@ floating_sources
-The collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373). The number of bus passengers is a rough estimate from timetables - Lothian Buses refused my request for figures by stop.
+The number of cyclists is the counter's total from August 2021 to the end of 2025, with the days it was offline filled in as in the annual chart. The counter is next to the stops, though it misses some of the people cycling past them (see above). The number of bus passengers is my own rough estimate from the timetables, as Lothian Buses refused my request for figures by stop: around {bus_day} people a day getting on or off at the two stops. The collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373).
 
 @@ heading_method
 Method

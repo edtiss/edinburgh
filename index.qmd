@@ -1,7 +1,8 @@
 ---
-words-version: 4b098efba454da29ba53fe0b32e3893f
+words-version: d06b575b32f4090a0c16f6fd32757832
 title: "edtiss/Edinburgh"
 toc: false
+body-classes: about-map            # the map behind the page, as on About: assets/background.css
 execute:
   freeze: false
 ---
@@ -21,3 +22,5 @@ evidence_cards()
 `r say("disclaimer")`
 
 `r say("outro")`
+
+<p class="map-credit">Background map © OpenStreetMap contributors. Heights from Terrain Tiles.</p>

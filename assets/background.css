@@ -1,4 +1,4 @@
-/* A faint map of Edinburgh behind the About page only (about.qmd sets the about-map class).
+/* A faint map of Edinburgh behind the home and About pages (they set the about-map class).
    The pictures are made by R/background_map.R. A plain stylesheet, not the theme, so the
    addresses below are read from this folder. To make the map fainter or stronger, change the
    two opacity numbers. @edtiss */

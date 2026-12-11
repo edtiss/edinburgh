@@ -53,3 +53,15 @@ $code-block-bg: #12212B;
 
 // home page cards: a faint outline, not a bright one (the coloured top edge stays)
 .evidence { border-left-color: #253946; border-right-color: #253946; border-bottom-color: #253946; }
+
+// the menu for the open page is blue, drop-down menus included
+.navbar .navbar-nav .nav-link.active, .navbar .navbar-nav .nav-link.active:hover { color: #7AA6DC; }
+.navbar .dropdown-item.active { background: transparent; color: #7AA6DC; font-weight: 600; }
+
+// the home page card wash is a little stronger on the dark background
+.evidence { background: color-mix(in srgb, var(--tint) 12%, var(--bs-body-bg)); }
+.evidence[data-topic="Cycle parking"] { --tint: #7AA6DC; }
+.evidence { --tint: #0073C2; }
+.evidence[data-topic="Safer streets"] { --tint: #CD534C; }
+.evidence[data-topic="Traffic"] { --tint: #EFC000; }
+.evidence[data-topic="Cycle parking"] { --tint: #7AA6DC; }

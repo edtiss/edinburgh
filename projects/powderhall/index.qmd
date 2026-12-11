@@ -1,6 +1,6 @@
 ---
-words-version: a518b9b84276e1f85382ba1a4806f1d1
-title: "The Powderhall path would carry over 10,000 walking and cycling trips a day"
+words-version: f2af72cb936de898aef797ae6e705412
+title: "The Powderhall path could carry over 10,000 walking and cycling trips a day"
 pagetitle: "Powderhall path"
 subtitle: "A proposed extension to Edinburgh's excellent path network, following the course of a disused railway."
 date: 2026-11-28
@@ -64,8 +64,6 @@ main <- sec$line == "Powderhall path"   # the Abbeyhill pieces are named, as the
 edchart_bars(ifelse(main, paste(short(sec$from), "to", short(sec$to)), sec$line), sec$total_potential,format = function(v) fmt(v, 10), colours = jco_names[["red"]],
              title = say("chart_sections"), subtitle = say("chart_sections_sub"), source = "2022 census, OpenStreetMap")
 ```
-
-## `r say("heading_roseburn")`
 
 ```{r roseburn-numbers}
 #| include: false

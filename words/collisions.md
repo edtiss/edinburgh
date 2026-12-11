@@ -8,7 +8,7 @@ Road collisions in Edinburgh cost around £380 million from 2021 to 2025
 Police-reported collisions at 2026 prices: who was hurt, and where.
 
 @@ map_link
-Every junction with a collision: the costliest and the most dangerous.
+Every junction with a collision, and the most dangerous.
 
 @@ finding_cost
 the cost of every police-reported collision, 2021 to 2025
@@ -23,7 +23,7 @@ pedestrians injured on the pavement: drivers v cyclists
 Injury costs by vehicle involved
 
 @@ party
-Measured by the cost of injuries, collisions involving drivers account for {drivers}% of the total, and collisions involving cyclists {cyclists}%. Where no one else was involved, the cost is counted against the injured person's own vehicle, so the cyclists' share includes cyclists injured in falls.
+Measured by the cost of injuries, collisions involving drivers account for {drivers}% of the total, and collisions involving cyclists {cyclists}%. Where no one else was involved, the cost is counted against the injured person's own vehicle, so the cyclists' share includes cyclists injured in collisions with no other vehicle involved.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type
@@ -35,7 +35,7 @@ Cost of injuries, 2021 to 2025, at 2026 prices
 Pedestrian casualties: drivers v cyclists
 
 @@ pedestrians
-Drivers injured {pave_d} pedestrians on the pavement, compared with {pave_c} injured by cyclists. On or near a crossing, the figures were {cross_d} and {cross_c}.
+Despite the prevailing narrative, drivers injured {pave_d} pedestrians on the pavement, compared with {pave_c} injured by cyclists. On or near a crossing, the figures were {cross_d} and {cross_c}.
 
 @@ chart_pedestrians
 Pedestrians injured in Edinburgh: drivers v cyclists
@@ -62,6 +62,8 @@ Most dangerous junctions
 
 @@ dangerous
 Counting collisions rather than their cost reduces the effect of chance, so it is a better measure of how dangerous a junction is. Junctions are a particular risk for cyclists.
+
+Cycling around Leith Walk has grown significantly, and junctions on nearby streets are likely to see more injuries unless they are improved. Traffic lights have since been approved at the junction of Dalmeny Street and Easter Road.
 
 @@ chart_dangerous
 Edinburgh's most dangerous junctions

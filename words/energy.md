@@ -48,7 +48,7 @@ The model works through the year half an hour at a time, in four steps.
 3. **Routes.** It then estimates how much power travels along each major power line to reach the places using it. Where there are several routes from A to B, I assume the power uses all of them, with the easiest (usually the most direct) carrying the most.
 4. **Mix.** Substations are the junctions where power lines meet. The model assumes that power from different sources mixes evenly there, so every line leaving a substation carries the same blend of energy. Following this through to the substations that supply Edinburgh gives the city's mix, with the busier substations counting for more.
 
-Once on the network, electricity from one source can't be told apart from any other. So this is an estimate of where Edinburgh's power comes from, not a measurement. It can also be misleading at a GB level: when the wind does not blow, Torness nuclear power station is likely to supply more of Edinburgh's power, but other areas, such as north-east England, may then rely more on gas. How "green" Edinburgh's electricity is depends on perspective. 
+Once on the network, electricity from one source can't be told apart from any other. So this is an estimate of where Edinburgh's power comes from, not a measurement. It can also be misleading at a GB level: when the wind does not blow, Torness nuclear power station is likely to supply more of Edinburgh's power, but other areas, such as north-east England, may then rely more on gas. So whether Edinburgh's electricity counts as green depends partly on whether you look at the city on its own or at Great Britain as a whole. 
 
 @@ heading_limits
 Limitations

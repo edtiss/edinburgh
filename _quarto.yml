@@ -137,6 +137,7 @@ format:
       - assets/theme-head.html   # light by day, dark by night
       - assets/goatcounter.html  # visitor counts, no cookies
       - assets/google-verify.html  # Google Search Console ownership check
+      - assets/menu-active.html  # the open page's menu shows in blue, drop-downs included
     include-after-body:
       - assets/edmap-frames.html
       - assets/edcharts.html

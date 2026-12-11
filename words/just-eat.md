@@ -2,19 +2,19 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Edinburgh's Just Eat hire bikes made over 390,000 trips in three years
+Hire bikes
 
 @@ subtitle
-How people use hire bikes, using data from the Just Eat Cycles scheme.
+A placeholder until Voi shares its data.
 
 @@ pending
-This analysis is designed for the new Voi bikes scheme. So far, no data has been shared with me or the council, as far as I am aware.
+This page is a placeholder. It is meant for the Voi hire bike scheme, but Voi has not shared any data. For now, the map shows the old Just Eat scheme, which ran from 2018 to 2021.
 
 @@ intro
 Data from hire bike schemes is useful for identifying where latent demand for cycling is. Hire bikes solve the upfront cost issue, storage issues and the fear of theft.
 
 @@ map_link
-One day in the Just Eat scheme, animated.
+The old Just Eat scheme: every trip from 2018 to 2021, and one day animated.
 
 @@ finding_trips
 trips
@@ -38,7 +38,7 @@ September 2018 to September 2021; the first and last months are part months
 Voi Bikes
 
 @@ voi
-I have asked Voi for its data several times, without success. The council has said it does not hold the data (Freedom of Information request 62471).
+Voi has run Edinburgh's hire bikes since September 2025. I have asked for its trip data several times, without success. It does not seem to share the data with the council either: the council told me it does not hold it (Freedom of Information request 62471). That is a missed opportunity. The scheme runs on the city's streets as a council trial, and its trip data would show where people want to cycle, which is exactly what the council needs to know when planning cycle routes.
 
 @@ heading_method
 Method

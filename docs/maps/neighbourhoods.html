@@ -311,10 +311,13 @@ body{margin:0;padding:20px 16px 28px;background:#FBFAF4}body.ui-dark{background:
   function kind(p) {
     var at = p[31], low = at !== -1, yn = function (v) { return "<td class='" + (v ? "yes'>Yes" : "no'>No") + "</td>"; };
     var near = ["walk", "cycle"].map(function (m) { return data.levels[0].every(function (k) { return meets(p, k, m); }); });
-    var word = function (n) { return "<td>" + (n && low ? "Both" : n ? "20-minute" : low ? "Low traffic" : "Neither") + "</td>"; };
-    return "<div class='kind'><table><tr><th></th><th>Walking</th><th>Cycling</th></tr>" +
-      "<tr><td>20-minute neighbourhood</td>" + near.map(yn).join("") + "</tr><tr><td>Low traffic (experimental)</td>" + yn(low) + yn(low) + "</tr>" +
-      "<tr><td><b>Result</b></td>" + near.map(word).join("") + "</tr></table>" + (at >= 0 ? "<p>" + esc(data.ltn[at]) + "</p>" : "") + "</div>";
+    // plain sentences: low traffic does not depend on walking or cycling, so it gets one answer
+    var twenty = near[0] && near[1] ? "<span class='yes'>Yes</span>, on foot and by bike"
+      : near[0] ? "<span class='yes'>On foot</span>, but not by bike"
+      : near[1] ? "<span class='yes'>By bike</span>, but not on foot"
+      : "<span class='no'>No</span>, neither on foot nor by bike";
+    return "<div class='kind'><p><b>20-minute neighbourhood:</b> " + twenty + "</p>" +
+      "<p><b>Low traffic street (experimental):</b> " + (low ? "<span class='yes'>Yes</span>" + (at >= 0 ? ", " + esc(data.ltn[at]) : "") : "<span class='no'>No</span>") + "</p></div>";
   }
   function postcodeText(code) {
     var p = data.postcodes[code], nice = code.slice(0, -3) + " " + code.slice(-3), head = "", rows = "";

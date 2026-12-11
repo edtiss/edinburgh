@@ -1,0 +1,14 @@
+<script>
+// Show which menu the open page belongs to: Quarto colours a plain menu link, but not the name above a
+// drop-down (Analysis, Interactive map, By ward), so mark that too. Colours in edtiss.scss. @edtiss
+document.addEventListener('DOMContentLoaded', function () {
+  var tidy = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
+  var here = tidy(location.pathname);
+  document.querySelectorAll('.navbar .dropdown-item[href]').forEach(function (a) {
+    if (tidy(new URL(a.getAttribute('href'), location.href).pathname) !== here) return;
+    a.classList.add('active');
+    var top = a.closest('.dropdown');
+    if (top && top.querySelector('.nav-link')) top.querySelector('.nav-link').classList.add('active');
+  });
+});
+</script>

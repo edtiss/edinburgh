@@ -1,8 +1,8 @@
 ---
-words-version: 87ba04f00e00d8f25dcdedee41061177
-title: "Edinburgh's Just Eat hire bikes made over 390,000 trips in three years"
+words-version: 84d1a30efc25f602192c5ad5f5c99d50
+title: "Hire bikes"
 pagetitle: "Hire bikes"
-subtitle: "How people use hire bikes, using data from the Just Eat Cycles scheme."
+subtitle: "A placeholder until Voi shares its data."
 date: 2026-11-29
 date-modified: 2021-09-17
 categories: [Cycling, Map]
@@ -33,22 +33,6 @@ day <- function(x) { d <- as.Date(x); paste(as.integer(format(d, "%d")), format(
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}
 :::
-
-::: findings
-<div><b>`r fmt(s$trips)`</b><span>`r say("finding_trips")`</span></div>
-<div class="yellow"><b>`r fmt(s$per_day)`</b><span>`r say("finding_day")`</span></div>
-<div class="red"><b>`r sig2(s$median_mins)`</b><span>`r say("finding_length", km = sig2(s$median_km))`</span></div>
-:::
-
-`r say("intro")`
-
-```{r monthly}
-edchart_lines(m$month, rep("Trips", nrow(m)), m$trips, title = say("chart_monthly"), subtitle = say("chart_monthly_sub"),
-              source = "Just Eat Cycles open trip data", colours = c("Trips" = jco_names[["blue"]]), years = 2019:2021, ends = FALSE,
-              step = diff(pretty(c(0, max(m$trips)), 4))[1])
-```
-
-`r say("facts", busiest_day = day(s$busiest_day), busiest_trips = exact(s$busiest_day_trips), station = s$busiest_station, pair = s$busiest_pair, pair_trips = exact(s$busiest_pair_trips), weekend = s$weekend_pct)`
 
 ## `r say("heading_voi")`
 

@@ -22,7 +22,9 @@ Low traffic neighbourhoods (experimental)
 These low traffic areas are my own experimental estimate. They are not the council's list of schemes, they use no traffic counts or speeds, and few have been checked on the ground.
 
 @@ ltn
-A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker or because there is no through route. I estimate that around {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. In some places this layout also makes walking and cycling routes less direct, so a quiet street can be further from the shops and services that a 20-minute neighbourhood needs.
+In a low traffic neighbourhood, drivers cannot use the streets as a short cut: either there is no way through, or the main roads are quicker. I estimate that around {ltn} households ({ltn_pct}%) live on a street like this.
+
+Areas built before the car were not usually designed this way, though the oldest low traffic neighbourhood in Scotland is in Edinburgh, and Pompeii was one too. Estates built since the car arrived almost always are, so many streets are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. In some places this layout also makes walking and cycling routes less direct, so a quiet street can be further from the shops and services that a 20-minute neighbourhood needs.
 
 The diagram further down the page compares this with the basic needs 20-minute test.
 
@@ -120,7 +122,7 @@ Method
 - A household passes a test only if everything in that test is close enough. Basic needs is the main measure.
 - A 10-minute walk is around 800 m along the streets, and a 10-minute ride around 2.4 km. Streets are rarely straight, so I measure in a straight line from the centre of each postcode and allow for that: places count if they are within {walk_m} m on foot, or {cycle_km} km by bike. Routing every journey along the streets instead makes little difference, as I found when doing the same for commuting. Bus and tram stops and cycle hangars are always measured as walks: {walk_m} m, or {hangar_m} m for a hangar, which is a 5-minute walk.
 - Parks and green spaces are those of at least 0.2 hectares, measured to their edge. Places just outside the council boundary count.
-- A street counts as low traffic if a driver gains nothing by cutting through it: every route through it, between two main roads, is more than 10% longer than staying on the main roads. Main roads are those mapped as motorway to tertiary. One-way streets, bollards and other restrictions are taken into account, and each postcode takes the answer for its nearest street. 
+- A street counts as low traffic if a driver gains nothing by cutting through it: every route through it, between two main roads, is more than 10% longer than staying on the main roads. Main roads are those mapped as motorway to tertiary. One-way streets, bollards and other filters are taken into account, and each postcode takes the answer for its nearest street. 
 - The model also identifies groups of low traffic streets, and names those that match recognised low traffic neighbourhoods.
 - Households are those at the 2022 Census. The census does not say which postcodes are flats, so I apply each output area's share of flats to its postcodes.
 
@@ -129,7 +131,7 @@ Limitations
 
 @@ limits
 - The allowance for indirect streets is a rule of thumb, the same everywhere. Some journeys are much longer than that, for instance round a railway or over water, and some are more direct.
-- Nearness says nothing about quality, opening hours, school catchments or whether a GP is taking patients.
+- Closeness says nothing about quality, opening hours, school catchments or whether a GP is taking patients.
 - Places come from OpenStreetMap, which may have gaps or be out of date.
 - The low traffic areas are experimental. They use no traffic counts or speeds, ignore banned turns and timed restrictions, and few have been checked on the ground. Boundaries and names are approximate.
 
