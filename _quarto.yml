@@ -136,6 +136,7 @@ format:
     include-in-header:
       - assets/theme-head.html   # light by day, dark by night
       - assets/goatcounter.html  # visitor counts, no cookies
+      - assets/google-verify.html  # Google Search Console ownership check
     include-after-body:
       - assets/edmap-frames.html
       - assets/edcharts.html
