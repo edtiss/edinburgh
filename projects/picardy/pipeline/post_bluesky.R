@@ -1,8 +1,10 @@
 # Post the latest Omni Centre cycle lane count to Bluesky, if it has not been posted already.
 # Run by .github/workflows/bluesky-omni.yml. Needs BLUESKY_HANDLE and BLUESKY_APP_PASSWORD.
+# The post carries the animation from animate_day.R; if that fails, the text still goes out.
 # To see the post without sending it: Rscript projects/picardy/pipeline/post_bluesky.R --dry-run
 library(httr); library(jsonlite)
 dry <- "--dry-run" %in% commandArgs(TRUE)
+source("projects/picardy/pipeline/weather.R")
 
 # --- counts, read straight from Cycling Scotland so the post does not wait for the site to rebuild
 url <- paste0("https://api.usmart.ai/org/d1b773fa-d2bd-4830-b399-ecfd18e832f3/5421f510-69b1-4deb-a319-135289598388/",
@@ -22,15 +24,37 @@ week <- d[d$date > last - 7, ]
 before <- d[d$date > last - 371 & d$date <= last - 364, ]  # same weekdays a year earlier
 best <- week[which.max(week$count), ]
 
-headline <- sprintf("%s cyclists on %s.", fmt(latest), fday(last))
-lines <- character()
-# averages only when most of the week was counted; the counter is not always online
-if (nrow(week) >= 5) {
-  lines <- sprintf("Average over the last 7 days: %s", fmt(mean(week$count)))
-  if (nrow(before) >= 5) lines <- c(lines, sprintf("Same week last year: %s", fmt(mean(before$count))))
+
+# Is a value a record against everything before it? "all" = since counting began, "year" = so far this calendar
+# year (from 31 January, as almost anything is a record in the first few weeks), otherwise "none".
+record_level <- function(value, date, values, dates) {
+  earlier <- dates < date
+  same_year <- earlier & format(dates, "%Y") == format(date, "%Y")
+  if (value > max(values[earlier], 0)) "all"
+  else if (format(date, "%m") != "01" | format(date, "%d") == "31") {
+    if (any(same_year) && value > max(values[same_year])) "year" else "none"
+  } else "none"
 }
-if (best$count > max(d$count[d$date < best$date], 0))   # takes the place of last year's line, to fit
-  lines <- c(head(lines, 1), sprintf("New daily record: %s on %s", fmt(best$count), fday(best$date)))
+day_label <- function(level, date) switch(level, all = "All-time record: ", none = "",
+                                          year = sprintf("Busiest day of %s so far: ", format(date, "%Y")))
+day_record <- record_level(latest, last, d$count, d$date)
+headline <- sprintf("%s%s cyclists on %s.", day_label(day_record, last), fmt(latest), fday(last))
+
+# averages only when most of the week was counted; the counter is not always online
+week_line <- character()
+if (nrow(week) >= 5) {
+  # the same 7-day average ending on every earlier day, to compare against
+  avg <- sapply(d$date, function(day) { v <- d$count[d$date > day - 7 & d$date <= day]
+                                        if (length(v) >= 5) mean(v) else NA })
+  ok <- !is.na(avg)
+  week_record <- record_level(mean(week$count), last, avg[ok], d$date[ok])
+  week_line <- paste0("Average over the last 7 days: ", fmt(mean(week$count)),
+                      switch(week_record, all = ", an all-time record", none = "",
+                             year = sprintf(", the best week of %s so far", format(last, "%Y"))))
+}
+last_year <- if (length(week_line) && nrow(before) >= 5) sprintf("Same week last year: %s", fmt(mean(before$count)))
+# counts can arrive several days at once, so also catch a record day that was never a headline
+best_record <- record_level(best$count, best$date, d$count, d$date)
 
 # This year's total and year-end projection, by the same method as the site (index.qmd): days with no count,
 # both gaps and the rest of the year, are imputed, and the projection is the mean of 20 imputations.
@@ -61,12 +85,39 @@ totals <- sprintf("Total cyclists so far this year: around %s", k(so_far, 1000))
 if (last >= as.Date(paste0(yr, "-01-31")) && format(last, "%m-%d") != "12-31")
   totals <- c(totals, sprintf("Projected %d total: around %s", yr, k(year_end, 10000)))
 
-text <- paste(c(headline, if (length(lines)) paste(lines, collapse = "\n"),
-                paste(totals, collapse = "\n"), "Data: Cycling Scotland\n@edtiss"), collapse = "\n\n")
-stopifnot(nchar(text) <= 300)                              # Bluesky's limit
+weather <- weather_line(day_weather(last))
 
-cat(text, "\n")
-if (dry) quit(save = "no")
+compose <- function(posted = character()) {
+  second <- last_year
+  # an earlier record day takes the place of last year's line, to fit, unless a past post has covered that day
+  if (best$date != last && best_record != "none" && !any(grepl(fday(best$date), posted, fixed = TRUE)))
+    second <- sprintf("%s%s on %s", day_label(best_record, best$date), fmt(best$count), fday(best$date))
+  build <- function(second, weather) {
+    lines <- c(week_line, second)
+    paste(c(paste(c(headline, weather), collapse = "\n"), if (length(lines)) paste(lines, collapse = "\n"),
+            paste(totals, collapse = "\n"), "Data: Cycling Scotland\n@edtiss"), collapse = "\n\n")
+  }
+  text <- build(second, weather)
+  # too long on some record days: drop last year's line first, then the weather
+  if (nchar(text) > 300 && identical(second, last_year)) { second <- NULL; text <- build(second, weather) }
+  if (nchar(text) > 300) text <- build(second, NULL)
+  stopifnot(nchar(text) <= 300)                            # Bluesky's limit
+  text
+}
+
+# the animation of the same day; NULL if it cannot be made
+make_video <- function() {
+  video <- "projects/picardy/animation/omni_day.mp4"
+  unlink(video)
+  status <- system2(file.path(R.home("bin"), "Rscript"), "projects/picardy/pipeline/animate_day.R")
+  if (status == 0 && file.exists(video)) video else { message("No animation; posting the text only."); NULL }
+}
+
+if (dry) {
+  cat(compose(), "\n")
+  if (nzchar(Sys.getenv("CI"))) cat("Animation:", format(file.size(make_video())), "bytes\n")
+  quit(save = "no")
+}
 
 # --- send it
 handle <- Sys.getenv("BLUESKY_HANDLE"); password <- Sys.getenv("BLUESKY_APP_PASSWORD")
@@ -92,13 +143,26 @@ if (any(grepl(paste0("cyclists on ", fday(last), "."), posted, fixed = TRUE))) {
 # make the closing @edtiss a real mention
 res <- GET(api("com.atproto.identity.resolveHandle"), auth, query = list(handle = "edtiss.bsky.social"))
 stop_for_status(res, "look up @edtiss")
+text <- compose(posted)
+cat(text, "\n")
 end <- nchar(text, type = "bytes")
 record <- list(`$type` = "app.bsky.feed.post", text = text,
                createdAt = format(Sys.time(), "%Y-%m-%dT%H:%M:%SZ", tz = "UTC"), langs = list("en-GB"),
                facets = list(list(index = list(byteStart = end - nchar("@edtiss"), byteEnd = end),
                                   features = list(list(`$type` = "app.bsky.richtext.facet#mention",
                                                        did = content(res)$did)))))
+video <- make_video()
+if (!is.null(video)) {
+  res <- POST(api("com.atproto.repo.uploadBlob"), auth, content_type("video/mp4"), body = upload_file(video, "video/mp4"),
+              timeout(600))
+  stop_for_status(res, "upload the animation")
+  size <- av::av_media_info(video)$video
+  record$embed <- list(`$type` = "app.bsky.embed.video", video = content(res)$blob,
+                       aspectRatio = list(width = size$width, height = size$height),
+                       alt = sprintf("Animated map of cyclists at the top of Leith Walk on %s. %s passed the counter.",
+                                     fday(last), fmt(latest)))
+}
 res <- POST(api("com.atproto.repo.createRecord"), auth, encode = "json",
             body = list(repo = session$did, collection = "app.bsky.feed.post", record = record))
 stop_for_status(res, "post to Bluesky")
-cat("Posted.\n")
+cat("Posted: https://bsky.app/profile/", session$did, "/post/", basename(content(res)$uri), "\n", sep = "")
