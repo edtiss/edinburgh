@@ -113,30 +113,56 @@ make_video <- function() {
   if (status == 0 && file.exists(video)) video else { message("No animation; posting the text only."); NULL }
 }
 
+# --- Bluesky
+api <- function(method) paste0("https://bsky.social/xrpc/", method)
+sign_in <- function() {
+  clean <- function(name) gsub("[^!-~]", "", Sys.getenv(name))     # drop spaces, line ends and invisible characters
+  handle <- tolower(sub("^@", "", clean("BLUESKY_HANDLE"))); password <- clean("BLUESKY_APP_PASSWORD")
+  if (handle == "" || password == "") stop("Set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD")
+  if (!grepl("[.@]", handle)) handle <- paste0(handle, ".bsky.social")
+  res <- POST(api("com.atproto.server.createSession"), body = list(identifier = handle, password = password),
+              encode = "json")
+  if (status_code(res) != 200) stop(sprintf("Sign-in failed (%s %s: %s)", status_code(res), content(res)$error, content(res)$message))
+  content(res)
+}
+
+# Send a video through Bluesky's video service and wait until it can be played. NULL if it cannot be.
+upload_video <- function(video, session, auth) tryCatch({
+  pds <- Filter(function(x) x$id == "#atproto_pds", session$didDoc$service)[[1]]$serviceEndpoint
+  res <- GET(api("com.atproto.server.getServiceAuth"), auth, query = list(
+    aud = paste0("did:web:", sub("^https://", "", pds)), lxm = "com.atproto.repo.uploadBlob",
+    exp = as.integer(Sys.time()) + 1500))
+  stop_for_status(res, "get permission to upload the video")
+  token <- add_headers(Authorization = paste("Bearer", content(res)$token))
+  res <- POST("https://video.bsky.app/xrpc/app.bsky.video.uploadVideo", token, content_type("video/mp4"),
+              query = list(did = session$did, name = paste0("omni-", as.integer(Sys.time()), ".mp4")),
+              body = upload_file(video, "video/mp4"), timeout(600))
+  body <- content(res, as = "parsed", type = "application/json")
+  job <- if (!is.null(body$jobStatus)) body$jobStatus else body
+  if (is.null(job$jobId)) stop(sprintf("upload refused (%s %s: %s)", status_code(res), body$error, body$message))
+  for (i in 1:60) {
+    if (!is.null(job$blob)) return(job$blob)                       # also the answer for a video seen before
+    if (identical(job$state, "JOB_STATE_FAILED")) stop("processing failed: ", job$error, " ", job$message)
+    Sys.sleep(5)
+    job <- content(GET("https://video.bsky.app/xrpc/app.bsky.video.getJobStatus", query = list(jobId = job$jobId)),
+                   as = "parsed", type = "application/json")$jobStatus
+  }
+  stop("still processing after 5 minutes")
+}, error = function(e) { message("Video not attached: ", conditionMessage(e)); NULL })
+
 if (dry) {
   cat(compose(), "\n")
-  if (nzchar(Sys.getenv("CI"))) cat("Animation:", format(file.size(make_video())), "bytes\n")
+  if (nzchar(Sys.getenv("CI"))) {                                   # on GitHub, also try the upload; nothing is posted
+    video <- make_video(); session <- sign_in()
+    blob <- upload_video(video, session, add_headers(Authorization = paste("Bearer", session$accessJwt)))
+    if (is.null(blob)) stop("The video could not be processed")
+    cat("Video processed:", blob$size, "bytes\n")
+  }
   quit(save = "no")
 }
 
 # --- send it
-clean <- function(name) gsub("[^!-~]", "", Sys.getenv(name))     # drop spaces, line ends and invisible characters
-handle <- tolower(sub("^@", "", clean("BLUESKY_HANDLE"))); password <- clean("BLUESKY_APP_PASSWORD")
-if (handle == "" || password == "") stop("Set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD")
-if (!grepl("[.@]", handle)) handle <- paste0(handle, ".bsky.social")
-api <- function(method) paste0("https://bsky.social/xrpc/", method)
-
-res <- POST(api("com.atproto.server.createSession"), body = list(identifier = handle, password = password),
-            encode = "json")
-if (status_code(res) != 200) {
-  why <- content(res)
-  # the shape of each secret, never its value, to show what is wrong with it
-  stop(sprintf("Sign-in failed (%s %s: %s). Handle: %d characters, %s. App password: %d characters, %s.",
-               status_code(res), why$error, why$message, nchar(handle),
-               if (grepl("@", handle)) "an email address" else if (grepl("[.]bsky[.]social$", handle)) "ends .bsky.social" else "another domain",
-               nchar(password), if (grepl("^([a-z0-9]{4}-){3}[a-z0-9]{4}$", password)) "app password shape" else "NOT the xxxx-xxxx-xxxx-xxxx shape"))
-}
-session <- content(res)
+session <- sign_in()
 auth <- add_headers(Authorization = paste("Bearer", session$accessJwt))
 
 # skip if one of the recent posts already reports this day
@@ -161,12 +187,10 @@ record <- list(`$type` = "app.bsky.feed.post", text = text,
                                   features = list(list(`$type` = "app.bsky.richtext.facet#mention",
                                                        did = content(res)$did)))))
 video <- make_video()
-if (!is.null(video)) {
-  res <- POST(api("com.atproto.repo.uploadBlob"), auth, content_type("video/mp4"), body = upload_file(video, "video/mp4"),
-              timeout(600))
-  stop_for_status(res, "upload the animation")
+blob <- if (!is.null(video)) upload_video(video, session, auth)
+if (!is.null(blob)) {
   size <- av::av_media_info(video)$video
-  record$embed <- list(`$type` = "app.bsky.embed.video", video = content(res)$blob,
+  record$embed <- list(`$type` = "app.bsky.embed.video", video = blob,
                        aspectRatio = list(width = size$width, height = size$height),
                        alt = sprintf("Animated map of cyclists at the top of Leith Walk on %s. %s passed the counter.",
                                      fday(last), fmt(latest)))
