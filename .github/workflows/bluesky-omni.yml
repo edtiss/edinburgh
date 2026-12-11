@@ -34,7 +34,6 @@ jobs:
             any::ragg
             any::png
             any::systemfonts
-            any::rmarkdown
       - name: Post
         run: Rscript projects/picardy/pipeline/post_bluesky.R ${{ inputs.dry_run && '--dry-run' || '' }}
         env:

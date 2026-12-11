@@ -123,9 +123,9 @@ draw_weather <- function(t) {
 paper <- "#FBFAF4"; ink <- "#1B2127"; muted <- "#6B7075"; rule <- "#D9D6CC"
 # Georgia on Windows; on GitHub the workflow installs Caladea
 serif <- c(intersect(c("Georgia", "Caladea", "DejaVu Serif"), systemfonts::system_fonts()$family), "serif")[1]; sans <- "sans"
-# Source Sans, the site's text face, as bundled with the rmarkdown package
-source_sans <- function(x) system.file("rmd/h/bootstrap/css/fonts", x, package = "rmarkdown")
-if (nzchar(source_sans("SourceSansPro.ttf"))) {
+# Source Sans, the site's text face, copied into fonts/SourceSans
+source_sans <- function(x) file.path("fonts/SourceSans", x)
+if (file.exists(source_sans("SourceSansPro.ttf"))) {
   systemfonts::register_font("Source Sans edtiss", plain = source_sans("SourceSansPro.ttf"), bold = source_sans("SourceSansProBold.ttf"))
   sans <- "Source Sans edtiss"
 }
