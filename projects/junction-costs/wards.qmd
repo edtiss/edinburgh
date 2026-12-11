@@ -1,5 +1,5 @@
 ---
-words-version: 4144fa76e6dd13b3e42196435b192812
+words-version: c161b930ee3afa007afdb1925aa9ef41
 title: "Collisions in City Centre ward cost £63 million from 2021 to 2025, the most of any ward"
 pagetitle: "Cost of collisions by ward"
 subtitle: "What police-reported collisions cost in each Edinburgh council ward, 2021 to 2025."
