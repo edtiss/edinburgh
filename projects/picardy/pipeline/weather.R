@@ -19,7 +19,7 @@ day_weather <- function(date) tryCatch({
 }, error = function(e) NULL)
 
 weather_line <- function(w) if (!is.null(w))
-  paste0(sprintf("Weather: %s, %.0f to %.0f\u00b0C", w$sky, w$low, w$high),
+  paste0(sprintf("%s, %.0f to %.0f\u00b0C", paste0(toupper(substr(w$sky, 1, 1)), substring(w$sky, 2)), w$low, w$high),
          if (w$rain >= 0.1) sprintf(", %s mm %s", format(round(w$rain, 1)), if (grepl("snow", w$sky)) "precipitation" else "rain"),
          sprintf(", wind up to %.0f mph", w$wind))
 
