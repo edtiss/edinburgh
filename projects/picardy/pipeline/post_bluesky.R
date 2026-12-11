@@ -85,7 +85,8 @@ totals <- sprintf("Total cyclists so far this year: around %s", k(so_far, 1000))
 if (last >= as.Date(paste0(yr, "-01-31")) && format(last, "%m-%d") != "12-31")
   totals <- c(totals, sprintf("Projected %d total: around %s", yr, k(year_end, 10000)))
 
-weather <- weather_line(day_weather(last))
+wx <- day_weather(last)
+weather <- c(weather_line(wx), daylight_line(wx))
 
 compose <- function(posted = character()) {
   second <- last_year
@@ -98,8 +99,9 @@ compose <- function(posted = character()) {
             paste(totals, collapse = "\n"), "Data: Cycling Scotland\n@edtiss"), collapse = "\n\n")
   }
   text <- build(second, weather)
-  # too long on some record days: drop last year's line first, then the weather
+  # too long on some record days: drop last year's line first, then daylight, then the weather
   if (nchar(text) > 300 && identical(second, last_year)) { second <- NULL; text <- build(second, weather) }
+  if (nchar(text) > 300) text <- build(second, weather_line(wx))
   if (nchar(text) > 300) text <- build(second, NULL)
   stopifnot(nchar(text) <= 300)                            # Bluesky's limit
   text
