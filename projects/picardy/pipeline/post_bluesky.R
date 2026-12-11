@@ -120,13 +120,22 @@ if (dry) {
 }
 
 # --- send it
-handle <- Sys.getenv("BLUESKY_HANDLE"); password <- Sys.getenv("BLUESKY_APP_PASSWORD")
+clean <- function(name) gsub("[^!-~]", "", Sys.getenv(name))     # drop spaces, line ends and invisible characters
+handle <- tolower(sub("^@", "", clean("BLUESKY_HANDLE"))); password <- clean("BLUESKY_APP_PASSWORD")
 if (handle == "" || password == "") stop("Set BLUESKY_HANDLE and BLUESKY_APP_PASSWORD")
+if (!grepl("[.@]", handle)) handle <- paste0(handle, ".bsky.social")
 api <- function(method) paste0("https://bsky.social/xrpc/", method)
 
 res <- POST(api("com.atproto.server.createSession"), body = list(identifier = handle, password = password),
             encode = "json")
-stop_for_status(res, "sign in to Bluesky")
+if (status_code(res) != 200) {
+  why <- content(res)
+  # the shape of each secret, never its value, to show what is wrong with it
+  stop(sprintf("Sign-in failed (%s %s: %s). Handle: %d characters, %s. App password: %d characters, %s.",
+               status_code(res), why$error, why$message, nchar(handle),
+               if (grepl("@", handle)) "an email address" else if (grepl("[.]bsky[.]social$", handle)) "ends .bsky.social" else "another domain",
+               nchar(password), if (grepl("^([a-z0-9]{4}-){3}[a-z0-9]{4}$", password)) "app password shape" else "NOT the xxxx-xxxx-xxxx-xxxx shape"))
+}
 session <- content(res)
 auth <- add_headers(Authorization = paste("Bearer", session$accessJwt))
 
