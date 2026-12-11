@@ -31,9 +31,9 @@ As a cycle route it would be safer and quieter than the road. The council does n
 Getting to places
 
 @@ places
-The path would benefit walking and cycling journeys across north Edinburgh, including a significant number of commutes. It would also be an excellent location for runners, akin to the Meadows, when taking into account the demographics of the neighbouring areas. 
+The path would benefit walking and cycling journeys across north Edinburgh, including a significant number of commutes. It would also be an excellent location for runners, akin to the Meadows, given the demographics of the neighbouring areas.
 
-Around {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would have the path on their best route there. For Easter Road stadium the figure is around {easter}, and for Newhaven Harbour around {newhaven}. See the map for more detail.
+Around {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would have the path on their best route there, and around {newhaven} for Newhaven Harbour. See the map for more detail.
 
 @@ heading_model
 Method
@@ -53,7 +53,7 @@ For most people who cycle, using the path means little or no detour: at most 300
 Who would use it
 
 @@ numbers
-Around {cycle_commuters} people who already cycle to work would find the path their safest route. Commuters would make {bike_trips} trips a weekday on it by bike.
+Around {cycle_commuters} people who already cycle to work would find the path their safest route, and would use it twice each weekday, there and back.
 
 Add in social and leisure trips and the total is around {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute switched, it would be around {switch}.
 
@@ -71,7 +71,7 @@ The Powderhall path would likely be significantly busier than the existing Roseb
 
 An important factor is the number of people who live nearby: around {times} times as many people live within 400 metres of each kilometre of the Powderhall line. Today's commuters would make {ph_bike} cycle and {ph_walk} walking trips a weekday on it, compared with {rb_bike} and {rb_walk} on the Roseburn Path, or {commute_times} times as many in all.
 
-The rest of the gap comes from how I allow for everyone else. For Roseburn, cycling at {rb_factor} times commute trips matches the automatic counter near Coltbridge, which recorded around 340,000 trips in 2023, taken here to be bicycles ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)). I assume {rb_ratio} people on foot for every cyclist, as counted on the path over Ferry Road, which also follows an old railway. That makes around {rb_year} million trips a year, well above the 600,000 reported by the Walk Wheel Cycle Trust (formerly Sustrans).
+The rest of the gap comes from how I allow for people who are not commuting. For the Roseburn Path, I multiply commuter cycling by {rb_factor} to match the automatic counter near Coltbridge, which recorded around 340,000 trips in 2023, taken here to be bicycles ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)). I assume {rb_ratio} people on foot for every cyclist, as counted on the path over Ferry Road, which also follows an old railway. That makes around {rb_year} million trips a year, well above the 600,000 reported by the Walk Wheel Cycle Trust (formerly Sustrans).
 
 I have assumed more leisure cycling and walking for Powderhall. With the Roseburn assumptions it would come out at around {same} trips a day, still above the Roseburn Path.
 
@@ -93,5 +93,5 @@ The proposed Powderhall path, a walking and cycling route along an old railway, 
 **Commutes** shows journeys to work, now and if some drivers switched. **Social trips** shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.
 
 @@ scaling
-Commuters are only some of those who use the Edinburgh path network. I multiply the commuter cycle trips by {factor} to allow for social and leisure cycling, and assume {ratio} people on foot for every cyclist. These are my own judgement, informed by counts and by population demographics. On Leith Walk, south of McDonald Road, Cycling Scotland counted 2,372 cyclists a day in September 2025, against around 1,355 commute trips in my model (1.75 times), though that is one site in a busy month; the counter at Picardy Place suggests around 1.2. Counts on nearby paths show between 1.2 and 3.4 people on foot per cyclist. My figure of {ratio} is towards the top of that, because I expect Powderhall to become a popular running route.
+Commuters are only some of those who use the Edinburgh path network. I multiply the commuter cycle trips by {factor} to allow for social and leisure cycling, and assume {ratio} people on foot for every cyclist. These are my own judgement, informed by counts and by the demographics of the people living nearby. On Leith Walk, south of McDonald Road, Cycling Scotland counted 2,372 cyclists a day in September 2025, against around 1,355 commute trips in my model (1.75 times), though that is one site in a busy month; the counter at Picardy Place suggests around 1.2. Counts on nearby paths show between 1.2 and 3.4 people on foot per cyclist. My figure of {ratio} is towards the top of that, because I expect Powderhall to become a popular running route.
 

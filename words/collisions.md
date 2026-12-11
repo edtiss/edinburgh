@@ -23,7 +23,7 @@ pedestrians injured on the pavement: drivers v cyclists
 Injury costs by vehicle involved
 
 @@ party
-Errors by both drivers and pedestrians contribute to collisions between them. Police record contributory factors for drivers and for pedestrians roughly equally, and many collisions have several. These factors show involvement, not fault. Measured by the cost of injuries, collisions involving drivers account for {drivers}% and collisions involving cyclists {cyclists}%. Where no one else was involved, the cost is counted against the injured person's own vehicle, so the cyclists' share includes cyclists injured in falls.
+Measured by the cost of injuries, collisions involving drivers account for {drivers}% of the total, and collisions involving cyclists {cyclists}%. Where no one else was involved, the cost is counted against the injured person's own vehicle, so the cyclists' share includes cyclists injured in falls.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type
@@ -47,7 +47,9 @@ Pedestrians hurt, by where they were, 2021 to 2025
 Costliest junctions
 
 @@ costliest
-Cycling around Leith Walk has grown significantly, and junctions on adjacent streets, such as Dalmeny Street and Easter Road, are likely to see more injuries unless they are improved. Traffic lights have since been approved for that junction. A single death, valued at around £3 million, can place a junction near the top of the ranking, so the ranking partly reflects chance rather than underlying risk. 
+A single death, valued at around £3 million, can put a junction near the top of this ranking, so it partly reflects chance rather than underlying risk.
+
+Cycling around Leith Walk has grown significantly, and junctions on nearby streets are likely to see more injuries unless they are improved. The junction of Dalmeny Street and Easter Road tops both this ranking and the count of collisions below, and traffic lights have since been approved there.
 
 @@ chart_costliest
 Edinburgh's costliest junctions
@@ -59,7 +61,7 @@ Cost of collisions by who was injured, 2021 to 2025, at 2026 prices
 Most dangerous junctions
 
 @@ dangerous
-Counting collisions, rather than their cost, reduces the effect of chance when assessing how dangerous a junction is. Junctions are a particular risk for cyclists.
+Counting collisions rather than their cost reduces the effect of chance, so it is a better measure of how dangerous a junction is. Junctions are a particular risk for cyclists.
 
 @@ chart_dangerous
 Edinburgh's most dangerous junctions
@@ -75,9 +77,9 @@ The cost of each collision is the Department for Transport's value of preventing
 
 The cost of each collision is divided between the people injured, according to how badly each was hurt. In the chart by other party, where no one else was involved, the cost is assigned to the vehicle the injured person was in or on. "Drivers" covers cars, vans, lorries, buses and motorbikes.
 
-Junction rankings count collisions within 20 metres of a junction, while the headline totals count all collisions. The "most dangerous" ranking treats fatal and serious collisions equally, because whether a serious crash proves fatal might be down to chance.
+Junction rankings count collisions within 20 metres of a junction, while the headline totals count all collisions. The "most dangerous" ranking treats fatal and serious collisions equally, because whether a serious crash is fatal can come down to chance.
 
-The figures show who was involved, not who was at fault. They include only collisions reported to the police, and many walking and cycling injuries are never reported.
+The figures show who was involved, not who was at fault. Errors by both drivers and pedestrians contribute to collisions between them: police record contributory factors for drivers and for pedestrians roughly equally, and many collisions have several. The figures include only collisions reported to the police, and many walking and cycling injuries are never reported.
 
 @@ map_intro
 Each circle is a junction with a police-reported injury collision between 2021 and 2025, sized by the cost of those collisions.
@@ -101,7 +103,7 @@ Collision costs by ward and casualty type
 Police-reported collisions, 2021 to 2025
 
 @@ wards_walkcycle
-Walking and cycling make up {share}% of the cost across Edinburgh.
+Injuries to people walking and cycling make up {share}% of the cost across Edinburgh.
 
 @@ wards_link
 Costs by council ward are on their own page: [cost of collisions by ward](wards.qmd).

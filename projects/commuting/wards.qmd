@@ -1,5 +1,5 @@
 ---
-words-version: 3fa9510bed06e522dfd9cda0599cbd27
+words-version: 34fb712ee32f8bdbb55293c2121fb1db
 title: "43,400 people travel to work in City Centre ward, far more than in any other ward"
 pagetitle: "Commuting by ward"
 subtitle: "Method of travel to work for each Edinburgh council ward, by where people live and where they work, Scotland's Census 2022."
@@ -52,7 +52,7 @@ document.addEventListener("change", function (e) {
 </script>
 ```
 
-`r say("wards_intro", from_total = n(sum(m$from)), from_drive = n(sum(m$from[, "Drive"])), to_total = n(sum(m$to)), to_drive = n(sum(m$to[, "Drive"])), to_top = top("to")$ward, to_top_n = n(top("to")$n), from_top = top("from")$ward, from_top_n = n(top("from")$n))`
+`r say("wards_intro", from_total = sig2(sum(m$from)), from_drive = sig2(sum(m$from[, "Drive"])), to_total = sig2(sum(m$to)), to_drive = sig2(sum(m$to[, "Drive"])), to_top = top("to")$ward, to_top_n = sig2(top("to")$n), from_top = top("from")$ward, from_top_n = sig2(top("from")$n))`
 
 ```{r modes}
 htmltools::tagList(pick, by_view(function(v)

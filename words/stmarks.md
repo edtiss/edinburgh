@@ -44,7 +44,7 @@ Residents within walking or cycling distance whose best route uses the bridge wh
 How much further
 
 @@ detour
-With the bridge closed, most of those walking across it would go further, by up to around {high} metres on average for the places below. To St Mark's Park it is around {park_walk} metres more on foot and {park_cycle} metres by bike. For a few places the other way is shorter, but along busier streets. These figures use the best route available in the model; in practice, the diversion people are able to find or willing to use may be longer.
+With the bridge closed, the walk to most of the places below gets longer. The longest detour on foot is around {high} metres on average. To St Mark's Park it is around {park_walk} metres more on foot and {park_cycle} metres by bike. For a few places the other way is shorter, but along busier streets. These figures use the best route available in the model; in practice, the diversion people are able to find or willing to use may be longer.
 
 @@ table_caption
 Places with at least 500 residents crossing the bridge. Extra distance is the average one way for those who cross it; a minus means the other route is shorter but along busier streets.
@@ -53,7 +53,7 @@ Places with at least 500 residents crossing the bridge. Extra distance is the av
 Getting to work
 
 @@ commute
-Commuting is only part of how the footbridge is used, but it is the only part covered by census data. Around {cycle} people who cycle to work today have the bridge on their best route, and around {walk} who walk. Another {drive} people who drive to work live within cycling distance of their job by a route that crosses it, and {drive_walk} within walking distance. With the bridge closed, those cycling to work go {cycle_extra} metres further on average and those walking {walk_extra}. Around {over250} cyclists and drivers who could cycle would go more than 250 metres further. For most commuters who use the bridge, the diversion adds a relatively short distance.
+Commuting is only part of how the footbridge is used, but it is the only part covered by census data. Around {cycle} people who cycle to work today have the bridge on their best route, and around {walk} who walk. Another {drive} people drive to work but live within cycling distance of their job by a route that crosses it, and {drive_walk} within walking distance. With the bridge closed, those cycling to work go {cycle_extra} metres further on average and those walking {walk_extra}. Around {over250} cyclists and drivers who could cycle would go more than 250 metres further. For most commuters who use the bridge, the diversion adds a relatively short distance.
 
 @@ heading_powderhall
 If the Powderhall path were built
@@ -61,10 +61,10 @@ If the Powderhall path were built
 @@ powderhall
 The proposed Powderhall path would cross the Water of Leith on the old railway bridge, a short way from the footbridge, so it would give a second crossing. I tested the case where the footbridge stays closed and the path is built, with the entrances from my Powderhall analysis. For {same_n} of the {n} places in the table, nine in ten or more of the people who cross the footbridge today would have a route within 100 metres of today's, or shorter. For most journeys, the Powderhall path would provide an alternative of a similar length.
 
-The exception is St Mark's Park itself. Of the {park} people who cross to reach St Mark's Park, {park_same} would be within 100 metres of their route today, {park_far} would go more than 250 metres further and {park_lose} would be out of range altogether. Pilrig Park is also affected: {pil} in ten of the people who cross to reach it would go more than 100 metres further.
+The exception is St Mark's Park itself. Of the {park} people who cross to reach St Mark's Park, {park_same} would be within 100 metres of their route today, {park_far} would go more than 250 metres further and {park_lose} would be out of range altogether. Pilrig Park is also affected: {pil} out of 10 of the people who cross to reach it would go more than 100 metres further.
 
 @@ table_caption_powderhall
-Places with at least 5,000 residents crossing the footbridge today. Counts are of residents, once per place; places overlap, so they do not add up.
+Places with at least 5,000 residents crossing the footbridge today. Shares are of those residents; each resident is counted once per place, and places overlap.
 
 @@ heading_model
 Method

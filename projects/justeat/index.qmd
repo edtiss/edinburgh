@@ -1,5 +1,5 @@
 ---
-words-version: a640b0e890019f885648121a81514129
+words-version: d25d2367a398c3704b4185b5446f76ff
 title: "Edinburgh's Just Eat hire bikes made over 390,000 trips in three years"
 pagetitle: "Hire bikes"
 subtitle: "How people use hire bikes, using data from the Just Eat Cycles scheme."
@@ -18,7 +18,8 @@ source("R/edchart.R")
 say <- words("just-eat")
 s <- read.csv("projects/justeat/data/stats.csv")
 m <- read.csv("projects/justeat/data/monthly.csv"); m$month <- as.Date(m$month)
-fmt <- function(x) format(round(x), big.mark = ",", trim = TRUE)
+fmt <- function(x) sig2(x)   # two significant figures; one-off counts stay exact
+exact <- function(x) format(x, big.mark = ",", trim = TRUE)
 day <- function(x) { d <- as.Date(x); paste(as.integer(format(d, "%d")), format(d, "%B %Y")) }
 ```
 
@@ -36,7 +37,7 @@ day <- function(x) { d <- as.Date(x); paste(as.integer(format(d, "%d")), format(
 ::: findings
 <div><b>`r fmt(s$trips)`</b><span>`r say("finding_trips")`</span></div>
 <div class="yellow"><b>`r fmt(s$per_day)`</b><span>`r say("finding_day")`</span></div>
-<div class="red"><b>`r s$median_mins`</b><span>`r say("finding_length", km = s$median_km)`</span></div>
+<div class="red"><b>`r sig2(s$median_mins)`</b><span>`r say("finding_length", km = sig2(s$median_km))`</span></div>
 :::
 
 `r say("intro")`
@@ -47,7 +48,7 @@ edchart_lines(m$month, rep("Trips", nrow(m)), m$trips, title = say("chart_monthl
               step = diff(pretty(c(0, max(m$trips)), 4))[1])
 ```
 
-`r say("facts", busiest_day = day(s$busiest_day), busiest_trips = fmt(s$busiest_day_trips), station = s$busiest_station, pair = s$busiest_pair, pair_trips = fmt(s$busiest_pair_trips), weekend = s$weekend_pct)`
+`r say("facts", busiest_day = day(s$busiest_day), busiest_trips = exact(s$busiest_day_trips), station = s$busiest_station, pair = s$busiest_pair, pair_trips = exact(s$busiest_pair_trips), weekend = s$weekend_pct)`
 
 ## `r say("heading_voi")`
 

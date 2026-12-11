@@ -17,7 +17,7 @@ a day so far in 2026, up from {last} in 2025
 the daily average of 2022
 
 @@ intro
-Numbers rose significantly after cycling infrastructure was built on the adjacent Leith Walk. 
+Cycling Scotland's automatic counter on the Omni Centre cycle lane, at Picardy Place, records every cyclist who passes it. Numbers rose significantly after cycling infrastructure was built on the adjacent Leith Walk.
 
 @@ data_note
 The data runs from August 2021 to {last}. 
@@ -26,7 +26,7 @@ The data runs from August 2021 to {last}.
 Daily counts
 
 @@ daily
-Comparing these figures with weather data suggests that rain puts off only around 6% of cyclists on a typical weekday, and temperature and wind aren't particularly important either. A significant contributory factor is daylight hours; cycling numbers fall as it becomes darker in the winter, and this serves as a confounding factor given the winter also correlates with poorer weather. 
+Every year, numbers fall in the winter and rise again in the spring. Comparing the counts with weather data suggests that rain puts off only around 6% of cyclists on a typical weekday, and that temperature and wind make little difference. Daylight matters more: cycling numbers fall in the winter even after accounting for wind, rain and temperature.
 
 @@ chart_daily
 Daily cycle counts on the Omni Centre cycle lane, Edinburgh
@@ -38,7 +38,7 @@ Cyclists counted each day; the lines show the seasonal and annual trends
 Annual totals
 
 @@ annual
-2024 and 2025 were level, at around {y2024} journeys each. The yellow bar for 2026 is a projection of around {y2026}, with the increase likely a result of the new Voi hire bike scheme. In a [Spokes count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/) on Princes Street and George Street in September 2026, around a quarter of all bikes were Voi bikes.
+2024 and 2025 were level, at around {y2024} journeys each. The yellow bar for 2026 is a projection of around {y2026}. The increase is likely to be due to the new Voi hire bike scheme. In a [Spokes count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/) on Princes Street and George Street in September 2026, around a quarter of all bikes were Voi bikes.
 
 @@ chart_annual
 Annual cycle traffic on the Omni Centre cycle lane, Edinburgh
@@ -53,7 +53,7 @@ The counter isn't always online. For the days when data is missing, I impute the
 What the counter misses
 
 @@ missed
-Not everyone cycling at the top of Leith Walk passes the counter. When I counted by hand on Thursday 5 September 2024, from 8 to 9am and 5 to 6pm, 43% did not pass it: 26% went to or from York Place and 17% used the road. That means these figures are likely a significant undercount of actual use of the cycle infrastructure at the top of Leith Walk. 
+Not everyone cycling at the top of Leith Walk passes the counter. When I counted by hand on Thursday 5 September 2024, from 8 to 9am and 5 to 6pm, 43% did not pass it: 26% went to or from York Place and 17% used the road. So the counter probably misses a significant number of the people using the cycle lane at the top of Leith Walk.
 
 @@ chart_missed
 Where cyclists went at the top of Leith Walk
@@ -65,7 +65,7 @@ Hand count, 5 September 2024, 8 to 9am and 5 to 6pm
 Floating bus stops
 
 @@ floating
-Between 2021 and 2025, around 2 million cyclists passed the floating bus stops on Leith Street, and around 5 million bus passengers got on or off there. No injuries between cyclists and pedestrians have been recorded. Over the same period, drivers injured around {ped_hit} pedestrians across Edinburgh, killing 16.
+On Leith Street the cycle lane runs between the pavement and the bus stops, so bus passengers cross it to get on and off. Between 2021 and 2025, no injuries between cyclists and pedestrians were recorded at these stops. Over the same period, drivers injured around {ped_hit} pedestrians across Edinburgh, and killed 16.
 
 @@ finding_floating_zero
 injuries resulting from collisions between cyclists and pedestrians recorded at the stops
@@ -83,4 +83,5 @@ The collision figures are from police records (STATS19) and a Freedom of Informa
 Method
 
 @@ method
-The counts come from Cycling Scotland's automatic counter at Picardy Place, outside the Omni Centre, from August 2021 to {last}.
+The counts run from August 2021 to {last}. 2021 is left out of the charts, as only part of the year was counted.
+

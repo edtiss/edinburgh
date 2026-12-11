@@ -15,3 +15,7 @@ words <- function(page) {
     s
   }
 }
+
+# Figures on the site are shown to two significant figures (7,100; 23,000; 1.8), except exact one-off
+# counts such as a record day, and the reference tables. @edtiss
+sig2 <- function(x) trimws(format(signif(x, 2), big.mark = ",", scientific = FALSE))

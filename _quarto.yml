@@ -7,6 +7,7 @@ project:
     - "*.qmd"
     - "projects/**/*.qmd"
     - "!live_private/"           # private work: never part of the public site
+    - "!projects/bus-speeds/map.qmd"   # paused draft: its wording is not written yet
   execute-dir: project        # R code runs from the site root, so paths are "projects/...", "R/..."
   resources:
     - assets/
@@ -134,7 +135,7 @@ format:
     lightbox: true
     include-in-header:
       - assets/theme-head.html   # light by day, dark by night
-      - assets/gate.html         # password screen
+      - assets/goatcounter.html  # visitor counts, no cookies
     include-after-body:
       - assets/edmap-frames.html
       - assets/edcharts.html

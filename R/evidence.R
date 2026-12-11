@@ -7,7 +7,7 @@ evidence_cards <- function() {
   site <- "https://edtiss.github.io/edinburgh/"
   source("R/words.R", local = TRUE); say <- words("home")
   csv  <- function(...) utils::read.csv(file.path("projects", ...), check.names = FALSE)
-  n    <- function(x, to = 1) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
+  n    <- function(x, to = 1) trimws(format(signif(x, 2), big.mark = ",", scientific = FALSE))   # two significant figures
   esc  <- function(x) gsub('"', "&quot;", x, fixed = TRUE)
 
   hang <- csv("hangars", "data", "hangars.csv")

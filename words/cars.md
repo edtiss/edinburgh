@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Almost two in five Edinburgh households have no car or van
 
 @@ subtitle
-How many Edinburgh households have a car or van, where, and how many of those cars are driven to work.
+Which parts of the city have the most households without a car, and how many cars are driven to work.
 
 @@ intro
 In 2022, {none_pct}% of Edinburgh households ({none}) had no car or van. Edinburgh households had at least {cars} cars and vans between them, {cph} per household.
@@ -26,21 +26,25 @@ Number of households, 2022 census; wards ordered by households with no car
 Flats and renting
 
 @@ area
-Car ownership is closely tied to the type of home. In neighbourhoods where at least 80% of households live in flats, {flats_high}% of households have no car, compared with {flats_low}% where fewer than one in five do. Areas where many households rent privately look similar: {rent_high}% have no car where at least 40% rent, against {rent_low}% where fewer than one in five do. These groups are census output areas of around 120 households each.
+Car ownership is closely tied to the type of home. In neighbourhoods where at least 80% of households live in flats, {flats_high}% of households have no car, compared with {flats_low}% where fewer than one in five do. Renting follows the same pattern: {rent_high}% of households have no car where at least 80% rent privately, against {rent_low}% where fewer than one in five do. These groups are census output areas of around 120 households each.
 
 @@ chart_area
-Households with no car, by the type of neighbourhood
+Households with no car, by share of flats in the area
 
 @@ chart_area_sub
-Share of households with no car, 2022 census output areas grouped by how many households live in flats, or rent privately
+Share of households with no car, 2022 census output areas grouped by how many households live in flats
+
+@@ chart_area_rent
+Households with no car, by share renting privately in the area
+
+@@ chart_area_rent_sub
+Share of households with no car, 2022 census output areas grouped by how many households rent privately
 
 @@ heading_commute
 Cars and commuting
 
 @@ commute
-{drivers} Edinburgh residents drive to work, {drivers_pct}% of the {cars} cars and vans their households own. Even if each driver commuted in a different car, at least {unused_pct}% of cars and vans, {unused}, are not driven to work. Some will be used for other journeys, some for deliveries or other work, and some will not be used often. Another {passengers} people travel to work as a passenger in a car or van or by taxi.
-
-Cars and vans are counted by household, so they are matched to commuters by where those households live. People who mainly work from home are counted in neither group, and the census was taken in March 2022, when many people still worked from home.
+{drivers} Edinburgh residents drive to work, equivalent to {drivers_pct}% of the {cars} cars and vans their households own. Even if each driver commuted in a different car, at least {unused_pct}% of cars and vans, {unused}, are not driven to work. Some will be used for other journeys, some for deliveries or other work, and some will not be used often. Another {passengers} people travel to work as a passenger in a car or van or by taxi.
 
 @@ chart_commute
 Cars and vans owned, and how many are driven to work, by ward

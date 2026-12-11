@@ -22,7 +22,7 @@ Low traffic neighbourhoods (experimental)
 These low traffic areas are my own experimental estimate. They are not the council's list of schemes, they use no traffic counts or speeds, and few have been checked on the ground.
 
 @@ ltn
-A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker or because it's impossible to do so. I estimate that around {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. In some places this layout also makes walking and cycling routes less direct, so a quieter street can come at the cost of being in a 20-minute neighbourhood. 
+A low traffic neighbourhood is a group of streets where drivers gain nothing by cutting through, because the main roads are quicker or because there is no through route. I estimate that around {ltn} households ({ltn_pct}%) live on a street like this. Many are quiet because of how they were laid out, such as cul-de-sacs, rather than because of new traffic filters. In some places this layout also makes walking and cycling routes less direct, so a quiet street can be further from the shops and services that a 20-minute neighbourhood needs.
 
 The diagram further down the page compares this with the basic needs 20-minute test.
 
@@ -42,7 +42,7 @@ Both
 Neither
 
 @@ heading_venn
-Low traffic streets and 20-minute neighbourhoods (experimental)
+How the two tests overlap (experimental)
 
 @@ venn_intro
 The same two tests side by side: how many Edinburgh households are in both, in only one, or in neither.
@@ -111,14 +111,14 @@ What is within a 10-minute ride
 Share of households with each within {km} km; bus and tram stops within {metres} m
 
 @@ map_intro
-Enter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. In the 20-minute view each dot is a census output area: the stronger the colour, the more of its households pass. The Low traffic view colours the low traffic streets, and point at one to see which neighbourhood it belongs to. The Both view highlights the low traffic streets where most homes also have their basic needs within reach. Walking and cycling results are given side by side; Map shows chooses which one colours the map. The cycle hangar map shows only areas where at least half of households live in flats.
+Enter a postcode to see whether it is in a 20-minute neighbourhood, a low traffic neighbourhood (experimental), both or neither, and what is close to it. Use Show to switch what the map displays. In the 20-minute view each dot is a census output area: the stronger the colour, the more of its households pass. The Low traffic view colours the low traffic streets; point at one to see which neighbourhood it belongs to. The Both view highlights the low traffic streets where most homes also have their basic needs within reach. Walking and cycling results are shown side by side; use Map shows to choose which one colours the map. The cycle hangar map shows only areas where at least half of households live in flats.
 
 @@ heading_method
 Method
 
 @@ method
 - A household passes a test only if everything in that test is close enough. Basic needs is the main measure.
-- A 10-minute walk is around 800 m, and a 10-minute ride around 2.4 km. I measure distance in a straight line from the centre of each postcode to places within {walk_m} m on foot, or {cycle_km} km by bike. Routing along the streets instead adds little to the answer, as I found when doing the same for commuting. Bus and tram stops and cycle hangars are always measured as walks: {walk_m} m, and {hangar_m} m for a 5-minute walk to a hangar.
+- A 10-minute walk is around 800 m along the streets, and a 10-minute ride around 2.4 km. Streets are rarely straight, so I measure in a straight line from the centre of each postcode and allow for that: places count if they are within {walk_m} m on foot, or {cycle_km} km by bike. Routing every journey along the streets instead makes little difference, as I found when doing the same for commuting. Bus and tram stops and cycle hangars are always measured as walks: {walk_m} m, or {hangar_m} m for a hangar, which is a 5-minute walk.
 - Parks and green spaces are those of at least 0.2 hectares, measured to their edge. Places just outside the council boundary count.
 - A street counts as low traffic if a driver gains nothing by cutting through it: every route through it, between two main roads, is more than 10% longer than staying on the main roads. Main roads are those mapped as motorway to tertiary. One-way streets, bollards and other restrictions are taken into account, and each postcode takes the answer for its nearest street. 
 - The model also identifies groups of low traffic streets, and names those that match recognised low traffic neighbourhoods.
@@ -143,7 +143,7 @@ Places: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (O
 How the walking, cycling and low traffic results differ across Edinburgh's 17 council wards.
 
 @@ wards_intro
-The share of households that can meet their basic needs on foot ranges from {top_pct}% in {top} to {bottom_pct}% in {bottom}. By bike almost every ward is close to 100%, so the difference between wards is mostly about walking. The tests are the same as on the main page, counted for the households in each ward.
+The share of households that can meet their basic needs on foot ranges from {top_pct}% in {top} to {bottom_pct}% in {bottom}. By bike, almost every household in every ward can: if cycling became more common, nearly all of Edinburgh would be a 20-minute neighbourhood. The tests are the same as on the main page, counted for the households in each ward.
 
 @@ chart_wards_walk
 Basic needs within a 10-minute walk, by ward

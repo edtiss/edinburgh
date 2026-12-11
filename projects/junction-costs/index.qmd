@@ -1,5 +1,5 @@
 ---
-words-version: 438ff330c164c3b3b082f1706fc78ee5
+words-version: ce50a54bac069ca1a687dfc6bcf751cc
 title: "Road collisions in Edinburgh cost around £380 million from 2021 to 2025"
 pagetitle: "Cost of collisions"
 subtitle: "Police-reported collisions at 2026 prices: who was hurt, and where."
@@ -42,7 +42,7 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 
 ::: findings
 <div class="red"><b>`r gbpm(tot$cost_raw_gbp, 0)`</b><span>`r say("finding_cost")`</span></div>
-<div><b>`r format(tot$collisions, big.mark = ",")`</b><span>`r say("finding_collisions", serious = tot$deadly_or_serious)`</span></div>
+<div><b>`r sig2(tot$collisions)`</b><span>`r say("finding_collisions", serious = sig2(tot$deadly_or_serious))`</span></div>
 <div class="yellow"><b>58 v 4</b><span>`r say("finding_pavement")`</span></div>
 :::
 
@@ -91,7 +91,7 @@ edchart_bars(shares = TRUE, c10$short, split[, used], format = gbpm, colours = h
 
 ```{r dangerous}
 d10 <- pl |> arrange(desc(adjusted), desc(collisions)) |> slice_head(n = 10)
-edchart_bars(shares = TRUE, d10$short, cbind("Deadly or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(jco_names[["red"]], jco_names[["grey"]]),
+edchart_bars(shares = TRUE, d10$short, cbind("Fatal or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(jco_names[["red"]], jco_names[["grey"]]),
              title = say("chart_dangerous"), subtitle = say("chart_dangerous_sub"), source = src,
              end = paste(d10$collisions, "collisions"))
 ```

@@ -1,5 +1,5 @@
 ---
-words-version: 3fa9510bed06e522dfd9cda0599cbd27
+words-version: 34fb712ee32f8bdbb55293c2121fb1db
 title: "Six in seven car commutes into the city centre are avoidable"
 pagetitle: "Commuting"
 subtitle: "Who drives into Edinburgh, who could switch, and which roads that traffic uses."
@@ -46,6 +46,8 @@ edchart_waffle(wf, c("Now", "Could"), modes, split = list("Public transport or c
                title = say("chart_waffle"), subtitle = say("chart_waffle_sub"), source = "census and Transport Scotland")
 ```
 
+## `r say("heading_centre")`
+
 `r say("middle")`
 
 ```{r switchmap}
@@ -53,6 +55,8 @@ edchart_svg(file.path(dir, "switch_map.svg"), title = say("chart_map"), subtitle
             key_title = "Could switch:", key_labels = c("Under 25%", "25 to 50%", "50 to 65%", "65 to 75%", "75 to 90%", "90% or more"),
             key_colours = c(jco_names[["dark_red"]], jco_names[["red"]], jco_names[["yellow"]], jco_names[["light_blue"]], jco_names[["blue"]], jco_names[["navy"]]))
 ```
+
+## `r say("heading_long")`
 
 `r say("after_map")`
 

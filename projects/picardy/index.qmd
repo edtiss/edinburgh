@@ -1,5 +1,5 @@
 ---
-words-version: 143a755ec1dd4b6704890cc3148535c1
+words-version: 9daf7649a900c57959e7136d2c2a6c34
 title: "Cycling on the Omni Centre cycle lane has more than doubled since 2022"
 pagetitle: "Omni Centre cycle lane"
 subtitle: "Daily cycle counts at Picardy Place since 2021, and the Leith Street floating bus stops."
@@ -22,7 +22,7 @@ dir <- "projects/picardy/data"
 d <- read_csv(file.path(dir, "picardy_counts.csv"), show_col_types = FALSE) |>
   mutate(year = year(date), doy = yday(date), date_2000 = `year<-`(date, 2000),
          weekend = wday(date, week_start = 1) > 5)
-fmt <- function(x) format(round(x), big.mark = ",")
+fmt <- function(x) sig2(x)   # two significant figures; the record day stays exact
 k10 <- function(x) format(round(x, -4), big.mark = ",", scientific = FALSE)   # yearly totals: nearest 10,000
 # "14 August 2026" with no leading zero; "%-d" only works on Linux/Mac, not Windows
 fdate <- function(x, weekday = FALSE)
@@ -39,18 +39,14 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/are-edinburghs-cyclists-
 ```
 
 ::: findings
-<div class="red"><b>`r fmt(rec$count)`</b><span>`r say("finding_record", date = fdate(rec$date, weekday = TRUE))`</span></div>
+<div class="red"><b>`r format(rec$count, big.mark = ",")`</b><span>`r say("finding_record", date = fdate(rec$date, weekday = TRUE))`</span></div>
 <div><b>`r fmt(m$mean[m$year == 2026])`</b><span>`r say("finding_now", last = fmt(m$mean[m$year == 2025]))`</span></div>
 <div class="yellow"><b>`r round(m$mean[m$year == 2026] / m$mean[m$year == 2022], 1)`x</b><span>`r say("finding_times")`</span></div>
 :::
 
-`r say("method", last = fdate(last))`
-
 `r say("intro")`
 
 ## `r say("heading_daily")`
-
-`r say("daily")`
 
 ```{r years-data}
 # Data for the interactive chart below (drawn with Observable Plot, which comes with Quarto,
@@ -124,6 +120,8 @@ picardyChart = {
 <div class="ojs-cap">Data: Cycling Scotland; graph by @edtiss</div>
 :::
 
+`r say("daily")`
+
 ## `r say("heading_annual")`
 
 ```{r annual}
@@ -175,6 +173,8 @@ fs <- read_csv(file.path(dir, "floating_stops.csv"), show_col_types = FALSE)
 :::
 
 ## `r say("heading_method")`
+
+`r say("method", last = fdate(last))`
 
 `r say("floating_sources")`
 

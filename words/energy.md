@@ -5,10 +5,10 @@ Save, then double-click "Publish my words".
 Wind supplies most of Edinburgh's electricity
 
 @@ subtitle
-An estimate of where Edinburgh's electricity comes from, and what generates it.
+Estimated from how electricity flows through the grid, half an hour at a time.
 
 @@ status
-This model is a work in progress. The figures are estimates, not measurements, and I can't confirm how much of Edinburgh's electricity comes from Torness power station.
+This model is a work in progress. The figures are estimates, not measurements, and the share from nuclear is the least certain.
 
 @@ inspired
 The analysis here was inspired by Robin Hawkes' [energy maps](https://renewables-map.robinhawkes.com/) and Kate Morley's [National Grid: Live](https://grid.iamkate.com/).
@@ -44,7 +44,7 @@ Method
 The model works through the year half an hour at a time, in four steps.
 
 1. **Generation.** It uses the recorded output of larger power stations, and estimates the output of smaller ones, such as small wind farms and solar panels.
-2. **Demand.** It works out how much electricity Scotland used from how much was generated and how much was sent to or received from elsewhere. I don't have half-hourly figures for every area, so some of this is estimated. 
+2. **Demand.** It works out how much electricity Scotland used, from how much was generated and how much was sent to or received from elsewhere. I don't have half-hourly figures for every area, so some of this is estimated. 
 3. **Routes.** It then estimates how much power travels along each major power line to reach the places using it. Where there are several routes from A to B, I assume the power uses all of them, with the easiest (usually the most direct) carrying the most.
 4. **Mix.** Substations are the junctions where power lines meet. The model assumes that power from different sources mixes evenly there, so every line leaving a substation carries the same blend of energy. Following this through to the substations that supply Edinburgh gives the city's mix, with the busier substations counting for more.
 

@@ -79,7 +79,7 @@ Between 2001 and 2025, across Edinburgh and its neighbouring areas (weighted), t
 Where people who work in Edinburgh live
 
 @@ chart_map_sub
-Share of the seven council areas' Edinburgh workers; 2022 census, adjusted for the return to the office
+Share of Edinburgh's workers living in each area; 2022 census, adjusted for the return to the office
 
 @@ chart_homes
 People and homes

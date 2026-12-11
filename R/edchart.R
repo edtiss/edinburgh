@@ -14,7 +14,7 @@
 # Colours are the JCO ones. Styles: assets/edtiss.scss (.edc). @edtiss
 # ==============================================================================
 .edc_esc <- function(x) gsub('"', "&quot;", gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE), fixed = TRUE)
-.edc_num <- function(x) trimws(format(round(x), big.mark = ",", scientific = FALSE))
+.edc_num <- function(x) trimws(format(signif(x, 2), big.mark = ",", scientific = FALSE))   # two significant figures, as in the text
 
 .edc_key <- function(labels, colours, title = NULL)
   paste0('<ul class="edc-key">', if (!is.null(title)) paste0("<li>", .edc_esc(title), "</li>"),

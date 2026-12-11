@@ -1,8 +1,8 @@
 ---
-words-version: fd03583b16bed14456f17de4365158a6
+words-version: b3a1e419fcf3922319efcf551480a261
 title: "Almost two in five Edinburgh households have no car or van"
 pagetitle: "Car ownership"
-subtitle: "How many Edinburgh households have a car or van, where, and how many of those cars are driven to work."
+subtitle: "Which parts of the city have the most households without a car, and how many cars are driven to work."
 date: 2026-12-01
 date-modified: 2026-12-01
 categories: [Cars, Census]
@@ -18,7 +18,7 @@ say <- words("cars")
 dir <- "projects/cars/data"
 w <- read.csv(file.path(dir, "wards.csv")); ar <- read.csv(file.path(dir, "by_area_type.csv"))
 n <- function(x) trimws(format(round(x), big.mark = ",", scientific = FALSE))
-r100 <- function(x) n(round(x, -2))  # figures in the text: nearest 100, as on the commuting pages; the table keeps the census counts
+r100 <- function(x) sig2(x)  # figures in the text: nearest 100, as on the commuting pages; the table keeps the census counts
 pc <- function(x) round(100 * x)
 e <- colSums(w[-1])
 w$nocar <- w$none / w$households; w$threeplus <- w$three + w$four_plus
@@ -42,7 +42,7 @@ cat(say("wards", low = o$ward[1], low_pct = pc(o$nocar[1]), high = o$ward[nrow(o
 ```{r wards}
 o <- w[order(-w$none), ]
 m <- cbind("No car" = o$none, "One" = o$one, "Two" = o$two, "Three or more" = o$threeplus); rownames(m) <- o$ward
-edchart_bars(o$ward, m, shares = TRUE, colours = c("No car" = "#0073C2", "One" = "#EFC000", "Two" = "#CD534C", "Three or more" = "#A73030"), format = n,
+edchart_bars(o$ward, m, shares = TRUE, colours = c("No car" = "#0073C2", "One" = "#EFC000", "Two" = "#CD534C", "Three or more" = "#A73030"), format = n, end = paste(sig2(o$none), "no car"),
              key_title = "Cars or vans:", title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")
 ```
 
@@ -52,7 +52,7 @@ edchart_bars(o$ward, m, shares = TRUE, colours = c("No car" = "#0073C2", "One" =
 #| output: asis
 f <- ar[ar$measure == "Households in flats", ]; p <- ar[ar$measure == "Households renting privately", ]
 cat(say("area", flats_high = pc(f$nocar[f$group == "80% or more"]), flats_low = pc(f$nocar[f$group == "Under 20%"]),
-        rent_high = pc(rent_hi), rent_low = pc(p$nocar[p$group == "Under 20%"])))
+        rent_high = pc(p$nocar[p$group == "80% or more"]), rent_low = pc(p$nocar[p$group == "Under 20%"])))
 ```
 
 ```{r area}
@@ -60,7 +60,7 @@ g <- ar$group[ar$measure == "Households in flats"]
 edchart_bars(paste("Flats:", g), f$nocar * 100, colours = "#0073C2", end = paste0(pc(f$nocar), "%"), top = 100,
              title = say("chart_area"), subtitle = say("chart_area_sub"), source = "Scotland's Census 2022")
 edchart_bars(paste("Renting privately:", g), p$nocar * 100, colours = "#EFC000", end = paste0(pc(p$nocar), "%"), top = 100,
-             title = say("chart_area"), subtitle = say("chart_area_sub"), source = "Scotland's Census 2022")
+             title = say("chart_area_rent"), subtitle = say("chart_area_rent_sub"), source = "Scotland's Census 2022")
 ```
 
 ## `r say("heading_commute")`

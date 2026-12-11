@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Almost a quarter of the cycle paths I measured are fairly uncomfortable or worse
+By distance, almost a quarter of the cycle routes I measured are fairly uncomfortable or worse
 
 @@ subtitle
 The surface of Edinburgh's cycle paths, measured with a phone on the handlebars.
@@ -21,7 +21,7 @@ I first wrote about this in [Paths for posteriors](https://medium.com/@edward.ti
 Path by path
 
 @@ paths_intro
-Paths are listed roughest first. The comfort rating is the typical rating along the path.
+Paths are listed roughest first. The rating shown is the typical one along each path.
 
 @@ heading_method
 Method

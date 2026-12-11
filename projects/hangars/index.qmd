@@ -1,8 +1,8 @@
 ---
-words-version: 50981c38cf43a4904975c4903b4d2301
+words-version: d61fd4b2f3b1fd6652de89ce78915417
 title: "Around 7,100 people in Edinburgh want a space in a cycle hangar, but only around 1,700 are currently provided"
 pagetitle: "Cycle hangars"
-subtitle: "Edinburgh's cycle storage challenge: demand for cycle hangars against the spaces provided."
+subtitle: "Who wants a space, where they live, and how much more demand there could be as hangars spread."
 date: 2026-11-28
 date-modified: 2026-09-07
 categories: [Cycling, Housing, Map]
@@ -25,10 +25,10 @@ hang <- read_csv(file.path(dir, "hangars.csv"), show_col_types = FALSE)
 req  <- read_csv(file.path(dir, "requests.csv"), show_col_types = FALSE)
 wards <- st_read(file.path(dir, "wards.geojson"), quiet = TRUE)
 tot <- function(x) sum(x, na.rm = TRUE)
-fmt <- function(x) format(round(x), big.mark = ",")
+fmt <- function(x) sig2(x)   # two significant figures
 # people who want a spot: demand adjusted for people on more than one list, plus requests
 want <- function(y) tot(hang[[paste0("total_demand_", y, "_adj")]]) + tot(req[[paste0("Requests_", y)]])
-h100 <- function(x) fmt(round(x, -2))
+h100 <- function(x) sig2(x)
 prov <- read_csv(file.path(dir, "provided.csv"), show_col_types = FALSE)
 # latent demand (pipeline/latent_demand.R): the 500 m row is the headline, the 300 m row a check
 lat <- read_csv(file.path(dir, "latent_range.csv"), show_col_types = FALSE)
@@ -115,11 +115,13 @@ option("ward-option", now, later)
 
 ## `r say("heading_latent")`
 
-`r say("latent_method", want = h100(want("26")), lower = fmt(main$lower), upper = fmt(main$upper), rate = main$want_per_100_flats, areas = main$areas, flats = fmt(main$flats_in_those_areas), cycle_there = round(100 * main$cycle_to_work_there, 1), cycle_all = round(100 * main$cycle_to_work_all_flats, 1), lower300 = fmt(check$lower), upper300 = fmt(check$upper))`
+`r say("latent", lower = fmt(main$lower), upper = fmt(main$upper))`
 
 ## `r say("heading_limits")`
 
 `r say("limits", want = h100(want("26")), raw = fmt(tot(hang$waiting_list_26)), adjusted = fmt(tot(hang$waiting_list_26_adj)), inuse = fmt(tot(hang$spaces_filled_26)), requests = fmt(tot(req$Requests_26)), hangars = prov$hangars)`
+
+`r say("latent_method", want = h100(want("26")), lower = fmt(main$lower), upper = fmt(main$upper), rate = main$want_per_100_flats, areas = main$areas, flats = fmt(main$flats_in_those_areas), cycle_there = round(100 * main$cycle_to_work_there, 1), cycle_all = round(100 * main$cycle_to_work_all_flats, 1), lower300 = fmt(check$lower), upper300 = fmt(check$upper))`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

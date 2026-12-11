@@ -10,7 +10,7 @@ This website contains independent analysis undertaken in a personal capacity, us
 The analysis presented here is indicative only and subject to error. Others will have access to subject matter expertise, better data, and quality assurance processes; decisions should be based on their work.
 
 @@ outro
-Please feel free to reuse any of my analysis, giving credit to Edward Tissiman or @edtiss. Most charts can be easily copied into documents, and maps can be linked to. More on the approach is on the [About](about.qmd) page, and every dataset used is listed under [Data sources](sources.qmd). If additional detail or further analysis would be helpful, please get in touch.
+Please feel free to reuse any of my analysis, giving credit to Edward Tissiman or @edtiss. Most charts can be easily copied into documents, and maps can be linked to. More about me is on the [About](about.qmd) page, and every dataset used is listed under [Data sources](sources.qmd). If additional detail or further analysis would be helpful, please get in touch.
 
 @@ card_floating
 No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.

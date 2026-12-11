@@ -1,5 +1,5 @@
 ---
-words-version: a9cb396aa0782884f3cffdc19139e29c
+words-version: 8755bc116e39beb3561228a05937616d
 title: "Over 20,000 people live within a five-minute cycle of the closed St Mark's footbridge"
 pagetitle: "St Mark's footbridge"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
@@ -30,7 +30,7 @@ poi <- tidy_places(poi); pw <- tidy_places(pw)
 nbv <- function(m) nb$people[nb$measure == m]
 com  <- function(g, col = "commuters") cm[[col]][cm$group == g]
 val <- function(m) pe$value[pe$measure == m]
-fmt <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
+fmt <- function(x, to = 100) sig2(x)   # two significant figures
 at  <- function(p, col = "residents_via_bridge") poi[[col]][poi$point == p]
 top <- poi |> filter(residents_via_bridge >= 500) |> arrange(desc(residents_via_bridge))
 walked <- top |> filter(walk_via_bridge >= 500)
@@ -85,13 +85,14 @@ top |> transmute(Place = point, `Walking across` = count(walk_via_bridge), `Extr
 ```{r powderhall-table}
 pt <- pw |> filter(users >= 5000) |> arrange(desc(users))
 share <- pt$same_or_shorter / pt$users
+share_of <- function(x, of) ifelse(x > 0 & x / of < 0.005, "<1%", paste0(round(100 * x / of), "%"))   # table: all outcomes as shares
 ```
 
 `r say("powderhall", same_n = sum(share >= 0.9), n = nrow(pt), park = fmt(at("St Mark's Park"), 1000), park_same = fmt(pw$same_or_shorter[pw$point == "St Mark's Park"], 1000), park_far = fmt(pw$further_over_250[pw$point == "St Mark's Park"], 1000), park_lose = fmt(pw$lose_reach[pw$point == "St Mark's Park"], 100), pil = round(10 * (1 - share[pt$point == "Pilrig Park"])))`
 
 ```{r powderhall-chart}
 pt |> transmute(Place = point, `Cross today` = fmt(users), `Within 100 m of today's route` = paste0(round(100 * share), "%"),
-                `More than 250 m further` = fmt(further_over_250, 10), `Out of range` = ifelse(lose_reach > 0, fmt(lose_reach, 10), "–")) |>
+                `More than 250 m further` = share_of(further_over_250, users), `Out of range` = ifelse(lose_reach > 0, share_of(lose_reach, users), "–")) |>
   knitr::kable(align = "lrrrr", caption = say("table_caption_powderhall"))
 ```
 

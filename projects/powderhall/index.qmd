@@ -1,5 +1,5 @@
 ---
-words-version: 3fab419f4038c041c11e23d91513a46f
+words-version: f56fbc331c99cbf2d0d780394ea5e713
 title: "The Powderhall path would carry over 10,000 walking and cycling trips a day"
 pagetitle: "Powderhall path"
 subtitle: "A proposed extension to Edinburgh's excellent path network, following the course of a disused railway."
@@ -29,7 +29,7 @@ near <- read_csv(file.path(dir, "entry_catchments.csv"), show_col_types = FALSE)
 commuters <- sm$existing_using_path[1]
 shore <- cc[grepl("Sandport Place bridge", cc$site), ]
 sec  <- read_csv(file.path(dir, "path_sections.csv"), show_col_types = FALSE)
-fmt  <- function(x, to = 100) trimws(format(round(x / to) * to, big.mark = ",", scientific = FALSE))
+fmt  <- function(x, to = 100) sig2(x)   # two significant figures
 ```
 
 
