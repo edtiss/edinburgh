@@ -1,0 +1,15 @@
+"cluster","areas","households","jobs","no_car","flats","social","private","walk","cycle","bus","car","workers_per_100","walk10","quiet","hangar_per_1000","collision_gbp","places","share","label","clusters"
+1,231,95736,91000,51,90,12,39,33,8,24,29,56,73,49,19,1630,"Tollcross; Bruntsfield; Hillside and Calton Hill; Marchmont West",41,"Private renters · Wannabe cyclists · 20-minute walkers",2
+2,413,140049,56500,29,45,18,12,11,5,25,54,48,31,54,1.6,1410,"Balerno; Comiston and Swanston; Fairmilehead; Muirhouse",59,"House dwellers · Drivers",2
+1,219,90272,87900,50,90,11,39,34,8,23,29,56,72,48,20,1640,"Tollcross; Bruntsfield; Hillside and Calton Hill; Marchmont West",38,"Wannabe cyclists · Private renters · 20-minute walkers",3
+2,160,60106,25100,48,73,38,18,13,4,35,45,49,45,50,1.8,1340,"Muirhouse; Stenhouse and Saughton Mains; Gracemount, Southhouse and Burdiehouse; Granton and Royston Mains",25,"Social renters · Bus dependent",3
+3,265,85407,34500,18,29,6,10,11,6,19,59,48,24,57,1.6,1460,"Balerno; Comiston and Swanston; Fairmilehead; Blackhall",36,"House dwellers · Drivers",3
+1,84,32257,60300,51,89,10,42,40,9,17,26,46,70,37,19,2760,"Tollcross; Marchmont West; Canongate, St. Leonards and Dumbiedykes; Marchmont East and Sciennes",14,"Private renters · Jobs/people mix · 20-minute walkers",4
+2,144,61365,29100,50,90,11,37,30,8,26,31,63,74,54,19.8,1040,"Stockbridge; Broughton South; Meadowbank and Abbeyhill North; Pilrig",26,"Workers · Wannabe cyclists · 20-minute walkers",4
+3,151,56410,23200,48,72,39,18,12,4,36,45,48,44,50,1.5,1340,"Muirhouse; Stenhouse and Saughton Mains; Gracemount, Southhouse and Burdiehouse; Niddrie",24,"Social renters · Bus dependent",4
+4,265,85753,34800,18,29,6,10,11,6,19,59,48,24,57,1.6,1460,"Balerno; Comiston and Swanston; Fairmilehead; Blackhall",36,"House dwellers · Drivers",4
+1,74,28188,56700,53,92,11,45,42,8,17,25,46,76,35,20.6,2960,"Tollcross; Marchmont West; Canongate, St. Leonards and Dumbiedykes; Marchmont East and Sciennes",12,"Private renters · Jobs/people mix · 20-minute walkers",5
+2,132,56733,27200,51,91,12,38,31,7,26,30,64,76,55,19.9,1000,"Stockbridge; Broughton South; Meadowbank and Abbeyhill North; Pilrig",24,"Workers · Wannabe cyclists · 20-minute walkers",5
+3,155,58027,24100,48,72,38,18,12,4,35,46,48,45,49,1.7,1380,"Muirhouse; Stenhouse and Saughton Mains; Gracemount, Southhouse and Burdiehouse; Niddrie",25,"Social renters · Bus dependent",5
+4,97,34155,15800,24,53,4,14,20,10,19,45,48,26,40,6.3,1280,"Blackford, West Mains and Mayfield Road; Balgreen and Roseburn; Boswall and Pilton; Craigleith, Orchard Brae and Crewe Toll",14,"Cyclists · Owner-occupiers",5
+5,186,58682,23600,17,21,6,8,8,5,19,64,48,23,66,0.4,1520,"Balerno; Comiston and Swanston; Fairmilehead; East Craigs South",25,"House dwellers · Drivers",5

@@ -1,0 +1,77 @@
+---
+words-version: 37c8fd9aafa2b98ebe89d606076667ee
+title: "Clusters"
+pagetitle: "Clusters"
+subtitle: "Edinburgh's small areas sorted by how people live and get around."
+date: 2026-12-12
+date-modified: 2026-12-12
+categories: [Travel]
+description: "Edinburgh's small areas sorted into tenement, bus-reliant and car suburbia clusters."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("clusters")
+dir <- "projects/clusters/data"
+P <- read.csv(file.path(dir, "cluster_profiles.csv")); Q <- read.csv(file.path(dir, "tiers_quality.csv"))
+three <- P[P$clusters == 3, ]
+three <- three[order(three$cluster), ]
+places <- function(i) gsub("; ", ", ", three$places[i], fixed = TRUE)
+```
+
+::: {.callout-important appearance="simple"}
+`r say("experimental")`
+:::
+
+`r say("intro")`
+
+`r say("map_link")`
+
+## `r say("heading_three")`
+
+`r say("three")`
+
+```{r table}
+pc <- function(x) paste0(sig2(x), "%")
+tab <- rbind(
+  "Households" = sapply(three$households, sig2),
+  "No car" = sapply(three$no_car, pc),
+  "Live in flats" = sapply(three$flats, pc),
+  "Rent from council or housing association" = sapply(three$social, pc),
+  "Walk to work" = sapply(three$walk, pc),
+  "Cycle to work" = sapply(three$cycle, pc),
+  "Bus to work" = sapply(three$bus, pc),
+  "Drive to work" = sapply(three$car, pc),
+  "Everyday needs within a 10-minute walk" = sapply(three$walk10, pc),
+  "Hangar requests per 1,000 households" = sapply(three$hangar_per_1000, sig2),
+  "Jobs" = sapply(three$jobs, sig2))
+colnames(tab) <- c("Tenement", "Bus-reliant", "Car suburbia")
+knitr::kable(tab, align = "rrr")
+```
+
+`r say("table_note")`
+
+`r say("tenement", places = places(1))`
+
+`r say("bus", places = places(2))`
+
+`r say("suburbia", places = places(3))`
+
+## `r say("heading_more")`
+
+`r say("more")`
+
+## `r say("heading_sites")`
+
+`r say("sites")`
+
+## `r say("heading_firm")`
+
+`r say("firm", sil = sig2(Q$silhouette[Q$groups == 3]))`
+
+## `r say("heading_method")`
+
+::: {.callout-note .sources appearance="simple"}
+`r say("method")`
+:::

@@ -92,6 +92,10 @@ website:
             href: projects/justeat/map.qmd
       - text: "Other stuff"
         menu:
+          - text: "Clusters"
+            href: projects/clusters/index.qmd
+          - text: "Clusters map"
+            href: projects/clusters/map.qmd
           - text: "Roadworks"
             href: projects/roadworks/index.qmd
           - text: "Roadworks map"

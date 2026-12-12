@@ -1,0 +1,24 @@
+---
+words-version: 37c8fd9aafa2b98ebe89d606076667ee
+title: "Clusters: interactive map"
+description: "Edinburgh's small areas in two to five clusters, by how people live and get around."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("clusters")
+source("R/edmap.R")
+```
+
+::: {.callout-important appearance="simple"}
+`r say("experimental")`
+:::
+
+```{r map-embed}
+#| echo: false
+edmap_embed("clusters", fill = TRUE)
+```
