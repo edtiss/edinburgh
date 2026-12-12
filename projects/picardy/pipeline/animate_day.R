@@ -98,7 +98,7 @@ finish <- max(riders$start + longest / riders$speed)
 if (!is.null(wx)) {
   toward <- (wx$from + 180) * pi / 180; wind <- c(sin(toward), -cos(toward))      # screen y points down
   snow <- grepl("snow", wx$sky); wet <- !snow && wx$rain > 0
-  many <- if (snow) 500 else if (wet) min(1400, round(80 + 90 * wx$rain)) else 0
+  many <- if (snow) 250 else if (wet) min(700, round(50 + 45 * wx$rain)) else 0
   drops <- data.frame(x = runif(many, 0, width), y = runif(many, 0, height))
   # a light grey-blue when it is dull; no wash on sunny days
   tint <- if (grepl("sunny", wx$sky)) NA else if (wx$sky == "fog") "#FFFFFF99" else if (snow) "#6E86A830" else
@@ -111,15 +111,16 @@ draw_weather <- function(t) {
   if (!nrow(drops)) return(invisible())
   if (snow) {
     r <- move(drops, wx$wind, 28)
-    points(r$x, r$y, pch = 16, cex = 0.9, col = "#FFFFFFEE")
+    points(r$x, r$y, pch = 16, cex = 1.5, col = "#FFFFFFEE")
   } else {
     r <- move(drops, wx$wind * 3, 170)
     vx <- wx$wind * 3 * wind[1]; vy <- wx$wind * 3 * wind[2] + 170; v <- sqrt(vx^2 + vy^2)
-    long <- if (wx$sky == "drizzle") 4 else 8
-    segments(r$x, r$y, r$x - long * vx / v, r$y - long * vy / v, col = "#2F5F9C88", lwd = 2)
+    long <- if (wx$sky == "drizzle") 6 else 11
+    segments(r$x, r$y, r$x - long * vx / v, r$y - long * vy / v, col = "#2F5F9C88", lwd = 3.5)
   }
 }
 # ---- design: header and footer on paper, map between them, nothing written over the riders ----
+# Bluesky serves video at 720 pixels wide at most, and often 360: keep type, dots and lines large
 paper <- "#FBFAF4"; ink <- "#1B2127"; muted <- "#6B7075"; rule <- "#D9D6CC"
 # Georgia on Windows; on GitHub the workflow installs Caladea
 serif <- c(intersect(c("Georgia", "Caladea", "DejaVu Serif"), systemfonts::system_fonts()$family), "serif")[1]; sans <- "sans"
@@ -129,7 +130,7 @@ if (file.exists(source_sans("SourceSansPro.ttf"))) {
   systemfonts::register_font("Source Sans edtiss", plain = source_sans("SourceSansPro.ttf"), bold = source_sans("SourceSansProBold.ttf"))
   sans <- "Source Sans edtiss"
 }
-size <- 1080; k <- size / width; H <- 2 * round(height * k / 2); head_px <- 150; foot_px <- 158
+size <- 1080; k <- size / width; H <- 2 * round(height * k / 2); head_px <- 170; foot_px <- 214
 top <- -head_px / k; bottom <- height + foot_px / k
 out <- "projects/picardy/animation"
 dir.create(file.path(out, "frames"), recursive = TRUE, showWarnings = FALSE)
@@ -181,8 +182,8 @@ shapes <- function(p, fill) for (m in pts(p)) polygon(m, col = fill, border = NA
 strokes <- function(p, colour, w) for (m in pts(p)) lines(m, col = colour, lwd = w * k * 0.75)
 rect(0, 0, width, height, col = "#F4F2EA", border = NA)
 shapes(green, "#E1E9DA"); shapes(plaza, "#ECE9DF"); shapes(land, "#E5E2D8")
-strokes(foot, "#E0DDD3", 0.7); strokes(road, "#FFFFFF", 5.5); strokes(tram, "#B9B6AC", 0.5); strokes(lane, "#BBD0E3", 2.4)
-label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 17 / 12, col = "#7C7A72", family = sans)
+strokes(foot, "#E0DDD3", 0.9); strokes(road, "#FFFFFF", 6.5); strokes(tram, "#B9B6AC", 0.9); strokes(lane, "#AFC8E0", 3.4)
+label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 30 / 12, col = "#5F5D56", font = 2, family = sans)
 label(-3.18548, 55.95722, "Leith Walk", -40); label(-3.18786, 55.95650, "York Place", -14)
 label(-3.18712, 55.95574, "Leith Street"); label(-3.18690, 55.95694, "Picardy Place", -17)
 label(-3.18560, 55.95622, "Omni Centre"); label(-3.18797, 55.95712, "Broughton St", 52)
@@ -201,29 +202,29 @@ frame <- function(t, file) {
     x <- approx(l$s, l$x, at[on])$y; y <- approx(l$s, l$y, at[on])$y
     a <- pmax(at[on] - 1, 0); b <- pmin(at[on] + 1, max(l$s))
     h <- atan2(approx(l$s, l$y, b)$y - approx(l$s, l$y, a)$y, approx(l$s, l$x, b)$y - approx(l$s, l$x, a)$y)
-    points(x - sin(h) * r$off[on], y + cos(h) * r$off[on], pch = 16, cex = 1.1, col = col[[group[[w]]]])   # negative offset = keeping left
+    points(x - sin(h) * r$off[on], y + cos(h) * r$off[on], pch = 16, cex = 1.75, col = col[[group[[w]]]])   # negative offset = keeping left
   }
-  points(px(counter[1]), py(counter[2]), pch = 21, cex = 2.8, lwd = 4.5, bg = paper, col = ink)
+  points(px(counter[1]), py(counter[2]), pch = 21, cex = 4, lwd = 6, bg = paper, col = ink)
 
   # header and footer cover anything that has strayed off the map
   rect(0, top, width, 0, col = paper, border = NA); rect(0, height, width, bottom, col = paper, border = NA)
   stroke(0, head_px, size, head_px, rule, 1.5); stroke(0, head_px + H, size, head_px + H, rule, 1.5)
-  say(40, 68, "Cycling past the Omni Centre", 46, face = 2, family = serif)
-  say(40, 114, date_text, 27, muted)
+  say(36, 80, "Cycling past the Omni Centre", 54, face = 2, family = serif)
+  say(36, 138, date_text, 38, muted)
   if (!is.null(wx)) {
     temp <- paste0(round(wx$low), if (wx$low < 0) " to " else "\u2013", round(wx$high), "\u00b0C")
-    say(size - 40, 90, temp, 36, side = 1)
-    icon(size - 40 - strwidth(temp, cex = 36 / 12, family = sans) * k - 58, 76)
+    say(size - 36, 140, temp, 40, side = 1)
+    icon(size - 36 - strwidth(temp, cex = 40 / 12, family = sans) * k - 52, 126)
   }
   base <- head_px + H
-  say(40, base + 80, fmt(sum(passed <= t)), 70, col[["counter"]], face = 2)
-  say(42, base + 112, "passed the counter", 23, muted)
-  key <- function(y, colour, label) { points(X(560), Y(y - 8), pch = 16, cex = 1.9, col = colour); say(582, y, label, 23) }
-  key(base + 40, col[["counter"]], "Past the counter")
-  key(base + 74, col[["york"]], paste0("York Place lane, around ", fmt(round(n[["york"]], -1))))
-  key(base + 108, col[["road"]], paste0("On the road, around ", fmt(round(n[["road"]], -1))))
-  say(40, base + 142, "Routes and shares are estimates.  Counter: Cycling Scotland.  Weather: Open-Meteo.  Map: \u00a9 OpenStreetMap contributors.", 15, muted)
-  say(size - 40, base + 142, "@edtiss", 15, ink, face = 2, side = 1)
+  say(36, base + 100, fmt(sum(passed <= t)), 104, col[["counter"]], face = 2)
+  say(40, base + 146, "passed the counter", 34, muted)
+  key <- function(y, colour, label) { points(X(544), Y(y - 11), pch = 16, cex = 2.8, col = colour); say(574, y, label, 34) }
+  key(base + 52, col[["counter"]], "Past the counter")
+  key(base + 100, col[["york"]], paste0("York Place lane, around ", fmt(round(n[["york"]], -1))))
+  key(base + 148, col[["road"]], paste0("On the road, around ", fmt(round(n[["road"]], -1))))
+  say(36, base + 194, "Routes are estimates. Cycling Scotland, Open-Meteo, \u00a9 OpenStreetMap.", 24, muted)
+  say(size - 36, base + 194, "@edtiss", 24, ink, face = 2, side = 1)
   invisible(dev.off())
 }
 
