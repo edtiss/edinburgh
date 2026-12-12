@@ -36,6 +36,8 @@
 .edmap .legend .bar { height: 8px; width: 150px; border-radius: 4px; margin: 4px 0 2px; }
 .edmap .legend .ends { display: flex; justify-content: space-between; }
 .edmap .legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.edmap .sw.sq { border-radius: 2px; }
+.edmap ol.rank .sw { width: 12px; height: 12px; margin: 0; align-self: center; }
 .edmap .tip { display: none; position: absolute; pointer-events: none; background: rgba(255,255,255,0.97); color: #1b2127; border: 1px solid #cfd5da; box-shadow: 0 2px 6px rgba(0,0,0,.2); border-radius: 6px; padding: 5px 8px; font-size: 12px; white-space: nowrap; display: none; font-variant-numeric: tabular-nums; }
 .edmap .side { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .edmap .side h2 { font-size: 15px; margin: 0; font-weight: 600; }
@@ -104,3 +106,17 @@ body.max .edmap .side > * { flex-shrink: 0; }
 body.max .edmap ol.rank { max-height: none; }
 @media (max-width: 820px) { body.max .edmap .side { display: none; } body.max .edmap { padding-top: 52px; } body.max .edmap .controls { padding-right: 0; } }
 
+
+/* zone stories: a short paragraph per zone under the map (zones mode, zone.story) */
+.edmap .stories:empty { display: none; }
+.edmap .stories h2 { margin: 22px 0 10px; }
+.edmap .stories .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px 30px; }
+.edmap .story h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.edmap .story .sw { display: inline-block; width: 12px; height: 12px; border-radius: 2px; flex: none; }
+.edmap .story p { margin: 0; font-size: 13.5px; line-height: 1.5; max-width: 62ch; }
+.edmap .levelintro { margin: 2px 0 10px; max-width: 95ch; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.edmap .levelintro:empty { display: none; }
+
+.edmap .seg button:disabled { opacity: .3; cursor: default; }
+.edmap .group input[type=range] { width: 190px; accent-color: #0073C2; vertical-align: middle; }
+.edmap .group .lab b { display: inline-block; min-width: 2.2em; }

@@ -161,6 +161,34 @@
     "text": "Limitations\nThis shows who could make each trip, not how many do. The commuting figures count work journeys only, which miss most of what a park footbridge is used for, and I have no count of people crossing it. The Powderhall comparison assumes the path is built as drawn, with entrances where I have placed them. Lighting, steps, hills, road crossings and signs on the diversion are not included.\n\n\n\n\n\n\nNoteData\n\n\n\n\nPopulation by output area: 2022 Census, National Records of Scotland (OGL)\nRoads and paths: © OpenStreetMap contributors (ODbL)\nClosure: The Edinburgh Reporter, October 2026\nMap background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)"
   },
   {
+    "objectID": "projects/roadworks/index.html",
+    "href": "projects/roadworks/index.html",
+    "title": "Edinburgh’s streets, opened and reopened",
+    "section": "",
+    "text": "Draft. See the method at the bottom.\nSee where the works were on the map."
+  },
+  {
+    "objectID": "projects/roadworks/index.html#jobs-days-and-repeat-works",
+    "href": "projects/roadworks/index.html#jobs-days-and-repeat-works",
+    "title": "Edinburgh’s streets, opened and reopened",
+    "section": "Jobs, days and repeat works",
+    "text": "Jobs, days and repeat works\n\nCouncil had both the most jobs and the most days of works. A third measure is who returns to the same place. The chart counts a place for a sector only where one organisation in it had works there on two or more separate occasions, so nobody is counted for works that somebody else did later.\n\n\nCouncil has both the most live jobs and the most days so far on them. The last chart shows where the organisation working there now has already had works at the same place in the last 12 months.\n\nTraffic sensitive streets are officially classed as those where works are likely to cause most disruption. They are shown in red.\n\nJobsDays of worksRepeat works\n\n\nLast 12 monthsLive now\n\n\n\nCouncil had the most jobsRoadworks jobs in the last 12 monthsTraffic sensitive streetOther streetCouncil3,400Telecoms3,300Water1,900Electricity1,700Gas640Data: Scottish Road Works Register; graph by @edtiss\n\n\n\n\n\n\nCouncil has the most live jobsJobs live nowTraffic sensitive streetOther streetCouncil350Electricity73Water40Gas28Telecoms25Data: Scottish Road Works Register; graph by @edtiss\n\n\n\n\n\nLast 12 monthsLive now\n\n\n\nCouncil had the most days of worksDays of works in the last 12 monthsTraffic sensitive streetOther streetCouncil44,000Electricity26,000Water16,000Gas12,000Telecoms12,000Data: Scottish Road Works Register; graph by @edtiss\n\n\n\n\n\n\nCouncil has the most days so far on live jobsDays so far on jobs live now, counted from when each startedTraffic sensitive streetOther streetCouncil21,000Electricity3,400Water2,400Gas820Telecoms170Data: Scottish Road Works Register; graph by @edtiss\n\n\n\n\n\nLast 12 monthsLive now\n\n\n\nTelecoms most often returned to the same placePlaces where the same organisation had works on two or more separate occasions in the last 12 monthsTraffic sensitive streetOther streetTelecoms340Council330Electricity160Water150Gas30Data: Scottish Road Works Register; graph by @edtiss\n\n\n\n\n\n\nElectricity has the most live works at places where it has worked beforeLive works by an organisation that has had works there before in the last 12 monthsTraffic sensitive streetOther streetElectricity19Council15Water8Telecoms7Gas4Data: Scottish Road Works Register; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/roadworks/index.html#pavement-or-carriageway",
+    "href": "projects/roadworks/index.html#pavement-or-carriageway",
+    "title": "Edinburgh’s streets, opened and reopened",
+    "section": "Pavement or carriageway",
+    "text": "Pavement or carriageway\nIn the last 12 months, where the register records it, 4,300 jobs excavated the pavement and 1,900 the carriageway. In days of works it was 39,000 against 23,000.\n\nJobsDays of works\n\n\n\n\nThere were more jobs in the pavement than the carriagewayJobs in the last 12 months. The register does not record this for Council jobsPavementCarriagewayTelecoms2,000370Electricity1,100380Water820810Gas390280Data: Scottish Road Works Register; graph by @edtiss\n\n\n\n\n\n\nElectricity works spent the most days in the pavementDays of works in the last 12 months. The register does not record this for Council jobsPavementCarriagewayElectricity16,0008,300Gas7,9006,300Telecoms7,4001,900Water7,2006,700Data: Scottish Road Works Register; graph by @edtiss"
+  },
+  {
+    "objectID": "projects/roadworks/index.html#method",
+    "href": "projects/roadworks/index.html#method",
+    "title": "Edinburgh’s streets, opened and reopened",
+    "section": "Method",
+    "text": "Method\nThe figures come from the Scottish Road Works Register. They cover works that were open at any time in the 12 months and not cancelled, leaving out surveys, permissions and later repair visits. Days of works adds together each job’s days within the 12 months.\n“Live now” means a job with a start date and no finish date in the latest copy of the register, so some may have finished and not been closed yet. For these jobs the figure is days so far, counted from the start of the job, even if that was more than 12 months ago.\nA place is one road within around 150 metres. Jobs that overlap count as one occasion. For the chart of who came back, the occasions have to belong to the same organisation, although they may be separate pieces of work, such as connections to neighbouring buildings.\nWhether it was pavement or carriageway comes from the record of each reinstatement of the surface, and a job in both counts in each. The register does not record this for Council jobs. Traffic sensitive streets are those classed that way in the register.\n\n\n\n\n\n\nNoteData\n\n\n\nScottish Road Works Register data extract (Open Government Licence v3)."
+  },
+  {
     "objectID": "projects/powderhall/index.html",
     "href": "projects/powderhall/index.html",
     "title": "The Powderhall path could carry over 10,000 walking and cycling trips a day",
@@ -642,6 +670,13 @@
     "title": "Powderhall path: interactive map",
     "section": "",
     "text": "The proposed Powderhall path, a walking and cycling route along an old railway, is shown in red. Blue lines show how people would get to it; the thicker the line, the more people.\nCommutes shows journeys to work, now and if some drivers switched. Social trips shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.\n\n\n\nFull screen"
+  },
+  {
+    "objectID": "projects/roadworks/map.html",
+    "href": "projects/roadworks/map.html",
+    "title": "Roadworks: interactive map",
+    "section": "",
+    "text": "Full screen"
   },
   {
     "objectID": "projects/stmarks/map.html",

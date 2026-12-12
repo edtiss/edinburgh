@@ -7,9 +7,10 @@
  *
  *   EdMap.load("#map", "hangars.json")
  *
- * Two kinds of map, chosen by cfg.mode:
+ * Three kinds of map, chosen by cfg.mode:
  *   dots     one dot per place sized and coloured by a value (cfg.data)
  *   bubbles  circles drawn at real ground size, several layers per view (cfg.sets)
+ *   zones    areas filled by the group they belong to (cfg.zones, cfg.areas)
  *
  * Page options: ?embed=1 hides the title block, ?fill=1 makes the map fill the window,
  * ?theme=dark|light sets the look (otherwise it follows the reader's system setting).
@@ -99,14 +100,15 @@
     const initialDark = (urlTheme() || (systemDark() ? "dark" : "light")) === "dark";
     let id = noTiles ? "none" : (initialDark ? "dark" : "light");
     const views = (cfg.views || [{ label: "Fit all", bbox: "all" }]).map((v, i) => '<button class="view" data-view="' + i + '">' + esc(v.label) + "</button>").join("");
-    root.innerHTML = head + '<div class="controls">' + extra.controls + "</div>" +
+    root.innerHTML = head + '<div class="controls">' + extra.controls + "</div>" + '<p class="levelintro"></p>' +
       '<div class="main"><div class="stage"><div class="lmap"></div><div class="views">' + views + '</div><div class="legend"></div></div>' +
       '<aside class="side"><div class="detail"></div><h2>' + esc((cfg.rank && cfg.rank.title) || "Top places") + '</h2><ol class="rank"></ol></aside></div>' +
+      '<section class="stories"></section>' +
       (cfg.note ? '<p class="note">' + cfg.note + "</p>" : "") +
       '<p class="credit">' + (cfg.source ? "Data: " + cfg.source + "; " : "") + "map by @edtiss</p>";
 
     const el = root.querySelector(".lmap");
-    const map = L.map(el, { preferCanvas: true, zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 100, minZoom: 9, maxZoom: 19 });
+    const map = L.map(el, { preferCanvas: true, zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 100, minZoom: cfg.minZoom || 9, maxZoom: 19, worldCopyJump: true });
     L.control.zoom({ position: "topright" }).addTo(map);
     map.attributionControl.setPrefix(false);
     map.createPane("edmapData").style.zIndex = 450;
@@ -242,10 +244,13 @@
 
   /* ---- bubbles: circles at real ground size, several layers per view ------------- */
   function mountBubbles(root, cfg) {
-    const sets = cfg.sets, groups = cfg.groups;
+    const sets = cfg.sets, groups = cfg.groups, dims = cfg.dims;   // dims: [{label, names}]; sets in order, first dim fastest
     const seg = (k, lab, names, on) => '<div class="group"><span class="lab">' + esc(lab) + '</span><div class="seg" data-k="' + k + '">' +
       names.map((n, i) => '<button data-v="' + i + '" aria-pressed="' + (i === on) + '">' + esc(n) + "</button>").join("") + "</div></div>";
-    const setBtns = groups
+    const sliders = cfg.sliders || [];   // [{label, stops, unit}]: cfg.onSlide(k, value) narrows the sets, which are then redrawn
+    const slider = (s, k) => '<div class="group"><span class="lab">' + esc(s.label) + ' <b data-s="' + k + '">' + s.stops[0] + '</b></span><input type="range" data-s="' + k + '" min="0" max="' + (s.stops.length - 1) + '" value="0" aria-label="' + esc(s.label) + '"></div>';
+    const setBtns = dims ? dims.map((d, k) => seg("dim" + k, d.label, d.names, 0)).join("") + sliders.map(slider).join("")
+      : groups
       ? seg("group", cfg.groupsLabel || "Show", groups.map(g => g.name), 0) + seg("set", cfg.setsLabel || "Year", groups[0].sets.map(i => sets[i].name), 0)
       : seg("set", cfg.setsLabel || "Show", sets.map(s => s.name), 0);
     const bounds = L.latLngBounds(sets[0].layers.flatMap(l => l.lat.map((la, i) => [la, l.lon[i]])));
@@ -253,9 +258,9 @@
     const map = S.map, group = L.layerGroup().addTo(map), $ = S.q;
     const st = { set: 0, grp: 0, sel: null };
     let circles = [], ring = null;
-    const MIN_PX = 3;
+    const MIN_PX = cfg.minPx || 3, GROW = cfg.pxGrow;   // pxGrow set: r is in screen pixels at zoom 12, not metres, and grows by 2^pxGrow each zoom level
     const mpp = (lat, z) => 40075016.686 * Math.cos(lat * Math.PI / 180) / (256 * Math.pow(2, z));   // metres per pixel
-    const effR = (r, lat) => Math.max(r, MIN_PX * mpp(lat, map.getZoom()));
+    const effR = (r, lat) => GROW != null ? r * Math.pow(2, GROW * (map.getZoom() - 12)) * mpp(lat, map.getZoom()) : Math.max(r, MIN_PX * mpp(lat, map.getZoom()));
 
     // colours can have a dark-mode twin: fillDark, strokeDark, colourDark
     const tc = (o, k) => (S.isDark() && o[k + "Dark"]) || o[k];
@@ -294,14 +299,24 @@
     map.on("click", () => { st.sel = null; detail(); mark(); });
     function pickSet(i) { st.set = i; st.sel = null; refresh();
       const sb = $('.seg[data-k="set"]'); if (sb) [...sb.children].forEach((x, k) => x.setAttribute("aria-pressed", groups ? Number(x.dataset.v) === groups[st.grp].sets.indexOf(i) : Number(x.dataset.v) === i)); }
-    $('.seg[data-k="set"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pickSet(groups ? groups[st.grp].sets[Number(b.dataset.v)] : Number(b.dataset.v)); });
+    if (dims) { const at = dims.map(() => 0);
+      const index = a => a.reduceRight((n, v, j) => n * dims[j].names.length + v, 0);
+      const grey = () => { if (cfg.isEmpty) dims.forEach((d, k) => [...$('.seg[data-k="dim' + k + '"]').children].forEach((x, v) => { const to = at.map((a, j) => j === k ? v : a); if (cfg.adjust) cfg.adjust(to, k); x.disabled = v !== at[k] && cfg.isEmpty(index(to)); })); };
+      grey();
+      root.querySelectorAll('input[data-s]').forEach(x => x.addEventListener("input", () => { const k = Number(x.dataset.s), v = sliders[k].stops[Number(x.value)];
+        $('b[data-s="' + k + '"]').textContent = v; cfg.onSlide(k, v); st.sel = null; refresh(); }));
+      dims.forEach((d, k) => $('.seg[data-k="dim' + k + '"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+        at[k] = Number(b.dataset.v); if (cfg.adjust) cfg.adjust(at, k);
+        dims.forEach((_, j) => [...$('.seg[data-k="dim' + j + '"]').children].forEach((x, v) => x.setAttribute("aria-pressed", v === at[j])));
+        st.set = index(at); st.sel = null; refresh(); grey(); })); }
+    else $('.seg[data-k="set"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; pickSet(groups ? groups[st.grp].sets[Number(b.dataset.v)] : Number(b.dataset.v)); });
     if (groups) $('.seg[data-k="group"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
       const prevYear = groups[st.grp].sets.indexOf(st.set); st.grp = Number(b.dataset.v);
       [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
       const g = groups[st.grp]; $('.seg[data-k="set"]').innerHTML = g.sets.map((si, k) => '<button data-v="' + k + '" aria-pressed="false">' + esc(sets[si].name) + "</button>").join("");
       pickSet(g.sets[Math.min(Math.max(prevYear, 0), g.sets.length - 1)]); });
     $(".rank").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const p = sets[st.set].rank[Number(b.dataset.k)];
-      map.setView([p.lat, p.lon], Math.max(map.getZoom(), 16), { animate: true });
+      map.setView([p.lat, p.lon], Math.max(map.getZoom(), cfg.rankZoom || 16), { animate: true });
       // select the smallest circle at that spot
       st.sel = null; let best = 1e18; const L2 = sets[st.set].layers;
       L2.forEach((l, li) => l.lat.forEach((la, i) => { const d = Math.pow(la - p.lat, 2) + Math.pow(l.lon[i] - p.lon, 2);
@@ -314,7 +329,96 @@
       .observe(root, { attributes: true, attributeFilter: ["class"] });
   }
 
-  function mount(root, cfg) { (cfg.mode === "bubbles" ? mountBubbles : mountDots)(root, cfg); }
+  /* ---- zones: areas filled by which group they belong to ------------------------
+   * cfg.zones  [{label, colour, colourDark?, html}]  one per group; html is its summary
+   * cfg.levels [{name, intro?, zones}] optional: a nested classification with a "Groups" switch; then each
+   *            area has zs[level] (its zone at each level) instead of z
+   * cfg.areas  [{z, name, html, rings, lat?, lon?, r?}] z = index into cfg.zones; with lat, lon and r (metres)
+   *            a "Show as" switch draws each area as a circle (cfg.shapes names the two views)
+   * The side list is the groups: pick one to bring it forward and read its summary;
+   * pick an area for its own figures. */
+  function mountZones(root, cfg) {
+    const A = cfg.areas;
+    // cfg.levels [{name, intro?, zones}] gives a nested classification: a "Groups" switch picks the level and each
+    // area's zs[level] is its zone at that level. Without levels, cfg.zones and area.z are the one and only level.
+    const LV = cfg.levels || [{ name: "", zones: cfg.zones }];
+    const st = { zone: -1, sel: -1, level: cfg.level || 0 };
+    let Z = LV[st.level].zones;
+    const zi = (a) => a.zs ? a.zs[st.level] : a.z;
+    // areas with lat, lon and r (metres) can also be drawn as circles; cfg.shapes names the two views
+    const canCircle = A.length && A[0].r != null, SH = cfg.shapes || ["Circles", "Areas"];
+    st.circles = canCircle;
+    const bounds = L.latLngBounds(A.flatMap(a => a.rings.flatMap(r => r.map(([lo, la]) => [la, lo]))));
+    const seg = (k, lab, names, on) => '<div class="group"><span class="lab">' + esc(lab) + '</span><div class="seg" data-k="' + k + '">' +
+      names.map((n, i) => '<button data-v="' + i + '" aria-pressed="' + (i === on) + '">' + esc(n) + "</button>").join("") + "</div></div>";
+    const controls = (LV.length > 1 ? seg("level", cfg.levelsLabel || "Groups", LV.map(l => l.name), st.level) : "") +
+      (canCircle ? seg("shape", "Show as", SH, 0) : "");
+    const S = shell(root, Object.assign({}, cfg, { areas: [] }), { controls, bounds });
+    const map = S.map, group = L.layerGroup().addTo(map), $ = S.q;
+    const mpp = (lat) => 40075016.686 * Math.cos(lat * Math.PI / 180) / (256 * Math.pow(2, map.getZoom()));
+    const order = A.map((a, i) => i).sort((i, j) => (A[j].r || 0) - (A[i].r || 0));   // big circles first, small on top
+    const col = (z) => (S.isDark() && Z[z].colourDark) || Z[z].colour;
+    let polys = [];
+    function legend() {
+      $(".legend").innerHTML = Z.map(g => '<div><span class="sw sq" style="background:' + ((S.isDark() && g.colourDark) || g.colour) + '"></span>' + esc(g.label) + "</div>").join("");
+      const li = $(".levelintro"); if (li) li.innerHTML = LV[st.level].intro || "";   // level intro sits above the map
+      stories();
+    }
+    // zone.story: a short paragraph per zone, shown under the map for the level on show (cfg.storiesTitle heads it)
+    function stories() {
+      const box = $(".stories"), items = Z.filter(g => g.story);
+      box.innerHTML = items.length ? "<h2>" + esc(cfg.storiesTitle || "About each zone") + '</h2><div class="cards">' + items.map(g =>
+        '<div class="story"><h3><span class="sw sq" style="background:' + ((S.isDark() && g.colourDark) || g.colour) + '"></span>' + esc(g.label) + "</h3><p>" + g.story + "</p></div>").join("") + "</div>" : "";
+    }
+    function style(a, i) {
+      const on = st.zone < 0 || zi(a) === st.zone, picked = i === st.sel;
+      const edge = S.isDark() ? "rgba(12,22,30,.7)" : "rgba(255,255,255,.75)";
+      return { pane: "edmapData", fillColor: col(zi(a)), fillOpacity: (a.alpha == null ? 1 : a.alpha) * (on ? (st.circles ? 0.8 : 0.72) : (st.circles ? 0.08 : 0.12)),   // area.alpha: fainter layer (e.g. a blob under other circles)
+               color: picked ? (S.isDark() ? "#fff" : "#1b2127") : edge, opacity: on || picked ? 1 : 0.3,
+               weight: picked ? 2.5 : (st.circles ? 0.8 : 0.5) };
+    }
+    function build() {
+      group.clearLayers(); polys = new Array(A.length);
+      for (const i of (st.circles ? order : A.map((a, k) => k))) {
+        const a = A[i];
+        if (a.only && a.only !== (st.circles ? "circles" : "areas")) continue;   // area.only: draw in one view only (e.g. one blob standing for many areas)
+        const p = st.circles ? L.circle([a.lat, a.lon], Object.assign({ radius: Math.max(a.r, 2 * mpp(a.lat)) }, style(a, i)))
+                             : L.polygon(a.rings.map(r => r.map(([lo, la]) => [la, lo])), style(a, i));
+        if (a.name) p.bindTooltip(esc(a.name) + " · " + esc(Z[zi(a)].label), { direction: "top", className: "edmap-tip", sticky: true });
+        p.on("click", (e) => { L.DomEvent.stopPropagation(e); st.sel = i; restyle(); detail(); });
+        group.addLayer(p); polys[i] = p;
+      }
+      const s = polys[st.sel]; if (s) s.bringToFront();
+    }
+    if (canCircle) {
+      $('.seg[data-k="shape"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+        [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b)); st.circles = b.dataset.v === "0"; build(); });
+      map.on("zoomend", () => { if (st.circles) polys.forEach((p, i) => p.setRadius(Math.max(A[i].r, 2 * mpp(A[i].lat)))); });   // forEach skips areas not drawn in this view
+    }
+    function restyle() { polys.forEach((p, i) => p.setStyle(style(A[i], i))); const s = polys[st.sel]; if (s) s.bringToFront(); }
+    function detail() {
+      // "{zone}" in an area's html stands for the name of its zone at the level on show
+      const h = st.sel >= 0 ? A[st.sel].html.replace("{zone}", esc(Z[zi(A[st.sel])].label)) : st.zone >= 0 ? Z[st.zone].html : (LV[st.level].intro ? (cfg.hint || "") : cfg.intro);
+      $(".detail").innerHTML = h ? '<div class="pop">' + h + "</div>" : '<div class="none"></div>';
+    }
+    if (LV.length > 1) $('.seg[data-k="level"]').addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+      [...b.parentNode.children].forEach(x => x.setAttribute("aria-pressed", x === b));
+      st.level = Number(b.dataset.v); Z = LV[st.level].zones; st.zone = -1; legend(); build(); rank(); detail(); });
+    function rank() {
+      $(".rank").innerHTML = Z.map((g, k) => '<li><button data-k="' + k + '" aria-current="' + (k === st.zone) + '"><span class="sw sq" style="background:' +
+        ((S.isDark() && g.colourDark) || g.colour) + '"></span><span class="nm">' + esc(g.label) + (g.sub ? "<small>" + esc(g.sub) + "</small>" : "") +
+        '</span><span class="pill">' + esc(g.tag || "") + "</span></button></li>").join("");
+    }
+    $(".rank").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = Number(b.dataset.k);
+      st.zone = st.zone === k ? -1 : k; st.sel = -1; restyle(); rank(); detail(); });
+    map.on("click", () => { st.sel = -1; restyle(); detail(); });
+    legend(); build(); rank(); detail();
+    let wasDark = S.isDark();
+    new MutationObserver(() => { if (S.isDark() !== wasDark) { wasDark = S.isDark(); legend(); restyle(); rank(); } })
+      .observe(root, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  function mount(root, cfg) { (cfg.mode === "bubbles" ? mountBubbles : cfg.mode === "zones" ? mountZones : mountDots)(root, cfg); }
   function load(sel, url) {
     const el = typeof sel === "string" ? document.querySelector(sel) : sel;
     return fetch(url).then(r => { if (!r.ok) throw new Error(r.status + " " + url); return r.json(); })
