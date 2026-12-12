@@ -62,7 +62,8 @@ edchart_bars(o$ward, m, shares = TRUE, colours = c("Driven to work" = "#CD534C",
 ```
 
 ```{r table}
-#| output: asis
+#| eval: false
+# the ward table, dropped from the page: too big to read. Kept here in case it is wanted again
 t <- w[order(w$ward), ]
 cat("| Ward | Households | No car | One | Two | Three or more | Cars (minimum) | Drive to work |\n|:--|--:|--:|--:|--:|--:|--:|--:|\n",
     paste0("| ", t$ward, " | ", n(t$households), " | ", n(t$none), " | ", n(t$one), " | ", n(t$two), " | ", n(t$threeplus), " | ", n(t$cars), " | ", n(t$drive), " |", collapse = "\n"),

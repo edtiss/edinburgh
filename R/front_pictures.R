@@ -14,15 +14,23 @@ save_pic <- function(p, slug, mode) {
 }
 land <- function(mode) if (mode == "dark") c(fill = "#1c2126", line = "#2c333b") else c(fill = "#f1f1ef", line = "#d6d6d2")
 
-# Hangars: every hangar as a soft circle sized by the people who want a space in it
-wards <- st_read("projects/hangars/data/wards.geojson", quiet = TRUE)
-h <- read.csv("projects/hangars/data/hangars.csv"); h <- h[order(-h$total_demand_26), ]
+# Hangars: one dot for each person, set out like the seeds of a sunflower around the place they
+# asked: blue for people with a space, red for people waiting or asking for a hangar
+h <- read.csv("projects/hangars/data/hangars.csv"); req <- read.csv("projects/hangars/data/requests.csv")
+spots <- rbind(data.frame(lon = h$lon, lat = h$lat, have = ifelse(is.na(h$spaces_filled_26), 0, h$spaces_filled_26),
+                          want = ifelse(is.na(h$waiting_list_26_adj), 0, h$waiting_list_26_adj)),
+               data.frame(lon = req$lon, lat = req$lat, have = 0, want = ifelse(is.na(req$Requests_26), 0, req$Requests_26)))
+spots <- spots[spots$have + spots$want > 0 & !is.na(spots$lon), ]
+seeds <- do.call(rbind, lapply(seq_len(nrow(spots)), function(i) {
+  n <- spots$have[i] + spots$want[i]; k <- seq_len(n) - 0.5
+  r <- 32 * sqrt(k); a <- k * 137.508 * pi / 180                  # metres; the golden angle
+  data.frame(lon = spots$lon[i] + r * cos(a) / (111320 * cos(spots$lat[i] * pi / 180)), lat = spots$lat[i] + r * sin(a) / 110540,
+             who = rep(c("have", "want"), c(spots$have[i], spots$want[i])))
+}))
 for (m in names(bg)) save_pic(
-  ggplot() + geom_sf(data = wards, fill = NA, colour = land(m)[["line"]], linewidth = 0.3) +
-    geom_point(data = h, aes(lon, lat, size = total_demand_26), colour = "#CD534C", alpha = 0.6, stroke = 0) +
-    geom_point(data = h, aes(lon, lat), colour = if (m == "dark") "#e8a6a2" else "#A73030", size = 0.5, stroke = 0) +
-    scale_size_area(max_size = 9, guide = "none") +
-    coord_sf(xlim = c(-3.31, -3.07), ylim = c(55.900, 55.985), expand = FALSE), "hangars", m)
+  ggplot(seeds, aes(lon, lat, colour = who)) + geom_point(size = 0.9, stroke = 0) +
+    scale_colour_manual(values = c(have = if (m == "dark") "#4f97d9" else "#0073C2", want = "#CD534C"), guide = "none") +
+    coord_quickmap(xlim = c(-3.30, -3.08), ylim = c(55.905, 55.985), expand = FALSE), "hangars", m)
 
 # 20-minute neighbourhoods: each output area by its share of households, walking then cycling
 a <- read.csv("projects/neighbourhoods/data/output_areas.csv")

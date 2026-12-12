@@ -24,9 +24,9 @@ front_page <- function(lead = "powderhall") {
     story("energy", "Energy", map = TRUE),
     story("cars", "Cars", minor = TRUE),
     story("parking", "Parking", soon = TRUE),
-    story("roadworks", "Roads", map = TRUE, minor = TRUE),
+    story("roadworks", "Roads", map = TRUE, minor = TRUE, headline = "Edinburgh's streets, opened and reopened"),
     story("justeat", "Hire bikes", soon = TRUE),
-    story("bus-speeds", "Bus speeds", soon = TRUE))
+    story("bus-speeds", "Bus and tram analysis", soon = TRUE))
 
   esc <- function(x) gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE)
   info <- lapply(stories, function(s) {

@@ -1,8 +1,8 @@
 {
-  "hash": "ab2d4c8d01dad63ef3d50b40122d59df",
+  "hash": "c2ab891e06d565d74263f64f22c5c5f4",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 7c1e34936d6274795ff4e29a6720455f\ntitle: \"Parking\"\npagetitle: \"Parking\"\nsubtitle: \"Parking offences and fines in Edinburgh.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse parking enforcement in Edinburgh.\n",
+    "markdown": "---\nwords-version: 73c0c138166bd973df9b25a14a0ef9b6\ntitle: \"Parking\"\npagetitle: \"Parking\"\nsubtitle: \"Parking offences and fines in Edinburgh.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse parking enforcement in Edinburgh. I have asked the council, under Freedom of Information, where parking reports are made and where enforcement happens, and I am waiting for its reply. The request is listed under [Data sources](../../sources.qmd).\n",
     "supporting": [
       "index_files"
     ],

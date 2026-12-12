@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-By distance, almost a quarter of the cycle routes I measured are fairly uncomfortable or worse
+A quarter of the Edinburgh cycle routes I measured are rough to ride, including Leith Walk
 
 @@ subtitle
 The surface of Edinburgh's cycle paths, measured with a phone on the handlebars.
@@ -21,7 +21,7 @@ I first wrote about this in [Paths for posteriors](https://medium.com/@edward.ti
 Path by path
 
 @@ paths_intro
-Paths are listed roughest first. The rating shown is the typical one along each path.
+The roughest are {roughest}. The map shows every stretch, path by path.
 
 @@ heading_method
 Method

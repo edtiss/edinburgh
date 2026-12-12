@@ -71,7 +71,7 @@ website:
             href: projects/housing/wards.qmd
           - text: "---"
           - text: "Coming soon"
-          - text: "Bus speeds"
+          - text: "Bus and tram analysis"
             href: projects/bus-speeds/index.qmd
           - text: "Hire bikes"
             href: projects/justeat/index.qmd

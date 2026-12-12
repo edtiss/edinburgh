@@ -8,7 +8,7 @@ Hire bikes
 A placeholder until Voi shares its data.
 
 @@ pending
-This page is a placeholder. It is meant for the Voi hire bike scheme, but Voi has not shared any data. For now, the map shows the old Just Eat scheme, which ran from 2018 to 2021.
+This page is a placeholder. For now, the map shows the old Just Eat scheme, which ran from 2018 to 2021.
 
 @@ intro
 Data from hire bike schemes is useful for identifying where latent demand for cycling is. Hire bikes solve the upfront cost issue, storage issues and the fear of theft.
@@ -38,7 +38,7 @@ September 2018 to September 2021; the first and last months are part months
 Voi Bikes
 
 @@ voi
-Voi has run Edinburgh's hire bikes since September 2025. I have asked for its trip data several times, without success. It does not seem to share the data with the council either: the council told me it does not hold it (Freedom of Information request 62471). That is a missed opportunity. The scheme runs on the city's streets as a council trial, and its trip data would show where people want to cycle, which is exactly what the council needs to know when planning cycle routes.
+Voi has run Edinburgh's hire bikes since September 2025. I have asked for its trip data several times, without success. It does not share the data with the council either: the council told me it does not hold it ([Freedom of Information request 62471](../../sources.qmd)). There is a real public interest in knowing how, where and when people use hire bikes in Edinburgh, and I will keep asking for the data.
 
 @@ heading_method
 Method

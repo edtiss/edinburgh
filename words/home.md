@@ -53,15 +53,3 @@ Households living on a low traffic street (experimental).
 
 @@ card_private_rent
 The number of households renting privately, compared with 2001.
-
-@@ card_roadworks_repeat
-Places where roads or pavements were dug up three or more separate times in a year.
-
-@@ card_roadworks_sensitive
-Share of days of roadworks on traffic sensitive streets, where works cause the most disruption.
-
-@@ card_clusters_cars
-Share of Edinburgh households in "Cul-de-sacs and cars" areas, where most people drive to work.
-
-@@ card_clusters_hangars
-The rate of cycle hangar requests in "Tenement town" areas, compared with the rest of the city.

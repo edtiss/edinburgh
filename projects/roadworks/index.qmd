@@ -1,5 +1,5 @@
 ---
-title: "Edinburgh's streets, opened and reopened"
+title: "Roadworks"
 pagetitle: "Roadworks"
 subtitle: "In a year of Edinburgh roadworks, 610 places had works three or more separate times, mostly from more than one sector."
 date: 2026-12-12
@@ -47,6 +47,10 @@ of <- function(v, col = "jobs") sum(wh[where %in% v][[col]])
 foot <- of(c("Footway", "Both")); carr <- of(c("Carriageway", "Both"))
 ```
 
+::: {.callout-important appearance="simple"}
+`r say("status")`
+:::
+
 ```{=html}
 <style>
 .when-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
@@ -64,10 +68,6 @@ document.addEventListener("click", e => {
 });
 </script>
 ```
-
-::: {.callout-note appearance="simple"}
-`r say("status")`
-:::
 
 ```{r}
 #| echo: false

@@ -1,6 +1,6 @@
 ---
-words-version: a9307002ee649d6e76d48648dd31ab86
-title: "By distance, almost a quarter of the cycle routes I measured are fairly uncomfortable or worse"
+words-version: 73b8fca00630fc5bff2f0a4c9d150141
+title: "A quarter of the Edinburgh cycle routes I measured are rough to ride, including Leith Walk"
 pagetitle: "Path comfort"
 subtitle: "The surface of Edinburgh's cycle paths, measured with a phone on the handlebars."
 date: 2026-12-01
@@ -38,14 +38,17 @@ pct <- function(x) round(100 * x)
 
 ## `r say("heading_paths")`
 
-`r say("paths_intro")`
-
 ```{r paths}
+#| include: false
 tab <- s |> group_by(Path = route) |>
-  summarise(Type = names(sort(table(type), decreasing = TRUE))[1], km = n() * 0.02, typical = median(index), .groups = "drop") |>
+  summarise(km = n() * 0.02, typical = median(index), .groups = "drop") |>
   filter(km >= 0.3) |> arrange(desc(typical))
-tab |> transmute(Rank = row_number(), Path, Type, Comfort = as.character(band(typical))) |> knitr::kable()
+worst <- head(tab$Path, 3)
+worst <- sub("^(.*) \\((northbound|southbound)\\)$", "the \\2 \\1", worst)   # "Leith Walk cycle lane (northbound)" reads as "the northbound Leith Walk cycle lane"
+roughest <- paste0(paste(worst[-3], collapse = ", "), " and ", worst[3])
 ```
+
+`r say("paths_intro", roughest = roughest)`
 
 ## `r say("heading_method")`
 
