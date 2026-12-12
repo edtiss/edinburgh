@@ -89,12 +89,11 @@ for (li in 1:4) {
                        if (nrow(te)) paste0("<br><br><em>Also stands out</em><br>", paste0(te$phrase, ": ", te$note, " (", sprintf("%.1f", te$effect), ")", collapse = "<br>")) else "",
                        "<br><br>", facts(gg), "<br><br>How firm: ", verdict(stab), " (", sprintf("%.2f", stab), ")")) })
   hj <- st[hub, ]
-  zones[[length(zones) + 1]] <- list(label = "Jobs sites and city-centre jobs (not clusters)", colour = jobs_col[1], colourDark = jobs_col[2],
+  zones[[length(zones) + 1]] <- list(label = "Jobs sites (not clusters)", colour = jobs_col[1], colourDark = jobs_col[2],
     story = paste0("Not a cluster. Nine small areas that look like business parks, hospitals and campuses (I haven't checked each one on the ground) hold about ", k100(sum(hj$jobs)),
-                   " jobs but only ", k100(sum(hj$hh)), " households, and are left out of the clustering. The pale blob over the middle of the city is the jobs of the city centre, about ",
-                   k100(sum(st$jobs[st$site == "city centre"])), "; the households there are clustered like everyone else."),
+                   " jobs but only ", k100(sum(hj$hh)), " households, and are left out of the clustering."),
     tag = paste0(round(100 * sum(hj$hh) / tot_hh), "%"),
-    html = paste0("<strong>Jobs sites</strong><br>Not clusters: the nine jobs sites are left out of the clustering and drawn over every version. The pale blob over the middle of the city is the jobs of the city centre only (Old Town, Princes Street, the New Town, Dean Village, Tollcross, the Meadows, Canongate); the households there are clustered like everywhere else. ",
+    html = paste0("<strong>Jobs sites</strong><br>Not clusters: the nine jobs sites are left out of the clustering and drawn over every version. ",
                   "The nine jobs sites are small areas inside South Gyle and Edinburgh Park, Fernieside and Moredun South, Craigleith, Orchard Brae and Crewe Toll, Currie West, East Craigs North, Dalmeny and Newbridge, Blackford, West Mains and Mayfield Road, Broomhouse and Bankhead, and Merchiston and Greenhill.",
                   "<br>All are wider areas with many more jobs than working residents; for the jobs sites I took the least built-up small area in each.",
                   "<br><br>", k100(sum(hj$hh)), " households, ", k100(sum(hj$jobs)), " jobs people travel to"))
@@ -119,15 +118,6 @@ for (i in seq_along(ar)) {
   ar[[i]]$html <- paste0("<strong>", r$dz_name, "</strong><br>", what, "<br><br>", format(r$hh, big.mark = ","), " households, ", format(r$people, big.mark = ","), " residents",
     "<br>About ", k100(r$jobs), " jobs people travel to<br><br>", facts(r))
 }
-# the city-centre jobs as one faint blob under the circles (circle view only), placed at the jobs-weighted middle; its households are clustered as usual
-ctr <- st$site == "city centre"; cs <- st[ctr, ]
-blob <- ar[[which(ctr)[1]]]
-blob$name <- "City-centre jobs"; blob$rings <- list(); blob$only <- "circles"; blob$alpha <- 0.38; blob$zs <- as.list(2:5)   # jobs-site zone at each level
-blob$lat <- round(weighted.mean(cs$lat, cs$jobs), 5); blob$lon <- round(weighted.mean(cs$lon, cs$jobs), 5)
-blob$r <- round(5.5 * sqrt(sum(cs$jobs)))
-blob$html <- paste0("<strong>City-centre jobs</strong><br>Not a cluster: about ", k100(sum(cs$jobs)), " jobs across ", nrow(cs), " small areas, drawn as one faint blob. The ", k100(sum(cs$hh)), " households here are clustered like everyone else (the circles on top).<br><br>",
-  "Residents: ", k100(sum(cs$people)), "<br><br>", facts(cs))
-ar[[length(ar) + 1]] <- blob
 edmap_zones_write("clusters", areas = ar, levels = levels, level = 1, levels_label = "Number of clusters",
   title = "Clusters",
   lede = "Edinburgh's small areas sorted into two to five clusters, each worked out afresh and described by what stands out about it. A look for interesting separations, not general rules.",
@@ -141,7 +131,7 @@ edmap_zones_write("clusters", areas = ar, levels = levels, level = 1, levels_lab
                "Colours follow how alike the clusters are.",
                "Each cluster also shows how firm it is when the data is resampled.",
                "Jobs are people who travel to work in an area (Census 2022, with home working still high), counted for about 110 wider areas and shared out. Area edges are approximate.",
-               "The jobs sites are not a cluster: they are picked by a rule, left out of the clustering, and have not been checked on the ground. The pale blob over the city centre shows its jobs only; its households are clustered like everyone else."),
+               "The jobs sites are not a cluster: they are picked by a rule, left out of the clustering, and have not been checked on the ground."),
   source = "Scotland's Census 2022; Edinburgh collision, hangar and neighbourhood analysis",
   views = list(list(label = "Whole city", bbox = "all"), list(label = "Centre", bbox = c(-3.26, 55.92, -3.13, 55.985))),
   rank_title = "Clusters", stories_title = "About each cluster")
