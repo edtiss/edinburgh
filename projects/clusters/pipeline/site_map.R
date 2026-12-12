@@ -56,7 +56,7 @@ story <- function(nm, gg, rest) {
   switch(nm,
     "Tenement" = sprintf("The classic tenement city: %d%% of households live in flats and half have no car, so a short walk is how most things get done (%d%% walk to work). This is also where the cycle hangar waiting lists are, at about %d times the rate in the rest of the city (%.0f requests per 1,000 households), which points to a lot of latent demand for cycling. Typical wider areas: %s.",
                          flats, walk, hang_x, hang, pl),
-    "Central tenement" = sprintf("The tenements around the centre, where the jobs are. Walking is the main way to work (%d%%) and %d%% rent privately. It is also where the injuries are: collisions cost about \u00a3%s per household, %.1f times the rest of the city and more than anywhere else, which may reflect how many people from elsewhere pass through. Typical wider areas: %s.",
+    "Central tenement" = sprintf("The tenements around the centre, where the jobs are. Walking is the main way to work (%d%%) and %d%% rent privately. It also has more serious road traffic collisions on its streets, for its size, than anywhere else in the city. Typical wider areas: %s.",
                                  walk, priv, pl),
     "Tenement commuters" = sprintf("The tenements out from the centre. More residents are in work here than anywhere else (%d for every 100 people), %d%% can reach everyday needs within a ten-minute walk and %d%% have no car. Cycle hangar requests are among the highest in the city (%.0f per 1,000 households), yet only %d%% cycle to work, which suggests a lot of latent demand for cycling that is waiting for somewhere safe to keep a bike. Typical wider areas: %s.",
                                    wk, w10, noc, hang, cyc, pl),
