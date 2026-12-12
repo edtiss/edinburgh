@@ -1,0 +1,11 @@
+set,sector,sens,other
+all,Council,85,244
+all,Electricity,54,105
+all,Gas,15,15
+all,Telecoms,32,305
+all,Water,60,91
+live,Council,7,8
+live,Electricity,2,17
+live,Gas,2,2
+live,Telecoms,0,7
+live,Water,2,6

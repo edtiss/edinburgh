@@ -133,14 +133,34 @@ edmap_layer <- function(lat, lon, r, fill, alpha = 0.8, stroke = NULL, dash = FA
 edmap_bubbles_write <- function(name, sets, legend, title = NULL, lede = NULL, facts = NULL,
                                 note = NULL, source = NULL, views = NULL, areas = NULL,
                                 landmarks = NULL, rank = list(title = "Biggest places"),
-                                basemap = "auto", sets_label = "Show", groups = NULL, groups_label = "Show", dir = "maps") {
+                                basemap = "auto", sets_label = "Show", groups = NULL, groups_label = "Show", dims = NULL, dir = "maps") {
   dir.create(dir, showWarnings = FALSE, recursive = TRUE)
   if (!is.null(landmarks))                                   # data.frame(name, lat, lon)
     landmarks <- unname(lapply(seq_len(nrow(landmarks)), function(i)
       list(landmarks$name[i], landmarks$lat[i], landmarks$lon[i])))
   cfg <- list(mode = "bubbles", title = title, lede = lede, facts = as.list(facts), note = note,
               source = source, views = views, areas = areas, landmarks = landmarks, rank = rank,
-              basemap = basemap, setsLabel = sets_label, groups = groups, groupsLabel = groups_label, legend = legend, sets = unname(sets))
+              basemap = basemap, setsLabel = sets_label, groups = groups, groupsLabel = groups_label, legend = legend, dims = dims, sets = unname(sets))
+  cfg <- cfg[!vapply(cfg, is.null, logical(1))]
+  jsonlite::write_json(cfg, file.path(dir, paste0(name, ".json")), auto_unbox = TRUE, digits = NA,
+                       null = "null", na = "null")
+  edmap_page(name, title, dir)
+}
+
+# ------------------------------------------------------------------------------
+# edmap_zones_write(): areas filled by which group they belong to (transport zones).
+#   zones: list of list(label, colour, colourDark = NULL, sub = NULL, tag = NULL, html)
+#   levels: instead of zones, a list of list(name, intro, zones = <as above>) for a nested classification;
+#           each area then carries zs = its 0-based zone at every level, and level = which one shows first
+#   areas: edmap_areas(x, name = "name") with each item's $z (0-based zone index) and $html added
+# The side list is the groups; picking one brings it forward and shows its html.
+# ------------------------------------------------------------------------------
+edmap_zones_write <- function(name, zones = NULL, areas, levels = NULL, level = 0, levels_label = "Groups", title = NULL, lede = NULL, facts = NULL, intro = NULL,
+                              note = NULL, source = NULL, views = NULL, rank_title = "Zones", stories_title = NULL, hint = NULL, basemap = "auto", dir = "maps") {
+  dir.create(dir, showWarnings = FALSE, recursive = TRUE)
+  cfg <- list(mode = "zones", title = title, lede = lede, facts = as.list(facts), intro = intro, note = note, source = source,
+              levels = if (!is.null(levels)) unname(lapply(levels, function(l) { l$zones <- unname(l$zones); l })), level = level, levelsLabel = levels_label,
+              views = views, basemap = basemap, rank = list(title = rank_title), storiesTitle = stories_title, hint = hint, zones = if (!is.null(zones)) unname(zones), areas = areas)
   cfg <- cfg[!vapply(cfg, is.null, logical(1))]
   jsonlite::write_json(cfg, file.path(dir, paste0(name, ".json")), auto_unbox = TRUE, digits = NA,
                        null = "null", na = "null")

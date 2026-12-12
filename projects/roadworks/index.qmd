@@ -1,0 +1,208 @@
+---
+title: "Edinburgh's streets, opened and reopened"
+pagetitle: "Roadworks"
+subtitle: "In a year of Edinburgh roadworks, 610 places had works three or more separate times, mostly from more than one sector."
+date: 2026-12-12
+date-modified: 2026-12-10
+categories: [Roads]
+description: "Edinburgh roadworks in the last 12 months and live now: jobs, days of works, repeat works, and pavement against carriageway."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+source("R/edtiss_style.R")
+source("R/edchart.R")
+say <- words("roadworks")
+library(data.table)
+read <- function(f) fread(file.path("projects/roadworks/data", paste0("page_", f, ".csv")))
+SF <- read("sector_flag"); WH <- read("sector_where"); RD <- read("redig_sector"); RT <- read("repeat_totals"); TOT <- read("totals")
+main <- c("Council", "Electricity", "Gas", "Telecoms", "Water")
+pick <- function() cat('```{=html}\n<div class="when-pick"><button type="button" data-when="all">', say("option_all"),
+                    '</button><button type="button" data-when="live">', say("option_live"), '</button></div>\n```\n', sep = "")
+day <- function(x) sub("^0", "", format(as.Date(x), "%d %B %Y"))
+# every figure for one view: "all" (the 12 months) or "live"
+view <- function(s) {
+  sf <- SF[set == s]; rd <- RD[set == s]
+  by <- rbindlist(lapply(main, function(k) sf[sector == k, .(sector = k, jobs = sum(jobs), days = sum(days))]))
+  split <- function(col) lapply(c("Traffic sensitive street", "Other street"), function(f) vapply(main, function(k) sum(sf[sector == k & flag == f][[col]]), 0))
+  list(a = TOT[set == s], rt = RT[set == s], rd = rd, jobs_top = by[order(-jobs)]$sector[1], days_top = by[order(-days)]$sector[1],
+       again_top = rd[order(-(sens + other))]$sector[1], split = split)
+}
+all <- view("all"); live <- view("live")
+# one sentence on which sector leads, worded for whether jobs and days agree
+lead <- function(v, k) if (v$jobs_top == v$days_top) say(paste0(k, "_same"), top = v$jobs_top) else say(paste0(k, "_differ"), jobs_top = v$jobs_top, days_top = tolower(v$days_top))
+# one bar per sector, split into traffic sensitive and other streets
+split_bars <- function(sectors, sens, other, title, subtitle) {
+  o <- order(-(sens + other))
+  m <- cbind("Traffic sensitive street" = sens[o], "Other street" = other[o])
+  edchart_bars(sectors[o], m, colours = c("#CD534C", "#868686"), format = function(v) sig2(v), title = title, subtitle = subtitle, source = "Scottish Road Works Register")
+}
+chart <- function(v, col, title, subtitle) { x <- v$split(col); split_bars(main, x[[1]], x[[2]], title, subtitle) }
+wh <- WH[set == "all"]
+of <- function(v, col = "jobs") sum(wh[where %in% v][[col]])
+foot <- of(c("Footway", "Both")); carr <- of(c("Carriageway", "Both"))
+```
+
+```{=html}
+<style>
+.when-pick { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.when-pick button { background: none; color: inherit; border: 1px solid currentColor; border-radius: 4px; padding: .2rem .8rem; cursor: pointer; opacity: .65; }
+body:not(.when-live) .when-pick [data-when="all"], body.when-live .when-pick [data-when="live"] { opacity: 1; font-weight: 600; }
+body:not(.when-live) .view-live, body.when-live .view-all { display: none; }
+</style>
+<script>
+document.addEventListener("click", e => {
+  const b = e.target.closest(".when-pick button");
+  if (!b) return;
+  const top = b.getBoundingClientRect().top;                      // keep the button where it is while the page above changes
+  document.body.classList.toggle("when-live", b.dataset.when === "live");
+  window.scrollBy({ top: b.getBoundingClientRect().top - top, behavior: "instant" });
+});
+</script>
+```
+
+::: {.callout-note appearance="simple"}
+`r say("status")`
+:::
+
+```{r}
+#| echo: false
+#| results: asis
+pick()
+```
+
+:::: {.view-all}
+`r say("period", from = day(all$a$from), to = day(all$a$asof))`
+
+::: findings
+<div><b>`r sig2(all$a$jobs)`</b><span>`r say("finding_jobs")`</span></div>
+<div class="red"><b>`r sig2(all$a$days)`</b><span>`r say("finding_days", share = sig2(100 * all$a$s_days / all$a$days))`</span></div>
+<div class="yellow"><b>`r sig2(all$rt$three)`</b><span>`r say("finding_again")`</span></div>
+<div><b>`r sig2(foot)`</b><span>`r say("finding_pavement", carr = sig2(carr))`</span></div>
+:::
+::::
+
+:::: {.view-live}
+`r say("period_live", to = day(live$a$asof))`
+
+::: findings
+<div><b>`r sig2(live$a$jobs)`</b><span>`r say("finding_jobs_live")`</span></div>
+<div class="red"><b>`r sig2(live$a$days)`</b><span>`r say("finding_days_live", share = sig2(100 * live$a$s_days / live$a$days))`</span></div>
+<div class="yellow"><b>`r sig2(live$rt$three)`</b><span>`r say("finding_again_live")`</span></div>
+<div><b>`r sig2(live$a$s_jobs)`</b><span>`r say("finding_sensitive_live")`</span></div>
+:::
+::::
+
+`r say("map_link")`
+
+## `r say("heading_measures")`
+
+::: {.view-all}
+`r say("measures", lead = lead(all, "lead"))`
+:::
+
+::: {.view-live}
+`r say("measures_live", lead = lead(live, "lead_live"))`
+:::
+
+`r say("sensitive")`
+
+::: {.panel-tabset}
+## `r say("tab_jobs")`
+
+```{r}
+#| echo: false
+#| results: asis
+pick()
+```
+
+::: {.view-all}
+```{r}
+chart(all, "jobs", say("chart_jobs", top = all$jobs_top), say("chart_jobs_sub"))
+```
+:::
+
+::: {.view-live}
+```{r}
+chart(live, "jobs", say("chart_jobs_live", top = live$jobs_top), say("chart_jobs_live_sub"))
+```
+:::
+
+## `r say("tab_days")`
+
+```{r}
+#| echo: false
+#| results: asis
+pick()
+```
+
+::: {.view-all}
+```{r}
+chart(all, "days", say("chart_days", top = all$days_top), say("chart_days_sub"))
+```
+:::
+
+::: {.view-live}
+```{r}
+chart(live, "days", say("chart_days_live", top = live$days_top), say("chart_days_live_sub"))
+```
+:::
+
+## `r say("tab_again")`
+
+```{r}
+#| echo: false
+#| results: asis
+pick()
+```
+
+::: {.view-all}
+```{r}
+split_bars(all$rd$sector, all$rd$sens, all$rd$other, say("chart_again", top = all$again_top), say("chart_again_sub"))
+```
+:::
+
+::: {.view-live}
+```{r}
+split_bars(live$rd$sector, live$rd$sens, live$rd$other, say("chart_again_live", top = live$again_top), say("chart_again_live_sub"))
+```
+:::
+:::
+
+## `r say("heading_where")`
+
+`r say("where", foot = sig2(foot), carr = sig2(carr), foot_days = sig2(of(c("Footway", "Both"), "days")), carr_days = sig2(of(c("Carriageway", "Both"), "days")))`
+
+```{r}
+#| include: false
+# one row per utility sector, pavement against carriageway, by jobs or by days
+pave <- function(col, title, subtitle) {
+  w <- wh[sector %in% setdiff(main, "Council"), .(Pavement = sum(get(col)[where %in% c("Footway", "Both")]), Carriageway = sum(get(col)[where %in% c("Carriageway", "Both")])), by = sector][order(-Pavement)]
+  edchart_groups(w$sector, as.matrix(w[, .(Pavement, Carriageway)]), colours = c("#0073C2", "#EFC000"), format = function(v) sig2(v),
+                 title = say(title, top = w$sector[1]), subtitle = say(subtitle), source = "Scottish Road Works Register")
+}
+```
+
+::: {.panel-tabset}
+## `r say("tab_jobs")`
+
+```{r}
+pave("jobs", "chart_where", "chart_where_sub")
+```
+
+## `r say("tab_days")`
+
+```{r}
+pave("days", "chart_where_days", "chart_where_days_sub")
+```
+:::
+
+## `r say("heading_method")`
+
+`r say("method")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+`r say("sources")`
+:::

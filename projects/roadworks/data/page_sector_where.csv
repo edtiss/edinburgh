@@ -1,0 +1,48 @@
+set,sector,where,jobs,days
+all,Electricity,Both,220,5565
+all,Gas,Both,167,4471
+all,Gas,Carriageway,110,1839
+all,Gas,No excavation,92,1477
+all,Water,Carriageway,629,4329
+all,Telecoms,Carriageway,227,943
+all,Electricity,Carriageway,163,2726
+all,Water,Footway,632,4833
+all,Water,Both,184,2394
+all,Electricity,Not recorded,100,2673
+all,Council,No excavation,892,18465
+all,Gas,Footway,222,3464
+all,Council,Not recorded,2472,25198
+all,Electricity,Footway,927,10684
+all,Telecoms,Footway,1835,6431
+all,Rail,Not recorded,2,730
+all,Water,No excavation,361,3204
+all,Rail,No excavation,56,217
+all,Telecoms,Both,145,931
+all,Electricity,No excavation,274,3642
+all,Telecoms,No excavation,928,3136
+all,Gas,Not recorded,41,907
+all,Water,Not recorded,38,786
+all,Telecoms,Verge or cycleway,158,464
+all,Other,Not recorded,4,14
+all,Other,No excavation,11,31
+all,Other,Both,1,17
+all,Water,Verge or cycleway,37,279
+all,Other,Footway,11,15
+all,Gas,Verge or cycleway,4,74
+all,Electricity,Verge or cycleway,54,570
+all,Other,Carriageway,9,20
+all,Other,Verge or cycleway,3,3
+all,Telecoms,Not recorded,35,152
+live,Electricity,Not recorded,64,2782
+live,Rail,Not recorded,2,978
+live,Council,Not recorded,52,5705
+live,Water,No excavation,10,1526
+live,Electricity,No excavation,8,617
+live,Gas,Not recorded,26,762
+live,Water,Not recorded,30,860
+live,Telecoms,No excavation,2,77
+live,Telecoms,Not recorded,23,91
+live,Council,No excavation,295,15730
+live,Gas,Carriageway,1,53
+live,Gas,No excavation,1,2
+live,Electricity,Carriageway,1,7

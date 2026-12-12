@@ -1,0 +1,15 @@
+{
+  "hash": "93ff05146a7379f26ec07b96c50f3f81",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"Roadworks: interactive map\"\ndescription: \"Where Edinburgh's roadworks were in the last 12 months and are now, by days of works or number of times.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/roadworks.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"roadworks\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

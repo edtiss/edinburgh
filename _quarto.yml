@@ -92,6 +92,10 @@ website:
             href: projects/justeat/map.qmd
       - text: "Other stuff"
         menu:
+          - text: "Roadworks"
+            href: projects/roadworks/index.qmd
+          - text: "Roadworks map"
+            href: projects/roadworks/map.qmd
           - text: "Car ownership"
             href: projects/cars/index.qmd
           - text: "Parking"

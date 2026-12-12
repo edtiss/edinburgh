@@ -1,0 +1,26 @@
+set,sector,flag,jobs,days
+all,Electricity,Traffic sensitive street,536,7222
+all,Gas,Other street,451,8837
+all,Gas,Traffic sensitive street,185,3395
+all,Water,Other street,1278,10424
+all,Telecoms,Other street,2741,10346
+all,Electricity,Other street,1202,18638
+all,Telecoms,Traffic sensitive street,587,1711
+all,Water,Traffic sensitive street,603,5401
+all,Council,Other street,2439,29929
+all,Rail,Other street,31,829
+all,Council,Traffic sensitive street,925,13734
+all,Rail,Traffic sensitive street,27,118
+all,Other,Other street,21,74
+all,Other,Traffic sensitive street,18,26
+live,Electricity,Other street,59,2156
+live,Electricity,Traffic sensitive street,14,1250
+live,Rail,Other street,2,978
+live,Council,Other street,233,14663
+live,Council,Traffic sensitive street,114,6772
+live,Water,Traffic sensitive street,12,1046
+live,Gas,Other street,23,784
+live,Water,Other street,28,1340
+live,Telecoms,Traffic sensitive street,3,48
+live,Telecoms,Other street,22,120
+live,Gas,Traffic sensitive street,5,33

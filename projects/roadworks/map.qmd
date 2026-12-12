@@ -1,0 +1,17 @@
+---
+title: "Roadworks: interactive map"
+description: "Where Edinburgh's roadworks were in the last 12 months and are now, by days of works or number of times."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edmap.R")
+```
+
+```{r map-embed}
+#| echo: false
+edmap_embed("roadworks", fill = TRUE)
+```
