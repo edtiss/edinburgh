@@ -12,3 +12,6 @@ body.about-map main.content { background: var(--bs-body-bg); border: 1px solid v
 
 /* the castle by the front page title */
 body.front-page h1.title::before { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-right: .35em; vertical-align: -.12em; background: url("castle.svg") center / contain no-repeat; }
+
+/* on a phone the top bar already says edtiss/Edinburgh, so the front page skips its big title */
+@media (max-width: 767.98px) { body.front-page #title-block-header { display: none; } }

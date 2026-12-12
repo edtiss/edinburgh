@@ -418,3 +418,6 @@ body.quarto-dark .quarto-color-scheme-toggle::after { content: "Light"; }
 
 // front page pictures take on the page colour: white becomes paper, near-black becomes the dark page
 .front .pic img { mix-blend-mode: multiply; }
+
+// the light/dark button sits level with the title and search icon, not at the top of its holder
+.navbar .quarto-navbar-tools { display: flex; align-items: center; }
