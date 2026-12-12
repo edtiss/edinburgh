@@ -37,8 +37,7 @@ facts <- function(g) paste0(
   "No car: ", pct(g$no_car, g$hh), "%<br>Flats: ", pct(g$flats, g$hh), "%<br>Social renting: ", pct(g$social, g$hh), "%, private renting: ", pct(g$private, g$hh),
   "%<br>To work: walk ", pct(g$walk, g$trav), "%, cycle ", pct(g$cycle, g$trav), "%, bus ", pct(g$bus, g$trav), "%, car ", pct(g$car, g$trav),
   "%<br>Workers per 100 residents: ", pct(g$workers, g$people), "<br>Everyday needs within a 10-minute walk: ", pct(g$walk15, g$hh),
-  "%<br>On low traffic streets: ", pct(g$lowtraf, g$hh), "%<br>Hangar requests per 1,000 households: ", signif(1000 * sum(g$req) / sum(g$hh), 2),
-  "<br>Injury collision cost per household: &pound;", k100(sum(g$coll) / sum(g$hh)))
+  "%<br>On low traffic streets: ", pct(g$lowtraf, g$hh), "%<br>Hangar requests per 1,000 households: ", signif(1000 * sum(g$req) / sum(g$hh), 2))
 st <- st_drop_geometry(s)
 hub <- st$hub
 tot_hh <- sum(st$hh)
