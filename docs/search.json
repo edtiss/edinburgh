@@ -399,6 +399,13 @@
     "text": "Commutes to and from each area, from the 2022 census adjusted to 2024.\n\n\n\nFull screen"
   },
   {
+    "objectID": "projects/clusters/map.html",
+    "href": "projects/clusters/map.html",
+    "title": "Clusters: interactive map",
+    "section": "",
+    "text": "Experimental. These clusters are a way of seeing patterns, not rules. The city changes gradually from one kind of area to the next, so the edges between clusters are soft.\n\n\n\n\n\n\nFull screen"
+  },
+  {
     "objectID": "projects/cars/index.html",
     "href": "projects/cars/index.html",
     "title": "Almost two in five Edinburgh households have no car or van",
@@ -481,6 +488,48 @@
     "title": "Bus speeds",
     "section": "",
     "text": "Coming soon.\n\n\n\nThe plan is to analyse bus speeds across Edinburgh."
+  },
+  {
+    "objectID": "projects/clusters/index.html",
+    "href": "projects/clusters/index.html",
+    "title": "Clusters",
+    "section": "",
+    "text": "Experimental. These clusters are a way of seeing patterns, not rules. The city changes gradually from one kind of area to the next, so the edges between clusters are soft.\nIf you sort Edinburgh’s census data zones by how people live and get around, a few clusters show up. A cluster is a set of areas that look alike on car ownership, tenure, house type, how people get to work, jobs, cycle hangar requests, collisions, low traffic streets and what is within a short walk. The interesting part is what separates them.\nExplore the map, with two to five clusters and every small area."
+  },
+  {
+    "objectID": "projects/clusters/index.html#three-clusters",
+    "href": "projects/clusters/index.html#three-clusters",
+    "title": "Clusters",
+    "section": "Three clusters",
+    "text": "Three clusters\nThe clearest picture is three clusters.\n\n\n\n\n\n\n\n\n\n\n\n\nTenement\nBus-reliant\nCar suburbia\n\n\n\n\nHouseholds\n90,000\n60,000\n85,000\n\n\nNo car\n50%\n48%\n18%\n\n\nLive in flats\n90%\n73%\n29%\n\n\nRent from council or housing association\n11%\n38%\n6%\n\n\nWalk to work\n34%\n13%\n11%\n\n\nCycle to work\n8%\n4%\n6%\n\n\nBus to work\n23%\n35%\n19%\n\n\nDrive to work\n29%\n45%\n59%\n\n\nEveryday needs within a 10-minute walk\n72%\n45%\n24%\n\n\nHangar requests per 1,000 households\n20\n1.8\n1.6\n\n\nJobs\n88,000\n25,000\n34,000\n\n\n\n\n\nShares of households, except travel to work, which is of people who travel to work. Jobs are people travelling to work in the area.\nTenement. Flats, often with no car, and a short walk to most things. This is also where households ask for cycle hangars, which points to a lot of latent demand for cycling. For example Tollcross, Bruntsfield, Hillside and Calton Hill, Marchmont West.\nBus-reliant. About as likely to be without a car as the tenements, but with less on the doorstep, so the bus does more of the work. Social renting is much more common. For example Muirhouse, Stenhouse and Saughton Mains, Gracemount, Southhouse and Burdiehouse, Granton and Royston Mains.\nCar suburbia. Houses, cars and driving to work. The most low traffic streets, mostly because of how the streets were laid out, but the least within a short walk. For example Balerno, Comiston and Swanston, Fairmilehead, Blackhall."
+  },
+  {
+    "objectID": "projects/clusters/index.html#four-and-five-clusters",
+    "href": "projects/clusters/index.html#four-and-five-clusters",
+    "title": "Clusters",
+    "section": "Four and five clusters",
+    "text": "Four and five clusters\nEach number of clusters is worked out from scratch. With four, the tenements split into central tenements (around the Old Town, Tollcross and Marchmont) and tenement commuters (such as Stockbridge, Broughton and Pilrig). With five, a group of inner-ring owners appears: mostly owner-occupiers, who cycle to work more than any other cluster."
+  },
+  {
+    "objectID": "projects/clusters/index.html#jobs-sites-and-the-city-centre",
+    "href": "projects/clusters/index.html#jobs-sites-and-the-city-centre",
+    "title": "Clusters",
+    "section": "Jobs sites and the city centre",
+    "text": "Jobs sites and the city centre\nNine small areas that look like business parks, hospitals and campuses are left out of the clustering, because few people live in them. The city centre’s households are clustered like everyone else, and its jobs are shown on the map as a pale circle."
+  },
+  {
+    "objectID": "projects/clusters/index.html#how-far-to-trust-it",
+    "href": "projects/clusters/index.html#how-far-to-trust-it",
+    "title": "Clusters",
+    "section": "How far to trust it",
+    "text": "How far to trust it\nTwo and three clusters come out the same way when the areas are resampled. Four and five are less firm. No number of clusters separates the city cleanly: on a measure where 1 is perfectly separate, three clusters score 0.22."
+  },
+  {
+    "objectID": "projects/clusters/index.html#method",
+    "href": "projects/clusters/index.html#method",
+    "title": "Clusters",
+    "section": "Method",
+    "text": "Method\n\n\n\n\n\n\nAreas. 644 census data zones are clustered; nine jobs sites are left out.\nMeasures. Car-free households, social and private renting, flats, how people get to work, workers per resident and jobs in the wider area (all Scotland’s Census 2022); cycle hangar requests; the cost of injury collisions; households on low traffic streets and with everyday needs within a 10-minute walk.\nClustering. Each number of clusters is a separate k-means run on the standardised measures. A cluster is described by what stands out about it compared with the rest of the city. The names are my own shorthand.\nLimits. The census was taken in March 2022, when more people than usual worked from home. Travel to work leaves out school, shopping and leisure trips. Each cluster is an average, not a description of every household. “Wannabe cyclists” means households asking for a cycle hangar space, some of whom already cycle. Requests also reflect where hangars are known about. Jobs are counted for wider areas and shared out, so are rough. Area edges on the map are approximate, and the jobs sites have not been checked on the ground."
   },
   {
     "objectID": "projects/commuting/index.html",
