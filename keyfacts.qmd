@@ -1,0 +1,22 @@
+---
+title: "Key facts"
+subtitle: "Headline figures from across the site, each with a link to the evidence behind it."
+toc: false
+page-layout: full
+execute:
+  freeze: false
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("home")
+```
+
+```{r evidence}
+#| output: asis
+source("R/evidence.R")
+evidence_cards()
+```
+
+`r say("outro")`

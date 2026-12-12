@@ -1,5 +1,5 @@
 # ==============================================================================
-# evidence.R - the home page: one card per headline figure.
+# evidence.R - the Key facts page: one card per headline figure.
 # Numbers are read from each project's data, so they update when the data does.
 # To add evidence, add one card() to the list in evidence_cards(). @edtiss
 # ==============================================================================
@@ -35,9 +35,18 @@ evidence_cards <- function() {
   renters <- function(y) ten$percent[ten$year == y] / 100 * dw$households[dw$year == y]
   rent_x <- paste0(formatC(renters(2024) / renters(2001), format = "f", digits = 1), "x")
 
+  # roadworks: places dug three or more times, and the share of days on traffic sensitive streets
+  rw_tot <- csv("roadworks", "data", "page_totals.csv"); rw_tot <- rw_tot[rw_tot$set == "all", ]
+  rw_rep <- csv("roadworks", "data", "page_repeat_totals.csv"); rw_rep <- rw_rep[rw_rep$set == "all", ]
+  # clusters: read from the map, at three clusters, so the figures match what the map shows
+  cl <- jsonlite::read_json("maps/clusters.json")$levels[[2]]$zones
+  cl_lab <- vapply(cl, `[[`, "", "label"); cl_story <- vapply(cl, function(z) if (is.null(z$story)) "" else z$story, "")
+  cars_share <- cl[[which(cl_lab == "Cul-de-sacs and cars")]]$tag
+  stair_x <- sub(".*at about ([0-9]+) times the rate.*", "\\1", cl_story[cl_lab == "Tenement town"])
+
   # the commuting headline figures are fixed in the analysis repo
-  card <- function(topic, figure, claim, note, slug, map = TRUE)
-    list(topic = topic, figure = figure, claim = claim, note = note, slug = slug, map = map)
+  card <- function(topic, figure, claim, note, slug, map = TRUE, page = paste0("projects/", slug, "/index.html"))
+    list(topic = topic, figure = figure, claim = claim, note = note, slug = slug, map = map, page = page)
   cards <- list(
     card("Walking and cycling", n(stops$cyclist_pedestrian_within_100m), say("card_floating"), "2021 to 2025", "picardy", map = FALSE),
     card("Walking and cycling", paste0(formatC(mean_of(yr) / mean_of("2022"), format = "f", digits = 1), "x"),
@@ -58,10 +67,14 @@ evidence_cards <- function() {
     card("Walking and cycling", near_pct("walk"), say("card_near_walk"), "Basic needs, 2022 census", "neighbourhoods"),
     card("Traffic", paste0(round(100 * low$low_traffic / low$households), "%"), say("card_low_traffic"),
          "Experimental estimate, 2022 census", "neighbourhoods"),
-    card("Housing", rent_x, say("card_private_rent"), "Survey estimate, 2024 against 2001", "housing", map = FALSE))
+    card("Housing", rent_x, say("card_private_rent"), "Survey estimate, 2024 against 2001", "housing", map = FALSE),
+    card("Traffic", n(rw_rep$three), say("card_roadworks_repeat"), paste0("Draft, ", format(as.Date(rw_tot$from), "%B %Y"), " to ", format(as.Date(rw_tot$asof), "%B %Y")), "roadworks"),
+    card("Traffic", paste0(round(100 * rw_tot$s_days / rw_tot$days), "%"), say("card_roadworks_sensitive"), "Draft, last 12 months", "roadworks"),
+    card("Traffic", cars_share, say("card_clusters_cars"), "Experimental, three clusters", "clusters", map = FALSE, page = "projects/clusters/map.html"),
+    card("Cycle parking", paste0(stair_x, "x"), say("card_clusters_hangars"), "Experimental, three clusters", "clusters", map = FALSE, page = "projects/clusters/map.html"))
 
   one <- function(x) {
-    page <- paste0("projects/", x$slug, "/index.html")
+    page <- x$page
     paste0(
       '<article class="evidence" data-topic="', x$topic, '">',
       '<span class="topic">', x$topic, "</span>",
@@ -73,5 +86,5 @@ evidence_cards <- function() {
       if (x$map) paste0('<a href="projects/', x$slug, '/map.html">Map</a>') else "",
       '</div></article>')
   }
-  cat('```{=html}\n<div class="evidence-grid">', paste(vapply(cards, one, ""), collapse = "\n"), '</div>\n```\n', sep = "")
+  cat('```{=html}\n<div class="evidence-grid three">', paste(vapply(cards, one, ""), collapse = "\n"), '</div>\n```\n', sep = "")
 }

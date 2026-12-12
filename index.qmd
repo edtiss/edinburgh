@@ -1,8 +1,9 @@
 ---
-words-version: 4b098efba454da29ba53fe0b32e3893f
+words-version: 2f9a8581730250165352ba4df30525ab
 title: "edtiss/Edinburgh"
 toc: false
-body-classes: about-map            # the map behind the page, as on About: assets/background.css
+page-layout: full
+body-classes: about-map front-page # the map behind the page, as on About; the castle by the title: assets/background.css
 execute:
   freeze: false
 ---
@@ -13,11 +14,13 @@ source("R/words.R")
 say <- words("home")
 ```
 
-```{r evidence}
+```{r front}
 #| output: asis
-source("R/evidence.R")
-evidence_cards()
+source("R/frontpage.R")
+front_page(lead = trimws(say("lead")))
 ```
+
+The headline figures from every page are together on one page: [Key facts](keyfacts.qmd).
 
 `r say("disclaimer")`
 

@@ -22,3 +22,11 @@ projects/commuting/pipeline/_work/
 
 # private live-data report (no permission to publish)
 live_private/
+# live-data working files (per-trip positions) and results, same reason
+projects/bus-speeds/pipeline/_work_live*/
+projects/bus-speeds/pipeline/run_live*.log
+projects/bus-speeds/data/*_live*.csv
+projects/bus-speeds/check_map_live_*
+
+# commuting front picture: extra routes cached locally (projects/commuting/pipeline/front_picture.R)
+projects/commuting/data/front_paths*.rds

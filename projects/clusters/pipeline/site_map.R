@@ -79,7 +79,9 @@ for (li in 1:4) {
     nm <- if ("Social renters" %in% tt$phrase) "Bus-reliant" else if ("House dwellers" %in% tt$phrase) "Car suburbia"
           else if ("Owner-occupiers" %in% tt$phrase) "Inner-ring owners" else if ("Workers" %in% tt$phrase) "Tenement commuters"
           else if (k >= 4) "Central tenement" else "Tenement"
-    label <- nm
+    # the names readers see; nm above picks the description
+    label <- c("Tenement" = "Tenement town", "Central tenement" = "Pavement pounders", "Tenement commuters" = "Bikes in the stairwell",
+               "Bus-reliant" = "Lothian riders", "Inner-ring owners" = "@edtiss utopia", "Car suburbia" = "Cul-de-sacs and cars")[[nm]]
     list(label = label, colour = cols[[g]][1], colourDark = cols[[g]][2], story = story(nm, gg, st[!hub & lab != g, ]),
          tag = paste0(round(100 * sum(gg$hh) / tot_hh), "%"),
          html = paste0("<strong>", label, "</strong><br>", traits, "<br><br>", k100(sum(gg$hh)), " households, ", k100(sum(gg$people)), " residents<br>About ", k100(sum(gg$jobs)),
@@ -98,12 +100,14 @@ for (li in 1:4) {
                   "<br><br>", k100(sum(hj$hh)), " households, ", k100(sum(hj$jobs)), " jobs people travel to"))
   zs[, li] <- ifelse(hub, length(zones) - 1L, match(lab, gid) - 1L)
   q <- tq[tq$groups == k, ]
-  same <- if (k == 2) "" else paste0("<br>How alike this is to the ", k - 1, "-cluster version: ", sprintf("%.2f", q$agreement_with_previous), " (1 would mean one cluster had simply split in two).")
+  # plain words for the quality figures; the figures themselves are explained in the note at the bottom
+  apart <- if (q$silhouette >= 0.5) "clearly separate" else if (q$silhouette >= 0.25) "fairly distinct, with a good deal of overlap" else "not sharply separate: they shade into one another"
+  firm <- if (q$least_stable >= 0.75) "Every cluster holds up when the data is resampled." else "Not every cluster holds up when the data is resampled."
+  same <- if (k == 2) "" else if (q$agreement_with_previous >= 0.8) paste0(" Compared with ", k - 1, " clusters, this mostly splits one cluster in two.") else
+    paste0(" Compared with ", k - 1, " clusters, the areas regroup rather than one cluster simply splitting.")
   levels[[li]] <- list(name = as.character(k), zones = zones,
-    intro = paste0("Edinburgh's small areas sorted into ", k, " clusters, worked out afresh for this number. Each cluster is described by what stands out about it compared with the rest of the city ",
-                   "(the number in brackets is how far, in city-wide standard deviations; 0.8 or more is a large difference; for a label that combines two measures it is their average). ",
-                   "Clusters with similar colours are alike on the measures.",
-                   "<br><br>How clearly the clusters separate: ", signif(q$silhouette, 2), " out of 1 (0.5 or more would be clear clusters; below 0.25 they blur into each other). Least firm cluster: ", verdict(q$least_stable), " (", sprintf("%.2f", q$least_stable), ").", same))
+    intro = paste0("Edinburgh's small areas sorted into ", k, " clusters. Under each is what stands out about it compared with the rest of the city. Clusters in similar colours are alike.",
+                   "<br><br>These ", k, " clusters are ", apart, ". ", firm, same))
 }
 ar <- edmap_areas(s |> mutate(name = dz_name), name = "name", tolerance_m = 15)
 size <- pmax(st$people, st$jobs)
@@ -121,16 +125,17 @@ edmap_zones_write("clusters", areas = ar, levels = levels, level = 1, levels_lab
   title = "Clusters",
   lede = "Edinburgh's small areas sorted into two to five clusters, each worked out afresh and described by what stands out about it. A look for interesting separations, not general rules.",
   hint = "Each circle is a small area, sized by its residents or the jobs people travel to, whichever is larger. Click a cluster in the list, or a circle on the map, for its figures.",
-  note = paste("Experimental. The clusters come from sorting", sum(!hub), "census data zones on fifteen measures: jobs, car ownership, tenure, house type, how people get to work, workers per resident,",
-               "cycle hangar requests, collision cost, low traffic streets and 20-minute neighbourhoods. Each number of clusters is a fresh clustering, so clusters can regroup from one to the next.",
-               "These are interesting separations, not general rules. The data runs as a gradient with no sharp gaps (clearly separate clusters would score 0.5 or more on the separation figure; the best here is 0.25),",
-               "so where one cluster ends and the next begins is partly a choice. Read what separates the clusters, not the lines between them.",
-               "I stopped at five: a sixth cluster only splits off a further small group (", min(tq$smallest_group[tq$groups == 6]), " areas) and the separation falls to ", signif(tq$silhouette[tq$groups == 6], 2), ".",
-               "The names are my shorthand. Under each is what stands out about it; labels that combine two measures (20-minute walkers, bus dependent, drivers) are used only when both parts stand out. Wannabe cyclists are households asking the council for a cycle hangar space.",
-               "Colours follow how alike the clusters are.",
-               "Each cluster also shows how firm it is when the data is resampled.",
-               "Jobs are people who travel to work in an area (Census 2022, with home working still high), counted for about 110 wider areas and shared out. Area edges are approximate.",
-               "The jobs sites are not a cluster: they are picked by a rule, left out of the clustering, and have not been checked on the ground."),
+  note = paste0("The detail: I sorted ", sum(!hub), " census data zones on fifteen measures (jobs, car ownership, tenure, house type, how people get to work, workers per resident, ",
+               "cycle hangar requests, collision cost, low traffic streets and 20-minute neighbourhoods) using k-means clustering, starting afresh for each number of clusters, so clusters can regroup from one number to the next. ",
+               "<br><br>",
+               "Edinburgh's areas shade into one another rather than falling into neat groups. A standard score for how separate clusters are runs from 0 to 1, where 0.5 or more means clearly separate; the best here is ",
+               signif(max(tq$silhouette[tq$groups <= 5]), 2), ". So read what separates the clusters, not the exact lines between them. I stopped at five, as a sixth only splits off a small group of ",
+               min(tq$smallest_group[tq$groups == 6]), " areas and the clusters blur further (", signif(tq$silhouette[tq$groups == 6], 2), ").<br><br>",
+               "The number in brackets after each trait is how far the cluster is from the city average, in standard deviations: 0.8 or more is a big difference. Labels that combine two measures ",
+               "(20-minute walkers, bus dependent, drivers) are used only when both parts stand out, and the number is their average. \"Wannabe cyclists\" are households asking the council for a cycle hangar space. ",
+               "Each cluster also shows how firm it is when the data is resampled.<br><br>",
+               "Jobs are people who travel to work in an area (Census 2022, when home working was still high), counted for about 110 wider areas and shared out. Area edges are approximate. ",
+               "The jobs sites are picked by a rule, left out of the clustering, and have not been checked on the ground."),
   source = "Scotland's Census 2022; Edinburgh collision, hangar and neighbourhood analysis",
   views = list(list(label = "Whole city", bbox = "all"), list(label = "Centre", bbox = c(-3.26, 55.92, -3.13, 55.985))),
   rank_title = "Clusters", stories_title = "About each cluster")

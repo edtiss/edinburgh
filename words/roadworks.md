@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ status
-Draft. See the method at the bottom.
+This page is a draft. How the figures are worked out is under Method at the bottom.
 
 @@ option_all
 Last 12 months
@@ -11,10 +11,10 @@ Last 12 months
 Live now
 
 @@ period
-{from} to {to}.
+These figures cover {from} to {to}.
 
 @@ period_live
-Jobs still open in the register on {to}.
+These are the jobs still open in the register on {to}.
 
 @@ finding_jobs
 roadworks jobs
@@ -41,13 +41,13 @@ jobs in the pavement, against {carr} in the carriageway
 of the live jobs are on traffic sensitive streets
 
 @@ map_link
-See where the works were on the [map](map.qmd).
+The [map](map.qmd) shows where the works were.
 
 @@ heading_measures
 Jobs, days and repeat works
 
 @@ measures
-{lead} A third measure is who returns to the same place. The chart counts a place for a sector only where one organisation in it had works there on two or more separate occasions, so nobody is counted for works that somebody else did later.
+{lead} The third tab shows repeat works: places where the same organisation came back to dig again. A place only counts if one organisation had works there on two or more separate occasions, so no one is counted for works that somebody else did later.
 
 @@ lead_same
 {top} had both the most jobs and the most days of works.
@@ -62,10 +62,10 @@ How the sectors compare depends on what is counted. {jobs_top} had the most jobs
 {jobs_top} has the most live jobs, and {days_top} the most days so far on them.
 
 @@ measures_live
-{lead} The last chart shows where the organisation working there now has already had works at the same place in the last 12 months.
+{lead} The third tab shows live works at places where the same organisation has already had works in the last 12 months.
 
 @@ sensitive
-Traffic sensitive streets are officially classed as those where works are likely to cause most disruption. They are shown in red.
+Traffic sensitive streets, shown in red, are the ones officially classed as where works are likely to cause the most disruption.
 
 @@ tab_jobs
 Jobs

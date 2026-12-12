@@ -4,6 +4,9 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 @@ title
 edtiss/Edinburgh
 
+@@ lead
+powderhall
+
 @@ disclaimer
 This website contains independent analysis undertaken in a personal capacity, using publicly available data that anyone can access. All views, findings and conclusions are my own and do not represent those of my employer or any other organisation.
 
@@ -50,3 +53,15 @@ Households living on a low traffic street (experimental).
 
 @@ card_private_rent
 The number of households renting privately, compared with 2001.
+
+@@ card_roadworks_repeat
+Places where roads or pavements were dug up three or more separate times in a year.
+
+@@ card_roadworks_sensitive
+Share of days of roadworks on traffic sensitive streets, where works cause the most disruption.
+
+@@ card_clusters_cars
+Share of Edinburgh households in "Cul-de-sacs and cars" areas, where most people drive to work.
+
+@@ card_clusters_hangars
+The rate of cycle hangar requests in "Tenement town" areas, compared with the rest of the city.

@@ -30,6 +30,9 @@ view <- function(s) {
        again_top = rd[order(-(sens + other))]$sector[1], split = split)
 }
 all <- view("all"); live <- view("live")
+# the sector as it reads in a sentence: "The council had the most jobs", not "Council had"
+nm <- function(x) ifelse(x == "Council", "The council", x)
+for (v in c("jobs_top", "days_top", "again_top")) { all[[v]] <- nm(all[[v]]); live[[v]] <- nm(live[[v]]) }
 # one sentence on which sector leads, worded for whether jobs and days agree
 lead <- function(v, k) if (v$jobs_top == v$days_top) say(paste0(k, "_same"), top = v$jobs_top) else say(paste0(k, "_differ"), jobs_top = v$jobs_top, days_top = tolower(v$days_top))
 # one bar per sector, split into traffic sensitive and other streets

@@ -20,7 +20,7 @@ $code-block-bg: #12212B;
 
 /*-- scss:rules --*/
 .navbar { border-bottom: 1px solid #253946; }
-.navbar-brand .navbar-title { font-weight: 700; }
+.navbar-brand .navbar-title { font-weight: 400; }
 @media (max-width: 575.98px) { .navbar-brand .navbar-title { font-size: clamp(14px, 4.1vw, 1.25rem); letter-spacing: -0.01em; } }
 .findings > div { border-top-color: #7AA6DC; }
 .findings > div.red { border-top-color: #CD534C; }
@@ -65,3 +65,14 @@ $code-block-bg: #12212B;
 .evidence[data-topic="Safer streets"] { --tint: #CD534C; }
 .evidence[data-topic="Traffic"] { --tint: #EFC000; }
 .evidence[data-topic="Cycle parking"] { --tint: #7AA6DC; }
+
+// grouped menus: each project name is a small heading, with its pages indented under it
+.navbar .dropdown-menu .dropdown-header { font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #96A9B6; padding: .45rem 1rem .1rem; }
+.navbar .dropdown-menu .dropdown-header ~ li > .dropdown-item { padding-left: 1.75rem; }
+
+// newspaper front page, dark
+.front .kicker { color: #E87C77; }
+.front .stand { color: #96A9B6; }
+.minor-grid .minor-head { color: #96A9B6; }
+
+.front .pic img { mix-blend-mode: lighten; }

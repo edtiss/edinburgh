@@ -26,7 +26,7 @@ $code-block-bg: #f6f7f8;
 h1.title, .quarto-title h1 { letter-spacing: -0.015em; text-wrap: balance; }
 .quarto-title .subtitle, .lead { color: #5d6a75; }
 .navbar { border-bottom: 1px solid #e6e9ec; }
-.navbar-brand .navbar-title { font-weight: 700; }
+.navbar-brand .navbar-title { font-weight: 400; }
 // Phones: shrink the site name with the screen so it fits instead of ending in "..."
 @media (max-width: 575.98px) { .navbar-brand .navbar-title { font-size: clamp(14px, 4.1vw, 1.25rem); letter-spacing: -0.01em; } }
 h2 { margin-top: 2.2rem; letter-spacing: -0.01em; }
@@ -354,3 +354,67 @@ body.quarto-dark .quarto-color-scheme-toggle::after { content: "Light"; }
 .evidence[data-topic="Safer streets"] { --tint: #CD534C; }
 .evidence[data-topic="Traffic"] { --tint: #EFC000; }
 .evidence[data-topic="Cycle parking"] { --tint: #003C67; }
+
+/* box and whisker charts (edchart_box) */
+.edc-box { position: relative; display: block; height: 24px; width: calc(100% - 9.5em); flex: none; }
+.edc-box i { position: absolute; display: block; }
+.edc-box i.w { top: 50%; height: 2px; margin-top: -1px; background: currentColor; opacity: .55; }
+.edc-box i.b { top: 3px; bottom: 3px; background: var(--c); border-radius: 3px; }
+.edc-box i.m { top: 1px; bottom: 1px; width: 3px; margin-left: -1px; background: #fff; border-radius: 1px; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.edc-box b.g { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(128,140,150,.25); }
+.edc-axis { height: 1.4em; }
+.edc-axis em { position: absolute; top: 2px; transform: translateX(-50%); font-style: normal; font-size: .78rem; opacity: .7; }
+.edc-boxes .edc-val { font-size: .82rem; }
+
+/* scatter charts (edchart_scatter) */
+.edc-plot > i.pt { width: 12px; height: 12px; margin: -6px 0 0 -6px; opacity: .85; border: 1px solid rgba(255,255,255,.55); box-sizing: border-box; }
+.edc-gx { position: absolute; top: 0; bottom: 0; border-left: 1px solid rgba(128,140,150,.2); }
+.edc-pl { position: absolute; transform: translate(10px, -50%); font-size: .74rem; white-space: nowrap; opacity: .85; pointer-events: none; }
+.edc-ylab { font-size: .8rem; opacity: .7; margin: 0 0 6px -3em; }
+.edc-xlab { text-align: center; font-size: .8rem; opacity: .7; }
+.edc-pl.l { transform: translate(calc(-100% - 10px), -50%); }
+
+// grouped menus: each project name is a small heading, with its pages indented under it
+.navbar .dropdown-menu .dropdown-header { font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #5d6a75; padding: .45rem 1rem .1rem; }
+.navbar .dropdown-menu .dropdown-header ~ li > .dropdown-item { padding-left: 1.75rem; }
+
+// the Key facts page: three columns on a wide screen
+.evidence-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 991.98px) { .evidence-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .evidence-grid.three { grid-template-columns: 1fr; } }
+
+// Home page: laid out like a newspaper's front page (R/frontpage.R)
+.front { margin: .5rem 0 2rem; }
+.front h2 { font-family: "Source Serif 4", Georgia, serif; border: 0; margin: .25rem 0 .4rem; padding: 0; line-height: 1.2; }
+.front h2 a { color: inherit; text-decoration: none; }
+.front h2 a:hover { text-decoration: underline; }
+.front .kicker { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #CD534C; }
+.front .stand { margin: 0 0 .5rem; color: #5d6a75; }
+.front .more { margin: 0; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.front .more a:first-child { font-weight: 600; }
+.front .pic img { width: 100%; display: block; border-radius: 6px; object-fit: cover; object-position: top; }
+.lead-story { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: center; padding-bottom: 22px; margin-bottom: 22px; border-bottom: 3px double var(--bs-border-color); }
+.lead-story .pic img { aspect-ratio: 16 / 9; }
+.lead-story h2 { font-size: 2rem; }
+.lead-story .stand { font-size: 1.1rem; }
+.lead-story.no-pic { grid-template-columns: 1fr; }
+.story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; }
+.story { border-top: 1px solid var(--bs-border-color); padding-top: 12px; }
+.story .pic img { aspect-ratio: 16 / 9; margin-bottom: 8px; }
+.story h2 { font-size: 1.2rem; }
+.story .stand { font-size: .95rem; }
+.front .soon { margin: 24px 0 0; padding-top: 12px; border-top: 1px solid var(--bs-border-color); font-size: .95rem; }
+@media (max-width: 991.98px) { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lead-story { grid-template-columns: 1fr; } }
+@media (max-width: 575.98px) { .story-grid { grid-template-columns: 1fr; } .lead-story h2 { font-size: 1.6rem; } }
+.front .anchorjs-link { display: none !important; }   // headlines link to their story, not to themselves
+
+// minor stories: headlines only, three across, above Coming soon
+.minor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; margin-top: 28px; padding-top: 10px; border-top: 3px double var(--bs-border-color); }
+.minor-grid .minor-head { grid-column: 1 / -1; font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #5d6a75; }
+.minor-story h2 { font-size: 1rem; }
+.minor-story .more { font-size: .85rem; }
+@media (max-width: 991.98px) { .minor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 575.98px) { .minor-grid { grid-template-columns: 1fr; } }
+
+// front page pictures take on the page colour: white becomes paper, near-black becomes the dark page
+.front .pic img { mix-blend-mode: multiply; }
