@@ -8,7 +8,7 @@
 
 <meta name="description" content="Edinburgh’s small areas in two to five clusters, by how people live and get around.">
 
-<title>Clusters: interactive map – edtiss/Edinburgh</title>
+<title>Clusters – edtiss/Edinburgh</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -125,10 +125,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 <link rel="stylesheet" href="../../assets/background.css">
-<meta property="og:title" content="Clusters: interactive map – edtiss/Edinburgh">
+<meta property="og:title" content="Clusters – edtiss/Edinburgh">
 <meta property="og:description" content="Edinburgh’s small areas in two to five clusters, by how people live and get around.">
 <meta property="og:site_name" content="edtiss/Edinburgh">
-<meta name="twitter:title" content="Clusters: interactive map – edtiss/Edinburgh">
+<meta name="twitter:title" content="Clusters – edtiss/Edinburgh">
 <meta name="twitter:description" content="Edinburgh’s small areas in two to five clusters, by how people live and get around.">
 <meta name="twitter:card" content="summary">
 </head>
@@ -480,12 +480,8 @@ document.addEventListener('DOMContentLoaded', function () {
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-other-stuff">    
         <li>
-    <a class="dropdown-item" href="../../projects/clusters/index.html">
- <span class="dropdown-text">Clusters</span></a>
-  </li>  
-        <li>
     <a class="dropdown-item" href="../../projects/clusters/map.html">
- <span class="dropdown-text">Clusters map</span></a>
+ <span class="dropdown-text">Clusters</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../projects/roadworks/index.html">
@@ -559,7 +555,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Clusters: interactive map</h1>
+<h1 class="title">Clusters</h1>
 </div>
 
 <div>
@@ -587,7 +583,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-body-container">
-<p>Experimental. These clusters are a way of seeing patterns, not rules. The city changes gradually from one kind of area to the next, so the edges between clusters are soft.</p>
+<p><strong>Experimental. How this works:</strong> Edinburgh is split into small census areas of a few hundred households each. For every area I look at car ownership, tenure, house type, how people get to work, jobs, cycle hangar requests, the cost of collisions, low traffic streets and what’s within a 10-minute walk. A method called k-means clustering then sorts the areas into groups that look alike on those measures, starting afresh for 2, 3, 4 and 5 clusters. It doesn’t use where an area is, and the names are mine.</p>
+<p>These clusters are a way of seeing patterns, not rules. One kind of area shades into the next, so the edges are soft. Census figures are from March 2022, when more people than usual worked from home. Nine business parks, hospitals and campuses are left out.</p>
 </div>
 </div>
 </div>
@@ -595,7 +592,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="cell-output-display">
 <div class="edmap-wrap">
 <button type="button" class="edmap-full">Full screen</button>
-<iframe src="../../maps/clusters.html?embed=1&amp;fill=1" class="edmap-frame" allow="fullscreen" loading="lazy" title="clusters" style="height:calc(100vh - 130px);min-height:520px" data-fill="1"></iframe>
+<iframe src="../../maps/clusters.html?embed=1" class="edmap-frame" allow="fullscreen" loading="lazy" title="clusters" style="height:1200px"></iframe>
 </div>
 </div>
 </div>

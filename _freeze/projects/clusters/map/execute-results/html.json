@@ -1,9 +1,11 @@
 {
-  "hash": "7db2ac6621b843a6e59c62a7536f930f",
+  "hash": "6d50d5b3772685f6cce323d7c68e6263",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 37c8fd9aafa2b98ebe89d606076667ee\ntitle: \"Clusters: interactive map\"\ndescription: \"Edinburgh's small areas in two to five clusters, by how people live and get around.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nExperimental. These clusters are a way of seeing patterns, not rules. The city changes gradually from one kind of area to the next, so the edges between clusters are soft.\n:::\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/clusters.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"clusters\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: bc890031d05fca2cdbeae4c667200792\ntitle: \"Clusters\"\ndescription: \"Edinburgh's small areas in two to five clusters, by how people live and get around.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\n**Experimental. How this works:** Edinburgh is split into small census areas of a few hundred households each. For every area I look at car ownership, tenure, house type, how people get to work, jobs, cycle hangar requests, the cost of collisions, low traffic streets and what's within a 10-minute walk. A method called k-means clustering then sorts the areas into groups that look alike on those measures, starting afresh for 2, 3, 4 and 5 clusters. It doesn't use where an area is, and the names are mine.\n\nThese clusters are a way of seeing patterns, not rules. One kind of area shades into the next, so the edges are soft. Census figures are from March 2022, when more people than usual worked from home. Nine business parks, hospitals and campuses are left out.\n:::\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/clusters.html?embed=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"clusters\" style=\"height:1200px\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

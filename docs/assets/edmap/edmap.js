@@ -124,6 +124,10 @@
     if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => { if (!urlTheme() && !/[?&]embed=1/.test(location.search)) setTheme(e.matches ? "dark" : "light"); });
     root.classList.toggle("ui-dark", initialDark); document.body.classList.toggle("ui-dark", initialDark);
     setBase(id);
+    // Zone maps carry text above and stories below, so they are taller than a screen: tell the page around an embedded
+    // one how tall it is (assets/edmap-frames.html sizes the frame to match), so there is no scroll bar inside it.
+    if (cfg.mode === "zones" && window.parent !== window && !root.classList.contains("fill"))
+      new ResizeObserver(() => window.parent.postMessage({ edmapHeight: Math.ceil(root.getBoundingClientRect().bottom + window.scrollY) + 8 }, "*")).observe(root);
     // ask the page around an embedded map which way its light/dark switch is set
     if (window.parent !== window) window.parent.postMessage({ edmapReady: true }, "*");
 
