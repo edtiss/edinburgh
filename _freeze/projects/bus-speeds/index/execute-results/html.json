@@ -1,9 +1,11 @@
 {
-  "hash": "1a916f0888cfcf4d6d87ff561f8bc34e",
+  "hash": "d9f972ff9adf2b33c0edee8db27e0911",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 582c6c34f3920dd5965e4573b881774c\ntitle: \"Bus and tram analysis\"\npagetitle: \"Bus and tram analysis\"\nsubtitle: \"How Edinburgh's buses and trams move, and where they are held up.\"\ncategories: [Buses]\ndescription: \"Buses and trams in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse how buses and trams move around Edinburgh: their speeds, and where they are held up. I have asked for the data to do it. Lothian Buses refused my Freedom of Information request for passenger numbers at the Leith Street stops, and I have applied to the council for access to its live bus and tram data. The requests are listed under [Data sources](../../sources.qmd).\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: bfa9b81c26b742a0f27ae6e5df91077d\ntitle: \"Bus and tram analysis\"\npagetitle: \"Bus and tram analysis\"\nsubtitle: \"How Edinburgh's buses and trams move, and where they are held up.\"\ncategories: [Buses]\ndescription: \"Buses and trams in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse how buses and trams move around Edinburgh: their speeds, and where they are held up. I have asked for the data to do it. Lothian Buses refused my Freedom of Information request for passenger numbers at the Leith Street stops, and I have applied to the council for access to its live bus and tram data. The requests are listed under [Data sources](../../sources.qmd).\n",
+    "supporting": [
+      "index_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],
