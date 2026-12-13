@@ -31,7 +31,7 @@ As a cycle route it would be safer and quieter than the road. The council does n
 Getting to places
 
 @@ places
-The path would benefit walking and cycling journeys across north Edinburgh, including a significant number of commutes. It would also be an excellent location for runners, akin to the Meadows, given the demographics of the neighbouring areas.
+The path would benefit walking and cycling journeys across north Edinburgh, including many commutes. It would also be an excellent location for runners, akin to the Meadows, given the demographics of the neighbouring areas.
 
 Around {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would have the path on their best route there, and around {newhaven} for Newhaven Harbour. See the map for more detail.
 
@@ -47,7 +47,7 @@ Drivers are counted as potential walkers if their route is 2.7 km or less, and p
 
 There are far too many combinations of home and workplace to route every commute, so journeys are sampled: routes run from the 10 most populated census output areas of each neighbourhood to 10 random street junctions in the workplace neighbourhood, giving 100 routes between each pair of neighbourhoods.
 
-For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey, while being significantly safer and more pleasant than the road network. 
+For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey, while being much safer and more pleasant than the road network. 
 
 @@ heading_numbers
 Who would use it
@@ -67,7 +67,7 @@ Trips a weekday by today's walking and cycling commuters, plus half the drivers 
 Compared with the Roseburn Path
 
 @@ roseburn
-The Powderhall path would likely be significantly busier than the existing Roseburn Path. I estimate around {powderhall} trips a day on foot and by bike, against around {roseburn} on the Roseburn Path.
+The Powderhall path would probably be much busier than the existing Roseburn Path. I estimate around {powderhall} trips a day on foot and by bike, against around {roseburn} on the Roseburn Path.
 
 An important factor is the number of people who live nearby: around {times} times as many people live within 400 metres of each kilometre of the Powderhall line. Today's commuters would make {ph_bike} cycle and {ph_walk} walking trips a weekday on it, compared with {rb_bike} and {rb_walk} on the Roseburn Path, or {commute_times} times as many in all.
 

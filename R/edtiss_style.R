@@ -8,7 +8,7 @@
 #   theme_edtiss()        charts          theme_edtiss_void()  maps and waffles
 #   jco, jco_names        categorical     jco_seq(), jco_heat(), jco_div()   ramps
 #   scale_*_jco_seq() / _heat() / _div()  ggplot scales
-#   edtiss_caption(src)   "Data: src; graph by @edtiss"
+#   edtiss_caption(src)   "Source: src. Chart: @edtiss"
 #   save_edtiss(p, "name", height_in)     PNG 1400 px wide (+ SVG if svglite)
 #   edtiss_plot(p)        on the website: light and dark versions of a chart
 # Needs: ggplot2, scales; optional ragg, svglite, systemfonts.
@@ -156,7 +156,7 @@ edtiss_plot <- function(p) {
 # Titles say the finding or ask the question in plain words; the subtitle says
 # only what a reader can't guess (measure, place, period).
 edtiss_caption <- function(src = NULL, extra = NULL) {
-  txt <- if (!is.null(src)) paste0("Data: ", src, "; graph by @edtiss") else "Graph by @edtiss"
+  txt <- if (!is.null(src)) paste0("Source: ", src, ". Chart: @edtiss") else "Chart: @edtiss"
   paste0(c(extra, paste(strwrap(txt, width = 80), collapse = "\n")), collapse = "\n")
 }
 

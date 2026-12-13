@@ -19,7 +19,7 @@ Of some 87,000 car commutes into Edinburgh, around 41,000 could be made by walki
 The city centre
 
 @@ middle
-Around 86% of the 12,000 car commutes into the city centre could already be made another way. Around two in five of those are made by people who live inside the bypass, so surrounding council areas are not the only source of city centre congestion. Measures aimed at these commuters could work alongside existing incentives: for example, a limited congestion zone, stretching from Stockbridge to the Meadows and from Haymarket to Leith Walk, could significantly reduce city centre congestion.
+Around 86% of the 12,000 car commutes into the city centre could already be made another way. Around two in five of those are made by people who live inside the bypass, so surrounding council areas are not the only source of city centre congestion. Measures aimed at these commuters could work alongside existing incentives. As an illustration, a limited congestion zone stretching from Stockbridge to the Meadows and from Haymarket to Leith Walk, drawn on the map below, could reduce city centre congestion.
 
 @@ heading_long
 Commutes with no alternative
@@ -49,7 +49,7 @@ Share of commuters, 2024. "Could" assumes people walk if possible, then cycle, t
 Avoidable car commutes into Edinburgh, by workplace
 
 @@ chart_map_sub
-Car commuters by workplace; the dark line is a possible congestion zone
+Car commuters by workplace; the dark line is an illustrative congestion zone
 
 @@ chart_roads
 Share of Edinburgh car commute traffic that is avoidable, by road
@@ -71,7 +71,7 @@ Distances follow streets and paths in OpenStreetMap, with walkers taking the sho
 
 The Dutch scenario chart applies the same rules to everyone, however they travel now. People walk if they can, then cycle, then take public transport, and otherwise drive.
 
-For the road chart, each car commute is placed on the quickest main-road route between home and work. The suggested congestion zone covers the central areas where most car commuters could switch, with its edge following main roads.
+For the road chart, each car commute is placed on the quickest main-road route between home and work. The illustrative congestion zone covers the central areas where most car commuters could switch, with its edge following main roads.
 
 Routing every walking and cycling journey along streets made only a marginal difference to the results compared with straight-line distances between census areas.
 

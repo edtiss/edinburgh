@@ -11,7 +11,7 @@ A placeholder until Voi shares its data.
 This page is a placeholder. For now, the map shows the old Just Eat scheme, which ran from 2018 to 2021.
 
 @@ intro
-Data from hire bike schemes is useful for identifying where latent demand for cycling is. Hire bikes solve the upfront cost issue, storage issues and the fear of theft.
+Data from hire bike schemes is useful for identifying where latent demand for cycling is. Hire bikes remove the cost of buying a bike, the need to store one and the fear of theft.
 
 @@ map_link
 The old Just Eat scheme: every trip from 2018 to 2021, and one day animated.

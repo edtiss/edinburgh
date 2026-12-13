@@ -11,20 +11,20 @@ front_page <- function(lead = "powderhall") {
   story <- function(slug, kicker, page = "index", map = FALSE, wards = FALSE, minor = FALSE, soon = FALSE, headline = NULL)
     list(slug = slug, kicker = kicker, page = page, map = map, wards = wards, minor = minor, soon = soon, headline = headline)
   stories <- list(
-    story("picardy", "Cycling"),
-    story("hangars", "Cycling", map = TRUE),
-    story("powderhall", "Walking and cycling", map = TRUE),
-    story("stmarks", "Walking and cycling", map = TRUE, minor = TRUE),
-    story("bounce", "Cycling", map = TRUE, minor = TRUE),
+    story("picardy", "Transport"),
+    story("hangars", "Transport", map = TRUE),
+    story("powderhall", "Transport", map = TRUE),
+    story("stmarks", "Transport", map = TRUE, minor = TRUE),
+    story("bounce", "Transport", map = TRUE, minor = TRUE),
     story("junction-costs", "Road safety", map = TRUE, wards = TRUE),
-    story("commuting", "Commuting", map = TRUE, wards = TRUE),
+    story("commuting", "Transport", map = TRUE, wards = TRUE),
     story("neighbourhoods", "Neighbourhoods", map = TRUE, wards = TRUE),
     story("clusters", "Neighbourhoods", page = "map", minor = TRUE, headline = "From Tenement town to Cul-de-sacs and cars: Edinburgh's areas in look-alike clusters"),
     story("housing", "Housing", wards = TRUE, minor = TRUE),
     story("energy", "Energy", map = TRUE),
-    story("cars", "Cars", minor = TRUE),
+    story("cars", "Transport", minor = TRUE),
     story("parking", "Parking", soon = TRUE),
-    story("roadworks", "Roads", map = TRUE, minor = TRUE, headline = "Edinburgh's streets, opened and reopened"),
+    story("roadworks", "Transport", map = TRUE, minor = TRUE, headline = "Hundreds of stretches of Edinburgh road were dug up three or more times in a year"),
     story("justeat", "Hire bikes", soon = TRUE),
     story("bus-speeds", "Bus and tram analysis", soon = TRUE))
 

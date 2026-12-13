@@ -468,7 +468,7 @@ ggplot(summary_long, aes(x = date, y = Value, color = Metric, group = Metric)) +
   theme_classic() +
   theme(legend.position = "top", legend.title = element_blank()) +
   theme(axis.title.x = element_blank(), axis.title.y = element_blank()) +
-  ggtitle("Demand and supply of cycle hangars, Edinburgh", subtitle = "Data from Edinburgh Council, graph by @edtiss")
+  ggtitle("Demand and supply of cycle hangars, Edinburgh", subtitle = "Source: City of Edinburgh Council. Chart: @edtiss")
 
 
 

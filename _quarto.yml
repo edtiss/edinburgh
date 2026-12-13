@@ -17,7 +17,7 @@ project:
 website:
   title: "edtiss/Edinburgh"
   favicon: assets/castle.svg
-  description: "Evidence for active travel in Edinburgh. By @edtiss."
+  description: "Data analysis of transport, housing and energy in Edinburgh. By @edtiss."
   site-url: "https://edtiss.github.io/edinburgh/"
   open-graph: true
   twitter-card: true

@@ -1,5 +1,5 @@
 ---
-words-version: 13adccb1bff71d665531c955038c5964
+words-version: 41fe00d45362a04cd342927d32982d96
 title: "Over 20,000 people live within a five-minute cycle of the closed St Mark's footbridge"
 pagetitle: "St Mark's footbridge"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
@@ -60,7 +60,7 @@ walked <- top |> filter(walk_via_bridge >= 500)
 `r say("places", park = fmt(at("St Mark's Park"), 1000), park_lose = fmt(at("St Mark's Park", "lose_reach"), 1000), easter = fmt(at("Easter Road stadium"), 1000), fiveways = fmt(at("Fiveways junction"), 1000), tram = fmt(at("McDonald Road tram stop"), 1000))`
 
 ```{r places-chart}
-edchart_bars(top$point, top$residents_via_bridge, format = function(v) fmt(v), colours = jco_names[["red"]],
+edchart_bars(top$point, top$residents_via_bridge, format = function(v) fmt(v), colours = jco_names[["blue"]],
              title = say("chart_places"), subtitle = say("chart_places_sub"), source = "2022 census, OpenStreetMap")
 ```
 

@@ -49,7 +49,7 @@ Costliest junctions
 @@ costliest
 A single death, valued at around £3 million, can put a junction near the top of this ranking, so it partly reflects chance rather than underlying risk.
 
-Cycling around Leith Walk has grown significantly, and junctions on nearby streets are likely to see more injuries unless they are improved. The junction of Dalmeny Street and Easter Road tops both this ranking and the count of collisions below, and traffic lights have since been approved there.
+Cycling at the top of Leith Walk has more than doubled since 2022, and junctions on nearby streets are likely to see more injuries unless they are improved. The junction of Dalmeny Street and Easter Road tops both this ranking and the count of collisions below, and traffic lights have since been approved there.
 
 @@ chart_costliest
 Edinburgh's costliest junctions
@@ -63,7 +63,7 @@ Most dangerous junctions
 @@ dangerous
 Counting collisions rather than their cost reduces the effect of chance, so it is a better measure of how dangerous a junction is. Junctions are a particular risk for cyclists.
 
-Cycling around Leith Walk has grown significantly, and junctions on nearby streets are likely to see more injuries unless they are improved. Traffic lights have since been approved at the junction of Dalmeny Street and Easter Road.
+Cycling at the top of Leith Walk has more than doubled since 2022, and junctions on nearby streets are likely to see more injuries unless they are improved. Traffic lights have since been approved at the junction of Dalmeny Street and Easter Road.
 
 @@ chart_dangerous
 Edinburgh's most dangerous junctions

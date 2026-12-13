@@ -77,37 +77,37 @@ Days of works
 Repeat works
 
 @@ chart_jobs
-{top} had the most jobs
+Roadworks jobs by sector
 
 @@ chart_jobs_sub
-Roadworks jobs in the last 12 months
+Last 12 months
 
 @@ chart_jobs_live
-{top} has the most live jobs
+Live roadworks jobs by sector
 
 @@ chart_jobs_live_sub
-Jobs live now
+Jobs open in the register now
 
 @@ chart_days
-{top} had the most days of works
+Days of roadworks by sector
 
 @@ chart_days_sub
-Days of works in the last 12 months
+Last 12 months
 
 @@ chart_days_live
-{top} has the most days so far on live jobs
+Days so far on live roadworks, by sector
 
 @@ chart_days_live_sub
-Days so far on jobs live now, counted from when each started
+Counted from when each job started
 
 @@ chart_again
-{top} most often returned to the same place
+Repeat roadworks by sector
 
 @@ chart_again_sub
 Places where the same organisation had works on two or more separate occasions in the last 12 months
 
 @@ chart_again_live
-{top} has the most live works at places where it has worked before
+Live repeat roadworks by sector
 
 @@ chart_again_live_sub
 Live works by an organisation that has had works there before in the last 12 months
@@ -119,16 +119,16 @@ Pavement or carriageway
 In the last 12 months, where the register records it, {foot} jobs excavated the pavement and {carr} the carriageway. In days of works it was {foot_days} against {carr_days}.
 
 @@ chart_where
-There were more jobs in the pavement than the carriageway
+Roadworks jobs in the pavement and carriageway, by sector
 
 @@ chart_where_sub
-Jobs in the last 12 months. The register does not record this for Council jobs
+Last 12 months; the register does not record this for Council jobs
 
 @@ chart_where_days
-{top} works spent the most days in the pavement
+Days of roadworks in the pavement and carriageway, by sector
 
 @@ chart_where_days_sub
-Days of works in the last 12 months. The register does not record this for Council jobs
+Last 12 months; the register does not record this for Council jobs
 
 @@ heading_method
 Method

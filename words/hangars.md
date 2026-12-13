@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Around 7,100 people in Edinburgh want a space in a cycle hangar, but only around 1,700 are currently provided
+Around 7,100 people want to store their bike in a cycle hangar; there are only around 1,700 spaces
 
 @@ subtitle
 Who wants a space, where they live, and how much more demand there could be as hangars spread.
@@ -25,13 +25,13 @@ requests for a new hangar
 @@ intro
 In the year to September 2026, demand for spaces in cycle hangars in Edinburgh rose by {increase} ({pct}%). After adjusting for duplication across waiting lists, I estimate that around {want} people want a spot in one, but only around {spaces} spaces are provided.
 
-64% of Edinburgh households live in flats, and a lack of suitable storage is an important barrier to cycling.
+64% of Edinburgh households live in flats, and the demand for hangar spaces suggests that having nowhere to keep a bike is a barrier to cycling.
 
 @@ heading_trend
 Demand and supply over time
 
 @@ trend
-The number of spaces has increased slightly, while demand has grown significantly.
+The number of spaces has increased slightly, while demand has grown much faster.
 
 @@ heading_ward
 Demand by ward
@@ -52,7 +52,7 @@ For 2026, this reduces the waiting lists from {raw} to {adjusted}. Adding the {i
 The council's 2026 figures do not give the capacity of {hangars} hangars, so I assume six spaces each, as almost every hangar had in 2025.
 
 @@ chart_trend
-Cycle hangar demand and spaces filled, Edinburgh
+Cycle hangar demand and spaces filled
 
 @@ chart_trend_sub
 Spaces filled plus waiting lists, 2016 to 2026

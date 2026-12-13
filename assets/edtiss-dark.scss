@@ -22,9 +22,7 @@ $code-block-bg: #12212B;
 .navbar { border-bottom: 1px solid #253946; }
 .navbar-brand .navbar-title { font-weight: 400; }
 @media (max-width: 575.98px) { .navbar-brand .navbar-title { font-size: clamp(14px, 4.1vw, 1.25rem); letter-spacing: -0.01em; } }
-.findings > div { border-top-color: #7AA6DC; }
-.findings > div.red { border-top-color: #CD534C; }
-.findings > div.yellow { border-top-color: #EFC000; }
+.findings > div { border-top-color: #96A9B6; }
 .findings span, .elsewhere b, .map-intro { color: #96A9B6; }
 .project-tabs { border-bottom-color: #253946; }
 .project-tabs a { color: #96A9B6; }
@@ -42,7 +40,6 @@ $code-block-bg: #12212B;
 
 .ojs-chart .ojs-sub, .ojs-chart .ojs-cap { color: #96A9B6; }
 
-.evidence[data-topic="Cycle parking"] { border-top-color: #7AA6DC; }
 .chart-head span { color: #96A9B6; }
 
 // walking is navy: lift the Sankey ribbons that would vanish on the dark page
@@ -51,20 +48,13 @@ $code-block-bg: #12212B;
 // the line under each title was too faint on the dark page
 .quarto-title .subtitle, .lead { color: #96A9B6; }
 
-// home page cards: a faint outline, not a bright one (the coloured top edge stays)
-.evidence { border-left-color: #253946; border-right-color: #253946; border-bottom-color: #253946; }
 
 // the menu for the open page is blue, drop-down menus included
 .navbar .navbar-nav .nav-link.active, .navbar .navbar-nav .nav-link.active:hover { color: #7AA6DC; }
 .navbar .dropdown-item.active { background: transparent; color: #7AA6DC; font-weight: 600; }
 
-// the home page card wash is a little stronger on the dark background
-.evidence { background: color-mix(in srgb, var(--tint) 12%, var(--bs-body-bg)); }
-.evidence[data-topic="Cycle parking"] { --tint: #7AA6DC; }
-.evidence { --tint: #0073C2; }
-.evidence[data-topic="Safer streets"] { --tint: #CD534C; }
-.evidence[data-topic="Traffic"] { --tint: #EFC000; }
-.evidence[data-topic="Cycle parking"] { --tint: #7AA6DC; }
+// key facts: the rule above each card in a soft grey, not white
+.evidence { border-top-color: #96A9B6; }
 
 // grouped menus: each project name is a small heading, with its pages indented under it
 .navbar .dropdown-menu .dropdown-header { font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #96A9B6; padding: .45rem 1rem .1rem; }

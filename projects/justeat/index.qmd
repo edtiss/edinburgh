@@ -1,5 +1,5 @@
 ---
-words-version: 265b55d9cfe8f458751f2c7ec42752e4
+words-version: 4488657c06aca9a0e25c6be9b3f8be00
 title: "Hire bikes"
 pagetitle: "Hire bikes"
 subtitle: "A placeholder until Voi shares its data."

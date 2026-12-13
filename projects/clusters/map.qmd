@@ -1,5 +1,5 @@
 ---
-words-version: 1c9ce18badc25fa958ba4039f5ee74b9
+words-version: 9e5fcc37af5dcc298ca7e2d97cff9749
 title: "Clusters"
 description: "Edinburgh's small areas in two to five clusters, by how people live and get around."
 page-layout: full

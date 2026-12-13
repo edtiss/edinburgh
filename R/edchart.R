@@ -26,11 +26,11 @@
     '<figcaption><b class="edc-title">', .edc_esc(title), "</b>",
     if (!is.null(subtitle)) paste0('<span class="edc-sub">', .edc_esc(subtitle), "</span>"), "</figcaption>",
     key, body,
-    '<div class="edc-src">', if (!is.null(source)) paste0("Data: ", .edc_esc(source), "; "), "graph by @edtiss</div></figure>"))
+    '<div class="edc-src">', if (!is.null(source)) paste0("Source: ", .edc_esc(sub("^(.)", "\\U\\1", source, perl = TRUE)), ". "), "Chart: @edtiss</div></figure>"))
 
 # value: vector, or matrix with series names. `labels_at_end` replaces the printed totals;
 # `top` fixes the full width (use 1 for shares); `key_order` / `key_labels` tidy the key
-edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, colours = "#CD534C",
+edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, colours = "#0073C2",
                          format = .edc_num, key_title = NULL, end = NULL, top = NULL, key = NULL, shares = FALSE) {
   m <- as.matrix(value); total <- rowSums(m, na.rm = TRUE); if (is.null(top)) top <- max(total)
   series <- colnames(m); stacked <- ncol(m) > 1

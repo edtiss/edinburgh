@@ -34,9 +34,8 @@ figure img, .figure img, p > img { border-radius: 4px; }
 
 // Key findings strip at the top of a project page
 .findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 1.2rem 0 1.6rem; }
-.findings > div { border-top: 3px solid $primary; padding-top: 8px; }
-.findings > div.red { border-top-color: $danger; }
-.findings > div.yellow { border-top-color: $warning; }
+// a thin neutral rule above each figure, as on the Key facts page
+.findings > div { border-top: 1px solid var(--bs-emphasis-color); padding-top: 8px; }
 .findings b { display: block; font-size: 1.6rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .findings span { color: #5d6a75; font-size: .92rem; }
 
@@ -112,13 +111,11 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .finder { display: flex; flex-wrap: wrap; gap: 8px; margin: .2rem 0 1.2rem; }
 .finder button { border: 1px solid var(--bs-border-color); background: transparent; color: inherit; border-radius: 999px; padding: 6px 14px; font-weight: 500; font-size: .92rem; }
 .finder button[aria-pressed="true"] { background: #0073C2; border-color: #0073C2; color: #fff; }
-.evidence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-bottom: 1.6rem; }
-.evidence { display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--bs-border-color); border-top: 4px solid #0073C2; border-radius: 10px; padding: 14px 16px; }
+.evidence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px 32px; margin-bottom: 1.6rem; }
+// key facts: plain cards on the paper, a thin rule above each, like a newspaper fact box
+.evidence { display: flex; flex-direction: column; gap: 6px; border: 0; border-top: 1px solid var(--bs-emphasis-color); border-radius: 0; padding: 10px 0 0; background: transparent; }
 .evidence[hidden] { display: none; }
-.evidence[data-topic="Safer streets"] { border-top-color: #CD534C; }
-.evidence[data-topic="Traffic"] { border-top-color: #EFC000; }
-.evidence[data-topic="Cycle parking"] { border-top-color: #003C67; }
-.evidence .topic { font-size: .74rem; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+.evidence .topic { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #CD534C; }
 .evidence .figure { font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .evidence p { margin: 0; }
 .evidence .claim { font-weight: 500; }
@@ -349,11 +346,6 @@ body.quarto-dark .quarto-color-scheme-toggle::after { content: "Light"; }
 .navbar .navbar-nav .nav-link.active, .navbar .navbar-nav .nav-link.active:hover { color: #0073C2; }
 .navbar .dropdown-item.active { background: transparent; color: #0073C2; font-weight: 600; }
 
-// each evidence card on the home page has a faint wash of its topic colour, so the cards stand apart
-.evidence { --tint: #0073C2; background: color-mix(in srgb, var(--tint) 7%, var(--bs-body-bg)); }
-.evidence[data-topic="Safer streets"] { --tint: #CD534C; }
-.evidence[data-topic="Traffic"] { --tint: #EFC000; }
-.evidence[data-topic="Cycle parking"] { --tint: #003C67; }
 
 /* box and whisker charts (edchart_box) */
 .edc-box { position: relative; display: block; height: 24px; width: calc(100% - 9.5em); flex: none; }
