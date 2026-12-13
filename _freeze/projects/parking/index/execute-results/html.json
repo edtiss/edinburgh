@@ -1,9 +1,11 @@
 {
-  "hash": "c2ab891e06d565d74263f64f22c5c5f4",
+  "hash": "0e1fbf23d23a73d7001b30e8a65ec6cf",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 73c0c138166bd973df9b25a14a0ef9b6\ntitle: \"Parking\"\npagetitle: \"Parking\"\nsubtitle: \"Parking offences and fines in Edinburgh.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse parking enforcement in Edinburgh. I have asked the council, under Freedom of Information, where parking reports are made and where enforcement happens, and I am waiting for its reply. The request is listed under [Data sources](../../sources.qmd).\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: e2e2180c2394c9c8ee58ab7f64ef6078\ntitle: \"Parking\"\npagetitle: \"Parking\"\nsubtitle: \"Parking offences and fines in Edinburgh.\"\ncategories: [Parking]\ndescription: \"Parking in Edinburgh: coming soon.\"\n---\n\n\n\n::: {.callout-note appearance=\"simple\"}\nComing soon.\n:::\n\nThe plan is to analyse parking enforcement in Edinburgh. I have asked the council, under Freedom of Information, where parking reports are made and where enforcement happens, and I am waiting for its reply. The request is listed under [Data sources](../../sources.qmd).\n",
+    "supporting": [
+      "index_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],
