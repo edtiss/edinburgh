@@ -35,7 +35,7 @@ words <- list(
   p_rail    = list(c("Train and tram commuters", NA),            c("share of commuters who take a train or tram", NA)),
   p_car     = list(c("Car commuters", NA),                       c("share of commuters who drive, share a car or take a taxi", NA)),
   p_workers = list(c("Workers", NA),                             c("workers per resident", NA)),
-  hang      = list(c("Wannabe cyclists", NA),                    c("households asking the council for a cycle hangar space", NA)),
+  hang      = list(c("Hangar requests", NA),                    c("households asking the council for a cycle hangar space", NA)),
   coll_hh   = list(c("Costly collisions", NA),                   c("cost of injury collisions on nearby streets", NA)),
   p_lowtraf = list(c("Quiet streets", NA),                       c("households on low traffic streets", NA)),
   p_walk15  = list(c("20-minute neighbourhoods", NA),            c("households with everyday needs within a 10-minute walk", NA)))

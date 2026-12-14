@@ -137,6 +137,7 @@ format:
       - assets/goatcounter.html  # visitor counts, no cookies
       - assets/google-verify.html  # Google Search Console ownership check
       - assets/menu-active.html  # the open page's menu shows in blue, drop-downs included
+      - assets/gate.html         # password box while the site is private (not security: the repo is public)
     include-after-body:
       - assets/edmap-frames.html
       - assets/edcharts.html

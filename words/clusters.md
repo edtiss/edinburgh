@@ -4,7 +4,6 @@ Wording for the Clusters map page. Each piece starts with "@@ name".
 Clusters
 
 @@ experimental
-**Experimental. How this works:** imagine every small area of Edinburgh as a dot, placed by its figures on a set of measures: car ownership, tenure, house type, how people get to work, jobs, cycle hangar requests, collisions, low traffic streets and what is within a 10-minute walk. The computer drops a few markers among the dots, puts each area with its nearest marker, moves each marker to the middle of its group, and repeats until nothing changes. The areas that end up together look alike on those figures, wherever they are in the city. This is called k-means clustering, and I ran it afresh for 2, 3, 4 and 5 clusters.
+**Experimental.** This map groups Edinburgh's small areas (census data zones) into clusters of areas that are alike on a set of measures: car ownership, tenure, house type, how people get to work, jobs, cycle hangar requests, collisions, low traffic streets and what is within a 10-minute walk. The grouping uses k-means clustering, run separately for two, three, four and five clusters, so an area can move between clusters from one number to the next.
 
-The clusters are a way of seeing patterns, not rules: one kind of area shades into the next. The names are my own, and how firm each cluster is comes under the map. Census figures are from March 2022, when more people than usual worked from home.
-
+The clusters show broad patterns rather than firm boundaries: one kind of area shades into the next. The cluster names are my own. Census figures are from March 2022, when more people than usual worked from home. How the clusters were made, and how distinct they are, is set out under the map.
