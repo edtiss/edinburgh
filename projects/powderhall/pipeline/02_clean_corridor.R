@@ -78,8 +78,8 @@ w <- leaflet(options = leafletOptions(preferCanvas = TRUE)) |>
            options = tileOptions(subdomains = "abc", maxZoom = 19), group = "Light") |>
   addLayersControl(baseGroups = c("Streets", "Light"), options = layersControlOptions(collapsed = FALSE)) |>
   addPolylines(data = paths, color = "#8a8a8a", weight = 2, label = ~paste(highway, name, osm_id)) |>
-  addPolylines(data = corr[corr$part == "old railway", ], color = "#CD534C", weight = 5, label = "old railway") |>
-  addPolylines(data = corr[corr$part != "old railway", ], color = "#EFC000", weight = 5, label = "extension") |>
+  addPolylines(data = corr[corr$part == "old railway", ], color = "#800000", weight = 5, label = "old railway") |>
+  addPolylines(data = corr[corr$part != "old railway", ], color = "#FFA319", weight = 5, label = "extension") |>
   addCircleMarkers(data = ramps, radius = 5, color = "black", fillOpacity = 0.8,
                    label = ~paste0("ramp ", cand_id, ": ", name, " (", highway, ")"))
 htmlwidgets::saveWidget(w, file.path(base, "check_map_clean.html"), selfcontained = TRUE)

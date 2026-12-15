@@ -11,7 +11,8 @@ pages <- c(home = "index.qmd", about = "about.qmd", hangars = "projects/hangars/
            `bus-speeds` = "projects/bus-speeds/index.qmd",
            neighbourhoods = "projects/neighbourhoods/index.qmd",
            bounce = "projects/bounce/index.qmd", cars = "projects/cars/index.qmd",
-           clusters = "projects/clusters/map.qmd")
+           clusters = "projects/clusters/map.qmd",
+           travel = "projects/travel/index.qmd")   # flights and trains draft, not in the menu
 for (p in names(pages)) {
   w <- words(p); x <- readLines(pages[[p]], encoding = "UTF-8", warn = FALSE); new <- x
   for (k in c("title", "subtitle")) {

@@ -42,9 +42,9 @@ jsonlite::write_json(list(places = places, lines = lines, bridge = rev(mid)), "m
 t1 <- pf[pf$point == keep$point[1], ]; t1$gain <- t1$closed - t1$open
 h1 <- po[po$point == keep$point[1], ]
 th <- ggplot() +
-  geom_segment(data = t1[t1$open > 0 & t1$bridge == 0, ], aes(x = lon1, y = lat1, xend = lon2, yend = lat2, linewidth = open), colour = "#0073C2", alpha = 0.7, lineend = "round", show.legend = FALSE) +
-  geom_segment(data = t1[t1$gain > 0.05 * t1$closed, ], aes(x = lon1, y = lat1, xend = lon2, yend = lat2, linewidth = gain), colour = "#EFC000", lineend = "round", show.legend = FALSE) +
-  annotate("point", x = mid[1], y = mid[2], size = 4, colour = "#CD534C") +
+  geom_segment(data = t1[t1$open > 0 & t1$bridge == 0, ], aes(x = lon1, y = lat1, xend = lon2, yend = lat2, linewidth = open), colour = "#155F83", alpha = 0.7, lineend = "round", show.legend = FALSE) +
+  geom_segment(data = t1[t1$gain > 0.05 * t1$closed, ], aes(x = lon1, y = lat1, xend = lon2, yend = lat2, linewidth = gain), colour = "#FFA319", lineend = "round", show.legend = FALSE) +
+  annotate("point", x = mid[1], y = mid[2], size = 4, colour = "#800000") +
   scale_linewidth(range = c(0.2, 2.4), limits = c(0, max(t1$open, t1$closed))) +
   coord_quickmap(xlim = range(c(h1$lon, pp$lon[pp$point == keep$point[1]])),
                  ylim = range(c(h1$lat, pp$lat[pp$point == keep$point[1]]))) +

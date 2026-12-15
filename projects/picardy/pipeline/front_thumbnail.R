@@ -7,7 +7,7 @@ d <- read.csv("projects/picardy/data/picardy_counts.csv")
 d$date <- as.Date(d$date); d$year <- format(d$date, "%Y"); d$doy <- as.numeric(format(d$date, "%j"))
 d <- d[d$year >= "2022" & !is.na(d$count) & d$count > 0, ]
 d <- d[order(d$year), ]                                    # newest years drawn on top
-cols <- c("2022" = "#0073C2", "2023" = "#EFC000", "2024" = "#868686", "2025" = "#CD534C", "2026" = "#7AA6DC")
+cols <- c("2022" = "#155F83", "2023" = "#FFA319", "2024" = "#767676", "2025" = "#800000", "2026" = "#C16622")
 draw <- function(bg, alpha, out) {
   p <- ggplot(d, aes(doy, count, colour = year)) +
     geom_point(size = 2.6, alpha = alpha, stroke = 0) +

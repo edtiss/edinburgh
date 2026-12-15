@@ -3,7 +3,7 @@
 #   source("edtiss_style.R")   # or copy next to your project's scripts
 #
 # It generalises scripts/R/theme_article.R (the Medium article look) so the same
-# rules apply to any project: Inter text, JCO colours, white background, no
+# rules apply to any project: Inter text, UChicago colours, white background, no
 # gridlines, legend top-left, one chart width, one export size.
 #   theme_edtiss()        charts          theme_edtiss_void()  maps and waffles
 #   jco, jco_names        categorical     jco_seq(), jco_heat(), jco_div()   ramps
@@ -40,23 +40,23 @@ ed_grey <- "grey30"
 label_size <- function(what = "label") ed_size[[what]] / ggplot2::.pt   # geom_text mm
 
 # ---- Colour ------------------------------------------------------------------
-# JCO, written out so ggsci isn't needed. Same meaning every time.
-jco <- c("#0073C2", "#EFC000", "#868686", "#CD534C", "#7AA6DC",
-         "#003C67", "#8F7700", "#3B3B3B", "#A73030", "#4A6990")
+# UChicago (ggsci pal_uchicago), written out so ggsci isn't needed. Same meaning every time.
+jco <- c("#155F83", "#FFA319", "#767676", "#800000", "#C16622",
+         "#8F3931", "#8A9045", "#58593F", "#350E20")      # all nine, as published
 jco_names <- c(blue = jco[1], yellow = jco[2], grey = jco[3], red = jco[4],
-               light_blue = jco[5], navy = jco[6], olive = jco[7],
-               charcoal = jco[8], dark_red = jco[9], slate = jco[10])
+               rust = jco[5], brick = jco[6], olive = jco[7],
+               charcoal = jco[8], dark_red = jco[9], light_blue = jco[5])   # light_blue: old name for rust
 # Convention used in the published charts: red = harm / problem, blue = the
 # main or "good" series, yellow = a second series or a highlight, grey = other.
 
-# Sequential ramps built from JCO colours
-#   jco_seq   white -> light blue -> blue -> navy        (amounts, density)
+# Sequential ramps built from UChicago colours
+#   jco_seq   white -> blue                    (amounts, density)
 #   jco_heat  white -> yellow -> red -> dark red         (delay, harm, risk)
 #   jco_div   red <- white -> blue                       (above / below a mid-point)
 ed_ramps <- list(
-  seq  = c("#F4F8FD", jco[5], jco[1], jco[6]),
-  heat = c("#FFF8E0", jco[2], jco[4], jco[9]),
-  div  = c(jco[9], jco[4], "#F7F7F7", jco[5], jco[6])   # red, white mid, blue
+  seq  = c("#FFFFFF", jco[1]),
+  heat = c("#FFFFFF", jco[2], jco[5], jco[6], jco[4], jco[9]),
+  div  = c(jco[4], "#F7F7F7", jco[1])   # red, white mid, blue
 )
 jco_seq  <- function(n) grDevices::colorRampPalette(ed_ramps$seq)(n)
 jco_heat <- function(n) grDevices::colorRampPalette(ed_ramps$heat)(n)
@@ -119,9 +119,9 @@ theme_edtiss_void <- function() {
 #   edtiss_plot(p)                      in a chunk with  #| renderings: [light, dark]
 # It prints p as it is (white, the house style) and then a dark copy, and Quarto
 # shows whichever matches the reader's theme. The dark copy only recolours the
-# background, text and axes; data colours stay JCO. Anything you hid with
+# background, text and axes; data colours stay UChicago. Anything you hid with
 # element_blank() stays hidden. Exports for Medium (save_edtiss) stay white.
-ed_dark <- list(bg = "#0C161E", ink = "#e8ecef", sub = "#A9B4BC",
+ed_dark <- list(bg = "#222222", ink = "#e8ecef", sub = "#B3B3B3",
                 cap = "#7F8B94", line = "#8F9BA4")
 
 edtiss_dark <- function(p) {

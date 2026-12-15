@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -41,19 +41,18 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../assets/castle.svg" rel="icon" type="image/svg+xml">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8694d7bc164d0227763353eb724012b2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-445d7a208af0be96ce52032679069352.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-8694d7bc164d0227763353eb724012b2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9bc6a0016738b5cf2a7dcb3efcf6089e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4554e31f6d96d0b6ab9410926f73aef1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-9bc6a0016738b5cf2a7dcb3efcf6089e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -83,28 +82,51 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 <script>
+
 // Light between sunrise and sunset in Edinburgh, dark otherwise. @edtiss
+
 window.edSun = (function () {
+
   function times(date) {                       // standard sunrise equation, good to a few minutes
+
     var rad = Math.PI / 180, lat = 55.953, lon = -3.188;
+
     var n = Math.round(date.getTime() / 86400000 + 2440587.5 - 2451545.0 + lon / 360);
+
     var J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+
     var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+
     var L = (M + C + 282.9372) % 360;
+
     var noon = 2451545.0 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+
     var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+
     var h = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+
     var ms = function (j) { return (j - 2440587.5) * 86400000; };
+
     return { rise: ms(noon - h), set: ms(noon + h) };
+
   }
+
   return {
+
     times: times,
+
     isNight: function (d) { d = d || new Date(); var t = times(d); return d.getTime() < t.rise || d.getTime() > t.set; }
+
   };
+
 })();
+
 try { if (!sessionStorage.getItem('ed-theme-chosen')) localStorage.setItem('quarto-color-scheme', edSun.isNight() ? 'alternate' : 'default'); } catch (e) {}
+
 document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);
+
 </script>
+
 <!-- Visitor counts: GoatCounter, no cookies. Dashboard: https://edtiss.goatcounter.com @edtiss -->
 <script data-goatcounter="https://edtiss.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <!-- Proves ownership of the site to Google Search Console, so it can be listed. @edtiss -->
@@ -129,13 +151,13 @@ document.addEventListener('DOMContentLoaded', function () {
    gate, not security: the text is in the page source and the public repo. @edtiss */
 html.ed-gated body > *:not(#ed-gate) { display: none !important; }
 #ed-gate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px;
-  background: var(--bs-body-bg, #FBFAF4); color: var(--bs-body-color, #222); }
+  background: var(--bs-body-bg, #F0F0EC); color: var(--bs-body-color, #222); }
 #ed-gate form { width: 100%; max-width: 340px; border-top: 1px solid currentColor; padding-top: 14px; }
 #ed-gate h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.6rem; font-weight: 700; margin: 0 0 .3rem; }
 #ed-gate p { margin: 0 0 1rem; opacity: .75; font-size: .95rem; }
-#ed-gate input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #868686; border-radius: 6px; background: transparent; color: inherit; }
-#ed-gate button { margin-top: 10px; font: inherit; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 6px; background: #0073C2; color: #fff; cursor: pointer; }
-#ed-gate .ed-wrong { color: #CD534C; margin: .6rem 0 0; opacity: 1; min-height: 1.2em; }
+#ed-gate input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #767676; border-radius: 6px; background: transparent; color: inherit; }
+#ed-gate button { margin-top: 10px; font: inherit; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 6px; background: #155F83; color: #fff; cursor: pointer; }
+#ed-gate .ed-wrong { color: #800000; margin: .6rem 0 0; opacity: 1; min-height: 1.2em; }
 </style>
 <script>
 (function () {
@@ -172,7 +194,7 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
 <meta name="twitter:card" content="summary">
 </head>
 
-<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -195,7 +217,6 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -225,19 +246,13 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -331,7 +346,6 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -346,7 +360,7 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-md " data-bs-theme="dark" aria-label="Site">
+    <nav class="navbar navbar-expand-md " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../../index.html" class="navbar-brand navbar-brand-logo">
@@ -357,7 +371,8 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
     <span class="navbar-title">edtiss/Edinburgh</span>
     </a>
   </div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -533,9 +548,8 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
-            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -547,7 +561,7 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
         
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -593,7 +607,7 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
 <style>
 .area-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; }
 .area-label select { width: auto; max-width: 100%; }
-body.quarto-dark .area-label select { background-color: #0C161E; color: #e8ecef; border-color: #5d6a75; color-scheme: dark; }
+body.quarto-dark .area-label select { background-color: #222222; color: #e8ecef; border-color: #58593F; color-scheme: dark; }
 @media (max-width: 575.98px) { .area-label select { width: 100%; font-size: .8rem; } }
 </style>
 <script>
@@ -615,8 +629,8 @@ Show wards by
 <option value="to">Where people work (workplace ward)</option>
 </select>
 </label>
-<div data-group="dir" data-view="from"><figure class="edc figure" role="group" aria-label="How people get to work, by the ward they live in. Leith Walk 12,600; Liberton / Gilmerton 11,500; Portobello / Craigmillar 10,500; Forth 9,900; Almond 9,700; Sighthill / Gorgie 9,600; Craigentinny / Duddingston 9,400; Inverleith 8,700; Pentland Hills 8,700; Leith 8,500; Morningside 8,300; Drum Brae / Gyle 7,400; Fountainbridge / Craiglockhart 7,200; City Centre 7,200; Colinton / Fairmilehead 7,000; Southside / Newington 6,700; Corstorphine / Murrayfield 5,800"><figcaption><b class="edc-title">How people get to work, by the ward they live in</b><span class="edc-sub">Number of people who travel to work, 2022 census; people who mainly work from home are left out</span></figcaption><ul class="edc-key"><li>How people travel:</li><li><i style="background:#0073C2"></i>Walk</li><li><i style="background:#EFC000"></i>Cycle</li><li><i style="background:#8F7700"></i>Bus</li><li><i style="background:#7AA6DC"></i>Train or tram</li><li><i style="background:#868686"></i>Passenger</li><li><i style="background:#CD534C"></i>Drive</li><li><i style="background:#C9CDD1"></i>Other</li></ul><ol class="edc-bars"><li title="Leith Walk: Walk 4,400 (35%), Cycle 900 (7%), Bus 3,100 (25%), Train or tram 400 (3%), Passenger 300 (2%), Drive 3,400 (27%), Other 200 (1%)"><span class="edc-lab">Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.34776 0 0;background:#0073C2"></i><i style="flex:0.06798 0 0;background:#EFC000"></i><i style="flex:0.24913 0 0;background:#8F7700"></i><i style="flex:0.03264 0 0;background:#7AA6DC"></i><i style="flex:0.01993 0 0;background:#868686"></i><i style="flex:0.26890 0 0;background:#CD534C"></i><i style="flex:0.01366 0 0;background:#C9CDD1"></i></span><span class="edc-val">12,600</span></span></li><li title="Liberton / Gilmerton: Walk 1,100 (10%), Cycle 400 (4%), Bus 3,200 (28%), Train or tram 100 (1%), Passenger 600 (5%), Drive 5,800 (51%), Other 200 (1%)"><span class="edc-lab">Liberton / Gilmerton</span><span class="edc-track"><span class="edc-bar" style="--w:0.9151"><i style="flex:0.09737 0 0;background:#0073C2"></i><i style="flex:0.03905 0 0;background:#EFC000"></i><i style="flex:0.28100 0 0;background:#8F7700"></i><i style="flex:0.00824 0 0;background:#7AA6DC"></i><i style="flex:0.05476 0 0;background:#868686"></i><i style="flex:0.50655 0 0;background:#CD534C"></i><i style="flex:0.01302 0 0;background:#C9CDD1"></i></span><span class="edc-val">11,500</span></span></li><li title="Portobello / Craigmillar: Walk 1,100 (10%), Cycle 600 (6%), Bus 2,900 (28%), Train or tram 200 (2%), Passenger 400 (4%), Drive 5,000 (48%), Other 100 (1%)"><span class="edc-lab">Portobello / Craigmillar</span><span class="edc-track"><span class="edc-bar" style="--w:0.8308"><i style="flex:0.10267 0 0;background:#0073C2"></i><i style="flex:0.06204 0 0;background:#EFC000"></i><i style="flex:0.27818 0 0;background:#8F7700"></i><i style="flex:0.02323 0 0;background:#7AA6DC"></i><i style="flex:0.03967 0 0;background:#868686"></i><i style="flex:0.48083 0 0;background:#CD534C"></i><i style="flex:0.01338 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,500</span></span></li><li title="Forth: Walk 1,500 (15%), Cycle 600 (6%), Bus 3,100 (32%), Train or tram 100 (1%), Passenger 400 (4%), Drive 4,000 (40%), Other 100 (1%)"><span class="edc-lab">Forth</span><span class="edc-track"><span class="edc-bar" style="--w:0.7837"><i style="flex:0.14805 0 0;background:#0073C2"></i><i style="flex:0.06496 0 0;background:#EFC000"></i><i style="flex:0.31506 0 0;background:#8F7700"></i><i style="flex:0.01378 0 0;background:#7AA6DC"></i><i style="flex:0.03932 0 0;background:#868686"></i><i style="flex:0.40484 0 0;background:#CD534C"></i><i style="flex:0.01398 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,900</span></span></li><li title="Almond: Walk 700 (7%), Cycle 400 (4%), Bus 1,700 (18%), Train or tram 400 (4%), Passenger 400 (4%), Drive 6,000 (61%), Other 200 (2%)"><span class="edc-lab">Almond</span><span class="edc-track"><span class="edc-bar" style="--w:0.7731"><i style="flex:0.07304 0 0;background:#0073C2"></i><i style="flex:0.03883 0 0;background:#EFC000"></i><i style="flex:0.17658 0 0;background:#8F7700"></i><i style="flex:0.03873 0 0;background:#7AA6DC"></i><i style="flex:0.03914 0 0;background:#868686"></i><i style="flex:0.61489 0 0;background:#CD534C"></i><i style="flex:0.01880 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,700</span></span></li><li title="Sighthill / Gorgie: Walk 1,800 (19%), Cycle 400 (4%), Bus 3,100 (32%), Train or tram 300 (3%), Passenger 400 (4%), Drive 3,500 (36%), Other 100 (1%)"><span class="edc-lab">Sighthill / Gorgie</span><span class="edc-track"><span class="edc-bar" style="--w:0.7634"><i style="flex:0.18621 0 0;background:#0073C2"></i><i style="flex:0.04057 0 0;background:#EFC000"></i><i style="flex:0.32404 0 0;background:#8F7700"></i><i style="flex:0.03381 0 0;background:#7AA6DC"></i><i style="flex:0.04057 0 0;background:#868686"></i><i style="flex:0.36222 0 0;background:#CD534C"></i><i style="flex:0.01259 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,600</span></span></li><li title="Craigentinny / Duddingston: Walk 1,800 (19%), Cycle 600 (6%), Bus 2,600 (28%), Train or tram 200 (2%), Passenger 300 (3%), Drive 3,700 (39%), Other 100 (1%)"><span class="edc-lab">Craigentinny / Duddingston</span><span class="edc-track"><span class="edc-bar" style="--w:0.7459"><i style="flex:0.19378 0 0;background:#0073C2"></i><i style="flex:0.06442 0 0;background:#EFC000"></i><i style="flex:0.27949 0 0;background:#8F7700"></i><i style="flex:0.02428 0 0;background:#7AA6DC"></i><i style="flex:0.03471 0 0;background:#868686"></i><i style="flex:0.38937 0 0;background:#CD534C"></i><i style="flex:0.01395 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,400</span></span></li><li title="Inverleith: Walk 2,700 (31%), Cycle 600 (7%), Bus 1,400 (16%), Train or tram 300 (3%), Passenger 300 (3%), Drive 3,300 (38%), Other 200 (2%)"><span class="edc-lab">Inverleith</span><span class="edc-track"><span class="edc-bar" style="--w:0.6922"><i style="flex:0.30943 0 0;background:#0073C2"></i><i style="flex:0.06597 0 0;background:#EFC000"></i><i style="flex:0.16487 0 0;background:#8F7700"></i><i style="flex:0.03190 0 0;background:#7AA6DC"></i><i style="flex:0.02960 0 0;background:#868686"></i><i style="flex:0.37643 0 0;background:#CD534C"></i><i style="flex:0.02180 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,700</span></span></li><li title="Pentland Hills: Walk 700 (8%), Cycle 400 (4%), Bus 2,000 (23%), Train or tram 200 (2%), Passenger 400 (4%), Drive 4,900 (57%), Other 100 (2%)"><span class="edc-lab">Pentland Hills</span><span class="edc-track"><span class="edc-bar" style="--w:0.6911"><i style="flex:0.07964 0 0;background:#0073C2"></i><i style="flex:0.04022 0 0;background:#EFC000"></i><i style="flex:0.23385 0 0;background:#8F7700"></i><i style="flex:0.02448 0 0;background:#7AA6DC"></i><i style="flex:0.04034 0 0;background:#868686"></i><i style="flex:0.56516 0 0;background:#CD534C"></i><i style="flex:0.01632 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,700</span></span></li><li title="Leith: Walk 1,900 (22%), Cycle 600 (7%), Bus 2,600 (30%), Train or tram 200 (2%), Passenger 200 (3%), Drive 2,900 (34%), Other 100 (2%)"><span class="edc-lab">Leith</span><span class="edc-track"><span class="edc-bar" style="--w:0.6782"><i style="flex:0.22014 0 0;background:#0073C2"></i><i style="flex:0.07377 0 0;background:#EFC000"></i><i style="flex:0.30468 0 0;background:#8F7700"></i><i style="flex:0.01991 0 0;background:#7AA6DC"></i><i style="flex:0.02681 0 0;background:#868686"></i><i style="flex:0.33724 0 0;background:#CD534C"></i><i style="flex:0.01745 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,500</span></span></li><li title="Morningside: Walk 2,700 (32%), Cycle 1,000 (12%), Bus 1,500 (18%), Train or tram 300 (3%), Passenger 200 (2%), Drive 2,600 (32%), Other 100 (2%)"><span class="edc-lab">Morningside</span><span class="edc-track"><span class="edc-bar" style="--w:0.6617"><i style="flex:0.31829 0 0;background:#0073C2"></i><i style="flex:0.11678 0 0;background:#EFC000"></i><i style="flex:0.17787 0 0;background:#8F7700"></i><i style="flex:0.03277 0 0;background:#7AA6DC"></i><i style="flex:0.02004 0 0;background:#868686"></i><i style="flex:0.31757 0 0;background:#CD534C"></i><i style="flex:0.01668 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,300</span></span></li><li title="Drum Brae / Gyle: Walk 700 (9%), Cycle 300 (4%), Bus 1,800 (24%), Train or tram 200 (2%), Passenger 300 (4%), Drive 4,200 (56%), Other 100 (1%)"><span class="edc-lab">Drum Brae / Gyle</span><span class="edc-track"><span class="edc-bar" style="--w:0.5910"><i style="flex:0.08963 0 0;background:#0073C2"></i><i style="flex:0.03547 0 0;background:#EFC000"></i><i style="flex:0.23865 0 0;background:#8F7700"></i><i style="flex:0.02486 0 0;background:#7AA6DC"></i><i style="flex:0.03736 0 0;background:#868686"></i><i style="flex:0.56074 0 0;background:#CD534C"></i><i style="flex:0.01330 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,400</span></span></li><li title="Fountainbridge / Craiglockhart: Walk 1,800 (25%), Cycle 700 (10%), Bus 1,900 (27%), Train or tram 200 (3%), Passenger 200 (3%), Drive 2,300 (32%), Other 100 (1%)"><span class="edc-lab">Fountainbridge / Craiglockhart</span><span class="edc-track"><span class="edc-bar" style="--w:0.5713"><i style="flex:0.24534 0 0;background:#0073C2"></i><i style="flex:0.09577 0 0;background:#EFC000"></i><i style="flex:0.27064 0 0;background:#8F7700"></i><i style="flex:0.02975 0 0;background:#7AA6DC"></i><i style="flex:0.02585 0 0;background:#868686"></i><i style="flex:0.31874 0 0;background:#CD534C"></i><i style="flex:0.01390 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,200</span></span></li><li title="City Centre: Walk 3,100 (43%), Cycle 500 (7%), Bus 1,200 (17%), Train or tram 400 (6%), Passenger 100 (2%), Drive 1,700 (24%), Other 200 (2%)"><span class="edc-lab">City Centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.5689"><i style="flex:0.42937 0 0;background:#0073C2"></i><i style="flex:0.06700 0 0;background:#EFC000"></i><i style="flex:0.16806 0 0;background:#8F7700"></i><i style="flex:0.05918 0 0;background:#7AA6DC"></i><i style="flex:0.01521 0 0;background:#868686"></i><i style="flex:0.23646 0 0;background:#CD534C"></i><i style="flex:0.02471 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,200</span></span></li><li title="Colinton / Fairmilehead: Walk 500 (7%), Cycle 400 (6%), Bus 1,600 (23%), Train or tram 100 (1%), Passenger 200 (3%), Drive 4,000 (57%), Other 100 (2%)"><span class="edc-lab">Colinton / Fairmilehead</span><span class="edc-track"><span class="edc-bar" style="--w:0.5577"><i style="flex:0.07491 0 0;background:#0073C2"></i><i style="flex:0.06124 0 0;background:#EFC000"></i><i style="flex:0.22828 0 0;background:#8F7700"></i><i style="flex:0.01154 0 0;background:#7AA6DC"></i><i style="flex:0.03332 0 0;background:#868686"></i><i style="flex:0.57348 0 0;background:#CD534C"></i><i style="flex:0.01723 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,000</span></span></li><li title="Southside / Newington: Walk 2,100 (31%), Cycle 800 (12%), Bus 1,300 (20%), Train or tram 200 (3%), Passenger 200 (3%), Drive 2,000 (30%), Other 100 (2%)"><span class="edc-lab">Southside / Newington</span><span class="edc-track"><span class="edc-bar" style="--w:0.5316"><i style="flex:0.30819 0 0;background:#0073C2"></i><i style="flex:0.11757 0 0;background:#EFC000"></i><i style="flex:0.19928 0 0;background:#8F7700"></i><i style="flex:0.02973 0 0;background:#7AA6DC"></i><i style="flex:0.03077 0 0;background:#868686"></i><i style="flex:0.29892 0 0;background:#CD534C"></i><i style="flex:0.01554 0 0;background:#C9CDD1"></i></span><span class="edc-val">6,700</span></span></li><li title="Corstorphine / Murrayfield: Walk 800 (14%), Cycle 300 (5%), Bus 1,200 (20%), Train or tram 400 (7%), Passenger 200 (4%), Drive 2,800 (47%), Other 100 (2%)"><span class="edc-lab">Corstorphine / Murrayfield</span><span class="edc-track"><span class="edc-bar" style="--w:0.4621"><i style="flex:0.14401 0 0;background:#0073C2"></i><i style="flex:0.05327 0 0;background:#EFC000"></i><i style="flex:0.20124 0 0;background:#8F7700"></i><i style="flex:0.06908 0 0;background:#7AA6DC"></i><i style="flex:0.04021 0 0;background:#868686"></i><i style="flex:0.47328 0 0;background:#CD534C"></i><i style="flex:0.01890 0 0;background:#C9CDD1"></i></span><span class="edc-val">5,800</span></span></li></ol><div class="edc-src">Source: Scotland's Census 2022. Chart: @edtiss</div></figure></div>
-<div data-group="dir" data-view="to" style="display:none"><figure class="edc figure" role="group" aria-label="How people get to work, by the ward they work in. City Centre 43,400; Inverleith 18,100; Drum Brae / Gyle 17,600; Liberton / Gilmerton 14,200; Southside / Newington 10,600; Leith Walk 10,500; Portobello / Craigmillar 9,400; Almond 9,000; Sighthill / Gorgie 8,300; Morningside 8,100; Leith 7,900; Pentland Hills 7,200; Forth 6,500; Craigentinny / Duddingston 4,800; Fountainbridge / Craiglockhart 4,100; Corstorphine / Murrayfield 4,000; Colinton / Fairmilehead 4,000"><figcaption><b class="edc-title">How people get to work, by the ward they work in</b><span class="edc-sub">Number of people who travel to work, 2022 census; people who mainly work from home are left out</span></figcaption><ul class="edc-key"><li>How people travel:</li><li><i style="background:#0073C2"></i>Walk</li><li><i style="background:#EFC000"></i>Cycle</li><li><i style="background:#8F7700"></i>Bus</li><li><i style="background:#7AA6DC"></i>Train or tram</li><li><i style="background:#868686"></i>Passenger</li><li><i style="background:#CD534C"></i>Drive</li><li><i style="background:#C9CDD1"></i>Other</li></ul><ol class="edc-bars"><li title="City Centre: Walk 10,200 (23%), Cycle 2,400 (6%), Bus 14,900 (34%), Train or tram 6,100 (14%), Passenger 900 (2%), Drive 8,400 (19%), Other 500 (1%)"><span class="edc-lab">City Centre</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.23489 0 0;background:#0073C2"></i><i style="flex:0.05605 0 0;background:#EFC000"></i><i style="flex:0.34395 0 0;background:#8F7700"></i><i style="flex:0.13994 0 0;background:#7AA6DC"></i><i style="flex:0.02069 0 0;background:#868686"></i><i style="flex:0.19285 0 0;background:#CD534C"></i><i style="flex:0.01163 0 0;background:#C9CDD1"></i></span><span class="edc-val">43,400</span></span></li><li title="Inverleith: Walk 3,600 (20%), Cycle 1,300 (7%), Bus 4,500 (25%), Train or tram 1,000 (6%), Passenger 500 (3%), Drive 6,800 (38%), Other 200 (1%)"><span class="edc-lab">Inverleith</span><span class="edc-track"><span class="edc-bar" style="--w:0.4161"><i style="flex:0.20200 0 0;background:#0073C2"></i><i style="flex:0.07213 0 0;background:#EFC000"></i><i style="flex:0.24895 0 0;background:#8F7700"></i><i style="flex:0.05785 0 0;background:#7AA6DC"></i><i style="flex:0.02785 0 0;background:#868686"></i><i style="flex:0.37749 0 0;background:#CD534C"></i><i style="flex:0.01373 0 0;background:#C9CDD1"></i></span><span class="edc-val">18,100</span></span></li><li title="Drum Brae / Gyle: Walk 800 (5%), Cycle 400 (2%), Bus 2,400 (13%), Train or tram 1,000 (6%), Passenger 600 (3%), Drive 12,300 (70%), Other 200 (1%)"><span class="edc-lab">Drum Brae / Gyle</span><span class="edc-track"><span class="edc-bar" style="--w:0.4064"><i style="flex:0.04778 0 0;background:#0073C2"></i><i style="flex:0.02165 0 0;background:#EFC000"></i><i style="flex:0.13456 0 0;background:#8F7700"></i><i style="flex:0.05929 0 0;background:#7AA6DC"></i><i style="flex:0.03282 0 0;background:#868686"></i><i style="flex:0.69535 0 0;background:#CD534C"></i><i style="flex:0.00856 0 0;background:#C9CDD1"></i></span><span class="edc-val">17,600</span></span></li><li title="Liberton / Gilmerton: Walk 1,200 (8%), Cycle 900 (7%), Bus 3,400 (24%), Train or tram 100 (1%), Passenger 700 (5%), Drive 7,700 (54%), Other 100 (1%)"><span class="edc-lab">Liberton / Gilmerton</span><span class="edc-track"><span class="edc-bar" style="--w:0.3260"><i style="flex:0.08472 0 0;background:#0073C2"></i><i style="flex:0.06614 0 0;background:#EFC000"></i><i style="flex:0.24308 0 0;background:#8F7700"></i><i style="flex:0.00629 0 0;background:#7AA6DC"></i><i style="flex:0.04812 0 0;background:#868686"></i><i style="flex:0.54134 0 0;background:#CD534C"></i><i style="flex:0.01032 0 0;background:#C9CDD1"></i></span><span class="edc-val">14,200</span></span></li><li title="Southside / Newington: Walk 2,000 (19%), Cycle 900 (9%), Bus 2,400 (23%), Train or tram 600 (6%), Passenger 300 (3%), Drive 4,200 (39%), Other 100 (1%)"><span class="edc-lab">Southside / Newington</span><span class="edc-track"><span class="edc-bar" style="--w:0.2430"><i style="flex:0.18626 0 0;background:#0073C2"></i><i style="flex:0.08891 0 0;background:#EFC000"></i><i style="flex:0.23156 0 0;background:#8F7700"></i><i style="flex:0.05640 0 0;background:#7AA6DC"></i><i style="flex:0.02976 0 0;background:#868686"></i><i style="flex:0.39336 0 0;background:#CD534C"></i><i style="flex:0.01374 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,600</span></span></li><li title="Leith Walk: Walk 2,500 (24%), Cycle 700 (7%), Bus 2,100 (21%), Train or tram 800 (7%), Passenger 300 (3%), Drive 3,900 (38%), Other 100 (1%)"><span class="edc-lab">Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:0.2410"><i style="flex:0.23877 0 0;background:#0073C2"></i><i style="flex:0.06528 0 0;background:#EFC000"></i><i style="flex:0.20531 0 0;background:#8F7700"></i><i style="flex:0.07398 0 0;background:#7AA6DC"></i><i style="flex:0.02619 0 0;background:#868686"></i><i style="flex:0.37622 0 0;background:#CD534C"></i><i style="flex:0.01424 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,500</span></span></li><li title="Portobello / Craigmillar: Walk 900 (9%), Cycle 300 (3%), Bus 1,900 (20%), Train or tram 100 (1%), Passenger 400 (5%), Drive 5,800 (61%), Other 100 (1%)"><span class="edc-lab">Portobello / Craigmillar</span><span class="edc-track"><span class="edc-bar" style="--w:0.2169"><i style="flex:0.09135 0 0;background:#0073C2"></i><i style="flex:0.03357 0 0;background:#EFC000"></i><i style="flex:0.19705 0 0;background:#8F7700"></i><i style="flex:0.01094 0 0;background:#7AA6DC"></i><i style="flex:0.04515 0 0;background:#868686"></i><i style="flex:0.61270 0 0;background:#CD534C"></i><i style="flex:0.00924 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,400</span></span></li><li title="Almond: Walk 600 (7%), Cycle 200 (2%), Bus 800 (9%), Train or tram 100 (1%), Passenger 400 (4%), Drive 6,700 (75%), Other 100 (1%)"><span class="edc-lab">Almond</span><span class="edc-track"><span class="edc-bar" style="--w:0.2062"><i style="flex:0.07260 0 0;background:#0073C2"></i><i style="flex:0.02212 0 0;background:#EFC000"></i><i style="flex:0.09226 0 0;background:#8F7700"></i><i style="flex:0.00972 0 0;background:#7AA6DC"></i><i style="flex:0.04367 0 0;background:#868686"></i><i style="flex:0.74701 0 0;background:#CD534C"></i><i style="flex:0.01262 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,000</span></span></li><li title="Sighthill / Gorgie: Walk 1,000 (12%), Cycle 300 (4%), Bus 1,600 (19%), Train or tram 200 (3%), Passenger 300 (4%), Drive 4,700 (56%), Other 100 (1%)"><span class="edc-lab">Sighthill / Gorgie</span><span class="edc-track"><span class="edc-bar" style="--w:0.1922"><i style="flex:0.12190 0 0;background:#0073C2"></i><i style="flex:0.03752 0 0;background:#EFC000"></i><i style="flex:0.19178 0 0;background:#8F7700"></i><i style="flex:0.02997 0 0;background:#7AA6DC"></i><i style="flex:0.04099 0 0;background:#868686"></i><i style="flex:0.56455 0 0;background:#CD534C"></i><i style="flex:0.01330 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,300</span></span></li><li title="Morningside: Walk 1,500 (18%), Cycle 500 (6%), Bus 1,600 (20%), Train or tram 200 (2%), Passenger 300 (4%), Drive 3,900 (48%), Other 100 (1%)"><span class="edc-lab">Morningside</span><span class="edc-track"><span class="edc-bar" style="--w:0.1855"><i style="flex:0.18383 0 0;background:#0073C2"></i><i style="flex:0.06099 0 0;background:#EFC000"></i><i style="flex:0.19960 0 0;background:#8F7700"></i><i style="flex:0.02285 0 0;background:#7AA6DC"></i><i style="flex:0.03875 0 0;background:#868686"></i><i style="flex:0.47957 0 0;background:#CD534C"></i><i style="flex:0.01441 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,100</span></span></li><li title="Leith: Walk 1,600 (21%), Cycle 500 (7%), Bus 1,400 (18%), Train or tram 200 (2%), Passenger 300 (3%), Drive 3,800 (48%), Other 100 (1%)"><span class="edc-lab">Leith</span><span class="edc-track"><span class="edc-bar" style="--w:0.1830"><i style="flex:0.20635 0 0;background:#0073C2"></i><i style="flex:0.06710 0 0;background:#EFC000"></i><i style="flex:0.17789 0 0;background:#8F7700"></i><i style="flex:0.02266 0 0;background:#7AA6DC"></i><i style="flex:0.03273 0 0;background:#868686"></i><i style="flex:0.48017 0 0;background:#CD534C"></i><i style="flex:0.01309 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,900</span></span></li><li title="Pentland Hills: Walk 500 (7%), Cycle 200 (3%), Bus 1,100 (16%), Train or tram 100 (1%), Passenger 300 (4%), Drive 4,800 (67%), Other 100 (1%)"><span class="edc-lab">Pentland Hills</span><span class="edc-track"><span class="edc-bar" style="--w:0.1666"><i style="flex:0.07467 0 0;background:#0073C2"></i><i style="flex:0.03388 0 0;background:#EFC000"></i><i style="flex:0.15528 0 0;background:#8F7700"></i><i style="flex:0.01397 0 0;background:#7AA6DC"></i><i style="flex:0.04287 0 0;background:#868686"></i><i style="flex:0.66800 0 0;background:#CD534C"></i><i style="flex:0.01134 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,200</span></span></li><li title="Forth: Walk 800 (12%), Cycle 400 (6%), Bus 1,200 (18%), Train or tram 100 (1%), Passenger 200 (4%), Drive 3,700 (58%), Other 100 (1%)"><span class="edc-lab">Forth</span><span class="edc-track"><span class="edc-bar" style="--w:0.1486"><i style="flex:0.12058 0 0;background:#0073C2"></i><i style="flex:0.05642 0 0;background:#EFC000"></i><i style="flex:0.17901 0 0;background:#8F7700"></i><i style="flex:0.01364 0 0;background:#7AA6DC"></i><i style="flex:0.03596 0 0;background:#868686"></i><i style="flex:0.58013 0 0;background:#CD534C"></i><i style="flex:0.01426 0 0;background:#C9CDD1"></i></span><span class="edc-val">6,500</span></span></li><li title="Craigentinny / Duddingston: Walk 700 (15%), Cycle 200 (5%), Bus 1,000 (20%), Train or tram 100 (2%), Passenger 200 (4%), Drive 2,500 (52%), Other 100 (2%)"><span class="edc-lab">Craigentinny / Duddingston</span><span class="edc-track"><span class="edc-bar" style="--w:0.1095"><i style="flex:0.14661 0 0;background:#0073C2"></i><i style="flex:0.04628 0 0;background:#EFC000"></i><i style="flex:0.20488 0 0;background:#8F7700"></i><i style="flex:0.01956 0 0;background:#7AA6DC"></i><i style="flex:0.04039 0 0;background:#868686"></i><i style="flex:0.52482 0 0;background:#CD534C"></i><i style="flex:0.01746 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,800</span></span></li><li title="Fountainbridge / Craiglockhart: Walk 600 (16%), Cycle 200 (6%), Bus 900 (22%), Train or tram 100 (3%), Passenger 200 (4%), Drive 2,000 (48%), Other 100 (2%)"><span class="edc-lab">Fountainbridge / Craiglockhart</span><span class="edc-track"><span class="edc-bar" style="--w:0.0942"><i style="flex:0.15676 0 0;background:#0073C2"></i><i style="flex:0.05576 0 0;background:#EFC000"></i><i style="flex:0.22206 0 0;background:#8F7700"></i><i style="flex:0.03253 0 0;background:#7AA6DC"></i><i style="flex:0.03693 0 0;background:#868686"></i><i style="flex:0.47933 0 0;background:#CD534C"></i><i style="flex:0.01663 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,100</span></span></li><li title="Corstorphine / Murrayfield: Walk 400 (11%), Cycle 100 (3%), Bus 700 (17%), Train or tram 100 (3%), Passenger 200 (4%), Drive 2,400 (60%), Other 100 (1%)"><span class="edc-lab">Corstorphine / Murrayfield</span><span class="edc-track"><span class="edc-bar" style="--w:0.0918"><i style="flex:0.10921 0 0;background:#0073C2"></i><i style="flex:0.03314 0 0;background:#EFC000"></i><i style="flex:0.16721 0 0;background:#8F7700"></i><i style="flex:0.03214 0 0;background:#7AA6DC"></i><i style="flex:0.04369 0 0;background:#868686"></i><i style="flex:0.60055 0 0;background:#CD534C"></i><i style="flex:0.01406 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,000</span></span></li><li title="Colinton / Fairmilehead: Walk 400 (9%), Cycle 100 (3%), Bus 600 (14%), Train or tram 0 (1%), Passenger 200 (4%), Drive 2,700 (67%), Other 100 (2%)"><span class="edc-lab">Colinton / Fairmilehead</span><span class="edc-track"><span class="edc-bar" style="--w:0.0916"><i style="flex:0.09276 0 0;background:#0073C2"></i><i style="flex:0.03394 0 0;background:#EFC000"></i><i style="flex:0.14304 0 0;background:#8F7700"></i><i style="flex:0.00905 0 0;background:#7AA6DC"></i><i style="flex:0.03846 0 0;background:#868686"></i><i style="flex:0.66667 0 0;background:#CD534C"></i><i style="flex:0.01609 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,000</span></span></li></ol><div class="edc-src">Source: Scotland's Census 2022. Chart: @edtiss</div></figure></div>
+<div data-group="dir" data-view="from"><figure class="edc figure" role="group" aria-label="How people get to work, by the ward they live in. Leith Walk 12,600; Liberton / Gilmerton 11,500; Portobello / Craigmillar 10,500; Forth 9,900; Almond 9,700; Sighthill / Gorgie 9,600; Craigentinny / Duddingston 9,400; Inverleith 8,700; Pentland Hills 8,700; Leith 8,500; Morningside 8,300; Drum Brae / Gyle 7,400; Fountainbridge / Craiglockhart 7,200; City Centre 7,200; Colinton / Fairmilehead 7,000; Southside / Newington 6,700; Corstorphine / Murrayfield 5,800"><figcaption><b class="edc-title">How people get to work, by the ward they live in</b><span class="edc-sub">Number of people who travel to work, 2022 census; people who mainly work from home are left out</span></figcaption><ul class="edc-key"><li>How people travel:</li><li><i style="background:#155F83"></i>Walk</li><li><i style="background:#FFA319"></i>Cycle</li><li><i style="background:#8A9045"></i>Bus</li><li><i style="background:#C16622"></i>Train or tram</li><li><i style="background:#767676"></i>Passenger</li><li><i style="background:#800000"></i>Drive</li><li><i style="background:#C9CDD1"></i>Other</li></ul><ol class="edc-bars"><li title="Leith Walk: Walk 4,400 (35%), Cycle 900 (7%), Bus 3,100 (25%), Train or tram 400 (3%), Passenger 300 (2%), Drive 3,400 (27%), Other 200 (1%)"><span class="edc-lab">Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.34776 0 0;background:#155F83"></i><i style="flex:0.06798 0 0;background:#FFA319"></i><i style="flex:0.24913 0 0;background:#8A9045"></i><i style="flex:0.03264 0 0;background:#C16622"></i><i style="flex:0.01993 0 0;background:#767676"></i><i style="flex:0.26890 0 0;background:#800000"></i><i style="flex:0.01366 0 0;background:#C9CDD1"></i></span><span class="edc-val">12,600</span></span></li><li title="Liberton / Gilmerton: Walk 1,100 (10%), Cycle 400 (4%), Bus 3,200 (28%), Train or tram 100 (1%), Passenger 600 (5%), Drive 5,800 (51%), Other 200 (1%)"><span class="edc-lab">Liberton / Gilmerton</span><span class="edc-track"><span class="edc-bar" style="--w:0.9151"><i style="flex:0.09737 0 0;background:#155F83"></i><i style="flex:0.03905 0 0;background:#FFA319"></i><i style="flex:0.28100 0 0;background:#8A9045"></i><i style="flex:0.00824 0 0;background:#C16622"></i><i style="flex:0.05476 0 0;background:#767676"></i><i style="flex:0.50655 0 0;background:#800000"></i><i style="flex:0.01302 0 0;background:#C9CDD1"></i></span><span class="edc-val">11,500</span></span></li><li title="Portobello / Craigmillar: Walk 1,100 (10%), Cycle 600 (6%), Bus 2,900 (28%), Train or tram 200 (2%), Passenger 400 (4%), Drive 5,000 (48%), Other 100 (1%)"><span class="edc-lab">Portobello / Craigmillar</span><span class="edc-track"><span class="edc-bar" style="--w:0.8308"><i style="flex:0.10267 0 0;background:#155F83"></i><i style="flex:0.06204 0 0;background:#FFA319"></i><i style="flex:0.27818 0 0;background:#8A9045"></i><i style="flex:0.02323 0 0;background:#C16622"></i><i style="flex:0.03967 0 0;background:#767676"></i><i style="flex:0.48083 0 0;background:#800000"></i><i style="flex:0.01338 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,500</span></span></li><li title="Forth: Walk 1,500 (15%), Cycle 600 (6%), Bus 3,100 (32%), Train or tram 100 (1%), Passenger 400 (4%), Drive 4,000 (40%), Other 100 (1%)"><span class="edc-lab">Forth</span><span class="edc-track"><span class="edc-bar" style="--w:0.7837"><i style="flex:0.14805 0 0;background:#155F83"></i><i style="flex:0.06496 0 0;background:#FFA319"></i><i style="flex:0.31506 0 0;background:#8A9045"></i><i style="flex:0.01378 0 0;background:#C16622"></i><i style="flex:0.03932 0 0;background:#767676"></i><i style="flex:0.40484 0 0;background:#800000"></i><i style="flex:0.01398 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,900</span></span></li><li title="Almond: Walk 700 (7%), Cycle 400 (4%), Bus 1,700 (18%), Train or tram 400 (4%), Passenger 400 (4%), Drive 6,000 (61%), Other 200 (2%)"><span class="edc-lab">Almond</span><span class="edc-track"><span class="edc-bar" style="--w:0.7731"><i style="flex:0.07304 0 0;background:#155F83"></i><i style="flex:0.03883 0 0;background:#FFA319"></i><i style="flex:0.17658 0 0;background:#8A9045"></i><i style="flex:0.03873 0 0;background:#C16622"></i><i style="flex:0.03914 0 0;background:#767676"></i><i style="flex:0.61489 0 0;background:#800000"></i><i style="flex:0.01880 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,700</span></span></li><li title="Sighthill / Gorgie: Walk 1,800 (19%), Cycle 400 (4%), Bus 3,100 (32%), Train or tram 300 (3%), Passenger 400 (4%), Drive 3,500 (36%), Other 100 (1%)"><span class="edc-lab">Sighthill / Gorgie</span><span class="edc-track"><span class="edc-bar" style="--w:0.7634"><i style="flex:0.18621 0 0;background:#155F83"></i><i style="flex:0.04057 0 0;background:#FFA319"></i><i style="flex:0.32404 0 0;background:#8A9045"></i><i style="flex:0.03381 0 0;background:#C16622"></i><i style="flex:0.04057 0 0;background:#767676"></i><i style="flex:0.36222 0 0;background:#800000"></i><i style="flex:0.01259 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,600</span></span></li><li title="Craigentinny / Duddingston: Walk 1,800 (19%), Cycle 600 (6%), Bus 2,600 (28%), Train or tram 200 (2%), Passenger 300 (3%), Drive 3,700 (39%), Other 100 (1%)"><span class="edc-lab">Craigentinny / Duddingston</span><span class="edc-track"><span class="edc-bar" style="--w:0.7459"><i style="flex:0.19378 0 0;background:#155F83"></i><i style="flex:0.06442 0 0;background:#FFA319"></i><i style="flex:0.27949 0 0;background:#8A9045"></i><i style="flex:0.02428 0 0;background:#C16622"></i><i style="flex:0.03471 0 0;background:#767676"></i><i style="flex:0.38937 0 0;background:#800000"></i><i style="flex:0.01395 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,400</span></span></li><li title="Inverleith: Walk 2,700 (31%), Cycle 600 (7%), Bus 1,400 (16%), Train or tram 300 (3%), Passenger 300 (3%), Drive 3,300 (38%), Other 200 (2%)"><span class="edc-lab">Inverleith</span><span class="edc-track"><span class="edc-bar" style="--w:0.6922"><i style="flex:0.30943 0 0;background:#155F83"></i><i style="flex:0.06597 0 0;background:#FFA319"></i><i style="flex:0.16487 0 0;background:#8A9045"></i><i style="flex:0.03190 0 0;background:#C16622"></i><i style="flex:0.02960 0 0;background:#767676"></i><i style="flex:0.37643 0 0;background:#800000"></i><i style="flex:0.02180 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,700</span></span></li><li title="Pentland Hills: Walk 700 (8%), Cycle 400 (4%), Bus 2,000 (23%), Train or tram 200 (2%), Passenger 400 (4%), Drive 4,900 (57%), Other 100 (2%)"><span class="edc-lab">Pentland Hills</span><span class="edc-track"><span class="edc-bar" style="--w:0.6911"><i style="flex:0.07964 0 0;background:#155F83"></i><i style="flex:0.04022 0 0;background:#FFA319"></i><i style="flex:0.23385 0 0;background:#8A9045"></i><i style="flex:0.02448 0 0;background:#C16622"></i><i style="flex:0.04034 0 0;background:#767676"></i><i style="flex:0.56516 0 0;background:#800000"></i><i style="flex:0.01632 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,700</span></span></li><li title="Leith: Walk 1,900 (22%), Cycle 600 (7%), Bus 2,600 (30%), Train or tram 200 (2%), Passenger 200 (3%), Drive 2,900 (34%), Other 100 (2%)"><span class="edc-lab">Leith</span><span class="edc-track"><span class="edc-bar" style="--w:0.6782"><i style="flex:0.22014 0 0;background:#155F83"></i><i style="flex:0.07377 0 0;background:#FFA319"></i><i style="flex:0.30468 0 0;background:#8A9045"></i><i style="flex:0.01991 0 0;background:#C16622"></i><i style="flex:0.02681 0 0;background:#767676"></i><i style="flex:0.33724 0 0;background:#800000"></i><i style="flex:0.01745 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,500</span></span></li><li title="Morningside: Walk 2,700 (32%), Cycle 1,000 (12%), Bus 1,500 (18%), Train or tram 300 (3%), Passenger 200 (2%), Drive 2,600 (32%), Other 100 (2%)"><span class="edc-lab">Morningside</span><span class="edc-track"><span class="edc-bar" style="--w:0.6617"><i style="flex:0.31829 0 0;background:#155F83"></i><i style="flex:0.11678 0 0;background:#FFA319"></i><i style="flex:0.17787 0 0;background:#8A9045"></i><i style="flex:0.03277 0 0;background:#C16622"></i><i style="flex:0.02004 0 0;background:#767676"></i><i style="flex:0.31757 0 0;background:#800000"></i><i style="flex:0.01668 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,300</span></span></li><li title="Drum Brae / Gyle: Walk 700 (9%), Cycle 300 (4%), Bus 1,800 (24%), Train or tram 200 (2%), Passenger 300 (4%), Drive 4,200 (56%), Other 100 (1%)"><span class="edc-lab">Drum Brae / Gyle</span><span class="edc-track"><span class="edc-bar" style="--w:0.5910"><i style="flex:0.08963 0 0;background:#155F83"></i><i style="flex:0.03547 0 0;background:#FFA319"></i><i style="flex:0.23865 0 0;background:#8A9045"></i><i style="flex:0.02486 0 0;background:#C16622"></i><i style="flex:0.03736 0 0;background:#767676"></i><i style="flex:0.56074 0 0;background:#800000"></i><i style="flex:0.01330 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,400</span></span></li><li title="Fountainbridge / Craiglockhart: Walk 1,800 (25%), Cycle 700 (10%), Bus 1,900 (27%), Train or tram 200 (3%), Passenger 200 (3%), Drive 2,300 (32%), Other 100 (1%)"><span class="edc-lab">Fountainbridge / Craiglockhart</span><span class="edc-track"><span class="edc-bar" style="--w:0.5713"><i style="flex:0.24534 0 0;background:#155F83"></i><i style="flex:0.09577 0 0;background:#FFA319"></i><i style="flex:0.27064 0 0;background:#8A9045"></i><i style="flex:0.02975 0 0;background:#C16622"></i><i style="flex:0.02585 0 0;background:#767676"></i><i style="flex:0.31874 0 0;background:#800000"></i><i style="flex:0.01390 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,200</span></span></li><li title="City Centre: Walk 3,100 (43%), Cycle 500 (7%), Bus 1,200 (17%), Train or tram 400 (6%), Passenger 100 (2%), Drive 1,700 (24%), Other 200 (2%)"><span class="edc-lab">City Centre</span><span class="edc-track"><span class="edc-bar" style="--w:0.5689"><i style="flex:0.42937 0 0;background:#155F83"></i><i style="flex:0.06700 0 0;background:#FFA319"></i><i style="flex:0.16806 0 0;background:#8A9045"></i><i style="flex:0.05918 0 0;background:#C16622"></i><i style="flex:0.01521 0 0;background:#767676"></i><i style="flex:0.23646 0 0;background:#800000"></i><i style="flex:0.02471 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,200</span></span></li><li title="Colinton / Fairmilehead: Walk 500 (7%), Cycle 400 (6%), Bus 1,600 (23%), Train or tram 100 (1%), Passenger 200 (3%), Drive 4,000 (57%), Other 100 (2%)"><span class="edc-lab">Colinton / Fairmilehead</span><span class="edc-track"><span class="edc-bar" style="--w:0.5577"><i style="flex:0.07491 0 0;background:#155F83"></i><i style="flex:0.06124 0 0;background:#FFA319"></i><i style="flex:0.22828 0 0;background:#8A9045"></i><i style="flex:0.01154 0 0;background:#C16622"></i><i style="flex:0.03332 0 0;background:#767676"></i><i style="flex:0.57348 0 0;background:#800000"></i><i style="flex:0.01723 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,000</span></span></li><li title="Southside / Newington: Walk 2,100 (31%), Cycle 800 (12%), Bus 1,300 (20%), Train or tram 200 (3%), Passenger 200 (3%), Drive 2,000 (30%), Other 100 (2%)"><span class="edc-lab">Southside / Newington</span><span class="edc-track"><span class="edc-bar" style="--w:0.5316"><i style="flex:0.30819 0 0;background:#155F83"></i><i style="flex:0.11757 0 0;background:#FFA319"></i><i style="flex:0.19928 0 0;background:#8A9045"></i><i style="flex:0.02973 0 0;background:#C16622"></i><i style="flex:0.03077 0 0;background:#767676"></i><i style="flex:0.29892 0 0;background:#800000"></i><i style="flex:0.01554 0 0;background:#C9CDD1"></i></span><span class="edc-val">6,700</span></span></li><li title="Corstorphine / Murrayfield: Walk 800 (14%), Cycle 300 (5%), Bus 1,200 (20%), Train or tram 400 (7%), Passenger 200 (4%), Drive 2,800 (47%), Other 100 (2%)"><span class="edc-lab">Corstorphine / Murrayfield</span><span class="edc-track"><span class="edc-bar" style="--w:0.4621"><i style="flex:0.14401 0 0;background:#155F83"></i><i style="flex:0.05327 0 0;background:#FFA319"></i><i style="flex:0.20124 0 0;background:#8A9045"></i><i style="flex:0.06908 0 0;background:#C16622"></i><i style="flex:0.04021 0 0;background:#767676"></i><i style="flex:0.47328 0 0;background:#800000"></i><i style="flex:0.01890 0 0;background:#C9CDD1"></i></span><span class="edc-val">5,800</span></span></li></ol><div class="edc-src">Source: Scotland's Census 2022. Chart: @edtiss</div></figure></div>
+<div data-group="dir" data-view="to" style="display:none"><figure class="edc figure" role="group" aria-label="How people get to work, by the ward they work in. City Centre 43,400; Inverleith 18,100; Drum Brae / Gyle 17,600; Liberton / Gilmerton 14,200; Southside / Newington 10,600; Leith Walk 10,500; Portobello / Craigmillar 9,400; Almond 9,000; Sighthill / Gorgie 8,300; Morningside 8,100; Leith 7,900; Pentland Hills 7,200; Forth 6,500; Craigentinny / Duddingston 4,800; Fountainbridge / Craiglockhart 4,100; Corstorphine / Murrayfield 4,000; Colinton / Fairmilehead 4,000"><figcaption><b class="edc-title">How people get to work, by the ward they work in</b><span class="edc-sub">Number of people who travel to work, 2022 census; people who mainly work from home are left out</span></figcaption><ul class="edc-key"><li>How people travel:</li><li><i style="background:#155F83"></i>Walk</li><li><i style="background:#FFA319"></i>Cycle</li><li><i style="background:#8A9045"></i>Bus</li><li><i style="background:#C16622"></i>Train or tram</li><li><i style="background:#767676"></i>Passenger</li><li><i style="background:#800000"></i>Drive</li><li><i style="background:#C9CDD1"></i>Other</li></ul><ol class="edc-bars"><li title="City Centre: Walk 10,200 (23%), Cycle 2,400 (6%), Bus 14,900 (34%), Train or tram 6,100 (14%), Passenger 900 (2%), Drive 8,400 (19%), Other 500 (1%)"><span class="edc-lab">City Centre</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.23489 0 0;background:#155F83"></i><i style="flex:0.05605 0 0;background:#FFA319"></i><i style="flex:0.34395 0 0;background:#8A9045"></i><i style="flex:0.13994 0 0;background:#C16622"></i><i style="flex:0.02069 0 0;background:#767676"></i><i style="flex:0.19285 0 0;background:#800000"></i><i style="flex:0.01163 0 0;background:#C9CDD1"></i></span><span class="edc-val">43,400</span></span></li><li title="Inverleith: Walk 3,600 (20%), Cycle 1,300 (7%), Bus 4,500 (25%), Train or tram 1,000 (6%), Passenger 500 (3%), Drive 6,800 (38%), Other 200 (1%)"><span class="edc-lab">Inverleith</span><span class="edc-track"><span class="edc-bar" style="--w:0.4161"><i style="flex:0.20200 0 0;background:#155F83"></i><i style="flex:0.07213 0 0;background:#FFA319"></i><i style="flex:0.24895 0 0;background:#8A9045"></i><i style="flex:0.05785 0 0;background:#C16622"></i><i style="flex:0.02785 0 0;background:#767676"></i><i style="flex:0.37749 0 0;background:#800000"></i><i style="flex:0.01373 0 0;background:#C9CDD1"></i></span><span class="edc-val">18,100</span></span></li><li title="Drum Brae / Gyle: Walk 800 (5%), Cycle 400 (2%), Bus 2,400 (13%), Train or tram 1,000 (6%), Passenger 600 (3%), Drive 12,300 (70%), Other 200 (1%)"><span class="edc-lab">Drum Brae / Gyle</span><span class="edc-track"><span class="edc-bar" style="--w:0.4064"><i style="flex:0.04778 0 0;background:#155F83"></i><i style="flex:0.02165 0 0;background:#FFA319"></i><i style="flex:0.13456 0 0;background:#8A9045"></i><i style="flex:0.05929 0 0;background:#C16622"></i><i style="flex:0.03282 0 0;background:#767676"></i><i style="flex:0.69535 0 0;background:#800000"></i><i style="flex:0.00856 0 0;background:#C9CDD1"></i></span><span class="edc-val">17,600</span></span></li><li title="Liberton / Gilmerton: Walk 1,200 (8%), Cycle 900 (7%), Bus 3,400 (24%), Train or tram 100 (1%), Passenger 700 (5%), Drive 7,700 (54%), Other 100 (1%)"><span class="edc-lab">Liberton / Gilmerton</span><span class="edc-track"><span class="edc-bar" style="--w:0.3260"><i style="flex:0.08472 0 0;background:#155F83"></i><i style="flex:0.06614 0 0;background:#FFA319"></i><i style="flex:0.24308 0 0;background:#8A9045"></i><i style="flex:0.00629 0 0;background:#C16622"></i><i style="flex:0.04812 0 0;background:#767676"></i><i style="flex:0.54134 0 0;background:#800000"></i><i style="flex:0.01032 0 0;background:#C9CDD1"></i></span><span class="edc-val">14,200</span></span></li><li title="Southside / Newington: Walk 2,000 (19%), Cycle 900 (9%), Bus 2,400 (23%), Train or tram 600 (6%), Passenger 300 (3%), Drive 4,200 (39%), Other 100 (1%)"><span class="edc-lab">Southside / Newington</span><span class="edc-track"><span class="edc-bar" style="--w:0.2430"><i style="flex:0.18626 0 0;background:#155F83"></i><i style="flex:0.08891 0 0;background:#FFA319"></i><i style="flex:0.23156 0 0;background:#8A9045"></i><i style="flex:0.05640 0 0;background:#C16622"></i><i style="flex:0.02976 0 0;background:#767676"></i><i style="flex:0.39336 0 0;background:#800000"></i><i style="flex:0.01374 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,600</span></span></li><li title="Leith Walk: Walk 2,500 (24%), Cycle 700 (7%), Bus 2,100 (21%), Train or tram 800 (7%), Passenger 300 (3%), Drive 3,900 (38%), Other 100 (1%)"><span class="edc-lab">Leith Walk</span><span class="edc-track"><span class="edc-bar" style="--w:0.2410"><i style="flex:0.23877 0 0;background:#155F83"></i><i style="flex:0.06528 0 0;background:#FFA319"></i><i style="flex:0.20531 0 0;background:#8A9045"></i><i style="flex:0.07398 0 0;background:#C16622"></i><i style="flex:0.02619 0 0;background:#767676"></i><i style="flex:0.37622 0 0;background:#800000"></i><i style="flex:0.01424 0 0;background:#C9CDD1"></i></span><span class="edc-val">10,500</span></span></li><li title="Portobello / Craigmillar: Walk 900 (9%), Cycle 300 (3%), Bus 1,900 (20%), Train or tram 100 (1%), Passenger 400 (5%), Drive 5,800 (61%), Other 100 (1%)"><span class="edc-lab">Portobello / Craigmillar</span><span class="edc-track"><span class="edc-bar" style="--w:0.2169"><i style="flex:0.09135 0 0;background:#155F83"></i><i style="flex:0.03357 0 0;background:#FFA319"></i><i style="flex:0.19705 0 0;background:#8A9045"></i><i style="flex:0.01094 0 0;background:#C16622"></i><i style="flex:0.04515 0 0;background:#767676"></i><i style="flex:0.61270 0 0;background:#800000"></i><i style="flex:0.00924 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,400</span></span></li><li title="Almond: Walk 600 (7%), Cycle 200 (2%), Bus 800 (9%), Train or tram 100 (1%), Passenger 400 (4%), Drive 6,700 (75%), Other 100 (1%)"><span class="edc-lab">Almond</span><span class="edc-track"><span class="edc-bar" style="--w:0.2062"><i style="flex:0.07260 0 0;background:#155F83"></i><i style="flex:0.02212 0 0;background:#FFA319"></i><i style="flex:0.09226 0 0;background:#8A9045"></i><i style="flex:0.00972 0 0;background:#C16622"></i><i style="flex:0.04367 0 0;background:#767676"></i><i style="flex:0.74701 0 0;background:#800000"></i><i style="flex:0.01262 0 0;background:#C9CDD1"></i></span><span class="edc-val">9,000</span></span></li><li title="Sighthill / Gorgie: Walk 1,000 (12%), Cycle 300 (4%), Bus 1,600 (19%), Train or tram 200 (3%), Passenger 300 (4%), Drive 4,700 (56%), Other 100 (1%)"><span class="edc-lab">Sighthill / Gorgie</span><span class="edc-track"><span class="edc-bar" style="--w:0.1922"><i style="flex:0.12190 0 0;background:#155F83"></i><i style="flex:0.03752 0 0;background:#FFA319"></i><i style="flex:0.19178 0 0;background:#8A9045"></i><i style="flex:0.02997 0 0;background:#C16622"></i><i style="flex:0.04099 0 0;background:#767676"></i><i style="flex:0.56455 0 0;background:#800000"></i><i style="flex:0.01330 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,300</span></span></li><li title="Morningside: Walk 1,500 (18%), Cycle 500 (6%), Bus 1,600 (20%), Train or tram 200 (2%), Passenger 300 (4%), Drive 3,900 (48%), Other 100 (1%)"><span class="edc-lab">Morningside</span><span class="edc-track"><span class="edc-bar" style="--w:0.1855"><i style="flex:0.18383 0 0;background:#155F83"></i><i style="flex:0.06099 0 0;background:#FFA319"></i><i style="flex:0.19960 0 0;background:#8A9045"></i><i style="flex:0.02285 0 0;background:#C16622"></i><i style="flex:0.03875 0 0;background:#767676"></i><i style="flex:0.47957 0 0;background:#800000"></i><i style="flex:0.01441 0 0;background:#C9CDD1"></i></span><span class="edc-val">8,100</span></span></li><li title="Leith: Walk 1,600 (21%), Cycle 500 (7%), Bus 1,400 (18%), Train or tram 200 (2%), Passenger 300 (3%), Drive 3,800 (48%), Other 100 (1%)"><span class="edc-lab">Leith</span><span class="edc-track"><span class="edc-bar" style="--w:0.1830"><i style="flex:0.20635 0 0;background:#155F83"></i><i style="flex:0.06710 0 0;background:#FFA319"></i><i style="flex:0.17789 0 0;background:#8A9045"></i><i style="flex:0.02266 0 0;background:#C16622"></i><i style="flex:0.03273 0 0;background:#767676"></i><i style="flex:0.48017 0 0;background:#800000"></i><i style="flex:0.01309 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,900</span></span></li><li title="Pentland Hills: Walk 500 (7%), Cycle 200 (3%), Bus 1,100 (16%), Train or tram 100 (1%), Passenger 300 (4%), Drive 4,800 (67%), Other 100 (1%)"><span class="edc-lab">Pentland Hills</span><span class="edc-track"><span class="edc-bar" style="--w:0.1666"><i style="flex:0.07467 0 0;background:#155F83"></i><i style="flex:0.03388 0 0;background:#FFA319"></i><i style="flex:0.15528 0 0;background:#8A9045"></i><i style="flex:0.01397 0 0;background:#C16622"></i><i style="flex:0.04287 0 0;background:#767676"></i><i style="flex:0.66800 0 0;background:#800000"></i><i style="flex:0.01134 0 0;background:#C9CDD1"></i></span><span class="edc-val">7,200</span></span></li><li title="Forth: Walk 800 (12%), Cycle 400 (6%), Bus 1,200 (18%), Train or tram 100 (1%), Passenger 200 (4%), Drive 3,700 (58%), Other 100 (1%)"><span class="edc-lab">Forth</span><span class="edc-track"><span class="edc-bar" style="--w:0.1486"><i style="flex:0.12058 0 0;background:#155F83"></i><i style="flex:0.05642 0 0;background:#FFA319"></i><i style="flex:0.17901 0 0;background:#8A9045"></i><i style="flex:0.01364 0 0;background:#C16622"></i><i style="flex:0.03596 0 0;background:#767676"></i><i style="flex:0.58013 0 0;background:#800000"></i><i style="flex:0.01426 0 0;background:#C9CDD1"></i></span><span class="edc-val">6,500</span></span></li><li title="Craigentinny / Duddingston: Walk 700 (15%), Cycle 200 (5%), Bus 1,000 (20%), Train or tram 100 (2%), Passenger 200 (4%), Drive 2,500 (52%), Other 100 (2%)"><span class="edc-lab">Craigentinny / Duddingston</span><span class="edc-track"><span class="edc-bar" style="--w:0.1095"><i style="flex:0.14661 0 0;background:#155F83"></i><i style="flex:0.04628 0 0;background:#FFA319"></i><i style="flex:0.20488 0 0;background:#8A9045"></i><i style="flex:0.01956 0 0;background:#C16622"></i><i style="flex:0.04039 0 0;background:#767676"></i><i style="flex:0.52482 0 0;background:#800000"></i><i style="flex:0.01746 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,800</span></span></li><li title="Fountainbridge / Craiglockhart: Walk 600 (16%), Cycle 200 (6%), Bus 900 (22%), Train or tram 100 (3%), Passenger 200 (4%), Drive 2,000 (48%), Other 100 (2%)"><span class="edc-lab">Fountainbridge / Craiglockhart</span><span class="edc-track"><span class="edc-bar" style="--w:0.0942"><i style="flex:0.15676 0 0;background:#155F83"></i><i style="flex:0.05576 0 0;background:#FFA319"></i><i style="flex:0.22206 0 0;background:#8A9045"></i><i style="flex:0.03253 0 0;background:#C16622"></i><i style="flex:0.03693 0 0;background:#767676"></i><i style="flex:0.47933 0 0;background:#800000"></i><i style="flex:0.01663 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,100</span></span></li><li title="Corstorphine / Murrayfield: Walk 400 (11%), Cycle 100 (3%), Bus 700 (17%), Train or tram 100 (3%), Passenger 200 (4%), Drive 2,400 (60%), Other 100 (1%)"><span class="edc-lab">Corstorphine / Murrayfield</span><span class="edc-track"><span class="edc-bar" style="--w:0.0918"><i style="flex:0.10921 0 0;background:#155F83"></i><i style="flex:0.03314 0 0;background:#FFA319"></i><i style="flex:0.16721 0 0;background:#8A9045"></i><i style="flex:0.03214 0 0;background:#C16622"></i><i style="flex:0.04369 0 0;background:#767676"></i><i style="flex:0.60055 0 0;background:#800000"></i><i style="flex:0.01406 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,000</span></span></li><li title="Colinton / Fairmilehead: Walk 400 (9%), Cycle 100 (3%), Bus 600 (14%), Train or tram 0 (1%), Passenger 200 (4%), Drive 2,700 (67%), Other 100 (2%)"><span class="edc-lab">Colinton / Fairmilehead</span><span class="edc-track"><span class="edc-bar" style="--w:0.0916"><i style="flex:0.09276 0 0;background:#155F83"></i><i style="flex:0.03394 0 0;background:#FFA319"></i><i style="flex:0.14304 0 0;background:#8A9045"></i><i style="flex:0.00905 0 0;background:#C16622"></i><i style="flex:0.03846 0 0;background:#767676"></i><i style="flex:0.66667 0 0;background:#800000"></i><i style="flex:0.01609 0 0;background:#C9CDD1"></i></span><span class="edc-val">4,000</span></span></li></ol><div class="edc-src">Source: Scotland's Census 2022. Chart: @edtiss</div></figure></div>
 </div>
 </div>
 <div data-group="dir" data-view="from">
@@ -1060,175 +1074,262 @@ Show wards by
 
 </main> <!-- /main -->
 <script>
+
 // Embedded maps report their height (so there are no inner scrollbars) and follow the
+
 // site's light/dark switch.
+
 (function () {
+
   var theme = function () { return document.body.classList.contains("quarto-dark") ? "dark" : "light"; };
+
   var send = function (f) { try { f.contentWindow.postMessage({ edmapTheme: theme() }, "*"); } catch (e) {} };
+
   window.addEventListener("message", function (e) {
+
     if (!e.data) return;
+
     document.querySelectorAll("iframe.edmap-frame").forEach(function (f) {
+
       if (f.contentWindow !== e.source) return;
+
       if (typeof e.data.edmapHeight === "number" && !f.dataset.fill) f.style.height = (e.data.edmapHeight + 4) + "px";
+
       if (e.data.edmapReady) send(f);
+
     });
+
   });
+
   // "Full screen": the map frame covers the whole window until Close (or Esc)
+
   var big = null, close = null;
+
   function shut() {
+
     if (!big) return;
+
     big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
+
     big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
+
   }
+
   // large maps load when asked for
+
   document.addEventListener("click", function (e) {
+
     var b = e.target.closest && e.target.closest(".edmap-load"); if (!b) return;
+
     var w = b.parentElement, f = w.querySelector("iframe.edmap-frame");
+
     f.src = f.dataset.src; f.hidden = false; w.querySelector(".edmap-full").hidden = false; b.remove();
+
   });
+
   document.addEventListener("click", function (e) {
+
     var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
+
     big = b.parentElement.querySelector("iframe.edmap-frame");
+
     big.classList.add("edmap-max"); document.documentElement.classList.add("edmap-locked");
+
     big.contentWindow.postMessage({ edmapMax: true }, "*");
+
     close = document.createElement("button"); close.className = "edmap-close"; close.textContent = "Close \u00d7"; close.onclick = shut;
+
     document.body.appendChild(close);
+
   });
+
   window.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+
   window.addEventListener("message", function (e) { if (e.data && e.data.edmapClose) shut(); });
+
   new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
+
     .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
 })();
+
 </script>
+
 <script>
+
 // Hover or tap on a chart to read its numbers. @edtiss
+
 (function () {
+
   var tip = null;
+
   var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+
   var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+
   function show(html, x, y) {
+
     if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+
     tip.innerHTML = html; tip.style.display = "block";
+
     var w = tip.offsetWidth, h = tip.offsetHeight;
+
     tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+
     tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+
   }
+
   var hide = function () { if (tip) tip.style.display = "none"; };
+
   function setup() {
+
     document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+
   }
+
   function move(e) {
+
     var t = e.target.closest ? e.target : null; if (!t) return hide();
+
     var plot = t.closest(".edc-plot");
+
     if (plot) {                                  // lines: every series at the nearest point along the axis
+
       var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+
       dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+
       var rows = [], when = "";
+
       dots.forEach(function (d) {
+
         if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+
         var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+
         when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+
       });
+
       return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+
     }
+
     var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+
     var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+
     show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+
   }
+
   setup();
+
   document.addEventListener("pointermove", move);
+
   document.addEventListener("pointerdown", move);
+
   window.addEventListener("scroll", hide, { passive: true });
+
 })();
+
 </script>
+
 <script>
+
 // A "Copy" button on every chart: puts a picture of it on the clipboard, or saves it where the
+
 // browser can't. The drawing library is only fetched when someone presses the button. @edtiss
+
 (function () {
+
   var library;
+
   function load() {
+
     return library || (library = new Promise(function (ok, fail) {
+
       var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+
       s.onload = function () { ok(window.htmlToImage); }; s.onerror = function () { library = null; fail(new Error("library")); };
+
       document.head.appendChild(s);
+
     }));
+
   }
+
   function picture(card) {
+
     return load().then(function (h) {
+
       var bg = getComputedStyle(document.body).backgroundColor;
+
       return h.toBlob(card, { pixelRatio: 2, backgroundColor: bg, width: card.offsetWidth, height: card.offsetHeight,
+
         style: { margin: "0" }, filter: function (n) { return !(n.classList && n.classList.contains("edc-copy")); } });
+
     }).then(function (b) { if (!b) throw new Error("empty"); return b; });
+
   }
+
   document.querySelectorAll("main figure.edc, main .ojs-chart").forEach(function (card) {
+
     var b = document.createElement("button"); b.type = "button"; b.className = "edc-copy"; b.textContent = "Copy";
+
     b.setAttribute("aria-label", "Copy this chart as a picture");
+
     var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 2500); };
+
     b.addEventListener("click", function () {
+
       b.textContent = "Working\u2026";
+
       var made = picture(card);
+
       var save = function () {
+
         made.then(function (blob) {
+
           var a = document.createElement("a"), t = card.querySelector(".edc-title");
+
           a.href = URL.createObjectURL(blob); a.download = ((t ? t.textContent : "chart").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chart") + ".png";
+
           document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); say("Saved");
+
         }).catch(function () { say("Didn't work"); });
+
       };
+
       if (!(navigator.clipboard && window.ClipboardItem)) return save();
+
       navigator.clipboard.write([new ClipboardItem({ "image/png": made })]).then(function () { say("Copied"); }, save);
+
     });
+
     card.appendChild(b);
+
   });
+
 })();
+
 </script>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Toggle dark mode");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Toggle dark mode");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1307,8 +1408,7 @@ Show wards by
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1317,69 +1417,8 @@ Show wards by
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1393,7 +1432,6 @@ Show wards by
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1556,54 +1594,44 @@ Show wards by
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1701,9 +1729,6 @@ Show wards by
       }
     }
   });
-  </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 <footer class="footer">

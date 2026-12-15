@@ -11,7 +11,7 @@
 #   edchart_waffle()   blocks of squares, in panels
 #   edchart_sankey()   flows from one set of boxes to another
 #   edchart_svg()      a drawing made elsewhere (a map), in the same card
-# Colours are the JCO ones. Styles: assets/edtiss.scss (.edc). @edtiss
+# Colours are the UChicago ones. Styles: assets/edtiss.scss (.edc). @edtiss
 # ==============================================================================
 .edc_esc <- function(x) gsub('"', "&quot;", gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE), fixed = TRUE)
 .edc_num <- function(x) trimws(format(signif(x, 2), big.mark = ",", scientific = FALSE))   # two significant figures, as in the text
@@ -30,7 +30,7 @@
 
 # value: vector, or matrix with series names. `labels_at_end` replaces the printed totals;
 # `top` fixes the full width (use 1 for shares); `key_order` / `key_labels` tidy the key
-edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, colours = "#0073C2",
+edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, colours = "#155F83",
                          format = .edc_num, key_title = NULL, end = NULL, top = NULL, key = NULL, shares = FALSE) {
   m <- as.matrix(value); total <- rowSums(m, na.rm = TRUE); if (is.null(top)) top <- max(total)
   series <- colnames(m); stacked <- ncol(m) > 1
@@ -68,13 +68,13 @@ edchart_groups <- function(label, value, title, subtitle = NULL, source = NULL, 
 }
 
 # `projected`: logical, same length; those columns are drawn in yellow with a dashed edge
-edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL, colour = "#0073C2", format = .edc_num,
+edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL, colour = "#155F83", format = .edc_num,
                             projected = NULL, projected_label = "Projected", actual_label = "Counted, gaps filled", note = NULL) {
   if (is.null(projected)) projected <- rep(FALSE, length(value))
   cols <- paste0('<li><span class="edc-col"><span class="edc-val">', vapply(value, format, ""),
                  '</span><i class="', ifelse(projected, "proj", ""), '" style="height:', sprintf("%.2f", 100 * value / max(value)), "%;background:",
-                 ifelse(projected, "#EFC000", colour), '"></i></span><span class="edc-lab">', .edc_esc(label), "</span></li>", collapse = "")
-  key <- if (any(projected)) .edc_key(c(actual_label, projected_label), c(if (!is.null(actual_label)) colour, "#EFC000"))
+                 ifelse(projected, "#FFA319", colour), '"></i></span><span class="edc-lab">', .edc_esc(label), "</span></li>", collapse = "")
+  key <- if (any(projected)) .edc_key(c(actual_label, projected_label), c(if (!is.null(actual_label)) colour, "#FFA319"))
   .edc_card(title, subtitle, key, paste0('<ol class="edc-columns">', cols, "</ol>", if (!is.null(note)) paste0('<p class="edc-note">', .edc_esc(note), "</p>")), source,
             paste0(title, ". ", paste0(label, " ", vapply(value, format, ""), ifelse(projected, " (projected)", ""), collapse = "; ")))
 }
@@ -214,3 +214,45 @@ edchart_venn <- function(a, b, counts, colours, title, subtitle = NULL, source =
   .edc_card(title, subtitle, NULL, body, source, alt)
 }
 
+
+# Box and whisker rows. lo/q1/med/q3/hi are vectors (one per label); the box is q1 to q3, the white line the
+# median, the thin line the whiskers (lo to hi; say in the subtitle what they are). log = TRUE for a log axis.
+# ticks: the values to label on the axis; `end` the text at the end of each row.
+edchart_box <- function(label, lo, q1, med, q3, hi, title, subtitle = NULL, source = NULL, colours = "#155F83",
+                        log = FALSE, ticks = NULL, format = .edc_num, end = NULL) {
+  tf <- if (log) function(v) log10(pmax(v, 0.5)) else identity
+  if (is.null(ticks)) ticks <- pretty(c(0, hi), 5)
+  a <- min(tf(ticks)); b <- max(tf(ticks)); px <- function(v) pmin(pmax(100 * (tf(v) - a) / (b - a), 0), 100)
+  colours <- rep_len(unname(colours), length(label))
+  if (is.null(end)) end <- paste0(vapply(med, format, ""), " (", vapply(q1, format, ""), " to ", vapply(q3, format, ""), ")")
+  grid <- paste0('<b class="g" style="left:', sprintf("%.2f", px(ticks)), '%"></b>', collapse = "")
+  rows <- vapply(seq_along(label), function(i) {
+    tip <- paste0(label[i], ": median ", format(med[i]), "; middle half ", format(q1[i]), " to ", format(q3[i]), "; whiskers ", format(lo[i]), " to ", format(hi[i]))
+    paste0('<li title="', .edc_esc(tip), '"><span class="edc-lab">', .edc_esc(label[i]), '</span><span class="edc-track"><span class="edc-box" style="--c:', colours[i], '">', grid,
+           sprintf('<i class="w" style="left:%.2f%%;width:%.2f%%"></i><i class="b" style="left:%.2f%%;width:%.2f%%"></i><i class="m" style="left:%.2f%%"></i>',
+                   px(lo[i]), px(hi[i]) - px(lo[i]), px(q1[i]), max(px(q3[i]) - px(q1[i]), 0.6), px(med[i])),
+           '</span><span class="edc-val">', .edc_esc(end[i]), "</span></span></li>")
+  }, "")
+  axis <- paste0('<li class="edc-axisrow"><span class="edc-lab"></span><span class="edc-track"><span class="edc-box edc-axis">',
+                 paste0('<em style="left:', sprintf("%.2f", px(ticks)), '%">', vapply(ticks, format, ""), "</em>", collapse = ""), "</span></span></li>")
+  .edc_card(title, subtitle, "", paste0('<ol class="edc-bars edc-boxes">', paste(rows, collapse = ""), axis, "</ol>"), source,
+            paste0(title, ". ", paste0(label, " median ", vapply(med, format, ""), collapse = "; ")))
+}
+
+# Scatter: one dot per row. x and y are numbers; log = TRUE on an axis for a log scale; `group` colours the dots
+# (named `colours`); `label` is written beside a dot where `show` is TRUE and in the tooltip of every dot.
+edchart_scatter <- function(x, y, group, label, colours, title, subtitle = NULL, source = NULL, xlog = FALSE, ylog = FALSE,
+                            xticks, yticks, xlab = "", ylab = "", show = rep(FALSE, length(x)), format = .edc_num) {
+  tx <- if (xlog) log10 else identity; ty <- if (ylog) log10 else identity
+  fx <- function(v) 100 * (tx(v) - tx(min(xticks))) / (tx(max(xticks)) - tx(min(xticks)))
+  fy <- function(v) 100 * (1 - (ty(v) - ty(min(yticks))) / (ty(max(yticks)) - ty(min(yticks))))
+  gy <- paste0('<span class="edc-gy" style="top:', sprintf("%.2f", fy(yticks)), '%"><em>', vapply(yticks, format, ""), "</em></span>", collapse = "")
+  gx <- paste0('<span class="edc-gx" style="left:', sprintf("%.2f", fx(xticks)), '%"></span>', collapse = "")
+  xl <- paste0('<span style="left:', sprintf("%.2f", fx(xticks)), '%">', vapply(xticks, format, ""), "</span>", collapse = "")
+  dots <- paste0('<i class="pt" style="left:', sprintf("%.2f", fx(x)), "%;top:", sprintf("%.2f", fy(y)), "%;background:", colours[group], '" title="',
+                 .edc_esc(paste0(label, ": ", format(x), " jobs, median ", format(y), " days")), '"></i>', collapse = "")
+  labs <- paste0('<span class="edc-pl', ifelse(fx(x[show]) > 62, " l", ""), '" style="left:', sprintf("%.2f", fx(x[show])), "%;top:", sprintf("%.2f", fy(y[show])), '%">', .edc_esc(label[show]), "</span>", collapse = "")
+  body <- paste0('<div class="edc-lines"><div class="edc-ylab">', .edc_esc(ylab), '</div><div class="edc-plot">', gx, gy, dots, labs, '</div><div class="edc-x">', xl, "</div>",
+                 '<div class="edc-xlab">', .edc_esc(xlab), "</div></div>")
+  .edc_card(title, subtitle, .edc_key(names(colours), unname(colours)), body, source, paste0(title, ". ", length(x), " points"))
+}

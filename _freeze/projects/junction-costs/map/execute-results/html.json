@@ -1,11 +1,9 @@
 {
-  "hash": "721503f4e4381084cb377b7f349868e5",
+  "hash": "b51f28dbd7376a299111570dc8ec00ee",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 0b5b85855f5ddda66b66629ef217a14f\ntitle: \"Cost of collisions: interactive map\"\ndescription: \"Edinburgh junctions with a police-reported injury collision, 2021 to 2025, sized by what those collisions cost.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEach circle is a junction with a police-reported injury collision between 2021 and 2025, sized by the cost of those collisions.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/junction-costs.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"junction-costs\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [
-      "map_files"
-    ],
+    "markdown": "---\nwords-version: d88a8f18afd33deeae3677021559e1d4\ntitle: \"Cost of collisions: interactive map\"\ndescription: \"Edinburgh junctions with a police-reported injury collision, 2021 to 2025, sized by what those collisions cost.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEach circle is a junction with a police-reported injury collision between 2021 and 2025, sized by the cost of those collisions.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/junction-costs.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"junction-costs\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],

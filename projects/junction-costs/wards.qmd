@@ -1,5 +1,5 @@
 ---
-words-version: 0b5b85855f5ddda66b66629ef217a14f
+words-version: d88a8f18afd33deeae3677021559e1d4
 title: "Collisions in City Centre ward cost £63 million from 2021 to 2025, the most of any ward"
 pagetitle: "Cost of collisions by ward"
 subtitle: "What police-reported collisions cost in each Edinburgh council ward, 2021 to 2025."
@@ -18,7 +18,7 @@ source("R/edchart.R")
 say <- words("collisions")
 gbpm <- function(x, d = 0) paste0("£", formatC(x / 1e6, format = "f", digits = d), "m")
 hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"]], "In a car" = jco_names[["blue"]],
-               "On a motorbike" = jco_names[["light_blue"]], "On a bus" = "#8F7700", "Others" = jco_names[["grey"]])
+               "On a motorbike" = jco_names[["light_blue"]], "On a bus" = "#8A9045", "Others" = jco_names[["grey"]])
 d <- read.csv("projects/junction-costs/data/cost_by_ward.csv")
 m <- tapply(d$cost_gbp, list(d$ward, d$hurt), sum); m[is.na(m)] <- 0
 m <- m[order(-rowSums(m)), names(hurt_cols)]

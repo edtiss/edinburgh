@@ -1,5 +1,5 @@
 ---
-words-version: 28d24f43078980b40a9e9ef93ab43484
+words-version: 9457b2ec8b1aa65661ae3e3095a6ed1f
 title: "Wind supplies most of Edinburgh's electricity"
 pagetitle: "Energy"
 subtitle: "Estimated from how electricity flows through the grid, half an hour at a time."
@@ -24,8 +24,8 @@ by_source <- p |> group_by(source) |> summarise(v = sum(percent), .groups = "dro
 share <- function(k) round(by_source$v[by_source$source == k])
 rng <- function(k) paste0(round(min(s[[k]])), " to ", round(max(s[[k]])), "%")
 # the same colours as the interactive map
-fuel_cols <- c("Wind" = "#0073C2", "Nuclear" = "#EFC000", "Gas" = "#CD534C", "Biomass & waste" = "#8F7700",
-               "Solar" = "#A73030", "Storage" = "#4A6990", "Hydro" = "#7AA6DC", "Other" = "#868686")
+fuel_cols <- c("Wind" = "#155F83", "Nuclear" = "#FFA319", "Gas" = "#800000", "Biomass & waste" = "#8A9045",
+               "Solar" = "#350E20", "Storage" = "#8F3931", "Hydro" = "#C16622", "Other" = "#767676")
 p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 ```
 

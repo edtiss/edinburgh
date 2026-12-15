@@ -20,7 +20,7 @@ wanted <- Sys.getenv("OMNI_DATE")
 day <- if (nzchar(wanted)) d[d$date == as.Date(wanted), ][1, ] else d[which.max(d$date), ]
 stopifnot(!is.na(day$count))
 wx <- day_weather(day$date)
-col <- c(counter = "#0073C2", york = "#EFC000", road = "#CD534C")
+col <- c(counter = "#155F83", york = "#FFA319", road = "#800000")
 
 pts <- function(p) lapply(p, function(s) matrix(as.numeric(unlist(strsplit(sub("Z$", "", sub("^M", "", s)), "[L ]"))), ncol = 2, byrow = TRUE))
 
@@ -121,7 +121,7 @@ draw_weather <- function(t) {
 }
 # ---- design: header and footer on paper, map between them, nothing written over the riders ----
 # Bluesky serves video at 720 pixels wide at most, and often 360: keep type, dots and lines large
-paper <- "#FBFAF4"; ink <- "#1B2127"; muted <- "#6B7075"; rule <- "#D9D6CC"
+paper <- "#F0F0EC"; ink <- "#1B2127"; muted <- "#6B7075"; rule <- "#D9D6CC"
 # Georgia on Windows; on GitHub the workflow installs Caladea
 serif <- c(intersect(c("Georgia", "Caladea", "DejaVu Serif"), systemfonts::system_fonts()$family), "serif")[1]; sans <- "sans"
 # Source Sans, the site's text face, copied into fonts/SourceSans
@@ -165,7 +165,7 @@ sun <- function(cx, cy, r) {
   symbols(X(cx), Y(cy), circles = X(r), add = TRUE, inches = FALSE, fg = "#C99F00", bg = paper, lwd = 4.5)
 }
 icon <- function(cx, cy) {
-  grey <- "#4B5563"; blue <- "#0073C2"
+  grey <- "#4B5563"; blue <- "#155F83"
   if (wx$sky == "sunny") return(sun(cx, cy, 17))
   if (wx$sky == "sunny spells") { sun(cx + 12, cy - 11, 13); return(cloud(cx - 5, cy + 8, 22, grey)) }
   if (wx$sky == "fog") { cloud(cx, cy - 9, 21, grey)

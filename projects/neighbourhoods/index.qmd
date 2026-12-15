@@ -1,5 +1,5 @@
 ---
-words-version: c9c7fde47701ad546afdfdd6177edfbf
+words-version: 2a88930e7b84414f5d272f376e727f46
 title: "Around half of Edinburgh households can meet their basic needs within a 10-minute walk"
 pagetitle: "20-minute neighbourhoods"
 subtitle: "20-minute neighbourhoods: everyday services within a short walk or ride, and low traffic streets."
@@ -29,7 +29,7 @@ n <- function(x) format(signif(x, 2), big.mark = ",", scientific = FALSE)  # mod
 walk_m <- v$limit_m[v$mode == "walk" & v$key == "food"]
 cycle_km <- v$limit_m[v$mode == "cycle" & v$key == "food"] / 1000
 # each test's colour, as on the map
-colours <- c(basic = "#0073C2", wider = "#EFC000", hangars = "#CD534C", pubs = "#8F7700")
+colours <- c(basic = "#155F83", wider = "#FFA319", hangars = "#800000", pubs = "#8A9045")
 box <- function(value, label, colour) paste0('<div style="border-top-color:', colour, '"><b>', value, '</b><span>', label, '</span></div>\n')
 boxes <- function(l) {
   a <- pick(l, "walk"); b <- pick(l, "cycle")
@@ -56,8 +56,8 @@ toggle <- function(keys, colour, id) {
 ```{=html}
 <style>
 .panel-tabset .nav-item .nav-link { border-bottom: 4px solid var(--tab, transparent); }
-.panel-tabset .nav-item:nth-child(1) { --tab: #0073C2; } .panel-tabset .nav-item:nth-child(2) { --tab: #EFC000; }
-.panel-tabset .nav-item:nth-child(3) { --tab: #CD534C; } .panel-tabset .nav-item:nth-child(4) { --tab: #8F7700; }
+.panel-tabset .nav-item:nth-child(1) { --tab: #155F83; } .panel-tabset .nav-item:nth-child(2) { --tab: #FFA319; }
+.panel-tabset .nav-item:nth-child(3) { --tab: #800000; } .panel-tabset .nav-item:nth-child(4) { --tab: #8A9045; }
 .panel-tabset .nav-item:nth-child(5) { --tab: #4A6990; }
 .mode-pick { display: flex; gap: .5rem; margin-bottom: .5rem; }
 .mode-pick label { border: 1px solid currentColor; border-radius: 4px; padding: .2rem .8rem; cursor: pointer; opacity: .65; }
@@ -153,7 +153,7 @@ cat("::: findings
 venn <- function(m) {
   x <- mix[mix$mode == m, ]
   edchart_venn(say("finding_near"), say("finding_low"), neither = say("finding_neither"), c(x$neighbourhood_only, x$both, x$low_traffic_only, x$neither),
-               colours = c(colours[["basic"]], colours[["wider"]], "#CD534C"), title = say("chart_ltn"),
+               colours = c(colours[["basic"]], colours[["wider"]], "#800000"), title = say("chart_ltn"),
                subtitle = say("chart_ltn_sub", mode = tolower(say(paste0("column_", m)))), source = "OpenStreetMap, Census 2022")
 }
 button <- function(mode, label, on) paste0('<label><input type="radio" name="venn-mode" class="pick-', mode, '"', if (on) " checked", "> ", label, "</label>")

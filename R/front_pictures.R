@@ -29,7 +29,7 @@ seeds <- do.call(rbind, lapply(seq_len(nrow(spots)), function(i) {
 }))
 for (m in names(bg)) save_pic(
   ggplot(seeds, aes(lon, lat, colour = who)) + geom_point(size = 0.9, stroke = 0) +
-    scale_colour_manual(values = c(have = if (m == "dark") "#4f97d9" else "#0073C2", want = "#CD534C"), guide = "none") +
+    scale_colour_manual(values = c(have = if (m == "dark") "#4f97d9" else "#155F83", want = "#800000"), guide = "none") +
     coord_quickmap(xlim = c(-3.30, -3.08), ylim = c(55.905, 55.985), expand = FALSE), "hangars", m)
 
 # 20-minute neighbourhoods: each output area by its share of households, walking then cycling
@@ -38,7 +38,7 @@ both <- rbind(data.frame(a[, c("lon", "lat")], share = a$basic_walking / a$house
               data.frame(a[, c("lon", "lat")], share = a$basic_walking_or_cycling / a$households, mode = "Cycling"))
 both$mode <- factor(both$mode, c("Walking", "Cycling"))
 for (m in names(bg)) {
-  cols <- if (m == "dark") c("#CD534C", "#e08a84", "#6f6f6f", "#7AA6DC", "#0073C2") else c("#A73030", "#CD534C", "#c4c4c4", "#7AA6DC", "#003C67")
+  cols <- if (m == "dark") c("#800000", "#e08a84", "#6f6f6f", "#C16622", "#155F83") else c("#350E20", "#800000", "#c4c4c4", "#C16622", "#155F83")
   save_pic(ggplot(both, aes(lon, lat, colour = share)) + geom_point(size = 0.8, stroke = 0) + facet_wrap(~mode) +
              scale_colour_gradientn(colours = cols, limits = c(0, 1), guide = "none") +
              coord_quickmap(xlim = c(-3.34, -3.08), ylim = c(55.895, 55.99)) +
@@ -56,7 +56,7 @@ grab <- function(name) {                                  # the JSON object afte
 }
 councils <- st_read(grab("COUNCILS"), quiet = TRUE)
 pts <- jsonlite::fromJSON(grab("DATA"))$points; pts <- pts[!pts$foreign & pts$pct > 0, ]; pts <- pts[order(pts$pct), ]
-fuel <- c("Wind" = "#0073C2", "Gas" = "#CD534C", "Nuclear" = "#EFC000", "Biomass & waste" = "#8F7700", "Solar" = "#A73030", "Hydro" = "#7AA6DC")
+fuel <- c("Wind" = "#155F83", "Gas" = "#800000", "Nuclear" = "#FFA319", "Biomass & waste" = "#8A9045", "Solar" = "#350E20", "Hydro" = "#C16622")
 edin <- c(lon = -3.19, lat = 55.945)
 for (m in names(bg)) {
   fl <- fuel; if (m == "dark") fl["Wind"] <- "#4f97d9"

@@ -1,5 +1,5 @@
 ---
-words-version: 0b5b85855f5ddda66b66629ef217a14f
+words-version: d88a8f18afd33deeae3677021559e1d4
 title: "Road collisions in Edinburgh cost around £380 million from 2021 to 2025"
 pagetitle: "Cost of collisions"
 subtitle: "Police-reported collisions at 2026 prices: who was hurt, and where."
@@ -52,7 +52,7 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 
 ```{r party}
 hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"]], "In a car" = jco_names[["blue"]],
-               "On a motorbike" = jco_names[["light_blue"]], "On a bus" = "#8F7700", "Others" = jco_names[["grey"]])
+               "On a motorbike" = jco_names[["light_blue"]], "On a bus" = "#8A9045", "Others" = jco_names[["grey"]])
 h <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_types = FALSE) |>
   pivot_wider(names_from = hurt, values_from = cost_gbp, values_fill = 0)
 h <- h[order(h$other_party == "Others", -rowSums(h[names(hurt_cols)])), ]

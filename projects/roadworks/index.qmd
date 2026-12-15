@@ -39,7 +39,7 @@ lead <- function(v, k) if (v$jobs_top == v$days_top) say(paste0(k, "_same"), top
 split_bars <- function(sectors, sens, other, title, subtitle) {
   o <- order(-(sens + other))
   m <- cbind("Traffic sensitive street" = sens[o], "Other street" = other[o])
-  edchart_bars(sectors[o], m, colours = c("#CD534C", "#868686"), format = function(v) sig2(v), title = title, subtitle = subtitle, source = "Scottish Road Works Register")
+  edchart_bars(sectors[o], m, colours = c("#800000", "#767676"), format = function(v) sig2(v), title = title, subtitle = subtitle, source = "Scottish Road Works Register")
 }
 chart <- function(v, col, title, subtitle) { x <- v$split(col); split_bars(main, x[[1]], x[[2]], title, subtitle) }
 wh <- WH[set == "all"]
@@ -182,7 +182,7 @@ split_bars(live$rd$sector, live$rd$sens, live$rd$other, say("chart_again_live", 
 # one row per utility sector, pavement against carriageway, by jobs or by days
 pave <- function(col, title, subtitle) {
   w <- wh[sector %in% setdiff(main, "Council"), .(Pavement = sum(get(col)[where %in% c("Footway", "Both")]), Carriageway = sum(get(col)[where %in% c("Carriageway", "Both")])), by = sector][order(-Pavement)]
-  edchart_groups(w$sector, as.matrix(w[, .(Pavement, Carriageway)]), colours = c("#0073C2", "#EFC000"), format = function(v) sig2(v),
+  edchart_groups(w$sector, as.matrix(w[, .(Pavement, Carriageway)]), colours = c("#155F83", "#FFA319"), format = function(v) sig2(v),
                  title = say(title, top = w$sector[1]), subtitle = say(subtitle), source = "Scottish Road Works Register")
 }
 ```

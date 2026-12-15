@@ -22,10 +22,10 @@
   const hex = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const rgb = (c) => "rgb(" + c.map(Math.round).join(",") + ")";
   const RAMPS = {
-    heat:  ["#FFF8E0", "#EFC000", "#CD534C", "#A73030"],
-    seq:   ["#F4F8FD", "#7AA6DC", "#0073C2", "#003C67"],
-    div:   ["#A73030", "#CD534C", "#F7F7F7", "#7AA6DC", "#003C67"],
-    share: ["#0073C2", "#868686", "#CD534C"]
+    heat:  ["#FFFFFF", "#FFA319", "#C16622", "#8F3931", "#800000", "#350E20"],
+    seq:   ["#FFFFFF", "#155F83"],
+    div:   ["#800000", "#F7F7F7", "#155F83"],
+    share: ["#155F83", "#767676", "#800000"]
   };
   function ramp(name, t) {
     const r = (RAMPS[name] || RAMPS.heat).map(hex);
@@ -301,7 +301,9 @@
     function refresh() { legend(); build(); rank(); detail(); }
     map.on("zoomend", () => { for (const c of circles) c.setRadius(effR(c._r, c._lat)); mark(); });
     map.on("click", () => { st.sel = null; detail(); mark(); });
-    function pickSet(i) { st.set = i; st.sel = null; refresh();
+    function pickSet(i) { const was = sets[st.set].view; st.set = i; st.sel = null; refresh();
+      // a set can have its own view (an index into cfg.views); leaving it goes back to the first
+      const to = sets[i].view; if (to != null || was != null) S.fitView(to || 0);
       const sb = $('.seg[data-k="set"]'); if (sb) [...sb.children].forEach((x, k) => x.setAttribute("aria-pressed", groups ? Number(x.dataset.v) === groups[st.grp].sets.indexOf(i) : Number(x.dataset.v) === i)); }
     if (dims) { const at = dims.map(() => 0);
       const index = a => a.reduceRight((n, v, j) => n * dims[j].names.length + v, 0);
@@ -320,7 +322,7 @@
       const g = groups[st.grp]; $('.seg[data-k="set"]').innerHTML = g.sets.map((si, k) => '<button data-v="' + k + '" aria-pressed="false">' + esc(sets[si].name) + "</button>").join("");
       pickSet(g.sets[Math.min(Math.max(prevYear, 0), g.sets.length - 1)]); });
     $(".rank").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const p = sets[st.set].rank[Number(b.dataset.k)];
-      map.setView([p.lat, p.lon], Math.max(map.getZoom(), cfg.rankZoom || 16), { animate: true });
+      map.setView([p.lat, p.lon], Math.max(map.getZoom(), sets[st.set].rankZoom || cfg.rankZoom || 16), { animate: true });
       // select the smallest circle at that spot
       st.sel = null; let best = 1e18; const L2 = sets[st.set].layers;
       L2.forEach((l, li) => l.lat.forEach((la, i) => { const d = Math.pow(la - p.lat, 2) + Math.pow(l.lon[i] - p.lon, 2);

@@ -4,7 +4,7 @@ local({
   a <- read.csv("projects/neighbourhoods/data/output_areas.csv")
   for (m in c("light", "dark")) {
     dark <- m == "dark"
-    cols <- if (dark) c("#CD534C", "#e08a84", "#6f6f6f", "#7AA6DC", "#0073C2") else c("#A73030", "#CD534C", "#c4c4c4", "#7AA6DC", "#003C67")
+    cols <- if (dark) c("#800000", "#e08a84", "#6f6f6f", "#C16622", "#155F83") else c("#350E20", "#800000", "#c4c4c4", "#C16622", "#155F83")
     both <- rbind(data.frame(a[, c("lon", "lat")], share = a$basic_walking / a$households, mode = "Walking"),
                   data.frame(a[, c("lon", "lat")], share = a$basic_walking_or_cycling / a$households, mode = "Cycling"))
     both$mode <- factor(both$mode, c("Walking", "Cycling"))
@@ -13,6 +13,6 @@ local({
       coord_quickmap(xlim = c(-3.34, -3.08), ylim = c(55.895, 55.99)) + theme_void() +
       theme(strip.text = element_text(size = 18, face = "bold", colour = if (dark) "#e8eaed" else "#1b2127", margin = margin(b = 4)))
     ggsave(paste0("projects/neighbourhoods/thumbnail", if (dark) "-dark" else "", ".png"), p,
-           width = 6, height = 3.9, dpi = 200, bg = if (dark) "#0C161E" else "white")
+           width = 6, height = 3.9, dpi = 200, bg = if (dark) "#222222" else "white")
   }
 })

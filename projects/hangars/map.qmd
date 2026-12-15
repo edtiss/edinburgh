@@ -1,5 +1,5 @@
 ---
-words-version: ce7c4dc43f2a5e74156967d90ef4eb56
+words-version: 0ef22ea8c86ffd6ceedff90c9ea89466
 title: "Cycle hangars: interactive map"
 description: "Every cycle hangar in Edinburgh: total demand, spaces filled, and where people are asking for new ones."
 page-layout: full
@@ -28,9 +28,9 @@ wards <- st_read(file.path(dir, "wards.geojson"), quiet = TRUE)
 #| output: false
 # JCO colours (R/edtiss_style.R). Dark mode swaps in lighter JCO shades where the light-mode
 # one would vanish on the dark map (edmap_layer's *_dark): navy -> light blue, dark red -> red.
-cols <- list(demand = "#A73030", demand_dk = "#CD534C", filled = "#003C67", filled_dk = "#7AA6DC",
+cols <- list(demand = "#350E20", demand_dk = "#800000", filled = "#155F83", filled_dk = "#C16622",
              edge = "#ffffff", edge_dk = "#1b1d20",
-             req = "#EFC000", reqline = "#8F7700")
+             req = "#FFA319", reqline = "#8A9045")
 m_per <- 50 / 12          # metres of circle radius per person
 clean <- function(x) trimws(gsub("\\s+", " ", gsub("\\s*\\(CHP[^)]*\\)", "", x)))
 num <- function(x) format(round(x), big.mark = ",")

@@ -3,9 +3,9 @@ suppressPackageStartupMessages(library(ggplot2))
 s <- read.csv("projects/bounce/data/segments.csv")
 lv <- c("Not uncomfortable", "A little uncomfortable", "Fairly uncomfortable", "Uncomfortable", "Very uncomfortable", "Extremely uncomfortable")
 s$comfort <- factor(s$comfort, levels = lv); s <- s[order(as.integer(s$comfort)), ]
-cols <- c("#0073C2", "#7AA6DC", "#EFC000", "#CD534C", "#A73030", "#3B3B3B"); cols_dk <- c("#0073C2", "#7AA6DC", "#EFC000", "#CD534C", "#E0605A", "#B0B0B0")
+cols <- c("#155F83", "#C16622", "#FFA319", "#800000", "#350E20", "#58593F"); cols_dk <- c("#155F83", "#C16622", "#FFA319", "#800000", "#E0605A", "#B0B0B0")
 for (dark in c(FALSE, TRUE)) {
-  bg <- if (dark) "#0C161E" else "white"
+  bg <- if (dark) "#222222" else "white"
   p <- ggplot(s, aes(lon, lat, colour = comfort)) + geom_point(size = 0.7) + scale_colour_manual(values = if (dark) cols_dk else cols, guide = "none") +
     coord_fixed(1 / cos(55.95 * pi / 180), xlim = c(-3.27, -3.09), ylim = c(55.925, 55.985)) + theme_void() +
     theme(plot.background = element_rect(fill = bg, colour = NA))

@@ -93,8 +93,8 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
   fr <- fl[fl$type == "road" & fl$bike >= 10, ]
   co <- st_read(file.path(out, "corridor.geojson"), quiet = TRUE)
   th <- ggplot() +
-    geom_sf(data = fr, aes(linewidth = bike), colour = "#003C67", alpha = 0.6, lineend = "butt", show.legend = FALSE) +
-    geom_sf(data = co, colour = "#CD534C", linewidth = 1.6) +
+    geom_sf(data = fr, aes(linewidth = bike), colour = "#155F83", alpha = 0.6, lineend = "butt", show.legend = FALSE) +
+    geom_sf(data = co, colour = "#800000", linewidth = 1.6) +
     scale_linewidth(range = c(0.15, 2.2)) + theme_void() +
     theme(plot.background = element_rect(fill = "white", colour = NA))
   ggsave(file.path(out, "..", "thumbnail.png"), th, width = 6, height = 3.4, dpi = 150, bg = "white")

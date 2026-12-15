@@ -1,5 +1,5 @@
 ---
-words-version: bcb8b6ff454b726ba69dc8070aea7c23
+words-version: ff4183d0189ed7f04059eea4b7dbc031
 title: "Six in seven car commutes into the city centre are avoidable"
 pagetitle: "Commuting"
 subtitle: "Who drives into Edinburgh, who could switch, and which roads that traffic uses."
@@ -40,7 +40,7 @@ elsewhere(medium = "https://medium.com/@edward.tissiman/its-not-only-the-lothian
 
 ```{r waffle}
 wf <- read_csv(file.path(dir, "commute_waffle.csv"), show_col_types = FALSE)
-modes <- c("Walk" = jco_names[["navy"]], "Cycle" = jco_names[["yellow"]], "Public transport or cycle" = jco_names[["blue"]],
+modes <- c("Walk" = jco_names[["olive"]], "Cycle" = jco_names[["yellow"]], "Public transport or cycle" = jco_names[["blue"]],
            "Bus, tram or subway" = jco_names[["blue"]], "Train" = jco_names[["light_blue"]], "Car" = jco_names[["red"]])
 edchart_waffle(wf, c("Now", "Could"), modes, split = list("Public transport or cycle" = c(jco_names[["yellow"]], jco_names[["blue"]])),
                title = say("chart_waffle"), subtitle = say("chart_waffle_sub"), source = "census and Transport Scotland")
@@ -53,7 +53,7 @@ edchart_waffle(wf, c("Now", "Could"), modes, split = list("Public transport or c
 ```{r switchmap}
 edchart_svg(file.path(dir, "switch_map.svg"), title = say("chart_map"), subtitle = say("chart_map_sub"), source = "census and Transport Scotland",
             key_title = "Could switch:", key_labels = c("Under 25%", "25 to 50%", "50 to 65%", "65 to 75%", "75 to 90%", "90% or more"),
-            key_colours = c(jco_names[["dark_red"]], jco_names[["red"]], jco_names[["yellow"]], jco_names[["light_blue"]], jco_names[["blue"]], jco_names[["navy"]]))
+            key_colours = c(jco_names[["dark_red"]], jco_names[["red"]], jco_names[["rust"]], jco_names[["yellow"]], jco_names[["olive"]], jco_names[["blue"]]))
 ```
 
 ## `r say("heading_long")`

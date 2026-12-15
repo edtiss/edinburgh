@@ -75,9 +75,9 @@ if (nrow(rail) > 0) {
 # 5. Check map
 w <- leaflet() |> addProviderTiles("CartoDB.Positron") |>
   addPolylines(data = paths, color = "grey60", weight = 1.5, label = ~paste(highway, name)) |>
-  addPolylines(data = named, color = "#0073C2", weight = 3, label = ~name) |>
+  addPolylines(data = named, color = "#155F83", weight = 3, label = ~name) |>
   addPolylines(data = r_all, color = "black", weight = 2, label = ~paste("railway:", railway, name))
-if (nrow(rail) > 0) w <- addPolylines(w, data = rail, color = "#CD534C", weight = 5, label = ~paste("old rail", name, bridge))
+if (nrow(rail) > 0) w <- addPolylines(w, data = rail, color = "#800000", weight = 5, label = ~paste("old rail", name, bridge))
 if (!is.null(cand_pts)) w <- addCircleMarkers(w, data = cand_pts, radius = 5, color = "black", fillOpacity = 0.8,
                                               label = ~paste("ramp candidate", cand_id))
 htmlwidgets::saveWidget(w, file.path(dirname(out_dir), "check_map.html"), selfcontained = TRUE)

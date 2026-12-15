@@ -1,5 +1,5 @@
 ---
-words-version: 8688f4c8fca96e12b6d8c3d0f6240aa3
+words-version: b3a1e419fcf3922319efcf551480a261
 title: "Almost two in five Edinburgh households have no car or van"
 pagetitle: "Car ownership"
 subtitle: "Which parts of the city have the most households without a car, and how many cars are driven to work."
@@ -42,7 +42,7 @@ cat(say("wards", low = o$ward[1], low_pct = pc(o$nocar[1]), high = o$ward[nrow(o
 ```{r wards}
 o <- w[order(-w$none), ]
 m <- cbind("No car" = o$none, "One" = o$one, "Two" = o$two, "Three or more" = o$threeplus); rownames(m) <- o$ward
-edchart_bars(o$ward, m, shares = TRUE, colours = c("No car" = "#0073C2", "One" = "#EFC000", "Two" = "#CD534C", "Three or more" = "#A73030"), format = n, end = paste(sig2(o$none), "no car"),
+edchart_bars(o$ward, m, shares = TRUE, colours = c("No car" = "#155F83", "One" = "#FFA319", "Two" = "#800000", "Three or more" = "#350E20"), format = n, end = paste(sig2(o$none), "no car"),
              key_title = "Cars or vans:", title = say("chart_wards"), subtitle = say("chart_wards_sub"), source = "Scotland's Census 2022")
 ```
 
@@ -57,7 +57,7 @@ cat(say("commute", drivers = r100(e[["drive"]]), drivers_pct = pc(e[["drive"]] /
 ```{r commute}
 o <- w[order(-w$cars), ]
 m <- cbind("Driven to work" = o$drive, "Not driven to work" = o$cars - o$drive); rownames(m) <- o$ward
-edchart_bars(o$ward, m, shares = TRUE, colours = c("Driven to work" = "#CD534C", "Not driven to work" = "#0073C2"), format = n,
+edchart_bars(o$ward, m, shares = TRUE, colours = c("Driven to work" = "#800000", "Not driven to work" = "#155F83"), format = n,
              key_title = "Cars and vans:", title = say("chart_commute"), subtitle = say("chart_commute_sub"), source = "Scotland's Census 2022")
 ```
 

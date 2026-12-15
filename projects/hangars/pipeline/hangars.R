@@ -321,14 +321,14 @@ combined_requests <- combined_requests %>%
 
 leaflet() %>%
   addProviderTiles(providers$CyclOSM, options = providerTileOptions(opacity = 0.3)) %>%
-  addCircles(data = combined_data, radius = ~total_demand_26 * (50 / 12), opacity = 0, fillOpacity = 0.6, fillColor = "#A73030FF",
+  addCircles(data = combined_data, radius = ~total_demand_26 * (50 / 12), opacity = 0, fillOpacity = 0.6, fillColor = "#350E20FF",
              popup = ~paste(total_demand_26, 'total demand (', spaces_filled_26, 'spots taken +', waiting_list_26, 'on the waiting list)')) %>%
-  addCircles(data = combined_data, radius = ~spaces_filled_26 * (50 / 12), opacity = 0, fillOpacity = 1, fillColor = "#003C67FF", label = ~paste(spaces_filled_26, 'spots taken,', waiting_list_26, 'on the waiting list')) %>%
-  addCircles(data = combined_requests, radius = ~Requests_26 * (50 / 8), opacity = 0.9, color = "#8F7700FF", weight = 1.5, dashArray = "4,4", fillOpacity = 0.5, fillColor = "#EFC000FF") %>%
-  addCircles(data = combined_requests, radius = 25, opacity = 0, fillOpacity = 0, fillColor = "#EFC000FF", label = ~paste('Requests from', Requests_26, 'cyclists')) %>%
+  addCircles(data = combined_data, radius = ~spaces_filled_26 * (50 / 12), opacity = 0, fillOpacity = 1, fillColor = "#155F83FF", label = ~paste(spaces_filled_26, 'spots taken,', waiting_list_26, 'on the waiting list')) %>%
+  addCircles(data = combined_requests, radius = ~Requests_26 * (50 / 8), opacity = 0.9, color = "#8A9045FF", weight = 1.5, dashArray = "4,4", fillOpacity = 0.5, fillColor = "#FFA319FF") %>%
+  addCircles(data = combined_requests, radius = 25, opacity = 0, fillOpacity = 0, fillColor = "#FFA319FF", label = ~paste('Requests from', Requests_26, 'cyclists')) %>%
   addLegend(title = "Map by @edtiss using data from Edinburgh City Council (2026)",
             position = "topright",
-            colors = c("#A73030FF", "#EFC000FF", "#003C67FF"),
+            colors = c("#350E20FF", "#FFA319FF", "#155F83FF"),
             labels = c("Total demand", "Requests for a new hangar", "Spots taken"), opacity = 1
   )
 
@@ -552,7 +552,7 @@ leaflet() %>%
              radius = ~total_demand_24 * (50 / 12),
              opacity = 0,
              fillOpacity = 0.6,
-             fillColor = "#A73030FF",
+             fillColor = "#350E20FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -564,7 +564,7 @@ leaflet() %>%
              radius = ~spaces_filled_24 * (50 / 12),
              opacity = 0,
              fillOpacity = 1,
-             fillColor = "#003C67FF",
+             fillColor = "#155F83FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -575,11 +575,11 @@ leaflet() %>%
   addCircles(data = joined_requests,
              radius = ~Requests_24 * (50 / 8),
              opacity = 0.9,
-             color = "#8F7700FF",
+             color = "#8A9045FF",
              weight = 1.5,
              dashArray = "4,4",
              fillOpacity = 0.5,
-             fillColor = "#EFC000FF",
+             fillColor = "#FFA319FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -592,7 +592,7 @@ leaflet() %>%
              radius = ~total_demand_25 * (50 / 12),
              opacity = 0,
              fillOpacity = 0.6,
-             fillColor = "#A73030FF",
+             fillColor = "#350E20FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -604,7 +604,7 @@ leaflet() %>%
              radius = ~spaces_filled_25 * (50 / 12),
              opacity = 0,
              fillOpacity = 1,
-             fillColor = "#003C67FF",
+             fillColor = "#155F83FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -615,11 +615,11 @@ leaflet() %>%
   addCircles(data = joined_requests,
              radius = ~Requests_25 * (50 / 8),
              opacity = 0.9,
-             color = "#8F7700FF",
+             color = "#8A9045FF",
              weight = 1.5,
              dashArray = "4,4",
              fillOpacity = 0.5,
-             fillColor = "#EFC000FF",
+             fillColor = "#FFA319FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -632,7 +632,7 @@ leaflet() %>%
              radius = ~total_demand_26 * (50 / 12),
              opacity = 0,
              fillOpacity = 0.6,
-             fillColor = "#A73030FF",
+             fillColor = "#350E20FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -644,7 +644,7 @@ leaflet() %>%
              radius = ~spaces_filled_26 * (50 / 12),
              opacity = 0,
              fillOpacity = 1,
-             fillColor = "#003C67FF",
+             fillColor = "#155F83FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -655,11 +655,11 @@ leaflet() %>%
   addCircles(data = joined_requests,
              radius = ~Requests_26 * (50 / 8),
              opacity = 0.9,
-             color = "#8F7700FF",
+             color = "#8A9045FF",
              weight = 1.5,
              dashArray = "4,4",
              fillOpacity = 0.5,
-             fillColor = "#EFC000FF",
+             fillColor = "#FFA319FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                postcode, "<br/>",
@@ -672,7 +672,7 @@ leaflet() %>%
              radius = ~change_demand * (50 / 6),
              opacity = 0,
              fillOpacity = 0.5,
-             fillColor = "#8F7700FF",
+             fillColor = "#8A9045FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -684,7 +684,7 @@ leaflet() %>%
              radius = ~change_raw * (50 / 6),
              opacity = 0,
              fillOpacity = 0.5,
-             fillColor = "#8F7700FF",
+             fillColor = "#8A9045FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -697,7 +697,7 @@ leaflet() %>%
              radius = ~change_demand * (50 / 6),
              opacity = 0,
              fillOpacity = 0.5,
-             fillColor = "#8F7700FF",
+             fillColor = "#8A9045FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -709,7 +709,7 @@ leaflet() %>%
              radius = ~change_raw * (50 / 6),
              opacity = 0,
              fillOpacity = 0.5,
-             fillColor = "#8F7700FF",
+             fillColor = "#8A9045FF",
              popup = ~paste(
                "<strong>", Ward_Name, "</strong><br/>",
                Street, "<br/>",
@@ -730,7 +730,7 @@ leaflet() %>%
   # --- Legend ---
   addLegend(title = "Clickable map by @edtiss using data from Edinburgh City Council",
             position = "topright",
-            colors = c("#A73030FF", "#EFC000FF", "#003C67FF", "#8F7700FF"),
+            colors = c("#350E20FF", "#FFA319FF", "#155F83FF", "#8A9045FF"),
             labels = c("Total demand", "Requests (dashed outline)", "Spots taken", "Increase between years"),
             opacity = 1)
 
@@ -1042,7 +1042,7 @@ leaflet() %>%
              radius = ~total_demand_24 * (50 / 12),
              opacity = 0,
              fillOpacity = 0.6,
-             fillColor = "#A73030FF",
+             fillColor = "#350E20FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                total_demand_24, "total demand (", spaces_filled_24, "spots taken + ",
@@ -1053,7 +1053,7 @@ leaflet() %>%
              radius = ~spaces_filled_24 * (50 / 12),
              opacity = 0,
              fillOpacity = 1,
-             fillColor = "#003C67FF",
+             fillColor = "#155F83FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                spaces_filled_24, "spots taken<br/>",
@@ -1063,11 +1063,11 @@ leaflet() %>%
   addCircles(data = leith_requests,
              radius = ~Requests_24 * (50 / 8),
              opacity = 0.9,
-             color = "#8F7700FF",
+             color = "#8A9045FF",
              weight = 1.5,
              dashArray = "4,4",
              fillOpacity = 0.5,
-             fillColor = "#EFC000FF",
+             fillColor = "#FFA319FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                Requests_24, "cyclists have requested a hangar"
@@ -1079,7 +1079,7 @@ leaflet() %>%
              radius = ~total_demand_25 * (50 / 12),
              opacity = 0,
              fillOpacity = 0.6,
-             fillColor = "#A73030FF",
+             fillColor = "#350E20FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                total_demand_25, "total demand (", spaces_filled_25, "spots taken + ",
@@ -1090,7 +1090,7 @@ leaflet() %>%
              radius = ~spaces_filled_25 * (50 / 12),
              opacity = 0,
              fillOpacity = 1,
-             fillColor = "#003C67FF",
+             fillColor = "#155F83FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                spaces_filled_25, "spots taken<br/>",
@@ -1100,11 +1100,11 @@ leaflet() %>%
   addCircles(data = leith_requests,
              radius = ~Requests_25 * (50 / 8),
              opacity = 0.9,
-             color = "#8F7700FF",
+             color = "#8A9045FF",
              weight = 1.5,
              dashArray = "4,4",
              fillOpacity = 0.5,
-             fillColor = "#EFC000FF",
+             fillColor = "#FFA319FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                Requests_25, "cyclists have requested a hangar"
@@ -1116,7 +1116,7 @@ leaflet() %>%
              radius = ~total_demand_26 * (50 / 12),
              opacity = 0,
              fillOpacity = 0.6,
-             fillColor = "#A73030FF",
+             fillColor = "#350E20FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                total_demand_26, "total demand (", spaces_filled_26, "spots taken + ",
@@ -1127,7 +1127,7 @@ leaflet() %>%
              radius = ~spaces_filled_26 * (50 / 12),
              opacity = 0,
              fillOpacity = 1,
-             fillColor = "#003C67FF",
+             fillColor = "#155F83FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                spaces_filled_26, "spots taken<br/>",
@@ -1137,11 +1137,11 @@ leaflet() %>%
   addCircles(data = leith_requests,
              radius = ~Requests_26 * (50 / 8),
              opacity = 0.9,
-             color = "#8F7700FF",
+             color = "#8A9045FF",
              weight = 1.5,
              dashArray = "4,4",
              fillOpacity = 0.5,
-             fillColor = "#EFC000FF",
+             fillColor = "#FFA319FF",
              popup = ~paste(
                "<strong>", postcode, "</strong><br/>",
                Requests_26, "cyclists have requested a hangar"
@@ -1153,7 +1153,7 @@ leaflet() %>%
              radius = ~change_demand * (50 / 6),
              opacity = 0,
              fillOpacity = 0.5,
-             fillColor = "#8F7700FF",
+             fillColor = "#8A9045FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                "New demand for a spot in a hangar:", change_demand, "(raw),",
@@ -1164,7 +1164,7 @@ leaflet() %>%
              radius = ~change_raw * (50 / 6),
              opacity = 0,
              fillOpacity = 0.5,
-             fillColor = "#8F7700FF",
+             fillColor = "#8A9045FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                "New requests for a hangar:", change_raw
@@ -1176,7 +1176,7 @@ leaflet() %>%
              radius = ~change_demand * (50 / 6),
              opacity = 0,
              fillOpacity = 0.5,
-             fillColor = "#8F7700FF",
+             fillColor = "#8A9045FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                "New demand for a spot in a hangar:", change_demand, "(raw),",
@@ -1187,7 +1187,7 @@ leaflet() %>%
              radius = ~change_raw * (50 / 6),
              opacity = 0,
              fillOpacity = 0.5,
-             fillColor = "#8F7700FF",
+             fillColor = "#8A9045FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                "New requests for a hangar:", change_raw
@@ -1202,7 +1202,7 @@ leaflet() %>%
   hideGroup(c("2024", "2025", "Change (26 v 25)", "Change (26 v 24)")) %>%
   addLegend(title = "Clickable map by @edtiss using data from Edinburgh City Council (Leith ward only)",
             position = "topright",
-            colors = c("#A73030FF", "#EFC000FF", "#003C67FF", "#8F7700FF"),
+            colors = c("#350E20FF", "#FFA319FF", "#155F83FF", "#8A9045FF"),
             labels = c("Total demand", "Requests (dashed outline)", "Spots taken", "Increase between years"),
             opacity = 1)
 
@@ -1234,7 +1234,7 @@ leaflet(duplication_map_data) %>%
   
   # Outer circle: RAW figure, as if no adjustment had been applied
   addCircles(radius = ~total_demand_26 * (50 / 12),
-             opacity = 0, fillOpacity = 0.35, fillColor = "#868686FF",
+             opacity = 0, fillOpacity = 0.35, fillColor = "#767676FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                "Raw total demand:", total_demand_26, "<br/>",
@@ -1245,7 +1245,7 @@ leaflet(duplication_map_data) %>%
   
   # Inner circle: ADJUSTED figure -- the grey ring left over IS the reduction
   addCircles(radius = ~total_demand_26_adj * (50 / 12),
-             opacity = 0, fillOpacity = 0.85, fillColor = "#CD534CFF",
+             opacity = 0, fillOpacity = 0.85, fillColor = "#800000FF",
              popup = ~paste(
                "<strong>", Street, "</strong><br/>",
                "Raw total demand:", total_demand_26, "<br/>",
@@ -1256,7 +1256,7 @@ leaflet(duplication_map_data) %>%
   
   addLegend(title = paste0(nrow(duplication_map_data), " of ", nrow(combined_data), " hangars affected"),
             position = "topright",
-            colors = c("#868686FF", "#CD534CFF"),
+            colors = c("#767676FF", "#800000FF"),
             labels = c("Raw demand (unadjusted)", "Adjusted demand -- grey ring = assumed duplicate removed"),
             opacity = 1)
 
@@ -1279,22 +1279,22 @@ catchment_check_data <- combined_data %>%
 leaflet(catchment_check_data) %>%
   addProviderTiles(providers$CyclOSM, options = providerTileOptions(opacity = 0.3)) %>%
   # TRUE-SCALE 200m band -- literal metres, not scaled by demand at all
-  addCircles(radius = 200, color = "#868686FF", weight = 1,
-             opacity = 0.6, fillOpacity = 0.05, fillColor = "#868686FF",
+  addCircles(radius = 200, color = "#767676FF", weight = 1,
+             opacity = 0.6, fillOpacity = 0.05, fillColor = "#767676FF",
              popup = ~paste("<strong>", Street, "</strong><br/>200m band (25% assumed overlap)")) %>%
   # TRUE-SCALE 100m band
-  addCircles(radius = 100, color = "#EFC000FF", weight = 1,
-             opacity = 0.7, fillOpacity = 0.10, fillColor = "#EFC000FF",
+  addCircles(radius = 100, color = "#FFA319FF", weight = 1,
+             opacity = 0.7, fillOpacity = 0.10, fillColor = "#FFA319FF",
              popup = ~paste("<strong>", Street, "</strong><br/>100m band (75% assumed overlap)")) %>%
   # TRUE-SCALE 25m band
-  addCircles(radius = 25, color = "#CD534CFF", weight = 1,
-             opacity = 0.9, fillOpacity = 0.35, fillColor = "#CD534CFF",
+  addCircles(radius = 25, color = "#800000FF", weight = 1,
+             opacity = 0.9, fillOpacity = 0.35, fillColor = "#800000FF",
              popup = ~paste("<strong>", Street, "</strong><br/>25m band (100% assumed overlap)")) %>%
   # the hangar point itself, for scale reference
-  addCircleMarkers(radius = 2, color = "#003C67FF", fillOpacity = 1, stroke = FALSE) %>%
+  addCircleMarkers(radius = 2, color = "#155F83FF", fillOpacity = 1, stroke = FALSE) %>%
   addLegend(title = "Real-scale overlap bands (metres -- NOT demand-scaled)",
             position = "topright",
-            colors = c("#868686FF", "#EFC000FF", "#CD534CFF", "#003C67FF"),
+            colors = c("#767676FF", "#FFA319FF", "#800000FF", "#155F83FF"),
             labels = c("200m band", "100m band", "25m band", "Hangar location"),
             opacity = 1)
 

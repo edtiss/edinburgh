@@ -1,5 +1,5 @@
 ---
-words-version: ce7c4dc43f2a5e74156967d90ef4eb56
+words-version: 0ef22ea8c86ffd6ceedff90c9ea89466
 title: "Around 7,100 people want to store their bike in a cycle hangar; there are only around 1,700 spaces"
 pagetitle: "Cycle hangars"
 subtitle: "Who wants a space, where they live, and how much more demand there could be as hangars spread."
