@@ -45,7 +45,7 @@ jco <- c("#155F83", "#FFA319", "#767676", "#800000", "#C16622",
          "#8F3931", "#8A9045", "#58593F", "#350E20")      # all nine, as published
 jco_names <- c(blue = jco[1], yellow = jco[2], grey = jco[3], red = jco[4],
                rust = jco[5], brick = jco[6], olive = jco[7],
-               charcoal = jco[8], dark_red = jco[9], light_blue = jco[5])   # light_blue: old name for rust
+               charcoal = jco[8], dark_red = jco[9], light_blue = "#5B8FA8")  # light_blue: the ggsci light variant
 # Convention used in the published charts: red = harm / problem, blue = the
 # main or "good" series, yellow = a second series or a highlight, grey = other.
 
@@ -55,7 +55,7 @@ jco_names <- c(blue = jco[1], yellow = jco[2], grey = jco[3], red = jco[4],
 #   jco_div   red <- white -> blue                       (above / below a mid-point)
 ed_ramps <- list(
   seq  = c("#FFFFFF", jco[1]),
-  heat = c("#FFFFFF", jco[2], jco[5], jco[6], jco[4], jco[9]),
+  heat = c("#FFFFFF", jco[2], jco[4], jco[9]),
   div  = c(jco[4], "#F7F7F7", jco[1])   # red, white mid, blue
 )
 jco_seq  <- function(n) grDevices::colorRampPalette(ed_ramps$seq)(n)

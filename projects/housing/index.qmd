@@ -16,8 +16,8 @@ source("R/edchart.R")
 say <- words("housing")
 r <- function(f) read.csv(file.path("projects/housing/data", f))
 # one JCO colour for each thing on every chart, readable in light and dark mode
-col <- c("Median pay" = "#800000", "Minimum wage" = "#350E20", "Average house price" = "#FFA319",
-         "1 bed" = "#C16622", "2 bed" = "#155F83", "3 bed" = "#FFA319", "4+ bed" = "#800000",
+col <- c("Median pay" = "#800000", "Minimum wage" = "#155F83", "Average house price" = "#FFA319",
+         "1 bed" = "#5B8FA8", "2 bed" = "#155F83", "3 bed" = "#FFA319", "4+ bed" = "#800000",
          "Population" = "#155F83", "Dwellings" = "#FFA319", "Households" = "#800000")
 col[c("1 bed rent", "2 bed rent")] <- col[c("1 bed", "2 bed")]
 views <- c("edinburgh", "weighted", "neighbours")
@@ -132,7 +132,7 @@ tenure_chart <- function(types, labels, colours, title, sub) {
 ```{r tenure-chart}
 tenure_chart(c("Owner occupied - owned outright", "Owner occupied - buying with loan/mortgage", "Private rented", "Social rented"),
              c("Owned outright", "With a mortgage", "Private rented", "Social rented"),
-             c("Owned outright" = "#C16622", "With a mortgage" = "#155F83", "Private rented" = "#800000", "Social rented" = "#FFA319"),
+             c("Owned outright" = "#5B8FA8", "With a mortgage" = "#155F83", "Private rented" = "#800000", "Social rented" = "#FFA319"),
              say("chart_tenure"), say("chart_tenure_sub"))
 ```
 
@@ -166,7 +166,7 @@ edchart_sankey(pf, left = c("Owners", "Renters"), right = wants,
 o <- r("census_occupancy.csv")
 m <- as.matrix(o[, -1]); colnames(m) <- gsub("[.]", " ", names(o)[-1])
 edchart_bars(unname(vapply(paste0("view_", o$view), say, "")), m, top = 100.001,
-             colours = c("Too few bedrooms" = "#800000", "Number needed" = "#767676", "One spare" = "#C16622", "Two or more spare" = "#155F83"),
+             colours = c("Too few bedrooms" = "#800000", "Number needed" = "#767676", "One spare" = "#5B8FA8", "Two or more spare" = "#155F83"),
              format = function(v) paste0(round(v), "%"), end = paste0(round(m[, 3] + m[, 4]), "%"), title = say("chart_rooms"), subtitle = say("chart_rooms_sub"), source = "Scotland's Census 2022")
 ```
 

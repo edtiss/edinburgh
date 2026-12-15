@@ -18,7 +18,7 @@ say <- words("commuting")
 d <- read.csv("projects/commuting/data/wards.csv")
 n <- function(x) trimws(format(round(x, -2), big.mark = ",", scientific = FALSE))  # census flows are estimates: nearest 100
 modes <- c("Walk", "Cycle", "Bus", "Train or tram", "Passenger", "Drive", "Other")
-cols <- c("Walk" = "#155F83", "Cycle" = "#FFA319", "Bus" = "#8A9045", "Train or tram" = "#C16622",
+cols <- c("Walk" = "#155F83", "Cycle" = "#FFA319", "Bus" = "#8A9045", "Train or tram" = "#5B8FA8",
           "Passenger" = "#767676", "Drive" = "#800000", "Other" = "#C9CDD1")
 wide <- function(dir) {
   x <- d[d$direction == dir, ]; m <- tapply(x$n, list(x$ward, x$mode), sum); m[is.na(m)] <- 0

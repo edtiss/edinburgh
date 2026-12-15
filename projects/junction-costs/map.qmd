@@ -25,7 +25,7 @@ pl  <- collision_places(dir) |> filter(type == "Junction")
 ```{r map}
 #| output: false
 # JCO colours: on foot red, on a bike yellow, in a vehicle blue
-cols <- list(foot = "#800000", bike = "#FFA319", vehicle = "#155F83", vehicle_dk = "#C16622")
+cols <- list(foot = "#800000", bike = "#FFA319", vehicle = "#155F83", vehicle_dk = "#5B8FA8")
 m <- function(x) ifelse(x >= 1e6, sprintf("£%.1fm", x / 1e6), sprintf("£%sk", format(round(x / 1e3), big.mark = ",", trim = TRUE)))
 r_m <- function(v) 0.065 * sqrt(v)          # circle radius in metres
 pl <- pl |> mutate(grp = case_when(pedestrian_hit >= cyclist_hit & pedestrian_hit > 0 ~ "foot", cyclist_hit > pedestrian_hit ~ "bike", TRUE ~ "vehicle"),

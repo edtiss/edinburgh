@@ -14,7 +14,7 @@ s <- st_read(paste0(dir, "data_zone_shapes.geojson"), quiet = TRUE) |> inner_joi
 # are: the distances between cluster averages (on the standardised measures) are squeezed onto one line, and each
 # cluster takes the JCO colour nearest its place on a warm-to-cool list (yellow, olive, red, light blue, blue), no two the same, the
 # same colours in light and dark mode. Alike clusters get alike colours. Jobs sites are charcoal (pale in dark mode), never one of these.
-jco <- list(c("#FFA319", "#FFA319"), c("#8A9045", "#8A9045"), c("#800000", "#800000"), c("#C16622", "#C16622"), c("#155F83", "#155F83"))
+jco <- list(c("#FFA319", "#FFA319"), c("#5B8FA8", "#5B8FA8"), c("#800000", "#800000"), c("#8A9045", "#8A9045"), c("#155F83", "#155F83"))
 level_cols <- function(lab, k) {
   xs <- scale(st[!hub, w$vars]); xs[is.na(xs)] <- 0
   cen <- t(sapply(1:k, function(g) colMeans(xs[lab[!hub] == g, , drop = FALSE])))

@@ -7,7 +7,7 @@ $body-color: #1b2127;
 $body-bg: #F0F0EC;                 // paper
 $primary: #155F83;          // UChicago blue
 $success: #8A9045;          // UChicago olive
-$info: #C16622;             // UChicago rust
+$info: #5B8FA8;             // UChicago light blue
 $secondary: #767676;        // UChicago grey
 $danger: #800000;           // UChicago red
 $warning: #FFA319;          // UChicago yellow
@@ -47,7 +47,7 @@ figure img, .figure img, p > img { border-radius: 4px; }
 // Project cards on the home page
 .quarto-grid-item .card-title { font-weight: 600; }
 .quarto-grid-item .card-img-top { object-fit: cover; object-position: top; }
-.listing-categories .listing-category { color: #155F83; border-color: #CFDFF2; }
+.listing-categories .listing-category { color: #155F83; border-color: #D6D6CE; }
 
 // Data and code box at the end of each project
 .callout.sources { font-size: .93rem; }
@@ -78,7 +78,7 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .map-card p { margin: 0; }
 
 // Big, obvious link to the interactive map at the top of an analysis page
-.map-cta { display: flex; align-items: center; gap: 16px; border: 1px solid #CFDFF2; background: #f2f8fd; border-radius: 10px; padding: 12px 16px; margin: 0 0 1.4rem; }
+.map-cta { display: flex; align-items: center; gap: 16px; border: 1px solid #D6D6CE; background: #E6E6E0; border-radius: 10px; padding: 12px 16px; margin: 0 0 1.4rem; }
 .map-cta img { width: 150px; border-radius: 6px; flex: none; }
 .map-cta p { margin: 0; }
 .map-cta a.btn { display: inline-block; margin-top: 6px; padding: 7px 16px; border-radius: 8px; background: #155F83; color: #fff; font-weight: 600; text-decoration: none; }
@@ -193,8 +193,8 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .edc-map { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; }
 .edc-map .land { fill: rgba(128,140,150,.10); stroke: rgba(128,140,150,.28); stroke-width: .6; }
 .edc-map circle { stroke: var(--bs-body-bg); stroke-width: .8; }
-.edc-map .b1 { fill: #350E20; } .edc-map .b2 { fill: #800000; } .edc-map .b3 { fill: #C16622; }
-.edc-map .b4 { fill: #FFA319; } .edc-map .b5 { fill: #8A9045; } .edc-map .b6 { fill: #155F83; }
+.edc-map .b1 { fill: #800000; } .edc-map .b2 { fill: #CC8214; } .edc-map .b3 { fill: #FFA319; }
+.edc-map .b4 { fill: #5B8FA8; } .edc-map .b5 { fill: #155F83; } .edc-map .b6 { fill: #0F425C; }
 .edc-map .zone { fill: none; stroke: var(--bs-body-color); stroke-width: 3.2; }
 .edc-map .labels line { stroke: rgba(128,140,150,.9); stroke-width: 1; }
 .edc-map .labels circle.pin { fill: var(--bs-body-color); stroke: none; }

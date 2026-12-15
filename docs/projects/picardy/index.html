@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-9bc6a0016738b5cf2a7dcb3efcf6089e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4554e31f6d96d0b6ab9410926f73aef1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-9bc6a0016738b5cf2a7dcb3efcf6089e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-095891db4a1fb665f34590ce0ce64fb1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-0a8c10243c26d606f3fddcfcad72d8b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-095891db4a1fb665f34590ce0ce64fb1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -163,61 +163,117 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <!-- Visitor counts: GoatCounter, no cookies. Dashboard: https://edtiss.goatcounter.com @edtiss -->
+
 <script data-goatcounter="https://edtiss.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+
 <!-- Proves ownership of the site to Google Search Console, so it can be listed. @edtiss -->
+
 <meta name="google-site-verification" content="fh042FEbqURbDrEuO4Y3saoIT7cIaUUP2bfaJv4X94Y">
+
 <script>
+
 // Show which menu the open page belongs to: Quarto colours a plain menu link, but not the name above a
+
 // drop-down (Analysis, Interactive map, By ward), so mark that too. Colours in edtiss.scss. @edtiss
+
 document.addEventListener('DOMContentLoaded', function () {
+
   var tidy = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
+
   var here = tidy(location.pathname);
+
   document.querySelectorAll('.navbar .dropdown-item[href]').forEach(function (a) {
+
     if (tidy(new URL(a.getAttribute('href'), location.href).pathname) !== here) return;
+
     a.classList.add('active');
+
     var top = a.closest('.dropdown');
+
     if (top && top.querySelector('.nav-link')) top.querySelector('.nav-link').classList.add('active');
+
   });
+
 });
+
 </script>
+
 <meta name="robots" content="noindex, nofollow">
+
 <style>
+
 /* Password box while the site is private. Hides the page until the password is entered; this is a courtesy
+
    gate, not security: the text is in the page source and the public repo. @edtiss */
+
 html.ed-gated body > *:not(#ed-gate) { display: none !important; }
+
 #ed-gate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px;
+
   background: var(--bs-body-bg, #F0F0EC); color: var(--bs-body-color, #222); }
+
 #ed-gate form { width: 100%; max-width: 340px; border-top: 1px solid currentColor; padding-top: 14px; }
+
 #ed-gate h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.6rem; font-weight: 700; margin: 0 0 .3rem; }
+
 #ed-gate p { margin: 0 0 1rem; opacity: .75; font-size: .95rem; }
+
 #ed-gate input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #767676; border-radius: 6px; background: transparent; color: inherit; }
+
 #ed-gate button { margin-top: 10px; font: inherit; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 6px; background: #155F83; color: #fff; cursor: pointer; }
+
 #ed-gate .ed-wrong { color: #800000; margin: .6rem 0 0; opacity: 1; min-height: 1.2em; }
+
 </style>
+
 <script>
+
 (function () {
+
   var KEY = "edtiss-gate";
+
   try { if (localStorage.getItem(KEY) === "open") return; } catch (e) {}
+
   document.documentElement.classList.add("ed-gated");
+
   document.addEventListener("DOMContentLoaded", function () {
+
     var box = document.createElement("div");
+
     box.id = "ed-gate";
+
     box.innerHTML = '<form><h1>edtiss/Edinburgh</h1><p>This site is private for now. Enter the password to read it.</p>' +
+
       '<input type="password" aria-label="Password" autocomplete="off" autofocus><button type="submit">Enter</button>' +
+
       '<p class="ed-wrong" aria-live="polite"></p></form>';
+
     document.body.appendChild(box);
+
     box.querySelector("form").addEventListener("submit", function (ev) {
+
       ev.preventDefault();
+
       if (box.querySelector("input").value.trim().toLowerCase() === "fang") {
+
         try { localStorage.setItem(KEY, "open"); } catch (e) {}
+
         box.remove(); document.documentElement.classList.remove("ed-gated");
+
       } else {
+
         box.querySelector(".ed-wrong").textContent = "That's not it. Try again.";
+
       }
+
     });
+
   });
+
 })();
+
 </script>
+
 <script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 <script type="ojs-define">

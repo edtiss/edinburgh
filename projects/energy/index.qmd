@@ -25,7 +25,7 @@ share <- function(k) round(by_source$v[by_source$source == k])
 rng <- function(k) paste0(round(min(s[[k]])), " to ", round(max(s[[k]])), "%")
 # the same colours as the interactive map
 fuel_cols <- c("Wind" = "#155F83", "Nuclear" = "#FFA319", "Gas" = "#800000", "Biomass & waste" = "#8A9045",
-               "Solar" = "#350E20", "Storage" = "#8F3931", "Hydro" = "#C16622", "Other" = "#767676")
+               "Solar" = "#FFB547", "Storage" = "#0F425C", "Hydro" = "#5B8FA8", "Other" = "#767676")
 p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 ```
 

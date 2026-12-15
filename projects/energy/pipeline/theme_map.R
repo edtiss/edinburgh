@@ -15,7 +15,7 @@ local({
               "  body.ui-dark { color-scheme: dark; --panel: rgba(26,26,26,.93); --ink: #e8ecef; --muted: #B3B3B3; --line: #4A4A4A; --map: #222222; --box: #1A1A1A; --hover: #22303f; }\n",
               "  body.ui-dark .leaflet-control-zoom a { background: #1A1A1A; color: #e8ecef; border-color: #4A4A4A; }\n",
               "  body.ui-dark .leaflet-control-attribution { background: rgba(26,26,26,.8); color: #B3B3B3; }\n",
-              "  body.ui-dark .leaflet-control-attribution a { color: #C16622; }"))
+              "  body.ui-dark .leaflet-control-attribution a { color: #D6D6CE; }"))
   swap("background: #0b1018; color: var(--ink);", "background: var(--map); color: var(--ink);")
   swap("#map { position: absolute; inset: 0; background: #0b1018; }", "#map { position: absolute; inset: 0; background: var(--map); }")
   swap("background: #0b1119;", "background: var(--box);", all = TRUE)
@@ -31,14 +31,14 @@ local({
   # ---- fuel colours (JCO, as on the Energy page) and the two looks ----
   a <- regexpr("const COL = \\{[^}]*\\};", x)
   swap(regmatches(x, a), paste0(
-    'const COL = {"Wind":"#155F83","Gas":"#800000","Nuclear":"#FFA319","Biomass & waste":"#8A9045","Solar":"#350E20","Hydro":"#C16622",\n',
-    '             "Storage":"#8F3931","Mixed":"#767676","Other":"#767676","Imports from abroad":"#767676","Coal":"#58593F"};\n',
+    'const COL = {"Wind":"#155F83","Gas":"#800000","Nuclear":"#FFA319","Biomass & waste":"#8A9045","Solar":"#FFB547","Hydro":"#5B8FA8",\n',
+    '             "Storage":"#0F425C","Mixed":"#767676","Other":"#767676","Imports from abroad":"#767676","Coal":"#58593F"};\n',
     '// light by day, dark by night, or as the website\'s own switch says\n',
     'const THEMES = {\n',
     '  light: { map: "#dfe5ea", ink: "#1b2127", coast: "#b6c0ca", scot: "#ffffff", other: "#f0f2f4", edge: "#8d9aa8", faint: "#D6D6CE",\n',
-    '           kv: { 400: "#66788f", 275: "#8090a3", 220: "#97a4b4", 132: "#aeb8c4" }, cable: "#155F83", sub: "#8F3931" },\n',
+    '           kv: { 400: "#66788f", 275: "#8090a3", 220: "#97a4b4", 132: "#aeb8c4" }, cable: "#155F83", sub: "#800000" },\n',
     '  dark:  { map: "#222222", ink: "#ffffff", coast: "#2a3440", scot: "#1b212a", other: "#14181e", edge: "#4a5868", faint: "#242c36",\n',
-    '           kv: { 400: "#5a6d85", 275: "#4a5a6e", 220: "#3f4c5d", 132: "#333e4c" }, cable: "#C16622", sub: "#B3B3B3" }\n',
+    '           kv: { 400: "#5a6d85", 275: "#4a5a6e", 220: "#3f4c5d", 132: "#333e4c" }, cable: "#5B8FA8", sub: "#B3B3B3" }\n',
     '};\n',
     'const urlTheme = (/[?&]theme=(dark|light)/.exec(location.search) || [])[1];\n',
     'let dark = urlTheme ? urlTheme === "dark" : !!(window.edSun && edSun.isNight()), T = THEMES[dark ? "dark" : "light"];\n',
@@ -48,7 +48,7 @@ local({
   swap('L.geoJSON(LAND, { pane: "land", interactive: false,', 'const landStyle = f => ({ color: T.coast, weight: .6, fillColor: f.properties.scot ? T.scot : T.other, fillOpacity: 1 });\nconst land = L.geoJSON(LAND, { pane: "land", interactive: false,')
   swap('style: f => ({ color: "#233149", weight: .6, fillColor: f.properties.scot ? "#162133" : "#10161f", fillOpacity: 1 }) }).addTo(map);', 'style: landStyle }).addTo(map);')
   swap('color: on ? "#fff" : "#3d4d68"', "color: on ? T.ink : T.edge")
-  swap('fillColor: "#5b7bb0"', 'fillColor: "#8F3931"')
+  swap('fillColor: "#5b7bb0"', 'fillColor: "#800000"')
   swap('{ color: "#1d2838", weight: .5, fillOpacity: 0 }', "{ color: T.faint, weight: .5, fillOpacity: 0 }")
   swap('color: chosen === d ? "#fff" : "#0b1018"', "color: chosen === d ? T.ink : T.map")
   swap('const kv = { 400: "#47618a", 275: "#3b5071", 220: "#33435e", 132: "#27354b" };', "const kv = T.kv;")

@@ -110,7 +110,7 @@ for (m in names(bg)) {
   p <- ggplot() +
     geom_sf(data = quiet, colour = if (m == "dark") "#24292e" else "#ececea", linewidth = 0.15) +
     geom_sf(data = busy, aes(colour = top, linewidth = tot, alpha = tot)) +
-    scale_colour_manual(values = c(car = "#800000", bus = if (m == "dark") "#4f97d9" else "#155F83", active = "#FFA319"), guide = "none") +
+    scale_colour_manual(values = c(car = "#800000", bus = if (m == "dark") "#5B8FA8" else "#155F83", active = "#FFA319"), guide = "none") +
     scale_linewidth(range = c(0.25, 2.6), trans = "sqrt", guide = "none") + scale_alpha(range = c(0.45, 1), trans = "sqrt", guide = "none") +
     coord_sf(xlim = c(-3.34, -3.06), ylim = c(55.895, 55.99), expand = FALSE) +
     theme_void() + theme(plot.background = element_rect(fill = bg[[m]], colour = NA))

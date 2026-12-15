@@ -50,7 +50,7 @@ fetch('roadworks.json?v=' + Date.now()).then(r => r.json()).then(D => {
     for (const p of q) if (!seen.has(p.road)) { seen.add(p.road); top.push(p); if (top.length === 15) break; }
     const key = m ? "more separate times" : live ? "more days so far" : "more days of works";
     // one colour for each view, so it is plain which one is showing: blue for the 12 months, red for live works
-    const [fill, fillDark] = live ? ["#800000", "#E8716A"] : ["#155F83", "#C16622"];
+    const [fill, fillDark] = live ? ["#800000", "#FFA319"] : ["#155F83", "#5B8FA8"];
     return made[idx] = { name: String(idx), rankTitle: q.length ? (m ? "Most separate times" : live ? "Most days so far" : "Most days of works") + (live ? ", live now" : "") : "No places match",
       legend: [{ colour: fill, colourDark: fillDark, label: "Bigger circle: " + key }],
       layers: q.length ? [{ lat: q.map(p => p.lat).reverse(), lon: q.map(p => p.lon).reverse(), r: q.map(p => size[m](m ? p.times : p.days)).reverse(),
