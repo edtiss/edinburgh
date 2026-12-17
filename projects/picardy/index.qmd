@@ -1,5 +1,5 @@
 ---
-words-version: 9eb3e6c9800632c8dadc1807cdf845b5
+words-version: f81db1e7ae2abb38bc30ec38765d50cd
 title: "Cycling on the Omni Centre cycle lane has more than doubled since 2022"
 pagetitle: "Omni Centre cycle lane"
 subtitle: "Daily cycle counts at Picardy Place since 2021, and the Leith Street floating bus stops."
@@ -34,8 +34,7 @@ m <- d |> group_by(year) |> summarise(mean = mean(count), days = n())
 
 ```{r elsewhere}
 #| output: asis
-elsewhere(medium = "https://medium.com/@edward.tissiman/are-edinburghs-cyclists-afraid-of-the-dark-9376fdbfd353",
-          bluesky = "https://bsky.app/profile/edtiss.bsky.social/post/3mu3cfsb7a22e")
+elsewhere(bluesky = "https://bsky.app/profile/edtiss.bsky.social/post/3mu3cfsb7a22e")
 ```
 
 ::: findings
@@ -224,27 +223,26 @@ edchart_bars(c(Mon = "Monday", Tue = "Tuesday", Wed = "Wednesday", Thu = "Thursd
 ## `r say("heading_weather")`
 
 ```{r weather-data}
-# made by pipeline/weather_page_data.R: rain from the daily model; the winter dip and good days from real counts
+# made by pipeline/weather_page_data.R: rain and wind from the daily model; winter from real counts
 wp <- read_csv(file.path(dir, "weather_page.csv"), show_col_types = FALSE)
 ws <- read_csv(file.path(dir, "weather_seasons.csv"), show_col_types = FALSE)
 ```
 
 ::: findings
-<div><b>`r sig2(wp$rain_year_trips)`</b><span>`r say("finding_rain_trips")`</span></div>
-<div class="red"><b>`r pct(wp$wet_day_pct)`%</b><span>`r say("finding_wet_day")`</span></div>
-<div class="yellow"><b>`r round(wp$best_lo)`–`r round(wp$best_hi)`%</b><span>`r say("finding_best")`</span></div>
+<div class="red"><b>`r sig2(wp$season_drop_median)`%</b><span>`r say("finding_season")`</span></div>
+<div><b>`r pct(wp$wet_day_pct)`%</b><span>`r say("finding_wet_day")`</span></div>
+<div class="yellow"><b>`r sig2(wp$rain_year_pct)`%</b><span>`r say("finding_rain_year")`</span></div>
 :::
 
-`r say("weather", season = sig2(wp$season_drop_median), season_first = sig2(first(ws$drop)), season_last = sig2(last(ws$drop)))`
+`r say("rain", wet = pct(wp$wet_day_pct), rain_days = wp$rain_days_12m, days = wp$days_12m, rain_trips = sig2(wp$rain_year_trips), rain_pct = sig2(wp$rain_year_pct), wind_pct = sig2(wp$wind_year_pct), season = sig2(wp$season_drop_median), season_year = sig2(wp$season_year_pct))`
 
-```{r seasons}
-edchart_groups(ws$label, cbind(Summer = signif(ws$summers, 2), Winter = signif(ws$winter, 2)), colours = c(ed_s[2], ed_s[1]),
-               title = say("chart_seasons"), subtitle = say("chart_seasons_sub"), source = "Cycling Scotland")
+```{r lost}
+edchart_bars(c("Cold, dark winter months", "Rain", "Wind"), c(wp$season_year_pct, wp$rain_year_pct, wp$wind_year_pct),
+             format = function(x) paste0(sig2(x), "%"), title = say("chart_lost"), subtitle = say("chart_lost_sub"),
+             source = "Cycling Scotland, Open-Meteo")
 ```
 
-`r say("dark", dark_hour = pct(hf$dark_hour_pct))`
-
-`r say("rain", wet = pct(wp$wet_day_pct), rain_days = wp$rain_days_12m, days = wp$days_12m, rain_trips = sig2(wp$rain_year_trips), rain_pct = sig2(wp$rain_year_pct))`
+`r say("dark", dark_hour = pct(hf$dark_hour_pct), season_first = sig2(first(ws$drop)), season_last = sig2(last(ws$drop)))`
 
 `r say("best", best_lo = round(wp$best_lo), best_hi = round(wp$best_hi), trips_lo = sig2(wp$best_trips_lo), trips_hi = sig2(wp$best_trips_hi))`
 

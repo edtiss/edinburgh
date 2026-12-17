@@ -50,7 +50,7 @@ Cycle journeys a year, to the nearest 10,000
 The counter isn't always online. For the days when data is missing, I impute the expected number. 
 
 @@ heading_day
-A day on the lane
+Hour by hour
 
 @@ day
 The counter also records how many people pass each hour. On weekdays there are two rush hours, around 8am and between 5 and 7pm. At weekends the lane fills up gradually from mid-morning and stays busy into the evening.
@@ -96,36 +96,35 @@ Most of the growth has come outside the morning rush. Since 2022, weekday mornin
 The busiest hours are in August, when the Fringe is on. Rain shows up hour by hour: in an hour with at least 1mm of rain, numbers fall about {heavy}% compared with the rest of the same day; in light drizzle, about {light}%.
 
 @@ heading_weather
-Cold, rain and the dark
-
-@@ weather
-In 2024 I [asked](https://medium.com/@edward.tissiman/are-edinburghs-cyclists-afraid-of-the-dark-9376fdbfd353) whether Edinburgh's cyclists are afraid of the dark. With five years of daily counts, the hourly counts, and the city's school and local holidays, I've taken another look.
-
-On an ordinary weekday in midwinter, around {season}% fewer people cycle past than in the summer. That gap has narrowed every winter, from {season_first}% in 2022-23 to {season_last}% last winter.
-
-@@ chart_seasons
-The winter dip is getting smaller
-
-@@ chart_seasons_sub
-Average weekday cyclists: December and January, against the June and July either side
-
-@@ dark
-The dark doesn't seem to put people off a particular ride. A dark hour has only about {dark_hour}% fewer cyclists than the same hour on a light day. When the clocks go back in autumn and the ride home suddenly turns dark, evening numbers barely change. If darkness matters, it builds up slowly over weeks of dark commutes, alongside the cold. Darkness and cold rise and fall together over the year, so I can't say how much of the winter dip is due to each.
+Cold and dark matter more than rain
 
 @@ rain
-Rain is easier to measure, because it changes from day to day. A wet day, with 5mm of rain, has about {wet}% fewer cyclists. Rain hurts about as much in summer as in winter, and it fell at some point on {rain_days} of the last {days} days. Over the year, that adds up to around {rain_trips} journeys, about {rain_pct}% of what would have been made if it had never rained.
+Rain gets the blame for keeping people off their bikes, but on this lane it makes less difference than you might think. A wet day, with 5mm of rain, has about {wet}% fewer cyclists. It rained at some point on {rain_days} of the last {days} days, and yet over the year rain cost only about {rain_pct}% of journeys, around {rain_trips}. Wind cost about {wind_pct}%.
+
+The cold, dark months cost more. On an ordinary weekday in December or January, about {season}% fewer people cycle than in summer. Across 2024, winter cost about {season_year}% of the year's journeys, compared with a year of summer days: more than twice as much as rain.
+
+@@ chart_lost
+What costs the most journeys
+
+@@ chart_lost_sub
+Share of a year's journeys lost, against a year of summer days, dry days or calm days
+
+@@ dark
+Cold and darkness are hard to separate, because they rise and fall together. The hourly counts suggest that darkness works slowly. A dark hour has only about {dark_hour}% fewer cyclists than the same hour on a light day, and when the clocks go back and the ride home suddenly turns dark, evening numbers barely change. It seems to be weeks of cold, dark commutes that put people off, rather than any one dark ride.
+
+The winter dip is shrinking, from {season_first}% in 2022-23 to {season_last}% last winter, as more people keep cycling through it.
 
 @@ best
 What if every day were good for cycling? On dry weekdays from May to September, {best_lo}% to {best_hi}% more people ride than on an average weekday. If every day were like that, there would be around {trips_lo} to {trips_hi} more journeys a year past the counter: roughly an eighth more.
 
-@@ finding_rain_trips
-journeys a year lost to rain
+@@ finding_season
+fewer cyclists on a midwinter weekday than in summer
 
 @@ finding_wet_day
 fewer cyclists on a wet day
 
-@@ finding_best
-more cyclists if every day were a dry summer day
+@@ finding_rain_year
+of a year's journeys lost to rain
 
 @@ heading_missed
 What the counter misses
@@ -167,7 +166,7 @@ The counts run from August 2021 to {last}. 2021 is left out of the charts, as on
 
 The hourly counts come from the same counter. Until October 2023 it recorded summer hours an hour early, ignoring British Summer Time. I moved those hours back, and checked that the morning and evening peaks no longer jump at the clock changes.
 
-The winter dip and the "every day a good day" figure come straight from the counts, using ordinary weekdays without school or public holidays. The winter dip compares December and January with the average of the June and July either side, so that growth in between doesn't count as a dip. The good days compare dry weekdays from May to September with the average weekday in 2024 and 2025, when cycling wasn't growing much within the year.
+The winter figures and the "every day a good day" figure come straight from the counts, using ordinary weekdays without school or public holidays. The midwinter figure compares December and January with the average of the June and July either side, so that growth in between doesn't count as a dip. The cost of winter over a year compares 2024's average day with an average day in June and July, weekdays and weekends together. 2024 was a settled year; in 2025, Voi bikes arrived in September and lifted the autumn, hiding most of the winter loss. The good days compare dry weekdays from May to September with the average weekday in 2024 and 2025.
 
-The rain figures come from a statistical model of daily counts. It uses hourly weather from Open-Meteo, sunrise and sunset times, City of Edinburgh Council school and local holidays, University of Edinburgh semesters and the Fringe, and it allows for the long-term growth in cycling and the day of the week. The same model also estimates effects for cold and darkness. I don't quote those, because cold and darkness rise and fall together, so the model can't separate them reliably. The figures for dark hours and the clock changes compare hours within the same day, using the hourly counts.
+The rain and wind figures come from a statistical model of daily counts. It uses hourly weather from Open-Meteo, sunrise and sunset times, City of Edinburgh Council school and local holidays, University of Edinburgh semesters and the Fringe, and it allows for the long-term growth in cycling and the day of the week. The same model also estimates effects for cold and darkness. I don't quote those, because cold and darkness rise and fall together, so the model can't separate them reliably. The figures for dark hours and the clock changes compare hours within the same day, using the hourly counts.
 
