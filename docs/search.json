@@ -105,48 +105,6 @@
     "text": "Maps\nBackground maps are Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)."
   },
   {
-    "objectID": "projects/travel/index.html",
-    "href": "projects/travel/index.html",
-    "title": "Trains now carry almost half of trips between Edinburgh and London",
-    "section": "",
-    "text": "In 2025, 17 million passengers flew into or out of Edinburgh Airport. In the year to March 2026, there were 27 million entries and exits at Waverley and Haymarket stations.\nInteractive map of where people fly and take the train from Edinburgh"
-  },
-  {
-    "objectID": "projects/travel/index.html#edinburgh-and-london",
-    "href": "projects/travel/index.html#edinburgh-and-london",
-    "title": "Trains now carry almost half of trips between Edinburgh and London",
-    "section": "Edinburgh and London",
-    "text": "Edinburgh and London\nIn the year to March 2026 there were 2.6 million rail journeys between Edinburgh and London. Over the same year there were 2.9 million air passengers between Edinburgh and the London airports. That puts the train’s share at 47%, up from 44% a year earlier. In 2019, before the pandemic, 3.4 million flew between the two cities.\nAbout 94% of the rail journeys use King’s Cross, and most of the rest use Euston.\nOther cities are very different. Almost all trips to Greater Manchester are by train, as there are effectively no flights. The train carries 28% of trips to the Birmingham area and only 5% to the Bristol area."
-  },
-  {
-    "objectID": "projects/travel/index.html#since-2015",
-    "href": "projects/travel/index.html#since-2015",
-    "title": "Trains now carry almost half of trips between Edinburgh and London",
-    "section": "Since 2015",
-    "text": "Since 2015\nAir and rail travel both fell sharply in 2020. By 2025 the airport was 15% busier than in 2019, and the two stations had 1.2% more entries and exits than in the year to March 2019.\n\n\nThe airport has grown well past its pre-pandemic levelPassengers at Edinburgh Airport by calendar year; entries and exits at Waverley and Haymarket by year from AprilEdinburgh AirportWaverley and Haymarket0m10m20m30m17m27m20162018202020222024Source: Civil Aviation Authority and Office of Rail and Road. Chart: @edtiss"
-  },
-  {
-    "objectID": "projects/travel/index.html#where-the-flights-go",
-    "href": "projects/travel/index.html#where-the-flights-go",
-    "title": "Trains now carry almost half of trips between Edinburgh and London",
-    "section": "Where the flights go",
-    "text": "Where the flights go\nEdinburgh Airport had more than 5,000 passengers on 154 routes in 2025. London Heathrow is still the busiest single route, followed by Dublin and Amsterdam.\n\n\nHeathrow, Dublin and Amsterdam are the busiest routesPassengers on the 15 busiest routes to and from Edinburgh Airport, 2025 and 201920252019London Heathrow1.1m1.2mDublin790k660kAmsterdam750k680kLondon Stansted720k620kBelfast (International)520k330kParis500k360kLondon Gatwick450k730kBristol440k400kDoha Hamad370k170kTenerife360k240kLondon City330k510kLondon Luton320k310kBirmingham300k270kCopenhagen280k220kBarcelona270k170kSource: Civil Aviation Authority. Chart: @edtiss"
-  },
-  {
-    "objectID": "projects/travel/index.html#where-the-trains-go",
-    "href": "projects/travel/index.html#where-the-trains-go",
-    "title": "Trains now carry almost half of trips between Edinburgh and London",
-    "section": "Where the trains go",
-    "text": "Where the trains go\nMost rail travel to and from Edinburgh is local. Glasgow, Fife and West Lothian each account for more than 3 million journeys a year. London is next, ahead of East Lothian. A further 1.4 million journeys start and end within Edinburgh.\nInside the city, the busiest rail trip is between Waverley and Dalmeny, with 310,000 journeys a year. Waverley to Newcraighall comes next, with 200,000.\n\n\nGlasgow Queen Street and King’s Cross are the busiest stations at the other endRail journeys between Edinburgh and each station outside the city, year to March 2026; the 12 busiestGlasgow Queen Street2.9mLondon King’s Cross2.4mNewcastle1.1mLivingston North770kStirling680kLinlithgow680kBathgate680kInverkeithing680kNorth Berwick510kKirkcaldy490kYork440kGlasgow Central440kSource: Office of Rail and Road. Chart: @edtiss"
-  },
-  {
-    "objectID": "projects/travel/index.html#method",
-    "href": "projects/travel/index.html#method",
-    "title": "Trains now carry almost half of trips between Edinburgh and London",
-    "section": "Method",
-    "text": "Method\n\nFlights are passengers carried on routes to and from Edinburgh Airport, from the Civil Aviation Authority. Each one-way trip counts once. A route is the flight’s own destination, so someone changing planes at Heathrow or Dubai is counted as travelling there.\nRail journeys are estimates from ticket sales by the Office of Rail and Road, for all stations in the City of Edinburgh, counted by council area or by the station at the other end. Each one-way trip counts once.\nWhere trains and planes are compared, both are counted over years from April to March. Other flight figures are for calendar years. The rail figures start in April 2022.\nTrips by station are from the Office of Rail and Road’s station-to-station estimates. Many tickets to London name no particular station, so the split between King’s Cross and Euston is modelled.\nLondon means all London boroughs for rail, and Heathrow, Gatwick, Stansted, Luton, London City and Southend for air. Some air passengers change planes in London, so the train’s share of trips that start or end in London is likely higher than shown.\nBirmingham means the West Midlands county, Bristol includes the three neighbouring council areas, and Manchester means Greater Manchester. Airports also serve places well beyond these areas, which overstates the plane’s share.\nCoach and car journeys are not included.\n\nCivil Aviation Authority, UK airport data 2025 (tables 10.3, 12.1 and 12.2), monthly table 12.2 for April 2024 to March 2026, and 2019 (tables 12.1 and 12.2). Office of Rail and Road, estimates of station usage, April 2025 to March 2026 (tables 1415 and 1595), and origin and destination matrix, April 2025 to March 2026, from the Rail Data Marketplace. Station locations from OpenStreetMap (Edinburgh) and the Department for Transport’s NaPTAN list."
-  },
-  {
     "objectID": "projects/stmarks/index.html",
     "href": "projects/stmarks/index.html",
     "title": "Over 20,000 people live within a five-minute cycle of the closed St Mark’s footbridge",
@@ -754,12 +712,5 @@
     "title": "St Mark’s footbridge: interactive map",
     "section": "",
     "text": "St Mark’s footbridge is shown in red. Blue lines show how people would get from home to a place across it; the thicker the line, the more people. Switch between bridge open and bridge closed; when closed, yellow marks the streets that gain people. Click a yellow dot to pick a place.\n\n\n\nFull screen"
-  },
-  {
-    "objectID": "projects/travel/map.html",
-    "href": "projects/travel/map.html",
-    "title": "Flights and trains: interactive map",
-    "section": "",
-    "text": "Every flight route with more than 5,000 passengers, the stations people travel to by train, and how busy each Edinburgh station is. Switch between them, and click a circle for its figures.\n\n\n\nFull screen"
   }
 ]
