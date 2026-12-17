@@ -26,7 +26,7 @@ The data runs from August 2021 to {last}.
 Daily counts
 
 @@ daily
-Every year, numbers fall in the winter and rise again in the spring. Comparing the counts with weather data suggests that rain puts off only around 6% of cyclists on a typical weekday, and that temperature and wind make little difference. Daylight matters more: cycling numbers fall in the winter even after accounting for wind, rain and temperature.
+Every year, numbers fall in the winter and rise again in the spring. Further down, I look at why: mostly the cold and the dark, with rain mattering on the day itself.
 
 @@ chart_daily
 Daily cycle counts on the Omni Centre cycle lane
@@ -48,6 +48,84 @@ Cycle journeys a year, to the nearest 10,000
 
 @@ annual_note
 The counter isn't always online. For the days when data is missing, I impute the expected number. 
+
+@@ heading_day
+A day on the lane
+
+@@ day
+The counter also records how many people pass each hour. On weekdays there are two rush hours, around 8am and between 5 and 7pm. At weekends the lane fills up gradually from mid-morning and stays busy into the evening.
+
+@@ chart_day
+Cyclists passing each hour
+
+@@ chart_day_sub
+Average for each hour over the last 12 months; weekdays exclude school and public holidays
+
+@@ commuters
+How many of these people are commuting? The counter can't tell, but the morning rush gives a range. At most, it's everyone passing between 6 and 10am on a weekday: about {high} people in {year}. At least, it's that number minus the people riding at the same time on a weekend, when hardly anyone is going to work: about {low}. Even the lower figure is up from {then} in 2022. If most commuters ride home the same way, commuting makes up between a quarter and two-fifths of weekday journeys. Commuting has grown, though not as fast as cycling overall.
+
+These figures only cover people who pass the counter. Some commuters start before 6am or after 10am, and at rush hour many cyclists at the top of Leith Walk don't pass the counter at all (see below), so the real number of commuters on Leith Walk is higher.
+
+@@ finding_commuters
+commuters on a weekday morning, up from at least {then} in 2022
+
+@@ finding_record_hour
+cyclists between {hour} on {date}, the busiest hour so far
+
+@@ finding_nights
+times as many cyclists after midnight at weekends as in 2022
+
+@@ chart_commuters
+Morning commuters on the Omni Centre cycle lane
+
+@@ chart_commuters_sub
+Weekday riders from 6 to 10am, an average day each year
+
+@@ fridays
+Fridays are different. Using the cautious measure, there are about {fri} commuters on a Friday morning, compared with around {midweek} from Tuesday to Thursday. That fits with many people working from home at the end of the week.
+
+@@ chart_fridays
+Morning commuters by day of the week
+
+@@ chart_fridays_sub
+Last 12 months, school and public holidays left out
+
+@@ growth
+Most of the growth has come outside the morning rush. Since 2022, weekday morning numbers have about doubled, while weekend evenings have grown {wkend_eve} times. Late at night the lane is busier too: between midnight and 5am on a Saturday or Sunday morning, around {night_now} cyclists now pass, compared with {night_then} in 2022. The steepest rise came after Voi hire bikes arrived in September 2025.
+
+The busiest hours are in August, when the Fringe is on. Rain shows up hour by hour: in an hour with at least 1mm of rain, numbers fall about {heavy}% compared with the rest of the same day; in light drizzle, about {light}%.
+
+@@ heading_weather
+Cold, rain and the dark
+
+@@ weather
+In 2024 I [asked](https://medium.com/@edward.tissiman/are-edinburghs-cyclists-afraid-of-the-dark-9376fdbfd353) whether Edinburgh's cyclists are afraid of the dark. With five years of daily counts, the hourly counts, and the city's school and local holidays, I've taken another look.
+
+On an ordinary weekday in midwinter, around {season}% fewer people cycle past than in the summer. That gap has narrowed every winter, from {season_first}% in 2022-23 to {season_last}% last winter.
+
+@@ chart_seasons
+The winter dip is getting smaller
+
+@@ chart_seasons_sub
+Average weekday cyclists: December and January, against the June and July either side
+
+@@ dark
+The dark doesn't seem to put people off a particular ride. A dark hour has only about {dark_hour}% fewer cyclists than the same hour on a light day. When the clocks go back in autumn and the ride home suddenly turns dark, evening numbers barely change. If darkness matters, it builds up slowly over weeks of dark commutes, alongside the cold. Darkness and cold rise and fall together over the year, so I can't say how much of the winter dip is due to each.
+
+@@ rain
+Rain is easier to measure, because it changes from day to day. A wet day, with 5mm of rain, has about {wet}% fewer cyclists. Rain hurts about as much in summer as in winter, and it fell at some point on {rain_days} of the last {days} days. Over the year, that adds up to around {rain_trips} journeys, about {rain_pct}% of what would have been made if it had never rained.
+
+@@ best
+What if every day were good for cycling? On dry weekdays from May to September, {best_lo}% to {best_hi}% more people ride than on an average weekday. If every day were like that, there would be around {trips_lo} to {trips_hi} more journeys a year past the counter: roughly an eighth more.
+
+@@ finding_rain_trips
+journeys a year lost to rain
+
+@@ finding_wet_day
+fewer cyclists on a wet day
+
+@@ finding_best
+more cyclists if every day were a dry summer day
 
 @@ heading_missed
 What the counter misses
@@ -86,4 +164,10 @@ Method
 
 @@ method
 The counts run from August 2021 to {last}. 2021 is left out of the charts, as only part of the year was counted.
+
+The hourly counts come from the same counter. Until October 2023 it recorded summer hours an hour early, ignoring British Summer Time. I moved those hours back, and checked that the morning and evening peaks no longer jump at the clock changes.
+
+The winter dip and the "every day a good day" figure come straight from the counts, using ordinary weekdays without school or public holidays. The winter dip compares December and January with the average of the June and July either side, so that growth in between doesn't count as a dip. The good days compare dry weekdays from May to September with the average weekday in 2024 and 2025, when cycling wasn't growing much within the year.
+
+The rain figures come from a statistical model of daily counts. It uses hourly weather from Open-Meteo, sunrise and sunset times, City of Edinburgh Council school and local holidays, University of Edinburgh semesters and the Fringe, and it allows for the long-term growth in cycling and the day of the week. The same model also estimates effects for cold and darkness. I don't quote those, because cold and darkness rise and fall together, so the model can't separate them reliably. The figures for dark hours and the clock changes compare hours within the same day, using the hourly counts.
 
