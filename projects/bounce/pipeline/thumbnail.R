@@ -3,7 +3,7 @@ suppressPackageStartupMessages(library(ggplot2))
 s <- read.csv("projects/bounce/data/segments.csv")
 lv <- c("Not uncomfortable", "A little uncomfortable", "Fairly uncomfortable", "Uncomfortable", "Very uncomfortable", "Extremely uncomfortable")
 s$comfort <- factor(s$comfort, levels = lv); s <- s[order(as.integer(s$comfort)), ]
-cols <- c("#155F83", "#5B8FA8", "#FFA319", "#800000", "#CC8214", "#767676"); cols_dk <- c("#5B8FA8", "#D6D6CE", "#FFA319", "#800000", "#FFB547", "#767676")
+cols <- c(pal[["blue"]], pal[["blue_light"]], pal[["yellow"]], pal[["maroon"]], pal[["yellow_dark"]], pal[["grey"]]); cols_dk <- c(pal[["blue_light"]], "#D6D6CE", pal[["yellow"]], pal[["maroon"]], pal[["yellow_light"]], pal[["grey"]])
 for (dark in c(FALSE, TRUE)) {
   bg <- if (dark) "#222222" else "white"
   p <- ggplot(s, aes(lon, lat, colour = comfort)) + geom_point(size = 0.7) + scale_colour_manual(values = if (dark) cols_dk else cols, guide = "none") +

@@ -22,10 +22,10 @@
   const hex = (h) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const rgb = (c) => "rgb(" + c.map(Math.round).join(",") + ")";
   const RAMPS = {
-    heat:  ["#FFFFFF", "#FFA319", "#800000", "#350E20"],
-    seq:   ["#FFFFFF", "#155F83"],
-    div:   ["#800000", "#F7F7F7", "#155F83"],
-    share: ["#155F83", "#FFA319", "#800000"]
+    heat:  ["#FFFFFF", ED.pal.yellow, ED.pal.maroon, ED.pal.purple],
+    seq:   ["#FFFFFF", ED.pal.blue],
+    div:   [ED.pal.maroon, "#F7F7F7", ED.pal.blue],
+    share: [ED.pal.blue, ED.pal.yellow, ED.pal.maroon]
   };
   function ramp(name, t) {
     const r = (RAMPS[name] || RAMPS.heat).map(hex);

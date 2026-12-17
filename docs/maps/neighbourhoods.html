@@ -11,10 +11,10 @@
 <style>
 .ltn-tag{background:none;border:0}
 .ltn-tag span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;font:500 11px/1.3 var(--font,"Source Sans 3",sans-serif);padding:2px 6px;border-radius:3px;background:rgba(255,255,255,.93);color:#1b2127;border:1px solid #9AA5AD;box-shadow:0 1px 3px rgba(0,0,0,.25)}
-body.ui-dark .ltn-tag span{background:rgba(26,26,26,.92);color:#e8ecef;border-color:#58593F;box-shadow:none}
-.ltn-tag span:hover{border-color:#800000}
+body.ui-dark .ltn-tag span{background:rgba(26,26,26,.92);color:#e8ecef;border-color:var(--ed-charcoal);box-shadow:none}
+.ltn-tag span:hover{border-color:var(--ed-maroon)}
 body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:#222222}body.embed{padding:0;background:transparent}
-.edmap{--level:#155F83;--on-level:#fff}
+.edmap{--level:var(--ed-blue);--on-level:#fff}
 .edmap .search{display:flex;gap:6px}
 .edmap .search input,.edmap .search button,.edmap .clear{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 11px;background:var(--panel);color:var(--fg)}
 .edmap .search input{width:13ch;text-transform:uppercase}
@@ -45,7 +45,9 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
 .edmap .legend .key i{width:18px;height:4px;border-radius:2px;flex:none}
 .edmap.fill .side{max-height:calc(100vh - 150px);overflow-y:auto}
 </style>
+<link rel="stylesheet" href="../assets/colours.css">
 </head><body><div id="map"></div>
+<script src="../assets/colours.js"></script>
 <script src="../assets/sun.js"></script>
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/edmap/edmap.js"></script>
@@ -55,21 +57,21 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
   var root = document.getElementById("map"); root.className = "edmap" + (/[?&]fill=1/.test(location.search) ? " fill" : "");
   // each test has its own JCO colour; a and b are the places in an area's row of the households that pass, walking and cycling
   var LEVELS = {
-    basic:   { name: "Basic needs", light: "#155F83", dark: "#3d9be0", on: "#fff", a: 4, b: 5, set: 0 },
-    wider:   { name: "Wider list", light: "#FFA319", dark: "#FFA319", on: "#1b2127", a: 6, b: 7, set: 1 },
-    hangars: { name: "Cycle hangars", light: "#800000", dark: "#800000", on: "#fff", a: 11, b: 11 },
-    pubs:    { name: "Pubs", light: "#8A9045", dark: "#b89a10", on: "#fff", a: 8, b: 9, set: 2 }
+    basic:   { name: "Basic needs", light: ED.light.series[0], dark: ED.dark.series[0], on: "#fff", a: 4, b: 5, set: 0 },
+    wider:   { name: "Wider list", light: ED.light.series[1], dark: ED.dark.series[1], on: "#1b2127", a: 6, b: 7, set: 1 },
+    hangars: { name: "Cycle hangars", light: ED.light.series[2], dark: ED.dark.series[2], on: "#fff", onDark: "#1b2127", a: 11, b: 11 },
+    pubs:    { name: "Pubs", light: ED.pal.olive, dark: ED.pal.olive, on: "#fff", a: 8, b: 9, set: 2 }
   };
   // what the dots show: the 20-minute tests above, low traffic streets, or households that have both
   var SHOWS = {
     near: { name: "20-minute" },
-    ltn:  { name: "Low traffic", light: "#4A6990", dark: "#C16622", on: "#fff", a: 13, b: 13 },
-    both: { name: "Both", light: "#350E20", dark: "#d9605a", on: "#fff", a: 14, b: 15 }
+    ltn:  { name: "Low traffic", light: ED.light.series[0], dark: ED.dark.series[0], on: "#fff", a: 13, b: 13 },
+    both: { name: "Both", light: ED.light.series[2], dark: ED.dark.series[2], on: "#fff", a: 14, b: 15 }
   };
   var show_ = "near";
   var current = function () { return show_ === "near" ? LEVELS[level] : SHOWS[show_]; };
   // one JCO colour for each thing, in the order of the lists
-  var COLOURS = ["#155F83", "#FFA319", "#800000", "#C16622", "#8A9045", "#767676", "#350E20", "#4A6990", "#E39B97", "#1F5C8A", "#C2B280", "#8A9045"];
+  var COLOURS = ED.light.series.concat([ED.light.other]).concat(ED.light.series);
   var buttons = Object.keys(LEVELS).map(function (k) {
     var l = LEVELS[k];
     return '<button type="button" data-level="' + k + '" aria-pressed="' + (k === "basic") + '"' + ">" + l.name + "</button>";
@@ -181,7 +183,7 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
     var it = nameItems.filter(function (x) { return x.name === a; })[0]; if (!it) return;
     lit.clearLayers(); picked_ = a;
     var w = Math.max(3, Math.min(7, 1.1 * Math.pow(1.45, map.getZoom() - 11.5) + 2));
-    it.lines.forEach(function (l) { L.polyline(l, { color: "#800000", weight: w, opacity: 1, interactive: false }).addTo(lit); });
+    it.lines.forEach(function (l) { L.polyline(l, { color: ED.pal.maroon, weight: w, opacity: 1, interactive: false }).addTo(lit); });
     lit.addTo(map);
     L.popup({ closeOnClick: true, autoPan: false }).setLatLng(it.at)
       .setContent("<b>" + esc(a) + "</b><br>" + (it.homes ? num(it.homes) + " households<br>" : "") + "Low traffic (experimental)")
@@ -355,7 +357,7 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
     root.style.setProperty("--level", tone()); root.style.setProperty("--on-level", LEVELS[level].on);
     root.querySelectorAll("[data-level]").forEach(function (b) {
       var l = LEVELS[b.dataset.level];
-      b.style.setProperty("--c", l[dark ? "dark" : "light"]); b.style.setProperty("--on", l.on);
+      b.style.setProperty("--c", l[dark ? "dark" : "light"]); b.style.setProperty("--on", dark && l.onDark || l.on);
       b.setAttribute("aria-pressed", String(b.dataset.level === level));
     });
     // cycle hangars are always a walk

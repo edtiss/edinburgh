@@ -64,8 +64,9 @@ edmap_page <- function(name, title, dir = "maps") {
     "<link href=\"https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap\" rel=\"stylesheet\">",
     "<link rel=\"stylesheet\" href=\"../assets/leaflet/leaflet.css\">",
     "<link rel=\"stylesheet\" href=\"../assets/edmap/edmap.css\">",
-    "<style>body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:#222222}body.embed{padding:0;background:transparent}</style>",
+    "<style>body{margin:0;padding:20px 16px 28px;background:var(--ed-page)}body.ui-dark{background:var(--ed-page)}body.embed{padding:0;background:transparent}</style>",
     "</head><body><div id=\"map\"></div>",
+    "<script src=\"../assets/colours.js\"></script>",
     "<script src=\"../assets/sun.js\"></script>",
     "<script src=\"../assets/leaflet/leaflet.js\"></script>",
     "<script src=\"../assets/edmap/edmap.js\"></script>",
@@ -113,10 +114,10 @@ edmap_embed <- function(name, height = 760, fill = FALSE, root = "../..") {
 #   sets = list(
 #     list(name = "2026",
 #          layers = list(
-#            edmap_layer(lat, lon, r_m, fill = "#350E20", alpha = .6, html = popup_html),
-#            edmap_layer(lat, lon, r_m2, fill = "#155F83", alpha = 1, html = popup_html2)),
+#            edmap_layer(lat, lon, r_m, fill = "maroon", alpha = .6, html = popup_html),
+#            edmap_layer(lat, lon, r_m2, fill = "maroon", alpha = 1, html = popup_html2)),
 #          rank = list(list(label = "Street", tag = "120", lat = .., lon = ..)))
-#   ), legend = list(list(colour = "#350E20", label = "Total demand")), areas = edmap_areas(wards)
+#   ), legend = list(list(colour = "maroon", label = "Total demand")), areas = edmap_areas(wards)
 #
 # fill_dark / stroke_dark (and colourDark in a legend item) replace the colours when
 # the reader is in dark mode, so circles stay strong on the dark base map.

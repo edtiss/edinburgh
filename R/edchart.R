@@ -30,7 +30,7 @@
 
 # value: vector, or matrix with series names. `labels_at_end` replaces the printed totals;
 # `top` fixes the full width (use 1 for shares); `key_order` / `key_labels` tidy the key
-edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, colours = "#155F83",
+edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, colours = ed_s[1],
                          format = .edc_num, key_title = NULL, end = NULL, top = NULL, key = NULL, shares = FALSE) {
   m <- as.matrix(value); total <- rowSums(m, na.rm = TRUE); if (is.null(top)) top <- max(total)
   series <- colnames(m); stacked <- ncol(m) > 1
@@ -68,13 +68,13 @@ edchart_groups <- function(label, value, title, subtitle = NULL, source = NULL, 
 }
 
 # `projected`: logical, same length; those columns are drawn in yellow with a dashed edge
-edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL, colour = "#155F83", format = .edc_num,
+edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL, colour = ed_s[1], format = .edc_num,
                             projected = NULL, projected_label = "Projected", actual_label = "Counted, gaps filled", note = NULL) {
   if (is.null(projected)) projected <- rep(FALSE, length(value))
   cols <- paste0('<li><span class="edc-col"><span class="edc-val">', vapply(value, format, ""),
                  '</span><i class="', ifelse(projected, "proj", ""), '" style="height:', sprintf("%.2f", 100 * value / max(value)), "%;background:",
-                 ifelse(projected, "#FFA319", colour), '"></i></span><span class="edc-lab">', .edc_esc(label), "</span></li>", collapse = "")
-  key <- if (any(projected)) .edc_key(c(actual_label, projected_label), c(if (!is.null(actual_label)) colour, "#FFA319"))
+                 ifelse(projected, ed_highlight, colour), '"></i></span><span class="edc-lab">', .edc_esc(label), "</span></li>", collapse = "")
+  key <- if (any(projected)) .edc_key(c(actual_label, projected_label), c(if (!is.null(actual_label)) colour, ed_highlight))
   .edc_card(title, subtitle, key, paste0('<ol class="edc-columns">', cols, "</ol>", if (!is.null(note)) paste0('<p class="edc-note">', .edc_esc(note), "</p>")), source,
             paste0(title, ". ", paste0(label, " ", vapply(value, format, ""), ifelse(projected, " (projected)", ""), collapse = "; ")))
 }
@@ -218,7 +218,7 @@ edchart_venn <- function(a, b, counts, colours, title, subtitle = NULL, source =
 # Box and whisker rows. lo/q1/med/q3/hi are vectors (one per label); the box is q1 to q3, the white line the
 # median, the thin line the whiskers (lo to hi; say in the subtitle what they are). log = TRUE for a log axis.
 # ticks: the values to label on the axis; `end` the text at the end of each row.
-edchart_box <- function(label, lo, q1, med, q3, hi, title, subtitle = NULL, source = NULL, colours = "#155F83",
+edchart_box <- function(label, lo, q1, med, q3, hi, title, subtitle = NULL, source = NULL, colours = ed_s[1],
                         log = FALSE, ticks = NULL, format = .edc_num, end = NULL) {
   tf <- if (log) function(v) log10(pmax(v, 0.5)) else identity
   if (is.null(ticks)) ticks <- pretty(c(0, hi), 5)

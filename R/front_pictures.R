@@ -29,7 +29,7 @@ seeds <- do.call(rbind, lapply(seq_len(nrow(spots)), function(i) {
 }))
 for (m in names(bg)) save_pic(
   ggplot(seeds, aes(lon, lat, colour = who)) + geom_point(size = 0.9, stroke = 0) +
-    scale_colour_manual(values = c(have = if (m == "dark") "#5B8FA8" else "#155F83", want = if (m == "dark") "#FFA319" else "#800000"), guide = "none") +
+    scale_colour_manual(values = c(have = if (m == "dark") pal[["blue_light"]] else pal[["blue"]], want = if (m == "dark") pal[["yellow"]] else pal[["maroon"]]), guide = "none") +
     coord_quickmap(xlim = c(-3.30, -3.08), ylim = c(55.905, 55.985), expand = FALSE), "hangars", m)
 
 # 20-minute neighbourhoods: each output area by its share of households, walking then cycling
@@ -38,7 +38,7 @@ both <- rbind(data.frame(a[, c("lon", "lat")], share = a$basic_walking / a$house
               data.frame(a[, c("lon", "lat")], share = a$basic_walking_or_cycling / a$households, mode = "Cycling"))
 both$mode <- factor(both$mode, c("Walking", "Cycling"))
 for (m in names(bg)) {
-  cols <- if (m == "dark") c("#FFA319", "#767676", "#5B8FA8") else c("#800000", "#D6D6CE", "#155F83")
+  cols <- if (m == "dark") c(pal[["yellow"]], pal[["grey"]], pal[["blue_light"]]) else c(pal[["maroon"]], "#D6D6CE", pal[["blue"]])
   save_pic(ggplot(both, aes(lon, lat, colour = share)) + geom_point(size = 0.8, stroke = 0) + facet_wrap(~mode) +
              scale_colour_gradientn(colours = cols, limits = c(0, 1), guide = "none") +
              coord_quickmap(xlim = c(-3.34, -3.08), ylim = c(55.895, 55.99)) +
@@ -56,10 +56,10 @@ grab <- function(name) {                                  # the JSON object afte
 }
 councils <- st_read(grab("COUNCILS"), quiet = TRUE)
 pts <- jsonlite::fromJSON(grab("DATA"))$points; pts <- pts[!pts$foreign & pts$pct > 0, ]; pts <- pts[order(pts$pct), ]
-fuel <- c("Wind" = "#155F83", "Gas" = "#800000", "Nuclear" = "#FFA319", "Biomass & waste" = "#8A9045", "Solar" = "#FFB547", "Hydro" = "#5B8FA8")
+fuel <- c("Wind" = pal[["blue"]], "Gas" = pal[["maroon"]], "Nuclear" = pal[["yellow"]], "Biomass & waste" = pal[["olive"]], "Solar" = pal[["yellow_light"]], "Hydro" = pal[["blue_light"]])
 edin <- c(lon = -3.19, lat = 55.945)
 for (m in names(bg)) {
-  fl <- fuel; if (m == "dark") fl["Wind"] <- "#5B8FA8"
+  fl <- fuel; if (m == "dark") fl["Wind"] <- pal[["blue_light"]]
   save_pic(ggplot() + geom_sf(data = councils, fill = land(m)[["fill"]], colour = land(m)[["line"]], linewidth = 0.2) +
              geom_curve(data = pts, aes(lon, lat, xend = edin[["lon"]], yend = edin[["lat"]], colour = fuel, linewidth = pct),
                         curvature = 0.25, alpha = 0.55, lineend = "round") +

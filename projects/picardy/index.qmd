@@ -162,7 +162,7 @@ hf <- read_csv(file.path(dir, "hourly_facts.csv"), show_col_types = FALSE)
 now <- slice_max(hc, year); then <- filter(hc, year == 2022)
 pct <- function(x) sig2(abs(x))   # "23" for -22.5
 hr12 <- function(h) sub("^0", "", format(as.POSIXct(sprintf("2000-01-01 %02d:00", h)), "%I%p")) |> tolower()
-ojs_define(picardy_hours = hp, picardy_hour_cols = unname(jco[1:3]))
+ojs_define(picardy_hours = hp, picardy_hour_cols = ed_s[1:3])
 ```
 
 ::: findings
@@ -208,7 +208,7 @@ picardyHours = {
 
 ```{r commuters}
 edchart_bars(as.character(hc$year), cbind("Commuting" = signif(hc$commuters, 2), "Possibly commuting" = signif(hc$weekend_am, 2)),
-             colours = c("#155F83", "#767676"), end = paste(sig2(hc$commuters), "to", sig2(hc$weekday_am)),
+             colours = c(ed_s[1], ed_other), end = paste(sig2(hc$commuters), "to", sig2(hc$weekday_am)),
              title = say("chart_commuters"), subtitle = say("chart_commuters_sub"), source = "Cycling Scotland")
 ```
 
@@ -238,7 +238,7 @@ ws <- read_csv(file.path(dir, "weather_seasons.csv"), show_col_types = FALSE)
 `r say("weather", season = sig2(wp$season_drop_median), season_first = sig2(first(ws$drop)), season_last = sig2(last(ws$drop)))`
 
 ```{r seasons}
-edchart_groups(ws$label, cbind(Summer = signif(ws$summers, 2), Winter = signif(ws$winter, 2)), colours = c("#FFA319", "#155F83"),
+edchart_groups(ws$label, cbind(Summer = signif(ws$summers, 2), Winter = signif(ws$winter, 2)), colours = c(ed_s[2], ed_s[1]),
                title = say("chart_seasons"), subtitle = say("chart_seasons_sub"), source = "Cycling Scotland")
 ```
 

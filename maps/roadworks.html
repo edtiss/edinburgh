@@ -6,7 +6,9 @@
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="../assets/edmap/edmap.css">
 <style>body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:#222222}body.embed{padding:0;background:transparent}</style>
+<link rel="stylesheet" href="../assets/colours.css">
 </head><body><div id="map"></div>
+<script src="../assets/colours.js"></script>
 <script src="../assets/sun.js"></script>
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/edmap/edmap.js"></script>
@@ -63,7 +65,7 @@ fetch('roadworks.json?v=' + Date.now()).then(r => r.json()).then(D => {
     for (const p of q) if (!seen.has(p.road)) { seen.add(p.road); top.push(p); if (top.length === 15) break; }
     const key = m ? "more separate times" : live ? "more days so far" : "more days of works";
     // one colour for each view, so it is plain which one is showing: blue for the 12 months, red for live works
-    const [fill, fillDark] = live ? ["#800000", "#E8716A"] : ["#155F83", "#C16622"];
+    const [fill, fillDark] = live ? [ED.pal.maroon, ED.pal.yellow] : [ED.pal.blue, ED.pal.blue_light];
     return made[idx] = { name: String(idx), rankTitle: q.length ? (m ? "Most separate times" : live ? "Most days so far" : "Most days of works") + (live ? ", live now" : "") : "No places match",
       legend: [{ colour: fill, colourDark: fillDark, label: "Bigger circle: " + key }],
       layers: q.length ? [{ lat: q.map(p => p.lat).reverse(), lon: q.map(p => p.lon).reverse(), r: q.map(p => size[m](m ? p.times : p.days)).reverse(),

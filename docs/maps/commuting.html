@@ -33,7 +33,8 @@
   /* ?thumb=1: just the map, for the page's picture (projects/commuting/pipeline/thumbnail.R) */
   body.thumb{padding:0}body.thumb header,body.thumb .controls,body.thumb .question,body.thumb .side,body.thumb .note,body.thumb .credit,body.thumb .views,body.thumb .legend,body.thumb .leaflet-control-container{display:none!important}
   body.thumb .stage{position:fixed;inset:0;height:auto;border:0;border-radius:0;z-index:10}
-</style></head><body>
+</style><link rel="stylesheet" href="../assets/colours.css">
+</head><body>
 <div id="map" class="edmap">
   <header><h1>Commuting into Edinburgh</h1><p class="lede">Commutes to and from each area, and how people travel.</p></header>
   <div class="controls">
@@ -50,6 +51,7 @@
   <p class="note">2022 Census, scaled to 2024. Workplaces in Edinburgh only. Lines join the centres of census areas, not the route taken; flows under 5 people aren't drawn. Bus includes the tram.</p>
   <p class="credit">Data: <a href="https://www.scotlandscensus.gov.uk/">Scotland's Census 2022</a> (National Records of Scotland, OGL), Transport Scotland; map by @edtiss</p>
 </div>
+<script src="../assets/colours.js"></script>
 <script src="../assets/sun.js"></script>
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/edmap/edmap.js"></script>
@@ -58,13 +60,13 @@
   "use strict";
   // same order as projects/commuting/pipeline/make_map_data.R; JCO colours [light map, dark map]
   var MODES = [
-    { key: "drive",     label: "Drive",         verb: "drive",                col: ["#800000", "#800000"] },
-    { key: "passenger", label: "Car passenger", verb: "go as a car passenger", col: ["#8A9045", "#8A9045"] },
-    { key: "bus",       label: "Bus or tram",   verb: "take the bus or tram",  col: ["#155F83", "#155F83"] },
-    { key: "train",     label: "Train",         verb: "take the train",        col: ["#C16622", "#C16622"] },
-    { key: "walk",      label: "Walk",          verb: "walk",                  col: ["#155F83", "#F2F4F6"] },
-    { key: "cycle",     label: "Cycle",         verb: "cycle",                 col: ["#FFA319", "#FFA319"] },
-    { key: "other",     label: "Other",         verb: "travel by another method",    col: ["#767676", "#767676"] }
+    { key: "drive",     label: "Drive",         verb: "drive",                col: [ED.light.harm, ED.dark.harm] },
+    { key: "passenger", label: "Car passenger", verb: "go as a car passenger", col: [ED.pal.rust, ED.pal.rust] },
+    { key: "bus",       label: "Bus or tram",   verb: "take the bus or tram",  col: [ED.light.series[0], ED.dark.series[0]] },
+    { key: "train",     label: "Train",         verb: "take the train",        col: [ED.pal.olive, ED.pal.olive] },
+    { key: "walk",      label: "Walk",          verb: "walk",                  col: [ED.pal.blue_light, ED.pal.white] },
+    { key: "cycle",     label: "Cycle",         verb: "cycle",                 col: [ED.light.series[1], ED.dark.series[1]] },
+    { key: "other",     label: "Other",         verb: "travel by another method",    col: [ED.light.other, ED.dark.other] }
   ];
   var K = MODES.length, MIN_LINE = 5, CITY = "City of Edinburgh";
   var VIEWS = [["City centre", [[55.935, -3.235], [55.966, -3.165]]], ["Edinburgh", [[55.885, -3.40], [55.99, -3.09]]],
@@ -128,7 +130,7 @@
 
   /* ---- map ----------------------------------------------------------------- */
   var tone = function (k) { return MODES[k].col[dark ? 1 : 0]; };
-  var allCol = function () { return dark ? "#C16622" : "#155F83"; };
+  var allCol = function () { return dark ? ED.pal.white : ED.pal.blue; };
   var zf = function () { return Math.min(1.7, Math.max(0.65, Math.pow(2, (map.getZoom() - 11.5) / 3))); };
   function dot(i, r, opt, tip) {
     var m = L.circleMarker([A[i].lat, A[i].lon], Object.assign({ renderer: canvas, pane: "commute", radius: r }, opt));

@@ -60,7 +60,7 @@ walked <- top |> filter(walk_via_bridge >= 500)
 `r say("places", park = fmt(at("St Mark's Park"), 1000), park_lose = fmt(at("St Mark's Park", "lose_reach"), 1000), easter = fmt(at("Easter Road stadium"), 1000), fiveways = fmt(at("Fiveways junction"), 1000), tram = fmt(at("McDonald Road tram stop"), 1000))`
 
 ```{r places-chart}
-edchart_bars(top$point, top$residents_via_bridge, format = function(v) fmt(v), colours = jco_names[["blue"]],
+edchart_bars(top$point, top$residents_via_bridge, format = function(v) fmt(v), colours = ed_s[1],
              title = say("chart_places"), subtitle = say("chart_places_sub"), source = "2022 census, OpenStreetMap")
 ```
 

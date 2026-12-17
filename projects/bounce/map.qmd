@@ -26,8 +26,8 @@ s$comfort <- factor(s$comfort, levels = levels_c)
 ```{r map}
 #| output: false
 # JCO colours, light to dark as the surface gets rougher. Dark mode lifts the darkest ones so they show on the dark map.
-cols <- c("#155F83", "#5B8FA8", "#FFA319", "#800000", "#CC8214", "#767676")
-cols_dk <- c("#5B8FA8", "#D6D6CE", "#FFA319", "#800000", "#FFB547", "#767676")
+cols <- c(pal[["blue"]], pal[["blue_light"]], pal[["yellow"]], pal[["maroon"]], pal[["yellow_dark"]], pal[["grey"]])
+cols_dk <- c(pal[["blue_light"]], "#D6D6CE", pal[["yellow"]], pal[["maroon"]], pal[["yellow_light"]], pal[["grey"]])
 s <- s |> mutate(i = as.integer(comfort))
 layers <- lapply(seq_along(levels_c), function(k) {
   d <- s[s$i == k, ]

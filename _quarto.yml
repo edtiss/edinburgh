@@ -122,8 +122,8 @@ language:
 format:
   html:
     theme:
-      light: [cosmo, assets/edtiss.scss]
-      dark: [darkly, assets/edtiss-dark.scss]
+      light: [cosmo, assets/edtiss.scss, assets/colours.scss]
+      dark: [darkly, assets/edtiss-dark.scss, assets/colours.scss]
     css: assets/background.css  # the map behind the About page
     toc: true
     toc-location: right

@@ -19,7 +19,7 @@ d <- read.csv("projects/housing/data/wards.csv")
 w <- d[d$ward != "Edinburgh", ]
 pc <- function(v) paste0(round(v), "%")
 hi <- function(k) w$ward[which.max(w[[k]])]; lo <- function(k) w$ward[which.min(w[[k]])]
-cols <- c("Private rented" = "#800000", "Owned outright" = "#5B8FA8", "With a mortgage" = "#155F83", "Social rented" = "#FFA319")
+cols <- c("Private rented" = ed_s[3], "Owned outright" = ed_s[4], "With a mortgage" = ed_s[1], "Social rented" = ed_s[2])
 ```
 
 `r say("wards_intro", rent_top = round(max(w$private)), rent_top_ward = hi("private"), rent_bottom = round(min(w$private)), rent_bottom_ward = lo("private"), own_top = round(max(w$outright)), own_top_ward = hi("outright"), own_bottom = round(min(w$outright)), own_bottom_ward = lo("outright"))`
@@ -33,7 +33,7 @@ edchart_bars(o$ward, m, colours = cols, format = pc, key_title = "Tenure:", end 
 
 ```{r spare}
 o <- w[order(-w$spare_2plus), ]
-edchart_bars(o$ward, o$spare_2plus, colours = "#155F83", end = pc(o$spare_2plus), top = 100,
+edchart_bars(o$ward, o$spare_2plus, colours = ed_s[1], end = pc(o$spare_2plus), top = 100,
              title = say("chart_wards_spare"), subtitle = say("chart_wards_bed_sub"), source = "Scotland's Census 2022")
 ```
 

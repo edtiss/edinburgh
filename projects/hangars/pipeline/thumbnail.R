@@ -13,11 +13,11 @@ draw <- function(layers, xlim, ylim, file, dark) {
 }
 for (dark in c(FALSE, TRUE)) {
   tag <- if (dark) "-dark" else ""
-  draw(list(geom_point(data = h, aes(lon, lat, size = total_demand_26), colour = "#800000", alpha = 0.55),
-            geom_point(data = h, aes(lon, lat, size = spaces_filled_26), colour = if (dark) "#5B8FA8" else "#155F83"),
+  draw(list(geom_point(data = h, aes(lon, lat, size = total_demand_26), colour = pal[["maroon"]], alpha = 0.55),
+            geom_point(data = h, aes(lon, lat, size = spaces_filled_26), colour = if (dark) pal[["blue_light"]] else pal[["blue"]]),
             scale_size_area(max_size = 11, guide = "none")),
        c(-3.27, -3.10), c(55.915, 55.985), paste0("projects/hangars/thumbnail", tag, ".png"), dark)
-  draw(list(geom_point(data = j, aes(lon, lat, size = value_raw_gbp), colour = "#800000", alpha = 0.65),
+  draw(list(geom_point(data = j, aes(lon, lat, size = value_raw_gbp), colour = pal[["maroon"]], alpha = 0.65),
             scale_size_area(max_size = 7, guide = "none")),
        c(-3.30, -3.08), c(55.915, 55.99), paste0("projects/junction-costs/thumbnail", tag, ".png"), dark)
 }

@@ -41,11 +41,12 @@ label_size <- function(what = "label") ed_size[[what]] / ggplot2::.pt   # geom_t
 
 # ---- Colour ------------------------------------------------------------------
 # UChicago (ggsci pal_uchicago), written out so ggsci isn't needed. Same meaning every time.
-jco <- c("#155F83", "#FFA319", "#767676", "#800000", "#C16622",
-         "#8F3931", "#8A9045", "#58593F", "#350E20")      # all nine, as published
+# the values and the rules for using them are in R/colours.R
+source("R/colours.R")
+jco <- unname(pal[c("blue", "yellow", "grey", "maroon", "rust", "brick", "olive", "charcoal", "purple")])
 jco_names <- c(blue = jco[1], yellow = jco[2], grey = jco[3], red = jco[4],
                rust = jco[5], brick = jco[6], olive = jco[7],
-               charcoal = jco[8], dark_red = jco[9], light_blue = "#5B8FA8")  # light_blue: the ggsci light variant
+               charcoal = jco[8], dark_red = jco[9], light_blue = pal[["blue_light"]])
 # Convention used in the published charts: red = harm / problem, blue = the
 # main or "good" series, yellow = a second series or a highlight, grey = other.
 

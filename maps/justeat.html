@@ -7,10 +7,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<script src="../assets/colours.js"></script>
 <script src="../assets/leaflet/leaflet.js"></script>
 <style>
   /* colours as on the website */
-  :root { --ink: #1b2127; --muted: #58593F; --panel: rgba(255,255,255,.95); --line: #D6D6CE; --page: #fff; --map: #e8e8e6; }
+  :root { --ink: #1b2127; --muted: var(--ed-charcoal); --panel: rgba(255,255,255,.95); --line: #D6D6CE; --page: #fff; --map: #e8e8e6; }
   body.ui-dark { --ink: #e8ecef; --muted: #B3B3B3; --panel: rgba(26,26,26,.93); --line: #4A4A4A; --page: #222222; --map: #1A1A1A; }
   html, body { margin: 0; padding: 0; height: 100%; background: var(--page); }
   body { font: 13px/1.4 "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
@@ -19,9 +20,9 @@
   body { display: flex; flex-direction: column; }
   #tabs { display: flex; gap: 6px; background: var(--page); border-bottom: 1px solid var(--line); }
   #tabs button { padding: 8px 14px; font-size: 15px; font-weight: 500; color: var(--muted); border-bottom: 3px solid transparent; margin-bottom: -1px; border-radius: 8px 8px 0 0; }
-  #tabs button:hover { color: #155F83; }
-  #tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: #155F83; }
-  body.ui-dark #tabs button[aria-selected="true"] { border-bottom-color: #C16622; }
+  #tabs button:hover { color: var(--ed-blue); }
+  #tabs button[aria-selected="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ed-blue); }
+  body.ui-dark #tabs button[aria-selected="true"] { border-bottom-color: var(--ed-yellow); }
   #stage { position: relative; flex: 1; min-height: 480px; }
   #map { height: 100%; position: absolute; inset: 0; background: var(--map); font-family: inherit; }
   .box { position: absolute; z-index: 1000; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 6px rgba(0,0,0,.18); }
@@ -31,10 +32,10 @@
   #note { margin-top: 8px; font-size: 11px; }
   .row { display: flex; align-items: center; gap: 8px; }
   button { font: inherit; color: var(--ink); background: transparent; border: 0; padding: 6px 11px; cursor: pointer; }
-  button:focus-visible, input:focus-visible { outline: 2px solid #155F83; outline-offset: 2px; }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--ed-blue); outline-offset: 2px; }
   #clock { top: 10px; right: 10px; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
   #controls { bottom: 24px; left: 10px; padding: 5px 12px 5px 5px; }
-  #time { width: min(260px, 45vw); accent-color: #155F83; }
+  #time { width: min(260px, 45vw); accent-color: var(--ed-blue); }
   #theme { position: absolute; z-index: 1000; right: 10px; bottom: 96px; padding: 6px 10px; font-size: 12px; }
   [hidden] { display: none !important; }
   body.ui-dark .leaflet-control-zoom a { background: rgba(26,26,26,.92); color: #e1e6ea; border-color: #4A4A4A; }
@@ -44,6 +45,7 @@
   @media (max-width: 560px) { #clock { font-size: 13px; padding: 8px 9px; } #panel { right: 155px; max-width: none; padding: 8px 10px; } #note { display: none; }
     #controls { bottom: 44px; } #theme { bottom: 124px; } .leaflet-bottom.leaflet-right .leaflet-control-zoom { margin-bottom: 12px; } }
 </style>
+<link rel="stylesheet" href="../assets/colours.css">
 </head>
 <body>
 <nav id="tabs" role="tablist" aria-label="Map view">
@@ -94,14 +96,14 @@ let dark = urlTheme ? urlTheme === 'dark' : isNight();
 const THEMES = {
   light: {
     // busier streets darker
-    route: t => ramp(['#C16622', '#155F83', '#155F83'], t),
-    station: { stroke: true, color: '#1b2127', weight: 0.8, fillColor: '#FFA319' },
-    cyclist: '#155F83', glow: 0, flashCore: '255,236,150'
+    route: t => ramp([ED.pal.yellow, ED.pal.blue, ED.pal.blue], t),
+    station: { stroke: true, color: '#1b2127', weight: 0.8, fillColor: ED.pal.yellow },
+    cyclist: ED.pal.blue, glow: 0, flashCore: '255,236,150'
   },
   dark: {
     // busier streets brighter, as on the commuting maps
-    route: t => ramp(['#155F83', '#155F83', '#C16622', '#E8F0FA'], t), station: { stroke: false, fillColor: '#FFA319' },
-    cyclist: '#C16622', glow: 6, flashCore: '255,255,255'
+    route: t => ramp([ED.pal.blue, ED.pal.blue_light, ED.pal.yellow, ED.pal.white], t), station: { stroke: false, fillColor: ED.pal.yellow },
+    cyclist: ED.pal.white, glow: 6, flashCore: '255,255,255'
   }
 };
 const theme = () => THEMES[dark ? 'dark' : 'light'];

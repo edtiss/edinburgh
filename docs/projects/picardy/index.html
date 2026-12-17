@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2026-11-28">
-<meta name="description" content="Daily cycle counts on the Omni Centre cycle lane since 2021: records and annual totals.">
+<meta name="description" content="Daily and hourly cycle counts on the Omni Centre cycle lane since 2021: records, commuters, and what cold, rain and the dark do to cycling.">
 
 <title>Omni Centre cycle lane – edtiss/Edinburgh</title>
 <style>
@@ -85,9 +85,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-095891db4a1fb665f34590ce0ce64fb1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-0a8c10243c26d606f3fddcfcad72d8b7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-095891db4a1fb665f34590ce0ce64fb1.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-c66bc7ecd82cff0ed14819e28ab352c9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-d4326ca65ecefed20bea438dc1bb1b1c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c66bc7ecd82cff0ed14819e28ab352c9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -163,117 +163,61 @@ document.addEventListener('click', function (e) { if (e.target.closest && e.targ
 </script>
 
 <!-- Visitor counts: GoatCounter, no cookies. Dashboard: https://edtiss.goatcounter.com @edtiss -->
-
 <script data-goatcounter="https://edtiss.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
-
 <!-- Proves ownership of the site to Google Search Console, so it can be listed. @edtiss -->
-
 <meta name="google-site-verification" content="fh042FEbqURbDrEuO4Y3saoIT7cIaUUP2bfaJv4X94Y">
-
 <script>
-
 // Show which menu the open page belongs to: Quarto colours a plain menu link, but not the name above a
-
 // drop-down (Analysis, Interactive map, By ward), so mark that too. Colours in edtiss.scss. @edtiss
-
 document.addEventListener('DOMContentLoaded', function () {
-
   var tidy = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
-
   var here = tidy(location.pathname);
-
   document.querySelectorAll('.navbar .dropdown-item[href]').forEach(function (a) {
-
     if (tidy(new URL(a.getAttribute('href'), location.href).pathname) !== here) return;
-
     a.classList.add('active');
-
     var top = a.closest('.dropdown');
-
     if (top && top.querySelector('.nav-link')) top.querySelector('.nav-link').classList.add('active');
-
   });
-
 });
-
 </script>
-
 <meta name="robots" content="noindex, nofollow">
-
 <style>
-
 /* Password box while the site is private. Hides the page until the password is entered; this is a courtesy
-
    gate, not security: the text is in the page source and the public repo. @edtiss */
-
 html.ed-gated body > *:not(#ed-gate) { display: none !important; }
-
 #ed-gate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px;
-
   background: var(--bs-body-bg, #F0F0EC); color: var(--bs-body-color, #222); }
-
 #ed-gate form { width: 100%; max-width: 340px; border-top: 1px solid currentColor; padding-top: 14px; }
-
 #ed-gate h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.6rem; font-weight: 700; margin: 0 0 .3rem; }
-
 #ed-gate p { margin: 0 0 1rem; opacity: .75; font-size: .95rem; }
-
 #ed-gate input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #767676; border-radius: 6px; background: transparent; color: inherit; }
-
 #ed-gate button { margin-top: 10px; font: inherit; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 6px; background: #155F83; color: #fff; cursor: pointer; }
-
 #ed-gate .ed-wrong { color: #800000; margin: .6rem 0 0; opacity: 1; min-height: 1.2em; }
-
 </style>
-
 <script>
-
 (function () {
-
   var KEY = "edtiss-gate";
-
   try { if (localStorage.getItem(KEY) === "open") return; } catch (e) {}
-
   document.documentElement.classList.add("ed-gated");
-
   document.addEventListener("DOMContentLoaded", function () {
-
     var box = document.createElement("div");
-
     box.id = "ed-gate";
-
     box.innerHTML = '<form><h1>edtiss/Edinburgh</h1><p>This site is private for now. Enter the password to read it.</p>' +
-
       '<input type="password" aria-label="Password" autocomplete="off" autofocus><button type="submit">Enter</button>' +
-
       '<p class="ed-wrong" aria-live="polite"></p></form>';
-
     document.body.appendChild(box);
-
     box.querySelector("form").addEventListener("submit", function (ev) {
-
       ev.preventDefault();
-
       if (box.querySelector("input").value.trim().toLowerCase() === "fang") {
-
         try { localStorage.setItem(KEY, "open"); } catch (e) {}
-
         box.remove(); document.documentElement.classList.remove("ed-gated");
-
       } else {
-
         box.querySelector(".ed-wrong").textContent = "That's not it. Try again.";
-
       }
-
     });
-
   });
-
 })();
-
 </script>
-
 <script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 <script type="ojs-define">
@@ -282,17 +226,23 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
 
 </script>
 
+<script type="ojs-define">
+
+{"contents":[{"name":"picardy_hours","value":{"day":["Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Saturday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Sunday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday","Weekday"],"hour":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23],"riders":[41.3125,27.9375,13,10.125,7.47916666666667,8.5625,17.5625,26.25,46.6875,68.7083333333333,81.5416666666667,97.5625,119.354166666667,123.625,120.333333333333,116.145833333333,130.770833333333,152.833333333333,168.166666666667,155.75,136.729166666667,104.145833333333,79.4583333333333,59.125,42.9387755102041,26.0816326530612,13.5714285714286,11.0204081632653,7.57142857142857,7.59183673469388,13.1836734693878,20.1224489795918,34.8163265306122,52.6122448979592,67.1836734693878,80.2448979591837,106.836734693878,112.326530612245,112.34693877551,112.551020408163,119.836734693878,139.673469387755,156.69387755102,145.877551020408,123,91,60.2448979591837,39.5918367346939,23.5388888888889,12.6611111111111,6.27777777777778,4.45,5.56111111111111,12.3055555555556,35.4388888888889,93.7944444444444,159.844444444444,118.261111111111,71.7111111111111,79.1944444444444,99.8055555555556,103.644444444444,99.9722222222222,108.055555555556,141.777777777778,211.477777777778,193.738888888889,155.744444444444,131.238888888889,95.7222222222222,70.9055555555556,44.1055555555556]}},{"name":"picardy_hour_cols","value":["var(--ed-s1)","var(--ed-s2)","var(--ed-s3)"]}]}
+
+</script>
+
 
 
 <link rel="stylesheet" href="../../assets/background.css">
 <meta property="og:title" content="Omni Centre cycle lane">
-<meta property="og:description" content="Daily cycle counts on the Omni Centre cycle lane since 2021: records and annual totals.">
+<meta property="og:description" content="Daily and hourly cycle counts on the Omni Centre cycle lane since 2021: records, commuters, and what cold, rain and the dark do to cycling.">
 <meta property="og:image" content="https://edtiss.github.io/edinburgh/projects/picardy/thumbnail.png">
 <meta property="og:site_name" content="edtiss/Edinburgh">
 <meta property="og:image:height" content="2330">
 <meta property="og:image:width" content="2796">
 <meta name="twitter:title" content="Omni Centre cycle lane">
-<meta name="twitter:description" content="Daily cycle counts on the Omni Centre cycle lane since 2021: records and annual totals.">
+<meta name="twitter:description" content="Daily and hourly cycle counts on the Omni Centre cycle lane since 2021: records, commuters, and what cold, rain and the dark do to cycling.">
 <meta name="twitter:image" content="https://edtiss.github.io/edinburgh/projects/picardy/thumbnail.png">
 <meta name="twitter:image-height" content="2330">
 <meta name="twitter:image-width" content="2796">
@@ -669,6 +619,8 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
   <ul>
   <li><a href="#daily-counts" id="toc-daily-counts" class="nav-link active" data-scroll-target="#daily-counts">Daily counts</a></li>
   <li><a href="#annual-totals" id="toc-annual-totals" class="nav-link" data-scroll-target="#annual-totals">Annual totals</a></li>
+  <li><a href="#a-day-on-the-lane" id="toc-a-day-on-the-lane" class="nav-link" data-scroll-target="#a-day-on-the-lane">A day on the lane</a></li>
+  <li><a href="#cold-rain-and-the-dark" id="toc-cold-rain-and-the-dark" class="nav-link" data-scroll-target="#cold-rain-and-the-dark">Cold, rain and the dark</a></li>
   <li><a href="#what-the-counter-misses" id="toc-what-the-counter-misses" class="nav-link" data-scroll-target="#what-the-counter-misses">What the counter misses</a></li>
   <li><a href="#floating-bus-stops" id="toc-floating-bus-stops" class="nav-link" data-scroll-target="#floating-bus-stops">Floating bus stops</a></li>
   <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">Method</a></li>
@@ -691,7 +643,7 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
 
 <div>
   <div class="description">
-    Daily cycle counts on the Omni Centre cycle lane since 2021: records and annual totals.
+    Daily and hourly cycle counts on the Omni Centre cycle lane since 2021: records, commuters, and what cold, rain and the dark do to cycling.
   </div>
 </div>
 
@@ -809,16 +761,103 @@ html.ed-gated body > *:not(#ed-gate) { display: none !important; }
 Source: Cycling Scotland. Chart: <span class="citation" data-cites="edtiss">@edtiss</span>
 </div>
 </div>
-<p>Every year, numbers fall in the winter and rise again in the spring. Comparing the counts with weather data suggests that rain puts off only around 6% of cyclists on a typical weekday, and that temperature and wind make little difference. Daylight matters more: cycling numbers fall in the winter even after accounting for wind, rain and temperature.</p>
+<p>Every year, numbers fall in the winter and rise again in the spring. Further down, I look at why: mostly the cold and the dark, with rain mattering on the day itself.</p>
 </section>
 <section id="annual-totals" class="level2">
 <h2 class="anchored" data-anchor-id="annual-totals">Annual totals</h2>
 <div class="cell">
 <div class="cell-output-display">
-<figure class="edc figure" role="group" aria-label="Annual cycle traffic on the Omni Centre cycle lane. 2022 290,000; 2023 420,000; 2024 580,000; 2025 580,000; 2026 740,000 (projected)"><figcaption><b class="edc-title">Annual cycle traffic on the Omni Centre cycle lane</b><span class="edc-sub">Cycle journeys a year, to the nearest 10,000</span></figcaption><ul class="edc-key"><li><i style="background:#FFA319"></i>2026, projected</li></ul><ol class="edc-columns"><li><span class="edc-col"><span class="edc-val">290,000</span><i class="" style="height:39.78%;background:#155F83"></i></span><span class="edc-lab">2022</span></li><li><span class="edc-col"><span class="edc-val">420,000</span><i class="" style="height:56.51%;background:#155F83"></i></span><span class="edc-lab">2023</span></li><li><span class="edc-col"><span class="edc-val">580,000</span><i class="" style="height:78.78%;background:#155F83"></i></span><span class="edc-lab">2024</span></li><li><span class="edc-col"><span class="edc-val">580,000</span><i class="" style="height:78.56%;background:#155F83"></i></span><span class="edc-lab">2025</span></li><li><span class="edc-col"><span class="edc-val">740,000</span><i class="proj" style="height:100.00%;background:#FFA319"></i></span><span class="edc-lab">2026</span></li></ol><p class="edc-note">The counter isn't always online. For the days when data is missing, I impute the expected number.</p><div class="edc-src">Source: Cycling Scotland. Chart: @edtiss</div></figure>
+<figure class="edc figure" role="group" aria-label="Annual cycle traffic on the Omni Centre cycle lane. 2022 290,000; 2023 420,000; 2024 580,000; 2025 580,000; 2026 740,000 (projected)"><figcaption><b class="edc-title">Annual cycle traffic on the Omni Centre cycle lane</b><span class="edc-sub">Cycle journeys a year, to the nearest 10,000</span></figcaption><ul class="edc-key"><li><i style="background:var(--ed-highlight)"></i>2026, projected</li></ul><ol class="edc-columns"><li><span class="edc-col"><span class="edc-val">290,000</span><i class="" style="height:39.78%;background:var(--ed-s1)"></i></span><span class="edc-lab">2022</span></li><li><span class="edc-col"><span class="edc-val">420,000</span><i class="" style="height:56.51%;background:var(--ed-s1)"></i></span><span class="edc-lab">2023</span></li><li><span class="edc-col"><span class="edc-val">580,000</span><i class="" style="height:78.78%;background:var(--ed-s1)"></i></span><span class="edc-lab">2024</span></li><li><span class="edc-col"><span class="edc-val">580,000</span><i class="" style="height:78.56%;background:var(--ed-s1)"></i></span><span class="edc-lab">2025</span></li><li><span class="edc-col"><span class="edc-val">740,000</span><i class="proj" style="height:100.00%;background:var(--ed-highlight)"></i></span><span class="edc-lab">2026</span></li></ol><p class="edc-note">The counter isn't always online. For the days when data is missing, I impute the expected number.</p><div class="edc-src">Source: Cycling Scotland. Chart: @edtiss</div></figure>
 </div>
 </div>
 <p>2024 and 2025 were level, at around 580,000 journeys each. The yellow bar for 2026 is a projection of around 740,000. The recent increase is likely to be due to the new Voi hire bike scheme, which was introduced in September 2025. In a <a href="https://www.spokes.org.uk/2026/10/city-centre-bike-boom/">Spokes count</a> on Princes Street and George Street in September 2026, around a quarter of all bikes were Voi bikes.</p>
+</section>
+<section id="a-day-on-the-lane" class="level2">
+<h2 class="anchored" data-anchor-id="a-day-on-the-lane">A day on the lane</h2>
+<div class="findings">
+<div>
+<b>250–410</b><span>commuters on a weekday morning, up from at least 150 in 2022</span>
+</div>
+<div class="red">
+<b>326</b><span>cyclists between 5pm and 6pm on Wednesday 12 August 2026, the busiest hour so far</span>
+</div>
+<div class="yellow">
+<b>2.6x</b><span>times as many cyclists after midnight at weekends as in 2022</span>
+</div>
+</div>
+<p>The counter also records how many people pass each hour. On weekdays there are two rush hours, around 8am and between 5 and 7pm. At weekends the lane fills up gradually from mid-morning and stays busy into the evening.</p>
+<div class="ojs-chart">
+<p><b class="edc-title">Cyclists passing each hour</b><span class="edc-sub">Average for each hour over the last 12 months; weekdays exclude school and public holidays</span></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="181" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 180;"><span id="cb2-181"><a href="#cb2-181" aria-hidden="true" tabindex="-1"></a>picardyHours <span class="op">=</span> {</span>
+<span id="cb2-182"><a href="#cb2-182" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> rows <span class="op">=</span> <span class="fu">transpose</span>(picardy_hours)<span class="op">;</span></span>
+<span id="cb2-183"><a href="#cb2-183" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> box <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">querySelectorAll</span>(<span class="st">".ojs-chart"</span>)[<span class="dv">1</span>]<span class="op">;</span></span>
+<span id="cb2-184"><a href="#cb2-184" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> w <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(width<span class="op">,</span> box <span class="op">&amp;&amp;</span> box<span class="op">.</span><span class="at">clientWidth</span> <span class="op">?</span> box<span class="op">.</span><span class="at">clientWidth</span> <span class="op">:</span> width)<span class="op">;</span></span>
+<span id="cb2-185"><a href="#cb2-185" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> narrow <span class="op">=</span> w <span class="op">&lt;</span> <span class="dv">560</span><span class="op">;</span></span>
+<span id="cb2-186"><a href="#cb2-186" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> label <span class="op">=</span> h <span class="kw">=&gt;</span> h <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"midnight"</span> <span class="op">:</span> h <span class="op">===</span> <span class="dv">12</span> <span class="op">?</span> <span class="st">"noon"</span> <span class="op">:</span> h <span class="op">&lt;</span> <span class="dv">12</span> <span class="op">?</span> h <span class="op">+</span> <span class="st">"am"</span> <span class="op">:</span> (h <span class="op">-</span> <span class="dv">12</span>) <span class="op">+</span> <span class="st">"pm"</span><span class="op">;</span></span>
+<span id="cb2-187"><a href="#cb2-187" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb2-188"><a href="#cb2-188" aria-hidden="true" tabindex="-1"></a>    <span class="dt">width</span><span class="op">:</span> w<span class="op">,</span> <span class="dt">height</span><span class="op">:</span> narrow <span class="op">?</span> <span class="dv">280</span> <span class="op">:</span> <span class="dv">360</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">40</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span></span>
+<span id="cb2-189"><a href="#cb2-189" aria-hidden="true" tabindex="-1"></a>    <span class="dt">style</span><span class="op">:</span> {<span class="dt">fontFamily</span><span class="op">:</span> <span class="st">"Source Sans 3, system-ui, sans-serif"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> narrow <span class="op">?</span> <span class="st">"11px"</span> <span class="op">:</span> <span class="st">"13px"</span><span class="op">,</span> <span class="dt">background</span><span class="op">:</span> <span class="st">"transparent"</span><span class="op">,</span> <span class="dt">overflow</span><span class="op">:</span> <span class="st">"visible"</span>}<span class="op">,</span></span>
+<span id="cb2-190"><a href="#cb2-190" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">23</span>]<span class="op">,</span> <span class="dt">ticks</span><span class="op">:</span> narrow <span class="op">?</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="dv">18</span>] <span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">3</span><span class="op">,</span> <span class="dv">6</span><span class="op">,</span> <span class="dv">9</span><span class="op">,</span> <span class="dv">12</span><span class="op">,</span> <span class="dv">15</span><span class="op">,</span> <span class="dv">18</span><span class="op">,</span> <span class="dv">21</span>]<span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> label<span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span>}<span class="op">,</span></span>
+<span id="cb2-191"><a href="#cb2-191" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> {<span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">zero</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb2-192"><a href="#cb2-192" aria-hidden="true" tabindex="-1"></a>    <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"Weekday"</span><span class="op">,</span> <span class="st">"Saturday"</span><span class="op">,</span> <span class="st">"Sunday"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> picardy_hour_cols<span class="op">,</span> <span class="dt">legend</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb2-193"><a href="#cb2-193" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb2-194"><a href="#cb2-194" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">line</span>(rows<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"hour"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"riders"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"day"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.6</span><span class="op">,</span> <span class="dt">curve</span><span class="op">:</span> <span class="st">"monotone-x"</span>})<span class="op">,</span></span>
+<span id="cb2-195"><a href="#cb2-195" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">dot</span>(rows<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"hour"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"riders"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"day"</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"currentColor"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.5</span>}))<span class="op">,</span></span>
+<span id="cb2-196"><a href="#cb2-196" aria-hidden="true" tabindex="-1"></a>      Plot<span class="op">.</span><span class="fu">tip</span>(rows<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"hour"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"riders"</span><span class="op">,</span></span>
+<span id="cb2-197"><a href="#cb2-197" aria-hidden="true" tabindex="-1"></a>        <span class="dt">title</span><span class="op">:</span> r <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>r<span class="op">.</span><span class="at">day</span><span class="sc">}</span><span class="vs">, </span><span class="sc">${</span><span class="fu">label</span>(r<span class="op">.</span><span class="at">hour</span>)<span class="sc">}</span><span class="vs"> to </span><span class="sc">${</span><span class="fu">label</span>((r<span class="op">.</span><span class="at">hour</span> <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> <span class="dv">24</span>)<span class="sc">}\n${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(r<span class="op">.</span><span class="at">riders</span>)<span class="sc">}</span><span class="vs"> cyclists`</span>}))</span>
+<span id="cb2-198"><a href="#cb2-198" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb2-199"><a href="#cb2-199" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb2-200"><a href="#cb2-200" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="hours" class="cell-output cell-output-display">
+<div id="ojs-cell-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="ojs-cap">
+Source: Cycling Scotland. Chart: <span class="citation" data-cites="edtiss">@edtiss</span>
+</div>
+</div>
+<p>How many of these people are commuting? The counter can’t tell, but the morning rush gives a range. At most, it’s everyone passing between 6 and 10am on a weekday: about 410 people in 2026. At least, it’s that number minus the people riding at the same time on a weekend, when hardly anyone is going to work: about 250. Even the lower figure is up from 150 in 2022. If most commuters ride home the same way, commuting makes up between a quarter and two-fifths of weekday journeys. Commuting has grown, though not as fast as cycling overall.</p>
+<p>These figures only cover people who pass the counter. Some commuters start before 6am or after 10am, and at rush hour many cyclists at the top of Leith Walk don’t pass the counter at all (see below), so the real number of commuters on Leith Walk is higher.</p>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="Morning commuters on the Omni Centre cycle lane. 2022 150 to 210; 2023 190 to 260; 2024 210 to 320; 2025 220 to 320; 2026 250 to 410"><figcaption><b class="edc-title">Morning commuters on the Omni Centre cycle lane</b><span class="edc-sub">Weekday riders from 6 to 10am, an average day each year</span></figcaption><ul class="edc-key"><li><i style="background:var(--ed-s1)"></i>Commuting</li><li><i style="background:var(--ed-other)"></i>Possibly commuting</li></ul><ol class="edc-bars"><li title="2022: Commuting 150, Possibly commuting 61"><span class="edc-lab">2022</span><span class="edc-track"><span class="edc-bar" style="--w:0.5146"><i style="flex:0.71090 0 0;background:var(--ed-s1)"></i><i style="flex:0.28910 0 0;background:var(--ed-other)"></i></span><span class="edc-val">150 to 210</span></span></li><li title="2023: Commuting 190, Possibly commuting 71"><span class="edc-lab">2023</span><span class="edc-track"><span class="edc-bar" style="--w:0.6366"><i style="flex:0.72797 0 0;background:var(--ed-s1)"></i><i style="flex:0.27203 0 0;background:var(--ed-other)"></i></span><span class="edc-val">190 to 260</span></span></li><li title="2024: Commuting 210, Possibly commuting 110"><span class="edc-lab">2024</span><span class="edc-track"><span class="edc-bar" style="--w:0.7805"><i style="flex:0.65625 0 0;background:var(--ed-s1)"></i><i style="flex:0.34375 0 0;background:var(--ed-other)"></i></span><span class="edc-val">210 to 320</span></span></li><li title="2025: Commuting 220, Possibly commuting 100"><span class="edc-lab">2025</span><span class="edc-track"><span class="edc-bar" style="--w:0.7805"><i style="flex:0.68750 0 0;background:var(--ed-s1)"></i><i style="flex:0.31250 0 0;background:var(--ed-other)"></i></span><span class="edc-val">220 to 320</span></span></li><li title="2026: Commuting 250, Possibly commuting 160"><span class="edc-lab">2026</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:0.60976 0 0;background:var(--ed-s1)"></i><i style="flex:0.39024 0 0;background:var(--ed-other)"></i></span><span class="edc-val">250 to 410</span></span></li></ol><div class="edc-src">Source: Cycling Scotland. Chart: @edtiss</div></figure>
+</div>
+</div>
+<p>Fridays are different. Using the cautious measure, there are about 170 commuters on a Friday morning, compared with around 280 from Tuesday to Thursday. That fits with many people working from home at the end of the week.</p>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="Morning commuters by day of the week. Monday 240; Tuesday 280; Wednesday 280; Thursday 280; Friday 170"><figcaption><b class="edc-title">Morning commuters by day of the week</b><span class="edc-sub">Last 12 months, school and public holidays left out</span></figcaption><ol class="edc-bars"><li title="Monday: 240"><span class="edc-lab">Monday</span><span class="edc-track"><span class="edc-bar" style="--w:0.8539"><i style="flex:1.00000 0 0;background:var(--ed-s1)"></i></span><span class="edc-val">240</span></span></li><li title="Tuesday: 280"><span class="edc-lab">Tuesday</span><span class="edc-track"><span class="edc-bar" style="--w:0.9905"><i style="flex:1.00000 0 0;background:var(--ed-s1)"></i></span><span class="edc-val">280</span></span></li><li title="Wednesday: 280"><span class="edc-lab">Wednesday</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:1.00000 0 0;background:var(--ed-s1)"></i></span><span class="edc-val">280</span></span></li><li title="Thursday: 280"><span class="edc-lab">Thursday</span><span class="edc-track"><span class="edc-bar" style="--w:0.9820"><i style="flex:1.00000 0 0;background:var(--ed-s1)"></i></span><span class="edc-val">280</span></span></li><li title="Friday: 170"><span class="edc-lab">Friday</span><span class="edc-track"><span class="edc-bar" style="--w:0.6173"><i style="flex:1.00000 0 0;background:var(--ed-s1)"></i></span><span class="edc-val">170</span></span></li></ol><div class="edc-src">Source: Cycling Scotland. Chart: @edtiss</div></figure>
+</div>
+</div>
+<p>Most of the growth has come outside the morning rush. Since 2022, weekday morning numbers have about doubled, while weekend evenings have grown 3.2 times. Late at night the lane is busier too: between midnight and 5am on a Saturday or Sunday morning, around 97 cyclists now pass, compared with 38 in 2022. The steepest rise came after Voi hire bikes arrived in September 2025.</p>
+<p>The busiest hours are in August, when the Fringe is on. Rain shows up hour by hour: in an hour with at least 1mm of rain, numbers fall about 12% compared with the rest of the same day; in light drizzle, about 3.9%.</p>
+</section>
+<section id="cold-rain-and-the-dark" class="level2">
+<h2 class="anchored" data-anchor-id="cold-rain-and-the-dark">Cold, rain and the dark</h2>
+<div class="findings">
+<div>
+<b>34,000</b><span>journeys a year lost to rain</span>
+</div>
+<div class="red">
+<b>14%</b><span>fewer cyclists on a wet day</span>
+</div>
+<div class="yellow">
+<b>8–15%</b><span>more cyclists if every day were a dry summer day</span>
+</div>
+</div>
+<p>In 2024 I <a href="https://medium.com/@edward.tissiman/are-edinburghs-cyclists-afraid-of-the-dark-9376fdbfd353">asked</a> whether Edinburgh’s cyclists are afraid of the dark. With five years of daily counts, the hourly counts, and the city’s school and local holidays, I’ve taken another look.</p>
+<p>On an ordinary weekday in midwinter, around 25% fewer people cycle past than in the summer. That gap has narrowed every winter, from 44% in 2022-23 to 19% last winter.</p>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="The winter dip is getting smaller. 2022-23: Summer 1200, Winter 670; 2023-24: Summer 1700, Winter 1200; 2024-25: Summer 1900, Winter 1500; 2025-26: Summer 2000, Winter 1600"><figcaption><b class="edc-title">The winter dip is getting smaller</b><span class="edc-sub">Average weekday cyclists: December and January, against the June and July either side</span></figcaption><ul class="edc-key"><li><i style="background:var(--ed-s2)"></i>Summer</li><li><i style="background:var(--ed-s1)"></i>Winter</li></ul><ol class="edc-bars"><li><span class="edc-lab">2022-23</span><span class="edc-group"><span class="edc-track" title="2022-23, Summer: 1,200"><span class="edc-bar thin" style="--w:0.6000;background:var(--ed-s2)"></span><span class="edc-val">1,200</span></span><span class="edc-track" title="2022-23, Winter: 670"><span class="edc-bar thin" style="--w:0.3350;background:var(--ed-s1)"></span><span class="edc-val">670</span></span></span></li><li><span class="edc-lab">2023-24</span><span class="edc-group"><span class="edc-track" title="2023-24, Summer: 1,700"><span class="edc-bar thin" style="--w:0.8500;background:var(--ed-s2)"></span><span class="edc-val">1,700</span></span><span class="edc-track" title="2023-24, Winter: 1,200"><span class="edc-bar thin" style="--w:0.6000;background:var(--ed-s1)"></span><span class="edc-val">1,200</span></span></span></li><li><span class="edc-lab">2024-25</span><span class="edc-group"><span class="edc-track" title="2024-25, Summer: 1,900"><span class="edc-bar thin" style="--w:0.9500;background:var(--ed-s2)"></span><span class="edc-val">1,900</span></span><span class="edc-track" title="2024-25, Winter: 1,500"><span class="edc-bar thin" style="--w:0.7500;background:var(--ed-s1)"></span><span class="edc-val">1,500</span></span></span></li><li><span class="edc-lab">2025-26</span><span class="edc-group"><span class="edc-track" title="2025-26, Summer: 2,000"><span class="edc-bar thin" style="--w:1.0000;background:var(--ed-s2)"></span><span class="edc-val">2,000</span></span><span class="edc-track" title="2025-26, Winter: 1,600"><span class="edc-bar thin" style="--w:0.8000;background:var(--ed-s1)"></span><span class="edc-val">1,600</span></span></span></li></ol><div class="edc-src">Source: Cycling Scotland. Chart: @edtiss</div></figure>
+</div>
+</div>
+<p>The dark doesn’t seem to put people off a particular ride. A dark hour has only about 2.3% fewer cyclists than the same hour on a light day. When the clocks go back in autumn and the ride home suddenly turns dark, evening numbers barely change. If darkness matters, it builds up slowly over weeks of dark commutes, alongside the cold. Darkness and cold rise and fall together over the year, so I can’t say how much of the winter dip is due to each.</p>
+<p>Rain is easier to measure, because it changes from day to day. A wet day, with 5mm of rain, has about 14% fewer cyclists. Rain hurts about as much in summer as in winter, and it fell at some point on 213 of the last 353 days. Over the year, that adds up to around 34,000 journeys, about 4.6% of what would have been made if it had never rained.</p>
+<p>What if every day were good for cycling? On dry weekdays from May to September, 8% to 15% more people ride than on an average weekday. If every day were like that, there would be around 55,000 to 100,000 more journeys a year past the counter: roughly an eighth more.</p>
 </section>
 <section id="what-the-counter-misses" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-counter-misses">What the counter misses</h2>
@@ -848,6 +887,9 @@ Source: Cycling Scotland. Chart: <span class="citation" data-cites="edtiss">@edt
 <section id="method" class="level2">
 <h2 class="anchored" data-anchor-id="method">Method</h2>
 <p>The counts run from August 2021 to 23 November 2026. 2021 is left out of the charts, as only part of the year was counted.</p>
+<p>The hourly counts come from the same counter. Until October 2023 it recorded summer hours an hour early, ignoring British Summer Time. I moved those hours back, and checked that the morning and evening peaks no longer jump at the clock changes.</p>
+<p>The winter dip and the “every day a good day” figure come straight from the counts, using ordinary weekdays without school or public holidays. The winter dip compares December and January with the average of the June and July either side, so that growth in between doesn’t count as a dip. The good days compare dry weekdays from May to September with the average weekday in 2024 and 2025, when cycling wasn’t growing much within the year.</p>
+<p>The rain figures come from a statistical model of daily counts. It uses hourly weather from Open-Meteo, sunrise and sunset times, City of Edinburgh Council school and local holidays, University of Edinburgh semesters and the Fringe, and it allows for the long-term growth in cycling and the day of the week. The same model also estimates effects for cold and darkness. I don’t quote those, because cold and darkness rise and fall together, so the model can’t separate them reliably. The figures for dark hours and the clock changes compare hours within the same day, using the hourly counts.</p>
 <p>The number of cyclists is the counter’s total from August 2021 to the end of 2025, with the days it was offline filled in as in the annual chart. The counter is next to the stops, though it misses some of the people cycling past them (see above). The number of bus passengers is my own rough estimate from the timetables, as Lothian Buses refused my request for figures by stop: around 2,700 people a day getting on or off at the two stops. The collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373).</p>
 <div class="sources callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -861,6 +903,9 @@ Source: Cycling Scotland. Chart: <span class="citation" data-cites="edtiss">@edt
 <div class="callout-body-container callout-body">
 <ul>
 <li>Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), August 2021 to November 2026</li>
+<li>Hourly cycle counts, same counter: Cycling Scotland (uMove open data map)</li>
+<li>Hourly weather: <a href="https://open-meteo.com/">Open-Meteo</a> historical archive; sunrise and sunset: suncalc</li>
+<li>School and local holidays: City of Edinburgh Council; semesters: University of Edinburgh; Fringe dates: edfringe.com (2026; earlier years by its usual pattern)</li>
 <li>Hand count at the top of Leith Walk, 5 September 2024; street map © OpenStreetMap contributors (ODbL)</li>
 <li>Injuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org</li>
 <li>Voi share of bikes in the city centre: <a href="https://www.spokes.org.uk/2026/10/city-centre-bike-boom/">Spokes traffic count</a>, Princes Street and George Street, 24 September 2026</li>
@@ -1117,7 +1162,7 @@ Source: Cycling Scotland. Chart: <span class="citation" data-cites="edtiss">@edt
 </script>
 
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIGEgbGl0dGxlIHNwYXJrbGU6IGRvdHMgZmxhcmUgb25lIGFmdGVyIGFub3RoZXIgaW4gZGF0ZSBvcmRlciwgMjAyMiB0byB0b2RheSwgdGhlbiBzdGFydCBhZ2FpblxudHdpbmtsZSA9IChjaGFydCkgPT4ge1xuICBpZiAod2luZG93Lm1hdGNoTWVkaWEoXCIocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKVwiKS5tYXRjaGVzKSByZXR1cm47XG4gIGNvbnN0IGRvdHMgPSBBcnJheS5mcm9tKGNoYXJ0LnF1ZXJ5U2VsZWN0b3IoJ2dbYXJpYS1sYWJlbD1cImRvdFwiXScpPy5xdWVyeVNlbGVjdG9yQWxsKFwiY2lyY2xlXCIpID8/IFtdKTtcbiAgaWYgKCFkb3RzLmxlbmd0aCkgcmV0dXJuO1xuICBsZXQgbmV4dCA9IDA7XG4gIGNvbnN0IHRpbWVyID0gc2V0SW50ZXJ2YWwoKCkgPT4ge1xuICAgIGlmIChjaGFydC5kYXRhc2V0LnNob3duICYmICFjaGFydC5pc0Nvbm5lY3RlZCkgcmV0dXJuIGNsZWFySW50ZXJ2YWwodGltZXIpO1xuICAgIGlmIChjaGFydC5pc0Nvbm5lY3RlZCkgY2hhcnQuZGF0YXNldC5zaG93biA9IDE7XG4gICAgaWYgKGRvY3VtZW50LmhpZGRlbikgcmV0dXJuO1xuICAgIGZvciAobGV0IGkgPSAwOyBpIDwgNDsgaSsrLCBuZXh0ID0gKG5leHQgKyAxKSAlIGRvdHMubGVuZ3RoKSB7XG4gICAgICBjb25zdCBjID0gZG90c1tuZXh0XSwgciA9ICtjLmdldEF0dHJpYnV0ZShcInJcIik7XG4gICAgICBjLmFuaW1hdGUoW3tmaWxsT3BhY2l0eTogMC4zNSwgcjogciArIFwicHhcIn0sIHtmaWxsT3BhY2l0eTogMSwgcjogKHIgKiAxLjgpICsgXCJweFwiLCBvZmZzZXQ6IDAuM30sIHtmaWxsT3BhY2l0eTogMC4zNSwgcjogciArIFwicHhcIn1dLFxuICAgICAgICAgICAgICAgIHtkdXJhdGlvbjogOTAwLCBkZWxheTogaSAqIDExLCBlYXNpbmc6IFwiZWFzZS1vdXRcIn0pO1xuICAgIH1cbiAgfSwgNDUpO1xufVxuXG5waWNhcmR5Q2hhcnQgPSB7XG4gIGNvbnN0IHBhcnNlID0gZDMudXRjUGFyc2UoXCIlWS0lbS0lZFwiKSwgZmRheSA9IGQzLnV0Y0Zvcm1hdChcIiVBICUtZCAlQiAlWVwiKTtcbiAgY29uc3QgZGF5cyA9IHRyYW5zcG9zZShwaWNhcmR5X2RheXMpLm1hcChyID0+ICh7Li4uciwgeDogcGFyc2Uoci5kMjAwMCksIHdoZW46IHBhcnNlKHIuZGF0ZSl9KSk7XG4gIGNvbnN0IGxpbmVzID0gdHJhbnNwb3NlKHBpY2FyZHlfc21vb3RoKS5tYXAociA9PiAoey4uLnIsIHg6IHBhcnNlKHIuZDIwMDApfSkpO1xuICAvLyB0aGUgd2lkdGggb2YgdGhlIHRleHQgY29sdW1uIChRdWFydG8ncyBgd2lkdGhgIGlzIHRoZSB3aG9sZSB3aW5kb3c7IHVzaW5nIGl0IGFsc28gcmVkcmF3cyBvbiByZXNpemUpXG4gIGNvbnN0IGJveCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIub2pzLWNoYXJ0XCIpO1xuICBjb25zdCB3ID0gTWF0aC5taW4od2lkdGgsIGJveCAmJiBib3guY2xpZW50V2lkdGggPyBib3guY2xpZW50V2lkdGggOiB3aWR0aCk7XG4gIGNvbnN0IG5hcnJvdyA9IHcgPCA1NjA7XG4gIGNvbnN0IGNoYXJ0ID0gUGxvdC5wbG90KHtcbiAgICB3aWR0aDogdywgaGVpZ2h0OiBuYXJyb3cgPyAzMjAgOiA0MjAsIG1hcmdpbkxlZnQ6IDQ2LCBtYXJnaW5SaWdodDogOCxcbiAgICBzdHlsZToge2ZvbnRGYW1pbHk6IFwiU291cmNlIFNhbnMgMywgc3lzdGVtLXVpLCBzYW5zLXNlcmlmXCIsIGZvbnRTaXplOiBuYXJyb3cgPyBcIjExcHhcIiA6IFwiMTNweFwiLCBiYWNrZ3JvdW5kOiBcInRyYW5zcGFyZW50XCIsIG92ZXJmbG93OiBcInZpc2libGVcIn0sXG4gICAgeDoge3R5cGU6IFwidXRjXCIsIHRpY2tGb3JtYXQ6IFwiJWJcIiwgbGFiZWw6IG51bGwsIHRpY2tzOiBuYXJyb3cgPyBkMy51dGNNb250aC5ldmVyeSgzKSA6IGQzLnV0Y01vbnRoLmV2ZXJ5KDIpfSxcbiAgICB5OiB7Z3JpZDogdHJ1ZSwgbGFiZWw6IG51bGwsIHRpY2tGb3JtYXQ6IGQgPT4gZC50b0xvY2FsZVN0cmluZyhcImVuLUdCXCIpLCB6ZXJvOiB0cnVlfSxcbiAgICBjb2xvcjoge2RvbWFpbjogcGljYXJkeV95ZWFycywgcmFuZ2U6IHBpY2FyZHlfY29scywgbGVnZW5kOiB0cnVlfSxcbiAgICBtYXJrczogW1xuICAgICAgUGxvdC5kb3QoZGF5cywge3g6IFwieFwiLCB5OiBcImNvdW50XCIsIGZpbGw6IFwieWVhclwiLCByOiBuYXJyb3cgPyAxLjYgOiAyLjIsIGZpbGxPcGFjaXR5OiAwLjM1fSksXG4gICAgICBQbG90LmxpbmUobGluZXMsIHt4OiBcInhcIiwgeTogXCJmaXRcIiwgc3Ryb2tlOiBcInllYXJcIiwgc3Ryb2tlV2lkdGg6IDIuNiwgY3VydmU6IFwibmF0dXJhbFwifSksXG4gICAgICBQbG90LmRvdChkYXlzLCBQbG90LnBvaW50ZXIoe3g6IFwieFwiLCB5OiBcImNvdW50XCIsIGZpbGw6IFwieWVhclwiLCByOiA1LCBzdHJva2U6IFwiY3VycmVudENvbG9yXCIsIHN0cm9rZVdpZHRoOiAxLjV9KSksXG4gICAgICBQbG90LnRpcChkYXlzLCBQbG90LnBvaW50ZXIoe3g6IFwieFwiLCB5OiBcImNvdW50XCIsXG4gICAgICAgIHRpdGxlOiByID0+IGAke2ZkYXkoci53aGVuKX1cXG4ke2QzLmZvcm1hdChcIixcIikoci5jb3VudCl9IGN5Y2xpc3RzYH0pKVxuICAgIF1cbiAgfSk7XG4gIHR3aW5rbGUoY2hhcnQpO1xuICByZXR1cm4gY2hhcnQ7XG59XG4ifV19
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Ii8vIGEgbGl0dGxlIHNwYXJrbGU6IGRvdHMgZmxhcmUgb25lIGFmdGVyIGFub3RoZXIgaW4gZGF0ZSBvcmRlciwgMjAyMiB0byB0b2RheSwgdGhlbiBzdGFydCBhZ2FpblxudHdpbmtsZSA9IChjaGFydCkgPT4ge1xuICBpZiAod2luZG93Lm1hdGNoTWVkaWEoXCIocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKVwiKS5tYXRjaGVzKSByZXR1cm47XG4gIGNvbnN0IGRvdHMgPSBBcnJheS5mcm9tKGNoYXJ0LnF1ZXJ5U2VsZWN0b3IoJ2dbYXJpYS1sYWJlbD1cImRvdFwiXScpPy5xdWVyeVNlbGVjdG9yQWxsKFwiY2lyY2xlXCIpID8/IFtdKTtcbiAgaWYgKCFkb3RzLmxlbmd0aCkgcmV0dXJuO1xuICBsZXQgbmV4dCA9IDA7XG4gIGNvbnN0IHRpbWVyID0gc2V0SW50ZXJ2YWwoKCkgPT4ge1xuICAgIGlmIChjaGFydC5kYXRhc2V0LnNob3duICYmICFjaGFydC5pc0Nvbm5lY3RlZCkgcmV0dXJuIGNsZWFySW50ZXJ2YWwodGltZXIpO1xuICAgIGlmIChjaGFydC5pc0Nvbm5lY3RlZCkgY2hhcnQuZGF0YXNldC5zaG93biA9IDE7XG4gICAgaWYgKGRvY3VtZW50LmhpZGRlbikgcmV0dXJuO1xuICAgIGZvciAobGV0IGkgPSAwOyBpIDwgNDsgaSsrLCBuZXh0ID0gKG5leHQgKyAxKSAlIGRvdHMubGVuZ3RoKSB7XG4gICAgICBjb25zdCBjID0gZG90c1tuZXh0XSwgciA9ICtjLmdldEF0dHJpYnV0ZShcInJcIik7XG4gICAgICBjLmFuaW1hdGUoW3tmaWxsT3BhY2l0eTogMC4zNSwgcjogciArIFwicHhcIn0sIHtmaWxsT3BhY2l0eTogMSwgcjogKHIgKiAxLjgpICsgXCJweFwiLCBvZmZzZXQ6IDAuM30sIHtmaWxsT3BhY2l0eTogMC4zNSwgcjogciArIFwicHhcIn1dLFxuICAgICAgICAgICAgICAgIHtkdXJhdGlvbjogOTAwLCBkZWxheTogaSAqIDExLCBlYXNpbmc6IFwiZWFzZS1vdXRcIn0pO1xuICAgIH1cbiAgfSwgNDUpO1xufVxuXG5waWNhcmR5Q2hhcnQgPSB7XG4gIGNvbnN0IHBhcnNlID0gZDMudXRjUGFyc2UoXCIlWS0lbS0lZFwiKSwgZmRheSA9IGQzLnV0Y0Zvcm1hdChcIiVBICUtZCAlQiAlWVwiKTtcbiAgY29uc3QgZGF5cyA9IHRyYW5zcG9zZShwaWNhcmR5X2RheXMpLm1hcChyID0+ICh7Li4uciwgeDogcGFyc2Uoci5kMjAwMCksIHdoZW46IHBhcnNlKHIuZGF0ZSl9KSk7XG4gIGNvbnN0IGxpbmVzID0gdHJhbnNwb3NlKHBpY2FyZHlfc21vb3RoKS5tYXAociA9PiAoey4uLnIsIHg6IHBhcnNlKHIuZDIwMDApfSkpO1xuICAvLyB0aGUgd2lkdGggb2YgdGhlIHRleHQgY29sdW1uIChRdWFydG8ncyBgd2lkdGhgIGlzIHRoZSB3aG9sZSB3aW5kb3c7IHVzaW5nIGl0IGFsc28gcmVkcmF3cyBvbiByZXNpemUpXG4gIGNvbnN0IGJveCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIub2pzLWNoYXJ0XCIpO1xuICBjb25zdCB3ID0gTWF0aC5taW4od2lkdGgsIGJveCAmJiBib3guY2xpZW50V2lkdGggPyBib3guY2xpZW50V2lkdGggOiB3aWR0aCk7XG4gIGNvbnN0IG5hcnJvdyA9IHcgPCA1NjA7XG4gIGNvbnN0IGNoYXJ0ID0gUGxvdC5wbG90KHtcbiAgICB3aWR0aDogdywgaGVpZ2h0OiBuYXJyb3cgPyAzMjAgOiA0MjAsIG1hcmdpbkxlZnQ6IDQ2LCBtYXJnaW5SaWdodDogOCxcbiAgICBzdHlsZToge2ZvbnRGYW1pbHk6IFwiU291cmNlIFNhbnMgMywgc3lzdGVtLXVpLCBzYW5zLXNlcmlmXCIsIGZvbnRTaXplOiBuYXJyb3cgPyBcIjExcHhcIiA6IFwiMTNweFwiLCBiYWNrZ3JvdW5kOiBcInRyYW5zcGFyZW50XCIsIG92ZXJmbG93OiBcInZpc2libGVcIn0sXG4gICAgeDoge3R5cGU6IFwidXRjXCIsIHRpY2tGb3JtYXQ6IFwiJWJcIiwgbGFiZWw6IG51bGwsIHRpY2tzOiBuYXJyb3cgPyBkMy51dGNNb250aC5ldmVyeSgzKSA6IGQzLnV0Y01vbnRoLmV2ZXJ5KDIpfSxcbiAgICB5OiB7Z3JpZDogdHJ1ZSwgbGFiZWw6IG51bGwsIHRpY2tGb3JtYXQ6IGQgPT4gZC50b0xvY2FsZVN0cmluZyhcImVuLUdCXCIpLCB6ZXJvOiB0cnVlfSxcbiAgICBjb2xvcjoge2RvbWFpbjogcGljYXJkeV95ZWFycywgcmFuZ2U6IHBpY2FyZHlfY29scywgbGVnZW5kOiB0cnVlfSxcbiAgICBtYXJrczogW1xuICAgICAgUGxvdC5kb3QoZGF5cywge3g6IFwieFwiLCB5OiBcImNvdW50XCIsIGZpbGw6IFwieWVhclwiLCByOiBuYXJyb3cgPyAxLjYgOiAyLjIsIGZpbGxPcGFjaXR5OiAwLjM1fSksXG4gICAgICBQbG90LmxpbmUobGluZXMsIHt4OiBcInhcIiwgeTogXCJmaXRcIiwgc3Ryb2tlOiBcInllYXJcIiwgc3Ryb2tlV2lkdGg6IDIuNiwgY3VydmU6IFwibmF0dXJhbFwifSksXG4gICAgICBQbG90LmRvdChkYXlzLCBQbG90LnBvaW50ZXIoe3g6IFwieFwiLCB5OiBcImNvdW50XCIsIGZpbGw6IFwieWVhclwiLCByOiA1LCBzdHJva2U6IFwiY3VycmVudENvbG9yXCIsIHN0cm9rZVdpZHRoOiAxLjV9KSksXG4gICAgICBQbG90LnRpcChkYXlzLCBQbG90LnBvaW50ZXIoe3g6IFwieFwiLCB5OiBcImNvdW50XCIsXG4gICAgICAgIHRpdGxlOiByID0+IGAke2ZkYXkoci53aGVuKX1cXG4ke2QzLmZvcm1hdChcIixcIikoci5jb3VudCl9IGN5Y2xpc3RzYH0pKVxuICAgIF1cbiAgfSk7XG4gIHR3aW5rbGUoY2hhcnQpO1xuICByZXR1cm4gY2hhcnQ7XG59XG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJwaWNhcmR5SG91cnMgPSB7XG4gIGNvbnN0IHJvd3MgPSB0cmFuc3Bvc2UocGljYXJkeV9ob3Vycyk7XG4gIGNvbnN0IGJveCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoXCIub2pzLWNoYXJ0XCIpWzFdO1xuICBjb25zdCB3ID0gTWF0aC5taW4od2lkdGgsIGJveCAmJiBib3guY2xpZW50V2lkdGggPyBib3guY2xpZW50V2lkdGggOiB3aWR0aCk7XG4gIGNvbnN0IG5hcnJvdyA9IHcgPCA1NjA7XG4gIGNvbnN0IGxhYmVsID0gaCA9PiBoID09PSAwID8gXCJtaWRuaWdodFwiIDogaCA9PT0gMTIgPyBcIm5vb25cIiA6IGggPCAxMiA/IGggKyBcImFtXCIgOiAoaCAtIDEyKSArIFwicG1cIjtcbiAgcmV0dXJuIFBsb3QucGxvdCh7XG4gICAgd2lkdGg6IHcsIGhlaWdodDogbmFycm93ID8gMjgwIDogMzYwLCBtYXJnaW5MZWZ0OiA0MCwgbWFyZ2luUmlnaHQ6IDgsXG4gICAgc3R5bGU6IHtmb250RmFtaWx5OiBcIlNvdXJjZSBTYW5zIDMsIHN5c3RlbS11aSwgc2Fucy1zZXJpZlwiLCBmb250U2l6ZTogbmFycm93ID8gXCIxMXB4XCIgOiBcIjEzcHhcIiwgYmFja2dyb3VuZDogXCJ0cmFuc3BhcmVudFwiLCBvdmVyZmxvdzogXCJ2aXNpYmxlXCJ9LFxuICAgIHg6IHtkb21haW46IFswLCAyM10sIHRpY2tzOiBuYXJyb3cgPyBbMCwgNiwgMTIsIDE4XSA6IFswLCAzLCA2LCA5LCAxMiwgMTUsIDE4LCAyMV0sIHRpY2tGb3JtYXQ6IGxhYmVsLCBsYWJlbDogbnVsbH0sXG4gICAgeToge2dyaWQ6IHRydWUsIGxhYmVsOiBudWxsLCB6ZXJvOiB0cnVlfSxcbiAgICBjb2xvcjoge2RvbWFpbjogW1wiV2Vla2RheVwiLCBcIlNhdHVyZGF5XCIsIFwiU3VuZGF5XCJdLCByYW5nZTogcGljYXJkeV9ob3VyX2NvbHMsIGxlZ2VuZDogdHJ1ZX0sXG4gICAgbWFya3M6IFtcbiAgICAgIFBsb3QubGluZShyb3dzLCB7eDogXCJob3VyXCIsIHk6IFwicmlkZXJzXCIsIHN0cm9rZTogXCJkYXlcIiwgc3Ryb2tlV2lkdGg6IDIuNiwgY3VydmU6IFwibW9ub3RvbmUteFwifSksXG4gICAgICBQbG90LmRvdChyb3dzLCBQbG90LnBvaW50ZXIoe3g6IFwiaG91clwiLCB5OiBcInJpZGVyc1wiLCBmaWxsOiBcImRheVwiLCByOiA1LCBzdHJva2U6IFwiY3VycmVudENvbG9yXCIsIHN0cm9rZVdpZHRoOiAxLjV9KSksXG4gICAgICBQbG90LnRpcChyb3dzLCBQbG90LnBvaW50ZXIoe3g6IFwiaG91clwiLCB5OiBcInJpZGVyc1wiLFxuICAgICAgICB0aXRsZTogciA9PiBgJHtyLmRheX0sICR7bGFiZWwoci5ob3VyKX0gdG8gJHtsYWJlbCgoci5ob3VyICsgMSkgJSAyNCl9XFxuJHtNYXRoLnJvdW5kKHIucmlkZXJzKX0gY3ljbGlzdHNgfSkpXG4gICAgXVxuICB9KTtcbn1cbiJ9XX0=
 </script>
 <script type="module">
 if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }

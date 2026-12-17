@@ -136,5 +136,5 @@ svg <- function(file, col) {
     "</svg>"), file, useBytes = TRUE)
   message("Wrote ", file, " (", round(file.size(file) / 1024), " KB)")
 }
-svg("assets/background-light.svg", list(water = "#155F83", cycle = "#155F83", road = "#767676", main = "#767676", hill = "#767676"))
-svg("assets/background-dark.svg",  list(water = "#5B8FA8", cycle = "#5B8FA8", road = "#767676", main = "#767676", hill = "#767676"))
+svg("assets/background-light.svg", list(water = pal[["blue"]], cycle = pal[["blue"]], road = pal[["grey"]], main = pal[["grey"]], hill = pal[["grey"]]))
+svg("assets/background-dark.svg",  list(water = pal[["blue_light"]], cycle = pal[["blue_light"]], road = pal[["grey"]], main = pal[["grey"]], hill = pal[["grey"]]))

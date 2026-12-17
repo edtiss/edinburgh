@@ -16,9 +16,9 @@ source("R/edchart.R")
 say <- words("housing")
 r <- function(f) read.csv(file.path("projects/housing/data", f))
 # one JCO colour for each thing on every chart, readable in light and dark mode
-col <- c("Median pay" = "#800000", "Minimum wage" = "#155F83", "Average house price" = "#FFA319",
-         "1 bed" = "#5B8FA8", "2 bed" = "#155F83", "3 bed" = "#FFA319", "4+ bed" = "#800000",
-         "Population" = "#155F83", "Dwellings" = "#FFA319", "Households" = "#800000")
+col <- c("Median pay" = ed_s[3], "Minimum wage" = ed_s[1], "Average house price" = ed_s[2],
+         "1 bed" = ed_s[4], "2 bed" = ed_s[1], "3 bed" = ed_s[2], "4+ bed" = ed_s[3],
+         "Population" = ed_s[1], "Dwellings" = ed_s[2], "Households" = ed_s[3])
 col[c("1 bed rent", "2 bed rent")] <- col[c("1 bed", "2 bed")]
 views <- c("edinburgh", "weighted", "neighbours")
 
@@ -46,7 +46,7 @@ line_chart <- function(what, view, lines, title, sub, source, base = 50) {
 .edc-plot > i:hover { opacity: 1; }
 .area-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; }
 .area-label select { width: auto; max-width: 100%; }
-body.quarto-dark .area-label select { background-color: #222222; color: #e8ecef; border-color: #58593F; color-scheme: dark; }
+body.quarto-dark .area-label select { background-color: #222222; color: #e8ecef; border-color: var(--ed-charcoal); color-scheme: dark; }
 @media (max-width: 575.98px) { .area-label select { width: 100%; font-size: .8rem; } }
 /* the commuter map is a smaller card, set to the left, with the same text sizes as the other charts */
 #commute-map figure.edc { max-width: 460px; margin-left: 0; margin-right: auto; }
@@ -132,7 +132,7 @@ tenure_chart <- function(types, labels, colours, title, sub) {
 ```{r tenure-chart}
 tenure_chart(c("Owner occupied - owned outright", "Owner occupied - buying with loan/mortgage", "Private rented", "Social rented"),
              c("Owned outright", "With a mortgage", "Private rented", "Social rented"),
-             c("Owned outright" = "#5B8FA8", "With a mortgage" = "#155F83", "Private rented" = "#800000", "Social rented" = "#FFA319"),
+             c("Owned outright" = ed_s[4], "With a mortgage" = ed_s[1], "Private rented" = ed_s[3], "Social rented" = ed_s[2]),
              say("chart_tenure"), say("chart_tenure_sub"))
 ```
 
@@ -150,7 +150,7 @@ tenure_chart(c("Owner occupied - owned outright", "Owner occupied - buying with 
 pf <- r("tenure_preference.csv")
 wants <- c("Own", "Social rent", "Rent privately", "Other or don't know")
 edchart_sankey(pf, left = c("Owners", "Renters"), right = wants,
-               colours = c("Owners" = "#155F83", "Renters" = "#800000", "Own" = "#155F83", "Social rent" = "#FFA319", "Rent privately" = "#800000", "Other or don't know" = "#767676"),
+               colours = c("Owners" = ed_s[1], "Renters" = ed_s[3], "Own" = ed_s[1], "Social rent" = ed_s[2], "Rent privately" = ed_s[3], "Other or don't know" = ed_other),
                title = say("chart_preference"), subtitle = say("chart_preference_sub"), source = "Scottish Household Survey 2024",
                heads = c("Now", "Would most like"), colour_by = "from", height = 460, unit = "of all households", as_share = TRUE,
                tip_text = function(now, want) paste0(now, " who would most like to: ", tolower(want)))
@@ -166,7 +166,7 @@ edchart_sankey(pf, left = c("Owners", "Renters"), right = wants,
 o <- r("census_occupancy.csv")
 m <- as.matrix(o[, -1]); colnames(m) <- gsub("[.]", " ", names(o)[-1])
 edchart_bars(unname(vapply(paste0("view_", o$view), say, "")), m, top = 100.001,
-             colours = c("Too few bedrooms" = "#800000", "Number needed" = "#767676", "One spare" = "#5B8FA8", "Two or more spare" = "#155F83"),
+             colours = c("Too few bedrooms" = ed_s[3], "Number needed" = ed_other, "One spare" = ed_s[4], "Two or more spare" = ed_s[1]),
              format = function(v) paste0(round(v), "%"), end = paste0(round(m[, 3] + m[, 4]), "%"), title = say("chart_rooms"), subtitle = say("chart_rooms_sub"), source = "Scotland's Census 2022")
 ```
 

@@ -61,7 +61,7 @@ fmt  <- function(x, to = 100) sig2(x)   # two significant figures
 ```{r sections}
 short <- function(x) x |> sub("Restalrig Road South", "Restalrig Road", x = _) |> sub(" \\(.*\\)", "", x = _)
 main <- sec$line == "Powderhall path"   # the Abbeyhill pieces are named, as their ends repeat
-edchart_bars(ifelse(main, paste(short(sec$from), "to", short(sec$to)), sec$line), sec$total_potential,format = function(v) fmt(v, 10), colours = jco_names[["blue"]],
+edchart_bars(ifelse(main, paste(short(sec$from), "to", short(sec$to)), sec$line), sec$total_potential,format = function(v) fmt(v, 10), colours = ed_s[1],
              title = say("chart_sections"), subtitle = say("chart_sections_sub"), source = "2022 census, OpenStreetMap")
 ```
 

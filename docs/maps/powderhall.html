@@ -10,10 +10,10 @@
 <style>
   /* Routes over the same grey background map as the cycle hangar map */
   .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
-  :root{--bg:#f4f5f6;--panel:#fff;--fg:#1b2127;--muted:#58593F;--line:#D6D6CE;--ramp:#1b2127;
-    --c-all:#800000;--c-pbike:#4A6990;--c-pwalk:#FFA319;--c-walk:#8A9045;--c-bike:#155F83}
+  :root{--bg:#f4f5f6;--panel:#fff;--fg:#1b2127;--muted:var(--ed-charcoal);--line:#D6D6CE;--ramp:#1b2127;
+    --c-all:var(--ed-highlight);--c-pbike:var(--ed-s4);--c-pwalk:var(--ed-s2);--c-walk:var(--ed-s3);--c-bike:var(--ed-s1)}
   body.ui-dark{--bg:#222222;--panel:#1A1A1A;--fg:#e8ecef;--muted:#B3B3B3;--line:#4A4A4A;--ramp:#e8ecef;
-    --c-all:#800000;--c-pbike:#C16622;--c-pwalk:#FFA319;--c-walk:#8A9045;--c-bike:#155F83;color-scheme:dark}
+    --c-all:var(--ed-highlight);--c-pbike:var(--ed-s4);--c-pwalk:var(--ed-s2);--c-walk:var(--ed-s3);--c-bike:var(--ed-s1);color-scheme:dark}
   html,body{height:100%;margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--fg);background:var(--bg)}
   #wrap{position:relative;height:100%;min-height:480px}
   #map{position:absolute;inset:0;background:var(--bg);font-family:inherit}
@@ -42,7 +42,8 @@
   .leaflet-container .leaflet-control-attribution{background:var(--panel);color:var(--muted);font-size:11px}
   @media (max-width:560px){.panel{width:auto;right:auto;max-width:calc(100% - 24px);font-size:12px;padding:8px 10px;gap:6px}.modes{gap:3px}.note{display:none}#places{max-height:20vh}#placeinfo{max-height:10vh}}
   body.max .panel{top:56px}
-</style></head><body>
+</style><link rel="stylesheet" href="../assets/colours.css">
+</head><body>
 <div id="wrap"><div id="map" role="region" aria-label="Map of commute routes and the Powderhall path"></div>
 <div class="panel">
   <div class="tabs" role="tablist">
@@ -80,6 +81,7 @@
     <p class="note">Counts Edinburgh residents who live close enough to walk or cycle to each place. It shows who could make the trip, not how many do. Walking is everyone within 3.4 km on foot; cycling is everyone within 8 km by bike. All counts each person once: on foot if close enough to walk, otherwise by bike. Widths are scaled to the busiest street in view. Places shown are those where the path is on the route for at least a fifth of residents in range, plus a few chosen others such as Waverley station and the parkruns. Social routes favour quiet and traffic-free ways over shorter ones. Waverley is reached by its nearest entrance. Click a yellow dot to choose a place.</p>
   </div>
 </div></div>
+<script src="../assets/colours.js"></script>
 <script src="../assets/sun.js"></script>
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/edmap/edmap.js"></script>
@@ -138,7 +140,7 @@
     social.places.forEach(function (p, i) {
       var on = !!chosen[i], small = p.spots.length > 1;   // a place with several entrances: one dot each, all lit together
       p.spots.forEach(function (s) {
-        L.circleMarker([s.lat, s.lon], {renderer: dots, pane: 'entries', radius: on ? (small ? 8 : 10) : (small ? 4 : 6), color: css('--fg'), weight: on ? 3 : 1, fillColor: '#FFA319', fillOpacity: on ? 1 : 0.75})
+        L.circleMarker([s.lat, s.lon], {renderer: dots, pane: 'entries', radius: on ? (small ? 8 : 10) : (small ? 4 : 6), color: css('--fg'), weight: on ? 3 : 1, fillColor: ED.pal.yellow, fillOpacity: on ? 1 : 0.75})
           .bindTooltip(p.name + (s.entrance ? ': ' + s.entrance + ' entrance' : ''), {direction: 'top', offset: [0, -8]}).on('click', function () { choose(i); }).addTo(spots);
       });
     });

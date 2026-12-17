@@ -51,8 +51,8 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 `r say("party", drivers = pct_of("driver|Motorcyclist"), cyclists = pct_of("^Cyclists"))`
 
 ```{r party}
-hurt_cols <- c("On foot" = jco_names[["red"]], "On a bike" = jco_names[["yellow"]], "In a car" = jco_names[["blue"]],
-               "On a motorbike" = jco_names[["light_blue"]], "On a bus" = "#8A9045", "Others" = jco_names[["grey"]])
+hurt_cols <- c("On foot" = ed_s[3], "On a bike" = ed_s[2], "In a car" = ed_s[1],
+               "On a motorbike" = ed_s[4], "On a bus" = "var(--ed-olive)", "Others" = ed_other)
 h <- read_csv(file.path(dir, "cost_by_other_party_and_injured.csv"), show_col_types = FALSE) |>
   pivot_wider(names_from = hurt, values_from = cost_gbp, values_fill = 0)
 h <- h[order(h$other_party == "Others", -rowSums(h[names(hurt_cols)])), ]
@@ -66,7 +66,7 @@ edchart_bars(shares = TRUE, h$other_party, as.matrix(h[names(hurt_cols)]), colou
 `r say("pedestrians", pave_d = pd$drivers[grepl("pavement", pd$place)], pave_c = pd$cyclists[grepl("pavement", pd$place)], cross_d = pd$drivers[grepl("^On or near", pd$place)], cross_c = pd$cyclists[grepl("^On or near", pd$place)])`
 
 ```{r places}
-edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), colours = c(jco_names[["blue"]], jco_names[["yellow"]]),
+edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), colours = c(ed_s[1], ed_s[2]),
                title = say("chart_pedestrians"), subtitle = say("chart_pedestrians_sub"), source = src)
 ```
 
@@ -76,7 +76,7 @@ edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), co
 
 ```{r dangerous}
 d10 <- pl |> arrange(desc(adjusted), desc(collisions)) |> slice_head(n = 10)
-edchart_bars(shares = TRUE, d10$short, cbind("Fatal or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(jco_names[["red"]], jco_names[["grey"]]),
+edchart_bars(shares = TRUE, d10$short, cbind("Fatal or serious" = d10$serious, Minor = d10$collisions - d10$serious), colours = c(ed_s[3], ed_other),
              title = say("chart_dangerous"), subtitle = say("chart_dangerous_sub"), source = src,
              end = paste(d10$collisions, "collisions"))
 ```
