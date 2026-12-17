@@ -2,7 +2,7 @@
 # colour and every hue is kept, so navy lines turn light blue and red stays red. @edtiss
 local({
   if (!requireNamespace("png", quietly = TRUE)) return(invisible())
-  for (p in c("powderhall", "justeat", "stmarks", "picardy")) {      # hangars, collisions: projects/hangars/pipeline/thumbnail.R; commuting, energy: R/map_thumbnails.R
+  for (p in c("justeat", "stmarks", "picardy")) {      # powderhall, hangars: their own pipeline/thumbnail.R; commuting, energy: R/map_thumbnails.R
     src <- file.path("projects", p, "thumbnail.png"); out <- file.path("projects", p, "thumbnail-dark.png")
     if (file.exists(out) && file.mtime(out) >= file.mtime(src)) next
     a <- png::readPNG(src)
@@ -17,7 +17,7 @@ local({
     k <- ifelse(room(l) > 0.001, room(new_l) / room(l), 0); k <- pmin(k, 1.3)
     f <- function(v) pmin(1, pmax(0, new_l + (v - l) * k))
     nr <- f(r); ng <- f(g); nb <- f(b)
-    if (p != "powderhall") {            # these have colour keys: only whites and greys flip
+    {                                   # these have colour keys: only whites and greys flip
       key <- (hi - lo) > 0.18 & l < 0.72
       nr[key] <- r[key]; ng[key] <- g[key]; nb[key] <- b[key]
     }
