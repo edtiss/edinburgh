@@ -1,5 +1,5 @@
 ---
-words-version: 2f5c4a199468d7d3e34c1b1dedc454a9
+words-version: 65f84af2609caef1235a05de294a62a1
 title: "Cycling on the Omni Centre cycle lane has more than doubled since 2022"
 pagetitle: "Omni Centre cycle lane"
 subtitle: "Daily cycle counts at Picardy Place since 2021, and the Leith Street floating bus stops."
@@ -159,7 +159,7 @@ hn <- read_csv(file.path(dir, "hourly_nights.csv"), show_col_types = FALSE)
 hg <- read_csv(file.path(dir, "hourly_growth.csv"), show_col_types = FALSE)
 hf <- read_csv(file.path(dir, "hourly_facts.csv"), show_col_types = FALSE)
 now <- slice_max(hc, year); then <- filter(hc, year == 2022)
-pct <- function(x) sig2(abs(x))   # "23" for -22.5
+pct <- function(x) round(abs(x))   # percentages to the nearest whole point: "23" for -22.5
 hr12 <- function(h) sub("^0", "", format(as.POSIXct(sprintf("2000-01-01 %02d:00", h)), "%I%p")) |> tolower()
 ojs_define(picardy_hours = hp, picardy_hour_cols = ed_s[1:3])
 ```
@@ -205,12 +205,6 @@ picardyHours = {
 
 `r say("commuters", low = sig2(now$commuters), high = sig2(now$weekday_am), year = now$year, then = sig2(then$commuters))`
 
-```{r commuters}
-edchart_bars(as.character(hc$year), cbind("Commuting" = signif(hc$commuters, 2), "Possibly commuting" = signif(hc$weekend_am, 2)),
-             colours = c(ed_s[1], ed_other), end = paste(sig2(hc$commuters), "to", sig2(hc$weekday_am)),
-             title = say("chart_commuters"), subtitle = say("chart_commuters_sub"), source = "Cycling Scotland")
-```
-
 `r say("fridays", fri = sig2(hd$commuters[hd$dow == "Fri"]), midweek = sig2(mean(hd$commuters[hd$dow %in% c("Tue", "Wed", "Thu")])))`
 
 ```{r fridays}
@@ -229,22 +223,41 @@ ws <- read_csv(file.path(dir, "weather_seasons.csv"), show_col_types = FALSE)
 ```
 
 ::: findings
-<div class="red"><b>`r sig2(wp$season_drop_median)`%</b><span>`r say("finding_season")`</span></div>
+<div class="red"><b>`r round(wp$season_drop_median)`%</b><span>`r say("finding_season")`</span></div>
 <div><b>`r pct(wp$wet_day_pct)`%</b><span>`r say("finding_wet_day")`</span></div>
-<div class="yellow"><b>`r sig2(wp$rain_year_pct)`%</b><span>`r say("finding_rain_year")`</span></div>
+<div class="yellow"><b>`r round(wp$rain_year_pct)`%</b><span>`r say("finding_rain_year")`</span></div>
 :::
 
-`r say("rain", wet = pct(wp$wet_day_pct), rain_days = wp$rain_days_12m, days = wp$days_12m, rain_trips = sig2(wp$rain_year_trips), rain_pct = sig2(wp$rain_year_pct), wind_pct = sig2(wp$wind_year_pct), season = sig2(wp$season_drop_median), season_year = sig2(wp$season_year_pct))`
+`r say("rain", wet = pct(wp$wet_day_pct), rain_days = wp$rain_days_12m, days = wp$days_12m, rain_trips = sig2(wp$rain_year_trips), rain_pct = round(wp$rain_year_pct), wind_pct = round(wp$wind_year_pct), season = round(wp$season_drop_median), season_year = round(wp$season_year_pct))`
 
 ```{r lost}
 edchart_bars(c("Cold, dark winter months", "Rain", "Wind"), c(wp$season_year_pct, wp$rain_year_pct, wp$wind_year_pct),
-             format = function(x) paste0(sig2(x), "%"), title = say("chart_lost"), subtitle = say("chart_lost_sub"),
+             format = function(x) paste0(round(x), "%"), title = say("chart_lost"), subtitle = say("chart_lost_sub"),
              source = "Cycling Scotland, Open-Meteo")
 ```
 
-`r say("dark", dark_hour = pct(hf$dark_hour_pct), season_first = sig2(first(ws$drop)), season_last = sig2(last(ws$drop)))`
+`r say("dark", dark_hour = pct(hf$dark_hour_pct), season_first = round(first(ws$drop)), season_last = round(last(ws$drop)))`
 
 `r say("best", best_lo = round(wp$best_lo), best_hi = round(wp$best_hi), trips_lo = sig2(wp$best_trips_lo), trips_hi = sig2(wp$best_trips_hi))`
+
+## `r say("heading_unusual")`
+
+```{r unusual-data}
+# made by pipeline/unusual_page_data.R; causes from the council and news reports in the Data list below
+ud <- read_csv(file.path(dir, "unusual_days.csv"), show_col_types = FALSE)
+ut <- read_csv(file.path(dir, "unusual_tram.csv"), show_col_types = FALSE)
+up <- function(e) round(abs(ud$pct[ud$event == e]))
+```
+
+::: findings
+<div class="red"><b>`r up("eowyn")`%</b><span>`r say("finding_eowyn")`</span></div>
+<div><b>`r round(ut$august_pct)`%</b><span>`r say("finding_tram")`</span></div>
+<div class="yellow"><b>`r up("between")`%</b><span>`r say("finding_between")`</span></div>
+:::
+
+`r say("unusual", eowyn = ud$count[ud$event == "eowyn"], eowyn_pct = up("eowyn"), freeze_pct = up("freeze"), bert_pct = up("bert"), wettest_rain = round(ud$rain[ud$event == "wettest"]), wettest_pct = up("wettest"), xmas_pct = up("christmas_day"), between_pct = up("between"))`
+
+`r say("tram", gap_pct = round(ut$gap_pct), aug_pct = round(ut$august_pct), record = format(rec$count, big.mark = ","))`
 
 ## `r say("heading_missed")`
 
@@ -275,7 +288,7 @@ mil <- function(x) sig2(x / 1e6)   # "2"
 
 ## `r say("heading_method")`
 
-`r say("method", last = fdate(last))`
+`r say("method", last = fdate(last), faults = nrow(read_csv(file.path(dir, "counter_faults.csv"), show_col_types = FALSE)))`
 
 `r say("floating_sources", bus_day = sig2(fs$bus_passengers_estimate / bus_days))`
 
@@ -285,6 +298,7 @@ mil <- function(x) sig2(x / 1e6)   # "2"
 - Hourly cycle counts, same counter: Cycling Scotland (uMove open data map)
 - Hourly weather: [Open-Meteo](https://open-meteo.com/) historical archive; sunrise and sunset: suncalc
 - School and local holidays: City of Edinburgh Council; semesters: University of Edinburgh; Fringe dates: edfringe.com (2026; earlier years by its usual pattern)
+- Storm Éowyn: [City of Edinburgh Council](https://www.edinburgh.gov.uk/news/article/14139/non-essential-services-suspended-due-to-storm-eowyn) and [Edinburgh Evening News](https://www.edinburghnews.scotsman.com/news/storm-eowyn-list-of-edinburgh-closures-including-schools-nurseries-shops-and-public-transport-4958902); Storm Bert: [Met Office](https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2024/new-warnings-issued-ahead-of-storm-bert-this-weekend); Princes Street fire and trams: [City of Edinburgh Council](https://www.edinburgh.gov.uk/princesstreetupdates)
 - Hand count at the top of Leith Walk, 5 September 2024; street map © OpenStreetMap contributors (ODbL)
 - Injuries near the bus stops: police-reported collisions (STATS19), 2021 to 2025; stop positions from bustimes.org
 - Voi share of bikes in the city centre: [Spokes traffic count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/), Princes Street and George Street, 24 September 2026

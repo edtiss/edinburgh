@@ -75,12 +75,6 @@ cyclists between {hour} on {date}, the busiest hour so far
 @@ finding_nights
 times as many cyclists after midnight at weekends as in 2022
 
-@@ chart_commuters
-Morning commuters on the Omni Centre cycle lane
-
-@@ chart_commuters_sub
-Weekday riders from 6 to 10am, an average day each year
-
 @@ fridays
 Fridays are different. Using the cautious measure, there are about {fri} commuters on a Friday morning, compared with around {midweek} from Tuesday to Thursday. That fits with many people working from home at the end of the week.
 
@@ -126,6 +120,28 @@ fewer cyclists on a wet day
 @@ finding_rain_year
 of a year's journeys lost to rain
 
+@@ heading_unusual
+Unusual days
+
+@@ unusual
+A few days stand out from what the weather and the calendar would lead you to expect.
+
+The quietest was Friday 24 January 2025, when Storm Éowyn brought a red wind warning. Schools closed, buses and trams stopped from 10am to 5pm, and only {eowyn} people cycled past, about {eowyn_pct}% fewer than expected. During the cold snap of December 2022, Saturday 10 December had {freeze_pct}% fewer. Storm Bert's snow and rain on 23 November 2024 cut numbers by {bert_pct}%, and the wettest day in the data, 7 October 2023, with {wettest_rain}mm of rain, by {wettest_pct}%.
+
+Christmas Day is quiet, with about {xmas_pct}% fewer cyclists than expected. The days between Christmas and New Year go the other way: around {between_pct}% busier, as people get out on their bikes.
+
+@@ tram
+In 2026, a fire at the former Debenhams building on Princes Street stopped the trams between the city centre and Leith from 9 July to 28 August. Over those seven weeks the lane carried about {gap_pct}% more cyclists than expected, rising to {aug_pct}% in August, while the same weeks in 2024 and 2025 were close to normal. The all-time record of {record} cyclists came on 14 August, while the trams were off. The Fringe was on too, so the fire can't take all the credit.
+
+@@ finding_eowyn
+fewer cyclists than expected during Storm Éowyn
+
+@@ finding_tram
+more cyclists than expected in August 2026, with no trams to Leith
+
+@@ finding_between
+more cyclists than expected between Christmas and New Year
+
 @@ heading_missed
 What the counter misses
 
@@ -165,6 +181,8 @@ Method
 The counts run from August 2021 to {last}. 2021 is left out of the charts, as only part of the year was counted.
 
 The hourly counts come from the same counter. Until October 2023 it recorded summer hours an hour early, ignoring British Summer Time. I moved those hours back, and checked that the morning and evening peaks no longer jump at the clock changes.
+
+On a few days the counter misbehaved, even though it marked them as valid: its counts drop to zero for hours, or pile up in the wrong hours. I've left {faults} such days out of everything on this page. For the unusual days, "expected" means what the daily model predicts from the weather, darkness, holidays and growth. The model is fitted without the weeks the trams were off, so it doesn't treat them as normal.
 
 The winter figures and the "every day a good day" figure come straight from the counts, using ordinary weekdays without school or public holidays. The midwinter figure compares December and January with the average of the June and July either side, so that growth in between doesn't count as a dip. The cost of winter over a year compares 2024's average day with an average day in June and July, weekdays and weekends together. 2024 was a settled year; in 2025, Voi bikes arrived in September and lifted the autumn, hiding most of the winter loss. The good days compare dry weekdays from May to September with the average weekday in 2024 and 2025.
 

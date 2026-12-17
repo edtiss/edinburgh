@@ -18,7 +18,8 @@ counts <- raw |>
   filter(class == "cycle", validCountsDetected) |>
   transmute(date = as_date(startTime), count = coalesce(countCorrected, count)) |>
   distinct(date, .keep_all = TRUE) |>
-  filter(date >= as_date("2021-08-01"), count > 0)
+  filter(date >= as_date("2021-08-01"), count > 0) |>
+  anti_join(read_csv("projects/picardy/data/counter_faults.csv", show_col_types = FALSE), by = "date")   # days the counter misbehaved
 
 # ---- hourly weather -----------------------------------------------------------------------------
 w <- GET("https://archive-api.open-meteo.com/v1/archive", timeout(120), query = list(

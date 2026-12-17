@@ -6,5 +6,7 @@ url <- paste0("https://api.usmart.ai/org/d1b773fa-d2bd-4830-b399-ecfd18e832f3/54
 raw <- fromJSON(content(GET(url), as = "text", encoding = "UTF-8"))
 raw |> filter(class == "cycle") |>
   transmute(date = as_date(startTime), count) |> distinct() |>
-  filter(count != 0, date > "2021-07-31") |> arrange(date) |>
+  filter(count != 0, date > "2021-07-31") |>
+  anti_join(readr::read_csv("projects/picardy/data/counter_faults.csv", show_col_types = FALSE), by = "date") |>   # days the counter misbehaved
+  arrange(date) |>
   readr::write_csv("projects/picardy/data/picardy_counts.csv")
