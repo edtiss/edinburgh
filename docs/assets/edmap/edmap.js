@@ -126,8 +126,16 @@
     setBase(id);
     // Zone maps carry text above and stories below, so they are taller than a screen: tell the page around an embedded
     // one how tall it is (assets/edmap-frames.html sizes the frame to match), so there is no scroll bar inside it.
-    if (cfg.mode === "zones" && window.parent !== window && !root.classList.contains("fill"))
-      new ResizeObserver(() => window.parent.postMessage({ edmapHeight: Math.ceil(root.getBoundingClientRect().bottom + window.scrollY) + 8 }, "*")).observe(root);
+    // On a phone every map page does the same, so there is one thing to scroll; a filling map goes back to the window height when wide.
+    if (window.parent !== window) {
+      const fills = root.classList.contains("fill"), narrow = window.matchMedia("(max-width: 820px)");
+      const tell = () => {
+        if (document.body.classList.contains("max")) return;
+        if (fills && !narrow.matches) window.parent.postMessage({ edmapFill: true }, "*");
+        else if (fills || cfg.mode === "zones") window.parent.postMessage({ edmapHeight: Math.ceil(root.getBoundingClientRect().bottom + window.scrollY) + 8, edmapPhone: fills }, "*");
+      };
+      new ResizeObserver(tell).observe(root); narrow.addEventListener("change", tell);
+    }
     // ask the page around an embedded map which way its light/dark switch is set
     if (window.parent !== window) window.parent.postMessage({ edmapReady: true }, "*");
 

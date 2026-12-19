@@ -8,8 +8,10 @@
     if (!e.data) return;
     document.querySelectorAll("iframe.edmap-frame").forEach(function (f) {
       if (f.contentWindow !== e.source) return;
-      if (typeof e.data.edmapHeight === "number" && !f.dataset.fill) f.style.height = (e.data.edmapHeight + 4) + "px";
-      if (e.data.edmapReady) send(f);
+      if (!f.dataset.h) f.dataset.h = f.style.height;            // the height the page gave it
+      if (typeof e.data.edmapHeight === "number" && (!f.dataset.fill || e.data.edmapPhone)) f.style.height = (e.data.edmapHeight + 4) + "px";
+      if (e.data.edmapFill) f.style.height = f.dataset.h;
+      if (e.data.edmapReady) { send(f); if (f === big) f.contentWindow.postMessage({ edmapMax: true }, "*"); }   // Full screen was pressed before the map had loaded
     });
   });
   // "Full screen": the map frame covers the whole window until Close (or Esc)
