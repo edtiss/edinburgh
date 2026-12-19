@@ -10,10 +10,12 @@ body.about-map main.content { background: var(--bs-body-bg); border: 1px solid v
 /* Quarto takes the space above the page away below 992px, which left the title against the card's border */
 @media (max-width: 991.98px) { body.about-map #quarto-content > main.content { padding-top: 22px; } }
 @media (max-width: 575.98px) { body.about-map #quarto-content > main.content { padding: 20px 18px; } }
-/* map pages use the whole window, not the text column (phones already do) */
+/* map pages: wider than the text column, but with margins either side, where the scroll wheel moves the page and not the map.
+   The height leaves room for the introduction, so a map and the top of its page fit in one window. */
 @media (min-width: 992px) {
-  body.map-page #quarto-content > main.content { grid-column: screen-start / screen-end; padding-left: 28px; padding-right: 28px; }
+  body.map-page #quarto-content > main.content { grid-column: screen-start / screen-end; justify-self: center; width: min(1400px, 86vw); padding-left: 0; padding-right: 0; }
   body.map-page main.content > :is(p, .callout) { max-width: 1100px; }
+  iframe.edmap-frame[data-fill]:not(.edmap-max) { height: calc(100vh - 250px) !important; min-height: 570px !important; }
 }
 .map-credit { font-size: .75rem; opacity: .85; }
 @media print { body.about-map::before { display: none; } }
