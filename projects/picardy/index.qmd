@@ -1,5 +1,5 @@
 ---
-words-version: 65f84af2609caef1235a05de294a62a1
+words-version: e8c98fc35bcd1c1acb280c2d5d950ec8
 title: "Cycling on the Omni Centre cycle lane has more than doubled since 2022"
 pagetitle: "Omni Centre cycle lane"
 subtitle: "Daily cycle counts at Picardy Place since 2021, and the Leith Street floating bus stops."
@@ -233,7 +233,7 @@ ws <- read_csv(file.path(dir, "weather_seasons.csv"), show_col_types = FALSE)
 ```{r lost}
 edchart_bars(c("Cold, dark winter months", "Rain", "Wind"), c(wp$season_year_pct, wp$rain_year_pct, wp$wind_year_pct),
              format = function(x) paste0(round(x), "%"), title = say("chart_lost"), subtitle = say("chart_lost_sub"),
-             source = "Cycling Scotland, Open-Meteo")
+             source = "Cycling Scotland, SEPA, Open-Meteo")
 ```
 
 `r say("dark", dark_hour = pct(hf$dark_hour_pct), season_first = round(first(ws$drop)), season_last = round(last(ws$drop)))`
@@ -255,7 +255,7 @@ up <- function(e) round(abs(ud$pct[ud$event == e]))
 <div class="yellow"><b>`r up("between")`%</b><span>`r say("finding_between")`</span></div>
 :::
 
-`r say("unusual", eowyn = ud$count[ud$event == "eowyn"], eowyn_pct = up("eowyn"), freeze_pct = up("freeze"), bert_pct = up("bert"), wettest_rain = round(ud$rain[ud$event == "wettest"]), wettest_pct = up("wettest"), xmas_pct = up("christmas_day"), between_pct = up("between"))`
+`r say("unusual", eowyn = ud$count[ud$event == "eowyn"], eowyn_pct = up("eowyn"), freeze_pct = up("freeze"), bert_pct = up("bert"), wettest_date = fdate(ud$first[ud$event == "wettest"]), wettest_rain = round(ud$rain[ud$event == "wettest"]), wettest_pct = up("wettest"), xmas_pct = up("christmas_day"), between_pct = up("between"))`
 
 `r say("tram", gap_pct = round(ut$gap_pct), aug_pct = round(ut$august_pct), record = format(rec$count, big.mark = ","))`
 
@@ -296,7 +296,7 @@ mil <- function(x) sig2(x / 1e6)   # "2"
 ## Data
 - Daily cycle counts, Omni Centre / Picardy Place: Cycling Scotland (via uSmart open data), `r format(min(d$date), "%B %Y")` to `r format(last, "%B %Y")`
 - Hourly cycle counts, same counter: Cycling Scotland (uMove open data map)
-- Hourly weather: [Open-Meteo](https://open-meteo.com/) historical archive; sunrise and sunset: suncalc
+- Hourly rainfall: [SEPA](https://timeseries.sepa.org.uk/) gauge at the Royal Botanic Garden; temperature and wind: [Open-Meteo](https://open-meteo.com/) historical archive; sunrise and sunset: suncalc
 - School and local holidays: City of Edinburgh Council; semesters: University of Edinburgh; Fringe dates: edfringe.com (2026; earlier years by its usual pattern)
 - Storm Éowyn: [City of Edinburgh Council](https://www.edinburgh.gov.uk/news/article/14139/non-essential-services-suspended-due-to-storm-eowyn) and [Edinburgh Evening News](https://www.edinburghnews.scotsman.com/news/storm-eowyn-list-of-edinburgh-closures-including-schools-nurseries-shops-and-public-transport-4958902); Storm Bert: [Met Office](https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2024/new-warnings-issued-ahead-of-storm-bert-this-weekend); Princes Street fire and trams: [City of Edinburgh Council](https://www.edinburgh.gov.uk/princesstreetupdates)
 - Hand count at the top of Leith Walk, 5 September 2024; street map © OpenStreetMap contributors (ODbL)

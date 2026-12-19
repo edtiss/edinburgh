@@ -24,7 +24,7 @@ events <- bind_rows(
   one("eowyn", "2025-01-24"),
   one("freeze", "2022-12-10"),
   one("bert", "2024-11-23"),
-  one("wettest", "2023-10-07"),
+  one("wettest", d$date[which.max(d$rain_waking)]),
   one("christmas_day", xmas),
   one("between", between))
 write_csv(events, file.path(dir, "unusual_days.csv"))

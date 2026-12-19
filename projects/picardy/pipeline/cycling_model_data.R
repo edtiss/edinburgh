@@ -3,11 +3,13 @@
 #
 # Counts:   Cycling Scotland counter EDH0280 (Omni Centre lane), daily, via usmart. Days the counter
 #           flags as not valid are dropped; corrected counts are used where Cycling Scotland gives one.
-# Weather:  Open-Meteo historical archive (ERA5-based, CC BY 4.0), hourly, for the counter's location.
+# Weather:  temperature, wind, snow and cloud from the Open-Meteo historical archive (ERA5-based, CC BY 4.0), hourly,
+#           for the counter location. Rain from the SEPA gauge at the Royal Botanic Garden (pull_rain.R).
 # Daylight: suncalc, sun times at the counter, in UK clock time (so the clock changes show up).
 # Holidays: gov.uk bank holidays for Scotland, plus the Christmas break 23 Dec to 3 Jan.
 library(tidyverse); library(lubridate); library(httr); library(jsonlite)
 lat <- 55.956598; lon <- -3.186243
+source("projects/picardy/pipeline/gauge_rain.R")
 out <- "projects/picardy/model"; dir.create(out, showWarnings = FALSE)
 
 # ---- counts -------------------------------------------------------------------------------------
@@ -28,7 +30,8 @@ w <- GET("https://archive-api.open-meteo.com/v1/archive", timeout(120), query = 
   hourly = "temperature_2m,precipitation,rain,snowfall,wind_speed_10m,wind_gusts_10m,cloud_cover"))
 stop_for_status(w)
 h <- as_tibble(fromJSON(content(w, as = "text", encoding = "UTF-8"))$hourly) |>
-  mutate(time = ymd_hm(time), date = as_date(time), hour = hour(time))
+  mutate(time = ymd_hm(time), date = as_date(time), hour = hour(time)) |>
+  use_gauge()   # rain from the Botanics gauge instead (gauge_rain.R)
 
 # hours people ride to and from work (local clock time)
 am <- 7:9; pm <- 16:18; day_hours <- 7:19

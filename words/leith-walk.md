@@ -93,7 +93,7 @@ The busiest hours are in August, when the Fringe is on. Rain shows up hour by ho
 Cold and dark matter more than rain
 
 @@ rain
-Rain gets the blame for keeping people off their bikes, but on this lane it makes less difference than you might think. A wet day, with 5mm of rain, has about {wet}% fewer cyclists. It rained at some point on {rain_days} of the last {days} days, and yet over the year rain cost only about {rain_pct}% of journeys, around {rain_trips}. Wind cost about {wind_pct}%.
+Rain gets the blame for keeping people off their bikes, but on this lane it makes less difference than you might think. A wet day, with 5mm of rain, has about {wet}% fewer cyclists. It rained at some point in the daytime on {rain_days} of the last {days} days, and yet over the year rain cost only about {rain_pct}% of journeys, around {rain_trips}. Wind cost about {wind_pct}%.
 
 The cold, dark months cost more. On an ordinary weekday in December or January, about {season}% fewer people cycle than in summer. Across 2024, winter cost about {season_year}% of the year's journeys, compared with a year of summer days: more than twice as much as rain.
 
@@ -126,7 +126,7 @@ Unusual days
 @@ unusual
 A few days stand out from what the weather and the calendar would lead you to expect.
 
-The quietest was Friday 24 January 2025, when Storm Éowyn brought a red wind warning. Schools closed, buses and trams stopped from 10am to 5pm, and only {eowyn} people cycled past, about {eowyn_pct}% fewer than expected. During the cold snap of December 2022, Saturday 10 December had {freeze_pct}% fewer. Storm Bert's snow and rain on 23 November 2024 cut numbers by {bert_pct}%, and the wettest day in the data, 7 October 2023, with {wettest_rain}mm of rain, by {wettest_pct}%.
+The quietest was Friday 24 January 2025, when Storm Éowyn brought a red wind warning. Schools closed, buses and trams stopped from 10am to 5pm, and only {eowyn} people cycled past, about {eowyn_pct}% fewer than expected. During the cold snap of December 2022, Saturday 10 December had {freeze_pct}% fewer. Storm Bert's snow and rain on 23 November 2024 cut numbers by {bert_pct}%, and the wettest day in the data, {wettest_date}, with {wettest_rain}mm of rain between 7am and 8pm, by {wettest_pct}%.
 
 Christmas Day is quiet, with about {xmas_pct}% fewer cyclists than expected. The days between Christmas and New Year go the other way: around {between_pct}% busier, as people get out on their bikes.
 
@@ -186,5 +186,5 @@ On a few days the counter misbehaved, even though it marked them as valid: its c
 
 The winter figures and the "every day a good day" figure come straight from the counts, using ordinary weekdays without school or public holidays. The midwinter figure compares December and January with the average of the June and July either side, so that growth in between doesn't count as a dip. The cost of winter over a year compares 2024's average day with an average day in June and July, weekdays and weekends together. 2024 was a settled year; in 2025, Voi bikes arrived in September and lifted the autumn, hiding most of the winter loss. The good days compare dry weekdays from May to September with the average weekday in 2024 and 2025.
 
-The rain and wind figures come from a statistical model of daily counts. It uses hourly weather from Open-Meteo, sunrise and sunset times, City of Edinburgh Council school and local holidays, University of Edinburgh semesters and the Fringe, and it allows for the long-term growth in cycling and the day of the week. The same model also estimates effects for cold and darkness. I don't quote those, because cold and darkness rise and fall together, so the model can't separate them reliably. The figures for dark hours and the clock changes compare hours within the same day, using the hourly counts.
+The rain and wind figures come from a statistical model of daily counts. It uses hourly rainfall from the SEPA gauge at the Royal Botanic Garden, about 2km from the counter, temperature and wind from Open-Meteo, sunrise and sunset times, City of Edinburgh Council school and local holidays, University of Edinburgh semesters and the Fringe, and it allows for the long-term growth in cycling and the day of the week. The same model also estimates effects for cold and darkness. I don't quote those, because cold and darkness rise and fall together, so the model can't separate them reliably. The figures for dark hours and the clock changes compare hours within the same day, using the hourly counts.
 

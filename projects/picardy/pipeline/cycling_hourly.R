@@ -39,7 +39,8 @@ if (!file.exists(wf)) {
     mutate(time = ymd_hm(time), date = as_date(time), hour = hour(time)) |> select(-time) |>
     distinct(date, hour, .keep_all = TRUE) |> write_csv(wf)
 }
-wx <- read_csv(wf, show_col_types = FALSE)
+source("projects/picardy/pipeline/gauge_rain.R")
+wx <- use_gauge(read_csv(wf, show_col_types = FALSE))   # rain from the Botanics gauge
 
 # share of each clock hour before civil dawn or after civil dusk
 sun <- suncalc::getSunlightTimes(date = unique(h$date), lat = lat, lon = lon, keep = c("dawn", "dusk"), tz = "Europe/London") |>

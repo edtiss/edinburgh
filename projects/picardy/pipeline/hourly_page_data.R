@@ -54,7 +54,8 @@ growth <- bind_rows(filter(h, y == 2022) |> mutate(when = "2022"), recent |> mut
 write_csv(growth, file.path(dir, "hourly_growth.csv"))
 
 # 5. one-off facts
-wx <- read_csv(file.path(mod, "hourly", "weather_hourly.csv"), show_col_types = FALSE)
+source("projects/picardy/pipeline/gauge_rain.R")
+wx <- use_gauge(read_csv(file.path(mod, "hourly", "weather_hourly.csv"), show_col_types = FALSE))   # rain from the Botanics gauge
 hw <- left_join(h, wx, by = c("date", "hour")) |>
   mutate(heavy = precipitation >= 1, light = precipitation > 0 & precipitation < 1, wkd = !weekend) |>
   filter(hour %in% 7:21, !is.na(precipitation))
