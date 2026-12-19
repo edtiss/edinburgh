@@ -20,6 +20,22 @@ wanted <- Sys.getenv("OMNI_DATE")
 day <- if (nzchar(wanted)) d[d$date == as.Date(wanted), ][1, ] else d[which.max(d$date), ]
 stopifnot(!is.na(day$count))
 wx <- day_weather(day$date)
+
+# the day hour by hour, from the same counter (the endpoint pull_hourly.R uses). Times are clock times.
+hourly <- tryCatch({
+  r <- httr::POST("https://umove.usmart.ai/api/cycle/hourly-data", httr::timeout(120), encode = "json",
+                  body = list(mode = list("cycle"), area = list(), provider = list(), siteID = list("EDH0280"),
+                              fillSmallGaps = "", year = format(day$date, "%Y")))
+  x <- jsonlite::fromJSON(httr::content(r, as = "text", encoding = "UTF-8"))
+  t <- as.POSIXct(x$date / 1000, origin = "1970-01-01", tz = "UTC")
+  i <- format(t, "%Y-%m-%d", tz = "UTC") == format(day$date)
+  v <- tapply(x$value[i], factor(as.integer(format(t[i], "%H", tz = "UTC")), levels = 0:23), sum, default = 0)
+  if (sum(v) > 0) as.vector(v)
+}, error = function(e) NULL)
+clock <- !is.null(hourly)                                            # without the hours, no clock is shown
+if (!clock) { message("No hourly counts; spreading the day evenly."); hourly <- c(rep(0, 6), rep(1, 18)) }
+# the hours scaled to the daily total (they normally match exactly)
+hourly <- diff(c(0, round(cumsum(hourly) * day$count / sum(hourly))))
 source("R/colours.R")                                                # the site's colours
 col <- c(counter = pal[["blue"]], york = pal[["yellow"]], road = pal[["maroon"]])
 
@@ -68,7 +84,7 @@ source("projects/picardy/pipeline/junction_routes.R", local = TRUE, encoding = "
 
 # ---- one dot per cyclist ----
 set.seed(1)
-fps <- 30; ride <- 3; run <- 14; hold <- 3                          # seconds: to cross, of arrivals, still at the end
+fps <- 30; ride <- 3; per_hour <- 1; hold <- 3; first <- 6          # seconds to cross, per hour, still at the end; from 6am
 along <- function(m) {
   s <- c(0, cumsum(sqrt(rowSums(diff(m)^2)))); keep <- !duplicated(s)
   list(s = s[keep], x = m[keep, 1], y = m[keep, 2])
@@ -85,15 +101,24 @@ count <- setNames(round(day$count * share / counted), names(share))
 count[["1"]] <- day$count - count[["3"]] - count[["6a"]]          # the counter total is exact
 n <- vapply(c(york = "york", road = "road"), function(g) sum(count[names(group)[group == g]]), 0)
 longest <- max(vapply(lines_, function(l) max(l$s), 0))
-riders <- do.call(rbind, lapply(ids, function(w) data.frame(way = w, start = runif(count[[w]], 0, run),
-  speed = longest / ride * runif(count[[w]], 0.8, 1.25), off = rnorm(count[[w]], -2.6, 0.7))))
-# the moment each rider on a counted route goes past the counter
-passed <- unlist(lapply(names(group)[group == "counter"], function(w) {
-  l <- lines_[[w]]; gap <- (l$x - px(counter[1]))^2 + (l$y - py(counter[2]))^2; stopifnot(min(gap) < 100)
-  r <- riders[riders$way == w, ]; r$start + l$s[which.min(gap)] / r$speed
+# each rider gets an hour of the day. Riders who pass the counter take exactly the counted hours; the rest follow
+# the same pattern. Those before 6am are not drawn but are already on the counter when the clock starts.
+pool <- rep(0:23, hourly)[sample.int(day$count)]
+counter_ids <- ids[group[ids] == "counter"]
+when <- split(pool, rep(factor(counter_ids, counter_ids), count[counter_ids]))
+riders <- do.call(rbind, lapply(ids, function(w) {
+  h <- if (group[[w]] == "counter") when[[w]] else sample(0:23, count[[w]], replace = TRUE, prob = hourly)
+  h <- h[h >= first]; m <- length(h); l <- lines_[[w]]
+  speed <- longest / ride * runif(m, 0.8, 1.25)
+  # the point on the route that happens at the rider's time: the counter, or else half way
+  mark <- if (group[[w]] == "counter") l$s[which.min((l$x - px(counter[1]))^2 + (l$y - py(counter[2]))^2)] else max(l$s) / 2
+  at <- (h - first + runif(m)) * per_hour
+  data.frame(way = rep(w, m), start = at - mark / speed, speed = speed, off = rnorm(m, -2.6, 0.7), at = at)
 }))
-stopifnot(length(passed) == day$count)
-finish <- max(riders$start + longest / riders$speed)
+passed <- riders$at[riders$way %in% counter_ids]
+before <- sum(hourly[seq_len(first)])
+stopifnot(before + length(passed) == day$count)
+finish <- max((24 - first) * per_hour, riders$start + longest / riders$speed)
 
 # ---- weather, stylised: each kind has its own tint; rain and snow in proportion to the fall; all drift with the wind ----
 if (!is.null(wx)) {
@@ -123,15 +148,14 @@ draw_weather <- function(t) {
 # ---- design: header and footer on paper, map between them, nothing written over the riders ----
 # Bluesky serves video at 720 pixels wide at most, and often 360: keep type, dots and lines large
 paper <- ed_colours$light$page; ink <- ed_colours$light$text; muted <- pal[["charcoal"]]; rule <- ed_colours$light$panel
-# Georgia on Windows; on GitHub the workflow installs Caladea
-serif <- c(intersect(c("Georgia", "Caladea", "DejaVu Serif"), systemfonts::system_fonts()$family), "serif")[1]; sans <- "sans"
+sans <- "sans"
 # Source Sans, the site's text face, copied into fonts/SourceSans
 source_sans <- function(x) file.path("fonts/SourceSans", x)
 if (file.exists(source_sans("SourceSansPro.ttf"))) {
   systemfonts::register_font("Source Sans edtiss", plain = source_sans("SourceSansPro.ttf"), bold = source_sans("SourceSansProBold.ttf"))
   sans <- "Source Sans edtiss"
 }
-size <- 1080; k <- size / width; H <- 2 * round(height * k / 2); head_px <- 170; foot_px <- 214
+size <- 1080; k <- size / width; H <- 2 * round(height * k / 2); head_px <- 170; foot_px <- 256
 top <- -head_px / k; bottom <- height + foot_px / k
 out <- "projects/picardy/animation"
 dir.create(file.path(out, "frames"), recursive = TRUE, showWarnings = FALSE)
@@ -184,7 +208,7 @@ strokes <- function(p, colour, w) for (m in pts(p)) lines(m, col = colour, lwd =
 rect(0, 0, width, height, col = paper, border = NA)
 shapes(green, "#8A904533"); shapes(plaza, "#D6D6CE66"); shapes(land, rule)
 strokes(foot, rule, 0.9); strokes(road, pal[["white"]], 6.5); strokes(tram, "#76767666", 0.9); strokes(lane, "#5B8FA866", 3.4)
-label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 30 / 12, col = muted, font = 2, family = sans)
+label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 23 / 12, col = "#58593FB0", font = 1, family = sans)
 label(-3.18548, 55.95722, "Leith Walk", -40); label(-3.18786, 55.95650, "York Place", -14)
 label(-3.18712, 55.95574, "Leith Street"); label(-3.18690, 55.95694, "Picardy Place", -17)
 label(-3.18560, 55.95622, "Omni Centre"); label(-3.18797, 55.95712, "Broughton St", 52)
@@ -193,19 +217,6 @@ bg <- png::readPNG(file.path(out, "background.png"), native = TRUE)
 
 fmt <- function(x) format(round(x), big.mark = ",", trim = TRUE)
 date_text <- paste(format(day$date, "%A"), as.integer(format(day$date, "%d")), format(day$date, "%B %Y"))
-# the site's icon (assets/castle.svg), drawn in frame pixels with its top left corner at x, y
-castle <- function(x, y, size) {
-  u <- size / 64; edge <- "#2b3138"
-  part <- function(px_, py_, fill) polygon(X(x + px_ * u), Y(y + py_ * u), col = fill, border = edge, lwd = 2)
-  tower <- c(4, 4, 8, 8, 11, 11, 15, 15, 18, 18, 22, 22); tops <- c(46, 20, 20, 25, 25, 20, 20, 25, 25, 20, 20, 46)
-  part(tower, tops, pal[["maroon"]]); part(tower + 38, tops, pal[["blue"]])
-  part(c(22, 22, 26, 26, 30, 30, 34, 34, 38, 38, 42, 42), c(46, 6, 6, 11, 11, 6, 6, 11, 11, 6, 6, 46), pal[["yellow"]])
-  part(c(3, 3, 9, 9, 15, 15, 21, 21, 29, 29, 35, 35, 43, 43, 49, 49, 55, 55, 61, 61),
-       c(60, 42, 42, 46, 46, 42, 42, 46, 46, 42, 42, 46, 46, 42, 42, 46, 46, 42, 42, 60), pal[["grey"]])
-  slit <- function(left, right, foot, top) { a <- seq(pi, 0, length.out = 20); r <- (right - left) / 2
-    part(c(left, left + r - r * -cos(a), right), c(foot, top + r - r * sin(a), foot), edge) }
-  slit(9.5, 13.1, 38, 30); slit(50.9, 54.5, 38, 30); slit(29.8, 34.2, 28, 18); slit(26, 38, 60, 48)
-}
 frame <- function(t, file) {
   open_png(file, top, bottom, head_px + H + foot_px)
   rasterImage(bg, 0, height, width, 0)
@@ -216,30 +227,36 @@ frame <- function(t, file) {
     x <- approx(l$s, l$x, at[on])$y; y <- approx(l$s, l$y, at[on])$y
     a <- pmax(at[on] - 1, 0); b <- pmin(at[on] + 1, max(l$s))
     h <- atan2(approx(l$s, l$y, b)$y - approx(l$s, l$y, a)$y, approx(l$s, l$x, b)$y - approx(l$s, l$x, a)$y)
-    points(x - sin(h) * r$off[on], y + cos(h) * r$off[on], pch = 16, cex = 1.75, col = col[[group[[w]]]])   # negative offset = keeping left
+    points(x - sin(h) * r$off[on], y + cos(h) * r$off[on], pch = 16, cex = 1.55, col = col[[group[[w]]]])   # negative offset = keeping left
   }
-  points(px(counter[1]), py(counter[2]), pch = 21, cex = 4, lwd = 6, bg = paper, col = ink)
+  points(px(counter[1]), py(counter[2]), pch = 21, cex = 3.4, lwd = 5, bg = paper, col = ink)
 
   # header and footer cover anything that has strayed off the map
   rect(0, top, width, 0, col = paper, border = NA); rect(0, height, width, bottom, col = paper, border = NA)
   stroke(0, head_px, size, head_px, rule, 1.5); stroke(0, head_px + H, size, head_px + H, rule, 1.5)
-  castle(30, 22, 72)
-  say(116, 80, "Cycling past the Omni Centre", 52, face = 2, family = serif)
-  say(36, 138, date_text, 38, muted)
+  say(48, 82, "Cycling past the Omni Centre", 50, face = 2)
+  say(48, 130, date_text, 30, muted)
   if (!is.null(wx)) {
     temp <- paste0(round(wx$low), if (wx$low < 0) " to " else "\u2013", round(wx$high), "\u00b0C")
-    say(size - 36, 140, temp, 40, side = 1)
-    icon(size - 36 - strwidth(temp, cex = 40 / 12, family = sans) * k - 52, 126)
+    say(size - 48, 130, temp, 30, muted, side = 1)
+    icon(size - 48 - strwidth(temp, cex = 30 / 12, family = sans) * k - 56, 108)
   }
   base <- head_px + H
-  say(36, base + 100, fmt(sum(passed <= t)), 104, col[["counter"]], face = 2)
-  say(40, base + 146, "passed the counter", 34, muted)
-  key <- function(y, colour, label) { points(X(544), Y(y - 11), pch = 16, cex = 2.8, col = colour); say(574, y, label, 34) }
-  key(base + 52, col[["counter"]], "Past the counter")
-  key(base + 100, col[["york"]], paste0("York Place lane, around ", fmt(round(n[["york"]], -1))))
-  key(base + 148, col[["road"]], paste0("On the road, around ", fmt(round(n[["road"]], -1))))
-  say(36, base + 194, "Routes are estimates. Cycling Scotland, Open-Meteo, \u00a9 OpenStreetMap.", 24, muted)
-  say(size - 36, base + 194, "@edtiss", 24, ink, face = 2, side = 1)
+  say(48, base + 98, fmt(before + sum(passed <= t)), 92, col[["counter"]], face = 2)
+  say(50, base + 136, "passed the counter", 27, muted)
+  if (clock) {
+    now <- first + floor(t / per_hour)
+    say(size - 48, base + 98, if (now >= 24) "00:00" else sprintf("%02d:00", now), 92, ink, face = 2, side = 1)
+    # the day from 6am to midnight, filling as it goes
+    right <- size - 48; left <- right - 232
+    stroke(left, base + 126, right, base + 126, rule, 6)
+    stroke(left, base + 126, left + (right - left) * min(1, t / ((24 - first) * per_hour)), base + 126, ink, 6)
+  }
+  stroke(48, base + 166, size - 48, base + 166, rule, 1.5)
+  key <- function(x, colour, label) { points(X(x), Y(base + 198), pch = 16, cex = 1.9, col = colour); say(x + 22, base + 207, label, 25) }
+  key(58, col[["counter"]], "Past the counter"); key(330, col[["york"]], "York Place lane"); key(590, col[["road"]], "On the road")
+  say(size - 48, base + 207, "@edtiss", 25, ink, face = 2, side = 1)
+  say(48, base + 241, "Routes are estimates. Cycling Scotland, Open-Meteo, \u00a9 OpenStreetMap.", 19, muted)
   invisible(dev.off())
 }
 
