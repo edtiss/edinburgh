@@ -20,7 +20,8 @@ wanted <- Sys.getenv("OMNI_DATE")
 day <- if (nzchar(wanted)) d[d$date == as.Date(wanted), ][1, ] else d[which.max(d$date), ]
 stopifnot(!is.na(day$count))
 wx <- day_weather(day$date)
-col <- c(counter = "#155F83", york = "#FFA319", road = "#800000")
+source("R/colours.R")                                                # the site's colours
+col <- c(counter = pal[["blue"]], york = pal[["yellow"]], road = pal[["maroon"]])
 
 pts <- function(p) lapply(p, function(s) matrix(as.numeric(unlist(strsplit(sub("Z$", "", sub("^M", "", s)), "[L ]"))), ncol = 2, byrow = TRUE))
 
@@ -101,8 +102,8 @@ if (!is.null(wx)) {
   many <- if (snow) 250 else if (wet) min(700, round(50 + 45 * wx$rain)) else 0
   drops <- data.frame(x = runif(many, 0, width), y = runif(many, 0, height))
   # a light grey-blue when it is dull; no wash on sunny days
-  tint <- if (grepl("sunny", wx$sky)) NA else if (wx$sky == "fog") "#FFFFFF99" else if (snow) "#6E86A830" else
-          if (wx$sky %in% c("cloudy", "drizzle")) "#2A3A521C" else "#1E2E4A30"
+  tint <- if (grepl("sunny", wx$sky)) NA else if (wx$sky == "fog") "#FFFFFF99" else if (snow) "#76767630" else
+          if (wx$sky %in% c("cloudy", "drizzle")) "#7676761C" else "#76767638"
 }
 draw_weather <- function(t) {
   if (is.null(wx)) return(invisible())
@@ -116,12 +117,12 @@ draw_weather <- function(t) {
     r <- move(drops, wx$wind * 3, 170)
     vx <- wx$wind * 3 * wind[1]; vy <- wx$wind * 3 * wind[2] + 170; v <- sqrt(vx^2 + vy^2)
     long <- if (wx$sky == "drizzle") 6 else 11
-    segments(r$x, r$y, r$x - long * vx / v, r$y - long * vy / v, col = "#2F5F9C88", lwd = 3.5)
+    segments(r$x, r$y, r$x - long * vx / v, r$y - long * vy / v, col = "#155F8388", lwd = 3.5)
   }
 }
 # ---- design: header and footer on paper, map between them, nothing written over the riders ----
 # Bluesky serves video at 720 pixels wide at most, and often 360: keep type, dots and lines large
-paper <- "#F0F0EC"; ink <- "#1B2127"; muted <- "#6B7075"; rule <- "#D9D6CC"
+paper <- ed_colours$light$page; ink <- ed_colours$light$text; muted <- pal[["charcoal"]]; rule <- ed_colours$light$panel
 # Georgia on Windows; on GitHub the workflow installs Caladea
 serif <- c(intersect(c("Georgia", "Caladea", "DejaVu Serif"), systemfonts::system_fonts()$family), "serif")[1]; sans <- "sans"
 # Source Sans, the site's text face, copied into fonts/SourceSans
@@ -161,11 +162,11 @@ cloud <- function(cx, cy, r, colour, fill = paper) {                  # cx, cy, 
 stroke <- function(x1, y1, x2, y2, colour, w = 4.5) segments(X(x1), Y(y1), X(x2), Y(y2), col = colour, lwd = w)
 sun <- function(cx, cy, r) {
   a <- seq(0, 7) * pi / 4
-  stroke(cx + 1.55 * r * cos(a), cy + 1.55 * r * sin(a), cx + 2.05 * r * cos(a), cy + 2.05 * r * sin(a), "#C99F00")
-  symbols(X(cx), Y(cy), circles = X(r), add = TRUE, inches = FALSE, fg = "#C99F00", bg = paper, lwd = 4.5)
+  stroke(cx + 1.55 * r * cos(a), cy + 1.55 * r * sin(a), cx + 2.05 * r * cos(a), cy + 2.05 * r * sin(a), pal[["yellow"]])
+  symbols(X(cx), Y(cy), circles = X(r), add = TRUE, inches = FALSE, fg = pal[["yellow"]], bg = paper, lwd = 4.5)
 }
 icon <- function(cx, cy) {
-  grey <- "#4B5563"; blue <- "#155F83"
+  grey <- pal[["grey"]]; blue <- pal[["blue"]]
   if (wx$sky == "sunny") return(sun(cx, cy, 17))
   if (wx$sky == "sunny spells") { sun(cx + 12, cy - 11, 13); return(cloud(cx - 5, cy + 8, 22, grey)) }
   if (wx$sky == "fog") { cloud(cx, cy - 9, 21, grey)
@@ -180,10 +181,10 @@ icon <- function(cx, cy) {
 open_png(file.path(out, "background.png"))
 shapes <- function(p, fill) for (m in pts(p)) polygon(m, col = fill, border = NA)
 strokes <- function(p, colour, w) for (m in pts(p)) lines(m, col = colour, lwd = w * k * 0.75)
-rect(0, 0, width, height, col = "#F4F2EA", border = NA)
-shapes(green, "#E1E9DA"); shapes(plaza, "#ECE9DF"); shapes(land, "#E5E2D8")
-strokes(foot, "#E0DDD3", 0.9); strokes(road, "#FFFFFF", 6.5); strokes(tram, "#B9B6AC", 0.9); strokes(lane, "#AFC8E0", 3.4)
-label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 30 / 12, col = "#5F5D56", font = 2, family = sans)
+rect(0, 0, width, height, col = paper, border = NA)
+shapes(green, "#8A904533"); shapes(plaza, "#D6D6CE66"); shapes(land, rule)
+strokes(foot, rule, 0.9); strokes(road, pal[["white"]], 6.5); strokes(tram, "#76767666", 0.9); strokes(lane, "#5B8FA866", 3.4)
+label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 30 / 12, col = muted, font = 2, family = sans)
 label(-3.18548, 55.95722, "Leith Walk", -40); label(-3.18786, 55.95650, "York Place", -14)
 label(-3.18712, 55.95574, "Leith Street"); label(-3.18690, 55.95694, "Picardy Place", -17)
 label(-3.18560, 55.95622, "Omni Centre"); label(-3.18797, 55.95712, "Broughton St", 52)
@@ -192,6 +193,19 @@ bg <- png::readPNG(file.path(out, "background.png"), native = TRUE)
 
 fmt <- function(x) format(round(x), big.mark = ",", trim = TRUE)
 date_text <- paste(format(day$date, "%A"), as.integer(format(day$date, "%d")), format(day$date, "%B %Y"))
+# the site's icon (assets/castle.svg), drawn in frame pixels with its top left corner at x, y
+castle <- function(x, y, size) {
+  u <- size / 64; edge <- "#2b3138"
+  part <- function(px_, py_, fill) polygon(X(x + px_ * u), Y(y + py_ * u), col = fill, border = edge, lwd = 2)
+  tower <- c(4, 4, 8, 8, 11, 11, 15, 15, 18, 18, 22, 22); tops <- c(46, 20, 20, 25, 25, 20, 20, 25, 25, 20, 20, 46)
+  part(tower, tops, pal[["maroon"]]); part(tower + 38, tops, pal[["blue"]])
+  part(c(22, 22, 26, 26, 30, 30, 34, 34, 38, 38, 42, 42), c(46, 6, 6, 11, 11, 6, 6, 11, 11, 6, 6, 46), pal[["yellow"]])
+  part(c(3, 3, 9, 9, 15, 15, 21, 21, 29, 29, 35, 35, 43, 43, 49, 49, 55, 55, 61, 61),
+       c(60, 42, 42, 46, 46, 42, 42, 46, 46, 42, 42, 46, 46, 42, 42, 46, 46, 42, 42, 60), pal[["grey"]])
+  slit <- function(left, right, foot, top) { a <- seq(pi, 0, length.out = 20); r <- (right - left) / 2
+    part(c(left, left + r - r * -cos(a), right), c(foot, top + r - r * sin(a), foot), edge) }
+  slit(9.5, 13.1, 38, 30); slit(50.9, 54.5, 38, 30); slit(29.8, 34.2, 28, 18); slit(26, 38, 60, 48)
+}
 frame <- function(t, file) {
   open_png(file, top, bottom, head_px + H + foot_px)
   rasterImage(bg, 0, height, width, 0)
@@ -209,7 +223,8 @@ frame <- function(t, file) {
   # header and footer cover anything that has strayed off the map
   rect(0, top, width, 0, col = paper, border = NA); rect(0, height, width, bottom, col = paper, border = NA)
   stroke(0, head_px, size, head_px, rule, 1.5); stroke(0, head_px + H, size, head_px + H, rule, 1.5)
-  say(36, 80, "Cycling past the Omni Centre", 54, face = 2, family = serif)
+  castle(30, 22, 72)
+  say(116, 80, "Cycling past the Omni Centre", 52, face = 2, family = serif)
   say(36, 138, date_text, 38, muted)
   if (!is.null(wx)) {
     temp <- paste0(round(wx$low), if (wx$low < 0) " to " else "\u2013", round(wx$high), "\u00b0C")
