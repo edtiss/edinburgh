@@ -23,7 +23,7 @@ website:
   twitter-card: true
   page-navigation: true
   navbar:
-    collapse-below: md          # menu button below 768 px
+    collapse-below: lg          # menu button below 992 px: the full menu does not fit a tablet held upright
     logo: assets/castle.svg
     logo-alt: ""
     left:

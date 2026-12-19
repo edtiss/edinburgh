@@ -232,7 +232,15 @@ body.quarto-dark .thumb-dark { display: block !important; }
 img.housing-chart { background: #fff; border: 1px solid var(--bs-border-color); border-radius: 10px; padding: 10px; }
 
 // tables fit a phone
-@media (max-width: 575.98px) { main table { font-size: .74rem; table-layout: auto; } main table th, main table td { padding: .3rem .25rem !important; overflow-wrap: normal; word-break: normal; hyphens: manual; } main table { font-size: .7rem; } }
+@media (max-width: 575.98px) {
+  main table, main table.table-sm { font-size: .82rem; table-layout: auto; }
+  main table th, main table td { padding: .35rem .3rem !important; overflow-wrap: normal; word-break: normal; hyphens: manual; }
+  // figures stay on one line ("320 m")
+  main table td[style*="right"] { white-space: nowrap; }
+  // six or more columns: the table slides sideways inside the page, with the first column held in place
+  main table:has(th:nth-child(6)) { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  main table:has(th:nth-child(6)) :is(th, td):first-child { position: sticky; left: 0; z-index: 1; background: var(--bs-body-bg); min-width: 7.5em; }
+}
 
 // the menu wraps on to a second line instead of cutting anything off
 @media (min-width: 1200px) {
@@ -413,3 +421,39 @@ body.quarto-dark .quarto-color-scheme-toggle::after { content: "Light"; }
 
 // the light/dark button sits level with the title and search icon, not at the top of its holder
 .navbar .quarto-navbar-tools { display: flex; align-items: center; }
+
+// ---- Phones -----------------------------------------------------------------
+@media (max-width: 575.98px) {
+  :root { font-size: 17px; }                                   // a notch smaller, so lines hold more words
+  .quarto-title .subtitle, .quarto-title p.subtitle { font-size: 1.1rem; line-height: 1.4; }
+  .nav-footer { text-wrap: balance; }
+
+  // charts: the title has the full width, and Copy sits at the foot beside the source
+  .edc .edc-title, .ojs-chart .edc-title { padding-right: 0; text-wrap: pretty; }
+  .edc-copy { top: auto; bottom: 10px; }
+  .edc .edc-src, .ojs-chart .ojs-cap { padding-right: 4.6rem; min-height: 1.9em; text-align: left; }
+
+  // tabs: smaller, and no second box around the chart's own
+  .panel-tabset > .nav-tabs { gap: 2px; }
+  .panel-tabset > .nav-tabs .nav-link { padding: 6px 9px; font-size: .92rem; }
+  .panel-tabset > .tab-content { border: 0; padding: 1rem 0 0; }
+
+  .callout.sources ul { padding-left: 1.1rem; }
+
+  // Data sources: everything close to the size of the tables; the requests table becomes a list, one block each
+  body.sources-page main p { font-size: .9rem; }
+  body.sources-page main .lead, body.sources-page main p.subtitle { font-size: 1.1rem; }
+  body.sources-page #freedom-of-information-requests table {
+    &, tbody, tr, td { display: block; width: auto; }
+    colgroup, thead { display: none; }
+    tr { display: flex; flex-direction: column; padding: .7rem 0; border-bottom: 1px solid var(--bs-border-color); }
+    td { border: 0; padding: 0 !important; font-size: .86rem; line-height: 1.45; }
+    td:empty { display: none; }
+    td:nth-child(3) { order: -2; font-size: .95rem; font-weight: 600; }
+    td:nth-child(2) { order: -1; }
+    td:nth-child(1)::before { content: "Asked "; }
+    td:nth-child(4)::before { content: "Outcome: "; }
+    &:has(th:nth-child(5)) td:nth-child(4)::before { content: "Reference "; }
+    td:nth-child(5)::before { content: "Outcome: "; }
+  }
+}

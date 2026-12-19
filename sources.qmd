@@ -3,6 +3,7 @@ words-version: c087bd35619730afdc5d1b27924498a2
 title: "Data sources"
 subtitle: "Where the figures come from, including Freedom of Information requests."
 toc: true
+body-classes: sources-page     # phone layout for the requests table: assets/edtiss.scss
 ---
 
 ```{r setup}
