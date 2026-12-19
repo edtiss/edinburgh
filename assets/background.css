@@ -10,6 +10,11 @@ body.about-map main.content { background: var(--bs-body-bg); border: 1px solid v
 /* Quarto takes the space above the page away below 992px, which left the title against the card's border */
 @media (max-width: 991.98px) { body.about-map #quarto-content > main.content { padding-top: 22px; } }
 @media (max-width: 575.98px) { body.about-map #quarto-content > main.content { padding: 20px 18px; } }
+/* map pages use the whole window, not the text column (phones already do) */
+@media (min-width: 992px) {
+  body.map-page #quarto-content > main.content { grid-column: screen-start / screen-end; padding-left: 28px; padding-right: 28px; }
+  body.map-page main.content > :is(p, .callout) { max-width: 1100px; }
+}
 .map-credit { font-size: .75rem; opacity: .85; }
 @media print { body.about-map::before { display: none; } }
 
