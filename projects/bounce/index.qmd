@@ -1,10 +1,11 @@
 ---
-words-version: 5bae2b1d83e17e2da02c6a8b8b9eaabc
+words-version: 73b8fca00630fc5bff2f0a4c9d150141
 title: "A quarter of the Edinburgh cycle routes I measured are rough to ride, including Leith Walk"
 pagetitle: "Path comfort"
 subtitle: "The surface of Edinburgh's cycle paths, measured with a phone on the handlebars."
 date: 2026-12-01
 date-modified: 2024-10-31
+body-classes: calm
 categories: [Cycling, Map]
 image: thumbnail.png
 description: "How comfortable the surface is on Edinburgh's cycle paths, from phone accelerometer rides."
@@ -27,14 +28,14 @@ s$comfort <- factor(s$comfort, levels = levels_c)
 pct <- function(x) round(100 * x)
 ```
 
+`r say("intro", km = round(nrow(s) * 0.02), same = pct(mean(s$comfort == "Not uncomfortable")), worse = pct(mean(as.integer(s$comfort) >= 3)))`
+
 ::: {.map-cta}
 [![](thumbnail.png){.thumb-light fig-alt="Map of path surfaces"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of path surfaces"}](map.html)
 
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}
 :::
-
-`r say("intro", km = round(nrow(s) * 0.02), same = pct(mean(s$comfort == "Not uncomfortable")), worse = pct(mean(as.integer(s$comfort) >= 3)))`
 
 ## `r say("heading_paths")`
 

@@ -1,10 +1,11 @@
 ---
-words-version: c9c7fde47701ad546afdfdd6177edfbf
+words-version: c90058df9793ce6963a893c96b19af98
 title: "Around half of Edinburgh households can meet their basic needs within a 10-minute walk"
 pagetitle: "20-minute neighbourhoods"
 subtitle: "20-minute neighbourhoods: everyday services within a short walk or ride, and low traffic streets."
 date: 2026-11-30
 date-modified: 2026-12-06
+body-classes: calm
 categories: [Neighbourhoods]
 description: "Which Edinburgh homes have everyday services within a short walk or ride, and which are on low traffic streets, with a postcode checker."
 image: thumbnail.png
@@ -53,6 +54,10 @@ toggle <- function(keys, colour, id) {
 }
 ```
 
+::: data-line
+`r say("data_line")`
+:::
+
 ```{=html}
 <style>
 .panel-tabset .nav-item .nav-link { border-bottom: 4px solid var(--tab, transparent); }
@@ -80,11 +85,6 @@ toggle <- function(keys, colour, id) {
 
 ::: {.panel-tabset}
 ## `r say("tab_basic")`
-
-```{r basic-boxes}
-#| output: asis
-boxes("basic")
-```
 
 ```{r basic-chart}
 toggle(v$key[v$mode == "walk"][1:6], colours[["basic"]], "basic-mode")
@@ -125,8 +125,8 @@ boxes("pubs")
 
 ## `r say("tab_ltn")`
 
-::: {.callout-important appearance="simple"}
-`r say("ltn_warning")`
+::: wip
+[Experimental]{.wip-label} `r say("ltn_warning")`
 :::
 
 ```{r ltn-text}

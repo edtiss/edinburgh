@@ -1,10 +1,11 @@
 ---
-words-version: 4220f57e8d9cecc7066d93bb70769f45
+words-version: 483bc6ca9e2cb739077454b8dca54020
 title: "Over 20,000 people live within a five-minute cycle of the closed St Mark's footbridge"
 pagetitle: "St Mark's footbridge"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
 date: 2026-12-03
 date-modified: 2026-12-20
+body-classes: calm no-subtitle
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
 description: "Who lives near the closed footbridge in St Mark's Park, which places it serves, and how much further the other way is."
@@ -36,20 +37,18 @@ top <- poi |> filter(residents_via_bridge >= 500) |> arrange(desc(residents_via_
 walked <- top |> filter(walk_via_bridge >= 500)
 ```
 
+::: data-line
+`r say("data_line")`
+:::
+
+`r say("intro")`
+
 ::: {.map-cta}
 [![](thumbnail.png){.thumb-light fig-alt="Map of routes across St Mark's footbridge and the way round"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of routes across St Mark's footbridge and the way round"}](map.html)
 
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}
 :::
-
-::: findings
-<div class="yellow"><b>`r fmt(val("within_5min_cycle"))`</b><span>`r say("finding_cycle")`</span></div>
-<div class="red"><b>`r fmt(val("within_5min_walk"))`</b><span>`r say("finding_walk")`</span></div>
-<div class="blue"><b>`r fmt(nbv("walk_800m"))`</b><span>`r say("finding_walk10")`</span></div>
-:::
-
-`r say("intro")`
 
 ## `r say("heading_near")`
 

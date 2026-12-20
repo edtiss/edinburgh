@@ -1,0 +1,41 @@
+/*-- scss:rules --*/
+// Fewer boxes: title, a sentence or two, then the first chart. A page opts in with
+// "body-classes: calm" in its header. @edtiss
+body.calm {
+  // above the text: the title, a subtitle if it adds something, and one small line with the date
+  #title-block-header .quarto-categories { display: none; }
+  &.no-subtitle #title-block-header .subtitle { display: none; }   // where the first sentence says it
+  #title-block-header { margin-bottom: 1.2rem; }
+  .quarto-title-meta { display: block; margin-top: .5rem; }
+  .quarto-title-meta > div:has(.date) { display: none; }
+  .quarto-title-meta > div:has(.date-modified) { display: flex; gap: .3em; font-size: .9rem; opacity: .7; }
+  #title-block-header .quarto-title-meta .quarto-title-meta-heading { text-transform: none; font-size: 1em; line-height: inherit; margin: 0; padding: 0; opacity: 1; white-space: nowrap; }
+  #title-block-header .quarto-title-meta .quarto-title-meta-contents { font-size: 1em; margin: 0; }
+  #title-block-header .quarto-title-meta .quarto-title-meta-contents p { margin: 0; padding: 0; font-size: 1em; line-height: inherit; white-space: nowrap; }
+
+  // where one date would mislead (a census, or several sources), the page says what its data covers instead
+  &:has(.data-line) #title-block-header .quarto-title-meta { display: none; }
+  &:has(.data-line) #title-block-header { margin-bottom: .5rem; }
+  .data-line { font-size: .9rem; opacity: .7; margin: 0 0 1.2rem; }
+  .data-line p { margin: 0; }
+
+  // the notice on unfinished work: one line, no box
+  .wip { font-size: .9rem; margin: 0 0 1.6rem; }
+  .wip p { margin: 0; }
+  .wip-label, .wip strong { color: var(--ed-maroon); font-weight: 600; margin-right: .35em; }
+
+  // "Also published" and similar notes sit at the foot, without its rule
+  .elsewhere { border: 0; padding: 0; }
+
+  // charts sit on the page without a card
+  .edc, .ojs-chart { border: 0; border-radius: 0; padding: 0; margin: 1.8rem 0 2.4rem; }
+  .edc-copy { top: 0; right: 0; }
+  .panel-tabset > .tab-content { border: 0; padding: 1rem 0 0; }
+}
+body.calm.quarto-dark :is(.wip-label, .wip strong) { color: #E87C77; }
+// Copy shows when the chart is pointed at or reached by keyboard; touch screens always show it
+@media (hover: hover) {
+  body.calm .edc-copy { opacity: 0; transition: opacity .12s; }
+  body.calm :is(.edc, .ojs-chart):hover .edc-copy, body.calm .edc-copy:focus-visible { opacity: 1; }
+}
+@media (max-width: 575.98px) { body.calm .edc-copy { top: auto; bottom: 0; } }

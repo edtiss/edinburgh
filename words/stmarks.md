@@ -1,6 +1,9 @@
 Change any wording you like. Keep the words in {curly brackets}: they are replaced with the latest numbers.
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
+@@ data_line
+Data: 2022 census
+
 @@ title
 Over 20,000 people live within a five-minute cycle of the closed St Mark's footbridge
 
@@ -9,15 +12,6 @@ The footbridge over the Water of Leith in St Mark's Park has been closed since J
 
 @@ map_link
 The routes from home to places across the bridge, and the way round.
-
-@@ finding_cycle
-people live within a five-minute cycle of the bridge
-
-@@ finding_walk
-people live within a five-minute walk
-
-@@ finding_walk10
-people live within a ten-minute walk
 
 @@ intro
 St Mark's footbridge links Powderhall and Broughton with Warriston and the north Edinburgh path network. The council closed it on 24 June 2026. In October two community councils [wrote jointly to the council](https://theedinburghreporter.co.uk/2026/10/community-councils-want-council-to-move-more-quickly-on-st-marks-footbridge/), calling the proposed diversion too long and unsuitable for many users and objecting to a timeline pointing to reopening in 2028.

@@ -10,18 +10,6 @@ Who wants a space, where they live, and how much more demand there could be as h
 @@ map_link
 Hangars, waiting lists and requests, street by street.
 
-@@ finding_want
-people who want a spot (my estimate, after adjusting for duplication)
-
-@@ finding_spaces
-spaces provided
-
-@@ finding_waiting
-on waiting lists for current hangars
-
-@@ finding_requests
-requests for a new hangar
-
 @@ intro
 In the year to September 2026, demand for spaces in cycle hangars in Edinburgh rose by {increase} ({pct}%). After adjusting for duplication across waiting lists, I estimate that around {want} people want a spot in one, but only around {spaces} spaces are provided.
 

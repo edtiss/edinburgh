@@ -1,10 +1,11 @@
 ---
-words-version: 8688f4c8fca96e12b6d8c3d0f6240aa3
+words-version: 9575bb505aa114cbec6591371cc6769a
 title: "Almost two in five Edinburgh households have no car or van"
 pagetitle: "Car ownership"
 subtitle: "Which parts of the city have the most households without a car, and how many cars are driven to work."
 date: 2026-12-01
 date-modified: 2026-12-01
+body-classes: calm
 categories: [Cars, Census]
 description: "Car and van ownership in Edinburgh from the 2022 census: by ward, by type of home, and against commuting."
 ---
@@ -27,6 +28,10 @@ fl <- area("Households in flats"); rn <- area("Households renting privately")
 ar$nocar <- ar$none / ar$households
 rent_hi <- with(ar[ar$measure == "Households renting privately" & ar$group %in% c("40 to 60%", "60 to 80%", "80% or more"), ], sum(none) / sum(households))
 ```
+
+::: data-line
+`r say("data_line")`
+:::
 
 `r say("intro", none_pct = pc(e[["none"]] / e[["households"]]), none = r100(e[["none"]]), cars = r100(e[["cars"]]), cph = formatC(e[["cars"]] / e[["households"]], format = "f", digits = 2))`
 

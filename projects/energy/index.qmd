@@ -1,13 +1,14 @@
 ---
-words-version: 42d69a11b73300aad04662e9a8e6b6ff
+words-version: 774e60caf9be1e04bd16d602f53f4a82
 title: "Wind supplies most of Edinburgh's electricity"
 pagetitle: "Energy"
 subtitle: "Estimated from how electricity flows through the grid, half an hour at a time."
 date: 2026-11-29
-date-modified: 2026-12-20
+date-modified: 2026-11-18
 categories: [Energy]
 description: "Work in progress: a model estimate of where Edinburgh's electricity comes from."
 image: thumbnail.png
+body-classes: calm no-subtitle
 ---
 
 ```{r setup}
@@ -29,30 +30,11 @@ fuel_cols <- c("Wind" = ed_s[1], "Nuclear" = ed_s[2], "Gas" = ed_s[3], "Biomass 
 p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 ```
 
-::: elsewhere
-<b>Inspired by</b>
-
-`r say("inspired")`
-:::
-
-::: {.callout-important appearance="simple"}
-`r say("status")`
+::: wip
+[Work in progress]{.wip-label} `r say("status_short")`
 :::
 
 `r say("intro", wind = share("Wind"), nuclear = share("Nuclear"), gas = share("Gas"))`
-
-::: {.map-cta}
-[![](thumbnail.png){.thumb-light fig-alt="Map of where the electricity comes from"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of where the electricity comes from"}](map.html)
-
-`r say("map_link")`<br/>
-[Open the map &rarr;](map.html){.btn}
-:::
-
-::: findings
-<div><b>`r share("Wind")`%</b><span>`r say("finding_wind", range = rng("Wind"))`</span></div>
-<div class="yellow"><b>`r share("Nuclear")`%</b><span>`r say("finding_nuclear", range = rng("Nuclear"))`</span></div>
-<div class="red"><b>`r share("Gas")`%</b><span>`r say("finding_gas", range = rng("Gas"))`</span></div>
-:::
 
 ```{r fuels}
 f <- p |> group_by(g) |> summarise(v = sum(percent), .groups = "drop") |> arrange(g == "Other", desc(v))
@@ -61,15 +43,12 @@ edchart_bars(f$g, m, colours = fuel_cols[f$g], key = "", end = paste0(round(f$v)
              title = say("chart_source"), subtitle = say("chart_source_sub"), source = "NESO, Elexon, SP Energy Networks; model")
 ```
 
-```{r places}
-w <- p |> group_by(place, g) |> summarise(v = sum(percent), .groups = "drop") |>
-  pivot_wider(names_from = g, values_from = v, values_fill = 0)
-for (k in setdiff(names(fuel_cols), names(w))) w[[k]] <- 0
-w$total <- rowSums(w[names(fuel_cols)])
-w <- w[order(-w$total), ]; w <- w[w$total >= 1, ]
-edchart_bars(w$place, as.matrix(w[names(fuel_cols)]), colours = fuel_cols, end = paste0(round(w$total), "%"),
-             title = say("chart_place"), subtitle = say("chart_place_sub"), source = "NESO, Elexon, SP Energy Networks; model")
-```
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of where the electricity comes from"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of where the electricity comes from"}](map.html)
+
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
+:::
 
 ## `r say("heading_prices")`
 
@@ -137,11 +116,13 @@ up |> transmute(Project = name, Type = type, MW = sapply(mw, sig2), Stage = stag
 
 ## `r say("heading_limits")`
 
-`r say("limits")`
+`r say("limits", wind = rng("Wind"), nuclear = rng("Nuclear"), gas = rng("Gas"))`
 
 ## `r say("heading_next")`
 
 `r say("next")`
+
+`r say("inspired")`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

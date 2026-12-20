@@ -10,32 +10,20 @@ Estimated from how electricity flows through the grid, half an hour at a time.
 @@ status
 This model is a work in progress. The figures are estimates, not measurements, and the share from nuclear is the least certain.
 
+@@ status_short
+These are estimates, not measurements, and the share from nuclear is the least certain.
+
 @@ inspired
 The analysis here was inspired by Robin Hawkes' [energy maps](https://renewables-map.robinhawkes.com/) and Kate Morley's [National Grid: Live](https://grid.iamkate.com/).
 
 @@ intro
 I estimate that wind supplied {wind}% of Edinburgh's electricity in the 12 months to 18 November 2026, with nuclear supplying {nuclear}% and gas {gas}%.
 
-@@ finding_wind
-wind (range {range} when assumptions are changed)
-
-@@ finding_nuclear
-nuclear (range {range} when assumptions are changed)
-
-@@ finding_gas
-gas (range {range} when assumptions are changed)
-
 @@ chart_source
 What generates Edinburgh's electricity
 
 @@ chart_source_sub
 Estimated share, 12 months to 18 November 2026
-
-@@ chart_place
-Where Edinburgh's electricity comes from
-
-@@ chart_place_sub
-Estimated share by place of generation, 12 months to 18 November 2026
 
 @@ heading_prices
 What each power station is paid
@@ -109,7 +97,7 @@ Once on the network, electricity from one source can't be told apart from any ot
 Limitations
 
 @@ limits
-The model has to make assumptions about how the electricity network is set up. To see how much those assumptions matter, I ran it with a number of different scenarios. The ranges near the top of the page show the lowest and highest results.
+The model has to make assumptions about how the electricity network is set up. To see how much those assumptions matter, I ran it with a number of different scenarios. Across those scenarios, wind supplied {wind}, nuclear {nuclear} and gas {gas}.
 
 Nuclear is the least certain figure. It comes from Torness power station in East Lothian, and I have not found any measurements for the power lines next to it. This makes it hard to say how much of its output reaches Edinburgh. For example, if the model is run as though one of the lines next to Torness were switched off, the estimate for nuclear rises from 13% to 22% (using a sample of days from the year).
 

@@ -13,9 +13,6 @@ cyclists on {date}, the all-time record
 @@ finding_now
 a day so far in 2026, up from {last} in 2025
 
-@@ finding_times
-the daily average of 2022
-
 @@ intro
 Cycling Scotland's automatic counter on the Omni Centre cycle lane, at Picardy Place, records every cyclist who passes it. Numbers rose after cycling infrastructure was built on the adjacent Leith Walk.
 
@@ -66,15 +63,6 @@ How many of these people are commuting? The counter can't tell, but the morning 
 
 These figures only cover people who pass the counter. Some commuters start before 6am or after 10am, and at rush hour many cyclists at the top of Leith Walk don't pass the counter at all (see below), so the real number of commuters on Leith Walk is higher.
 
-@@ finding_commuters
-commuters on a weekday morning, up from at least {then} in 2022
-
-@@ finding_record_hour
-cyclists between {hour} on {date}, the busiest hour so far
-
-@@ finding_nights
-times as many cyclists after midnight at weekends as in 2022
-
 @@ fridays
 Fridays are different. Using the cautious measure, there are about {fri} commuters on a Friday morning, compared with around {midweek} from Tuesday to Thursday. That fits with many people working from home at the end of the week.
 
@@ -87,7 +75,7 @@ Last 12 months, school and public holidays left out
 @@ growth
 Most of the growth has come outside the morning rush. Since 2022, weekday morning numbers have about doubled, while weekend evenings have grown {wkend_eve} times. Late at night the lane is busier too: between midnight and 5am on a Saturday or Sunday morning, around {night_now} cyclists now pass, compared with {night_then} in 2022. The steepest rise came after Voi hire bikes arrived in September 2025.
 
-The busiest hours are in August, when the Fringe is on. Rain shows up hour by hour: in an hour with at least 1mm of rain, numbers fall about {heavy}% compared with the rest of the same day; in light drizzle, about {light}%.
+The busiest hours are in August, when the Fringe is on. The busiest so far was between {top_hour} on {top_date}, with {top_n} cyclists. Rain shows up hour by hour: in an hour with at least 1mm of rain, numbers fall about {heavy}% compared with the rest of the same day; in light drizzle, about {light}%.
 
 @@ heading_weather
 Cold and dark matter more than rain
@@ -111,15 +99,6 @@ The winter dip is shrinking, from {season_first}% in 2022-23 to {season_last}% l
 @@ best
 What if every day were good for cycling? On dry weekdays from May to September, {best_lo}% to {best_hi}% more people ride than on an average weekday. If every day were like that, there would be around {trips_lo} to {trips_hi} more journeys a year past the counter: roughly an eighth more.
 
-@@ finding_season
-fewer cyclists on a midwinter weekday than in summer
-
-@@ finding_wet_day
-fewer cyclists on a wet day
-
-@@ finding_rain_year
-of a year's journeys lost to rain
-
 @@ heading_unusual
 Unusual days
 
@@ -132,15 +111,6 @@ Christmas Day is quiet, with about {xmas_pct}% fewer cyclists than expected. The
 
 @@ tram
 In 2026, a fire at the former Debenhams building on Princes Street stopped the trams between the city centre and Leith from 9 July to 28 August. Over those seven weeks the lane carried about {gap_pct}% more cyclists than expected, rising to {aug_pct}% in August, while the same weeks in 2024 and 2025 were close to normal. The all-time record of {record} cyclists came on 14 August, while the trams were off. The Fringe was on too, so the fire can't take all the credit.
-
-@@ finding_eowyn
-fewer cyclists than expected during Storm Éowyn
-
-@@ finding_tram
-more cyclists than expected in August 2026, with no trams to Leith
-
-@@ finding_between
-more cyclists than expected between Christmas and New Year
 
 @@ heading_missed
 What the counter misses
@@ -161,15 +131,6 @@ Floating bus stops
 On Leith Street the cycle lane runs between the pavement and the bus stops, so bus passengers cross it to get on and off. Floating bus stops like these have been a source of debate, but the evidence is that they are not causing injuries.
 
 Between 2021 and 2025, around {cyclists} million cyclists passed these stops and around {bus} million bus passengers got on or off there, yet no injuries between cyclists and pedestrians were recorded. Transport for London's [2024 safety review](https://content.tfl.gov.uk/bus-stop-bypass-safety-review-2024.pdf) of its own floating bus stops also found the risk of collisions between cyclists and pedestrians to be very low. Over the same period, drivers injured around {ped_hit} pedestrians across Edinburgh, and killed 16.
-
-@@ finding_floating_zero
-injuries resulting from collisions between cyclists and pedestrians recorded at the stops
-
-@@ finding_floating_cyclists
-cyclists passing
-
-@@ finding_floating_bus
-bus passengers getting on or off
 
 @@ floating_sources
 The number of cyclists is the counter's total from August 2021 to the end of 2025, with the days it was offline filled in as in the annual chart. The counter is next to the stops, though it misses some of the people cycling past them (see above). The number of bus passengers is my own rough estimate from the timetables, as Lothian Buses refused my request for figures by stop: around {bus_day} people a day getting on or off at the two stops. The collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373).

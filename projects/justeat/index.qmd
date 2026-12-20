@@ -1,10 +1,11 @@
 ---
-words-version: 3d2934b201f9bb3c0dbf849aadc77ba2
+words-version: 4488657c06aca9a0e25c6be9b3f8be00
 title: "Hire bikes"
 pagetitle: "Hire bikes"
 subtitle: "A placeholder until Voi shares its data."
 date: 2026-11-29
 date-modified: 2021-09-17
+body-classes: calm
 categories: [Cycling, Map]
 image: thumbnail.png
 description: "Edinburgh hire bike trips, 2018 to 2021. Pending data from Voi Bikes."
@@ -23,7 +24,7 @@ exact <- function(x) format(x, big.mark = ",", trim = TRUE)
 day <- function(x) { d <- as.Date(x); paste(as.integer(format(d, "%d")), format(d, "%B %Y")) }
 ```
 
-::: {.callout-important appearance="simple"}
+::: wip
 `r say("pending")`
 :::
 

@@ -1,6 +1,9 @@
 Change any wording you like. Keep the words in {curly brackets}: they are replaced with the latest numbers.
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
+@@ data_line
+Data: 2022 census, adjusted to 2024
+
 @@ title
 The Powderhall path could carry over 10,000 walking and cycling trips a day
 
@@ -15,9 +18,6 @@ The routes people would take to use the path.
 
 @@ finding_people
 people live within a five-minute cycle of the path
-
-@@ finding_trips
-trips a day on foot and by bike (a rough estimate)
 
 @@ finding_walk
 people live within a five-minute walk

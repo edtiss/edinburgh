@@ -1,6 +1,12 @@
 Change any wording you like. Each piece starts with a line beginning @@ . Leave those lines as they are.
 Save, then double-click "Publish my words".
 
+@@ data_line_wards
+Data: 2022 census
+
+@@ data_line
+Data: up to 2025
+
 @@ title
 Private renting in Edinburgh has doubled since 1999
 

@@ -1,10 +1,11 @@
 ---
-words-version: 0b5b85855f5ddda66b66629ef217a14f
+words-version: dec5eebbfd929590724833e53d11a01e
 title: "Road collisions in Edinburgh cost around £380 million from 2021 to 2025"
 pagetitle: "Cost of collisions"
 subtitle: "Police-reported collisions at 2026 prices: who was hurt, and where."
 date: 2026-11-28
 date-modified: 2026-09-24
+body-classes: calm
 categories: [Road safety, Walking, Cycling, Map]
 image: thumbnail.png
 description: "What every police-reported collision in Edinburgh cost, 2021 to 2025: where, who was injured, and the most dangerous places."
@@ -38,13 +39,12 @@ bar_theme <- function() theme_edtiss() + theme(axis.title = element_blank(), axi
 [Open the map &rarr;](map.html){.btn}
 :::
 
-`r say("wards_link")`
-
 ::: findings
-<div class="red"><b>`r gbpm(tot$cost_raw_gbp, 0)`</b><span>`r say("finding_cost")`</span></div>
 <div><b>`r sig2(tot$collisions)`</b><span>`r say("finding_collisions", serious = sig2(tot$deadly_or_serious))`</span></div>
 <div class="yellow"><b>58 v 4</b><span>`r say("finding_pavement")`</span></div>
 :::
+
+`r say("wards_link")`
 
 ## `r say("heading_party")`
 

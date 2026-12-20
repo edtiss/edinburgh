@@ -1,10 +1,11 @@
 ---
-words-version: 6a7edb006c7edf61f450f59c652f8469
+words-version: 4548d5c022726915460926626f255b2a
 title: "The Powderhall path could carry over 10,000 walking and cycling trips a day"
 pagetitle: "Powderhall path"
 subtitle: "A proposed extension to Edinburgh's excellent path network, following the course of a disused railway."
 date: 2026-11-28
 date-modified: 2026-12-20
+body-classes: calm
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
 description: "A rough estimate of how many people would walk, run and cycle on the proposed Powderhall path."
@@ -32,12 +33,11 @@ sec  <- read_csv(file.path(dir, "path_sections.csv"), show_col_types = FALSE)
 fmt  <- function(x, to = 100) sig2(x)   # two significant figures
 ```
 
-
-::: elsewhere
-<b>The campaign</b>
-
-`r say("campaign")`
+::: data-line
+`r say("data_line")`
 :::
+
+`r say("intro")`
 
 ::: {.map-cta}
 [![](thumbnail.png){.thumb-light fig-alt="Map of the Powderhall path and the routes to it"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of the Powderhall path and the routes to it"}](map.html)
@@ -48,11 +48,8 @@ fmt  <- function(x, to = 100) sig2(x)   # two significant figures
 
 ::: findings
 <div class="yellow"><b>`r fmt(near$people_5min_cycle)`</b><span>`r say("finding_people")`</span></div>
-<div class="blue"><b>`r fmt(now$all_path_users_per_day)`</b><span>`r say("finding_trips")`</span></div>
 <div class="red"><b>`r fmt(near$people_5min_walk)`</b><span>`r say("finding_walk")`</span></div>
 :::
-
-`r say("intro")`
 
 ## `r say("heading_numbers")`
 
@@ -98,6 +95,12 @@ reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 100
 ## `r say("heading_limits")`
 
 `r say("limits", rb_viaduct = fmt(rb$viaduct_cyclists), busy = fmt(busy$cyclists + busy$on_foot), busy_bike = fmt(busy$cyclists), counted = fmt(shore$pedestrians + shore$cyclists, 1))`
+
+::: elsewhere
+<b>The campaign</b>
+
+`r say("campaign")`
+:::
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
