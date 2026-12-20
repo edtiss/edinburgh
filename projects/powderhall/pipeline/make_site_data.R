@@ -9,7 +9,7 @@ suppressPackageStartupMessages({library(sf); library(dplyr); library(tibble)})
 src  <- "E:/emtis/Documents/R code/on GitHub/powderhall/data"
 iz_f <- "E:/emtis/Documents/R code/on GitHub/powderhall/inputs/shared_for_cycle_rail.rds"
 out  <- "projects/powderhall/data"
-if (exists("PH_SRC")) src <- PH_SRC
+if (exists("PH_SRC")) src <- PH_SRC   # the published figures count hills: PH_SRC is "E:/emtis/Documents/R code/local only/powderhall-hills/data"
 if (exists("PH_IZ"))  iz_f <- PH_IZ
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 cyclist_max_km <- 15   # as in the model; its `car` column already holds only drivers within the routed cycling limit
