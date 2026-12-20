@@ -37,6 +37,61 @@ Where Edinburgh's electricity comes from
 @@ chart_place_sub
 Estimated share by place of generation, 12 months to 18 November 2026
 
+@@ heading_prices
+What each power station is paid
+
+@@ prices
+These are the power stations that each supply at least 5% of Edinburgh's electricity, or about 10 MW on average, with all the other wind farms together in one row. The price is what each gets per megawatt-hour (MWh), in 2026 prices. A Contract for Difference (CfD) fixes a station's price. If the market price is lower, the station is topped up, and if it is higher, it pays the difference back. The other prices are my estimates of what stations earned on average from November 2025 to November 2026.
+
+@@ note_beatrice
+One of the first large offshore wind farms in Scotland, so the technology was still new. The government set its price without bidding.
+
+@@ note_torness
+Cheap mainly because most of its power was sold in advance, for less than this year's market price. It has no fixed price or subsidy. It opened in 1988, so there is no new building cost to recover. Due to close in 2030.
+
+@@ note_peterhead
+Fully variable. It has no fixed price, so what it gets moves with the price of gas. About £39 of this is a payment for being ready to run when it is needed, such as when the wind drops.
+
+@@ note_moray_west
+New wind farm, fully running since April 2025. It sells at the market price for now. CfDs then start on about a third of it: a quarter at about £55 from 2027, and a smaller part at about £80 from 2028.
+
+@@ note_moray_east
+Newer wind farm. It won its price at auction, after offshore wind had become much cheaper to build.
+
+@@ note_other_wind
+Average for {n} other wind farms, weighted by how much each supplies. They range from about £{low} to £{high}. The two dearest, Hywind and Aberdeen Bay, were test projects (see below). Many of the farms are on an older scheme that pays certificates on top of the market price. The share also includes small wind farms whose price I do not know.
+
+@@ prices_note
+"Price agreed" is the year the CfD was won or set. The price for Torness is the average that Centrica, which owns a fifth of it, reported for its share of Britain's nuclear power stations. Many stations sell their power in advance, so what they really earned may differ from the market price. The payment to Peterhead is a fixed amount each year, which I have spread over the power it made.
+
+@@ heading_gap
+Why some wind farms cost so much more
+
+@@ gap
+Beatrice and Moray East are close together in the Moray Firth, but Beatrice gets £206 per MWh and Moray East £82. The main difference is when and how the prices were set.
+
+Beatrice's contract is from 2014, when offshore wind was still new. The government set the price itself, at £140 in 2012 money, to get early projects built. The [National Audit Office](https://www.nao.org.uk/reports/early-contracts-for-renewable-electricity-2/) criticised those first contracts for being awarded without price competition. Moray East won its contract at auction in 2017, at £57.50 in 2012 money. By then developers had to bid against each other, and offshore wind had become cheaper to build.
+
+Two smaller wind farms cost even more. Hywind, off Peterhead, gets about £370 per MWh, and Aberdeen Bay about £290. Hywind was the world's first floating wind farm when it opened in 2017, with only five turbines. Aberdeen Bay opened in 2018, with 11 turbines, as a place to test new offshore technology. Both are on the older certificate scheme, which gives more certificates to newer technology. Hywind gets 3.5 for each MWh and Aberdeen Bay 2.5, while most onshore wind farms get about one. Each certificate is worth about £77.
+
+None of this makes electricity dearer in Edinburgh than elsewhere. That is true of all electricity, not just wind: there is one market price across Great Britain, and the cost of support is spread across everyone's bills. So being supplied by an expensive or a cheap power station does not change what the city pays. Bills do differ a little between regions, but that is because of the cost of the local network.
+
+@@ heading_upcoming
+What is coming next
+
+@@ upcoming
+These are the new wind farms of 50 MW or more that are being built or have planning permission, and are likely to contribute to Edinburgh's electricity. I chose them by where they are due to join the grid, as power from those places already reaches the city. It is too early to say how much each would supply, and not all of them will be built.
+
+Where a project joins the grid matters more than how far away it is. Many of these are in the Moray Firth, Moray and Aberdeenshire, because power from there flows south towards Edinburgh.
+
+@@ upcoming_note
+"Grid date" is the first year the project is due to have a grid connection, where I could find one. Projects often start later, and Inch Cape expects to be fully running in 2027. The CfD column shows the price in 2026 prices, where a project has one. Approved only means it has planning permission, so many do not have a price yet. Two prices mean two contracts, and most of Inch Cape is on the lower one.
+
+Green Volt's price is about the same as Beatrice's. It is a floating wind farm, and floating wind is now where offshore wind was when Beatrice's price was set.
+
+@@ batteries
+There are also {n} battery sites of 50 MW or more within about 50 km of the city that are being built or have planning permission, about {mw} MW in total. Batteries store power rather than generate it, so they are not in the table.
+
 @@ heading_method
 Method
 
@@ -71,7 +126,7 @@ Still to come
 Next, I plan to add live figures and, if suitable data becomes available, the gas and water supply to Edinburgh. 
 
 @@ sources
-National Energy System Operator (Open Data Licence), Elexon BMRS, SP Energy Networks (CC BY 4.0), Sheffield Solar PV_Live, Carbon Intensity API, Department for Energy Security and Net Zero renewables register, Power Station Dictionary, OpenStreetMap contributors (ODbL), ONS and Scottish Government boundaries. Model and charts: @edtiss.
+National Energy System Operator (Open Data Licence), Elexon BMRS, Low Carbon Contracts Company, Ofgem, SP Energy Networks (CC BY 4.0), Sheffield Solar PV_Live, Carbon Intensity API, Department for Energy Security and Net Zero renewables register, Power Station Dictionary, OpenStreetMap contributors (ODbL), ONS and Scottish Government boundaries. Model and charts: @edtiss.
 
 @@ map_link
 Every power station and its share, on a map.

@@ -1,0 +1,17 @@
+name,type,stage,mw,grid_date,price,note
+Berwick Bank,Offshore wind,Approved,2760,2028,95 on half,"Off East Lothian and Berwickshire. First two phases only. Joins next to Torness, where the model suggests most of the power goes to England."
+Caledonia,Offshore wind,Approved,2000,2031,,"Moray Firth, by the same developer as Moray East and West. Two phases, one of them part floating."
+West of Orkney,Offshore wind,Approved,2000,2029,,Off the north coast. Joins the grid in Caithness.
+Inch Cape,Offshore wind,Being built,1080,2026,55 and 80,"Off Angus. Turbines are going in now. It joins the grid at Cockenzie, in East Lothian, but my current model suggests most of its power will go on to England."
+Green Volt,Offshore wind,Approved,560,2029,207,Off Peterhead. The price is high because floating wind is new.
+Seagreen 1A,Offshore wind,Approved,500,2028,,"36 more turbines at the existing Seagreen wind farm. Also joins at Cockenzie, so most of its power is likely to go to England."
+Clash Gour,Onshore wind,Approved,225,2029,77,Moray.
+Strathy South,Onshore wind,Being built,208,2030,77,"Sutherland, next to the existing Strathy North."
+Clashindarroch extension,Onshore wind,Approved,138.6,2033,,Adds to the existing Clashindarroch wind farm.
+Rothes III,Onshore wind,Approved,132,,,Moray. Adds to the existing Rothes wind farm.
+Energy Isles,Onshore wind,Approved,126,2032,,Shetland. Power would come south by the subsea cable.
+Ourack,Onshore wind,Approved,105,2032,,Highland.
+Glendye,Onshore wind,Approved,104,2028,77,Aberdeenshire. Won its CfD in the latest auction.
+Pentland,Offshore wind,Approved,100,2028,229,"Small test of floating turbines off Dounreay, so a very high price."
+Clashindarroch II,Onshore wind,Approved,77,2027,75,Separate project beside the existing Clashindarroch wind farm.
+Beaw Field,Onshore wind,Approved,59.5,2032,,"Shetland. It won a CfD in 2022, but the contract has ended."

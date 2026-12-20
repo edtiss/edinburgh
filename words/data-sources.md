@@ -90,9 +90,13 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Data | Source | Dates |
 |---|---|---|
 | Power station output and demand | [Elexon BMRS](https://bmrs.elexon.co.uk/) and [National Energy System Operator](https://www.neso.energy/data-portal) | November 2025 to November 2026 |
+| Upcoming projects | [Renewable Energy Planning Database](https://www.gov.uk/government/publications/renewable-energy-planning-database-monthly-extract) | 2026, third quarter |
+| Grid connection dates | [NESO connections register](https://www.neso.energy/data-portal/transmission-entry-capacity-tec-register) | 17 December 2026 |
 | Network lines and transformers | [Electricity Ten Year Statement](https://www.neso.energy/publications/electricity-ten-year-statement-etys/etys-documents-and-appendices) 2025 | |
 | Edinburgh loads and measured line flows | [SP Energy Networks](https://spenergynetworks.opendatasoft.com) (CC BY 4.0) | 2026 |
 | Solar output | Sheffield Solar PV_Live | |
+| Renewables Obligation stations | [Ofgem](https://rer.ofgem.gov.uk/Reports/Dashboard) | 20 December 2026 |
+| Contract for Difference prices | [Low Carbon Contracts Company](https://dp.lowcarboncontracts.uk) | November 2025 to December 2026 |
 | Published regional mix, for comparison | [Carbon Intensity API](https://carbonintensity.org.uk/) | |
 | Station and line positions | Renewables register and [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) | |
 | Power station details | Power Station Dictionary | |

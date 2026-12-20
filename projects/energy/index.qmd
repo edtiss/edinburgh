@@ -1,10 +1,10 @@
 ---
-words-version: 28d24f43078980b40a9e9ef93ab43484
+words-version: 42d69a11b73300aad04662e9a8e6b6ff
 title: "Wind supplies most of Edinburgh's electricity"
 pagetitle: "Energy"
 subtitle: "Estimated from how electricity flows through the grid, half an hour at a time."
 date: 2026-11-29
-date-modified: 2026-11-18
+date-modified: 2026-12-20
 categories: [Energy]
 description: "Work in progress: a model estimate of where Edinburgh's electricity comes from."
 image: thumbnail.png
@@ -25,7 +25,7 @@ share <- function(k) round(by_source$v[by_source$source == k])
 rng <- function(k) paste0(round(min(s[[k]])), " to ", round(max(s[[k]])), "%")
 # the same colours as the interactive map
 fuel_cols <- c("Wind" = ed_s[1], "Nuclear" = ed_s[2], "Gas" = ed_s[3], "Biomass & waste" = "var(--ed-olive)",
-               "Solar" = "var(--ed-yellow-light)", "Storage" = "var(--ed-blue-dark)", "Hydro" = ed_s[4], "Other" = ed_other)
+               "Solar" = ed_s[6], "Storage" = "var(--ed-blue-dark)", "Hydro" = ed_s[4], "Other" = ed_other)
 p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 ```
 
@@ -70,6 +70,66 @@ w <- w[order(-w$total), ]; w <- w[w$total >= 1, ]
 edchart_bars(w$place, as.matrix(w[names(fuel_cols)]), colours = fuel_cols, end = paste0(round(w$total), "%"),
              title = say("chart_place"), subtitle = say("chart_place_sub"), source = "NESO, Elexon, SP Energy Networks; model")
 ```
+
+## `r say("heading_prices")`
+
+```{=html}
+<style>
+/* on a phone the tables slide sideways; keep the notes wide enough to read */
+@media (max-width: 767px) { main .with-notes table :is(th, td):last-child { min-width: 14.5em; } }
+</style>
+```
+
+```{r prices}
+#| include: false
+# what each station is paid (edinburgh-energy/R/15_contracts.R) and what is coming (R/17_upcoming.R)
+k <- read_csv(file.path(dir, "station_contracts.csv"), show_col_types = FALSE)
+up <- read_csv(file.path(dir, "upcoming.csv"), col_types = cols(.default = "c", mw = "d"))
+bat <- read_csv(file.path(dir, "upcoming_batteries.csv"), show_col_types = FALSE) |> filter(stage != "In planning")
+# every other wind farm in one row: share from the model, price averaged over the farms with a known price
+main <- filter(k, percent >= 5); rest <- filter(k, fuel == "Wind", percent < 5)
+other <- tibble(name = "Other wind", fuel = "Wind", percent = by_source$v[by_source$source == "Wind"] - sum(main$percent[main$fuel == "Wind"]),
+                price = weighted.mean(rest$price, rest$percent))
+blank <- function(v) if_else(is.na(v), "", as.character(v))
+station_table <- function(d) d |>
+  transmute(Station = str_remove(name, " (offshore |floating )?wind farms?| (nuclear|gas) power station| \\(Shetland\\)"),
+            Type = fuel, `Share of power` = paste0(sapply(percent, sig2), "%"), `£ per MWh` = round(price), `Price agreed` = blank(agreed),
+            Notes = case_when(str_detect(name, "Beatrice") ~ say("note_beatrice"), str_detect(name, "Torness") ~ say("note_torness"),
+                              str_detect(name, "Peterhead") ~ say("note_peterhead"), str_detect(name, "Moray West") ~ say("note_moray_west"),
+                              str_detect(name, "Moray East") ~ say("note_moray_east"),
+                              name == "Other wind" ~ say("note_other_wind", n = nrow(rest), low = sig2(min(rest$price)), high = sig2(max(rest$price))), TRUE ~ "")) |>
+  knitr::kable(align = "llrrrl")
+```
+
+`r say("prices")`
+
+::: with-notes
+```{r price-table}
+station_table(bind_rows(main, other))
+```
+:::
+
+`r say("prices_note")`
+
+### `r say("heading_gap")`
+
+`r say("gap")`
+
+## `r say("heading_upcoming")`
+
+`r say("upcoming")`
+
+::: with-notes
+```{r upcoming-table}
+up |> transmute(Project = name, Type = type, MW = sapply(mw, sig2), Stage = stage, `Grid date` = blank(grid_date), `CfD, £ per MWh` = blank(price),
+                 Notes = blank(note)) |>
+  knitr::kable(align = "llrlrrl")
+```
+:::
+
+`r say("upcoming_note")`
+
+`r say("batteries", n = nrow(bat), mw = sig2(sum(bat$mw)))`
 
 ## `r say("heading_method")`
 

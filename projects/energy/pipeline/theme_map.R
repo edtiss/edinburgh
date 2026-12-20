@@ -31,7 +31,7 @@ local({
   # ---- fuel colours (JCO, as on the Energy page) and the two looks ----
   a <- regexpr("const COL = \\{[^}]*\\};", x)
   swap(regmatches(x, a), paste0(
-    'const COL = {"Wind":"#155F83","Gas":"#800000","Nuclear":"#FFA319","Biomass & waste":"#8A9045","Solar":"#FFB547","Hydro":"#5B8FA8",\n',
+    'const COL = {"Wind":"#155F83","Gas":"#800000","Nuclear":"#FFA319","Biomass & waste":"#8A9045","Solar":"#C16622","Hydro":"#5B8FA8",\n',
     '             "Storage":"#0F425C","Mixed":"#767676","Other":"#767676","Imports from abroad":"#767676","Coal":"#58593F"};\n',
     '// light by day, dark by night, or as the website\'s own switch says\n',
     'const THEMES = {\n',

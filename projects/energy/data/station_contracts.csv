@@ -1,0 +1,48 @@
+name,agreed,fuel,percent,contract,market,price
+Beatrice offshore wind farm,2014,Wind,14.861,CfD,93.855,205.7
+Torness nuclear power station,,Nuclear,12.923,Sold in advance,113.825,79
+Peterhead gas power station,,Gas,9.163,Market and capacity payments,130.429,169.182
+Moray West offshore wind farm,2022,Wind,8.052,Market (CfD on part from 2027),112.619,112.619
+Moray East offshore wind farm,2017,Wind,7.574,CfD,90.477,82.34
+Viking wind farm (Shetland),2022,Wind,4.037,Market (CfD on part from 2027),117.604,117.604
+Seagreen offshore wind farm,2019,Wind,2.713,Market (CfD on part from 2027),112.215,112.215
+Dorenell wind farm,2015,Wind,2.652,CfD,92.548,120.28
+Harburnhead wind farm,2016,Wind,1.369,Renewables Obligation,100.516,170.158
+Aberdeen Bay offshore wind farm,2018,Wind,1.255,Renewables Obligation,97.514,290.964
+Neart na Gaoithe offshore wind farm,2015,Wind,1.038,CfD,94.526,167.68
+Toddleburn wind farm,2010,Wind,1.026,Renewables Obligation,91.632,169.012
+Paul's Hill wind farm,2005,Wind,1.023,Renewables Obligation,95.676,173.056
+Hywind floating wind farm,2017,Wind,1.006,Renewables Obligation,102.077,372.907
+Blackhillock battery,,Storage,0.974,Market,121.59,121.59
+Dunmaglass wind farm,2016,Wind,0.822,Renewables Obligation,105.577,175.219
+Berry Burn wind farm,2014,Wind,0.818,Renewables Obligation,101.484,171.126
+Farr wind farm,2005,Wind,0.68,Renewables Obligation,99.828,177.208
+Foyers pumped storage,,Storage,0.665,Market,123.831,123.831
+Strathy North wind farm,2015,Wind,0.574,Renewables Obligation,104.531,174.173
+Limekiln wind farm,2023,Wind,0.57,Market (CfD from 2028),105.804,105.804
+Hill of Towie wind farm,2012,Wind,0.56,Renewables Obligation,95.558,172.938
+Rothes wind farm,2004,Wind,0.496,Renewables Obligation,97.973,175.353
+Corriegarth wind farm,2016,Wind,0.49,Renewables Obligation,101.474,171.116
+Broxburn battery,,Storage,0.456,Market,152.825,152.825
+Fallago Rig wind farm,2013,Wind,0.425,Renewables Obligation,95.352,172.732
+Clashindarroch wind farm,2015,Wind,0.404,Renewables Obligation,99.242,168.884
+Conon hydro scheme,2003,Hydro,0.368,Part Renewables Obligation,115.422,168.814
+Baillie wind farm,2013,Wind,0.359,Renewables Obligation,106.991,184.371
+Pogbie wind farm,,Wind,0.346,Market,90.532,90.532
+Crystal Rig wind farm,2009,Wind,0.336,"Part CfD, rest Renewables Obligation",94.65,150.183
+Hill of Glaschyle wind farm,2017,Wind,0.311,Renewables Obligation,93.501,163.143
+Dun Law wind farm,2009,Wind,0.293,Renewables Obligation,91.255,168.635
+Bad a Cheo wind farm,2015,Wind,0.281,CfD,91.526,120.46
+Beauly hydro scheme,2003,Hydro,0.275,Part Renewables Obligation,115.337,162.539
+Burn of Whilk wind farm,2015,Wind,0.247,Renewables Obligation,101.674,171.316
+Glens of Foudland wind farm,2005,Wind,0.235,Renewables Obligation,94.334,171.714
+Aikengall wind farms,2017,Wind,0.234,Part Renewables Obligation,103.328,133.274
+Lochluichart wind farm,2013,Wind,0.201,Renewables Obligation,101.261,170.903
+Glen Kyllachy wind farm,,Wind,0.193,Market,107.773,107.773
+Camster II wind farm,2023,Wind,0.18,Market (CfD from 2027),106.537,106.537
+Gordonstown wind farm,2013,Wind,0.174,Renewables Obligation,91.06,168.44
+Moy wind farm,2016,Wind,0.17,Renewables Obligation,98.839,168.481
+Keith Hill wind farm,2017,Wind,0.124,Renewables Obligation,89.801,159.443
+Creag Riabhach wind farm,,Wind,0.122,Market,105.09,105.09
+Halsary wind farm,,Wind,0.117,Market,114.684,114.684
+Corriemoillie wind farm,2016,Wind,0.116,Renewables Obligation,100.028,169.67

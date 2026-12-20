@@ -56,7 +56,7 @@ grab <- function(name) {                                  # the JSON object afte
 }
 councils <- st_read(grab("COUNCILS"), quiet = TRUE)
 pts <- jsonlite::fromJSON(grab("DATA"))$points; pts <- pts[!pts$foreign & pts$pct > 0, ]; pts <- pts[order(pts$pct), ]
-fuel <- c("Wind" = pal[["blue"]], "Gas" = pal[["maroon"]], "Nuclear" = pal[["yellow"]], "Biomass & waste" = pal[["olive"]], "Solar" = pal[["yellow_light"]], "Hydro" = pal[["blue_light"]])
+fuel <- c("Wind" = pal[["blue"]], "Gas" = pal[["maroon"]], "Nuclear" = pal[["yellow"]], "Biomass & waste" = pal[["olive"]], "Solar" = pal[["rust"]], "Hydro" = pal[["blue_light"]])
 edin <- c(lon = -3.19, lat = 55.945)
 for (m in names(bg)) {
   fl <- fuel; if (m == "dark") fl["Wind"] <- pal[["blue_light"]]
