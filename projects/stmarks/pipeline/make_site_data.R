@@ -5,7 +5,7 @@
 # and maps/stmarks.json. @edtiss
 suppressPackageStartupMessages({library(sf); library(dplyr); library(ggplot2)})
 src <- "E:/emtis/Documents/R code/on GitHub/powderhall/stmarks/data"
-if (exists("SM_SRC")) src <- SM_SRC
+if (exists("SM_SRC")) src <- SM_SRC   # the published figures count hills: SM_SRC is "E:/emtis/Documents/R code/local only/powderhall-hills/stmarks/data"
 out <- "projects/stmarks/data"
 dir.create(out, showWarnings = FALSE, recursive = TRUE)
 for (f in c("poi_summary.csv", "people.csv", "commuting.csv", "with_powderhall.csv", "near_bridge.csv")) file.copy(file.path(src, f), file.path(out, f), overwrite = TRUE)

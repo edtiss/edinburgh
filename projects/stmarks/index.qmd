@@ -1,10 +1,10 @@
 ---
-words-version: 0e894333338509bd8b8ccb058e4df64f
+words-version: 4220f57e8d9cecc7066d93bb70769f45
 title: "Over 20,000 people live within a five-minute cycle of the closed St Mark's footbridge"
 pagetitle: "St Mark's footbridge"
 subtitle: "The footbridge over the Water of Leith in St Mark's Park has been closed since June 2026."
 date: 2026-12-03
-date-modified: 2026-12-04
+date-modified: 2026-12-20
 categories: [Walking, Cycling, Map]
 image: thumbnail.png
 description: "Who lives near the closed footbridge in St Mark's Park, which places it serves, and how much further the other way is."
@@ -69,7 +69,7 @@ edchart_bars(top$point, top$residents_via_bridge, format = function(v) fmt(v), c
 `r say("detour", high = fmt(max(walked$walk_extra_m), 10), park_walk = fmt(at("St Mark's Park", "walk_extra_m"), 10), park_cycle = fmt(at("St Mark's Park", "cycle_extra_m"), 10))`
 
 ```{r detour-table}
-metres <- function(m, n) ifelse(n >= 100, paste(fmt(m, 10), "m"), "")
+metres <- function(m, n) ifelse(n >= 100, paste(vapply(round(m), fmt, ""), "m"), "")
 count <- function(n) ifelse(n >= 100, fmt(n), "–")
 top |> transmute(Place = point, `Walking across` = count(walk_via_bridge), `Extra walk` = metres(walk_extra_m, walk_via_bridge),
                  `Cycling across` = count(cycle_via_bridge), `Extra ride` = metres(cycle_extra_m, cycle_via_bridge)) |>
@@ -108,6 +108,7 @@ pt |> transmute(Place = point, `Cross today` = fmt(users), `Within 100 m of toda
 ## Data
 - Population by output area: 2022 Census, National Records of Scotland (OGL)
 - Roads and paths: © OpenStreetMap contributors (ODbL)
+- Ground heights: Scottish Government laser survey, 8-metre heights (OGL). Crown copyright Scottish Government and Fugro (2021)
 - Closure: [The Edinburgh Reporter, October 2026](https://theedinburghreporter.co.uk/2026/10/community-councils-want-council-to-move-more-quickly-on-st-marks-footbridge/)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 :::

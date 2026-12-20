@@ -111,7 +111,7 @@
   function describe() {
     var p = data.places[place], text = '<b>' + p.name + '</b>: ' + hundred(p.residents_within_open) + ' residents in range, ' + hundred(p.residents_via_bridge) + ' using the footbridge.';
     if (p.walk_via_bridge >= 100) text += ' With it closed, walking is ' + fmt(Math.abs(p.walk_extra_m)) + ' m ' + (p.walk_extra_m < 0 ? 'shorter on average, along busier streets.' : 'further on average.');
-    if (p.cycle_via_bridge >= 100) text += ' By bike it is ' + fmt(Math.abs(p.cycle_extra_m)) + ' m ' + (p.cycle_extra_m < 0 ? 'shorter, along busier streets.' : 'further.');
+    if (p.cycle_via_bridge >= 100) text += ' By bike it is ' + fmt(Math.abs(p.cycle_extra_m)) + ' m ' + (p.cycle_extra_m < 0 ? 'shorter, along busier or steeper streets.' : 'further.');
     el('placeinfo').innerHTML = text;
   }
   function choose(i) {   // one place at a time
