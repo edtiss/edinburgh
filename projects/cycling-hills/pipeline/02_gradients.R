@@ -1,0 +1,37 @@
+# The height of every point on Edinburgh's streets and paths, and the slope of every stretch. Run from the repo root, after 01.
+# Uses the network made by projects/commuting/pipeline/route_commutes.R. Writes pipeline/_work/streets.rds (not in git).
+# The survey strips out bridges, so a bridge or tunnel gets no height of its own: it runs evenly between its two ends.
+# Elsewhere heights are smoothed along the street over around SMOOTH metres, so a wall or a drop beside the road does not look like a hill.
+suppressMessages({library(terra); library(sf); library(data.table); library(Matrix); library(stringr)}); SMOOTH <- 30; STEP <- 20
+out <- "projects/cycling-hills/pipeline/_work"; dir.create(out, showWarnings = FALSE, recursive = TRUE); net <- readRDS("projects/commuting/pipeline/_work/network.rds")
+tag <- function(k) { v <- str_match(net$other_tags, paste0('"', k, '"=>"([^"]*)"'))[, 2]; !is.na(v) & v != "no" }
+off_ground <- tag("bridge") | tag("tunnel") | tag("covered")
+xy <- st_coordinates(net); way <- xy[, ncol(xy)]; n <- nrow(xy); same <- way[-1] == way[-n]
+e <- data.table(x1 = xy[-n, 1], y1 = xy[-n, 2], x2 = xy[-1, 1], y2 = xy[-1, 2], way = way[-n])[same]; e[, len := sqrt((x2 - x1)^2 + (y2 - y1)^2)]; e <- e[len > 0]; e[, `:=`(edge = .I, k = pmax(1L, as.integer(ceiling(len / STEP))))]
+p <- e[rep(edge, k)]; p[, j := seq_len(.N), edge]; p[, `:=`(ax = x1 + (x2 - x1) * (j - 1) / k, ay = y1 + (y2 - y1) * (j - 1) / k, bx = x1 + (x2 - x1) * j / k, by = y1 + (y2 - y1) * j / k, plen = len / k)]
+key <- function(x, y) paste(round(x), round(y)); p[, `:=`(a = fifelse(j == 1, key(x1, y1), paste0(edge, "_", j - 1)), b = fifelse(j == k, key(x2, y2), paste0(edge, "_", j)))]; p <- p[a != b]; p[, up := off_ground[way]]; steps <- net$highway == "steps"
+nodes <- unique(rbind(p[, .(id = a, x = ax, y = ay)], p[, .(id = b, x = bx, y = by)]), by = "id"); h <- rast("../../local only/terrain/edinburgh-lidar-8m/heights.tif"); nodes[, seen := extract(h, cbind(x, y), method = "bilinear")[, 1]]
+half <- rbind(p[, .(id = a, plen, up, st = steps[way])], p[, .(id = b, plen, up, st = steps[way])])[, .(w = sum(plen[!up & !st]) / 2, lift = any(up), w_all = sum(plen[!up]) / 2), id]; half[!(lift), w := w_all]; nodes <- half[nodes, on = "id"]
+# What passes under a bridge: the survey often sees the road or railway above, or its embankment, so within UNDER metres of the crossing the way below takes
+# no height from the survey and runs evenly between the heights on either side. Bridges of every kind come from OpenStreetMap, railways included.
+UNDER <- 30; box <- st_as_text(st_as_sfc(st_bbox(st_transform(st_as_sfc(st_bbox(net)), 4326)))); bridges <- st_read("E:/emtis/Documents/R code/on GitHub/STATS19/data/osm/geofabrik_scotland-latest.osm.pbf", query = "SELECT osm_id, other_tags FROM lines WHERE other_tags LIKE '%\"bridge\"=>%'", wkt_filter = box, quiet = TRUE)
+bridges <- st_transform(bridges[!grepl('"bridge"=>"no"', bridges$other_tags), ], st_crs(net)); ground <- which(!off_ground); hit <- st_intersects(net[ground, ], bridges); hit <- data.table(way = rep(ground, lengths(hit)), br = unlist(hit))
+ends <- st_coordinates(bridges); ends <- split(paste(round(ends[, 1]), round(ends[, 2])), ends[, ncol(ends)])
+cross <- rbindlist(lapply(seq_len(nrow(hit)), function(r) { q <- suppressWarnings(st_intersection(st_geometry(net)[hit$way[r]], st_geometry(bridges)[hit$br[r]])); q <- suppressWarnings(st_cast(st_cast(q, "MULTIPOINT"), "POINT")); m <- st_coordinates(q)[, 1:2, drop = FALSE]
+  m <- m[!paste(round(m[, 1]), round(m[, 2])) %in% ends[[hit$br[r]]], , drop = FALSE]; if (nrow(m)) data.table(way = hit$way[r], cx = m[, 1], cy = m[, 2]) }))   # a shared point is a junction, not a crossing
+near <- unique(merge(rbind(p[, .(id = a, way, x = ax, y = ay)], p[, .(id = b, way, x = bx, y = by)]), cross, by = "way", allow.cartesian = TRUE)[(x - cx)^2 + (y - cy)^2 < UNDER^2, id]); nodes[id %in% near, w := 0]; cat("crossings under a bridge:", nrow(cross), "; points that take no height there:", length(near), "\n")
+# Old railway paths were built nearly level, so banks, cuttings and bridges in the survey are not hills. Their main lines take a running middle value over 300 metres,
+# the same as the proposed Powderhall path, and the solve below holds them to it. Short links of under 200 metres keep the general rule.
+RAIL <- c("Roseburn Path", "Coltbridge Viaduct", "Blackhall Path", "Telford Path", "Ferry Road Path", "Chancelot Path", "Trinity Path", "Warriston Path", "Goldenacre Path", "Victoria Path", "Hawthornvale Path", "Innocent Railway Path", "Innocent Railway")
+rail <- which(net$name %in% RAIL); lines <- st_cast(st_line_merge(st_union(st_geometry(net)[rail])), "LINESTRING"); lines <- lines[as.numeric(st_length(lines)) > 200]; lines <- st_segmentize(lines, 10)
+prof <- rbindlist(lapply(seq_along(lines), function(i) { m <- st_coordinates(lines[i])[, 1:2]; v <- extract(h, m)[, 1]; nv <- length(v); v <- as.numeric(runmed(v, min(31, nv - (nv %% 2 == 0)), endrule = "median")); data.table(x = m[, 1], y = m[, 2], z = vapply(seq_len(nv), function(u) mean(v[max(1, u - 8):min(nv, u + 8)]), 1)) }))
+ri <- which(nodes$id %in% p[way %in% rail, c(a, b)]); for (u in ri) { s <- (prof$x - nodes$x[u])^2 + (prof$y - nodes$y[u])^2; w1 <- which.min(s); if (s[w1] < 64) { o <- order(s)[1:2]; d2 <- sqrt(s[o]) + 0.01; set(nodes, u, c("seen", "w"), list(sum(prof$z[o] / d2) / sum(1 / d2), 1e4)) } }
+cat("old railway points held to a smooth line:", sum(nodes$w == 1e4), "of", length(ri), "\n")
+nodes[is.na(seen) | is.na(w), w := 0]; nodes[is.na(seen), seen := 0]
+p[, `:=`(i = match(a, nodes$id), m = match(b, nodes$id))]; N <- nrow(nodes); c_ <- SMOOTH^2 / pmax(p$plen, 0.5)
+A <- sparseMatrix(i = c(p$i, p$m, p$i, p$m, seq_len(N)), j = c(p$i, p$m, p$m, p$i, seq_len(N)), x = c(c_, c_, -c_, -c_, nodes$w + 1e-9), dims = c(N, N)); nodes[, height := as.numeric(solve(A, w * seen))]
+p[, slope := 100 * (nodes$height[m] - nodes$height[i]) / plen]; known <- nodes$w > 0; cat("points", N, " with a height", round(100 * mean(known)), "%; biggest smoothing change, 99th percentile:", round(quantile(abs(nodes$height - nodes$seen)[known], .99), 1), "m\n")
+p[, `:=`(name = net$name[way], highway = net$highway[way])]; cat("length by slope, roads only:\n"); print(p[highway %in% c("primary", "secondary", "tertiary", "residential", "unclassified"), .(km = round(sum(plen) / 1000)), .(slope = cut(abs(slope), c(0, 2, 4, 6, 8, 10, 15, 1e3), include.lowest = TRUE))][order(slope)])
+saveRDS(list(pieces = p[, .(edge, way, j, plen, slope, up, name, highway)], edges = p[, .(a = key(x1[1], y1[1]), b = key(x2[1], y2[1]), x1 = x1[1], y1 = y1[1], x2 = x2[1], y2 = y2[1], len = len[1], way = way[1]), edge], height = nodes[, .(id, x, y, height, seen, w)]), file.path(out, "streets.rds"))
+core <- p[x1 > 323500 & x1 < 327500 & y1 > 672000 & y1 < 675500]; hh <- nodes$height; cat("central streets: lowest and highest point, steepest 20 m, bridge?\n")
+for (s in c("North Bridge", "South Bridge", "Dean Bridge", "George IV Bridge", "Waverley Bridge", "Leith Street", "The Mound", "Dundas Street", "Cockburn Street", "Broughton Street", "Johnston Terrace", "Regent Road", "Princes Street", "Queensferry Road", "Market Street", "Cowgate")) { q <- core[name == s]; if (nrow(q)) { hs <- hh[c(q$i, q$m)]; cat(sprintf("%-18s %5.0f to %3.0f m, steepest %4.1f%%, typical %4.1f%%\n", s, min(hs), max(hs), max(abs(q$slope)), weighted.mean(abs(q$slope), q$plen))) } }

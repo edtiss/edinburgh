@@ -30,3 +30,4 @@ projects/bus-speeds/check_map_live_*
 
 # commuting front picture: extra routes cached locally (projects/commuting/pipeline/front_picture.R)
 projects/commuting/data/front_paths*.rds
+projects/cycling-hills/pipeline/_work/
