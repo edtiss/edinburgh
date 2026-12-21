@@ -1,5 +1,5 @@
 ---
-words-version: ce7c4dc43f2a5e74156967d90ef4eb56
+words-version: a92deb934779dec95f74baedb116e8ba
 title: "Cycle hangars: interactive map"
 description: "Every cycle hangar in Edinburgh: total demand, spaces filled, and where people are asking for new ones."
 page-layout: full

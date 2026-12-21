@@ -60,11 +60,11 @@
   "use strict";
   // same order as projects/commuting/pipeline/make_map_data.R; JCO colours [light map, dark map]
   var MODES = [
-    { key: "drive",     label: "Drive",         verb: "drive",                col: [ED.light.harm, ED.dark.harm] },
+    { key: "drive",     label: "Drive",         verb: "drive",                col: [ED.light.harm, "#C8443A"] },
     { key: "passenger", label: "Car passenger", verb: "go as a car passenger", col: [ED.pal.rust, ED.pal.rust] },
-    { key: "bus",       label: "Bus or tram",   verb: "take the bus or tram",  col: [ED.light.series[0], ED.dark.series[0]] },
-    { key: "train",     label: "Train",         verb: "take the train",        col: [ED.pal.olive, ED.pal.olive] },
-    { key: "walk",      label: "Walk",          verb: "walk",                  col: [ED.pal.blue_light, ED.pal.white] },
+    { key: "bus",       label: "Bus or tram",   verb: "take the bus or tram",  col: ["#2E86AB", "#3F8FB5"] },
+    { key: "train",     label: "Train",         verb: "take the train",        col: ["#A3CDE0", "#A9CBD9"] },
+    { key: "walk",      label: "Walk",          verb: "walk",                  col: ["#0B2E42", ED.pal.white] },
     { key: "cycle",     label: "Cycle",         verb: "cycle",                 col: [ED.light.series[1], ED.dark.series[1]] },
     { key: "other",     label: "Other",         verb: "travel by another method",    col: [ED.light.other, ED.dark.other] }
   ];
