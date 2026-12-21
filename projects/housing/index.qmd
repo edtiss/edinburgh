@@ -1,10 +1,11 @@
 ---
-words-version: 761fb6c80d94c9b321185d97cd14b8dc
+words-version: 543954916e8c57be7a1434d094c6d7bc
 title: "Private renting in Edinburgh has doubled since 1999"
 pagetitle: "Housing"
 subtitle: "Tenure, homes, rents, house prices, pay and bedrooms in Edinburgh."
 date: 2026-11-29
 date-modified: 2026-12-06
+body-classes: calm
 categories: [Housing]
 description: "How Edinburgh households own or rent their homes, and homes, rents, house prices, pay and bedrooms."
 ---
@@ -38,6 +39,10 @@ line_chart <- function(what, view, lines, title, sub, source, base = 50) {
                 years = if (diff(years) > 19) c(2005, 2015, 2025) else c(2010, 2015, 2020, 2025))
 }
 ```
+
+::: data-line
+`r say("data_line")`
+:::
 
 ```{=html}
 <style>
@@ -140,8 +145,8 @@ tenure_chart(c("Owner occupied - owned outright", "Owner occupied - buying with 
 
 ## `r say("heading_preference")`
 
-::: {.callout-important appearance="simple"}
-`r say("preference_warning")`
+::: wip
+[Experimental]{.wip-label} `r say("preference_warning")`
 :::
 
 `r say("preference")`

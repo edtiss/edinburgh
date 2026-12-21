@@ -10,9 +10,6 @@ Police-reported collisions at 2026 prices: who was hurt, and where.
 @@ map_link
 Every junction with a collision, and the most dangerous.
 
-@@ finding_cost
-the cost of every police-reported collision, 2021 to 2025
-
 @@ finding_collisions
 collisions, {serious} of them fatal or serious
 

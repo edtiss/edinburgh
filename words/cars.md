@@ -1,6 +1,9 @@
 Change any wording you like. Keep the words in {curly brackets}: they are replaced with the latest numbers.
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
+@@ data_line
+Data: 2022 census
+
 @@ title
 Almost two in five Edinburgh households have no car or van
 

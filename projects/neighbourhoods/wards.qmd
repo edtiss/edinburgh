@@ -1,10 +1,11 @@
 ---
-words-version: c9c7fde47701ad546afdfdd6177edfbf
+words-version: c90058df9793ce6963a893c96b19af98
 title: "81% of households in Leith Walk ward can meet their basic needs on foot, against 17% in Pentland Hills"
 pagetitle: "20-minute neighbourhoods by ward"
 subtitle: "How the walking, cycling and low traffic results differ across Edinburgh's 17 council wards."
 date: 2026-12-01
 date-modified: 2026-12-06
+body-classes: calm
 categories: [Neighbourhoods]
 description: "Share of households in each Edinburgh ward with everyday services within a 10-minute walk or ride, and on low traffic streets."
 image: thumbnail.png
@@ -24,6 +25,10 @@ bars <- function(v, colour, title) {
                title = say(title), subtitle = say("chart_wards_sub"), source = "OpenStreetMap, Census 2022")
 }
 ```
+
+::: data-line
+`r say("data_line")`
+:::
 
 `r say("wards_intro", top = w$ward[1], top_pct = round(w$walking[1]), bottom = w$ward[nrow(w)], bottom_pct = round(w$walking[nrow(w)]))`
 

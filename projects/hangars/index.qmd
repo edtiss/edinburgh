@@ -1,10 +1,11 @@
 ---
-words-version: ce7c4dc43f2a5e74156967d90ef4eb56
+words-version: a92deb934779dec95f74baedb116e8ba
 title: "Around 7,100 people want to store their bike in a cycle hangar; there are only around 1,700 spaces"
 pagetitle: "Cycle hangars"
 subtitle: "Who wants a space, where they live, and how much more demand there could be as hangars spread."
 date: 2026-11-28
 date-modified: 2026-09-07
+body-classes: calm
 categories: [Cycling, Housing, Map]
 image: thumbnail.png
 description: "Demand for cycle hangars in Edinburgh against the spaces provided."
@@ -55,28 +56,14 @@ option <- function(id, now, latent) {
 ```
 
 
+`r say("intro", increase = h100(want("26") - want("25")), pct = round(100 * (want("26") / want("25") - 1)), want = h100(want("26")), spaces = h100(prov$spaces_provided))`
+
 ::: {.map-cta}
 [![](thumbnail.png){.thumb-light fig-alt="Map of cycle hangars"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of cycle hangars"}](map.html)
 
 `r say("map_link")`<br/>
 [Open the map &rarr;](map.html){.btn}
 :::
-
-::: findings
-<div class="red"><b>`r h100(want("26"))`</b><span>`r say("finding_want")`</span></div>
-<div><b>`r fmt(prov$spaces_provided)`</b><span>`r say("finding_spaces")`</span></div>
-<div><b>`r fmt(tot(hang$waiting_list_26))`</b><span>`r say("finding_waiting")`</span></div>
-<div class="yellow"><b>`r fmt(tot(req$Requests_26))`</b><span>`r say("finding_requests")`</span></div>
-:::
-
-```{r elsewhere}
-#| output: asis
-elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage-challenge-f12c7adfc08b",
-          bluesky = "https://bsky.app/profile/edtiss.bsky.social/post/3muyj4rt5hs2u",
-          extra = list("The original analysis on RPubs" = "https://rpubs.com/edtiss/hangars"))
-```
-
-`r say("intro", increase = h100(want("26") - want("25")), pct = round(100 * (want("26") / want("25") - 1)), want = h100(want("26")), spaces = h100(prov$spaces_provided))`
 
 ## `r say("heading_trend")`
 
@@ -122,6 +109,13 @@ option("ward-option", now, later)
 `r say("limits", want = h100(want("26")), raw = fmt(tot(hang$waiting_list_26)), adjusted = fmt(tot(hang$waiting_list_26_adj)), inuse = fmt(tot(hang$spaces_filled_26)), requests = fmt(tot(req$Requests_26)), hangars = prov$hangars)`
 
 `r say("latent_method", want = h100(want("26")), lower = fmt(main$lower), upper = fmt(main$upper), rate = main$want_per_100_flats, areas = main$areas, flats = fmt(main$flats_in_those_areas), cycle_there = round(100 * main$cycle_to_work_there, 1), cycle_all = round(100 * main$cycle_to_work_all_flats, 1), lower300 = fmt(check$lower), upper300 = fmt(check$upper))`
+
+```{r elsewhere}
+#| output: asis
+elsewhere(medium = "https://medium.com/@edward.tissiman/edinburghs-cycle-storage-challenge-f12c7adfc08b",
+          bluesky = "https://bsky.app/profile/edtiss.bsky.social/post/3muyj4rt5hs2u",
+          extra = list("The original analysis on RPubs" = "https://rpubs.com/edtiss/hangars"))
+```
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

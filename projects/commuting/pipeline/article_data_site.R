@@ -91,7 +91,7 @@ local({
                             avoidable = direct, rest) %>%
     write_csv(file.path(out, "commute_roads.csv"))
 
-  # 3. workplace circles and the possible congestion zone, as a picture the page can recolour ----
+  # 3. workplace circles, as a picture the page can recolour ----
   xr <- unname(d$out_box[c(1, 3)]) + c(-8500, 6500)
   lowest <- min(st_bbox(d$circ_sf)[["ymin"]], min(d$lab_out$ly)) - 1500
   yr <- unname(c(lowest, d$out_box[[4]] + 1000))
@@ -119,10 +119,9 @@ local({
            '<text x="', x, '" y="', y, '" text-anchor="', anchor[[as.character(L$hj[i])]], '">',
            paste0('<tspan x="', x, '" dy="', c(0, rep(16, length(lines) - 1)), '">', gsub("&", "&amp;", lines), "</tspan>", collapse = ""), "</text>")
   }, "")
-  writeLines(c(sprintf('<svg class="edc-map" viewBox="0 0 %d %d" role="img" aria-label="Edinburgh workplace areas, coloured by the share of car commuters who could switch, with a possible congestion zone">', W, H),
+  writeLines(c(sprintf('<svg class="edc-map" viewBox="0 0 %d %d" role="img" aria-label="Edinburgh workplace areas, coloured by the share of car commuters who could switch">', W, H),
     paste0('<path class="land" d="', paste(vapply(seq_along(base), function(i) path(base[i]), ""), collapse = ""), '"/>'),
     circ,
-    paste0('<path class="zone" d="', path(st_geometry(d$circ_zone)), '"/>'),
     '<g class="labels">', labs, "</g></svg>"), file.path(out, "switch_map.svg"), useBytes = TRUE)
   message("Wrote commute_waffle.csv, commute_roads.csv and switch_map.svg")
 })

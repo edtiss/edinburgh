@@ -117,13 +117,13 @@ website:
 
 language:
   title-block-published: "Published"
-  title-block-modified: "Data last updated"
+  title-block-modified: "Last updated"
 
 format:
   html:
     theme:
-      light: [cosmo, assets/edtiss.scss, assets/colours.scss]
-      dark: [darkly, assets/edtiss-dark.scss, assets/colours.scss]
+      light: [cosmo, assets/edtiss.scss, assets/colours.scss, assets/calm.scss]
+      dark: [darkly, assets/edtiss-dark.scss, assets/colours.scss, assets/calm.scss]
     css: assets/background.css  # the map behind the About page
     toc: true
     toc-location: right

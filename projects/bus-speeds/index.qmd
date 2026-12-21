@@ -1,8 +1,9 @@
 ---
-words-version: bfa9b81c26b742a0f27ae6e5df91077d
+words-version: 582c6c34f3920dd5965e4573b881774c
 title: "Bus and tram analysis"
 pagetitle: "Bus and tram analysis"
 subtitle: "How Edinburgh's buses and trams move, and where they are held up."
+body-classes: calm
 categories: [Buses]
 description: "Buses and trams in Edinburgh: coming soon."
 ---

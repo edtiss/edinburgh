@@ -4,6 +4,7 @@ pagetitle: "Roadworks"
 subtitle: "In a year of Edinburgh roadworks, 610 places had works three or more separate times, mostly from more than one sector."
 date: 2026-12-12
 date-modified: 2026-12-10
+body-classes: calm
 categories: [Roads]
 description: "Edinburgh roadworks in the last 12 months and live now: jobs, days of works, repeat works, and pavement against carriageway."
 ---
@@ -47,7 +48,7 @@ of <- function(v, col = "jobs") sum(wh[where %in% v][[col]])
 foot <- of(c("Footway", "Both")); carr <- of(c("Carriageway", "Both"))
 ```
 
-::: {.callout-important appearance="simple"}
+::: wip
 `r say("status")`
 :::
 

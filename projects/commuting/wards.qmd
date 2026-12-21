@@ -1,10 +1,11 @@
 ---
-words-version: bcb8b6ff454b726ba69dc8070aea7c23
+words-version: 2023b1e3335fb083b7d30a8e98b30259
 title: "43,400 people travel to work in City Centre ward, far more than in any other ward"
 pagetitle: "Commuting by ward"
 subtitle: "Method of travel to work for each Edinburgh council ward, by where people live and where they work, Scotland's Census 2022."
 date: 2026-12-01
 date-modified: 2026-12-01
+body-classes: calm
 categories: [Commuting]
 description: "How many people get to work by each method in every Edinburgh ward, by home ward or workplace ward, from the 2022 census."
 ---
@@ -18,7 +19,7 @@ say <- words("commuting")
 d <- read.csv("projects/commuting/data/wards.csv")
 n <- function(x) trimws(format(round(x, -2), big.mark = ",", scientific = FALSE))  # census flows are estimates: nearest 100
 modes <- c("Walk", "Cycle", "Bus", "Train or tram", "Passenger", "Drive", "Other")
-cols <- c("Walk" = ed_s[1], "Cycle" = ed_s[2], "Bus" = "var(--ed-olive)", "Train or tram" = ed_s[4],
+cols <- c("Walk" = "var(--walk)", "Cycle" = ed_s[2], "Bus" = "var(--bus)", "Train or tram" = "var(--train)",
           "Passenger" = ed_other, "Drive" = ed_harm, "Other" = "#C9CDD1")
 wide <- function(dir) {
   x <- d[d$direction == dir, ]; m <- tapply(x$n, list(x$ward, x$mode), sum); m[is.na(m)] <- 0
@@ -34,8 +35,13 @@ by_view <- function(f) htmltools::tagList(lapply(views, function(v)
 top <- function(v, mode = NULL) { s <- if (is.null(mode)) rowSums(m[[v]]) else m[[v]][, mode]; s <- sort(s, decreasing = TRUE); list(ward = names(s)[1], n = s[[1]]) }
 ```
 
+::: data-line
+`r say("data_line_wards")`
+:::
+
 ```{=html}
 <style>
+:root{--walk:#0B2E42;--bus:#2E86AB;--train:#A3CDE0;--no-choice:var(--ed-maroon)} body.quarto-dark{--walk:#FFFFFF;--bus:#3F8FB5;--train:#A9CBD9;--no-choice:#C8443A;--ed-harm:#C8443A}
 .area-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 .6rem; font-size: .9rem; font-weight: 600; }
 .area-label select { width: auto; max-width: 100%; }
 body.quarto-dark .area-label select { background-color: #222222; color: #e8ecef; border-color: var(--ed-charcoal); color-scheme: dark; }

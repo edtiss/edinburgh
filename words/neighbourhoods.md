@@ -1,6 +1,9 @@
 Change any wording you like. Each piece starts with a line beginning @@ . Leave those lines as they are.
 Save, then double-click "Publish my words".
 
+@@ data_line
+Data: places from November 2026, households from the 2022 census
+
 @@ title
 Around half of Edinburgh households can meet their basic needs within a 10-minute walk
 
