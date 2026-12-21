@@ -1,0 +1,24 @@
+---
+words-version: 4889d01b897bad54f23f4da263fe0b79
+title: "Flights and trains: interactive map"
+description: "Flight and rail destinations to and from Edinburgh."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/words.R")
+say <- words("travel")
+source("R/site.R")
+```
+
+`r say("map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("travel", fill = TRUE)
+```

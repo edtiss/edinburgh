@@ -14,7 +14,8 @@ pages <- c(home = "index.qmd", about = "about.qmd", hangars = "projects/hangars/
            neighbourhoods = "projects/neighbourhoods/index.qmd",
            bounce = "projects/bounce/index.qmd", cars = "projects/cars/index.qmd",
            clusters = "projects/clusters/map.qmd",
-           travel = "projects/travel/index.qmd")   # flights and trains draft, not in the menu
+           travel = "projects/travel/index.qmd", `congestion-zone` = "projects/congestion-zone/index.qmd",
+           `cycling-wins` = "projects/cycling-wins/index.qmd", `picardy-junction` = "projects/picardy-junction/index.qmd")
 pages <- pages[file.exists(pages) & file.exists(file.path("words", paste0(names(pages), ".md")))]   # skip drafts not in the repository
 for (p in names(pages)) {
   w <- words(p); x <- readLines(pages[[p]], encoding = "UTF-8", warn = FALSE); new <- x
@@ -34,7 +35,7 @@ if (!file.exists("assets/theme-head.html") || !identical(readLines("assets/theme
 # of its wording: editing words/<page>.md then always rebuilds that page.
 pages <- c(pages, roadworks = "projects/roadworks/index.qmd")   # its title is set in the page, so it is not in the list above
 for (p in names(pages)) {
-  files <- c(pages[[p]], sub("index[.]qmd$", "map.qmd", pages[[p]]), sub("index[.]qmd$", "wards.qmd", pages[[p]]))
+  files <- c(pages[[p]], sub("index[.]qmd$", "map.qmd", pages[[p]]), sub("index[.]qmd$", "wards.qmd", pages[[p]]), sub("index[.]qmd$", "speed-map.qmd", pages[[p]]))
   stamp <- paste0("words-version: ", unname(tools::md5sum(file.path("words", paste0(p, ".md")))))
   for (f in unique(files[file.exists(files)])) {
     x <- readLines(f, encoding = "UTF-8", warn = FALSE)

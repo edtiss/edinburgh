@@ -1,0 +1,93 @@
+---
+words-version: ecbd61e8784809bb39f912993884e188
+title: "Cycling wins"
+subtitle: "For short trips in central Edinburgh, a bicycle is quicker than the bus."
+date: 2026-12-19
+body-classes: calm
+categories: [Cycling, Buses]
+description: "How a bicycle compares with the bus in central Edinburgh, hour by hour and door to door."
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/site.R")
+source("R/words.R")
+say <- words("cycling-wins")
+source("R/edchart.R")
+dir <- "projects/cycling-wins/data"
+hours <- read.csv(file.path(dir, "hours.csv")); f <- as.list(read.csv(file.path(dir, "facts.csv"))); trips <- read.csv(file.path(dir, "trips.csv")); door <- as.list(read.csv(file.path(dir, "door.csv")))
+clock <- function(h) ifelse(h == 12, "noon", ifelse(h < 12, paste0(h, "am"), paste0(h - 12, "pm")))
+data_from <- "Live bus positions, 8 to 18 December 2026"
+```
+
+::: data-line
+`r say("data_line")`
+:::
+
+::: wip
+[Draft]{.wip-label} `r say("warning")`
+:::
+
+
+::: findings
+<div class="blue"><b>`r round(f$bike)`</b><span>`r say("finding_bike")`</span></div>
+<div class="red"><b>`r round(f$bus_pm)`</b><span>`r say("finding_bus")`</span></div>
+:::
+
+`r say("intro", mph = signif(180 / f$bus_pm, 2))`
+
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of where a bicycle is quicker than the bus"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of where a bicycle is quicker than the bus"}](map.html)
+
+`r say("map_link")`<br/>
+[Map of bicycle against bus &rarr;](map.html){.btn}
+:::
+
+```{=html}
+<style>:root{--traffic:var(--ed-maroon)} body.quarto-dark{--traffic:#C8443A}</style>
+```
+
+```{r hours-chart}
+X <- function(h) sprintf("%.1f", 40 + (h - 6) / 17 * 520); Y <- function(m) sprintf("%.1f", 230 - m / 32 * 210); tk <- c(0, 10, 20, 30)
+grid <- paste0('<line x1="40" x2="560" y1="', Y(tk), '" y2="', Y(tk), '" stroke="currentColor" stroke-opacity=".15"/><text x="32" y="', as.numeric(Y(tk)) + 4, '" text-anchor="end">', tk, '</text>', collapse = "")
+ax <- c(6, 9, 12, 15, 18, 21, 23); axis <- paste0('<text x="', X(ax), '" y="250" text-anchor="middle">', clock(ax), '</text>', collapse = "")
+all <- rbind(data.frame(mode = "bus", hours), data.frame(mode = "bike", hour = 6:23, min3 = f$bike)); cols <- c(bus = "var(--traffic)", bike = ed_s[1]); nm <- c(bus = "Bus, including stops", bike = "Bicycle")
+fill <- paste0('<path d="M', paste(X(hours$hour), Y(pmax(hours$min3, f$bike)), sep = ",", collapse = " L"), " L", X(23), ",", Y(f$bike), " L", X(6), ",", Y(f$bike), 'Z" fill="var(--traffic)" fill-opacity=".12"/>')
+lines_ <- paste(vapply(names(cols), function(w) { d <- all[all$mode == w, ]
+  paste0('<polyline points="', paste(X(d$hour), Y(d$min3), sep = ",", collapse = " "), '" fill="none" stroke="', cols[[w]], '" stroke-width="3" stroke-linejoin="round"/>',
+         paste0('<circle cx="', X(d$hour), '" cy="', Y(d$min3), '" r="7" fill="transparent"><title>', nm[[w]], " at ", clock(d$hour), ": ", round(d$min3), ' minutes</title></circle>', collapse = "")) }, ""), collapse = "")
+title_ <- say("chart_hours")
+svg <- paste0('<svg viewBox="0 0 590 258" style="width:100%;height:auto;font-size:12px;fill:currentColor" role="img" aria-label="', title_, '">', grid, fill, lines_, axis, '</svg>')
+.edc_card(title_, say("chart_hours_sub"), .edc_key(unname(nm), unname(cols)), svg, data_from, title_)
+```
+
+`r say("hours", night = round(f$bus_night))`
+
+`r say("map_para", share = paste0(round(f$share_centre), "%"), city = paste0(round(f$share_city), "%"))`
+
+## `r say("heading_door")`
+
+`r say("door", bus = round(door$bus), bicycle = round(door$bicycle), walk = round(door$walk), wait = round(door$wait), ride = round(door$ride))`
+
+```{r door-chart}
+edchart_groups(paste(trips$band, ifelse(trips$band == "Under 1", "mile", "miles")), cbind("Bicycle" = trips$bicycle, "Bus, with walking and waiting" = trips$bus), say("chart_door"), say("chart_door_sub"), "census, Bus Open Data Service timetables and OpenStreetMap", colours = c(ed_s[1], "var(--traffic)"), format = function(v) round(v))
+```
+
+`r say("ride", share = paste0(round(100 * door$ride_only), "%"))`
+
+## `r say("heading_method")`
+
+`r say("method", sqkm = sig2(f$sqkm), small = f$small, large = sig2(f$large), hard = paste0(round(100 * door$hard), "%"))`
+
+## `r say("heading_limits")`
+
+`r say("limits")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- Data provided by City of Edinburgh Council: live bus positions
+- Timetables: Bus Open Data Service (OGL)
+- Roads: © OpenStreetMap contributors (ODbL)
+- Heights: Crown copyright Scottish Government and Fugro (2021) (OGL)
+:::

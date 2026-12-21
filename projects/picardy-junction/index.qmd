@@ -1,0 +1,71 @@
+---
+words-version: 9a266c925f254e9d9036b32b4b33ff22
+title: "A simpler Picardy Place could mean far fewer stops, on foot and by bicycle"
+pagetitle: "Picardy Place junction"
+subtitle: "What would change if the junction were rebuilt around the tram stop."
+date: 2026-12-12
+body-classes: calm
+categories: [Cycling, Walking]
+description: "How many times people have to stop at Picardy Place in Edinburgh, and what a simpler junction might change."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("picardy-junction")
+```
+
+::: wip
+[Draft]{.wip-label} `r say("warning")`
+:::
+
+`r say("intro")`
+
+## `r say("heading_today")`
+
+`r say("today")`
+
+::: {layout-ncol=2}
+![From Leith Walk](picardy-today-1.png){fig-alt="Bicycle routes today from Leith Walk to the other three streets"}
+
+![From York Place](picardy-today-2.png){fig-alt="Bicycle routes today from York Place to the other three streets"}
+
+![From Leith Street](picardy-today-3.png){fig-alt="Bicycle routes today from Leith Street to the other three streets"}
+
+![From Broughton Street](picardy-today-4.png){fig-alt="Bicycle routes today from Broughton Street to the other three streets"}
+
+:::
+
+`r say("today_key")`
+
+## `r say("heading_design")`
+
+`r say("design")`
+
+![](picardy-rebuilt.png){fig-alt="Sketch of a simpler junction, with one cycle track linking York Place, Leith Walk and Leith Street" width=640}
+
+`r say("design_key")`
+
+## `r say("heading_change")`
+
+`r say("cycling")`
+
+`r say("walking")`
+
+`r say("driving")`
+
+`r say("table")`
+
+## `r say("heading_method")`
+
+`r say("method")`
+
+## `r say("heading_limits")`
+
+`r say("limits")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- Streets and crossings: © OpenStreetMap contributors (ODbL)
+- Journeys to work and residents: 2022 Census, National Records of Scotland (OGL)
+:::

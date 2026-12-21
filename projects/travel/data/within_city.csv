@@ -1,0 +1,65 @@
+"from","to","journeys"
+"Dalmeny","Waverley",307582
+"Waverley","Newcraighall",202958
+"Waverley","Edinburgh Park",137068
+"Waverley","Haymarket",127766
+"Brunstane","Waverley",112020
+"Waverley","South Gyle",83422
+"Dalmeny","Haymarket",72654
+"Curriehill","Waverley",58676
+"Waverley","Edinburgh Gateway",56442
+"Waverley","Wester Hailes",33118
+"Waverley","Slateford",29646
+"Waverley","Kingsknowe",22494
+"Curriehill","Haymarket",21066
+"Dalmeny","Edinburgh Gateway",20102
+"Edinburgh Park","Haymarket",18266
+"Haymarket","South Gyle",17382
+"Edinburgh Gateway","Haymarket",14576
+"Haymarket","Newcraighall",12234
+"Brunstane","Haymarket",7594
+"Haymarket","Kingsknowe",6132
+"Haymarket","Slateford",6054
+"Dalmeny","South Gyle",5696
+"Haymarket","Wester Hailes",5328
+"Brunstane","Edinburgh Park",1898
+"Edinburgh Gateway","Newcraighall",1280
+"Curriehill","Wester Hailes",1154
+"Brunstane","Dalmeny",1102
+"Edinburgh Park","Newcraighall",944
+"Brunstane","Edinburgh Gateway",826
+"Kingsknowe","Slateford",744
+"Curriehill","Dalmeny",698
+"Slateford","Wester Hailes",676
+"Curriehill","Slateford",504
+"Dalmeny","Edinburgh Park",392
+"Brunstane","South Gyle",352
+"Dalmeny","Newcraighall",292
+"Edinburgh Gateway","South Gyle",288
+"Dalmeny","Wester Hailes",248
+"Newcraighall","South Gyle",222
+"Brunstane","Slateford",214
+"Dalmeny","Kingsknowe",206
+"Kingsknowe","Wester Hailes",206
+"Brunstane","Newcraighall",190
+"Curriehill","Edinburgh Park",186
+"Brunstane","Curriehill",164
+"Curriehill","South Gyle",162
+"Dalmeny","Slateford",162
+"South Gyle","Wester Hailes",158
+"Kingsknowe","South Gyle",146
+"Newcraighall","Slateford",134
+"Edinburgh Park","Slateford",122
+"Curriehill","Kingsknowe",102
+"South Gyle","Slateford",86
+"Brunstane","Wester Hailes",68
+"Edinburgh Park","South Gyle",42
+"Edinburgh Park","Edinburgh Gateway",30
+"Curriehill","Edinburgh Gateway",24
+"Brunstane","Kingsknowe",24
+"Newcraighall","Wester Hailes",22
+"Curriehill","Newcraighall",18
+"Edinburgh Gateway","Slateford",18
+"Edinburgh Park","Kingsknowe",14
+"Kingsknowe","Newcraighall",4
+"Edinburgh Gateway","Wester Hailes",2

@@ -30,6 +30,9 @@ Around 86% of the 12,000 car commutes into the city centre could already be made
 @@ heading_long
 Commutes with no alternative
 
+@@ zone_link
+Traffic is slowest in the same area: [where a congestion zone might fit](../congestion-zone/index.html).
+
 @@ after_map
 The council aims to cut car mileage in Edinburgh by 30%. Looking at commuting alone, that would be very hard to meet. By my estimate, around 46,000 car commutes into Edinburgh currently have no alternative. They tend to be the long ones, using the bypass, Queensferry Road, the A1 beyond the city and the A702. Even adding theoretical new tram lines, train stations and park and rides, I cannot find a way to move most of them.
 

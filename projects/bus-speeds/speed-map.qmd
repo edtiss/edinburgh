@@ -1,0 +1,24 @@
+---
+words-version: 4f61758c59daac19ba2947286c2abdf2
+title: "Map of bus speeds"
+description: "How fast Edinburgh's buses go, street by street."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/words.R")
+say <- words("bus-speeds")
+source("R/site.R")
+```
+
+`r say("speed_map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("speeds-live", fill = TRUE)
+```

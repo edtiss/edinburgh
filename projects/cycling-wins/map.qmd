@@ -1,0 +1,24 @@
+---
+words-version: ecbd61e8784809bb39f912993884e188
+title: "Map of bicycle against bus"
+description: "Where a bicycle is quicker than the bus in Edinburgh."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/words.R")
+say <- words("cycling-wins")
+source("R/site.R")
+```
+
+`r say("map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("cycling-wins", fill = TRUE)
+```

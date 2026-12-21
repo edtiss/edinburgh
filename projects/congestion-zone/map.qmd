@@ -1,0 +1,24 @@
+---
+words-version: 31e92c2066b21cd3d9c092ce6def1489
+title: "Map of possible congestion zones"
+description: "Where traffic is slow and car commutes are avoidable in Edinburgh, with two possible congestion zones."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/words.R")
+say <- words("congestion-zone")
+source("R/site.R")
+```
+
+`r say("map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("congestion-zone", fill = TRUE)
+```

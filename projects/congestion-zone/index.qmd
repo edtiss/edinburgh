@@ -1,0 +1,107 @@
+---
+words-version: 31e92c2066b21cd3d9c092ce6def1489
+title: "Where a congestion zone might fit in Edinburgh"
+pagetitle: "Congestion zone"
+subtitle: "Where traffic is slowest, and where most drivers could travel another way."
+date: 2026-12-19
+body-classes: calm
+categories: [Buses, Commuting, Traffic]
+description: "Bus timetables and census commuting point to the same part of Edinburgh."
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/site.R")
+source("R/words.R")
+say <- words("congestion-zone")
+source("R/edchart.R")
+dir <- "projects/congestion-zone/data"; read_ <- function(f) read.csv(file.path(dir, f))
+f <- read_("facts.csv"); rownames(f) <- f$area; homes <- read_("homes.csv"); times <- read_("by_time.csv"); lap <- as.list(read_("overlap.csv"))
+pc <- function(v) paste0(round(100 * v), "%"); d1 <- function(v) formatC(v, format = "f", digits = 1)
+timetables <- "Bus Open Data Service timetables, December 2026"; census <- "census and Transport Scotland"
+```
+
+::: data-line
+`r say("data_line")`
+:::
+
+::: wip
+[Draft]{.wip-label} `r say("warning")`
+:::
+
+
+::: findings
+<div class="red"><b>`r d1(f["core", "delay_pm"])`</b><span>`r say("finding_slow")`</span></div>
+<div class="blue"><b>`r pc(f["core", "could"])`</b><span>`r say("finding_avoid")`</span></div>
+<div class="yellow"><b>`r round(f["core", "none_miles"])`</b><span>`r say("finding_miles")`</span></div>
+:::
+
+`r say("intro")`
+
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of the core and extended zones"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of the core and extended zones"}](map.html)
+
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
+:::
+
+```{=html}
+<style>:root{--mid:var(--ed-blue-light)} body.quarto-dark{--ed-harm:#C8443A;--mid:#A9CBD9} .zone-table table{width:100%}.zone-table td:not(:first-child),.zone-table th:not(:first-child){text-align:right}</style>
+```
+
+## `r say("heading_slow")`
+
+`r say("slow", pm = d1(f["core", "delay_pm"]), out = d1(f["elsewhere", "delay_pm"]))`
+
+```{r time-chart}
+m <- cbind("Core zone" = times$core, "Rest of the extended zone" = times$ring, "Elsewhere" = times$elsewhere)
+edchart_groups(c("7 to 10am", "10am to 4pm", "4 to 7pm", "7 to 10pm"), m, say("chart_time"), say("chart_time_sub"), timetables, colours = c(ed_harm, ed_s[2], ed_s[1]), format = d1)
+```
+
+## `r say("heading_cars")`
+
+`r say("cars", cars = sig2(f["core", "drivers"]), avoid = pc(f["core", "could"]), out = pc(f["elsewhere", "could"]))`
+
+```{r cars-chart}
+edchart_bars(c("Core zone", "Rest of the extended zone", "Elsewhere in Edinburgh"), 100 * f[c("core", "ring", "elsewhere"), "could"], say("chart_cars"), say("chart_cars_sub"), census, colours = ed_s[1], format = function(v) paste0(round(v), "%"), top = 100)
+```
+
+## `r say("heading_far")`
+
+`r say("far", none = sig2(f["core", "none"]), miles = round(f["core", "none_miles"]), city = pc(f["core", "none_city"]))`
+
+```{r homes-chart}
+h <- homes[match(c("Edinburgh", "The Lothians and Fife", "Further away"), homes$home), ]
+edchart_bars(h$home, cbind("Could walk, cycle or take public transport" = h$could, "No alternative" = h$none), say("chart_homes"), say("chart_homes_sub"), census,
+             colours = c(ed_s[1], ed_harm), end = paste0(round(100 * h$none / (h$could + h$none)), "% no alternative"))
+```
+
+## `r say("heading_zones")`
+
+`r say("zones", lez = pc(lap$lez_in_core))`
+
+::: zone-table
+| | Core | Extended | Low Emission Zone |
+|:--|--:|--:|--:|
+| Size, square kilometres | `r d1(f["core", "sqkm"])` | `r d1(f["extended", "sqkm"])` | `r d1(f["lez", "sqkm"])` |
+| Extra minutes a mile, 4 to 7pm | `r d1(f["core", "delay_pm"])` | `r d1(f["extended", "delay_pm"])` | `r d1(f["lez", "delay_pm"])` |
+| Car commuters | `r sig2(f["core", "drivers"])` | `r sig2(f["extended", "drivers"])` | `r sig2(f["lez", "drivers"])` |
+| Could travel another way | `r pc(f["core", "could"])` | `r pc(f["extended", "could"])` | `r pc(f["lez", "could"])` |
+| Have no alternative | `r sig2(f["core", "none"])` | `r sig2(f["extended", "none"])` | `r sig2(f["lez", "none"])` |
+:::
+
+## `r say("heading_method")`
+
+`r say("method")`
+
+## `r say("heading_limits")`
+
+`r say("limits")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- Journey to work: 2022 Census, National Records of Scotland; return to office: Transport Scotland
+- Timetables: Bus Open Data Service (OGL)
+- Roads: © OpenStreetMap contributors (ODbL)
+:::

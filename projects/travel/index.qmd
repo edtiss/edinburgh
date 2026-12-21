@@ -1,0 +1,120 @@
+---
+words-version: 4889d01b897bad54f23f4da263fe0b79
+title: "Trains now carry almost half of trips between Edinburgh and London"
+pagetitle: "Flights and trains"
+subtitle: "Where people travel to and from Edinburgh by plane and by train."
+date: 2026-12-12
+date-modified: 2026-11-19
+body-classes: calm
+categories: [Rail, Flights]
+description: "Flights and trains to and from Edinburgh: routes, destinations and how rail compares with air to London."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+source("R/edtiss_style.R")
+source("R/edchart.R")
+say <- words("travel")
+dir <- "projects/travel/data"
+rd <- function(n) read.csv(file.path(dir, paste0(n, ".csv")))
+air <- rd("airport_years"); st <- rd("station_years"); r <- rd("air_routes"); a <- rd("rail_areas")
+src_air <- "Civil Aviation Authority"; src_rail <- "Office of Rail and Road"; src_both <- paste(src_air, "and", src_rail)
+blue <- "#155F83"; yellow <- "#FFA319"; grey <- "#767676"
+mn <- function(v) ifelse(v >= 1e6, paste(sig2(v / 1e6), "million"), sig2(v))
+short <- function(v) vapply(v, function(z) if (z >= 1e6) paste0(sig2(z / 1e6), "m") else if (z >= 1000) paste0(sig2(z / 1000), "k") else sig2(z), "")
+
+# the two stations, by the year each April-to-March year starts
+st <- aggregate(entries_exits ~ year, st, sum)
+st$start <- as.integer(sub("^Apr ([0-9]{4}).*", "\\1", st$year))
+st <- st[st$start >= 2015, ]; st <- st[order(st$start), ]
+air_2025 <- air$passengers[air$year == 2025]
+
+# London, and three other English cities
+london_air <- c("HEATHROW", "GATWICK", "STANSTED", "LUTON", "LONDON CITY", "SOUTHEND")
+places <- list(London = list(rail = "^E09", air = london_air),
+               Birmingham = list(rail = "^E080000(2[5-9]|3[01])$", air = "BIRMINGHAM"),
+               Manchester = list(rail = "^E080000(0[1-9]|10)$", air = "MANCHESTER"),
+               Bristol = list(rail = "^E06000(022|023|024|025)$", air = "BRISTOL"))
+rail_to <- function(p, y) sum(a$journeys[a$year == y & grepl(places[[p]]$rail, a$code)])
+
+# flights to set against rail are summed over the same April-to-March years
+lst <- rd("london_stations"); wc <- rd("within_city")
+fy <- rd("air_domestic_years")
+air_to <- function(p, y = "2025-26") sum(fy$passengers[fy$year == y & fy$airport %in% places[[p]]$air])
+ly <- data.frame(label = c("2024-25", "2025-26"), Train = c(rail_to("London", "2024-25"), rail_to("London", "2025-26")),
+                 Plane = c(air_to("London", "2024-25"), air_to("London")))
+share <- ly$Train / (ly$Train + ly$Plane)
+pct <- function(p) sig2(100 * rail_to(p, "2025-26") / (rail_to(p, "2025-26") + air_to(p)))
+```
+
+::: data-line
+`r say("data_line")`
+:::
+
+::: wip
+[Draft]{.wip-label} `r say("warning")`
+:::
+
+`r say("intro", air = mn(air_2025), stations = mn(tail(st$entries_exits, 1)))`
+
+`r say("map_link")`
+
+## `r say("heading_london")`
+
+`r say("london", kings_cross = round(100 * lst$journeys[lst$other == "London Kings Cross"] / sum(lst$journeys)), rail = mn(ly$Train[2]), air = mn(ly$Plane[2]), share = round(100 * share[2]), share_before = round(100 * share[1]), air_2019 = mn(sum(r$passengers_2019[r$country == "UK" & r$airport %in% london_air])))`
+
+`r say("cities", birmingham = pct("Birmingham"), bristol = pct("Bristol"))`
+
+## `r say("heading_trend")`
+
+`r say("trend", air_up = sig2(100 * (air_2025 / air$passengers[air$year == 2019] - 1)), rail_up = sig2(100 * (tail(st$entries_exits, 1) / st$entries_exits[st$start == 2018] - 1)))`
+
+```{r trend}
+x <- c(as.Date(paste0(air$year, "-07-01")), as.Date(paste0(st$start, "-10-01")))
+s <- rep(c("Edinburgh Airport", "Waverley and Haymarket"), c(nrow(air), nrow(st)))
+edchart_lines(x, s, c(air$passengers, st$entries_exits), say("chart_trend"), say("chart_trend_sub"), src_both,
+              colours = c("Edinburgh Airport" = yellow, "Waverley and Haymarket" = blue),
+              format = function(v) paste0(sig2(v / 1e6), "m"), years = seq(2016, 2026, 2), step = 1e7)
+```
+
+## `r say("heading_flights")`
+
+```{r flights-text}
+nice <- function(z) { z <- tools::toTitleCase(tolower(z)); z <- sub(" \\(.*\\)", "", z)
+  z <- sub("^Belfast International$", "Belfast (International)", z); z <- sub("^Heathrow$", "London Heathrow", z)
+  z <- sub("^Stansted$", "London Stansted", z); z <- sub("^Gatwick$", "London Gatwick", z); sub("^Luton$", "London Luton", z) }
+r <- r[order(-r$passengers_2025), ]
+```
+
+`r say("flights", routes = sum(r$passengers_2025 > 5000), second = nice(r$airport[2]), third = nice(r$airport[3]))`
+
+```{r routes}
+top <- head(r, 15)
+edchart_groups(nice(top$airport), cbind("2025" = top$passengers_2025, "2019" = top$passengers_2019), say("chart_routes"), say("chart_routes_sub"), src_air,
+               colours = c(yellow, grey), format = short)
+```
+
+## `r say("heading_trains")`
+
+```{r rail-text}
+x <- a[a$year == "2025-26", ]
+within <- sum(x$journeys[x$code == "S12000036"])
+# the busiest stations at the other end
+x <- rd("rail_destinations"); x <- head(x[order(-x$journeys), ], 12)
+x$station <- sub("Kings Cross", "King’s Cross", x$station)
+```
+
+`r say("trains", within = mn(within))`
+
+`r say("within", dalmeny = mn(wc$journeys[1]), newcraighall = mn(wc$journeys[2]))`
+
+```{r rail}
+edchart_bars(x$station, x$journeys, say("chart_rail"), say("chart_rail_sub"), src_rail, colours = blue, format = short)
+```
+
+## `r say("heading_method")`
+
+`r say("method")`
+
+`r say("sources")`

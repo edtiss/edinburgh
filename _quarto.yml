@@ -7,7 +7,6 @@ project:
     - "*.qmd"
     - "projects/**/*.qmd"
     - "!live_private/"           # private work: never part of the public site
-    - "!projects/bus-speeds/map.qmd"   # paused draft: its wording is not written yet
   execute-dir: project        # R code runs from the site root, so paths are "projects/...", "R/..."
   resources:
     - assets/
@@ -70,9 +69,19 @@ website:
           - text: "Housing"
             href: projects/housing/wards.qmd
           - text: "---"
-          - text: "Coming soon"
-          - text: "Bus and tram analysis"
+          - text: "Drafts"
+          - text: "Buses and trams"
             href: projects/bus-speeds/index.qmd
+          - text: "Congestion zone"
+            href: projects/congestion-zone/index.qmd
+          - text: "Cycling wins"
+            href: projects/cycling-wins/index.qmd
+          - text: "Flights and trains"
+            href: projects/travel/index.qmd
+          - text: "Picardy Place junction"
+            href: projects/picardy-junction/index.qmd
+          - text: "---"
+          - text: "Coming soon"
           - text: "Hire bikes"
             href: projects/justeat/index.qmd
           - text: "Parking"
@@ -101,6 +110,18 @@ website:
             href: projects/roadworks/map.qmd
           - text: "St Mark's footbridge"
             href: projects/stmarks/map.qmd
+          - text: "---"
+          - text: "Drafts"
+          - text: "Bus delays"
+            href: projects/bus-speeds/map.qmd
+          - text: "Bus speeds"
+            href: projects/bus-speeds/speed-map.qmd
+          - text: "Congestion zone"
+            href: projects/congestion-zone/map.qmd
+          - text: "Cycling wins"
+            href: projects/cycling-wins/map.qmd
+          - text: "Flights and trains"
+            href: projects/travel/map.qmd
       - text: "About"
         menu:
           - text: "About this site"

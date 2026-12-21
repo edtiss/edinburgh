@@ -1,21 +1,208 @@
 ---
-words-version: bfa9b81c26b742a0f27ae6e5df91077d
-title: "Bus and tram analysis"
-pagetitle: "Bus and tram analysis"
-subtitle: "How Edinburgh's buses and trams move, and where they are held up."
+words-version: 4f61758c59daac19ba2947286c2abdf2
+title: "Edinburgh's buses lose 6,300 hours a week to congestion"
+pagetitle: "Bus speeds"
+subtitle: "Where buses are held up, and where trams could help."
+date: 2026-12-10
+date-modified: 2026-12-16
 body-classes: calm
-categories: [Buses]
-description: "Buses and trams in Edinburgh: coming soon."
+categories: [Buses, Trams]
+description: "Where Edinburgh's buses lose time, why, and what trams might win back."
 ---
 
 ```{r setup}
 #| include: false
+source("R/edtiss_style.R")
+source("R/site.R")
 source("R/words.R")
 say <- words("bus-speeds")
+source("R/edchart.R")
+library(tidyverse)
+dir <- "projects/bus-speeds/data"
+read_ <- function(f) read_csv(file.path(dir, f), show_col_types = FALSE)
+ride <- read_("ride.csv"); routes <- read_("routes.csv"); headline <- read_("headline.csv")
+streets <- read_("streets.csv"); parts <- read_("area_parts.csv")
+thousands <- function(v) format(round(v, -2), big.mark = ",", trim = TRUE)
+pc <- function(v) paste0(round(100 * v), "%")
+night <- ride$total[ride$period == "Night"]; evening <- ride$total[ride$period == "Evening peak"]
+data_from <- "Live bus and tram positions, 8 to 16 December 2026"
 ```
 
-::: {.callout-note appearance="simple"}
-`r say("status")`
+::: wip
+[Draft]{.wip-label} `r say("warning")`
 :::
 
-`r say("body")`
+
+::: findings
+<div class="red"><b>`r thousands(headline$lost)`</b><span>`r say("finding_lost")`</span></div>
+<div class="yellow"><b>`r pc(headline$stops)`</b><span>`r say("finding_stops")`</span></div>
+:::
+
+`r say("places", share = pc(headline$worst_tenth))`
+
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of where buses and trams lose time"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of where buses and trams lose time"}](map.html)
+
+`r say("map_link")`<br/>
+[Map of lost time &rarr;](map.html){.btn} [Map of bus speeds &rarr;](speed-map.html){.btn}
+:::
+
+```{=html}
+<style>body.quarto-dark{--ed-harm:#C8443A}</style>
+```
+
+## `r say("heading_ride")`
+
+`r say("ride", night = round(night), more = round(evening - night))`
+
+```{r ride-chart}
+m <- t(as.matrix(ride[, c("stops", "junctions", "road")]))
+colnames(m) <- ifelse(ride$period == "Night", "Late at night", ride$period)
+edchart_groups(c("Stops", "Junctions", "Rest of the road"), round(m, 1), say("chart_ride"), say("chart_ride_sub"), data_from,
+               colours = c(ed_s[1], ed_s[2], ed_harm), format = function(v) formatC(v, format = "f", digits = 1))
+```
+
+## `r say("heading_steady")`
+
+`r say("steady")`
+
+
+
+```{r spread-chart}
+# box and whisker of whole journeys. Each mode is measured from its own typical late night time, so both start at zero
+s <- parts[parts$place == "whole", ]
+s <- s[match(c("Bus Late at night", "Bus Evening peak", "Tram Late at night", "Tram Evening peak"), paste(s$group, s$period)), ]
+zero <- s$mid[c(1, 1, 3, 3)]; for (v in c("low", "q1", "mid", "q3", "high")) s[[v]] <- s[[v]] - zero
+base <- floor(min(s$low) / 2) * 2; top <- ceiling(max(s$high) / 2) * 2 + 1
+at <- function(v) sprintf("%.2f%%", 100 * (v - base) / (top - base)); wide <- function(v) sprintf("%.2f%%", 100 * v / (top - base))
+signed <- function(v) ifelse(round(v, 1) == 0, "0", sprintf("%+.1f", v))
+nought <- paste0('<i style="position:absolute;top:-4px;bottom:-4px;width:0;border-left:1px dashed currentColor;opacity:.6;left:', at(0), '"></i>')
+lab <- paste0(s$group, ifelse(s$period == "Evening peak", ", evening peak", ", late night"))
+colour <- ifelse(s$group == "Bus", ed_harm, ed_s[1]); fade <- ifelse(s$period == "Evening peak", 1, 0.45)
+rows <- paste0('<li><span class="edc-lab">', lab, '</span><span style="position:relative;display:block;height:24px;margin-right:48px" title="', lab, ': typically ', signed(s$mid), ' minutes a mile, nine in ten between ', signed(s$low), ' and ', signed(s$high), '">', nought,
+  '<i style="position:absolute;top:11px;height:2px;background:currentColor;opacity:.55;left:', at(s$low), ';width:', wide(s$high - s$low), '"></i>',
+  '<i style="position:absolute;top:4px;height:16px;background:', colour, ';opacity:', fade, ';left:', at(s$q1), ';width:', wide(s$q3 - s$q1), '"></i>',
+  '<i style="position:absolute;top:2px;height:20px;width:3px;background:currentColor;left:calc(', at(s$mid), ' - 1px)"></i>',
+  '<b style="position:absolute;top:2px;left:calc(', at(s$high), ' + 8px);font-weight:600;white-space:nowrap">', signed(s$mid), '</b></span></li>', collapse = "")
+ticks <- seq(base, top, by = 2)
+axis <- paste0('<li aria-hidden="true"><span class="edc-lab"></span><span style="position:relative;display:block;height:18px;margin-right:48px;font-size:.75rem;opacity:.75">',
+  paste0('<span style="position:absolute;transform:translateX(-50%);white-space:nowrap;left:', at(ticks), '">', ifelse(ticks > 0, paste0("+", ticks), ticks), '</span>', collapse = ""), '</span></li>')
+blocks <- paste0('<ol class="edc-bars">', rows, axis, '</ol><p style="font-size:.8rem;opacity:.75;margin:.6rem 0 0">', say("chart_spread_key"), "</p>")
+.edc_card(say("chart_spread"), say("chart_spread_sub"), NULL, blocks, data_from,
+          paste0(say("chart_spread"), ". ", paste(with(s[s$period == "Evening peak", ], paste(group, signed(mid), "minutes a mile")), collapse = "; ")))
+```
+
+## `r say("heading_tram")`
+
+`r say("tram")`
+
+```{r streets-chart}
+# one bar a street: its length is what buses lose now; grey is what would still be lost with a tram
+still <- streets$lost - streets$saved
+bunch <- read_("streets_bunch.csv"); fewer <- bunch$bunch_saved[match(streets$name, bunch$name)]; fewer[is.na(fewer)] <- 0
+fewer <- pmin(fewer, still)                                                   # the buses left: less holding each other up
+m <- cbind("Delay remaining" = round(still - fewer), "Saved at stops" = round(streets$saved_stops), "Saved on the road" = round(streets$saved - streets$saved_stops),
+           "Saved by fewer buses" = round(fewer))
+edchart_bars(streets$name, m, say("chart_streets"), say("chart_streets_sub"), data_from,
+             colours = c(ed_other, ed_s[1], ed_s[2], ed_harm))
+```
+
+`r say("streets_note", share = pc(headline$saved_stops_share))`
+
+`r say("race_intro")`
+
+```{r race}
+streets_race <- paste(readLines(file.path(dir, "street_race.json"), warn = FALSE), collapse = "")
+names_ <- vapply(jsonlite::fromJSON(streets_race, simplifyVector = FALSE), `[[`, "", "name")
+lane <- function(id, colour, name) paste0(
+  '<div style="margin:1rem 0 .35rem"><b style="color:', colour, '">', name, '</b> <span class="race-now" data-m="', id, '" style="opacity:.75"></span><b class="race-time" data-m="', id, '" style="float:right;font-variant-numeric:tabular-nums"></b></div>',
+  '<div class="race-lane" data-m="', id, '" data-c="', colour, '" style="position:relative;height:30px;margin:0 14px"></div>',
+  '<div class="race-sum" data-m="', id, '" style="font-size:.8rem;opacity:.75;font-variant-numeric:tabular-nums"></div>')
+body <- paste0('<div id="race"><div style="display:flex;gap:.4rem;flex-wrap:wrap">',
+  paste0('<button type="button" class="race-s" data-i="', seq_along(names_) - 1, '">', names_, '</button>', collapse = ""),
+  '</div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem"><button type="button" class="race-p" data-p="am">Morning, into town</button><button type="button" class="race-p" data-p="pm">Evening, out of town</button>',
+  '<button type="button" class="race-go" style="margin-left:auto">Replay</button></div>',
+  '<div class="race-way" style="margin-top:.6rem;font-size:.85rem;opacity:.75"></div>',
+  lane("bus", ed_harm, "Bus"), lane("tram", ed_s[1], "Tram (estimate)"),
+  '<div style="display:flex;gap:1.2rem;font-size:.8rem;opacity:.75;margin-top:.5rem"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid currentColor"></i> Stop</span>',
+  '<span><i style="display:inline-block;width:3px;height:12px;background:var(--ed-highlight);vertical-align:-1px"></i> Junction</span></div><p style="font-size:.8rem;opacity:.75;margin:.5rem 0 0">', say("chart_race_key"), '</p></div>')
+script <- paste0('<style>#race button{border:1px solid currentColor;background:transparent;color:inherit;border-radius:4px;padding:.15rem .6rem;font-size:.85rem;opacity:.75;cursor:pointer}',
+  '#race button[aria-pressed="true"]{background:var(--ed-blue);border-color:var(--ed-blue);color:#fff;opacity:1}</style>',
+  '<script>(function(){var D=', streets_race, ',R=document.getElementById("race"),SPEED=90,cur=0,per="am",t0=null,frame=0,plans={};',
+  'function el(q){return R.querySelector(q)}',
+  'function mmss(s){s=Math.round(s);return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}',
+  # a plan is a list of legs: [seconds, from, to, kind]
+  'function stopsOf(st,m){return m==="tram"?st.tram_stops.map(function(a){return[a,st.tram.Stops/st.tram_stops.length]}):st.stops}',
+  'function plan(st,m){var v=st[m],base=st.bus,ev=[];stopsOf(st,m).forEach(function(p){ev.push([p[0],p[1],"Stops"])});',
+  'st.junctions.forEach(function(p){ev.push([p[0],p[1]*v.Junctions/base.Junctions,"Junctions"])});ev.sort(function(a,b){return a[0]-b[0]});',
+  'var legs=[],x=0;ev.forEach(function(e){var a=Math.min(Math.max(e[0],x),1);if(a>x)legs.push([v.Other*(a-x),x,a,"Other"]);legs.push([e[1],a,a,e[2]]);x=a});',
+  'if(x<1)legs.push([v.Other*(1-x),x,1,"Other"]);return legs}',
+  'function draw(t){var more=false;["bus","tram"].forEach(function(m){var left=t,x=0,now="",sum={Stops:0,Junctions:0,Other:0},used=0;',
+  'plans[m].forEach(function(l){if(left<=0)return;var d=Math.min(left,l[0]);sum[l[3]]+=d;used+=d;x=l[1]+(l[2]-l[1])*(l[0]?d/l[0]:1);left-=d;',
+  'now=d<l[0]?{Stops:"at a stop",Junctions:"at a junction",Other:"moving"}[l[3]]:now});',
+  'var done=left>0;if(!done)more=true;el(".race-dot[data-m="+m+"]").style.left=(100*(done?1:x))+"%";',
+  'el(".race-now[data-m="+m+"]").textContent=t===0?"":done?"arrived":now;el(".race-time[data-m="+m+"]").textContent=mmss(used);',
+  'el(".race-sum[data-m="+m+"]").textContent="Waiting at stops "+mmss(sum.Stops)+" · at junctions "+mmss(sum.Junctions)});return more}',
+  'function step(now){if(t0===null)t0=now;if(draw((now-t0)/1000*SPEED))frame=requestAnimationFrame(step)}',
+  'function go(){cancelAnimationFrame(frame);t0=null;frame=requestAnimationFrame(step)}',
+  'function pick(i){cur=i;var st=Object.assign({},D[i],D[i][per]);[].forEach.call(R.querySelectorAll(".race-s"),function(b){b.setAttribute("aria-pressed",+b.dataset.i===i);b.textContent=D[+b.dataset.i][per].title});',
+  'el(".race-way").textContent=st.miles+" miles · bus stops: "+st.bus_stops+" · tram stops: "+st.tram_stops.length;[].forEach.call(R.querySelectorAll(".race-p"),function(b){b.setAttribute("aria-pressed",b.dataset.p===per)});',
+  '[].forEach.call(R.querySelectorAll(".race-lane"),function(l){var m=l.dataset.m;plans[m]=plan(st,m);',
+  'var h=\'<i style="position:absolute;left:0;right:0;top:14px;height:2px;background:currentColor;opacity:.35"></i>\';',
+  'st.junctions.forEach(function(p){h+=\'<i style="position:absolute;top:5px;height:20px;width:3px;margin-left:-1px;background:var(--ed-highlight);left:\'+100*p[0]+\'%"></i>\'});',
+  'stopsOf(st,m).forEach(function(p){h+=\'<i style="position:absolute;top:10px;width:10px;height:10px;box-sizing:border-box;margin-left:-5px;border-radius:50%;border:2px solid currentColor;left:\'+100*p[0]+\'%"></i>\'});',
+  'l.innerHTML=h+\'<i class="race-dot" data-m="\'+m+\'" style="position:absolute;top:7px;width:24px;height:16px;margin-left:-12px;border-radius:5px;left:0;background:\'+l.dataset.c+\'"></i>\'});draw(0)}',
+  '[].forEach.call(R.querySelectorAll(".race-s"),function(b){b.onclick=function(){pick(+b.dataset.i);go()}});el(".race-go").onclick=go;[].forEach.call(R.querySelectorAll(".race-p"),function(b){b.onclick=function(){per=b.dataset.p;pick(cur);go()}});pick(0);',
+  'if(matchMedia("(prefers-reduced-motion: reduce)").matches){draw(1e6)}else{new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{threshold:.6}).observe(R)}})();</script>')
+htmltools::tagList(.edc_card(say("chart_race"), say("chart_race_sub"), NULL, body, data_from, say("chart_race")), htmltools::HTML(script))
+```
+
+### `r say("heading_routes")`
+
+`r say("routes_intro")`
+
+```{r routes-table}
+routes |> arrange(desc(newly)) |>
+  transmute(Route = paste0(name, ifelse(council, "", "\u00a0*")),
+            `Residents newly near a tram stop` = format(round(newly, -3), big.mark = ",", trim = TRUE)) |>
+  knitr::kable(align = "lr")
+```
+
+`r say("tram_note")`
+
+## `r say("heading_model")`
+
+`r say("model")`
+
+```{r stop-profile}
+#| echo: false
+# extra time per 100 m by distance from a stop or junction (27_stop_test.R, 400 m window, every place counted equally)
+pf <- read_("stop_profile.csv"); if ("set" %in% names(pf)) pf <- pf[pf$set == "all", ]
+X <- function(x) sprintf("%.1f", 50 + (x + 400) / 800 * 570); Y <- function(v) sprintf("%.1f", 230 - pmin(v * 100, 15) / 15 * 210)
+grid <- paste0('<line x1="50" x2="620" y1="', Y(c(0, 5, 10, 15) / 100), '" y2="', Y(c(0, 5, 10, 15) / 100), '" stroke="currentColor" stroke-opacity=".15"/>',
+               '<text x="44" y="', as.numeric(Y(c(0, 5, 10, 15) / 100)) + 4, '" text-anchor="end">', c(0, 5, 10, 15), '</text>', collapse = "")
+ticks <- c(-400, -200, 0, 200, 400); tl <- c("400 m before", "200 m before", "At it", "200 m after", "400 m after")
+axis <- paste0('<text x="', X(ticks), '" y="250" text-anchor="', c("start", "middle", "middle", "middle", "end"), '">', tl, '</text>', collapse = "")
+mark <- paste0('<line x1="', X(0), '" x2="', X(0), '" y1="20" y2="230" stroke="currentColor" stroke-opacity=".5" stroke-dasharray="4 4"/>')
+cols <- c(stops = ed_harm, junctions = ed_s[1])
+lines_ <- paste(vapply(names(cols), function(w) { d <- pf[pf$what == w, ]; d <- d[order(d$x), ]
+  paste0('<path d="M', paste(X(d$x), Y(d$lo), sep = ",", collapse = " L"), " L", paste(rev(X(d$x)), rev(Y(d$hi)), sep = ",", collapse = " L"), 'Z" fill="', cols[[w]], '" fill-opacity=".2"/>',
+         '<path d="M', paste(X(d$x), Y(d$extra), sep = ",", collapse = " L"), '" fill="none" stroke="', cols[[w]], '" stroke-width="2.2"/>') }, ""), collapse = "")
+svg <- paste0('<svg viewBox="0 0 640 262" style="width:100%;height:auto;font-size:12px;fill:currentColor" role="img" aria-label="', say("chart_profile"), '">', grid, mark, lines_, axis, '</svg>',
+              '<p style="font-size:.8rem;opacity:.75;margin:.4rem 0 0">', say("chart_profile_key"), '</p>')
+.edc_card(say("chart_profile"), say("chart_profile_sub"), .edc_key(c("Stops", "Junctions"), unname(cols)), svg, data_from,
+          paste0(say("chart_profile"), ". Away from stops and junctions buses lose around 4 seconds per 100 metres; the extra rises sharply within about 50 metres of a stop and in the 150 metres before a junction."))
+```
+
+
+## `r say("heading_limits")`
+
+`r say("limits")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- Data provided by City of Edinburgh Council: live bus and tram positions
+- Population: 2022 Census, National Records of Scotland (OGL)
+- Roads: © OpenStreetMap contributors (ODbL)
+- Tram plans: [City of Edinburgh Council](https://www.edinburgh.gov.uk/futuretrams)
+:::

@@ -1,5 +1,5 @@
 ---
-words-version: 2023b1e3335fb083b7d30a8e98b30259
+words-version: 2fcc599deffea88541b3b5d7fcc056b8
 title: "Six in seven car commutes into the city centre are avoidable"
 pagetitle: "Commuting"
 subtitle: "Who drives into Edinburgh, who could switch, and which roads that traffic uses."
@@ -58,6 +58,8 @@ edchart_svg(file.path(dir, "switch_map.svg"), title = say("chart_map"), subtitle
             key_title = "Could switch:", key_labels = c("Under 25%", "25 to 50%", "50 to 65%", "65 to 75%", "75 to 90%", "90% or more"),
             key_colours = c("var(--ed-maroon)", "var(--ed-yellow-dark)", "var(--ed-yellow)", "var(--ed-blue-light)", "var(--ed-blue)", "var(--ed-blue-dark)"))
 ```
+
+`r say("zone_link")`
 
 ## `r say("heading_long")`
 

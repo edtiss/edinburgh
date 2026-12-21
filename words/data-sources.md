@@ -24,7 +24,7 @@ Other requests for data:
 
 | Requested | Who | What was asked for | Outcome |
 |---|---|---|---|
-| 9 January 2026 and 27 November 2026 | Edinburgh Travel Tracker (City of Edinburgh Council) | Access to the live bus departures API | No response yet |
+| 9 January 2026 and 27 November 2026 | Edinburgh Travel Tracker (City of Edinburgh Council) | Access to the live bus departures API | Replied, December 2026 |
 
 Council responses are listed in its [disclosure log](https://www.edinburgh.gov.uk/homepage/10467/freedom-of-information-foi-disclosure-log) and [disclosure site](https://edinburgh.axlr8.uk/disclose/).
 
