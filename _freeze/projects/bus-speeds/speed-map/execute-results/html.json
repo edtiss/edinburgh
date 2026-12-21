@@ -1,0 +1,15 @@
+{
+  "hash": "60c750ce8a31b6c9cc8dc164c5e05db8",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nwords-version: 4f61758c59daac19ba2947286c2abdf2\ntitle: \"Map of bus speeds\"\ndescription: \"How fast Edinburgh's buses go, street by street.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nAverage and top bus speeds on each 100 metres of road, at peak times and late at night. Indicative only, from a live feed which the council says is run by Lothian Buses.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/speeds-live.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"speeds-live\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

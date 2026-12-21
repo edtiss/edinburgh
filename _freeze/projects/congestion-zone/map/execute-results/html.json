@@ -1,0 +1,15 @@
+{
+  "hash": "76718651d4fe865f3a07cbf0e0197a46",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nwords-version: 31e92c2066b21cd3d9c092ce6def1489\ntitle: \"Map of possible congestion zones\"\ndescription: \"Where traffic is slow and car commutes are avoidable in Edinburgh, with two possible congestion zones.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nSwitch between where traffic is slow and where car commutes are avoidable, and add the zones to compare them.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/congestion-zone.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"congestion-zone\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "hash": "6abd9797dcf594e84410a4be0ae8caf3",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nwords-version: 4889d01b897bad54f23f4da263fe0b79\ntitle: \"Flights and trains: interactive map\"\ndescription: \"Flight and rail destinations to and from Edinburgh.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nEvery flight route with more than 5,000 passengers, the stations people travel to by train, and how busy each Edinburgh station is. Switch between them, and click a circle for its figures.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/travel.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"travel\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

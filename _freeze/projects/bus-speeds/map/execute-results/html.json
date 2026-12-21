@@ -1,0 +1,15 @@
+{
+  "hash": "8abbbac22eb097f45e8b83bf69313358",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\nwords-version: 4f61758c59daac19ba2947286c2abdf2\ntitle: \"Map of lost time\"\ndescription: \"Where a tram could save the most bus time in Edinburgh.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nHours lost each week by road and stop. Choose buses or trams, then what to measure. Indicative only, from seven weekdays of data from a live feed which the council says is run by Lothian Buses.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/bus-tram.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"bus-tram\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

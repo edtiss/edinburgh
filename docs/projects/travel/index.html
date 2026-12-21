@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-12">
+<meta name="description" content="Flights and trains to and from Edinburgh: routes, destinations and how rail compares with air to London.">
+
+<title>Flights and trains – edtiss/Edinburgh</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/castle.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-5c6ab8541177f27d8ed98548a49be8a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-98099797ab6e64049f78965e67a3fcf6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-5c6ab8541177f27d8ed98548a49be8a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+// Light between sunrise and sunset in Edinburgh, dark otherwise. @edtiss
+window.edSun = (function () {
+  function times(date) {                       // standard sunrise equation, good to a few minutes
+    var rad = Math.PI / 180, lat = 55.953, lon = -3.188;
+    var n = Math.round(date.getTime() / 86400000 + 2440587.5 - 2451545.0 + lon / 360);
+    var J = n - lon / 360, M = (357.5291 + 0.98560028 * J) % 360;
+    var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+    var L = (M + C + 282.9372) % 360;
+    var noon = 2451545.0 + J + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+    var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+    var h = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad / 360;
+    var ms = function (j) { return (j - 2440587.5) * 86400000; };
+    return { rise: ms(noon - h), set: ms(noon + h) };
+  }
+  return {
+    times: times,
+    isNight: function (d) { d = d || new Date(); var t = times(d); return d.getTime() < t.rise || d.getTime() > t.set; }
+  };
+})();
+try { if (!sessionStorage.getItem('ed-theme-chosen')) localStorage.setItem('quarto-color-scheme', edSun.isNight() ? 'alternate' : 'default'); } catch (e) {}
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.quarto-color-scheme-toggle')) try { sessionStorage.setItem('ed-theme-chosen', '1'); } catch (x) {} }, true);
+</script>
+<!-- Visitor counts: GoatCounter, no cookies. Dashboard: https://edtiss.goatcounter.com @edtiss -->
+<script data-goatcounter="https://edtiss.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
+<!-- Proves ownership of the site to Google Search Console, so it can be listed. @edtiss -->
+<meta name="google-site-verification" content="fh042FEbqURbDrEuO4Y3saoIT7cIaUUP2bfaJv4X94Y">
+<script>
+// Show which menu the open page belongs to: Quarto colours a plain menu link, but not the name above a
+// drop-down (Analysis, Interactive map, By ward), so mark that too. Colours in edtiss.scss. @edtiss
+document.addEventListener('DOMContentLoaded', function () {
+  var tidy = function (p) { return p.replace(/index\.html$/, '').replace(/\.html$/, ''); };
+  var here = tidy(location.pathname);
+  document.querySelectorAll('.navbar .dropdown-item[href]').forEach(function (a) {
+    if (tidy(new URL(a.getAttribute('href'), location.href).pathname) !== here) return;
+    a.classList.add('active');
+    var top = a.closest('.dropdown');
+    if (top && top.querySelector('.nav-link')) top.querySelector('.nav-link').classList.add('active');
+  });
+});
+</script>
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* Password box while the site is private. Hides the page until the password is entered; this is a courtesy
+   gate, not security: the text is in the page source and the public repo. @edtiss */
+html.ed-gated body > *:not(#ed-gate) { display: none !important; }
+#ed-gate { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 24px;
+  background: var(--bs-body-bg, #F0F0EC); color: var(--bs-body-color, #222); }
+#ed-gate form { width: 100%; max-width: 340px; border-top: 1px solid currentColor; padding-top: 14px; }
+#ed-gate h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 1.6rem; font-weight: 700; margin: 0 0 .3rem; }
+#ed-gate p { margin: 0 0 1rem; opacity: .75; font-size: .95rem; }
+#ed-gate input { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #767676; border-radius: 6px; background: transparent; color: inherit; }
+#ed-gate button { margin-top: 10px; font: inherit; font-weight: 600; padding: 7px 14px; border: 0; border-radius: 6px; background: #155F83; color: #fff; cursor: pointer; }
+#ed-gate .ed-wrong { color: #800000; margin: .6rem 0 0; opacity: 1; min-height: 1.2em; }
+</style>
+<script>
+(function () {
+  var KEY = "edtiss-gate";
+  try { if (localStorage.getItem(KEY) === "open") return; } catch (e) {}
+  document.documentElement.classList.add("ed-gated");
+  document.addEventListener("DOMContentLoaded", function () {
+    var box = document.createElement("div");
+    box.id = "ed-gate";
+    box.innerHTML = '<form><h1>edtiss/Edinburgh</h1><p>This site is private for now. Enter the password to read it.</p>' +
+      '<input type="password" aria-label="Password" autocomplete="off" autofocus><button type="submit">Enter</button>' +
+      '<p class="ed-wrong" aria-live="polite"></p></form>';
+    document.body.appendChild(box);
+    box.querySelector("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (box.querySelector("input").value.trim().toLowerCase() === "fang") {
+        try { localStorage.setItem(KEY, "open"); } catch (e) {}
+        box.remove(); document.documentElement.classList.remove("ed-gated");
+      } else {
+        box.querySelector(".ed-wrong").textContent = "That's not it. Try again.";
+      }
+    });
+  });
+})();
+</script>
+
+
+<link rel="stylesheet" href="../../assets/background.css">
+<meta property="og:title" content="Flights and trains">
+<meta property="og:description" content="Flights and trains to and from Edinburgh: routes, destinations and how rail compares with air to London.">
+<meta property="og:site_name" content="edtiss/Edinburgh">
+<meta name="twitter:title" content="Flights and trains">
+<meta name="twitter:description" content="Flights and trains to and from Edinburgh: routes, destinations and how rail compares with air to London.">
+<meta name="twitter:card" content="summary">
+</head>
+
+<body class="nav-fixed calm quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/castle.svg" alt="" class="navbar-logo light-content">
+    <img src="../../assets/castle.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">edtiss/Edinburgh</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Front page</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../keyfacts.html"> 
+<span class="menu-text">Key facts</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-analysis" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Analysis</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-analysis">    
+        <li>
+    <a class="dropdown-item" href="../../projects/neighbourhoods/index.html">
+ <span class="dropdown-text">20-minute neighbourhoods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/cars/index.html">
+ <span class="dropdown-text">Car ownership</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/commuting/index.html">
+ <span class="dropdown-text">Commuting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/junction-costs/index.html">
+ <span class="dropdown-text">Cost of collisions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/hangars/index.html">
+ <span class="dropdown-text">Cycle hangars</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/energy/index.html">
+ <span class="dropdown-text">Energy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/housing/index.html">
+ <span class="dropdown-text">Housing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/picardy/index.html">
+ <span class="dropdown-text">Omni Centre cycle lane</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/bounce/index.html">
+ <span class="dropdown-text">Path comfort</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/powderhall/index.html">
+ <span class="dropdown-text">Powderhall path</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/roadworks/index.html">
+ <span class="dropdown-text">Roadworks (draft)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/stmarks/index.html">
+ <span class="dropdown-text">St Mark’s footbridge</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">By ward</li>
+        <li>
+    <a class="dropdown-item" href="../../projects/neighbourhoods/wards.html">
+ <span class="dropdown-text">20-minute neighbourhoods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/commuting/wards.html">
+ <span class="dropdown-text">Commuting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/junction-costs/wards.html">
+ <span class="dropdown-text">Cost of collisions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/housing/wards.html">
+ <span class="dropdown-text">Housing</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Drafts</li>
+        <li>
+    <a class="dropdown-item" href="../../projects/bus-speeds/index.html">
+ <span class="dropdown-text">Buses and trams</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/congestion-zone/index.html">
+ <span class="dropdown-text">Congestion zone</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/cycling-wins/index.html">
+ <span class="dropdown-text">Cycling wins</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/travel/index.html">
+ <span class="dropdown-text">Flights and trains</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/picardy-junction/index.html">
+ <span class="dropdown-text">Picardy Place junction</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Coming soon</li>
+        <li>
+    <a class="dropdown-item" href="../../projects/justeat/index.html">
+ <span class="dropdown-text">Hire bikes</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/parking/index.html">
+ <span class="dropdown-text">Parking</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-interactive-maps" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Interactive maps</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-interactive-maps">    
+        <li>
+    <a class="dropdown-item" href="../../projects/neighbourhoods/map.html">
+ <span class="dropdown-text">20-minute neighbourhoods</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/clusters/map.html">
+ <span class="dropdown-text">Clusters (experimental)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/commuting/map.html">
+ <span class="dropdown-text">Commuting</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/junction-costs/map.html">
+ <span class="dropdown-text">Cost of collisions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/hangars/map.html">
+ <span class="dropdown-text">Cycle hangars</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/energy/map.html">
+ <span class="dropdown-text">Energy</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/justeat/map.html">
+ <span class="dropdown-text">Hire bikes (Just Eat, 2018 to 2021)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/bounce/map.html">
+ <span class="dropdown-text">Path comfort</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/powderhall/map.html">
+ <span class="dropdown-text">Powderhall path</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/roadworks/map.html">
+ <span class="dropdown-text">Roadworks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/stmarks/map.html">
+ <span class="dropdown-text">St Mark’s footbridge</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li class="dropdown-header">Drafts</li>
+        <li>
+    <a class="dropdown-item" href="../../projects/bus-speeds/map.html">
+ <span class="dropdown-text">Bus delays</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/bus-speeds/speed-map.html">
+ <span class="dropdown-text">Bus speeds</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/congestion-zone/map.html">
+ <span class="dropdown-text">Congestion zone</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/cycling-wins/map.html">
+ <span class="dropdown-text">Cycling wins</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../projects/travel/map.html">
+ <span class="dropdown-text">Flights and trains</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-about" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">About</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-about">    
+        <li>
+    <a class="dropdown-item" href="../../about.html">
+ <span class="dropdown-text">About this site</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../sources.html">
+ <span class="dropdown-text">Data sources</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://bsky.app/profile/edtiss.bsky.social"> <i class="bi bi-bluesky" role="img" aria-label="@edtiss on Bluesky">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#edinburgh-and-london" id="toc-edinburgh-and-london" class="nav-link active" data-scroll-target="#edinburgh-and-london">Edinburgh and London</a></li>
+  <li><a href="#since-2015" id="toc-since-2015" class="nav-link" data-scroll-target="#since-2015">Since 2015</a></li>
+  <li><a href="#where-the-flights-go" id="toc-where-the-flights-go" class="nav-link" data-scroll-target="#where-the-flights-go">Where the flights go</a></li>
+  <li><a href="#where-the-trains-go" id="toc-where-the-trains-go" class="nav-link" data-scroll-target="#where-the-trains-go">Where the trains go</a></li>
+  <li><a href="#method" id="toc-method" class="nav-link" data-scroll-target="#method">Method</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Trains now carry almost half of trips between Edinburgh and London</h1>
+<p class="subtitle lead">Where people travel to and from Edinburgh by plane and by train.</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">Rail</div>
+    <div class="quarto-category">Flights</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Flights and trains to and from Edinburgh: routes, destinations and how rail compares with air to London.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">12 December 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Last updated</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">19 November 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="data-line">
+<p>Data: flights to 2025, rail to March 2026</p>
+</div>
+<div class="wip">
+<p><span class="wip-label">Draft</span> The wording and figures may still change.</p>
+</div>
+<p>In 2025, 17 million passengers flew into or out of Edinburgh Airport. In the year to March 2026, there were 27 million entries and exits at Waverley and Haymarket stations.</p>
+<p><a href="../../projects/travel/map.html">Interactive map of where people fly and take the train from Edinburgh</a></p>
+<section id="edinburgh-and-london" class="level2">
+<h2 class="anchored" data-anchor-id="edinburgh-and-london">Edinburgh and London</h2>
+<p>In the year to March 2026 there were 2.6 million rail journeys between Edinburgh and London. Over the same year there were 2.9 million air passengers between Edinburgh and the London airports. That puts the train’s share at 47%, up from 44% a year earlier. In 2019, before the pandemic, 3.4 million flew between the two cities.</p>
+<p>About 94% of the rail journeys use King’s Cross, and most of the rest use Euston.</p>
+<p>Other cities are very different. Almost all trips to Greater Manchester are by train, as there are effectively no flights. The train carries 28% of trips to the Birmingham area and only 5% to the Bristol area.</p>
+</section>
+<section id="since-2015" class="level2">
+<h2 class="anchored" data-anchor-id="since-2015">Since 2015</h2>
+<p>Air and rail travel both fell sharply in 2020. By 2025 the airport was 15% busier than in 2019, and the two stations had 1.2% more entries and exits than in the year to March 2019.</p>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="The airport has grown well past its pre-pandemic level. Edinburgh Airport 17m latest; Waverley and Haymarket 27m latest"><figcaption><b class="edc-title">The airport has grown well past its pre-pandemic level</b><span class="edc-sub">Passengers at Edinburgh Airport by calendar year; entries and exits at Waverley and Haymarket by year from April</span></figcaption><ul class="edc-key"><li><i style="background:#FFA319"></i>Edinburgh Airport</li><li><i style="background:#155F83"></i>Waverley and Haymarket</li></ul><div class="edc-lines"><div class="edc-plot"><span class="edc-gy" style="top:100.00%"><em>0m</em></span><span class="edc-gy" style="top:66.67%"><em>10m</em></span><span class="edc-gy" style="top:33.33%"><em>20m</em></span><span class="edc-gy" style="top:0.00%"><em>30m</em></span><svg viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true"><polyline points="0.00,62.96 9.77,58.84 19.52,55.30 29.27,52.36 39.01,50.89 48.79,88.42 58.53,89.92 68.28,62.51 78.02,52.02 87.80,47.40 97.54,43.43" style="stroke:#FFA319"></polyline><polyline points="2.46,18.75 12.23,15.46 21.98,12.01 31.72,10.20 41.47,13.11 51.24,88.65 60.99,49.61 70.73,31.60 80.48,19.04 90.25,13.03 100.00,9.13" style="stroke:#155F83"></polyline></svg><i style="left:0.00%;top:62.96%;background:#FFA319" title="Edinburgh Airport July 2015: 11m"></i><i style="left:9.77%;top:58.84%;background:#FFA319" title="Edinburgh Airport July 2016: 12m"></i><i style="left:19.52%;top:55.30%;background:#FFA319" title="Edinburgh Airport July 2017: 13m"></i><i style="left:29.27%;top:52.36%;background:#FFA319" title="Edinburgh Airport July 2018: 14m"></i><i style="left:39.01%;top:50.89%;background:#FFA319" title="Edinburgh Airport July 2019: 15m"></i><i style="left:48.79%;top:88.42%;background:#FFA319" title="Edinburgh Airport July 2020: 3.5m"></i><i style="left:58.53%;top:89.92%;background:#FFA319" title="Edinburgh Airport July 2021: 3m"></i><i style="left:68.28%;top:62.51%;background:#FFA319" title="Edinburgh Airport July 2022: 11m"></i><i style="left:78.02%;top:52.02%;background:#FFA319" title="Edinburgh Airport July 2023: 14m"></i><i style="left:87.80%;top:47.40%;background:#FFA319" title="Edinburgh Airport July 2024: 16m"></i><i style="left:97.54%;top:43.43%;background:#FFA319" title="Edinburgh Airport July 2025: 17m"></i><b style="top:43.43%;color:inherit">17m</b><i style="left:2.46%;top:18.75%;background:#155F83" title="Waverley and Haymarket October 2015: 24m"></i><i style="left:12.23%;top:15.46%;background:#155F83" title="Waverley and Haymarket October 2016: 25m"></i><i style="left:21.98%;top:12.01%;background:#155F83" title="Waverley and Haymarket October 2017: 26m"></i><i style="left:31.72%;top:10.20%;background:#155F83" title="Waverley and Haymarket October 2018: 27m"></i><i style="left:41.47%;top:13.11%;background:#155F83" title="Waverley and Haymarket October 2019: 26m"></i><i style="left:51.24%;top:88.65%;background:#155F83" title="Waverley and Haymarket October 2020: 3.4m"></i><i style="left:60.99%;top:49.61%;background:#155F83" title="Waverley and Haymarket October 2021: 15m"></i><i style="left:70.73%;top:31.60%;background:#155F83" title="Waverley and Haymarket October 2022: 21m"></i><i style="left:80.48%;top:19.04%;background:#155F83" title="Waverley and Haymarket October 2023: 24m"></i><i style="left:90.25%;top:13.03%;background:#155F83" title="Waverley and Haymarket October 2024: 26m"></i><i style="left:100.00%;top:9.13%;background:#155F83" title="Waverley and Haymarket October 2025: 27m"></i><b style="top:9.13%;color:inherit">27m</b></div><div class="edc-x"><span style="left:4.91%">2016</span><span style="left:24.43%">2018</span><span style="left:43.93%">2020</span><span style="left:63.44%">2022</span><span style="left:82.94%">2024</span></div></div><div class="edc-src">Source: Civil Aviation Authority and Office of Rail and Road. Chart: @edtiss</div></figure>
+</div>
+</div>
+</section>
+<section id="where-the-flights-go" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-flights-go">Where the flights go</h2>
+<p>Edinburgh Airport had more than 5,000 passengers on 154 routes in 2025. London Heathrow is still the busiest single route, followed by Dublin and Amsterdam.</p>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="Heathrow, Dublin and Amsterdam are the busiest routes. London Heathrow: 2025 1089587, 2019 1196921; Dublin: 2025 788784, 2019 655294; Amsterdam: 2025 751969, 2019 680388; London Stansted: 2025 720275, 2019 618628; Belfast (International): 2025 517752, 2019 330759; Paris: 2025 499517, 2019 364306; London Gatwick: 2025 452010, 2019 731793; Bristol: 2025 436271, 2019 396911; Doha Hamad: 2025 367789, 2019 167974; Tenerife: 2025 362386, 2019 244812; London City: 2025 332594, 2019 513360; London Luton: 2025 318021, 2019 312737; Birmingham: 2025 299695, 2019 265832; Copenhagen: 2025 280574, 2019 219462; Barcelona: 2025 268386, 2019 171536"><figcaption><b class="edc-title">Heathrow, Dublin and Amsterdam are the busiest routes</b><span class="edc-sub">Passengers on the 15 busiest routes to and from Edinburgh Airport, 2025 and 2019</span></figcaption><ul class="edc-key"><li><i style="background:#FFA319"></i>2025</li><li><i style="background:#767676"></i>2019</li></ul><ol class="edc-bars"><li><span class="edc-lab">London Heathrow</span><span class="edc-group"><span class="edc-track" title="London Heathrow, 2025: 1.1m"><span class="edc-bar thin" style="--w:0.9103;background:#FFA319"></span><span class="edc-val">1.1m</span></span><span class="edc-track" title="London Heathrow, 2019: 1.2m"><span class="edc-bar thin" style="--w:1.0000;background:#767676"></span><span class="edc-val">1.2m</span></span></span></li><li><span class="edc-lab">Dublin</span><span class="edc-group"><span class="edc-track" title="Dublin, 2025: 790k"><span class="edc-bar thin" style="--w:0.6590;background:#FFA319"></span><span class="edc-val">790k</span></span><span class="edc-track" title="Dublin, 2019: 660k"><span class="edc-bar thin" style="--w:0.5475;background:#767676"></span><span class="edc-val">660k</span></span></span></li><li><span class="edc-lab">Amsterdam</span><span class="edc-group"><span class="edc-track" title="Amsterdam, 2025: 750k"><span class="edc-bar thin" style="--w:0.6283;background:#FFA319"></span><span class="edc-val">750k</span></span><span class="edc-track" title="Amsterdam, 2019: 680k"><span class="edc-bar thin" style="--w:0.5684;background:#767676"></span><span class="edc-val">680k</span></span></span></li><li><span class="edc-lab">London Stansted</span><span class="edc-group"><span class="edc-track" title="London Stansted, 2025: 720k"><span class="edc-bar thin" style="--w:0.6018;background:#FFA319"></span><span class="edc-val">720k</span></span><span class="edc-track" title="London Stansted, 2019: 620k"><span class="edc-bar thin" style="--w:0.5168;background:#767676"></span><span class="edc-val">620k</span></span></span></li><li><span class="edc-lab">Belfast (International)</span><span class="edc-group"><span class="edc-track" title="Belfast (International), 2025: 520k"><span class="edc-bar thin" style="--w:0.4326;background:#FFA319"></span><span class="edc-val">520k</span></span><span class="edc-track" title="Belfast (International), 2019: 330k"><span class="edc-bar thin" style="--w:0.2763;background:#767676"></span><span class="edc-val">330k</span></span></span></li><li><span class="edc-lab">Paris</span><span class="edc-group"><span class="edc-track" title="Paris, 2025: 500k"><span class="edc-bar thin" style="--w:0.4173;background:#FFA319"></span><span class="edc-val">500k</span></span><span class="edc-track" title="Paris, 2019: 360k"><span class="edc-bar thin" style="--w:0.3044;background:#767676"></span><span class="edc-val">360k</span></span></span></li><li><span class="edc-lab">London Gatwick</span><span class="edc-group"><span class="edc-track" title="London Gatwick, 2025: 450k"><span class="edc-bar thin" style="--w:0.3776;background:#FFA319"></span><span class="edc-val">450k</span></span><span class="edc-track" title="London Gatwick, 2019: 730k"><span class="edc-bar thin" style="--w:0.6114;background:#767676"></span><span class="edc-val">730k</span></span></span></li><li><span class="edc-lab">Bristol</span><span class="edc-group"><span class="edc-track" title="Bristol, 2025: 440k"><span class="edc-bar thin" style="--w:0.3645;background:#FFA319"></span><span class="edc-val">440k</span></span><span class="edc-track" title="Bristol, 2019: 400k"><span class="edc-bar thin" style="--w:0.3316;background:#767676"></span><span class="edc-val">400k</span></span></span></li><li><span class="edc-lab">Doha Hamad</span><span class="edc-group"><span class="edc-track" title="Doha Hamad, 2025: 370k"><span class="edc-bar thin" style="--w:0.3073;background:#FFA319"></span><span class="edc-val">370k</span></span><span class="edc-track" title="Doha Hamad, 2019: 170k"><span class="edc-bar thin" style="--w:0.1403;background:#767676"></span><span class="edc-val">170k</span></span></span></li><li><span class="edc-lab">Tenerife</span><span class="edc-group"><span class="edc-track" title="Tenerife, 2025: 360k"><span class="edc-bar thin" style="--w:0.3028;background:#FFA319"></span><span class="edc-val">360k</span></span><span class="edc-track" title="Tenerife, 2019: 240k"><span class="edc-bar thin" style="--w:0.2045;background:#767676"></span><span class="edc-val">240k</span></span></span></li><li><span class="edc-lab">London City</span><span class="edc-group"><span class="edc-track" title="London City, 2025: 330k"><span class="edc-bar thin" style="--w:0.2779;background:#FFA319"></span><span class="edc-val">330k</span></span><span class="edc-track" title="London City, 2019: 510k"><span class="edc-bar thin" style="--w:0.4289;background:#767676"></span><span class="edc-val">510k</span></span></span></li><li><span class="edc-lab">London Luton</span><span class="edc-group"><span class="edc-track" title="London Luton, 2025: 320k"><span class="edc-bar thin" style="--w:0.2657;background:#FFA319"></span><span class="edc-val">320k</span></span><span class="edc-track" title="London Luton, 2019: 310k"><span class="edc-bar thin" style="--w:0.2613;background:#767676"></span><span class="edc-val">310k</span></span></span></li><li><span class="edc-lab">Birmingham</span><span class="edc-group"><span class="edc-track" title="Birmingham, 2025: 300k"><span class="edc-bar thin" style="--w:0.2504;background:#FFA319"></span><span class="edc-val">300k</span></span><span class="edc-track" title="Birmingham, 2019: 270k"><span class="edc-bar thin" style="--w:0.2221;background:#767676"></span><span class="edc-val">270k</span></span></span></li><li><span class="edc-lab">Copenhagen</span><span class="edc-group"><span class="edc-track" title="Copenhagen, 2025: 280k"><span class="edc-bar thin" style="--w:0.2344;background:#FFA319"></span><span class="edc-val">280k</span></span><span class="edc-track" title="Copenhagen, 2019: 220k"><span class="edc-bar thin" style="--w:0.1834;background:#767676"></span><span class="edc-val">220k</span></span></span></li><li><span class="edc-lab">Barcelona</span><span class="edc-group"><span class="edc-track" title="Barcelona, 2025: 270k"><span class="edc-bar thin" style="--w:0.2242;background:#FFA319"></span><span class="edc-val">270k</span></span><span class="edc-track" title="Barcelona, 2019: 170k"><span class="edc-bar thin" style="--w:0.1433;background:#767676"></span><span class="edc-val">170k</span></span></span></li></ol><div class="edc-src">Source: Civil Aviation Authority. Chart: @edtiss</div></figure>
+</div>
+</div>
+</section>
+<section id="where-the-trains-go" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-trains-go">Where the trains go</h2>
+<p>Most rail travel to and from Edinburgh is local. Glasgow, Fife and West Lothian each account for more than 3 million journeys a year. London is next, ahead of East Lothian. A further 1.4 million journeys start and end within Edinburgh.</p>
+<p>Inside the city, the busiest rail trip is between Waverley and Dalmeny, with 310,000 journeys a year. Waverley to Newcraighall comes next, with 200,000.</p>
+<div class="cell">
+<div class="cell-output-display">
+<figure class="edc figure" role="group" aria-label="Glasgow Queen Street and King’s Cross are the busiest stations at the other end. Glasgow Queen Street 2.9m; London King’s Cross 2.4m; Newcastle 1.1m; Livingston North 770k; Stirling 680k; Linlithgow 680k; Bathgate 680k; Inverkeithing 680k; North Berwick 510k; Kirkcaldy 490k; York 440k; Glasgow Central 440k"><figcaption><b class="edc-title">Glasgow Queen Street and King’s Cross are the busiest stations at the other end</b><span class="edc-sub">Rail journeys between Edinburgh and each station outside the city, year to March 2026; the 12 busiest</span></figcaption><ol class="edc-bars"><li title="Glasgow Queen Street: 2.9m"><span class="edc-lab">Glasgow Queen Street</span><span class="edc-track"><span class="edc-bar" style="--w:1.0000"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">2.9m</span></span></li><li title="London King’s Cross: 2.4m"><span class="edc-lab">London King’s Cross</span><span class="edc-track"><span class="edc-bar" style="--w:0.8354"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">2.4m</span></span></li><li title="Newcastle: 1.1m"><span class="edc-lab">Newcastle</span><span class="edc-track"><span class="edc-bar" style="--w:0.3908"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">1.1m</span></span></li><li title="Livingston North: 770k"><span class="edc-lab">Livingston North</span><span class="edc-track"><span class="edc-bar" style="--w:0.2663"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">770k</span></span></li><li title="Stirling: 680k"><span class="edc-lab">Stirling</span><span class="edc-track"><span class="edc-bar" style="--w:0.2371"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">680k</span></span></li><li title="Linlithgow: 680k"><span class="edc-lab">Linlithgow</span><span class="edc-track"><span class="edc-bar" style="--w:0.2356"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">680k</span></span></li><li title="Bathgate: 680k"><span class="edc-lab">Bathgate</span><span class="edc-track"><span class="edc-bar" style="--w:0.2352"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">680k</span></span></li><li title="Inverkeithing: 680k"><span class="edc-lab">Inverkeithing</span><span class="edc-track"><span class="edc-bar" style="--w:0.2340"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">680k</span></span></li><li title="North Berwick: 510k"><span class="edc-lab">North Berwick</span><span class="edc-track"><span class="edc-bar" style="--w:0.1756"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">510k</span></span></li><li title="Kirkcaldy: 490k"><span class="edc-lab">Kirkcaldy</span><span class="edc-track"><span class="edc-bar" style="--w:0.1683"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">490k</span></span></li><li title="York: 440k"><span class="edc-lab">York</span><span class="edc-track"><span class="edc-bar" style="--w:0.1536"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">440k</span></span></li><li title="Glasgow Central: 440k"><span class="edc-lab">Glasgow Central</span><span class="edc-track"><span class="edc-bar" style="--w:0.1534"><i style="flex:1.00000 0 0;background:#155F83"></i></span><span class="edc-val">440k</span></span></li></ol><div class="edc-src">Source: Office of Rail and Road. Chart: @edtiss</div></figure>
+</div>
+</div>
+</section>
+<section id="method" class="level2">
+<h2 class="anchored" data-anchor-id="method">Method</h2>
+<ul>
+<li>Flights are passengers carried on routes to and from Edinburgh Airport, from the Civil Aviation Authority. Each one-way trip counts once. A route is the flight’s own destination, so someone changing planes at Heathrow or Dubai is counted as travelling there.</li>
+<li>Rail journeys are estimates from ticket sales by the Office of Rail and Road, for all stations in the City of Edinburgh, counted by council area or by the station at the other end. Each one-way trip counts once.</li>
+<li>Where trains and planes are compared, both are counted over years from April to March. Other flight figures are for calendar years. The rail figures start in April 2022.</li>
+<li>Trips by station are from the Office of Rail and Road’s station-to-station estimates. Many tickets to London name no particular station, so the split between King’s Cross and Euston is modelled.</li>
+<li>London means all London boroughs for rail, and Heathrow, Gatwick, Stansted, Luton, London City and Southend for air. Some air passengers change planes in London, so the train’s share of trips that start or end in London is likely higher than shown.</li>
+<li>Birmingham means the West Midlands county, Bristol includes the three neighbouring council areas, and Manchester means Greater Manchester. Airports also serve places well beyond these areas, which overstates the plane’s share.</li>
+<li>Coach and car journeys are not included.</li>
+</ul>
+<p>Civil Aviation Authority, UK airport data 2025 (tables 10.3, 12.1 and 12.2), monthly table 12.2 for April 2024 to March 2026, and 2019 (tables 12.1 and 12.2). Office of Rail and Road, estimates of station usage, April 2025 to March 2026 (tables 1415 and 1595), and origin and destination matrix, April 2025 to March 2026, from the Rail Data Marketplace. Station locations from OpenStreetMap (Edinburgh) and the Department for Transport’s NaPTAN list.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+// Embedded maps report their height (so there are no inner scrollbars) and follow the
+// site's light/dark switch.
+(function () {
+  var theme = function () { return document.body.classList.contains("quarto-dark") ? "dark" : "light"; };
+  var send = function (f) { try { f.contentWindow.postMessage({ edmapTheme: theme() }, "*"); } catch (e) {} };
+  window.addEventListener("message", function (e) {
+    if (!e.data) return;
+    document.querySelectorAll("iframe.edmap-frame").forEach(function (f) {
+      if (f.contentWindow !== e.source) return;
+      if (!f.dataset.h) f.dataset.h = f.style.height;            // the height the page gave it
+      if (typeof e.data.edmapHeight === "number" && (!f.dataset.fill || e.data.edmapPhone)) f.style.height = (e.data.edmapHeight + 4) + "px";
+      if (e.data.edmapFill) f.style.height = f.dataset.h;
+      if (e.data.edmapReady) { send(f); if (f === big) f.contentWindow.postMessage({ edmapMax: true }, "*"); }   // Full screen was pressed before the map had loaded
+    });
+  });
+  // "Full screen": the map frame covers the whole window until Close (or Esc)
+  var big = null, close = null;
+  function shut() {
+    if (!big) return;
+    big.classList.remove("edmap-max"); document.documentElement.classList.remove("edmap-locked");
+    big.contentWindow.postMessage({ edmapMax: false }, "*"); close.remove(); big = null;
+  }
+  // large maps load when asked for
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".edmap-load"); if (!b) return;
+    var w = b.parentElement, f = w.querySelector("iframe.edmap-frame");
+    f.src = f.dataset.src; f.hidden = false; w.querySelector(".edmap-full").hidden = false; b.remove();
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".edmap-full"); if (!b) return;
+    big = b.parentElement.querySelector("iframe.edmap-frame");
+    big.classList.add("edmap-max"); document.documentElement.classList.add("edmap-locked");
+    big.contentWindow.postMessage({ edmapMax: true }, "*");
+    close = document.createElement("button"); close.className = "edmap-close"; close.textContent = "Close \u00d7"; close.onclick = shut;
+    document.body.appendChild(close);
+  });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape") shut(); });
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapClose) shut(); });
+  new MutationObserver(function () { document.querySelectorAll("iframe.edmap-frame").forEach(send); })
+    .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+})();
+</script>
+<script>
+// Hover or tap on a chart to read its numbers. @edtiss
+(function () {
+  var tip = null;
+  var num = function (s) { return s.replace(/\b(\d{4,})\b(?!\s*(to|-))/g, function (n) { return (+n >= 1990 && +n <= 2035) ? n : (+n).toLocaleString("en-GB"); }); };
+  var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
+  function show(html, x, y) {
+    if (!tip) { tip = document.createElement("div"); tip.className = "edc-tip"; document.body.appendChild(tip); }
+    tip.innerHTML = html; tip.style.display = "block";
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(6, Math.min(x + 14, window.innerWidth - w - 6)) + "px";
+    tip.style.top = Math.max(6, y - h - 12 < 6 ? y + 16 : y - h - 12) + "px";
+  }
+  var hide = function () { if (tip) tip.style.display = "none"; };
+  function setup() {
+    document.querySelectorAll(".edc [title]").forEach(function (e) { e.setAttribute("data-tip", e.getAttribute("title")); e.removeAttribute("title"); });
+  }
+  function move(e) {
+    var t = e.target.closest ? e.target : null; if (!t) return hide();
+    var plot = t.closest(".edc-plot");
+    if (plot) {                                  // lines: every series at the nearest point along the axis
+      var r = plot.getBoundingClientRect(), px = 100 * (e.clientX - r.left) / r.width, dots = plot.querySelectorAll("i[data-tip]"), best = null;
+      dots.forEach(function (d) { var v = parseFloat(d.style.left); if (best === null || Math.abs(v - px) < Math.abs(best - px)) best = v; });
+      var rows = [], when = "";
+      dots.forEach(function (d) {
+        if (Math.abs(parseFloat(d.style.left) - best) > 0.35) return;
+        var m = d.getAttribute("data-tip").match(/^(.*?) (?:[A-Z][a-z]+ )?(\d{4}): (.*)$/); if (!m) return;
+        when = m[2]; rows.push('<span><i style="background:' + d.style.background + '"></i>' + esc(m[1]) + " <b>" + esc(num(m[3].trim())) + "</b></span>");
+      });
+      return rows.length ? show("<strong>" + when + "</strong>" + rows.join(""), e.clientX, e.clientY) : hide();
+    }
+    var el = t.closest(".edc [data-tip]"); if (!el) return hide();
+    var s = el.getAttribute("data-tip"), i = s.indexOf(": "), head = i < 0 ? "" : s.slice(0, i), rest = i < 0 ? s : s.slice(i + 2);
+    show((head ? "<strong>" + esc(head) + "</strong>" : "") + rest.split(", ").map(function (p) { return "<span>" + esc(num(p)) + "</span>"; }).join(""), e.clientX, e.clientY);
+  }
+  setup();
+  document.addEventListener("pointermove", move);
+  document.addEventListener("pointerdown", move);
+  window.addEventListener("scroll", hide, { passive: true });
+})();
+</script>
+<script>
+// A "Copy" button on every chart: puts a picture of it on the clipboard, or saves it where the
+// browser can't. The drawing library is only fetched when someone presses the button. @edtiss
+(function () {
+  var library;
+  function load() {
+    return library || (library = new Promise(function (ok, fail) {
+      var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+      s.onload = function () { ok(window.htmlToImage); }; s.onerror = function () { library = null; fail(new Error("library")); };
+      document.head.appendChild(s);
+    }));
+  }
+  function picture(card) {
+    return load().then(function (h) {
+      var bg = getComputedStyle(document.body).backgroundColor;
+      return h.toBlob(card, { pixelRatio: 2, backgroundColor: bg, width: card.offsetWidth, height: card.offsetHeight,
+        style: { margin: "0" }, filter: function (n) { return !(n.classList && n.classList.contains("edc-copy")); } });
+    }).then(function (b) { if (!b) throw new Error("empty"); return b; });
+  }
+  document.querySelectorAll("main figure.edc, main .ojs-chart").forEach(function (card) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "edc-copy"; b.textContent = "Copy";
+    b.setAttribute("aria-label", "Copy this chart as a picture");
+    var say = function (t) { b.textContent = t; setTimeout(function () { b.textContent = "Copy"; }, 2500); };
+    b.addEventListener("click", function () {
+      b.textContent = "Working\u2026";
+      var made = picture(card);
+      var save = function () {
+        made.then(function (blob) {
+          var a = document.createElement("a"), t = card.querySelector(".edc-title");
+          a.href = URL.createObjectURL(blob); a.download = ((t ? t.textContent : "chart").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chart") + ".png";
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); say("Saved");
+        }).catch(function () { say("Didn't work"); });
+      };
+      if (!(navigator.clipboard && window.ClipboardItem)) return save();
+      navigator.clipboard.write([new ClipboardItem({ "image/png": made })]).then(function () { say("Copied"); }, save);
+    });
+    card.appendChild(b);
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/edtiss\.github\.io\/edinburgh\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Analysis and charts by <span class="citation" data-cites="edtiss">@edtiss</span>. Text and charts CC BY 4.0.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Built in R with <a href="https://quarto.org">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
