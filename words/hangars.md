@@ -13,13 +13,13 @@ Hangars, waiting lists and requests, street by street.
 @@ intro
 In the year to September 2026, demand for spaces in cycle hangars in Edinburgh rose by {increase} ({pct}%). After adjusting for duplication across waiting lists, I estimate that around {want} people want a spot in one, but only around {spaces} spaces are provided.
 
-64% of Edinburgh households live in flats, and the demand for hangar spaces suggests that having nowhere to keep a bike is a barrier to cycling.
+64% of Edinburgh households lived in flats in 2022, and the demand for hangar spaces suggests that having nowhere to keep a bike is a barrier to cycling.
 
 @@ heading_trend
 Demand and supply over time
 
 @@ trend
-The number of spaces has increased slightly, while demand has grown much faster.
+The number of spaces has increased only slightly, while demand has grown much faster.
 
 @@ heading_ward
 Demand by ward
@@ -85,7 +85,7 @@ Spaces provided, people wanting one now (including requests, adjusted for duplic
 Latent demand
 
 @@ latent
-Demand is much higher where hangars are already on the street, perhaps because seeing one is what makes people consider using it. If that is right, between {lower} and {upper} people living in flats could want a space as hangars become more common across the city. The council tends to put hangars where people ask for them, though, so the direction of causation may be unclear, and the true figure could be below the lower estimate.
+Demand is much higher where hangars are already on the street, perhaps because seeing one is what makes people consider using it. If that is right, between {lower} and {upper} people living in flats could want a space as hangars become more common across the city. The council tends to put hangars where people ask for them, though, so it may be demand that brings the hangars rather than the other way round, and the true figure could be below the lower estimate.
 
 @@ latent_method
 For each census output area, I count the hangars and the households in flats within 500 metres. Where there is more than one hangar for every 100 of those households, {rate} people want a space for every 100 households. The upper estimate applies that rate to every household in a flat. Like the {want} wanting a space today, it counts people wanting a space, not households. The lower estimate scales it by how much each area cycles to work: {cycle_there}% of people travelling to work cycle in those best supplied areas, against {cycle_all}% for households in flats across the city.

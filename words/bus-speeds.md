@@ -58,7 +58,7 @@ The dashed line is a typical late night journey, for buses and trams alike. The 
 Where a tram could help
 
 @@ tram
-If we assume that trams run every 7 minutes and carry up to 250 people, they could do the work of around 21 buses an hour in each direction. The figures below show how that could reduce delays on some of the key routes in the city.
+If we assume that trams run every 7 minutes and carry up to 250 people, they could do the work of around 21 buses an hour in each direction. That could reduce delays on some of the key routes in the city.
 
 Fewer buses would also help the buses that are left, because buses hold each other up at stops and lights. Each extra bus an hour adds around 2.7 seconds a mile to every other bus on the same road. On the busiest roads into the centre, buses cost each other around 290 hours a week. If a tram took two buses in every three off those roads, the buses left would save around 70 hours a week on top.
 

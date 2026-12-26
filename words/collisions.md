@@ -74,7 +74,7 @@ Method
 @@ method
 The cost of each collision is the Department for Transport's value of preventing it, which covers medical care, lost output and the human cost of a death or life-changing injury. I use the 2025 values for the severity recorded by police, uprated to 2026 prices using the Treasury's GDP deflator forecast for 2026 (3.0%).
 
-The cost of each collision is divided between the people injured, according to how badly each was hurt. In the chart by other party, where no one else was involved, the cost is assigned to the vehicle the injured person was in or on. "Drivers" covers cars, vans, lorries, buses and motorbikes.
+The cost of each collision is divided between the people injured, according to how badly each was hurt. "Drivers" covers cars, vans, lorries, buses and motorbikes.
 
 Junction rankings count collisions within 20 metres of a junction, while the headline totals count all collisions. The "most dangerous" ranking treats fatal and serious collisions equally, because whether a serious crash is fatal can come down to chance.
 

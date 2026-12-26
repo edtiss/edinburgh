@@ -62,7 +62,7 @@ Beatrice's contract is from 2014, when offshore wind was still new. The governme
 
 Two smaller wind farms cost even more. Hywind, off Peterhead, gets about £370 per MWh, and Aberdeen Bay about £290. Hywind was the world's first floating wind farm when it opened in 2017, with only five turbines. Aberdeen Bay opened in 2018, with 11 turbines, as a place to test new offshore technology. Both are on the older certificate scheme, which gives more certificates to newer technology. Hywind gets 3.5 for each MWh and Aberdeen Bay 2.5, while most onshore wind farms get about one. Each certificate is worth about £77.
 
-None of this makes electricity dearer in Edinburgh than elsewhere. That is true of all electricity, not just wind: there is one market price across Great Britain, and the cost of support is spread across everyone's bills. So being supplied by an expensive or a cheap power station does not change what the city pays. Bills do differ a little between regions, but that is because of the cost of the local network.
+None of this makes electricity dearer in Edinburgh than elsewhere: there is one market price across Great Britain, and the cost of support is spread across everyone's bills. So being supplied by an expensive or a cheap power station does not change what the city pays. Bills do differ a little between regions, but that is because of the cost of the local network.
 
 @@ heading_upcoming
 What is coming next
@@ -97,7 +97,7 @@ Once on the network, electricity from one source can't be told apart from any ot
 Limitations
 
 @@ limits
-The model has to make assumptions about how the electricity network is set up. To see how much those assumptions matter, I ran it with a number of different scenarios. Across those scenarios, wind supplied {wind}, nuclear {nuclear} and gas {gas}.
+The model has to make assumptions about how the electricity network is set up. To see how much those assumptions matter, I ran it with several different scenarios. Across those scenarios, wind supplied {wind}, nuclear {nuclear} and gas {gas}.
 
 Nuclear is the least certain figure. It comes from Torness power station in East Lothian, and I have not found any measurements for the power lines next to it. This makes it hard to say how much of its output reaches Edinburgh. For example, if the model is run as though one of the lines next to Torness were switched off, the estimate for nuclear rises from 13% to 22% (using a sample of days from the year).
 

@@ -23,7 +23,7 @@ The data runs from August 2021 to {last}.
 Daily counts
 
 @@ daily
-Every year, numbers fall in the winter and rise again in the spring. Further down, I look at why: mostly the cold and the dark, with rain mattering on the day itself.
+Every year, numbers fall in the winter and rise again in the spring. This is mostly down to the cold and the dark, with rain mattering on the day itself.
 
 @@ chart_daily
 Daily cycle counts on the Omni Centre cycle lane
@@ -44,7 +44,7 @@ Annual cycle traffic on the Omni Centre cycle lane
 Cycle journeys a year, to the nearest 10,000
 
 @@ annual_note
-The counter isn't always online. For the days when data is missing, I impute the expected number. 
+The counter isn't always online. For the days when data is missing, I estimate the expected number. 
 
 @@ heading_day
 Hour by hour
@@ -61,7 +61,7 @@ Average for each hour over the last 12 months; weekdays exclude school and publi
 @@ commuters
 How many of these people are commuting? The counter can't tell, but the morning rush gives a range. At most, it's everyone passing between 6 and 10am on a weekday: about {high} people in {year}. At least, it's that number minus the people riding at the same time on a weekend, when hardly anyone is going to work: about {low}. Even the lower figure is up from {then} in 2022. If most commuters ride home the same way, commuting makes up between a quarter and two-fifths of weekday journeys. Commuting has grown, though not as fast as cycling overall.
 
-These figures only cover people who pass the counter. Some commuters start before 6am or after 10am, and at rush hour many cyclists at the top of Leith Walk don't pass the counter at all (see below), so the real number of commuters on Leith Walk is higher.
+These figures only cover people who pass the counter. Some commuters start before 6am or after 10am, and at rush hour many cyclists at the top of Leith Walk don't pass the counter at all, so the real number of commuters on Leith Walk is higher.
 
 @@ fridays
 Fridays are different. Using the cautious measure, there are about {fri} commuters on a Friday morning, compared with around {midweek} from Tuesday to Thursday. That fits with many people working from home at the end of the week.
@@ -116,7 +116,7 @@ In 2026, a fire at the former Debenhams building on Princes Street stopped the t
 What the counter misses
 
 @@ missed
-Not everyone cycling at the top of Leith Walk passes the counter. When I counted by hand on Thursday 5 September 2024, from 8 to 9am and 5 to 6pm, 43% did not pass it: 26% went to or from York Place and 17% used the road. So the counter probably misses many of the people using the cycle lane at the top of Leith Walk.
+Not everyone cycling at the top of Leith Walk passes the counter. When I counted by hand on Thursday 5 September 2024, from 8 to 9am and 5 to 6pm, 43% did not pass it: 26% went to or from York Place and 17% used the road.
 
 @@ chart_missed
 Where cyclists went at the top of Leith Walk
@@ -133,7 +133,7 @@ On Leith Street the cycle lane runs between the pavement and the bus stops, so b
 Between 2021 and 2025, around {cyclists} million cyclists passed these stops and around {bus} million bus passengers got on or off there, yet no injuries between cyclists and pedestrians were recorded. Transport for London's [2024 safety review](https://content.tfl.gov.uk/bus-stop-bypass-safety-review-2024.pdf) of its own floating bus stops also found the risk of collisions between cyclists and pedestrians to be very low. Over the same period, drivers injured around {ped_hit} pedestrians across Edinburgh, and killed 16.
 
 @@ floating_sources
-The number of cyclists is the counter's total from August 2021 to the end of 2025, with the days it was offline filled in as in the annual chart. The counter is next to the stops, though it misses some of the people cycling past them (see above). The number of bus passengers is my own rough estimate from the timetables, as Lothian Buses refused my request for figures by stop: around {bus_day} people a day getting on or off at the two stops. The collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373).
+The number of cyclists is the counter's total from August 2021 to the end of 2025, with the days it was offline filled in as in the annual chart. The counter is next to the stops, though it misses some of the people cycling past them. The number of bus passengers is my own rough estimate from the timetables, as Lothian Buses refused my request for figures by stop: around {bus_day} people a day getting on or off at the two stops. The collision figures are from police records (STATS19) and a Freedom of Information request to the council (64373).
 
 @@ heading_method
 Method

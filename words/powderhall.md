@@ -33,7 +33,7 @@ Getting to places
 @@ places
 The path would benefit walking and cycling journeys across north Edinburgh, including many commutes. It would also be an excellent location for runners, akin to the Meadows, given the demographics of the neighbouring areas.
 
-Around {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would have the path on their best route there, and around {newhaven} for Newhaven Harbour. See the map for more detail.
+Around {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would have the path on their best route there, and around {newhaven} for Newhaven Harbour.
 
 @@ heading_model
 Method
@@ -47,7 +47,7 @@ I then plotted commutes from the 2022 census twice, with and without the path, a
 
 Drivers are counted as potential walkers if their route is 2.7 km or less, and potential cyclists if it is 6.4 km or less, in line with the 70th percentile of current walking and cycling commutes. 
 
-There are far too many combinations of home and workplace to route every commute, so journeys are sampled: routes run from the 10 most populated census output areas of each neighbourhood to 10 random street junctions in the workplace neighbourhood, giving 100 routes between each pair of neighbourhoods.
+Journeys are sampled, as there are far too many combinations of home and workplace to route every commute. Routes run from the 10 most populated census output areas of each neighbourhood to 10 random street junctions in the workplace neighbourhood, giving 100 routes between each pair of neighbourhoods.
 
 For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey, while being much safer and more pleasant than the road network. 
 

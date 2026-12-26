@@ -55,7 +55,7 @@ Owners
 Owners with a mortgage and owners outright
 
 @@ tenure_owners
-Most of the fall in ownership is among households owning with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers around 800 Edinburgh households a year recently, so small moves from year to year are not meaningful. As a check, I compared it with the census, which counts every household, in 2001, 2011 and 2022, and the two line up well. In 2022 the census gave 60% owned, 23% private rented and 16% social rented for Edinburgh, in line with the survey.
+Most of the fall in ownership is among households owning with a mortgage, down from 42% in 1999 to 29% in 2024. Owning outright stayed close to 29%. The Scottish Household Survey covers around 800 Edinburgh households a year recently, so small moves from year to year are not meaningful. As a check, I compared it with the census, which counts every household, in 2001, 2011 and 2022, and the two line up well. In 2022 the census gave 60% owned, 23% private rented and 16% social rented for Edinburgh.
 
 @@ heading_preference
 Preferred tenure
@@ -100,7 +100,7 @@ Bedrooms
 Do Edinburgh's homes have enough bedrooms for the households living in them? The census checks this against the Bedroom Standard, which gives a bedroom to each couple and to each other person aged 21 or over. Children can share: two under 10, two of the same sex aged 10 to 20, or a child under 10 with an older child of the same sex.
 
 @@ rooms_spare
-On that standard, in 2022 62% of Edinburgh households had at least one bedroom more than they needed, including 24% with two or more, while around 3% had too few. In all there were at least 206,000 spare bedrooms, more than a third of the bedrooms in occupied homes.
+On that standard, 62% of Edinburgh households had at least one bedroom more than they needed in 2022, including 24% with two or more, while around 3% had too few. In all there were at least 206,000 spare bedrooms, more than a third of the bedrooms in occupied homes.
 
 @@ chart_rooms
 Bedrooms compared with need
@@ -139,7 +139,7 @@ Housing by ward
 Tenure and bedrooms for each Edinburgh council ward, Scotland's Census 2022.
 
 @@ wards_intro
-Tenure differs a great deal by ward. Private renting is {rent_top}% of households in {rent_top_ward} but {rent_bottom}% in {rent_bottom_ward}, and owning outright ranges from {own_bottom}% in {own_bottom_ward} to {own_top}% in {own_top_ward}.
+Tenure differed a great deal by ward in 2022. Private renting was {rent_top}% of households in {rent_top_ward} but {rent_bottom}% in {rent_bottom_ward}, and owning outright ranged from {own_bottom}% in {own_bottom_ward} to {own_top}% in {own_top_ward}.
 
 @@ chart_wards_tenure
 Households by tenure and ward, ordered by private renting
@@ -157,7 +157,7 @@ Households with too few bedrooms, by ward
 Share of households, 2022 census; bedroom standard as in the census occupancy rating
 
 @@ wards_note
-Wards are built from census output areas, each placed in the ward most of its households' postcodes fall in. The census occupancy rating counts bedrooms against the number the household needs under the Bedroom Standard, as on the main Housing page.
+Wards are built from census output areas, each placed in the ward most of its households' postcodes fall in. The census occupancy rating counts bedrooms against the number the household needs under the Bedroom Standard.
 
 @@ wards_link
 Ward results are on their own page: [housing by ward](wards.qmd).

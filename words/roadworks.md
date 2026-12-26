@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ status
-**Work in progress.** This page is a draft: the figures may change as I check them. How they are worked out is under Method at the bottom.
+**Work in progress.** This page is a draft: the figures may change as I check them.
 
 @@ option_all
 Last 12 months

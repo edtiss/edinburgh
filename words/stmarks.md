@@ -64,11 +64,11 @@ Places with at least 5,000 residents crossing the footbridge today. Shares are o
 Method
 
 @@ model
-OpenStreetMap marks the closed footbridge as disused. I added it back for the open case and compared the best routes with and without it, from every census output area in Edinburgh (2022 population, all ages) to {places} places. These are social and leisure routes, so the model assumes people favour quiet and traffic-free ways over busy roads, as long as that adds no more than around a fifth to the shortest route, plus 150 metres. It treats the network the same way as my Powderhall path analysis.
+OpenStreetMap marks the closed footbridge as disused. I added it back for the open case and compared the best routes with and without it, from every census output area in Edinburgh (2022 population, all ages) to {places} places. These are social and leisure routes, so the model assumes people favour quiet and traffic-free ways over busy roads, as long as that adds no more than around a fifth to the shortest route, plus 150 metres.
 
 **Hills.** Cycle routes take account of hills, using a Scottish Government laser survey of ground height, with a height every 8 metres. Each climb counts for three times the time it costs, because people who cycle will go further to avoid one: [a GPS study in Portland](https://doi.org/10.1016/j.tra.2012.07.005) found this, and [CycleStreets](https://www.cyclestreets.net/help/journey/routing/) plans routes in a similar way. How much a climb slows people comes from [a study of commuters in Leeds](https://mcstrmi.org/wp-content/uploads/2024/09/Parkin-and-Rotheram-Paper-on-Cycling-Speed-Manuscript.pdf). Walking routes do not count hills.
 
-Each resident is counted once per place: on foot if the walk is {walk_limit} km or less, otherwise by bike if the ride is {cycle_limit} km or less. These limits are 25% above the 70th percentile of current walking and cycling commutes.
+Each resident is counted once per place: on foot if the walk is {walk_limit} km or less, otherwise by bike if the cycle ride is {cycle_limit} km or less. These limits are 25% above the 70th percentile of current walking and cycling commutes.
 
 The old railway bridge nearby, on the line of the proposed Powderhall path, is gated, so it and the informal tracks around it are left out of the main results; the Powderhall section above adds the path. The commuting figures use the same census journeys and routes as the Powderhall analysis: safer routes by bike and the shortest routes on foot.
 
