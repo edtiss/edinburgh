@@ -8,15 +8,15 @@ edtiss/Edinburgh
 powderhall
 
 @@ disclaimer
-This website contains independent analysis undertaken in a personal capacity, using publicly available data that anyone can access. All views, findings and conclusions are my own and do not represent those of my employer or any other organisation.
+This website contains independent analysis undertaken in a personal capacity, using publicly available data that anyone could access. All findings and conclusions are my own and do not represent those of my employer or any other organisation.
 
-The analysis presented here is indicative only and subject to error. Others will have access to subject matter expertise, better data, and quality assurance processes; decisions should be based on their work.
+The analysis presented here is indicative only and subject to error. Others will have access to subject matter expertise, better data, and quality assurance processes; decisions should always be based on their work.
 
 @@ outro
-Please feel free to reuse any of my analysis, giving credit to Edward Tissiman or @edtiss. Most charts can be easily copied into documents, and maps can be linked to. More about me is on the [About](about.qmd) page, and every dataset used is listed under [Data sources](sources.qmd). If additional detail or further analysis would be helpful, please get in touch.
+Please feel free to use any of my analysis, giving credit to Edward Tissiman or @edtiss. I can help with clarification, caveats, and additional bespoke analysis. Every dataset used is listed under [Data sources](sources.qmd).
 
 @@ card_floating
-No injuries between cyclists and pedestrians recorded at Leith Street's floating bus stops.
+No pedestrians recorded as injured by cyclists at Leith Street's floating bus stops.
 
 @@ card_pavement
 Pedestrians injured on pavements: drivers v cyclists.
@@ -25,7 +25,7 @@ Pedestrians injured on pavements: drivers v cyclists.
 The total cost of road collisions in Edinburgh. 
 
 @@ card_leith
-Cycling on the Omni Centre cycle lane, compared with 2022.
+Cycling on the Omni Centre cycle lane compared with 2022.
 
 @@ card_powderhall_people
 People living within a five-minute cycle of the proposed Powderhall path.
@@ -40,13 +40,13 @@ City-centre car commutes with a ready alternative.
 All car commutes into Edinburgh with an alternative option available.
 
 @@ card_hangars
-People who want a spot in a cycle hangar; around {spaces} spaces provided.
+People who want a spot in a cycle hangar; only around {spaces} spaces provided.
 
 @@ card_near_walk
 Households that can meet their basic needs within a 10-minute walk.
 
 @@ card_near_cycle
-Households currently in a 20-minute neighbourhood, cycling.
+Households currently in a 20-minute neighbourhood (when using a bicycle).
 
 @@ card_low_traffic
 Households living on a low traffic street (experimental).

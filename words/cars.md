@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Data: 2022 census
 
 @@ title
-Almost two in five Edinburgh households have no car or van
+Almost two in five Edinburgh households have no car
 
 @@ subtitle
 Which parts of the city have the most households without a car, and how many cars are driven to work.
@@ -47,7 +47,7 @@ Share of households with no car, 2022 census output areas grouped by how many ho
 Cars and commuting
 
 @@ commute
-{drivers} Edinburgh residents drive to work, equivalent to {drivers_pct}% of the {cars} cars and vans their households own. Even if each driver commuted in a different car, at least {unused_pct}% of cars and vans, {unused}, are not driven to work. Some will be used for other journeys, some for deliveries or other work, and some will not be used often. Another {passengers} people travel to work as a passenger in a car or van or by taxi.
+{drivers} Edinburgh residents drove to work in 2022, equivalent to {drivers_pct}% of the {cars} cars and vans their households own. Even if each driver commuted in a different car, at least {unused_pct}% of cars and vans, {unused}, are not driven to work, though this proportion has likely fallen since then, as fewer people now work from home. Some will be used for other journeys, some for deliveries or other work, and some will not be used often. Another {passengers} people travel to work as a passenger in a car or van or by taxi.
 
 @@ chart_commute
 Cars and vans owned, and how many are driven to work, by ward

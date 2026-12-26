@@ -78,4 +78,8 @@ for (v in views) {
 cat("\n", say("wards_note"), "\n", sep = "")
 ```
 
+## `r say("heading_wards_potential")`
+
+`r say("wards_potential")`
+
 [Back to commuting](index.qmd)

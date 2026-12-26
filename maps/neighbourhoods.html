@@ -63,7 +63,7 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
   var SHOWS = {
     near: { name: "20-minute" },
     ltn:  { name: "Low traffic", light: ED.light.series[0], dark: ED.dark.series[0], on: "#fff", a: 13, b: 13 },
-    both: { name: "Both", light: ED.light.series[2], dark: ED.dark.series[2], on: "#fff", a: 14, b: 15 }
+    both: { name: "Both", light: ED.light.series[2], dark: ED.dark.series[2], on: "#fff", onDark: "#1b2127", a: 14, b: 15 }
   };
   var show_ = "near";
   var current = function () { return show_ === "near" ? LEVELS[level] : SHOWS[show_]; };
@@ -95,6 +95,7 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
   var areas = L.layerGroup().addTo(map), extra = L.layerGroup().addTo(map), spot = L.layerGroup().addTo(map);   // area dots; places and lines; the one picked in the list
 
   var tone = function () { return current()[dark ? "dark" : "light"]; };
+  var ink = function (l) { return dark && l.onDark || l.on; };   // text on a button filled with that colour: some are white in the dark
   function colour(x) {                       // grey (none) to the test's colour (all)
     var from = dark ? "#4d5258" : "#d2d2d2", to = tone(), t = Math.max(0, Math.min(1, x));
     var h = function (c, k) { return parseInt(c.substr(1 + 2 * k, 2), 16); };
@@ -351,10 +352,10 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
   function clear() { sel = null; $("#pc").value = ""; refresh(); map.setView([55.94, -3.22], 11.5); }
 
   function style() {
-    root.style.setProperty("--level", tone()); root.style.setProperty("--on-level", LEVELS[level].on);
+    root.style.setProperty("--level", tone()); root.style.setProperty("--on-level", ink(current()));
     root.querySelectorAll("[data-level]").forEach(function (b) {
       var l = LEVELS[b.dataset.level];
-      b.style.setProperty("--c", l[dark ? "dark" : "light"]); b.style.setProperty("--on", dark && l.onDark || l.on);
+      b.style.setProperty("--c", l[dark ? "dark" : "light"]); b.style.setProperty("--on", ink(l));
       b.setAttribute("aria-pressed", String(b.dataset.level === level));
     });
     // cycle hangars are always a walk
@@ -365,7 +366,7 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
     root.querySelectorAll("[data-show]").forEach(function (b) {
       var v = b.dataset.show === "near" ? LEVELS[level] : SHOWS[b.dataset.show];
       b.setAttribute("data-level-colour", ""); b.style.background = b.dataset.show === show_ ? v[dark ? "dark" : "light"] : "";
-      b.style.color = b.dataset.show === show_ ? v.on : ""; b.setAttribute("aria-pressed", String(b.dataset.show === show_));
+      b.style.color = b.dataset.show === show_ ? ink(v) : ""; b.setAttribute("aria-pressed", String(b.dataset.show === show_));
     });
   }
   function setLevel(k) { level = k; style(); refresh(true); }
