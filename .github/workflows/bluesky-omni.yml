@@ -1,4 +1,4 @@
-# Each day: if Cycling Scotland has a newer Omni Centre count than the last post, post it to Bluesky.
+# Each day: post every Omni Centre count from Cycling Scotland that is not yet on Bluesky, oldest first.
 # Needs the repository secrets BLUESKY_HANDLE and BLUESKY_APP_PASSWORD.
 name: Post Omni Centre count to Bluesky
 on:

@@ -120,34 +120,31 @@ before <- sum(hourly[seq_len(first)])
 stopifnot(before + length(passed) == day$count)
 finish <- max((24 - first) * per_hour, riders$start + longest / riders$speed)
 
-# ---- weather, stylised: each kind has its own tint; rain and snow in proportion to the fall; all drift with the wind ----
+# ---- weather, stylised: rain and snow in proportion to the fall, drifting with the wind; no wash over the map ----
 if (!is.null(wx)) {
   toward <- (wx$from + 180) * pi / 180; wind <- c(sin(toward), -cos(toward))      # screen y points down
   snow <- grepl("snow", wx$sky); wet <- !snow && wx$rain > 0
-  many <- if (snow) 250 else if (wet) min(700, round(50 + 45 * wx$rain)) else 0
+  many <- if (snow) 90 else if (wet) min(180, round(20 + 12 * wx$rain)) else 0
   drops <- data.frame(x = runif(many, 0, width), y = runif(many, 0, height))
-  # a light grey-blue when it is dull; no wash on sunny days
-  tint <- if (grepl("sunny", wx$sky)) NA else if (wx$sky == "fog") "#FFFFFF99" else if (snow) "#76767630" else
-          if (wx$sky %in% c("cloudy", "drizzle")) "#7676761C" else "#76767638"
 }
 draw_weather <- function(t) {
   if (is.null(wx)) return(invisible())
-  rect(0, 0, width, height, col = tint, border = NA)
   move <- function(p, speed, fall) list(x = (p$x + t * speed * wind[1]) %% width, y = (p$y + t * (speed * wind[2] + fall)) %% height)
   if (!nrow(drops)) return(invisible())
   if (snow) {
     r <- move(drops, wx$wind, 28)
-    points(r$x, r$y, pch = 16, cex = 1.5, col = "#FFFFFFEE")
+    points(r$x, r$y, pch = 16, cex = 1.5, col = "#5B8FA8AA")
   } else {
     r <- move(drops, wx$wind * 3, 170)
     vx <- wx$wind * 3 * wind[1]; vy <- wx$wind * 3 * wind[2] + 170; v <- sqrt(vx^2 + vy^2)
     long <- if (wx$sky == "drizzle") 6 else 11
-    segments(r$x, r$y, r$x - long * vx / v, r$y - long * vy / v, col = "#155F8388", lwd = 3.5)
+    segments(r$x, r$y, r$x - long * vx / v, r$y - long * vy / v, col = "#155F8344", lwd = 2.5)
   }
 }
 # ---- design: header and footer on paper, map between them, nothing written over the riders ----
 # Bluesky serves video at 720 pixels wide at most, and often 360: keep type, dots and lines large
-paper <- ed_colours$light$page; ink <- ed_colours$light$text; muted <- pal[["charcoal"]]; rule <- ed_colours$light$panel
+# the video is on plain white with neutral greys, not the site's off-white
+paper <- pal[["white"]]; ink <- ed_colours$light$text; muted <- pal[["charcoal"]]; rule <- "#E4E4E4"
 sans <- "sans"
 # Source Sans, the site's text face, copied into fonts/SourceSans
 source_sans <- function(x) file.path("fonts/SourceSans", x)
@@ -155,7 +152,7 @@ if (file.exists(source_sans("SourceSansPro.ttf"))) {
   systemfonts::register_font("Source Sans edtiss", plain = source_sans("SourceSansPro.ttf"), bold = source_sans("SourceSansProBold.ttf"))
   sans <- "Source Sans edtiss"
 }
-size <- 1080; k <- size / width; H <- 2 * round(height * k / 2); head_px <- 170; foot_px <- 256
+size <- 1080; k <- size / width; H <- 2 * round(height * k / 2); head_px <- 170; foot_px <- 368
 top <- -head_px / k; bottom <- height + foot_px / k
 out <- "projects/picardy/animation"
 dir.create(file.path(out, "frames"), recursive = TRUE, showWarnings = FALSE)
@@ -206,12 +203,13 @@ open_png(file.path(out, "background.png"))
 shapes <- function(p, fill) for (m in pts(p)) polygon(m, col = fill, border = NA)
 strokes <- function(p, colour, w) for (m in pts(p)) lines(m, col = colour, lwd = w * k * 0.75)
 rect(0, 0, width, height, col = paper, border = NA)
-shapes(green, "#8A904533"); shapes(plaza, "#D6D6CE66"); shapes(land, rule)
-strokes(foot, rule, 0.9); strokes(road, pal[["white"]], 6.5); strokes(tram, "#76767666", 0.9); strokes(lane, "#5B8FA866", 3.4)
+# only buildings, streets and cycle lanes: no greenery, pavements or tram lines
+shapes(land, "#EFEFEF")
+strokes(road, "#F4F4F4", 6.5); strokes(lane, "#5B8FA844", 3.4)
 label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 23 / 12, col = "#58593FB0", font = 1, family = sans)
 label(-3.18548, 55.95722, "Leith Walk", -40); label(-3.18786, 55.95650, "York Place", -14)
-label(-3.18712, 55.95574, "Leith Street"); label(-3.18690, 55.95694, "Picardy Place", -17)
-label(-3.18560, 55.95622, "Omni Centre"); label(-3.18797, 55.95712, "Broughton St", 52)
+label(-3.18712, 55.95574, "Leith Street")
+label(-3.18560, 55.95622, "Omni Centre")
 invisible(dev.off())
 bg <- png::readPNG(file.path(out, "background.png"), native = TRUE)
 
@@ -233,7 +231,6 @@ frame <- function(t, file) {
 
   # header and footer cover anything that has strayed off the map
   rect(0, top, width, 0, col = paper, border = NA); rect(0, height, width, bottom, col = paper, border = NA)
-  stroke(0, head_px, size, head_px, rule, 1.5); stroke(0, head_px + H, size, head_px + H, rule, 1.5)
   say(48, 82, "Cycling past the Omni Centre", 50, face = 2)
   say(48, 130, date_text, 30, muted)
   if (!is.null(wx)) {
@@ -241,22 +238,44 @@ frame <- function(t, file) {
     say(size - 48, 130, temp, 30, muted, side = 1)
     icon(size - 48 - strwidth(temp, cex = 30 / 12, family = sans) * k - 56, 108)
   }
+  # over the map's empty corners: the day's total, bottom right, and the key, bottom left
   base <- head_px + H
-  say(48, base + 98, fmt(before + sum(passed <= t)), 92, col[["counter"]], face = 2)
-  say(50, base + 136, "passed the counter", 27, muted)
+  panel <- function(x1, y1, x2, y2) rect(X(x1), Y(y2), X(x2), Y(y1), col = "#FFFFFFF2", border = NA)
+  panel(836, base - 126, size - 24, base - 24)
+  say(size - 48, base - 68, fmt(before + sum(passed <= t)), 60, col[["counter"]], face = 2, side = 1)
+  say(size - 48, base - 40, "cyclists counted", 21, muted, side = 1)
+  panel(24, base - 176, 356, base - 24)
+  key <- function(y, colour, label) { points(X(52), Y(y - 9), pch = 16, cex = 1.9, col = colour); say(74, y, label, 25) }
+  key(base - 134, col[["counter"]], "Counted")
+  key(base - 94, col[["york"]], "York Place (estimate)")
+  key(base - 54, col[["road"]], "Road (estimate)")
+
+  # the day, hour by hour, across the full width: one dot for each counted rider, flashing as they pass
   if (clock) {
-    now <- first + floor(t / per_hour)
-    say(size - 48, base + 98, if (now >= 24) "00:00" else sprintf("%02d:00", now), 92, ink, face = 2, side = 1)
-    # the day from 6am to midnight, filling as it goes
-    right <- size - 48; left <- right - 232
-    stroke(left, base + 126, right, base + 126, rule, 6)
-    stroke(left, base + 126, left + (right - left) * min(1, t / ((24 - first) * per_hour)), base + 126, ink, 6)
+    x0 <- 48; x1 <- size - 48; y1 <- base + 282; tall <- 200
+    hours <- hourly[(first + 1):24]; peak <- max(1, hours)
+    per_row <- max(2, ceiling(peak / 30)); pitch <- min(6.6, tall / ceiling(peak / per_row))
+    wide <- (x1 - x0) / (24 - first)                                   # one hour
+    gx <- function(h) x0 + wide * (h - first)
+    say(x0, base + 48, "Counted each hour", 30, face = 2)
+    stroke(x0, y1, x1, y1, rule, 2)
+    for (h in c(6, 9, 12, 15, 18, 21, 24))
+      say(gx(h), y1 + 32, sprintf("%02d:00", h %% 24), 22, muted, side = (h - first) / (24 - first))
+    at <- sort(passed); at <- at[at <= t]
+    if (length(at)) {
+      hr <- floor(at / per_hour); i <- ave(at, hr, FUN = seq_along) - 1   # hour, and place in that hour's stack
+      dx <- gx(first + hr) + wide / 2 + min(5.6, 0.82 * wide / per_row) * (i %% per_row - (per_row - 1) / 2)
+      dy <- y1 - pitch * (i %/% per_row + 0.7)
+      new <- pmax(0, 1 - (t - at) / 0.35)                                # 1 as the rider passes, fading to 0
+      points(X(dx), Y(dy), pch = 16, cex = 0.62, col = col[["counter"]])
+      on <- new > 0
+      if (any(on)) points(X(dx[on]), Y(dy[on]), pch = 16, cex = 0.62 + 1.3 * new[on],
+                          col = grDevices::adjustcolor(pal[["blue_light"]], 0.7))
+    }
   }
-  stroke(48, base + 166, size - 48, base + 166, rule, 1.5)
-  key <- function(x, colour, label) { points(X(x), Y(base + 198), pch = 16, cex = 1.9, col = colour); say(x + 22, base + 207, label, 25) }
-  key(58, col[["counter"]], "Past the counter"); key(330, col[["york"]], "York Place lane"); key(590, col[["road"]], "On the road")
-  say(size - 48, base + 207, "@edtiss", 25, ink, face = 2, side = 1)
-  say(48, base + 241, "Routes are estimates. Cycling Scotland, Open-Meteo, \u00a9 OpenStreetMap.", 19, muted)
+
+  say(48, base + 350, "Routes are estimates. Cycling Scotland, Open-Meteo, \u00a9 OpenStreetMap.", 19, muted)
+  say(size - 48, base + 350, "@edtiss", 25, ink, face = 2, side = 1)
   invisible(dev.off())
 }
 
