@@ -16,7 +16,7 @@ The analysis presented here is indicative only and subject to error. Others will
 Please feel free to use any of my analysis, giving credit to Edward Tissiman or @edtiss. I can help with clarification, caveats, and additional bespoke analysis. Every dataset used is listed under [Data sources](sources.qmd).
 
 @@ card_floating
-No pedestrians recorded as injured by cyclists at Leith Street's floating bus stops.
+No pedestrian injuries recorded at Leith Street's floating bus stops.
 
 @@ card_pavement
 Pedestrians injured on pavements: drivers v cyclists.
