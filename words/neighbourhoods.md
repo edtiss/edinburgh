@@ -27,7 +27,7 @@ These low traffic areas are my own experimental estimate using OpenStreetMap dat
 @@ ltn
 In a low traffic neighbourhood, drivers cannot use residential streets as a short cut: either there is no way through, or such a detour wouldn’t save much time. I estimate that around {ltn} households ({ltn_pct}%) live on a street like this.
 
-Areas built before the car were not usually designed this way, though the oldest low traffic neighbourhood in Scotland is in Edinburgh (Shaw's Street in Pilrig, from 1850), and some Roman settlements such as Pompeii were designed as such too. Estates built since the car arrived almost always are, with dead ends, cul-de-sacs and filters. In some places this layout also makes walking and cycling routes less direct, so a quiet street can be further from the shops and services that a 20-minute neighbourhood needs.
+Areas built before the car were not usually designed this way, though the oldest low traffic neighbourhood in Scotland is in Edinburgh (Moray Place and Great Stuart Street), and some Roman settlements such as Pompeii were designed as such too. Estates built since the car arrived almost always are, with dead ends, cul-de-sacs and filters. In some places this layout also makes walking and cycling routes less direct, so a quiet street can be further from the shops and services that a 20-minute neighbourhood needs.
 
 @@ finding_ltn
 of households live on a low traffic street
