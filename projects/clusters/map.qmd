@@ -1,7 +1,7 @@
 ---
 words-version: 64f9949eeb236de32ada042ebdcc05d8
 title: "Clusters"
-description: "Edinburgh's small areas in two to five clusters, by how people live and get around."
+description: "Which parts of Edinburgh are most alike, based on how people live and get around."
 page-layout: full
 toc: false
 body-classes: map-page

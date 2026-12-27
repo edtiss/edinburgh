@@ -91,7 +91,6 @@ Limitations
 - I have not estimated how a zone would affect traffic, or whether it would push traffic onto other roads.
 - Commuting is only part of the traffic. Deliveries, shopping trips and people driving through are not included.
 - Some of the extra time is not down to traffic, because buses also stop for longer when more people get on. Where buses have their own lane, other traffic may be even slower.
-- The boundaries depend on the limits I have chosen, and different ones would move them.
 - I have not looked at cost, charges, exemptions, or who would pay.
 
 @@ map_intro

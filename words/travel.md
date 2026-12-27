@@ -43,7 +43,7 @@ Other cities are very different. Almost all trips to Greater Manchester are by t
 Where the flights go
 
 @@ flights
-London Heathrow is still the busiest route from Edinburgh Airport, followed by {second} and {third}. In total, {routes} routes had more than 5,000 passengers in 2025.
+London Heathrow is still the busiest route from Edinburgh Airport, followed by {second} and {third}.
 
 @@ chart_routes
 Heathrow, Dublin and Amsterdam are the busiest routes

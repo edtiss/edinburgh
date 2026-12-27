@@ -5,7 +5,7 @@ pagetitle: "Parking"
 subtitle: "Parking offences and fines in Edinburgh."
 body-classes: calm
 categories: [Parking]
-description: "Parking in Edinburgh: coming soon."
+description: "Where parking problems are reported in Edinburgh, and where the rules are enforced."
 ---
 
 ```{r setup}

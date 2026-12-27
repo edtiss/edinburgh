@@ -25,11 +25,11 @@ front_page <- function(lead = "powderhall") {
     story("cars", "Transport", minor = TRUE),
     story("bus-speeds", "Transport", map = TRUE, minor = TRUE),
     story("congestion-zone", "Transport", map = TRUE, minor = TRUE),
-    story("cycling-wins", "Transport", map = TRUE, minor = TRUE, headline = "For short trips in central Edinburgh, a bicycle is quicker than the bus"),
+    story("cycling-wins", "Transport", map = TRUE, minor = TRUE, headline = "For short trips in central Edinburgh, cycling is quicker than the bus"),
     story("travel", "Transport", map = TRUE, minor = TRUE),
     story("picardy-junction", "Transport", minor = TRUE),
     story("parking", "Parking", soon = TRUE),
-    story("roadworks", "Transport", map = TRUE, minor = TRUE, headline = "Hundreds of stretches of Edinburgh road were dug up three or more times in a year"),
+    story("roadworks", "Transport", map = TRUE, minor = TRUE, headline = "Hundreds of places in Edinburgh had roadworks on three or more occasions in a year"),
     story("justeat", "Hire bikes", soon = TRUE))
 
   esc <- function(x) gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE)

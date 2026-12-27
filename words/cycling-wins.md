@@ -64,7 +64,7 @@ Method
 
 You don't need to be a fast cyclist. At 8 mph, and with three minutes to lock up, cycling is still quicker for around {hard} of trips of up to four miles.
 
-**Central Edinburgh.** I use the area where buses are held up the most, which covers around {sqkm} square kilometres. Cycling was also quicker at rush hour in the nine other areas I tried, both smaller and larger.
+**Central Edinburgh.** I use the area where buses are held up the most, which covers around {sqkm} square kilometres.
 
 @@ heading_limits
 Limitations

@@ -7,7 +7,7 @@ date: 2026-12-12
 date-modified: 2026-11-19
 body-classes: calm
 categories: [Rail, Flights]
-description: "Flights and trains to and from Edinburgh: routes, destinations and how rail compares with air to London."
+description: "Where people travel to and from Edinburgh by plane and by train, including to London."
 ---
 
 ```{r setup}

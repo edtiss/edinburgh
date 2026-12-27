@@ -40,7 +40,7 @@ Voi Bikes
 @@ voi
 Voi has run Edinburgh's hire bikes since September 2025. I have asked for its trip data several times, without success. The council can't help either, because it told me that it does not hold the data ([Freedom of Information request 62471](../../sources.qmd)).
 
-Knowing how, where and when people use hire bikes would show where there is demand for cycling in Edinburgh. There is a real public interest in sharing this data, and I will keep asking for it.
+There is a real public interest in sharing this data, and I will keep asking for it.
 
 @@ heading_method
 Method

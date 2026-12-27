@@ -6,7 +6,7 @@ subtitle: "Where traffic is slowest, and where most drivers could travel another
 date: 2026-12-19
 body-classes: calm
 categories: [Buses, Commuting, Traffic]
-description: "Bus timetables and census commuting point to the same part of Edinburgh."
+description: "Where traffic is slowest in Edinburgh, and where most drivers could travel another way."
 ---
 
 ```{r setup}

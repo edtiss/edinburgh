@@ -6,7 +6,7 @@ subtitle: "What would change if the junction were rebuilt around the tram stop."
 date: 2026-12-12
 body-classes: calm
 categories: [Cycling, Walking]
-description: "How many times people have to stop at Picardy Place in Edinburgh, and what a simpler junction might change."
+description: "How a simpler Picardy Place could mean fewer stops for pedestrians and cyclists."
 ---
 
 ```{r setup}

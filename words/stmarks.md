@@ -57,8 +57,6 @@ Relatively few people need the bridge to get to work. It is on the best route fo
 
 For most of them the diversion is short: around {cycle_extra} metres further on average for those cycling to work, and {walk_extra} for those walking. However, around {over250} people who cycle, or could, would have to go more than 250 metres further.
 
-Commuting is only part of how the bridge is used, but it is the only part that the census covers.
-
 @@ heading_powderhall
 Would the Powderhall path help?
 

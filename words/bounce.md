@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-A quarter of the cycle routes I tested in Edinburgh are seriously uncomfortable, including Leith Walk
+A quarter of the cycle routes I tested in Edinburgh are uncomfortable, including Leith Walk
 
 @@ subtitle
 Which of Edinburgh's cycle paths are smooth, and which are bumpy.

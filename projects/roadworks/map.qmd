@@ -1,7 +1,7 @@
 ---
 words-version: 36d0d1546906670be55ee8a4ac9f1087
 title: "Roadworks: interactive map"
-description: "Where Edinburgh's roadworks were in the last 12 months and are now, by days of works or number of times."
+description: "See where Edinburgh's roadworks are now, and where they have been in the last 12 months."
 page-layout: full
 toc: false
 body-classes: map-page

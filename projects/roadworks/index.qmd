@@ -7,7 +7,7 @@ date: 2026-12-12
 date-modified: 2026-12-10
 body-classes: calm
 categories: [Roads]
-description: "Edinburgh roadworks in the last 12 months and live now: jobs, days of works, repeat works, and pavement against carriageway."
+description: "Who is responsible for Edinburgh's roadworks, how long they last, and which places are dug up again and again."
 ---
 
 ```{r setup}
