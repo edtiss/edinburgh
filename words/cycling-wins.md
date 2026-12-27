@@ -26,7 +26,7 @@ minutes to travel the same distance by bus in the evening rush hour
 In the evening rush hour, buses in the middle of Edinburgh average only around {mph} mph, including stops. Cycling is quicker because cyclists can pass the queues, and don't have to pull in at every stop.
 
 @@ chart_hours
-Cycling is quicker than the bus all day
+Cycling across central Edinburgh is quicker than the bus all day
 
 @@ chart_hours_sub
 Minutes to travel three miles across central Edinburgh on a weekday, by hour
@@ -50,7 +50,7 @@ Cycling to work takes around half as long as the bus
 Minutes from home to work in central Edinburgh in the morning rush hour, by distance
 
 @@ ride
-Cycling is quicker for almost every one of these commutes. For around {share} of them, it takes less time than the bus ride alone.
+Cycling is quicker for almost every one of these commutes. For around {share} of them, it takes less time even before taking into account walking to stops and waiting for the bus.
 
 @@ heading_method
 Method
@@ -70,7 +70,7 @@ You don't need to be a fast cyclist. At 8 mph, and with three minutes to lock up
 Limitations
 
 @@ limits
-- Quicker is not always better. The bus is dry, needs no effort, and works for people who cannot cycle or do not feel safe doing so.
+- Quicker is not always better. The bus works for people who cannot cycle or do not feel safe doing so.
 - The cycling speeds are not from Edinburgh. The Leeds study followed only 16 people, most of them experienced, so hills may slow other cyclists down more.
 - I only include trips with a direct bus.
 - Nine weekdays in December may not be typical of the rest of the year.

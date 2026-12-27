@@ -2,7 +2,7 @@ Change any wording you like. Keep anything in {curly brackets}: it is replaced w
 Each piece starts with a line beginning @@ . Leave those lines as they are.
 
 @@ title
-Traffic is slowest in the city centre, where most drivers could travel another way
+Traffic is slowest in the city centre - which is also where most drivers could take the bus, walk or cycle
 
 @@ subtitle
 Where a congestion zone could make sense in Edinburgh.
@@ -14,7 +14,7 @@ Data: 2022 census, adjusted to 2024, and December 2026 timetables
 Experimental. These zones are my own illustrations, not proposals by the council or Lothian Buses.
 
 @@ map_link
-See where a congestion zone might go.
+See where a congestion zone could work in Edinburgh.
 
 @@ finding_slow
 extra minutes to travel a mile in the evening rush hour, twice as many as elsewhere
@@ -26,7 +26,7 @@ of people who drive to work in the core zone could travel another way
 miles from home to work for a typical driver with no alternative
 
 @@ intro
-A congestion zone makes most sense where traffic is slow and most drivers have another way to travel. In Edinburgh, bus timetables and census data both point to the same part of the city. I have used them to draw two possible zones: a small core zone, and a larger extended one.
+A congestion zone makes most sense where traffic is slow and most drivers have another way to travel into the city centre. In Edinburgh, bus timetables and census data both point to the same part of the city. I have used them to draw two possible zones: a small core zone, and a larger extended one.
 
 @@ heading_slow
 Traffic is slowest in the centre
@@ -56,7 +56,7 @@ Share of car commuters who could walk, cycle or take public transport, by where 
 Those without an alternative tend to live far away
 
 @@ far
-Only around {none} people who drive to work in the core zone have no alternative, and they tend to have a long way to travel: a typical one lives around {miles} miles away. Around three in five live beyond even the neighbouring council areas, and only {city} live in Edinburgh.
+Only around {none} people who drive to work in the core zone have no alternative, and they tend to be those travelling from far outside Edinburgh: a typical one lives around {miles} miles away. Around three in five live beyond even the neighbouring council areas, and only {city} live in Edinburgh.
 
 @@ chart_homes
 Most drivers with no alternative come from far away
@@ -68,9 +68,9 @@ People who drive to work in the core zone, by where they live, 2024
 Two possible zones
 
 @@ zones
-In the core zone, traffic is slow and at least three quarters of drivers could travel another way. The extended zone includes areas where just over half of them could, such as Stockbridge, Broughton, Fountainbridge, Marchmont and the Southside.
+In the core zone, traffic is slow and at least three quarters of drivers have an alternative option available. The extended zone includes areas where just over half of them do, such as Stockbridge, Broughton, Fountainbridge, Marchmont and the Southside.
 
-The core zone is very similar to Edinburgh's existing Low Emission Zone, even though I did not use that to draw it. Around {lez} of the Low Emission Zone falls inside it. Therefore, a small congestion zone of a similar size could target both the slowest traffic and the car journeys that are easiest to avoid.
+The core zone happens to be very similar to Edinburgh's existing Low Emission Zone. Around {lez} of the Low Emission Zone falls inside it. It might make sense from a cost-benefit perspective to use the existing infrastructure to form this zone.
 
 @@ heading_method
 Method
@@ -78,9 +78,9 @@ Method
 @@ method
 **Slow traffic.** I compare how long the timetable allows between neighbouring bus stops in the daytime with how long it allows late at night, for every weekday Lothian journey. The difference is the extra time that buses are given, mostly to get through traffic.
 
-**Avoidable car commutes.** These figures come from the 2022 census, adjusted to 2024, and use the same method as the [commuting page](../commuting/index.html). The core zone is smaller than the city centre on that page, so the figures are slightly different. Distances from home to work are in a straight line.
+**Avoidable car commutes.** These figures come from the 2022 census, adjusted to 2024, and use the same method as the [commuting page](../commuting/index.html).
 
-**Drawing the zones.** I split the city into blocks between its main roads. I include a block if at least half of it is in the slowest part of the city, and if enough of the people who drive to work there could travel another way: 75% for the core zone and 55% for the extended one. I then tidy up the edges, so that each zone is a single area bounded by main roads.
+**Drawing the zones.** I split the city into blocks between its main arterial roads. I include a block if at least half of it is in the slowest part of the city, and if enough of the people who drive to work there could travel another way: 75% for the core zone and 55% for the extended one. I then tidy up the edges, so that each zone is a single area bounded by main roads.
 
 **Low Emission Zone.** I drew this from the streets listed on the [council's page](https://www.edinburgh.gov.uk/low-emission-zone/lez-works/1), so it may differ slightly from the official boundary.
 
@@ -90,8 +90,7 @@ Limitations
 @@ limits
 - I have not estimated how a zone would affect traffic, or whether it would push traffic onto other roads.
 - Commuting is only part of the traffic. Deliveries, shopping trips and people driving through are not included.
-- Some of the extra time is not down to traffic, because buses also stop for longer when more people get on. Where buses have their own lane, other traffic may be even slower.
-- I have not looked at cost, charges, exemptions, or who would pay.
+- Some of the extra time is not down to traffic, because buses also stop for longer when more people get on.
 
 @@ map_intro
 Switch between where traffic is slow and where car commutes are avoidable, then add the zones to compare them.
