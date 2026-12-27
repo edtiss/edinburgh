@@ -67,6 +67,8 @@ The best argument for the triangle was buses. The council said that about 3,000 
 
 My design is different from the one the council rejected. That one [took out the road in front of the cathedral](https://www.livingstreetsedinburgh.org.uk/2017/12/10/response-to-picardy-place-consultation-december-2017/) and kept the road between the shops and the tram stop. Mine does the opposite, so people could walk from the shops to the tram without crossing a road. The catch is the tram tracks. Seven of the 10 driving journeys already cross them today. Two that don't, from York Place and Broughton Street to Leith Walk, would cross them twice. Going from Broughton Street to York Place would cross them once instead of twice. Without modelling the traffic, I can't say whether trams or buses would be delayed.
 
+I also drew a version that keeps the road by the shops. It would give the cathedral a bigger square, but buses turning left from Leith Street towards York Place would have to double back around the end of the tram stop. There isn't enough room for that turn unless the tram stop is moved or shortened, or buses swing across the oncoming lanes.
+
 The council also said that the triangle could be changed later, for example by taking out a traffic lane.
 
 @@ heading_design
