@@ -378,6 +378,16 @@ body.quarto-dark .quarto-color-scheme-toggle::after { content: "Light"; }
 .navbar .dropdown-menu .dropdown-header { font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: $ed-charcoal; padding: .45rem 1rem .1rem; }
 .navbar .dropdown-menu .dropdown-header ~ li > .dropdown-item { padding-left: 1.75rem; }
 
+// long menus: two columns on a wide screen, and never taller than the window
+@media (min-width: 992px) {
+  .navbar .dropdown-menu { max-height: calc(100vh - 5rem); overflow-y: auto; }
+  .navbar .dropdown-menu.show:has(> li:nth-child(15)) { columns: 2; column-gap: 0; }
+  .navbar .dropdown-menu > li { break-inside: avoid; }
+  // the second column starts at the first heading
+  .navbar .dropdown-menu.show:has(> li:nth-child(15)) > li:has(> .dropdown-divider):not(li:has(> .dropdown-divider) ~ li) { break-before: column; }
+  .navbar .dropdown-menu.show:has(> li:nth-child(15)) > li:has(> .dropdown-divider):not(li:has(> .dropdown-divider) ~ li) > .dropdown-divider { display: none; }
+}
+
 // the Key facts page: three columns on a wide screen
 .evidence-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 991.98px) { .evidence-grid.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

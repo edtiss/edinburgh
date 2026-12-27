@@ -1,5 +1,5 @@
 ---
-words-version: cd6af8089d38370f755a0188e130d2d7
+words-version: 7b3e025e56099eb5cf808d45503030e8
 title: "Wind supplies most of Edinburgh's electricity"
 pagetitle: "Energy"
 subtitle: "Estimated from how electricity flows through the grid to Edinburgh from power stations and wind farms."

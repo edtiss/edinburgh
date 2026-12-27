@@ -47,9 +47,9 @@
   <div class="seg" id="view" role="group" aria-label="What to show"><button type="button" data-v="pad" aria-pressed="true">Bus padding</button><button type="button" data-v="cars" aria-pressed="false">Avoidable car commutes</button></div>
   <p class="note first" id="what" style="display:block"></p>
   <div id="keys"></div>
-  <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:6px" id="zones"><b style="display:block;margin-bottom:2px">Add a zone</b>
-  <label class="key" style="cursor:pointer"><input type="checkbox" data-z="core" checked style="margin:0 6px 0 0"><span class="sw" data-c="core"></span>Core</label>
-  <label class="key" style="cursor:pointer"><input type="checkbox" data-z="extended" style="margin:0 6px 0 0"><span class="sw" data-c="extended"></span>Extended</label>
+  <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:6px" id="zones"><b style="display:block;margin-bottom:2px">Show a zone</b>
+  <label class="key" style="cursor:pointer"><input type="checkbox" data-z="core" checked style="margin:0 6px 0 0"><span class="sw" data-c="core"></span>My core zone</label>
+  <label class="key" style="cursor:pointer"><input type="checkbox" data-z="extended" style="margin:0 6px 0 0"><span class="sw" data-c="extended"></span>My extended zone</label>
   <label class="key" style="cursor:pointer"><input type="checkbox" data-z="lez" style="margin:0 6px 0 0"><span class="sw" data-c="lez"></span>Current Low Emission Zone</label></div>
 </div></div>
 <script src="../assets/sun.js"></script>
@@ -69,25 +69,25 @@
   function fit() { map.invalidateSize({animate: false}); if (!moved) map.fitBounds(full, {padding: [10, 10], animate: false}); }
   ["mousedown", "wheel", "touchstart", "keydown"].forEach(function (k) { map.getContainer().addEventListener(k, function () { moved = true; }, {passive: true}); });
   fit(); new ResizeObserver(fit).observe(map.getContainer());
-  var WORD = {20: "A fifth", 30: "30%", 40: "40%", 50: "Half", 60: "60%"};
-  function key(c, t, round) { return "<div class=\"key\"><span class=\"sw\" style=\"background:" + c + (round ? ";width:10px;height:10px;border-radius:50%;margin:0 8px 0 4px" : "") + "\"></span>" + t + "</div>"; }
+  function key(c, t, round) { return "<div class=\"key\"><span class=\"sw\" style=\"background:" + c + (round ? ";width:10px;height:10px;border-radius:50%;margin:0 8px 0 4px;box-shadow:0 0 0 1px " + (dark ? P.grey : P.blue) : "") + "\"></span>" + t + "</div>"; }
   function draw() {
     main.clearLayers(); dots.clearLayers(); zones.clearLayers(); var red = dark ? "#C8443A" : P.maroon;
     if (view === "pad") {
-      var col = {60: dark ? P.blue_light : P.blue, 50: dark ? "#9CC3D5" : P.blue_light, 40: P.yellow, 30: P.rust, 20: red};
+      // nested areas in one colour: they overlap, so the middle, where buses lose the most time, comes out darkest
       D.stops.forEach(function (s) { L.circleMarker(s, {renderer: canvas, radius: 1.4, stroke: false, fillColor: dark ? "#9aa3aa" : "#8b9299", fillOpacity: 0.45, interactive: false}).addTo(dots); });
-      D.areas.forEach(function (a) { L.polygon(a.ring, {color: col[a.share], weight: 1.5, fillColor: col[a.share], fillOpacity: dark ? 0.2 : 0.16}).bindTooltip("<b>" + WORD[a.share] + " of all bus padding in the city</b><br>is inside this line", {sticky: true}).addTo(main); });
-      $("#what").textContent = "Padding is extra time that bus timetables allow for slow roads by day. Each area is the smallest that holds that much of the city\u2019s padding.";
-      $("#keys").innerHTML = D.areas.slice().reverse().map(function (a) { return key(col[a.share], WORD[a.share] + " of it, in " + a.km + " sq km"); }).join("");
+      D.areas.forEach(function (a) { L.polygon(a.ring, {color: red, weight: 1, opacity: 0.5, fillColor: red, fillOpacity: 0.17}).bindTooltip("<b>" + a.share + "% of all the padding in bus timetables</b><br>is inside this line", {sticky: true}).addTo(main); });
+      $("#what").textContent = "Padding is the extra time that bus timetables allow for slow traffic during the day, compared with late at night.";
+      $("#keys").innerHTML = "<div style=\"display:flex;align-items:center;gap:8px\"><span>Less</span><span style=\"display:flex;flex:1;height:12px;border-radius:3px;overflow:hidden\">" + [1, 2, 3, 4, 5].map(function (n) { return "<i style=\"flex:1;background:" + red + ";opacity:" + (1 - Math.pow(0.83, n)) + "\"></i>"; }).join("") + "</span><span>Most padding</span></div>";
     } else {
-      var c = [red, dark ? P.yellow_dark : P.yellow_dark, P.yellow, dark ? "#C5DCE6" : P.blue_light, dark ? "#8DB9CE" : P.blue, dark ? "#4F93B5" : P.blue_dark], cut = [25, 50, 65, 75, 90];
-      D.work.forEach(function (w) { var k = cut.filter(function (x) { return w.share >= x; }).length; L.circleMarker([w.lat, w.lon], {radius: Math.max(3, Math.sqrt(w.drivers) / 4.2), color: dark ? "#222222" : "#ffffff", weight: 1, fillColor: c[k], fillOpacity: 0.9}).bindTooltip("<b>" + clean(w.name) + "</b><br>" + w.share + "% of around " + w.drivers.toLocaleString() + " drivers could switch", {sticky: true}).addTo(main); });
-      $("#what").textContent = "Share of people driving to work in each area who could walk, cycle or take public transport. Bigger circles mean more drivers.";
-      $("#keys").innerHTML = ["Under 25%", "25 to 50%", "50 to 65%", "65 to 75%", "75 to 90%", "90% or more"].map(function (t, i) { return key(c[i], t, true); }).join("");
+      // one scale from few to many; 55% and 75% are the levels used to draw the two zones
+      var c = dark ? [P.blue, P.blue_light, "#ADC7D4", P.white] : [P.white, "#ADC7D4", P.blue_light, P.blue], cut = [40, 55, 75];
+      D.work.forEach(function (w) { var k = cut.filter(function (x) { return w.share >= x; }).length; L.circleMarker([w.lat, w.lon], {radius: Math.max(3, Math.sqrt(w.drivers) / 4.2), color: dark ? "#222222" : P.blue, weight: 1, fillColor: c[k], fillOpacity: 0.9}).bindTooltip("<b>" + clean(w.name) + "</b><br>" + w.share + "% of around " + w.drivers.toLocaleString() + " drivers could switch", {sticky: true}).addTo(main); });
+      $("#what").textContent = "How many of the people who drive to work in each area could walk, cycle or take public transport instead. Bigger circles mean more drivers.";
+      $("#keys").innerHTML = ["Under 40%", "40 to 55%", "55 to 75%", "75% or more"].map(function (t, i) { return key(c[i], t, true); }).join("");
     }
-    var zc = {core: dark ? "#ffffff" : "#111111", extended: dark ? "#D9A5F0" : "#7A2E9E", lez: dark ? "#6FD08C" : "#1E7B3A"}, dash = {core: null, extended: "9 6", lez: "3 6"};
+    var zc = {core: dark ? "#FFFFFF" : "#1B2127", extended: P.yellow, lez: P.olive}, dash = {core: null, extended: "9 6", lez: "3 6"};
     ["extended", "lez", "core"].forEach(function (z) { if (on[z]) L.polygon(D.zones[z], {pane: "zones", color: zc[z], weight: z === "lez" ? 4 : 3.5, dashArray: dash[z], fill: false, interactive: false}).addTo(zones); });
-    document.querySelectorAll("[data-c]").forEach(function (e) { e.style.background = zc[e.getAttribute("data-c")]; });
+    document.querySelectorAll("[data-c]").forEach(function (e) { var z = e.getAttribute("data-c"), g = z === "lez" ? "3px" : "7px"; e.style.background = z === "core" ? zc[z] : "repeating-linear-gradient(90deg," + zc[z] + " 0 " + g + ",transparent " + g + " " + (z === "lez" ? "6px" : "11px") + ")"; });
   }
   $("#view").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; view = b.getAttribute("data-v"); document.querySelectorAll("#view button").forEach(function (o) { o.setAttribute("aria-pressed", o === b); }); draw(); });
   $("#zones").addEventListener("change", function (e) { on[e.target.getAttribute("data-z")] = e.target.checked; draw(); });
