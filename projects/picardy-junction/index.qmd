@@ -1,8 +1,8 @@
 ---
-words-version: 9a266c925f254e9d9036b32b4b33ff22
-title: "A simpler Picardy Place could mean far fewer stops, on foot and by bicycle"
+words-version: 82ed58b05062be2f19d388d83fd5037c
+title: "A simpler Picardy Place could mean far fewer stops for pedestrians and cyclists"
 pagetitle: "Picardy Place junction"
-subtitle: "What would change if the junction were rebuilt around the tram stop."
+subtitle: "How the junction could look if it were rebuilt around the tram stop."
 date: 2026-12-12
 body-classes: calm
 categories: [Cycling, Walking]

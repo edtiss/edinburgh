@@ -1,8 +1,8 @@
 ---
-words-version: 3d2934b201f9bb3c0dbf849aadc77ba2
+words-version: e80ceabc3b0bcd0f13f9364ac380bb38
 title: "Hire bikes"
 pagetitle: "Hire bikes"
-subtitle: "A placeholder until Voi shares its data."
+subtitle: "Where people went on Edinburgh's hire bikes from 2018 to 2021."
 date: 2026-11-29
 date-modified: 2021-09-17
 body-classes: calm

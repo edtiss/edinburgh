@@ -1,8 +1,8 @@
 ---
-words-version: 5bae2b1d83e17e2da02c6a8b8b9eaabc
-title: "A quarter of the Edinburgh cycle routes I measured are rough to ride, including Leith Walk"
+words-version: ef481626cd64852567344f6b510b768b
+title: "A quarter of the cycle routes I tested in Edinburgh are uncomfortable, including Leith Walk"
 pagetitle: "Path comfort"
-subtitle: "The surface of Edinburgh's cycle paths, measured with a phone on the handlebars."
+subtitle: "Which of Edinburgh's cycle paths are smooth, and which are bumpy."
 date: 2026-12-01
 date-modified: 2024-10-31
 body-classes: calm

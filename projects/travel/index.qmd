@@ -1,8 +1,8 @@
 ---
-words-version: 4889d01b897bad54f23f4da263fe0b79
+words-version: 3c26eb7aa758b9e9b98d57ad37688aa7
 title: "Trains now carry almost half of trips between Edinburgh and London"
 pagetitle: "Flights and trains"
-subtitle: "Where people travel to and from Edinburgh by plane and by train."
+subtitle: "Where people travel to and from Edinburgh, by plane and by train."
 date: 2026-12-12
 date-modified: 2026-11-19
 body-classes: calm

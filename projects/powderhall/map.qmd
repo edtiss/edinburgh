@@ -1,5 +1,5 @@
 ---
-words-version: 4548d5c022726915460926626f255b2a
+words-version: cdc3a7473b1845063440ee2c1f150a35
 title: "Powderhall path: interactive map"
 description: "See the routes people would take via the proposed Powderhall path."
 page-layout: full

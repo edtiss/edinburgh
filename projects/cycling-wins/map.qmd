@@ -1,5 +1,5 @@
 ---
-words-version: ecbd61e8784809bb39f912993884e188
+words-version: 26b2f04595dd31e0d30b633a02373b60
 title: "Map of bicycle against bus"
 description: "Where cycling is quicker than the bus in Edinburgh."
 page-layout: full

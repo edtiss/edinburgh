@@ -1,8 +1,8 @@
 ---
-words-version: 4548d5c022726915460926626f255b2a
+words-version: cdc3a7473b1845063440ee2c1f150a35
 title: "The Powderhall path could carry over 10,000 walking and cycling trips a day"
 pagetitle: "Powderhall path"
-subtitle: "A proposed extension to Edinburgh's excellent path network, following the course of a disused railway."
+subtitle: "How a disused railway could extend Edinburgh's excellent path network."
 date: 2026-11-28
 date-modified: 2026-12-20
 body-classes: calm

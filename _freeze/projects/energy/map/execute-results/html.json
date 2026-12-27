@@ -1,8 +1,8 @@
 {
-  "hash": "244949efbd48709b93cc3e631c6b48fb",
+  "hash": "963c2ccb4fff9cdc48edf9f069947295",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 774e60caf9be1e04bd16d602f53f4a82\ntitle: \"Energy: interactive map\"\ndescription: \"Where Edinburgh's electricity comes from, on a map (work in progress).\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nThis model is a work in progress. The figures are estimates, not measurements, and the share from nuclear is the least certain.\n:::\n\nEach circle is a source of Edinburgh's electricity, sized by its share.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/energy.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"energy\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\nwords-version: cd6af8089d38370f755a0188e130d2d7\ntitle: \"Energy: interactive map\"\ndescription: \"Where Edinburgh's electricity comes from, on a map (work in progress).\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n::: {.callout-important appearance=\"simple\"}\nThis model is a work in progress. The figures are estimates, not measurements, and the figures for nuclear power are particularly uncertain.\n:::\n\nEach circle is a source of Edinburgh's electricity, sized by its share of supply.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/energy.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"energy\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
     "supporting": [
       "map_files"
     ],

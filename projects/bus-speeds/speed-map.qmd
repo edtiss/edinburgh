@@ -1,5 +1,5 @@
 ---
-words-version: 4f61758c59daac19ba2947286c2abdf2
+words-version: acf680d114f8f41cf2016bedc723b998
 title: "Map of bus speeds"
 description: "How fast Edinburgh's buses go, street by street."
 page-layout: full

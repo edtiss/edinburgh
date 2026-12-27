@@ -1,8 +1,8 @@
 ---
-words-version: 4f61758c59daac19ba2947286c2abdf2
+words-version: acf680d114f8f41cf2016bedc723b998
 title: "Edinburgh's buses lose 6,300 hours a week to congestion"
 pagetitle: "Bus speeds"
-subtitle: "Where buses are held up, and where trams could help."
+subtitle: "Where buses are held up, and where additional tram lines could make sense."
 date: 2026-12-10
 date-modified: 2026-12-16
 body-classes: calm

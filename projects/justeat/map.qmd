@@ -1,5 +1,5 @@
 ---
-words-version: 3d2934b201f9bb3c0dbf849aadc77ba2
+words-version: e80ceabc3b0bcd0f13f9364ac380bb38
 title: "Hire bikes: interactive map"
 description: "See every route people took on Edinburgh's hire bikes, and watch a day of journeys."
 page-layout: full

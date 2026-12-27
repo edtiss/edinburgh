@@ -1,8 +1,8 @@
 ---
-words-version: 31e92c2066b21cd3d9c092ce6def1489
-title: "Where a congestion zone might fit in Edinburgh"
+words-version: 9112bd86ed0a06f92c0a80a6de56b194
+title: "Traffic is slowest in the city centre - which is also where most drivers could take the bus, walk or cycle"
 pagetitle: "Congestion zone"
-subtitle: "Where traffic is slowest, and where most drivers could travel another way."
+subtitle: "Where a congestion zone could make sense in Edinburgh."
 date: 2026-12-19
 body-classes: calm
 categories: [Buses, Commuting, Traffic]

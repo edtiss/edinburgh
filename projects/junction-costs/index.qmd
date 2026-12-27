@@ -1,8 +1,8 @@
 ---
-words-version: dec5eebbfd929590724833e53d11a01e
-title: "Road collisions in Edinburgh cost around £380 million from 2021 to 2025"
+words-version: 151939ca324ae8b0f1507ca3ef6037be
+title: "Road collisions in Edinburgh cost us £380 million from 2021 to 2025"
 pagetitle: "Cost of collisions"
-subtitle: "Police-reported collisions at 2026 prices: who was hurt, and where."
+subtitle: "Police-reported collisions valued by the Department for Transport in 2026 prices: who was hurt, and where."
 date: 2026-11-28
 date-modified: 2026-09-24
 body-classes: calm

@@ -1,9 +1,11 @@
 {
-  "hash": "fae5a4f3fb3c6aefa0021805a96cb682",
+  "hash": "62946a26da7d63ef8154d7a89812f9d3",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: ecbd61e8784809bb39f912993884e188\ntitle: \"Map of bicycle against bus\"\ndescription: \"Where a bicycle is quicker than the bus in Edinburgh.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nWhere a bicycle is quicker than the bus, including the bus's time at stops. The bicycle does 10 mph on the flat, adjusted for hills. Experimental, from nine weekdays of bus positions, from a live feed which the council says is run by Lothian Buses.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/cycling-wins.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"cycling-wins\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
-    "supporting": [],
+    "markdown": "---\nwords-version: 26b2f04595dd31e0d30b633a02373b60\ntitle: \"Map of bicycle against bus\"\ndescription: \"Where cycling is quicker than the bus in Edinburgh.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nWhere cycling is quicker than the bus, including the time that buses spend at stops. I assume that cyclists travel at 10 mph on the flat, adjusted for hills. Experimental, based on nine weekdays of data from Lothian Buses' live feed.\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/cycling-wins.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"cycling-wins\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "supporting": [
+      "map_files"
+    ],
     "filters": [
       "rmarkdown/pagebreak.lua"
     ],
