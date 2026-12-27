@@ -69,12 +69,12 @@ The tram stop and tracks would stay where they are. The road to the north of the
 
 That leaves two junctions instead of a triangle. Everyone could turn in every direction at both, including into Broughton Street. A single cycle track would run from York Place to the one outside the Omni Centre, and every new pedestrian crossing would take one go, with no waiting in the middle of the road.
 
-Each street would keep as many lanes into the junction as it has now. Crossings would stay close to where they are today. The bus stop outside the cathedral would move about 20 metres, and vans could unload at a new bay on Leith Walk.
+Each street would keep as many lanes into the junction as it has now. Crossings would stay close to where they are today. The bus stop outside the cathedral would move about 20 metres, and vans could unload at a new bay near the shops, with more than 6 metres of pavement beside it.
 
 I drew it to scale and it fits, using the widths in [national guidance for England](https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf): 3.2 metres for each traffic lane and 3 metres for a two-way cycle track.
 
 @@ design_key
-Blue shows a cycle track, dotted where it crosses a road. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
+Blue shows a cycle track, dotted where it crosses a road. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. The kerbs, buildings and cycle tracks are from OpenStreetMap. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
 
 @@ heading_change
 What would change
@@ -97,7 +97,7 @@ From the shops on the north side, people could walk to the tram stop without cro
 @@ driving
 Most bus routes here run between Leith Walk and Leith Street. They go through three sets of lights towards Leith Street and four towards Leith Walk, and that would fall to one each way.
 
-Fewer lights would not always mean quicker journeys. There would be less room to queue than there is around the triangle.
+Fewer lights would not always mean quicker journeys. The part that would be rebuilt has about 30% less road than today, so there would be less room to queue.
 
 @@ heading_every
 Every journey
@@ -168,7 +168,7 @@ Limitations
 - The short road has room for about five cars or two buses to queue in each lane. The lights at each end would have to work together, or traffic would block the junction.
 - Drivers and buses heading for Leith Walk would cross the tram tracks at a shallow angle, which would need careful design. Cyclists would cross them almost head-on.
 - The left turn from York Place into Broughton Street, which is not allowed today, would be too tight for a bus.
-- Vans unload on the road north of the tram stop today. The new bay is shorter, and further from some of the shops.
-- The short road would cut through the new flower beds in the middle, and around seven trees would be lost.
+- Vans unload on the road north of the tram stop today. The new bay has room for about two vans.
+- The short road would cut through the new flower beds in the middle, and around six trees would be lost.
 - The pavement would be about 2 metres wide at its narrowest, at the corner of York Place.
 - I have not looked at cost, underground pipes and cables, or how it would be built.
