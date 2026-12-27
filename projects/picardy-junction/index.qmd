@@ -1,5 +1,5 @@
 ---
-words-version: ec95f7efa6ca536b99691d6680e91be9
+words-version: d40c34316088d07952281589a7cf73f8
 title: "A simpler Picardy Place could be better for everyone"
 pagetitle: "Picardy Place junction"
 subtitle: "How the junction could look if it were rebuilt around the tram stop."
@@ -25,42 +25,11 @@ say <- words("picardy-junction")
 
 `r say("today")`
 
-`r say("crossings")`
-
 `r say("hard_routes")`
-
-![](picardy-hard-1.png){fig-alt="Bicycle route from Leith Street to Leith Walk across the two traffic islands" width=480}
 
 `r say("hard_routes_road")`
 
-:::: {layout-ncol=2}
-::: {}
-[From Leith Walk]{.route-title}
-
-![](picardy-today-1.png){fig-alt="Bicycle routes today from Leith Walk to the other three streets"}
-:::
-
-::: {}
-[From York Place]{.route-title}
-
-![](picardy-today-2.png){fig-alt="Bicycle routes today from York Place to the other three streets"}
-:::
-
-::: {}
-[From Leith Street]{.route-title}
-
-![](picardy-today-3.png){fig-alt="Bicycle routes today from Leith Street to the other three streets"}
-:::
-
-::: {}
-[From Broughton Street]{.route-title}
-
-![](picardy-today-4.png){fig-alt="Bicycle routes today from Broughton Street to the other three streets"}
-:::
-
-::::
-
-`r say("today_key")`
+![](cycle-difficult.png){fig-alt="Two ways to cycle from Leith Street to Leith Walk: across the traffic islands with four sets of lights, and on the road with five"}
 
 ## `r say("heading_design")`
 
@@ -78,8 +47,6 @@ say <- words("picardy-junction")
 
 `r say("driving")`
 
-`r say("table")`
-
 ## `r say("heading_method")`
 
 `r say("method")`
@@ -87,6 +54,68 @@ say <- words("picardy-junction")
 ## `r say("heading_limits")`
 
 `r say("limits")`
+
+## `r say("heading_every")` {#every-journey}
+
+`r say("every")`
+
+`r say("every_tram")`
+
+`r say("every_key")`
+
+### By bicycle
+
+::: {.panel-tabset}
+#### From Leith Walk
+
+![](cycle-leith-walk.png){fig-alt="Cycle routes from Leith Walk and the sets of lights on each"}
+
+#### From York Place
+
+![](cycle-york-place.png){fig-alt="Cycle routes from York Place and the sets of lights on each"}
+
+#### From Leith Street
+
+![](cycle-leith-street.png){fig-alt="Cycle routes from Leith Street and the sets of lights on each"}
+
+#### From Broughton Street
+
+![](cycle-broughton-street.png){fig-alt="Cycle routes from Broughton Street and the sets of lights on each"}
+
+:::
+
+### On foot
+
+::: {.panel-tabset}
+#### Leith Walk – York Place
+
+![](walk-leith-walk-york-place.png){fig-alt="Walking routes between Leith Walk and York Place, on the same side and crossing to the other side"}
+
+#### Leith Walk – Leith Street
+
+![](walk-leith-walk-leith-street.png){fig-alt="Walking routes between Leith Walk and Leith Street, on the same side and crossing to the other side"}
+
+#### Leith Walk – Broughton Street
+
+![](walk-leith-walk-broughton-street.png){fig-alt="Walking routes between Leith Walk and Broughton Street, on the same side and crossing to the other side"}
+
+#### York Place – Leith Street
+
+![](walk-york-place-leith-street.png){fig-alt="Walking routes between York Place and Leith Street, on the same side and crossing to the other side"}
+
+#### York Place – Broughton Street
+
+![](walk-york-place-broughton-street.png){fig-alt="Walking routes between York Place and Broughton Street, on the same side and crossing to the other side"}
+
+#### Leith Street – Broughton Street
+
+![](walk-leith-street-broughton-street.png){fig-alt="Walking routes between Leith Street and Broughton Street, on the same side and crossing to the other side"}
+
+#### Tram stop
+
+![](walk-tram-stop.png){fig-alt="Walking routes to the tram stop from both sides of all four streets"}
+
+:::
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data

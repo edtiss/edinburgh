@@ -17,32 +17,13 @@ Picardy Place is difficult to navigate, especially by bicycle. I have mapped the
 The junction today
 
 @@ today
-There are 12 possible ways to cycle between Leith Walk, York Place, Leith Street and Broughton Street, but only ten of them work in practice. I have found no usable way to cycle into Broughton Street from Leith Walk or York Place.
+On average:
 
-Even the ten that work involve a lot of stopping. If every light is red, cyclists have to stop around four times on each one.
+- **On foot, getting across Picardy Place takes 2.2 sets of lights.** It ranges from none to four, depending on which side of each street you start and finish on.
+- **Getting to the tram stop takes 1.8 sets of lights.**
+- **By bicycle, getting across takes 3.1 sets of lights.** Two of the 12 journeys can't be made legally at all: from Leith Walk to Broughton Street, and from York Place to Broughton Street.
 
-@@ crossings
-**By bicycle: places where you might have to stop**
-
-| From | To Leith Walk | To York Place | To Leith Street | To Broughton Street |
-|:--|:-:|:-:|:-:|:-:|
-| **Leith Walk** | – | 3 | 4 | 4* |
-| **York Place** | 3 | – | 4 | 2* |
-| **Leith Street** | 4 | 5 | – | 4 |
-| **Broughton Street** | 3 | 5 | 6 | – |
-
-\* The map suggests this is possible by joining the road partway over a crossing, but I don't count it as a usable route.
-
-**On foot: roads and tram tracks to cross**
-
-| From / to | Leith Walk | York Place | Leith Street | Broughton Street | Tram stop |
-|:--|:-:|:-:|:-:|:-:|:-:|
-| **Leith Walk** | – | 1–4 | 0–4 | 0–4 | 2 |
-| **York Place** | 1–4 | – | 0–4 | 0–4 | 3 |
-| **Leith Street** | 0–4 | 0–4 | – | 3–4 | 2–3 |
-| **Broughton Street** | 0–4 | 0–4 | 3–4 | – | 2–3 |
-
-The number of crossings on foot depends on which side of each street you start and finish on.
+The number of lights for every journey is in the [table at the end](#every-journey).
 
 @@ hard_routes
 Some of the ways through the junction are technically possible, but really difficult. For example, here are two ways to cycle from Leith Street to Leith Walk.
@@ -69,9 +50,6 @@ Some of the ways through the junction are technically possible, but really diffi
 6. Carry on down Leith Walk to the next set of lights.
 7. Rejoin the cycle lane on the west side of Leith Walk.
 
-@@ today_key
-Blue shows a cycle track, red shows cycling on the road, and grey shows a track that the route doesn't use. Stops include traffic lights, give-ways and tram crossings.
-
 @@ heading_design
 A simpler junction
 
@@ -87,30 +65,53 @@ Blue shows a cycle track, dashed where it crosses a road. B marks a bus stop.
 What would change
 
 @@ cycling
-All 12 cycle journeys would be possible. On the ten that work today, the number of places where cyclists might have to stop would fall from 41 to 11. Taking account of how many people cycle to work each way, that is around 88% fewer stops.
+All 12 cycle journeys would be possible, with fewer places where cyclists have to stop.
 
 @@ walking
-Walks would be about the same length, but with fewer roads to cross. People walking to the tram would meet around 68% fewer sets of lights, and people walking to work around 29% fewer.
+Walks would be about the same length, but with fewer roads to cross.
 
 @@ driving
 Drivers and buses would also meet fewer lights: around 29% fewer for people driving to work, and 24% fewer for buses. However, that does not mean their journeys would be quicker. With fewer lanes and only one main junction, the queues could be longer.
 
-@@ table
-| Lights on a typical trip | Today | Rebuilt | Change |
-|:--|--:|--:|--:|
-| Walking to the tram | 4.2 | 1.3 | -68% |
-| Walking to work | 3.8 | 2.7 | -29% |
-| Cycling to work | 2.2 | 0.5 | -78% |
-| Driving to work | 4.2 | 2.9 | -29% |
-| On the bus | 3.9 | 3.0 | -24% |
+@@ heading_every
+Every journey
+
+@@ every
+Sets of lights on every journey through Picardy Place today. For walking, the brackets show which side of the street you start on, such as the Omni Centre side or the St James Quarter side.
+
+| Journey | By bicycle | On foot, staying on the same side | On foot, crossing to the other side |
+|:--|:--|:--|:--|
+| **Leith Walk to York Place** | 2 | 1 (north)<br>2 (Omni) | 3 (north)<br>4 (Omni) |
+| **Leith Walk to Leith Street** | 1 | 0 (Omni)<br>3 (north) | 2 (Omni)<br>3 (north) |
+| **Leith Walk to Broughton Street** | Not possible | 0 (north)<br>4 (Omni) | 1 (north)<br>3 (Omni) |
+| **York Place to Leith Walk** | 2 | 1 (north)<br>2 (cathedral) | 3 (cathedral)<br>4 (north) |
+| **York Place to Leith Street** | 3 | 0 (cathedral)<br>4 (north) | 2 (either side) |
+| **York Place to Broughton Street** | Not possible | 0 (north)<br>3 (cathedral) | 1 (north)<br>2 (cathedral) |
+| **Leith Street to Leith Walk** | 4 (across the islands)<br>5 (on the road) | 0 (Omni)<br>3 (St James) | 2 (St James)<br>3 (Omni) |
+| **Leith Street to York Place** | 4 | 0 (St James)<br>4 (Omni) | 2 (either side) |
+| **Leith Street to Broughton Street** | 4 | 2 (St James)<br>3 (Omni) | 3 (St James)<br>4 (Omni) |
+| **Broughton Street to Leith Walk** | 2 (on the road)<br>4 (cycle track) | 0 (east)<br>4 (west) | 1 (west)<br>3 (east) |
+| **Broughton Street to York Place** | 4 | 0 (west)<br>3 (east) | 1 (east)<br>2 (west) |
+| **Broughton Street to Leith Street** | 5 | 2 (west)<br>3 (east) | 3 (east)<br>4 (west) |
+
+@@ every_tram
+| Journey | On foot |
+|:--|:--|
+| **Leith Walk to the tram stop** | 1 (north)<br>2 (Omni) |
+| **York Place to the tram stop** | 2 (either side) |
+| **Leith Street to the tram stop** | 2 (either side) |
+| **Broughton Street to the tram stop** | 1 (east)<br>2 (west) |
+
+@@ every_key
+On the cycling maps, blue shows a cycle track or path and red shows cycling on the road. Numbers show each set of lights. On the walking maps, circles show where each route starts and squares show where it ends.
 
 @@ heading_method
 Method
 
 @@ method
-The cycle routes are based on my own experience of cycling them. Walking and driving routes follow the streets and crossings in OpenStreetMap, which I checked against aerial photos.
+The cycle routes are ones I have cycled, matched to the roads, cycle tracks and signals in OpenStreetMap. Walking routes are the ones with the fewest crossings, from either side of each street. Driving routes follow the streets in OpenStreetMap, which I checked against aerial photos.
 
-I count every place where someone might have to stop, whether or not the light is red. The routes that more people use count for more, based on commuting in the 2022 census, the number of people living near the tram stop, and bus records.
+I count every set of lights on the way, including tram crossings, whether or not the light is red. Lights on the same sequence count once. The averages for walking and cycling treat every journey equally, and where there are two ways to cycle, they use the one with fewer lights. For driving and buses, the routes that more people use count for more, based on commuting in the 2022 census and bus records.
 
 @@ heading_limits
 Limitations
@@ -119,5 +120,4 @@ Limitations
 - I have not modelled traffic, signal times or queues, which is the biggest gap in this analysis.
 - The road to Leith Walk would cross the tram tracks at a shallow angle, which would need careful design.
 - The cycle track may be too narrow for the number of people using it.
-- The cycling figure depends heavily on one journey, between Leith Walk and Leith Street, which accounts for around 60% of cycle commutes through the junction.
 - I have not looked at cost, underground pipes and cables, or how it would be built.
