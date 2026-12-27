@@ -41,7 +41,7 @@
 <div id="wrap"><div id="map" role="region" aria-label="Map of slow traffic, avoidable car commutes and possible congestion zones"></div>
 <div class="panel" style="width:auto;max-width:262px"><button type="button" class="fold" aria-expanded="true">Hide</button>
   <b>Possible congestion zones</b>
-  <div class="seg" id="view" role="group" aria-label="What to show"><button type="button" data-v="pad" aria-pressed="true">Slow traffic</button><button type="button" data-v="cars" aria-pressed="false">Avoidable car commutes</button></div>
+  <div class="seg" id="view" role="group" aria-label="What to show"><button type="button" data-v="pad" aria-pressed="true">Bus padding</button><button type="button" data-v="cars" aria-pressed="false">Avoidable car commutes</button></div>
   <p class="note first" id="what" style="display:block"></p>
   <div id="keys"></div>
   <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:6px" id="zones"><b style="display:block;margin-bottom:2px">Show a zone</b>
@@ -72,9 +72,9 @@
     if (view === "pad") {
       // nested areas in one colour: they overlap, so the middle, where buses lose the most time, comes out darkest
       D.stops.forEach(function (s) { L.circleMarker(s, {renderer: canvas, radius: 1.4, stroke: false, fillColor: dark ? "#9aa3aa" : "#8b9299", fillOpacity: 0.45, interactive: false}).addTo(dots); });
-      D.areas.forEach(function (a) { L.polygon(a.ring, {color: red, weight: 1, opacity: 0.5, fillColor: red, fillOpacity: 0.17}).bindTooltip("<b>" + a.share + "% of the extra time in bus timetables</b><br>is inside this line", {sticky: true}).addTo(main); });
-      $("#what").textContent = "Where bus timetables allow the most extra time for slow traffic during the day, compared with late at night.";
-      $("#keys").innerHTML = "<div style=\"display:flex;align-items:center;gap:8px\"><span>Less</span><span style=\"display:flex;flex:1;height:12px;border-radius:3px;overflow:hidden\">" + [1, 2, 3, 4, 5].map(function (n) { return "<i style=\"flex:1;background:" + red + ";opacity:" + (1 - Math.pow(0.83, n)) + "\"></i>"; }).join("") + "</span><span>Most extra time</span></div>";
+      D.areas.forEach(function (a) { L.polygon(a.ring, {color: red, weight: 1, opacity: 0.5, fillColor: red, fillOpacity: 0.17}).bindTooltip("<b>" + a.share + "% of all the padding in bus timetables</b><br>is inside this line", {sticky: true}).addTo(main); });
+      $("#what").textContent = "Padding is the extra time that bus timetables allow for slow traffic during the day, compared with late at night.";
+      $("#keys").innerHTML = "<div style=\"display:flex;align-items:center;gap:8px\"><span>Less</span><span style=\"display:flex;flex:1;height:12px;border-radius:3px;overflow:hidden\">" + [1, 2, 3, 4, 5].map(function (n) { return "<i style=\"flex:1;background:" + red + ";opacity:" + (1 - Math.pow(0.83, n)) + "\"></i>"; }).join("") + "</span><span>Most padding</span></div>";
     } else {
       // one scale from few to many; 55% and 75% are the levels used to draw the two zones
       var c = dark ? [P.blue, P.blue_light, "#ADC7D4", P.white] : [P.white, "#ADC7D4", P.blue_light, P.blue], cut = [40, 55, 75];
