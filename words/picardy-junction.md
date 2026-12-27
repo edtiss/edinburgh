@@ -19,8 +19,8 @@ The junction today
 @@ today
 On average:
 
-- **On foot, getting across Picardy Place takes 2.2 sets of lights.** It ranges from none to four, depending on which side of each street you start and finish on.
-- **Getting to the tram stop takes 1.8 sets of lights.**
+- **On foot, getting across Picardy Place takes 1.7 sets of lights.** It ranges from none to three, depending on which side of each street you start and finish on.
+- **Getting to the tram stop takes 1.3 sets of lights.**
 - **By bicycle, getting across takes 2.5 sets of lights.** Two of the 12 journeys can't be made legally at all: from Leith Walk to Broughton Street, and from York Place to Broughton Street.
 - **By bus or car, it takes 3.4 sets of lights.** Going from Broughton Street to York Place takes five, because drivers have to go almost all the way round.
 
@@ -65,14 +65,16 @@ Traffic runs along all three sides of a triangle, so almost every journey has to
 A simpler junction
 
 @@ design
-The tram stop and tracks would stay where they are. The road to the north of the tram stop would be removed, so people could walk from the shops to the tram without crossing any traffic. One short road would link York Place and Broughton Street to Leith Street and Leith Walk.
+The tram stop and tracks would stay where they are. The road to the north of the tram stop would be removed, so people could walk from the shops to the tram without crossing any traffic. One short road would link York Place and Broughton Street to Leith Street and Leith Walk, with two lanes each way.
 
-That leaves two junctions instead of a triangle. Everyone could turn in every direction at both, including into Broughton Street. A single cycle track would run from York Place to the one outside the Omni Centre, and every pedestrian crossing would take one go, with no waiting in the middle of the road.
+That leaves two junctions instead of a triangle. Everyone could turn in every direction at both, including into Broughton Street. A single cycle track would run from York Place to the one outside the Omni Centre, and every new pedestrian crossing would take one go, with no waiting in the middle of the road.
+
+Each street would keep as many lanes into the junction as it has now. Crossings would stay close to where they are today. The bus stop outside the cathedral would move about 20 metres, and vans could unload at a new bay on Leith Walk.
 
 I drew it to scale and it fits, using the widths in [national guidance for England](https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf): 3.2 metres for each traffic lane and 3 metres for a two-way cycle track.
 
 @@ design_key
-Blue shows a cycle track, dotted where it crosses a road. Black stripes show pedestrian crossings, with a red dot at each set of lights. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
+Blue shows a cycle track, dotted where it crosses a road. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
 
 @@ heading_change
 What would change
@@ -82,18 +84,20 @@ Average sets of lights to get through:
 
 | | Today | Rebuilt |
 |:--|--:|--:|
-| **On foot, across the junction** | 2.2 | 1.2 |
-| **On foot, to the tram stop** | 1.8 | 1.8 |
+| **On foot, across the junction** | 1.7 | 1 |
+| **On foot, to the tram stop** | 1.3 | 0.8 |
 | **By bicycle** | 2.5 | 1.2 |
 | **By bus or car** | 3.4 | 1.7 |
 
-The number of crossings where pedestrians wait would fall from 14 to ten. All 12 cycle journeys would be possible, and none would take more than two sets of lights.
+The number of places where pedestrians wait to cross a road would fall from 11 to seven. All 12 cycle journeys would be possible, and none would take more than two sets of lights.
 
 @@ walking
-Getting to the tram stop would not take fewer lights, because most people would still cross one road and one tram track.
+From the shops on the north side, people could walk to the tram stop without crossing a road. From everywhere else, it would take one crossing.
 
 @@ driving
-Buses and drivers would meet half as many lights, but that does not mean their journeys would be quicker. With fewer lanes, the queues could be longer.
+Most bus routes here run between Leith Walk and Leith Street. They go through three sets of lights towards Leith Street and four towards Leith Walk, and that would fall to one each way.
+
+Fewer lights would not always mean quicker journeys. There would be less room to queue than there is around the triangle.
 
 @@ heading_every
 Every journey
@@ -103,47 +107,47 @@ Sets of lights on every journey through Picardy Place today. For walking, "same 
 
 | Journey | Bicycle | Bus or car | On foot, same side | On foot, other side |
 |:----|:---|:---|:----|:----|
-| **Leith Walk to York Place** | 2 | 4 | 1 (north)<br>2 (Omni) | 3 (north)<br>4 (Omni) |
-| **Leith Walk to Leith Street** | 0 | 3 | 0 (Omni)<br>3 (north) | 2 (Omni)<br>3 (north) |
-| **Leith Walk to Broughton Street** | – | – | 0 (north)<br>4 (Omni) | 1 (north)<br>3 (Omni) |
-| **York Place to Leith Walk** | 2 | 2 | 1 (north)<br>2 (south) | 3 (south)<br>4 (north) |
-| **York Place to Leith Street** | 2 | 4 | 0 (south)<br>4 (north) | 2 (either side) |
-| **York Place to Broughton Street** | – | – | 0 (north)<br>3 (south) | 1 (north)<br>2 (south) |
-| **Leith Street to Leith Walk** | 3 (across the islands)<br>4 (on the road) | 4 | 0 (Omni)<br>3 (St James) | 2 (St James)<br>3 (Omni) |
-| **Leith Street to York Place** | 3 | 3 | 0 (St James)<br>4 (Omni) | 2 (either side) |
-| **Leith Street to Broughton Street** | 3 | 3 | 2 (St James)<br>3 (Omni) | 3 (St James)<br>4 (Omni) |
-| **Broughton Street to Leith Walk** | 2 (on the road)<br>4 (cycle track) | 2 | 0 (east)<br>4 (west) | 1 (west)<br>3 (east) |
-| **Broughton Street to York Place** | 4 | 5 | 0 (west)<br>3 (east) | 1 (east)<br>2 (west) |
-| **Broughton Street to Leith Street** | 4 | 4 | 2 (west)<br>3 (east) | 3 (east)<br>4 (west) |
+| **Leith Walk to York Place** | 2 | 4 | 1 (north)<br>2 (Omni) | 2 (north)<br>3 (Omni) |
+| **Leith Walk to Leith Street** | 0 | 3 | 0 (Omni)<br>2 (north) | 2 (either side) |
+| **Leith Walk to Broughton Street** | – | – | 0 (north)<br>3 (Omni) | 1 (north)<br>2 (Omni) |
+| **York Place to Leith Walk** | 2 | 2 | 1 (north)<br>2 (south) | 2 (south)<br>3 (north) |
+| **York Place to Leith Street** | 2 | 4 | 0 (south)<br>3 (north) | 2 (either side) |
+| **York Place to Broughton Street** | – | – | 0 (north)<br>2 (south) | 1 (north)<br>2 (south) |
+| **Leith Street to Leith Walk** | 3 (across the islands)<br>4 (on the road) | 4 | 0 (Omni)<br>2 (St James) | 2 (either side) |
+| **Leith Street to York Place** | 3 | 3 | 0 (St James)<br>3 (Omni) | 2 (either side) |
+| **Leith Street to Broughton Street** | 3 | 3 | 2 (either side) | 2 (St James)<br>3 (Omni) |
+| **Broughton Street to Leith Walk** | 2 (on the road)<br>4 (cycle track) | 2 | 0 (east)<br>3 (west) | 1 (west)<br>2 (east) |
+| **Broughton Street to York Place** | 4 | 5 | 0 (west)<br>2 (east) | 1 (east)<br>2 (west) |
+| **Broughton Street to Leith Street** | 4 | 4 | 2 (either side) | 2 (east)<br>3 (west) |
 
 @@ every_tram
 | Journey | On foot |
 |:--|:--|
-| **Leith Walk to the tram stop** | 1 (north)<br>2 (Omni) |
-| **York Place to the tram stop** | 2 (either side) |
-| **Leith Street to the tram stop** | 2 (either side) |
+| **Leith Walk to the tram stop** | 1 (either side) |
+| **York Place to the tram stop** | 1 (south)<br>2 (north) |
+| **Leith Street to the tram stop** | 1 (either side) |
 | **Broughton Street to the tram stop** | 1 (east)<br>2 (west) |
 
 @@ heading_rebuilt
 If it were rebuilt
 
 @@ rebuilt
-Sets of lights on every journey through the simpler junction. Walks to the tram stop would take the same number as today.
+Sets of lights on every journey through the simpler junction. Walks to the tram stop would take one, or none from the north side.
 
 | Journey | Bicycle | Bus or car | On foot, same side | On foot, other side |
 |:----|:---|:---|:----|:----|
-| **Leith Walk to York Place** | 1 | 2 | 1 (either side) | 2 (either side) |
-| **Leith Walk to Leith Street** | 0 | 1 | 0 (Omni)<br>2 (north) | 1 (either side) |
+| **Leith Walk to York Place** | 1 | 2 | 1 (either side) | 1 (north)<br>2 (Omni) |
+| **Leith Walk to Leith Street** | 0 | 1 | 0 (Omni)<br>1 (north) | 1 (either side) |
 | **Leith Walk to Broughton Street** | 2 | 2 | 0 (north)<br>2 (Omni) | 1 (either side) |
-| **York Place to Leith Walk** | 1 | 2 | 1 (either side) | 2 (either side) |
+| **York Place to Leith Walk** | 1 | 2 | 1 (either side) | 1 (south)<br>2 (north) |
 | **York Place to Leith Street** | 1 | 2 | 0 (south)<br>2 (north) | 1 (either side) |
-| **York Place to Broughton Street** | 1 | 1 | 0 (north)<br>2 (south) | 1 (either side) |
-| **Leith Street to Leith Walk** | 0 | 1 | 0 (Omni)<br>2 (St James) | 1 (either side) |
+| **York Place to Broughton Street** | 1 | 1 | 0 (north)<br>1 (south) | 1 (either side) |
+| **Leith Street to Leith Walk** | 0 | 1 | 0 (Omni)<br>1 (St James) | 1 (either side) |
 | **Leith Street to York Place** | 1 | 2 | 0 (St James)<br>2 (Omni) | 1 (either side) |
-| **Leith Street to Broughton Street** | 2 | 2 | 1 (either side) | 2 (either side) |
+| **Leith Street to Broughton Street** | 2 | 2 | 1 (either side) | 1 (St James)<br>2 (Omni) |
 | **Broughton Street to Leith Walk** | 2 | 2 | 0 (east)<br>2 (west) | 1 (either side) |
-| **Broughton Street to York Place** | 1 | 1 | 0 (west)<br>2 (east) | 1 (either side) |
-| **Broughton Street to Leith Street** | 2 | 2 | 1 (either side) | 2 (either side) |
+| **Broughton Street to York Place** | 1 | 1 | 0 (west)<br>1 (east) | 1 (either side) |
+| **Broughton Street to Leith Street** | 2 | 2 | 1 (either side) | 1 (east)<br>2 (west) |
 
 @@ every_key
 On the cycling maps, blue shows a cycle track or path and red shows cycling on the road. Numbers show each set of lights. On the walking maps, circles show where each route starts and squares show where it ends.
@@ -152,19 +156,19 @@ On the cycling maps, blue shows a cycle track or path and red shows cycling on t
 Method
 
 @@ method
-The cycle routes are ones I have cycled, matched to the roads, cycle tracks and signals in OpenStreetMap. Walking routes are the ones with the fewest crossings, from either side of each street. Bus and car routes follow the one-way streets in OpenStreetMap, and cover every journey that is allowed, whether or not a bus runs that way today.
+The cycle routes are ones I have cycled, matched to the roads, cycle tracks and signals in OpenStreetMap. Walking routes are the ones with the fewest crossings, from either side of each street. Bus and car routes follow the one-way streets in OpenStreetMap, and cover every journey that is allowed. I checked the lanes and crossings against aerial photos on Google Maps.
 
-I count every set of lights on the way, including tram crossings, whether or not the light is red. Lights on the same sequence count once. I leave out the lights at Greenside Row. The averages treat every journey equally, and where there are two ways to cycle, they use the one with fewer lights.
+I count every set of lights on the way, whether or not the light is red. Lights on the same sequence count once. For walking, I count road crossings but not tram tracks. For cycling and driving, I leave out the lights at Greenside Row. The averages treat every journey equally, and where there are two ways to cycle, they use the one with fewer lights.
 
 @@ heading_limits
 Limitations
 
 @@ limits
 - I have not modelled traffic, signal times or queues, which is the biggest gap in this analysis. Leith Street carries [around 5,100 motor vehicles a day](https://roadtraffic.dft.gov.uk/), according to a government estimate, but I have no figures for York Place or Broughton Street.
-- The short road has room for about six cars or three buses to queue in each lane. The lights at each end would have to work together, or traffic would block the junction.
+- The short road has room for about five cars or two buses to queue in each lane. The lights at each end would have to work together, or traffic would block the junction.
 - Drivers and buses heading for Leith Walk would cross the tram tracks at a shallow angle, which would need careful design. Cyclists would cross them almost head-on.
-- The left turn from York Place into Broughton Street would be tight for a bus.
-- The shops and hotels north of the tram stop would need another way to take deliveries.
-- The bus stop outside the cathedral would have to move, and around five trees would be lost.
-- The pavement would be about 2.3 metres wide at its narrowest, at the corner of York Place.
+- The left turn from York Place into Broughton Street, which is not allowed today, would be too tight for a bus.
+- Vans unload on the road north of the tram stop today. The new bay is shorter, and further from some of the shops.
+- The short road would cut through the new flower beds in the middle, and around seven trees would be lost.
+- The pavement would be about 2 metres wide at its narrowest, at the corner of York Place.
 - I have not looked at cost, underground pipes and cables, or how it would be built.

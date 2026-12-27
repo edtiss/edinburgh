@@ -1,6 +1,6 @@
 # The walking routes with the fewest crossings, from either side of each street to either side of the others, and to the
 # tram stop. Crossings are from OpenStreetMap; pavements it lacks are traced by eye. Crossings on the same light sequence
-# count once, and side streets are not counted. Run from the top folder:
+# count once. Side streets and tram tracks are not counted. Run from the top folder:
 # python projects/picardy-junction/pipeline/walking.py
 import sys,heapq
 sys.path.insert(0,'projects/picardy-junction/pipeline')
@@ -17,8 +17,8 @@ KERB=[
  [(-46,0),(-41,-2),(-18,-8),(7,-13),(11,-15)],[(-21,53),(-18,83)]]
 END={('LW','N'):(103,-150),('LW','O'):(121,-116),('BS','N'):(-127,-96),('BS','W'):(-142,-88),('YP','W'):(-150,10),('YP','C'):(-150,37),('LS','C'):(-41,195),('LS','O'):(-23,195)}
 # crossings: line on the ground, then where you wait
-X=[([(47,-13),(39,-21),(36,-29),(28,-33),(27,-37),(26,-41)],[(39,-21),(36,-28),(27,-37)]),
- ([(-58,-12),(-57,-9),(-56,-3),(-55,0),(-46,0)],[(-57,-9)]),([(-46,0),(-45,2),(-44,5)],[(-45,2)]),([(11,-15),(12,-13),(13,-10)],[(12,-13)]),
+X=[([(47,-13),(39,-21),(36,-29),(28,-33),(27,-37),(26,-41)],[(39,-21),(27,-37)]),
+ ([(-58,-12),(-57,-9),(-56,-3),(-55,0),(-46,0)],[(-57,-9)]),([(-46,0),(-45,2),(-44,5)],[]),([(11,-15),(12,-13),(13,-10)],[]),
  ([(15,-5),(18,-2),(27,8)],[(18,-2)]),([(-68,18),(-64,13),(-56,12),(-53,11)],[(-60,12)]),([(-78,-14),(-95,-12)],[(-87,-14)]),
  ([(-98,-5),(-96,1),(-94,8),(-85,7),(-83,17)],[(-96,2),(-84,11)]),([(-33,82),(-26,82),(-18,83)],[(-26,82)]),([(-18,83),(-12,84),(-3,85)],[(-12,84)]),([(-20,42),(-21,53)],[(-21,48)])]
 f=lambda p:END.get(p,p);G=collections.defaultdict(list)
