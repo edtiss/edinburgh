@@ -74,9 +74,9 @@ The figures come from the 2022 census, which asked where people live, where they
 
 A car commute counts as avoidable if it is short enough to walk or cycle, or if at least one in four people making a similar journey already use public transport.
 
-"Short enough" is based on data for what people already do. Seven in ten walking commutes are 2.7 km or less, and seven in ten cycling commutes are 6.4 km or less, so car journeys within those distances are assumed to be walkable or cyclable. These are the 70th percentiles of current walking and cycling commutes, so the model assumes a reasonable length of commute, ignoring the unusually long ones I can see in the data.
+"Short enough" is based on data for what people already do. Seven in ten walking commutes are 2.7 km or less, and seven in ten cycling commutes are 6.4 km or less, so car journeys within those distances are assumed to be walkable or cyclable. This assumes a reasonable length of commute, ignoring the unusually long ones in the data.
 
-Distances follow streets and paths in OpenStreetMap, with walkers taking the shortest route and cyclists preferring safer streets. Between each home area and workplace area I measure ten sample journeys: ten homes in the home area, each paired with one of ten workplaces in the workplace area. To check that this method is reliable, I routed 500 of these commutes with all 100 combinations of the ten homes and ten workplaces. For three quarters of them the answer was exactly the same, and for 97% it was within 10 percentage points. Routing every journey would make only a marginal difference to the results.
+Distances follow streets and paths in OpenStreetMap, with walkers taking the shortest route and cyclists preferring safer streets. Between each home area and workplace area I measure ten sample journeys: ten homes in the home area, each paired with one of ten workplaces in the workplace area. Routing every journey would make only a marginal difference to the results.
 
 The full walking/cycling scenario chart applies the same rules to everyone, however they commute now. People walk if they can, then cycle, then take public transport, and otherwise drive.
 

@@ -108,7 +108,7 @@ What is within a 10-minute walk
 Share of households with each within {metres} m
 
 @@ chart_cycle
-What is within a 10-minute ride
+What is within a 10-minute cycle
 
 @@ chart_cycle_sub
 Share of households with each within {km} km; bus and tram stops within {metres} m
@@ -121,7 +121,7 @@ Method
 
 @@ method
 - A household passes a test only if every condition of that test is within range. Basic needs is the main measure.
-- A 10-minute walk is around 800 m, and a 10-minute ride around 2.4 km. To take account of twists and turns, I adjust these distances: places count if they are within {walk_m} m on foot, or {cycle_km} km by bike. Routing every journey along the streets instead makes little difference compared with this basic method, but it does mean that some individual results may be out to a small extent. Bus and tram stops and cycle hangars are always measured as walks: {walk_m} m, or {hangar_m} m for a hangar, which is a 5-minute walk.
+- A 10-minute walk is around 800 m, and a 10-minute cycle around 2.4 km. To take account of twists and turns, I adjust these distances: places count if they are within {walk_m} m on foot, or {cycle_km} km by bike. Routing every journey along the streets instead makes little difference compared with this basic method, but it does mean that some individual results may be out to a small extent. Bus and tram stops and cycle hangars are always measured as walks: {walk_m} m, or {hangar_m} m for a hangar, which is a 5-minute walk.
 - Parks and green spaces are those of at least 0.2 hectares.
 - A street counts as low traffic if a driver gains nothing by cutting through it: every route through it, between two main roads, is more than 10% longer than staying on the main roads. Main roads are those mapped as motorway to tertiary on OpenStreetMap. One-way streets, bollards and other filters are taken into account.
 - The model also identifies groups of low traffic streets and gives them a name based on existing LTNs or dominant street names.
@@ -134,7 +134,7 @@ Limitations
 - The allowance for indirect streets is a rule of thumb. Some journeys are much longer than that, for instance round a railway or over water, and some are more direct. Individual results might make no sense, but overall the results should be broadly correct.
 - Close proximity says nothing about quality, opening hours, school catchments and so on. This mapping may represent low quality access.
 - Places come from OpenStreetMap, which may have gaps or be out of date.
-- The low traffic areas are experimental. They use no traffic counts or speeds, ignore banned turns and timed restrictions, and few have been checked on the ground. Boundaries and names are approximate.
+- The low traffic areas are experimental. They ignore banned turns and timed restrictions, and their boundaries and names are approximate.
 
 @@ sources
 Places: [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Households, flats and postcodes: [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland. Cycle hangars: City of Edinburgh Council, Freedom of Information, 2026. Colony dates: [council conservation area appraisal](https://www.edinburgh.gov.uk/downloads/file/23354/colonies-conservation-area-character-appraisal). Table by output area: [download](data/output_areas.csv).

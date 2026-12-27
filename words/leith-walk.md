@@ -147,7 +147,7 @@ The hourly counts come from the same counter. Until October 2023 it recorded sum
 
 On a few days the counter misbehaved, even though it marked them as valid: its counts drop to zero for hours, or pile up in the wrong hours. I've left {faults} such days out of everything on this page. For the unusual days, "expected" means what the daily model predicts from the weather, darkness, holidays and the underlying growth in the number of cyclists.
 
-The winter figures and the "every day a good day" figure are drawn from counter data, using ordinary weekdays without school or public holidays. The midwinter figure compares December and January with June and July. The figure for the whole year is for 2024, because the arrival of Voi bikes lifted numbers in autumn 2025.
+The figures for winter and for dry summer weekdays are drawn from counter data, using ordinary weekdays without school or public holidays. The midwinter figure compares December and January with June and July. The figure for the whole year is for 2024, because the arrival of Voi bikes lifted numbers in autumn 2025.
 
 The rain and wind figures come from a model that predicts how many people will cycle each day. It takes account of the weather, darkness, the day of the week, school and public holidays, university semesters, the Fringe and the long-term growth in cycling. To estimate the journeys lost, I compare what the model predicts for the past year with what it predicts if every day had been dry, or calm.
 
