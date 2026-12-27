@@ -31,7 +31,7 @@ Rents, house prices, the minimum wage and median pay
 Mean advertised rent, average house price, adult minimum wage and median full-time pay of Edinburgh residents; 2010 = 100
 
 @@ area_intro
-Neighbouring areas form part of the same housing market as Edinburgh itself. I have combined Edinburgh, Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders, weighting each by the number of Edinburgh workers who live there. This gives Edinburgh house prices and households 70% of the weight. The first two charts can be switched between Edinburgh, the weighted area and the neighbouring areas alone.
+Neighbouring areas form part of the same housing market as Edinburgh itself. I have combined Edinburgh, Midlothian, West Lothian, East Lothian, Fife, Falkirk and the Borders, weighting each by the number of Edinburgh workers who live there. Therefore, Edinburgh data represents around 70% of the market in this analysis. The first two charts can be switched between Edinburgh, the weighted area and the neighbouring areas alone.
 
 @@ heading_tenure
 Tenure
