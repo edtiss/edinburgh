@@ -58,7 +58,7 @@ Why some wind farms cost so much more
 @@ gap
 Beatrice and Moray East are close together in the Moray Firth, but Beatrice gets £206 per MWh and Moray East £82. The main difference is when and how the prices were set.
 
-Beatrice's contract is from 2014, when offshore wind was still new. The UK government set the price at £140 in 2012 prices to get early projects moving. The [National Audit Office](https://www.nao.org.uk/reports/early-contracts-for-renewable-electricity-2/) criticised those first contracts for being awarded without price competition. Moray East won its contract at auction in 2017, at £57.50 in 2012 money. By then developers had to bid against each other, and offshore wind had become cheaper to build.
+Beatrice's contract is from 2014, when offshore wind was still a new technology. The UK government set the price at £140 in 2012 prices to get early projects moving. The [National Audit Office](https://www.nao.org.uk/reports/early-contracts-for-renewable-electricity-2/) criticised those first contracts for being awarded without price competition. Moray East won its contract at auction in 2017, at £57.50 in 2012 money. By then developers had to bid against each other, and offshore wind had become cheaper to build.
 
 Two smaller wind farms cost even more. Hywind, off Peterhead, gets about £370 per MWh, and Aberdeen Bay about £290. Hywind was the world's first floating wind farm when it opened in 2017, with only five turbines. Aberdeen Bay opened in 2018, with 11 turbines, as a place to test new offshore technology.
 

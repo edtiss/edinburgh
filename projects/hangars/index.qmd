@@ -73,8 +73,8 @@ option <- function(id, now, latent) {
 # the council's yearly log records total demand (spaces filled + waiting list)
 tr <- read_csv(file.path(dir, "trend.csv"), show_col_types = FALSE) |>
   filter(!is.na(Value), Metric %in% c("Spaces filled", "Total demand (spaces filled + waiting list)")) |>
-  mutate(Metric = recode(Metric, "Total demand (spaces filled + waiting list)" = "Total demand"))
-edchart_lines(tr$date, tr$Metric, tr$Value, colours = c("Total demand" = ed_s[3], "Spaces filled" = ed_s[1]),
+  mutate(Metric = recode(Metric, "Total demand (spaces filled + waiting list)" = "Demand for existing hangars"))
+edchart_lines(tr$date, tr$Metric, tr$Value, colours = c("Demand for existing hangars" = ed_s[3], "Spaces filled" = ed_s[1]),
               title = say("chart_trend"), subtitle = say("chart_trend_sub"),
               source = "City of Edinburgh Council (Freedom of Information)", years = seq(2018, 2026, 2))
 ```

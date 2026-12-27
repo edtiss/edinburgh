@@ -2,7 +2,7 @@ Change any wording you like. Keep anything in {curly brackets}: it is replaced w
 Each piece starts with a line beginning @@ . Leave those lines as they are.
 
 @@ title
-A simpler Picardy Place could mean far fewer stops for pedestrians and cyclists
+A simpler Picardy Place could be better for everyone
 
 @@ subtitle
 How the junction could look if it were rebuilt around the tram stop.

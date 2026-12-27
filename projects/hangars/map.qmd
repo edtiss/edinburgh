@@ -1,7 +1,7 @@
 ---
 words-version: 4428041ee891770199401bfd2e58db97
 title: "Cycle hangars: interactive map"
-description: "Every cycle hangar in Edinburgh: total demand, spaces filled, and where people are asking for new ones."
+description: "Every cycle hangar in Edinburgh: demand for a space, spaces filled, and where people are asking for new ones."
 page-layout: full
 toc: false
 body-classes: map-page
@@ -57,11 +57,11 @@ top_rank <- function(df, val, tag, n = 15)
 demand_set <- function(yr) {
   fil <- H[[paste0("spaces_filled_", yr)]]; wl <- H[[paste0("waiting_list_", yr)]]; dem <- H[[paste0("total_demand_", yr)]]
   per <- ifelse(!is.na(fil) & fil > 0, sprintf("<br/><b>%s</b> people for every space filled", formatC(dem / fil, format = "f", digits = 1)), "")
-  html <- pop(H$name, H$Ward, "<b>", num(dem), "</b> total demand<br/><b>", num(fil), "</b> spaces filled<br/>",
+  html <- pop(H$name, H$Ward, "<b>", num(dem), "</b> people have or want a space here<br/><b>", num(fil), "</b> spaces filled<br/>",
               num(wl), " on the waiting list", per)
-  tip <- paste0(H$name, ": ", num(dem), " total demand, ", num(fil), " spaces filled")
-  list(name = paste0("20", yr), rankTitle = "Highest total demand (demand / spaces filled)",
-       legend = list(list(colour = cols$demand, colourDark = cols$demand_dk, label = "Total demand (people with a space + people waiting)"),
+  tip <- paste0(H$name, ": ", num(dem), " have or want a space, ", num(fil), " spaces filled")
+  list(name = paste0("20", yr), rankTitle = "Highest demand (demand / spaces filled)",
+       legend = list(list(colour = cols$demand, colourDark = cols$demand_dk, label = "Demand for existing hangars (people with a space + people waiting)"),
                      list(colour = cols$filled, colourDark = cols$filled_dk, label = "Spaces filled")),
        layers = list(
          edmap_layer(H$lat, H$lon, dem * m_per, cols$demand, 0.55, stroke = cols$edge, weight = 0.8, html = html, tip = tip,
@@ -85,13 +85,13 @@ edmap_bubbles_write(
   "hangars",
   sets = list(demand_set("26"), demand_set("25"), demand_set("24"),
               request_set("26"), request_set("25"), request_set("24")),
-  groups = list(list(name = "Total demand and spaces filled", sets = I(0:2)),
+  groups = list(list(name = "Demand for existing hangars", sets = I(0:2)),
                 list(name = "Requests for new hangars", sets = I(3:5))),
   groups_label = "Show", sets_label = "Year",
   legend = list(),
   title = "Edinburgh cycle hangars",
   lede = NULL,
-  facts = c(sprintf("<b>%s</b> total demand for hangar spaces in 2026", num(sum(hang$total_demand_26, na.rm = TRUE))),
+  facts = c(sprintf("<b>%s</b> demand for spaces in existing hangars in 2026", num(sum(hang$total_demand_26, na.rm = TRUE))),
             sprintf("<b>%s</b> spaces filled", num(sum(hang$spaces_filled_26, na.rm = TRUE))),
             sprintf("<b>%s</b> asking for a hangar where there isn't one", num(sum(req$Requests_26, na.rm = TRUE)))),
   views = list(list(label = "Inner city", bbox = c(-3.26, 55.925, -3.12, 55.98)),
@@ -100,7 +100,7 @@ edmap_bubbles_write(
                list(label = "Whole city", bbox = "all")),
   areas = edmap_areas(wards, name = "Ward_Name", tolerance_m = 4),
   landmarks = data.frame(name = c("Waverley", "Haymarket"), lat = c(55.9521, 55.9459), lon = c(-3.1895, -3.2189)),
-  rank = list(title = "Highest total demand (demand / spaces filled)"),
+  rank = list(title = "Highest demand (demand / spaces filled)"),
   note = "Hangars at the same spot are combined. People can be on more than one waiting list, and may also have requested a new hangar.",
   source = "City of Edinburgh Council (Freedom of Information), 2024 to 2026; wards from City of Edinburgh Council; postcodes from ONS"
 )

@@ -40,19 +40,19 @@ For 2026, this reduces the waiting lists from {raw} to {adjusted}. Adding the {i
 The council's 2026 figures do not give the capacity of {hangars} hangars, so I assume six spaces each, as almost every hangar had in 2025.
 
 @@ chart_trend
-Cycle hangar demand and spaces filled
+Demand for spaces in existing hangars
 
 @@ chart_trend_sub
-Spaces filled plus waiting lists, 2016 to 2026
+Spaces filled plus waiting lists, 2016 to 2026. Requests for new hangars are not included
 
 @@ chart_ward
-Cycle hangar demand by Edinburgh ward
+Demand for spaces in existing hangars, by ward
 
 @@ chart_ward_sub
 Spaces filled and waiting list, 2026
 
 @@ map_intro
-Red circles show demand at each hangar (spaces filled plus waiting list); blue circles show spaces filled. Switch to see where people have requested a new hangar.
+Red circles show demand at each existing hangar (spaces filled plus waiting list); blue circles show spaces filled. Switch to see where people have requested a new hangar.
 
 @@ option_now
 Current demand
