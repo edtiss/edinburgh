@@ -25,16 +25,34 @@ say <- words("picardy-junction")
 
 `r say("today")`
 
-::: {layout-ncol=2}
-![From Leith Walk](picardy-today-1.png){fig-alt="Bicycle routes today from Leith Walk to the other three streets"}
+`r say("hard_routes")`
 
-![From York Place](picardy-today-2.png){fig-alt="Bicycle routes today from York Place to the other three streets"}
+:::: {layout-ncol=2}
+::: {}
+[From Leith Walk]{.route-title}
 
-![From Leith Street](picardy-today-3.png){fig-alt="Bicycle routes today from Leith Street to the other three streets"}
-
-![From Broughton Street](picardy-today-4.png){fig-alt="Bicycle routes today from Broughton Street to the other three streets"}
-
+![](picardy-today-1.png){fig-alt="Bicycle routes today from Leith Walk to the other three streets"}
 :::
+
+::: {}
+[From York Place]{.route-title}
+
+![](picardy-today-2.png){fig-alt="Bicycle routes today from York Place to the other three streets"}
+:::
+
+::: {}
+[From Leith Street]{.route-title}
+
+![](picardy-today-3.png){fig-alt="Bicycle routes today from Leith Street to the other three streets"}
+:::
+
+::: {}
+[From Broughton Street]{.route-title}
+
+![](picardy-today-4.png){fig-alt="Bicycle routes today from Broughton Street to the other three streets"}
+:::
+
+::::
 
 `r say("today_key")`
 

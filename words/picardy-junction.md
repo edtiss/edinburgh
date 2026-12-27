@@ -21,6 +21,30 @@ There are 12 possible ways to cycle between Leith Walk, York Place, Leith Street
 
 Even the ten that work involve a lot of stopping. If every light is red, cyclists have to stop around four times on each one.
 
+@@ hard_routes
+There are other ways through the junction that are technically possible, but really difficult. For example, here are two ways to cycle from Leith Street to Leith Walk.
+
+**Across the islands**
+
+1. Cycle north through the traffic lights before Greenside Place.
+2. Get into the right-hand lane and go over the next crossing.
+3. Immediately after that crossing, turn right onto the island.
+4. Turn left across the island.
+5. Cross the road on the toucan crossing.
+6. Cycle across the second island and turn right.
+7. Wait at another toucan crossing.
+8. Turn left onto the cycle track.
+
+**On the road**
+
+1. Cycle north through the traffic lights before Greenside Place.
+2. Get into the right-hand lane and go over the next crossing.
+3. Stay in the traffic lane until the next set of lights.
+4. Turn right onto Picardy Place and keep in the left-hand lane.
+5. Go through another set of lights.
+6. Carry on down Leith Walk to the next set of lights.
+7. Rejoin the cycle lane on the west side of Leith Walk.
+
 @@ today_key
 Blue shows a cycle track, red shows cycling on the road, and grey shows a track that the route doesn't use. Stops include traffic lights, give-ways and tram crossings.
 
