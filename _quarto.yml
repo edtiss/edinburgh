@@ -138,7 +138,7 @@ website:
 
 language:
   title-block-published: "Published"
-  title-block-modified: "Last updated"
+  title-block-modified: "Data last updated"
 
 format:
   html:

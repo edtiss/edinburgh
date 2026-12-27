@@ -4,7 +4,7 @@ title: "Wind supplies most of Edinburgh's electricity"
 pagetitle: "Energy"
 subtitle: "Estimated from how electricity flows through the grid, half an hour at a time."
 date: 2026-11-29
-date-modified: 2026-11-18
+date-modified: 2026-12-27
 categories: [Energy]
 description: "Work in progress: a model estimate of where Edinburgh's electricity comes from."
 image: thumbnail.png
