@@ -72,7 +72,7 @@ edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), co
 
 ## `r say("heading_dangerous")`
 
-`r say("dangerous")`
+`r say("costliest")`
 
 ```{r dangerous}
 d10 <- pl |> arrange(desc(adjusted), desc(collisions)) |> slice_head(n = 10)
