@@ -3,7 +3,9 @@
 # https://www.gov.uk/government/publications/renewable-energy-planning-database-monthly-extract
 #   Rscript projects/energy/pipeline/batteries.R
 # A site counts by its status in the register, even if its permission has passed its expiry date. Some have no
-# capacity in the register: they count as sites but add nothing to the MW. @edtiss
+# capacity in the register: they count as sites but add nothing to the MW.
+# "Enough to run Edinburgh for two days" in words/energy.md assumes two hours of storage at each site (about
+# 12,000 MWh) and average use in the city of about 200 MW. @edtiss
 library(readr); library(dplyr)
 url <- "https://assets.publishing.service.gov.uk/media/6af42ff0a4004bdbe54e54a5/REPD_Publication_Q3_2026.csv"
 centre <- c(325500, 673500)   # central Edinburgh, British National Grid

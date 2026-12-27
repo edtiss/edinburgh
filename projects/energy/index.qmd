@@ -108,7 +108,7 @@ up |> transmute(Project = name, Type = type, MW = sapply(mw, sig2), Stage = stag
 
 `r say("upcoming_note")`
 
-`r say("batteries", n = nrow(bat), mw = sig2(sum(bat$mw, na.rm = TRUE)), mwh = sig2(2 * sum(bat$mw, na.rm = TRUE)))`
+`r say("batteries", n = nrow(bat), mw = sig2(sum(bat$mw, na.rm = TRUE)))`
 
 ## `r say("heading_method")`
 

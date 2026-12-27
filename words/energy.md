@@ -78,7 +78,7 @@ Where a project joins the grid matters more than how far away it is. Many of the
 Green Volt's price is about the same as Beatrice's. It is a floating wind farm, and floating wind is now where offshore wind was when Beatrice's price was set in terms of development of the technology.
 
 @@ batteries
-There are also {n} battery sites, large and small, within about 50 km of the city that are being built or have planning permission, about {mw} MW in total. Batteries store power rather than generate it, so they are not included in the table as that would double-count the energy being generated. If they can each run for two hours, which is typical, total storage would be about {mwh} MWh - enough to power Edinburgh for more than two days.
+There are also {n} battery sites, large and small, within about 50 km of the city that are being built or have planning permission, about {mw} MW in total. Batteries store power rather than generate it, so they are not included in the table as that would double-count the energy being generated. Together, these batteries would have enough capacity to run Edinburgh for two days.
 
 @@ heading_method
 Method
