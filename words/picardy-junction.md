@@ -65,7 +65,7 @@ The triangle was planned around the trams, then written into a funding deal for 
 
 The best argument for the triangle was buses. The council said that about 3,000 a day pass through, with more than 100,000 passengers. But its own modelling found that delays to buses would be similar to before.
 
-My design is different from the one the council rejected. That one [took out the road in front of the cathedral](https://www.livingstreetsedinburgh.org.uk/2017/12/10/response-to-picardy-place-consultation-december-2017/) and kept the road between the shops and the tram stop. Mine does the opposite, so people could walk from the shops to the tram without crossing a road. The catch is that traffic from York Place and Broughton Street to Leith Walk would cross the tram tracks twice. Today, it doesn't cross them at all. Without modelling the traffic, I can't say whether trams or buses would be delayed.
+My design is different from the one the council rejected. That one [took out the road in front of the cathedral](https://www.livingstreetsedinburgh.org.uk/2017/12/10/response-to-picardy-place-consultation-december-2017/) and kept the road between the shops and the tram stop. Mine does the opposite, so people could walk from the shops to the tram without crossing a road. The catch is the tram tracks. Eight of the 10 driving journeys already cross them today. The two that don't, from York Place and Broughton Street to Leith Walk, would cross them twice. Going from Broughton Street to York Place would cross them once instead of twice. Without modelling the traffic, I can't say whether trams or buses would be delayed.
 
 The council also said that the triangle could be changed later, for example by taking out a traffic lane.
 
