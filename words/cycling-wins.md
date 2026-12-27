@@ -58,11 +58,11 @@ Method
 @@ method
 **Buses.** Each bus reports its position around every 30 seconds, which I use to work out average speeds, including time at stops and lights. I leave out buses that are parked for more than three minutes. On the map, peak times are 7.30 to 9.30am and 4 to 6.30pm, and all day is 7am to 10pm.
 
-**Cycling.** I assume a speed of 10 mph on the flat, because [a study of cyclists' GPS tracks](https://arxiv.org/pdf/2406.10069) found that most average 9 to 11 mph, including stops. I then take account of hills. In [a study of commuters in Leeds](https://mcstrmi.org/wp-content/uploads/2024/09/Parkin-and-Rotheram-Paper-on-Cycling-Speed-Manuscript.pdf), each 1% of gradient slowed cyclists by around 7% on the way up, and sped them up by around 4% on the way down. In the centre, hills add around a minute to a three-mile journey.
+**Cycling.** I assume a speed of 10 mph on the flat, because [a study of cyclists' GPS tracks](https://arxiv.org/pdf/2406.10069) found that most average 9 to 11 mph, including stops. I then take account of hills, using [a study of commuters in Leeds](https://mcstrmi.org/wp-content/uploads/2024/09/Parkin-and-Rotheram-Paper-on-Cycling-Speed-Manuscript.pdf). In the centre, hills add around a minute to a three-mile journey.
 
 **Door to door.** I use real commutes from the 2022 census by people who take the bus into the centre. Bus times come from the timetable for 7.30 to 9.30am, using the quickest direct bus, which covers 98% of these commuters. I assume that people walk at 3 mph and never wait more than five minutes, and that cyclists choose quieter streets and avoid the worst climbs where they can. I leave out trips that are quicker on foot.
 
-The result doesn't depend on being a fast cyclist. At 8 mph, and with three minutes to lock up, cycling is still quicker for around {hard} of trips of up to four miles.
+You don't need to be a fast cyclist. At 8 mph, and with three minutes to lock up, cycling is still quicker for around {hard} of trips of up to four miles.
 
 **Central Edinburgh.** I use the area where buses are held up the most, which covers around {sqkm} square kilometres. Cycling was also quicker at rush hour in the nine other areas I tried, both smaller and larger.
 

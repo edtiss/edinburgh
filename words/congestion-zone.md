@@ -78,7 +78,7 @@ Method
 @@ method
 **Slow traffic.** I compare how long the timetable allows between neighbouring bus stops in the daytime with how long it allows late at night, for every weekday Lothian journey. The difference is the extra time that buses are given, mostly to get through traffic.
 
-**Avoidable car commutes.** These figures come from the 2022 census, adjusted to 2024, and use the same method as the [commuting page](../commuting/index.html). They differ slightly from the ones on that page, because its city centre is a slightly different area. Distances from home to work are in a straight line.
+**Avoidable car commutes.** These figures come from the 2022 census, adjusted to 2024, and use the same method as the [commuting page](../commuting/index.html). Distances from home to work are in a straight line.
 
 **Drawing the zones.** I split the city into blocks between its main roads. I include a block if at least half of it is in the slowest part of the city, and if enough of the people who drive to work there could travel another way: 75% for the core zone and 55% for the extended one. I then tidy up the edges, so that each zone is a single area bounded by main roads.
 

@@ -81,10 +81,11 @@ edchart_bars(rose$path, cbind(`By bike` = rose$cyclists, `On foot` = rose$on_foo
 ```{r places-numbers}
 #| include: false
 poi <- read_csv(file.path(dir, "poi_summary.csv"), show_col_types = FALSE)
+omni <- read_csv("projects/picardy/data/picardy_counts.csv", show_col_types = FALSE) |> filter(format(date, "%Y") == max(format(date, "%Y"))) |> pull(count) |> mean()   # average day so far this year, as on the Omni Centre page
 reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 1000)
 ```
 
-`r say("places", easter = reach("Easter Road stadium"), meadowbank = reach("Meadowbank Sports Centre"), newhaven = reach("Newhaven Harbour"))`
+`r say("places", easter = reach("Easter Road stadium"), meadowbank = reach("Meadowbank Sports Centre"), fiveways = reach("Fiveways Junction"))`
 
 ## `r say("heading_model")`
 
@@ -94,7 +95,7 @@ reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 100
 
 ## `r say("heading_limits")`
 
-`r say("limits", rb_viaduct = fmt(rb$viaduct_cyclists), busy = fmt(busy$cyclists + busy$on_foot), busy_bike = fmt(busy$cyclists), counted = fmt(shore$pedestrians + shore$cyclists, 1))`
+`r say("limits", rb_viaduct = fmt(rb$viaduct_cyclists), busy = fmt(busy$cyclists + busy$on_foot), busy_bike = fmt(busy$cyclists), omni = fmt(omni), counted = fmt(shore$pedestrians + shore$cyclists, 1))`
 
 ::: elsewhere
 <b>The campaign</b>
@@ -107,7 +108,7 @@ reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 100
 - Journey to work: 2022 Census, National Records of Scotland; boundaries from the Scottish Government (OGL)
 - Roads, paths and the old railway line: © OpenStreetMap contributors (ODbL)
 - Ground heights: Scottish Government laser survey, 8-metre heights (OGL). Crown copyright Scottish Government and Fugro (2021)
-- Counts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Middle Meadow Walk counter, [reported by the Walk Wheel Cycle Trust, formerly Sustrans (2017)](https://x.com/WWCTrustScot/status/927475571478749184); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024); NEAT Connections report, count on the path over Ferry Road (City of Edinburgh Council / Sustrans, 2021); [Roseburn Path counter, reported by Spokes (2024)](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)
+- Counts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Omni Centre cycle lane counter, Cycling Scotland (via uSmart open data); Middle Meadow Walk counter, [reported by the Walk Wheel Cycle Trust, formerly Sustrans (2017)](https://x.com/WWCTrustScot/status/927475571478749184); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024); NEAT Connections report, count on the path over Ferry Road (City of Edinburgh Council / Sustrans, 2021); [Roseburn Path counter, reported by Spokes (2024)](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)
 - Status of the project: [Edinburgh Inquirer, 19 November 2026](https://www.edinburghinquirer.co.uk/p/the-filth-of-forth-were-home-to-all); [The Edinburgh Reporter, July 2026](https://theedinburghreporter.co.uk/2026/07/powderhall-railway-line-gains-momentum-after-snp-pledge/); [Powderhall.Link](https://powderhalllink.wordpress.com/)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 :::

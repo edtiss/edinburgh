@@ -43,7 +43,7 @@ Rush hour barely slows the trams
 @@ steady
 On some of the busiest roads into the centre, a bus takes around 3.8 minutes longer to travel a mile in the evening rush hour than it does late at night. Between Haymarket and the Foot of the Walk, a tram takes only around 0.4 minutes longer.
 
-A tram also carries around two and a half times as many people as a bus. Moving the same number of people by bus takes more vehicles, and every one of them is held up. For each tramload of people, rush hour adds around 9.5 minutes of bus time to every mile, compared with 0.4 minutes of tram time.
+A tram also carries around two and a half times as many people as a bus. Moving the same number of people by bus takes more vehicles, and every one of them is held up.
 
 @@ chart_spread
 Buses slow down at rush hour, but trams do not
@@ -103,7 +103,7 @@ Method
 
 **Stops and junctions.** A bus counts as being at a stop if it is standing still within 30 metres of one, and at a junction if it is standing still in the 200 metres before it. Everything else, including crawling in traffic, counts as the road in between.
 
-**Buses holding each other up.** I compare each stretch of road at times when it has more buses and times when it has fewer, taking account of how traffic rises and falls through the day. Each extra bus an hour adds around 2.7 seconds a mile to every other bus.
+**Buses holding each other up.** I compare each stretch of road at times when it has more buses and times when it has fewer, taking account of how traffic rises and falls through the day.
 
 **What trams could save.** I compare buses on seven roads near the centre with the tram between Haymarket and the Foot of the Walk. I assume that a new tram would be held up about as much as today's trams are when they run along the street, and that a tram carries 250 people and a bus 100.
 

@@ -49,7 +49,7 @@ Who is responsible for the roadworks
 @@ measures
 {lead}
 
-Sometimes the same organisation comes back to dig up the same place again. The repeat works chart shows how many places this happened to during the year.
+Sometimes the same organisation comes back to dig up the same place again.
 
 @@ lead_same
 {top} carried out the most roadworks, and they also took up the most days.
@@ -64,7 +64,7 @@ Sometimes the same organisation comes back to dig up the same place again. The r
 {jobs_top} has the most roadworks under way, but {days_top} has spent the most days on them so far.
 
 @@ measures_live
-{lead} The repeat works chart shows places where the same organisation has already had roadworks in the last 12 months.
+{lead} In some places, the same organisation has already had roadworks in the last 12 months.
 
 @@ sensitive
 Traffic sensitive streets, shown in red, are those where roadworks are officially expected to cause the most disruption.

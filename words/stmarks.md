@@ -28,9 +28,9 @@ Around {walk5} people live within a five-minute walk of the bridge, {walk10} wit
 Where the bridge takes people
 
 @@ places
-For around {park} Edinburgh residents, the best walking or cycling route to St Mark's Park uses the bridge. With the bridge closed, the park is out of range for around {park_lose} of them.
+Around {park} Edinburgh residents could use the bridge to walk or cycle to St Mark's Park. With it closed, the park is too far away for around {park_lose} of them.
 
-The bridge isn't only used to get to the park. It is also on the best route to McDonald Road tram stop for around {tram} people, to Easter Road stadium for {easter} and to the Fiveways junction for {fiveways}.
+The bridge isn't only used to get to the park. Around {tram} people could use it to get to McDonald Road tram stop, {easter} to Easter Road stadium and {fiveways} to the north Edinburgh path network junction at Fiveways.
 
 @@ chart_places
 Where St Mark's footbridge takes people
@@ -65,7 +65,7 @@ Would the Powderhall path help?
 @@ powderhall
 The proposed Powderhall path would cross the Water of Leith on the old railway bridge, a short way from the footbridge. If it were built while the footbridge was still closed, it would be a good alternative for some journeys, such as to Easter Road stadium and Victoria Park. For {same_n} of the {n} places in the table, at least nine in ten people would go no more than 100 metres further than they would with the footbridge open.
 
-It would be less useful for getting to St Mark's Park itself. Of the {park} people whose best route there uses the footbridge, only {park_same} would have a route of a similar length, while {park_far} would go more than 250 metres further and {park_lose} would be out of range. Most people going to Pilrig Park ({pil} in 10) would also have to go more than 100 metres further.
+It would be less useful for getting to St Mark's Park itself. Of the {park} people whose best route there uses the footbridge, only {park_same} would have a route of a similar length, while {park_far} would go more than 250 metres further and {park_lose} would be out of range.
 
 @@ table_caption_powderhall
 Places with at least 5,000 residents whose best route uses the footbridge, and how their route would change. Someone who would use the bridge to get to several places is counted for each one.
@@ -74,9 +74,9 @@ Places with at least 5,000 residents whose best route uses the footbridge, and h
 Method
 
 @@ model
-I compared the best routes with and without the bridge, from homes across Edinburgh to {places} places. These are social and leisure journeys, so I assume that people prefer quiet and traffic-free routes to busy roads, as long as they aren't too much longer (no more than around a fifth, plus 150 metres).
+I compared the best routes with and without the bridge, from homes across Edinburgh to {places} places. These are social and leisure journeys, so I assume that people prefer quiet and traffic-free routes to busy roads, as long as they aren't too much longer.
 
-Cyclists will also go out of their way to avoid a hill, so I count each climb as three times the time it takes. This is based on [a GPS study in Portland](https://doi.org/10.1016/j.tra.2012.07.005), and [CycleStreets](https://www.cyclestreets.net/help/journey/routing/) plans routes in a similar way. How much a hill slows people down comes from [a study of commuters in Leeds](https://mcstrmi.org/wp-content/uploads/2024/09/Parkin-and-Rotheram-Paper-on-Cycling-Speed-Manuscript.pdf).
+Cyclists will also go out of their way to avoid a hill, so my routing system takes this into account. This is based on [a GPS study in Portland](https://doi.org/10.1016/j.tra.2012.07.005), and [CycleStreets](https://www.cyclestreets.net/help/journey/routing/) plans routes in a similar way. How much a hill slows people down comes from [a study of commuters in Leeds](https://mcstrmi.org/wp-content/uploads/2024/09/Parkin-and-Rotheram-Paper-on-Cycling-Speed-Manuscript.pdf).
 
 I assume that people walk if a place is {walk_limit} km away or less, and otherwise cycle if it is {cycle_limit} km or less.
 

@@ -60,7 +60,7 @@ Drivers and buses would also meet fewer lights: around 29% fewer for people driv
 Method
 
 @@ method
-The cycle routes are based on my own experience of riding them. Walking and driving routes follow the streets and crossings in OpenStreetMap, which I checked against aerial photos.
+The cycle routes are based on my own experience of cycling them. Walking and driving routes follow the streets and crossings in OpenStreetMap, which I checked against aerial photos.
 
 I count every place where someone might have to stop, whether or not the light is red. The routes that more people use count for more, based on commuting in the 2022 census, the number of people living near the tram stop, and bus records.
 
