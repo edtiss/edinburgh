@@ -7,7 +7,7 @@ date: 2026-12-10
 date-modified: 2026-12-16
 body-classes: calm
 categories: [Buses, Trams]
-description: "Which Edinburgh streets hold the buses up, and where trams could help."
+description: "Where Edinburgh's buses are held up, and where additional tram lines could make sense."
 ---
 
 ```{r setup}

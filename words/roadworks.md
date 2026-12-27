@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Hundreds of places in Edinburgh had roadworks on three or more occasions in a year
+Hundreds of places in Edinburgh had roadworks three or more times in the last year
 
 @@ subtitle
 Who is responsible, how many days the roadworks last, and how often they come back to the same place.
@@ -55,7 +55,7 @@ Who is responsible for the roadworks
 @@ measures
 {lead}
 
-At almost eight in ten of the places that had roadworks three or more times, more than one sector was involved. Better coordination between them could mean fewer roadworks. Sometimes, though, the same organisation comes back to dig up the same place again.
+At around eight in ten of the places that had roadworks three or more times, more than one industry sector was responsible. Better coordination between them could mean fewer roadworks. Sometimes, though, the same organisation comes back to dig up the same place again and again.
 
 @@ lead_same
 {top} carried out the most roadworks, and they also took up the most days.
@@ -144,7 +144,7 @@ Last 12 months; not recorded for the council
 Method
 
 @@ method
-The figures come from the Scottish Road Works Register. They cover all roadworks that were open at any time in the last 12 months, unless they were cancelled. I leave out surveys, permissions and later visits to repair the surface.
+The figures come from the Scottish Road Works Register. They cover all roadworks that were open at any time in the last 12 months. I leave out surveys, permissions and later visits to repair the surface.
 
 Roadworks count as live if they have a start date but no finish date, so some may have finished without the register being updated. I count the days from when they started, even if that was more than 12 months ago.
 

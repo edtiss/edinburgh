@@ -29,7 +29,7 @@ front_page <- function(lead = "powderhall") {
     story("travel", "Transport", map = TRUE, minor = TRUE),
     story("picardy-junction", "Transport", minor = TRUE),
     story("parking", "Parking", soon = TRUE),
-    story("roadworks", "Transport", map = TRUE, minor = TRUE, headline = "Hundreds of places in Edinburgh had roadworks on three or more occasions in a year"),
+    story("roadworks", "Transport", map = TRUE, minor = TRUE, headline = "Hundreds of places in Edinburgh had roadworks three or more times in the last year"),
     story("justeat", "Hire bikes", soon = TRUE))
 
   esc <- function(x) gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE)

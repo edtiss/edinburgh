@@ -5,7 +5,7 @@ Each piece starts with a line beginning @@ . Leave those lines as they are.
 Traffic is slowest in the city centre, where most drivers could travel another way
 
 @@ subtitle
-Where a congestion zone might fit in Edinburgh.
+Where a congestion zone could make sense in Edinburgh.
 
 @@ data_line
 Data: 2022 census, adjusted to 2024, and December 2026 timetables

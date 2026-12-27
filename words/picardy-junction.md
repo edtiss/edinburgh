@@ -33,7 +33,7 @@ The tram stop and tracks would stay where they are, but there would be no traffi
 A single cycle track would run from York Place to the existing one outside the Omni Centre, and Broughton Street would be two-way at the bottom.
 
 @@ design_key
-This is a simplified drawing. Blue shows a cycle track, dashed where it crosses a road. B marks a bus stop.
+Blue shows a cycle track, dashed where it crosses a road. B marks a bus stop.
 
 @@ heading_change
 What would change

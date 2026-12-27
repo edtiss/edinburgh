@@ -5,13 +5,13 @@ Each piece starts with a line beginning @@ . Leave those lines as they are.
 Edinburgh's buses lose 6,300 hours a week to congestion
 
 @@ subtitle
-Which streets hold the buses up, and where trams could help.
+Where buses are held up, and where additional tram lines could make sense.
 
 @@ warning
-Indicative only, based on seven weekdays of data. Bus positions come from a live feed which the council says is run by Lothian Buses. This is not an official release.
+Indicative only, based on seven weekdays of data. Bus positions come from Lothian Buses' live feed.
 
 @@ map_link
-See which streets hold the buses up.
+See where buses are held up.
 
 @@ finding_lost
 hours lost by buses each week, compared with journeys late at night
@@ -29,7 +29,7 @@ hours a week that trams on four routes might save
 Most of the delay is between stops
 
 @@ ride
-Late at night, a three-mile bus journey takes around {night} minutes. In the evening rush hour it takes around {more} minutes longer. Only around 2 minutes of that is extra time at stops, and half a minute is waiting at junctions. The rest is spent crawling along the road in between.
+Late at night, a typical three-mile bus journey takes around {night} minutes. In the evening rush hour it takes around {more} minutes longer. Only around 2 minutes of that is extra time at stops, and half a minute is waiting at junctions. The rest is spent crawling along the road in between.
 
 @@ chart_ride
 In rush hour, buses lose most time on the road, not at stops
@@ -38,7 +38,7 @@ In rush hour, buses lose most time on the road, not at stops
 Minutes spent on a typical three mile bus journey
 
 @@ heading_steady
-Rush hour barely slows the trams
+Rush hour has little impact on tram journeys
 
 @@ steady
 On some of the busiest roads into the centre, a bus takes around 3.8 minutes longer to travel a mile in the evening rush hour than it does late at night. Between Haymarket and the Foot of the Walk, a tram takes only around 0.4 minutes longer.
@@ -52,24 +52,24 @@ Rush hour slows down the buses, but barely affects the trams
 Extra minutes per mile, compared with a typical journey late at night
 
 @@ chart_spread_key
-The dashed line is a typical journey late at night. In each row, the short upright line shows a typical journey, the box covers the middle half of journeys and the thin line covers nine in ten.
+The dashed line is a typical journey late at night. In each row, the short upright line represents a typical journey, the box covers half of journeys and the thin line covers nine in ten.
 
 @@ heading_tram
-Where a tram could help
+Where a tram would be significantly better than buses
 
 @@ tram
 A tram every 7 minutes, carrying up to 250 people, could do the work of around 21 buses an hour in each direction. That could significantly reduce delays on some of the key routes in the city.
 
-It would also help the buses that are left, because buses hold each other up at stops and lights. On the busiest roads into the centre, this costs them around 290 hours a week. If trams replaced two in every three buses on those roads, the remaining buses would save around 70 hours a week.
+It would also help the buses that are left over, because buses hold each other up at stops and lights. On the busiest roads into the centre, this costs them around 290 hours a week. If trams replaced two in every three buses on those roads, the remaining buses would save around 70 hours a week.
 
 @@ chart_streets
 How much delay trams could remove
 
 @@ chart_streets_sub
-Hours lost by buses each week, now and with a tram, on streets that do not have one
+Hours lost by buses each week, now and with a tram
 
 @@ streets_note
-These streets are examples, not proposals. Around {share} of the time saved would come from shorter stops.
+Around {share} of the time saved would come from trams having shorter stops.
 
 @@ race_intro
 Trams are quicker because they stop at far fewer places, rarely have to wait at junctions, and don't take as long to board.
@@ -78,22 +78,22 @@ Trams are quicker because they stop at far fewer places, rarely have to wait at 
 A tram could save 5 to 9 minutes a journey
 
 @@ chart_race_sub
-Four routes at rush hour: recorded bus journeys compared with my estimate for a tram
+Four routes at rush hour: recorded bus journeys compared with my estimate for a tram on the same route
 
 @@ chart_race_key
-Each vehicle pauses where it would be standing still. The animation is 90 times faster than real life.
+Each vehicle pauses where it would be standing still.
 
 @@ heading_routes
 How many more people would live near a tram stop
 
 @@ routes_intro
-The council's priority is a line from the city centre to the BioQuarter, and it also hopes to build one to Granton. I have added two ideas of my own: a line to Morningside and Fairmilehead, and one to Portobello and Joppa.
+The council's priority is a line from the city centre to the BioQuarter, and it has also considered building one to Granton. I have added two ideas of my own based on bus data: a line to Morningside and Fairmilehead, and one to Portobello and Joppa.
 
 @@ table_caption
 Bus-hours a week, for each mile of route
 
 @@ tram_note
-\* My own idea, not a council proposal. The other two follow the council's published maps, and the Granton line is the version that goes over Dean Bridge.
+\* My own idea, not a council proposal. The other two follow the council's published maps, and the Granton line is the version that goes over Dean Bridge rather than through Roseburn.
 
 @@ heading_model
 Method
@@ -105,16 +105,16 @@ Method
 
 **Buses holding each other up.** I compare each stretch of road at times when it has more buses and times when it has fewer, taking account of how traffic rises and falls through the day.
 
-**What trams could save.** I compare buses on seven roads near the centre with the tram between Haymarket and the Foot of the Walk. I assume that a new tram would be held up about as much as today's trams are when they run along the street, and that a tram carries 250 people and a bus 100.
+**What trams could save in time.** I compare buses on seven roads near the centre with the tram between Haymarket and the Foot of the Walk. I assume that a new tram would be held up about as much as today's trams are when they run along the street, and that a tram carries 250 people and a bus 100.
 
 For the four routes, I start with how long the bus takes late at night, then add the extra time that today's trams need at rush hour. Where buses and trams share a street, trams wait around half as long at stops and a third as long at junctions, and I assume the same here.
 
-**Bus speeds.** Each bus also reports its own speed. I leave out buses that are parked for more than three minutes. The top speed on the map is the speed that buses reach or beat one time in twenty.
+**Bus speeds.** Each bus also reports its own speed. I leave out buses that are parked for more than three minutes. The top speed on the map is the 95th percentile.
 
 **Residents.** I count people who would live within 800 metres of a new stop, but don't live within 800 metres of an existing one, using the 2022 census.
 
 @@ chart_profile
-Stops and junctions only slow down the buses closest to them
+Delays are worst near stops and junctions, but buses lose time all along the road
 
 @@ chart_profile_sub
 Extra seconds per 100 metres in the daytime compared with late at night, by distance from a stop or junction
@@ -134,7 +134,7 @@ Limitations
 - No buses run along some parts of the routes, including around a quarter of the BioQuarter one, so I estimate the times there from the sections on either side.
 
 @@ map_intro
-Where buses and trams lose the most time each week. Choose buses or trams, then what to measure. Indicative only, based on seven weekdays of data from a live feed which the council says is run by Lothian Buses.
+Where buses and trams lose the most time each week. Choose buses or trams, then what to measure. Indicative only, based on seven weekdays of data from Lothian Buses' live feed.
 
 @@ speed_map_intro
-How fast buses travel on each 100 metres of road, at peak times and late at night. Indicative only, based on a live feed which the council says is run by Lothian Buses.
+How fast buses travel on each 100 metres of road, at peak times and late at night. Indicative only, based on Lothian Buses' live feed.

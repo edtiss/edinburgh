@@ -96,4 +96,4 @@ Where people travel to and from Edinburgh by plane and by train.
 See where people fly to, which stations they travel to by train, and how busy each Edinburgh station is. Click a circle for its figures.
 
 @@ map_note
-The figures count trips in both directions. Flights are for 2025, and trains for April 2025 to March 2026. The map leaves out flight routes with 5,000 passengers or fewer, and stations with fewer than 2,000 journeys. Station locations are from OpenStreetMap and the Department for Transport.
+The figures count trips in both directions. Flights are for 2025, and trains for April 2025 to March 2026. The map leaves out flight routes with 5,000 passengers or fewer, and stations with fewer than 2,000 journeys.

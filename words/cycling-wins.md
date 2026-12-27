@@ -11,7 +11,7 @@ How cycling compares with the bus, hour by hour and door to door.
 Data: 8 to 18 December 2026, 2022 census and December 2026 timetables
 
 @@ warning
-Experimental, based on nine weekdays of data. Bus positions come from a live feed which the council says is run by Lothian Buses, and cycling times assume a typical speed. This is not an official release.
+Experimental, based on nine weekdays of data. Bus positions come from Lothian Buses' live feed, and cycling times assume a typical speed.
 
 @@ map_link
 Is cycling quicker than the bus on your street?
@@ -76,4 +76,4 @@ Limitations
 - Nine weekdays in December may not be typical of the rest of the year.
 
 @@ map_intro
-Where cycling is quicker than the bus, including the time that buses spend at stops. I assume that cyclists travel at 10 mph on the flat, adjusted for hills. Experimental, based on nine weekdays of data from a live feed which the council says is run by Lothian Buses.
+Where cycling is quicker than the bus, including the time that buses spend at stops. I assume that cyclists travel at 10 mph on the flat, adjusted for hills. Experimental, based on nine weekdays of data from Lothian Buses' live feed.

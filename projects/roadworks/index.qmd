@@ -1,6 +1,6 @@
 ---
 words-version: 36d0d1546906670be55ee8a4ac9f1087
-title: "Hundreds of places in Edinburgh had roadworks on three or more occasions in a year"
+title: "Hundreds of places in Edinburgh had roadworks three or more times in the last year"
 pagetitle: "Roadworks"
 subtitle: "Who is responsible, how many days the roadworks last, and how often they come back to the same place."
 date: 2026-12-12
