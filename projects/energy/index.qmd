@@ -64,7 +64,7 @@ edchart_bars(f$g, m, colours = fuel_cols[f$g], key = "", end = paste0(round(f$v)
 # what each station is paid (edinburgh-energy/R/15_contracts.R) and what is coming (R/17_upcoming.R)
 k <- read_csv(file.path(dir, "station_contracts.csv"), show_col_types = FALSE)
 up <- read_csv(file.path(dir, "upcoming.csv"), col_types = cols(.default = "c", mw = "d"))
-bat <- read_csv(file.path(dir, "upcoming_batteries.csv"), show_col_types = FALSE) |> filter(stage != "In planning")
+bat <- read_csv(file.path(dir, "batteries_50km.csv"), show_col_types = FALSE)  # pipeline/batteries.R
 # every other wind farm in one row: share from the model, price averaged over the farms with a known price
 main <- filter(k, percent >= 5); rest <- filter(k, fuel == "Wind", percent < 5)
 other <- tibble(name = "Other wind", fuel = "Wind", percent = by_source$v[by_source$source == "Wind"] - sum(main$percent[main$fuel == "Wind"]),
@@ -108,7 +108,7 @@ up |> transmute(Project = name, Type = type, MW = sapply(mw, sig2), Stage = stag
 
 `r say("upcoming_note")`
 
-`r say("batteries", n = nrow(bat), mw = sig2(sum(bat$mw)), mwh = sig2(2 * sum(bat$mw)))`
+`r say("batteries", n = nrow(bat), mw = sig2(sum(bat$mw, na.rm = TRUE)), mwh = sig2(2 * sum(bat$mw, na.rm = TRUE)))`
 
 ## `r say("heading_method")`
 
