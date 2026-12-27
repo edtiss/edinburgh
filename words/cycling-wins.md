@@ -26,7 +26,7 @@ minutes to travel the same distance by bus in the evening rush hour
 In the evening rush hour, buses in the middle of Edinburgh average only around {mph} mph, including stops. Cycling is quicker because cyclists can pass the queues, and don't have to pull in at every stop.
 
 @@ chart_hours
-Cycling across central Edinburgh is quicker than the bus all day
+In the city centre, cycling is quicker than the bus all day
 
 @@ chart_hours_sub
 Minutes to travel three miles across central Edinburgh on a weekday, by hour
