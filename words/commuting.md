@@ -17,7 +17,7 @@ Who drives into Edinburgh, who could switch to some other method, and which road
 Commutes to and from every Edinburgh area by method
 
 @@ intro
-This analysis looks at how people commute into Edinburgh, and how many car journeys could be avoided. It uses the 2022 census, adjusted for changes in working from home patterns since then.
+Most people who drive into Edinburgh city centre could get there another way. This analysis looks at how people commute into Edinburgh, and how many car journeys could be avoided. It uses the 2022 census, adjusted for changes in working from home patterns since then.
 
 Of some 87,000 car commutes into Edinburgh, around 41,000 could be made by walking, cycling or public transport. Many could have multiple options available; around 60% of them could be made by bus, 55% by bicycle and 10% by train, and around 7,500 are short enough to walk.
 

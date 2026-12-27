@@ -11,9 +11,9 @@ Around half of Edinburgh households can meet their basic needs within a 10-minut
 20-minute neighbourhoods: everyday services within a short walk or cycle ride, and where people already live on low traffic streets.
 
 @@ intro
-In a 20-minute neighbourhood, everyday needs are within a 10-minute trip from home: 20 minutes there and back. The analysis presented here looks at both walking and cycling. An estimated {walk} households in Edinburgh ({walk_pct}%) can meet their basic needs on foot, and {cycle} ({cycle_pct}%) by bike.
+In a 20-minute neighbourhood, everyday needs are within a 10-minute trip from home: 20 minutes there and back. The analysis presented here looks at both walking and cycling. An estimated {walk} households in Edinburgh ({walk_pct}%) can meet their basic needs on foot, and {cycle} ({cycle_pct}%) by bike. Therefore, if cycling became more widespread, nearly all of Edinburgh would be a 20-minute neighbourhood.
 
-Basic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop. The other tabs look at a wider list of services, cycle hangars and pubs.
+Basic needs are a food shop, primary school, GP surgery, pharmacy, park or green space and bus or tram stop. GP surgeries are the biggest gap: only 58% of households have one within a 10-minute walk. The other tabs look at a wider list of services, cycle hangars and pubs.
 
 @@ map_link
 Check whether your postcode is in a 20-minute neighbourhood, a low traffic neighbourhood, both or neither.

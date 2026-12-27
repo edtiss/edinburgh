@@ -11,10 +11,10 @@ Data: up to 2025
 Private renting in Edinburgh has doubled since 1999
 
 @@ subtitle
-Tenure, homes, rents, house prices, pay and bedrooms in Edinburgh.
+How renting, rents, pay and the number of homes have changed in Edinburgh.
 
 @@ summary
-The biggest change in Edinburgh's housing in the last 30 years is tenure. Since 1999 home ownership has fallen from around two thirds of households to around three in five, and private renting has doubled to around a quarter. Contrary to the prevailing narrative, the number of homes has grown faster than the population, and the minimum wage has kept pace with rents (though rents have risen much faster than median pay). Despite a high number of flats in Edinburgh compared with the rest of Scotland, the housing stock here is still inefficient - there are over 200,000 spare bedrooms.
+The biggest change in Edinburgh's housing in the last 25 years is tenure. Since 1999 home ownership has fallen from around two thirds of households to around three in five, and private renting has doubled to around a quarter. Contrary to the prevailing narrative, the number of homes has grown faster than the population, and the minimum wage has kept pace with rents (though rents have risen much faster than median pay). Despite a high number of flats in Edinburgh compared with the rest of Scotland, the housing stock here is still inefficient - there are over 200,000 spare bedrooms.
 
 @@ heading_costs
 Rents, house prices and pay

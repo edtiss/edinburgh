@@ -85,7 +85,7 @@ Spaces provided, people wanting one now (including requests, adjusted for duplic
 Latent demand
 
 @@ latent
-Demand is much higher where hangars are already present, perhaps because seeing one is what makes people consider using it. If that assumption is correct, between {lower} and {upper} people living in flats could want a space as hangars become more common across the city. The council tends to put hangars where people ask for them, though, so the direction of causation may be unclear - and my method takes this into account.
+Demand is much higher where hangars are already present, perhaps because seeing one is what makes people consider using it. If that assumption is correct, between {lower} and {upper} people living in flats could want a space as hangars become more common across the city. The council tends to put hangars where people ask for them, though, so the direction of causation may be unclear - and my method takes this into account. Meeting today's demand alone would take around four times as many spaces as the council provides now.
 
 @@ latent_method
 For each census output area, I count the hangars and the households in flats within 500 metres. Where there is more than one hangar for every 100 of those households, {rate} people want a space for every 100 households. This represents a reasonable upper bound for demand for hangars when they are a visible presence on the street. The lower estimate scales this rate by how much each area cycles to work: {cycle_there}% of people travelling to work cycle in those best supplied areas, against {cycle_all}% for households in flats across the city.

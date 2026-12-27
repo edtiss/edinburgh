@@ -35,7 +35,7 @@ Cyclists counted each day; the lines show the seasonal and annual trends
 Annual totals
 
 @@ annual
-2024 and 2025 were similar, at around {y2024} journeys each. The figure for 2026 is a projection of around {y2026}, based on the number of cyclists we have seen so far this year. The recent increase is likely to be due to the new Voi hire bike scheme, which was introduced in September 2025. In a [Spokes count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/) on Princes Street and George Street in September 2026, around a quarter of all bikes were Voi bikes, and that is roughly the size of the increase here too.
+2024 and 2025 were similar, at around {y2024} journeys each. The figure for 2026 is a projection of around {y2026}, based on the number of cyclists we have seen so far this year. The recent increase is likely to be due to the new Voi hire bike scheme, which was introduced in September 2025. In a [Spokes count](https://www.spokes.org.uk/2026/10/city-centre-bike-boom/) on Princes Street and George Street in September 2026, around a quarter of all bikes were Voi bikes, and that is roughly the size of the increase here too. Numbers also rose after the Leith Walk cycle lanes were built, which suggests that more people cycle when they have a safe route and easy access to a bike.
 
 @@ chart_annual
 Annual cycle traffic on the Omni Centre cycle lane
@@ -64,7 +64,7 @@ We can’t tell directly how many of these cyclists are commuting. However, I es
 At rush hour many cyclists at the top of Leith Walk don't pass the counter at all, so the real number of commuters on Leith Walk is higher.
 
 @@ fridays
-Fridays are different. Using the cautious measure, there are about {fri} commuters on a Friday morning, compared with around {midweek} from Tuesday to Thursday. That fits with many people working from home at the end of the week, or working 4 days.
+Fridays are different. Using the cautious measure, there are about {fri} commuters on a Friday morning, compared with around {midweek} from Tuesday to Thursday. That fits with many people working from home at the end of the week, or working four days.
 
 @@ chart_fridays
 Morning commuters by day of the week

@@ -20,7 +20,7 @@ pedestrians injured on the pavement: drivers v cyclists
 Injury costs by vehicle involved
 
 @@ party
-Measured by the cost of injuries, collisions involving drivers account for {drivers}% of the total, and collisions involving cyclists {cyclists}%. Where no other vehicle was involved, the cost is counted against the injured person's own vehicle, so the cyclists' share includes cyclists injured in collisions with no other vehicle involved.
+Road collisions cost Edinburgh around £76 million a year. Measured by the cost of injuries, collisions involving drivers account for {drivers}% of the total, and collisions involving cyclists {cyclists}%. Where no other vehicle was involved, the cost is counted against the injured person's own vehicle, so the cyclists' share includes cyclists injured in collisions with no other vehicle involved.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type

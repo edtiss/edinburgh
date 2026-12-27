@@ -99,7 +99,7 @@ Limitations
 @@ limits
 The model has to make assumptions about how the electricity network is set up. To see how much those assumptions matter, I ran it with several different scenarios. Across those scenarios, wind supplied {wind}, nuclear {nuclear} and gas {gas}.
 
-Energy from nuclear is the least certain figure. There is no way to accurately measure the power that comes to Edinburgh from Torness power station in East Lothian. It could be anything from {nuclear}.
+Energy from nuclear is the least certain figure. There is no way to accurately measure the power that comes to Edinburgh from Torness power station in East Lothian.
 
 Where measurements do exist, the model does a decent job of matching them. The yearly figures are more reliable than those for any single day, and so I have only presented a 12-month average.
 

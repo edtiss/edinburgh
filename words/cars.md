@@ -17,7 +17,7 @@ In 2022, {none_pct}% of Edinburgh households ({none}) had no car or van. Edinbur
 By ward
 
 @@ wards
-The share of households without a car runs from {low_pct}% in {low} to {high_pct}% in {high}. By number of households, {most} has the most without a car ({most_n}).
+The share of households without a car runs from {low_pct}% in {low} to {high_pct}% in {high}. By number of households, {most} has the most without a car ({most_n}). Many of these households rely on walking, cycling and public transport, so decisions about the city's streets should work for them too.
 
 @@ chart_wards
 Households by number of cars or vans, by ward

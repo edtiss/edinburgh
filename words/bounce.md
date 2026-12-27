@@ -19,7 +19,7 @@ I compare them all with McKelvie Parade, the path beside Lower Granton Road. Aro
 The roughest paths
 
 @@ paths_intro
-The roughest are {roughest}.
+The roughest are {roughest}. These should be the priority for resurfacing.
 
 @@ heading_method
 Method

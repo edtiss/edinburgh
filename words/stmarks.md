@@ -63,7 +63,7 @@ Would the Powderhall path help?
 @@ powderhall
 The proposed Powderhall path would cross the Water of Leith on the old railway bridge, a short distance from the footbridge. If it were built now, it would be a good alternative for some journeys, such as to Easter Road stadium and Victoria Park. For {same_n} of the {n} places in the table, at least nine in ten people would go no more than 100 metres further than they would with the footbridge open.
 
-It would be less useful for getting to St Mark's Park itself. Of the {park} people whose best route there uses the footbridge, only {park_same} would have a route of a similar length, while {park_far} would go more than 250 metres further and {park_lose} would be out of range.
+It would be less useful for getting to St Mark's Park itself, so it is no substitute for reopening the footbridge. Of the {park} people whose best route there uses the footbridge, only {park_same} would have a route of a similar length, while {park_far} would go more than 250 metres further and {park_lose} would be out of range.
 
 @@ table_caption_powderhall
 Destinations where at least 5,000 residents' best route uses the bridge, and how their route would change.
