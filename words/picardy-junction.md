@@ -55,11 +55,19 @@ Some of the ways through the junction are technically possible, but really diffi
 Why is it like this?
 
 @@ why
-Traffic runs along all three sides of a triangle, so almost every journey has to go part of the way round. The council [approved this layout in January 2018](https://www.broughtonspurtle.org.uk/news/final-plans-picardy-place), by nine votes to two. There seem to be three reasons.
+The triangle was planned around the trams, then written into a funding deal for the St James Quarter. By the time the council asked the public about it in September 2017, it was already in a contract. Most of what follows is from [the council's own report](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf) of January 2018.
 
-- **Money.** In 2014, the council signed a funding deal for the St James Quarter with its developers and the Scottish Government. [Campaigners argued](https://marklazarowicz.com/2017/12/15/picardy-place-decision-has-wider-implications/) that this deal tied it to a triangle.
-- **Traffic.** The council said that a simpler junction [could not carry the traffic it expected](https://www.livingstreetsedinburgh.org.uk/category/picardy/).
-- **A hotel.** The space in the middle was [once big enough for one](https://drscottarthur.scot/2017/12/02/the-picardy-place-predicament-place-movement-or-both/comment-page-1/), but it was never built.
+- **The trams came first.** The council approved a new layout in 2007 so that trams could run through Picardy Place. The priority was to keep the trams free from delay. A three-sided junction was [in the plans by 2009](https://www.spokes.org.uk/2017/08/picardy-re-think/).
+- **The island was meant for a hotel.** It was set aside for one that had to leave the old St James Centre. The hotel operator took compensation instead, but the island stayed.
+- **A simpler junction was rejected.** In 2014, the council looked at a Y-shaped junction with more space outside the cathedral. It decided that this would carry less traffic, need much wider roads and delay buses.
+- **It went into a contract.** In June 2016, the council signed a deal with the Scottish Government and the St James developer, worth up to £61.4 million. About £14 million of that was for Picardy Place. The council said that any fundamental change would put the deal at risk.
+- **The public were asked last.** Almost 700 people answered a survey in late 2017. The council then made the island smaller and improved the crossings and cycle tracks, but kept the triangle. In January 2018, councillors [voted nine to two](https://theedinburghreporter.co.uk/2018/01/picardy-place-decision-is-not-the-final-word/) against a Green proposal to think again.
+
+The best argument for the triangle was buses. The council said that about 3,000 a day pass through, with more than 100,000 passengers. But its own modelling found that delays to buses would be similar to before.
+
+My design has a lot in common with the one the council rejected, so its concerns matter. I have used two small junctions instead of one large one, and no crossing would be wider than about 13 metres. Without modelling the traffic, I can't say whether buses would be delayed.
+
+The council also said that the triangle could be changed later, for example by taking out a traffic lane.
 
 @@ heading_design
 A simpler junction
@@ -67,14 +75,16 @@ A simpler junction
 @@ design
 The tram stop and tracks would stay where they are. The road to the north of the tram stop would be removed, so people could walk from the shops to the tram without crossing any traffic. One short road would link York Place and Broughton Street to Leith Street and Leith Walk, with two lanes each way.
 
-That leaves two junctions instead of a triangle. Everyone could turn in every direction at both, including into Broughton Street. A single cycle track would run from York Place to the one outside the Omni Centre, and Leith Street would be one road again, without the island in the middle. Every pedestrian crossing would take one go.
+That leaves two junctions instead of a triangle. Everyone could turn in every direction at both, including into Broughton Street. Leith Street would be one road again, without the island in the middle. Every pedestrian crossing would take one go.
 
-Each street would keep as many lanes into the junction as it has now. Crossings would stay close to where they are today. The bus stop outside the cathedral would move about 20 metres, and vans could unload at a new bay near the shops, with more than 6 metres of pavement beside it.
+A single cycle track would run from York Place to the one outside the Omni Centre. Cyclists heading into Broughton Street would have a one-way crossing. Cyclists coming out would wait in a box ahead of the traffic, then get a green light first and go straight over York Place onto the track.
+
+Each street would keep as many lanes into the junction as it has now. Crossings would stay close to where they are today, but the one by Greenside Row would go because the next one is so close. The bus stop outside the cathedral would move about 20 metres, and vans could unload at a new bay near the shops, with more than 6 metres of pavement beside it.
 
 I drew it to scale and it fits, using the widths in [national guidance for England](https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf): 3.2 metres for each traffic lane and 3 metres for a two-way cycle track.
 
 @@ design_key
-Blue shows a cycle track, dotted where it crosses a road. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. The kerbs, buildings and cycle tracks are from OpenStreetMap. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
+Blue shows a cycle track, dotted where it crosses a road, and the pale blue box on Broughton Street is where cyclists would wait. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. The kerbs, buildings and cycle tracks are from OpenStreetMap. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
 
 @@ heading_change
 What would change
@@ -89,7 +99,7 @@ Average sets of lights to get through:
 | **By bicycle** | 2.5 | 1.2 |
 | **By bus or car** | 3.4 | 1.7 |
 
-The number of places where pedestrians wait to cross a road would fall from 11 to six. All 12 cycle journeys would be possible, and none would take more than two sets of lights.
+The number of places where pedestrians wait to cross a road would fall from 11 to five. All 12 cycle journeys would be possible, and none would take more than two sets of lights.
 
 @@ walking
 From the shops on the north side, people could walk to the tram stop without crossing a road. From everywhere else, it would take one crossing.
@@ -171,4 +181,5 @@ Limitations
 - Vans unload on the road north of the tram stop today. The new bay has room for about two vans.
 - The short road would cut through the new flower beds in the middle, and around six trees would be lost.
 - The pavement would be about 2 metres wide at its narrowest, at the corner of York Place.
+- Without the lights at Greenside Row, drivers coming out onto Leith Street would have to wait for a gap.
 - I have not looked at cost, underground pipes and cables, or how it would be built.
