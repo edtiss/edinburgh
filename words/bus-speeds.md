@@ -46,7 +46,7 @@ On some of the busiest roads into the centre, a bus takes around 3.8 minutes lon
 A tram also carries around two and a half times as many people as a bus. Moving the same number of people by bus takes more vehicles, and every one of them is held up.
 
 @@ chart_spread
-Buses slow down at rush hour, but trams do not
+Rush hour slows down the buses, but barely affects the trams
 
 @@ chart_spread_sub
 Extra minutes per mile, compared with a typical journey late at night

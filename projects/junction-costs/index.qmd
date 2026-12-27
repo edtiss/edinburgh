@@ -66,7 +66,7 @@ edchart_bars(shares = TRUE, h$other_party, as.matrix(h[names(hurt_cols)]), colou
 `r say("pedestrians", pave_d = pd$drivers[grepl("pavement", pd$place)], pave_c = pd$cyclists[grepl("pavement", pd$place)], cross_d = pd$drivers[grepl("^On or near", pd$place)], cross_c = pd$cyclists[grepl("^On or near", pd$place)])`
 
 ```{r places}
-edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), colours = c(ed_s[1], ed_s[2]),
+edchart_groups(pd$place, cbind(Drivers = pd$drivers, Cyclists = pd$cyclists), colours = c(ed_s[1], ed_s[2]), format = function(v) format(v, trim = TRUE),
                title = say("chart_pedestrians"), subtitle = say("chart_pedestrians_sub"), source = src)
 ```
 

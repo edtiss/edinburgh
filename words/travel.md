@@ -14,6 +14,8 @@ Data: flights to 2025, rail to March 2026
 This page is a draft, and the wording and figures may still change.
 
 @@ intro
+Trains now carry almost half of trips between Edinburgh and London, but far fewer of those to Birmingham and Bristol.
+
 Around {air} passengers flew into or out of Edinburgh Airport in 2025. Waverley and Haymarket stations were busier still, with {stations} entries and exits in the year to March 2026.
 
 @@ heading_trend

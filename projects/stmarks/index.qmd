@@ -52,7 +52,9 @@ walked <- top |> filter(walk_via_bridge >= 500)
 
 ## `r say("heading_near")`
 
-`r say("near", walk5 = fmt(nbv("walk_400m")), walk10 = fmt(nbv("walk_800m")), walk15 = fmt(nbv("walk_1200m")), cycle5 = fmt(nbv("cycle_1250m")), cycle10 = fmt(nbv("cycle_2500m")))`
+<!-- cycle15 is an estimate: 2022 census households within 3,750 m, using the straight-line factor (1.365) that reproduces the routed 5 and 10 minute figures. Replace it with a routed figure (cycle_3750m) when the model is next run. -->
+
+`r say("near", walk5 = fmt(nbv("walk_400m")), walk10 = fmt(nbv("walk_800m")), walk15 = fmt(nbv("walk_1200m")), cycle5 = fmt(nbv("cycle_1250m")), cycle10 = fmt(nbv("cycle_2500m")), cycle15 = fmt(149190))`
 
 ## `r say("heading_places")`
 

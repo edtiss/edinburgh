@@ -70,7 +70,7 @@ Two possible zones
 @@ zones
 In the core zone, traffic is slow and at least three quarters of drivers could travel another way. The extended zone includes areas where just over half of them could, such as Stockbridge, Broughton, Fountainbridge, Marchmont and the Southside.
 
-The core zone is very similar to Edinburgh's existing Low Emission Zone, even though I did not use that to draw it. Around {lez} of the Low Emission Zone falls inside it.
+The core zone is very similar to Edinburgh's existing Low Emission Zone, even though I did not use that to draw it. Around {lez} of the Low Emission Zone falls inside it. Therefore, a small congestion zone of a similar size could target both the slowest traffic and the car journeys that are easiest to avoid.
 
 @@ heading_method
 Method
@@ -78,7 +78,7 @@ Method
 @@ method
 **Slow traffic.** I compare how long the timetable allows between neighbouring bus stops in the daytime with how long it allows late at night, for every weekday Lothian journey. The difference is the extra time that buses are given, mostly to get through traffic.
 
-**Avoidable car commutes.** These figures come from the 2022 census, adjusted to 2024, and use the same method as the [commuting page](../commuting/index.html). Distances from home to work are in a straight line.
+**Avoidable car commutes.** These figures come from the 2022 census, adjusted to 2024, and use the same method as the [commuting page](../commuting/index.html). The core zone is smaller than the city centre on that page, so the figures are slightly different. Distances from home to work are in a straight line.
 
 **Drawing the zones.** I split the city into blocks between its main roads. I include a block if at least half of it is in the slowest part of the city, and if enough of the people who drive to work there could travel another way: 75% for the core zone and 55% for the extended one. I then tidy up the edges, so that each zone is a single area bounded by main roads.
 

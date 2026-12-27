@@ -1,6 +1,12 @@
 Change any wording you like. Keep the words in {curly brackets}: they are replaced with the latest numbers.
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
+@@ title
+Hundreds of places in Edinburgh had roadworks on three or more occasions in a year
+
+@@ subtitle
+Who is responsible, how many days the roadworks last, and how often they come back to the same place.
+
 @@ status
 **Work in progress.** This page is a draft, and the figures may change as I check them.
 
@@ -49,7 +55,7 @@ Who is responsible for the roadworks
 @@ measures
 {lead}
 
-Sometimes the same organisation comes back to dig up the same place again.
+At almost eight in ten of the places that had roadworks three or more times, more than one sector was involved. Better coordination between them could mean fewer roadworks. Sometimes, though, the same organisation comes back to dig up the same place again.
 
 @@ lead_same
 {top} carried out the most roadworks, and they also took up the most days.

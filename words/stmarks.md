@@ -22,13 +22,13 @@ In October, two community councils [asked the council to move more quickly](http
 Who lives near it
 
 @@ near
-Around {walk5} people live within a five-minute walk of the bridge, {walk10} within ten minutes and {walk15} within fifteen. By bike, {cycle5} live within five minutes and {cycle10} within ten.
+Around {walk5} people live within a five-minute walk of the bridge, and {walk15} within fifteen. By bike, {cycle5} live within five minutes and {cycle15} within fifteen.
 
 @@ heading_places
 Where the bridge takes people
 
 @@ places
-Around {park} Edinburgh residents could use the bridge to walk or cycle to St Mark's Park. With it closed, the park is too far away for around {park_lose} of them.
+Around {park} Edinburgh residents would use the bridge to walk or cycle to St Mark's Park.
 
 The bridge isn't only used to get to the park. Around {tram} people could use it to get to McDonald Road tram stop, {easter} to Easter Road stadium and {fiveways} to the north Edinburgh path network junction at Fiveways.
 
@@ -44,10 +44,10 @@ How much further people have to go
 @@ detour
 With the bridge closed, most walks get longer. St Mark's Park has the longest detour on foot, at around {park_walk} metres on average. By bike, it is around {park_cycle} metres.
 
-That may not sound like much, but the diversion is convoluted and uses busier streets, where cyclists must mix with traffic. Some places are actually closer without using the bridge, but only along busier or steeper streets. These figures assume that people find the best route available, so in practice many may go further.
+That may not sound like much, but the diversion is convoluted and uses busier streets where cyclists and pedestrians must mix with vehicle traffic. These figures assume that people find the best route available, so in practice many may go further or be put off altogether.
 
 @@ table_caption
-Places with at least 500 residents whose best route uses the bridge. The extra distance is an average, one way. A minus sign means that the other route is shorter, but busier or steeper.
+Destinations with at least 500 residents whose best route uses the bridge. The extra distance is an average, one way. A minus sign means that the other route is shorter, but busier or hillier.
 
 @@ heading_commute
 Getting to work
@@ -61,32 +61,30 @@ For most of them the diversion is short: around {cycle_extra} metres further on 
 Would the Powderhall path help?
 
 @@ powderhall
-The proposed Powderhall path would cross the Water of Leith on the old railway bridge, a short way from the footbridge. If it were built while the footbridge was still closed, it would be a good alternative for some journeys, such as to Easter Road stadium and Victoria Park. For {same_n} of the {n} places in the table, at least nine in ten people would go no more than 100 metres further than they would with the footbridge open.
+The proposed Powderhall path would cross the Water of Leith on the old railway bridge, a short distance from the footbridge. If it were built now, it would be a good alternative for some journeys, such as to Easter Road stadium and Victoria Park. For {same_n} of the {n} places in the table, at least nine in ten people would go no more than 100 metres further than they would with the footbridge open.
 
 It would be less useful for getting to St Mark's Park itself. Of the {park} people whose best route there uses the footbridge, only {park_same} would have a route of a similar length, while {park_far} would go more than 250 metres further and {park_lose} would be out of range.
 
 @@ table_caption_powderhall
-Places with at least 5,000 residents whose best route uses the footbridge, and how their route would change. Someone who would use the bridge to get to several places is counted for each one.
+Destinations where at least 5,000 residents' best route uses the bridge, and how their route would change.
 
 @@ heading_model
 Method
 
 @@ model
-I compared the best routes with and without the bridge, from homes across Edinburgh to {places} places. These are social and leisure journeys, so I assume that people prefer quiet and traffic-free routes to busy roads, as long as they aren't too much longer.
+I compared the best routes with and without the bridge, from homes across Edinburgh to {places} destinations. These are social and leisure journeys, so I assume that people prefer quiet and traffic-free routes to busy roads, as long as they aren't too much longer.
 
 Cyclists will also go out of their way to avoid a hill, so my routing system takes this into account. This is based on [a GPS study in Portland](https://doi.org/10.1016/j.tra.2012.07.005), and [CycleStreets](https://www.cyclestreets.net/help/journey/routing/) plans routes in a similar way. How much a hill slows people down comes from [a study of commuters in Leeds](https://mcstrmi.org/wp-content/uploads/2024/09/Parkin-and-Rotheram-Paper-on-Cycling-Speed-Manuscript.pdf).
 
 I assume that people walk if a place is {walk_limit} km away or less, and otherwise cycle if it is {cycle_limit} km or less.
 
-The old railway bridge is gated, so I only include it in the section on the Powderhall path. The commuting figures use the same method as my Powderhall analysis.
-
 @@ heading_limits
 Limitations
 
 @@ limits
-These figures show how many people could use the bridge, not how many do, as I have no count of people crossing it. They also ignore lighting, steps, road crossings and signs on the diversion.
+These figures show how many people could use the bridge, not how many do, as I have no count of people crossing it.
 
 The figures for individual places are the least certain, because two routes are often almost as good as each other. A small change in how much I assume people avoid hills can move many of them from one route to the other. For Newhaven Harbour, it could mean 48,000 people using the bridge instead of 10,000.
 
 @@ map_intro
-St Mark's footbridge is shown in yellow. The blue lines show how people would get from home to a place on the other side: the thicker the line, the more people. Click a yellow dot to choose a place. When you switch to the bridge being closed, yellow marks the streets that more people would use.
+St Mark's footbridge is shown in yellow. The blue lines show how people would get from home to a place on the other side: the thicker the line, the more people. Click a yellow dot to choose a destination. When you switch to the bridge being closed, yellow marks the streets that more people would use.

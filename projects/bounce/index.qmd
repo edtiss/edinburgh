@@ -46,6 +46,7 @@ tab <- s |> group_by(Path = route) |>
   filter(km >= 0.3) |> arrange(desc(typical))
 worst <- head(tab$Path, 3)
 worst <- sub("^(.*) \\((northbound|southbound)\\)$", "the \\2 \\1", worst)   # "Leith Walk cycle lane (northbound)" reads as "the northbound Leith Walk cycle lane"
+worst <- sub("^Water of Leith Path$", "the Water of Leith Path", worst)
 roughest <- paste0(paste(worst[-3], collapse = ", "), " and ", worst[3])
 ```
 
