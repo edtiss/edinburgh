@@ -21,6 +21,29 @@ There are 12 possible ways to cycle between Leith Walk, York Place, Leith Street
 
 Even the ten that work involve a lot of stopping. If every light is red, cyclists have to stop around four times on each one.
 
+@@ crossings
+**By bicycle: places where you might have to stop**
+
+| From | To Leith Walk | To York Place | To Leith Street | To Broughton Street |
+|:--|:-:|:-:|:-:|:-:|
+| **Leith Walk** | – | 3 | 4 | 4* |
+| **York Place** | 3 | – | 4 | 2* |
+| **Leith Street** | 4 | 5 | – | 4 |
+| **Broughton Street** | 3 | 5 | 6 | – |
+
+\* The map suggests this is possible by joining the road partway over a crossing, but I don't count it as a usable route.
+
+**On foot: roads and tram tracks to cross**
+
+| From / to | Leith Walk | York Place | Leith Street | Broughton Street | Tram stop |
+|:--|:-:|:-:|:-:|:-:|:-:|
+| **Leith Walk** | – | 1–4 | 0–4 | 0–4 | 2 |
+| **York Place** | 1–4 | – | 0–4 | 0–4 | 3 |
+| **Leith Street** | 0–4 | 0–4 | – | 3–4 | 2–3 |
+| **Broughton Street** | 0–4 | 0–4 | 3–4 | – | 2–3 |
+
+The number of crossings on foot depends on which side of each street you start and finish on.
+
 @@ hard_routes
 Some of the ways through the junction are technically possible, but really difficult. For example, here are two ways to cycle from Leith Street to Leith Walk.
 

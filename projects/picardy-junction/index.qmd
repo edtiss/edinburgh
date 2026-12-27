@@ -25,6 +25,8 @@ say <- words("picardy-junction")
 
 `r say("today")`
 
+`r say("crossings")`
+
 `r say("hard_routes")`
 
 ![](picardy-hard-1.png){fig-alt="Bicycle route from Leith Street to Leith Walk across the two traffic islands" width=480}
