@@ -17,7 +17,7 @@ Picardy Place is difficult to navigate, especially by bicycle. I have mapped the
 The junction today
 
 @@ today
-There are 12 possible ways to cycle between Leith Walk, York Place, Leith Street and Broughton Street, but I can only make ten of them. I have found no usable way to cycle into Broughton Street from Leith Walk or York Place.
+There are 12 possible ways to cycle between Leith Walk, York Place, Leith Street and Broughton Street, but only ten of them work in practice. I have found no usable way to cycle into Broughton Street from Leith Walk or York Place.
 
 Even the ten that work involve a lot of stopping. If every light is red, cyclists have to stop around four times on each one.
 
@@ -28,7 +28,7 @@ Blue shows a cycle track, red shows cycling on the road, and grey shows a track 
 A simpler junction
 
 @@ design
-The tram stop and tracks would stay where they are, but there would be no traffic lanes beside the stop. The road to the north of it would go, and one short road would link York Place, Broughton Street and Leith Walk.
+The tram stop and tracks would stay where they are, but there would be no traffic lanes beside the stop. The road to the north of it would be removed, and one short road would link York Place, Broughton Street and Leith Walk.
 
 A single cycle track would run from York Place to the existing one outside the Omni Centre, and Broughton Street would be two-way at the bottom.
 

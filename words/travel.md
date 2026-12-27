@@ -14,7 +14,7 @@ Data: flights to 2025, rail to March 2026
 This page is a draft, and the wording and figures may still change.
 
 @@ intro
-Trains now carry almost half of trips between Edinburgh and London, but far fewer of those to Birmingham and Bristol.
+The train is catching up with the plane between Edinburgh and London, but most people still fly to Birmingham and Bristol.
 
 Around {air} passengers flew into or out of Edinburgh Airport in 2025. Waverley and Haymarket stations were busier still, with {stations} entries and exits in the year to March 2026.
 
@@ -25,7 +25,7 @@ How travel has changed since 2015
 Air and rail travel both fell sharply in 2020, but the airport has recovered more strongly. In 2025 it was {air_up}% busier than in 2019, while the two stations had only {rail_up}% more entries and exits than before the pandemic.
 
 @@ chart_trend
-The airport has grown well past its pre-pandemic level
+The airport is busier than it was before the pandemic
 
 @@ chart_trend_sub
 Passengers at Edinburgh Airport by calendar year; entries and exits at Waverley and Haymarket by year from April
@@ -34,18 +34,18 @@ Passengers at Edinburgh Airport by calendar year; entries and exits at Waverley 
 Edinburgh and London
 
 @@ london
-In the year to March 2026, there were {rail} rail journeys between Edinburgh and London, compared with {air} by air. The train's share is now {share}%, up from {share_before}% a year earlier. Fewer people fly than before the pandemic: in 2019, there were {air_2019} air passengers between the two cities.
+In the year to March 2026, there were {rail} rail journeys between Edinburgh and London, compared with {air} by air. The train's share is now {share}%, up from {share_before}% a year earlier. Another rise like that would bring the train level with the plane. Fewer people fly than before the pandemic: in 2019, there were {air_2019} air passengers between the two cities.
 
 About {kings_cross}% of rail journeys use King's Cross, and most of the rest use Euston.
 
 @@ cities
-Other cities are very different. Almost all trips to Greater Manchester are by train, because there are effectively no flights. However, the train carries only {birmingham}% of trips to the Birmingham area, and {bristol}% to the Bristol area.
+Other cities are very different. Almost all trips to Greater Manchester are by train, because there are hardly any flights. However, the train carries only {birmingham}% of trips to the Birmingham area, and {bristol}% to the Bristol area.
 
 @@ heading_flights
 Where the flights go
 
 @@ flights
-London Heathrow is still the busiest route from Edinburgh Airport, followed by {second} and {third}.
+London Heathrow is still the busiest route from Edinburgh Airport, but fewer people use it than in 2019. Routes to {second}, {third}, Paris and Doha have all grown.
 
 @@ chart_routes
 Heathrow, Dublin and Amsterdam are the busiest routes
@@ -63,7 +63,7 @@ Most rail travel to and from Edinburgh is local. Glasgow, Fife and West Lothian 
 The most popular rail journey inside the city is between Waverley and Dalmeny, with {dalmeny} a year. Waverley to Newcraighall comes next, with {newcraighall}.
 
 @@ chart_rail
-Glasgow Queen Street and King's Cross are the busiest stations for journeys to and from Edinburgh
+Glasgow Queen Street and King's Cross are the most popular destinations
 
 @@ chart_rail_sub
 Rail journeys to and from the 12 busiest stations outside the city, year to March 2026
