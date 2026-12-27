@@ -67,7 +67,7 @@ A simpler junction
 @@ design
 The tram stop and tracks would stay where they are. The road to the north of the tram stop would be removed, so people could walk from the shops to the tram without crossing any traffic. One short road would link York Place and Broughton Street to Leith Street and Leith Walk, with two lanes each way.
 
-That leaves two junctions instead of a triangle. Everyone could turn in every direction at both, including into Broughton Street. A single cycle track would run from York Place to the one outside the Omni Centre, and every new pedestrian crossing would take one go, with no waiting in the middle of the road.
+That leaves two junctions instead of a triangle. Everyone could turn in every direction at both, including into Broughton Street. A single cycle track would run from York Place to the one outside the Omni Centre, and Leith Street would be one road again, without the island in the middle. Every pedestrian crossing would take one go.
 
 Each street would keep as many lanes into the junction as it has now. Crossings would stay close to where they are today. The bus stop outside the cathedral would move about 20 metres, and vans could unload at a new bay near the shops, with more than 6 metres of pavement beside it.
 
@@ -89,7 +89,7 @@ Average sets of lights to get through:
 | **By bicycle** | 2.5 | 1.2 |
 | **By bus or car** | 3.4 | 1.7 |
 
-The number of places where pedestrians wait to cross a road would fall from 11 to seven. All 12 cycle journeys would be possible, and none would take more than two sets of lights.
+The number of places where pedestrians wait to cross a road would fall from 11 to six. All 12 cycle journeys would be possible, and none would take more than two sets of lights.
 
 @@ walking
 From the shops on the north side, people could walk to the tram stop without crossing a road. From everywhere else, it would take one crossing.
@@ -97,7 +97,7 @@ From the shops on the north side, people could walk to the tram stop without cro
 @@ driving
 Most bus routes here run between Leith Walk and Leith Street. They go through three sets of lights towards Leith Street and four towards Leith Walk, and that would fall to one each way.
 
-Fewer lights would not always mean quicker journeys. The part that would be rebuilt has about 30% less road than today, so there would be less room to queue.
+Fewer lights would not always mean quicker journeys. The part that would be rebuilt has about a quarter less road than today, so there would be less room to queue.
 
 @@ heading_every
 Every journey
