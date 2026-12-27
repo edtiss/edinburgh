@@ -65,7 +65,7 @@ The triangle was planned around the trams, then written into a funding deal for 
 
 The best argument for the triangle was buses. The council said that about 3,000 a day pass through, with more than 100,000 passengers. But its own modelling found that delays to buses would be similar to before.
 
-My design has a lot in common with the one the council rejected, so its concerns matter. I have used two small junctions instead of one large one, and no crossing would be wider than about 13 metres. Without modelling the traffic, I can't say whether buses would be delayed.
+My design is different from the one the council rejected. That one [took out the road in front of the cathedral](https://www.livingstreetsedinburgh.org.uk/2017/12/10/response-to-picardy-place-consultation-december-2017/) and kept the road between the shops and the tram stop. Mine does the opposite, so people could walk from the shops to the tram without crossing a road. The catch is that traffic from York Place and Broughton Street to Leith Walk would cross the tram tracks twice. Today, it doesn't cross them at all. Without modelling the traffic, I can't say whether trams or buses would be delayed.
 
 The council also said that the triangle could be changed later, for example by taking out a traffic lane.
 
@@ -84,7 +84,7 @@ Each street would keep as many lanes into the junction as it has now. Crossings 
 I drew it to scale and it fits, using the widths in [national guidance for England](https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf): 3.2 metres for each traffic lane and 3 metres for a two-way cycle track.
 
 @@ design_key
-Blue shows a cycle track, dotted where it crosses a road, and the pale blue box on Broughton Street is where cyclists would wait. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. The kerbs, buildings and cycle tracks are from OpenStreetMap. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
+Blue shows a cycle track, with white dashes where it crosses a road, and the pale blue box on Broughton Street is where cyclists would wait. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. The kerbs, buildings and cycle tracks are from OpenStreetMap. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
 
 @@ heading_change
 What would change

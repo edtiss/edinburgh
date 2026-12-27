@@ -52,8 +52,9 @@ ROAD=unary_union([LINESU.intersection(ZONE.buffer(3)),KEEP,LineString([(-34,-73)
 ROAD=unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>(110 if Polygon(h).within(ZONE.buffer(4)) else 5)]) for q in getattr(ROAD,'geoms',[ROAD]) if q.area>50])
 C_YP=curve([(-88,-14.8),(-83,-14.5),(-77.5,-17),(-72,-22.5),(-65,-29),(-55,-33.8),(-45,-37.2),(-38,-40.8),(-31,-44.6),(-25,-47.6),(-20.5,-48.5)])
 C_X=[LineString([(-20.5,-48.5),(-2.5,-48)])]    # two-way cycle crossing, at the lights
-C_IN=curve([(-86.8,-14.4),(-87.6,-6),(-89.6,6),(-94.2,17.5)])        # one way into Broughton Street, joining its northbound lane
-C_OUT=curve([(-86.2,19.5),(-83.6,8),(-81.2,-4),(-80.2,-14.6)])      # one way out: straight over York Place onto the new track, ahead of the traffic
+# one way into Broughton Street and one way out, both straight and square to York Place and the tram tracks
+C_IN=LineString([(-83.2,-14.2),(-92.9,18.6)])          # joins the northbound lane
+C_OUT=LineString([(-88,18.6),(-78.2,-15.4)])         # ahead of the traffic, onto the new track
 def inset(P,k,d0,d1,w,t):   # a bay beside the road, with sloping ends
     c,o=LineString(side(P,k-w/2 if k>0 else k+w/2)),LineString(side(P,k+w/2 if k>0 else k-w/2));f=lambda l,d:l.interpolate(d).coords[0]
     return Polygon([f(c,d0),*[f(c,d) for d in np.linspace(d0,d1,9)],f(o,d1-t),*[f(o,d) for d in np.linspace(d1-t,d0+t,9)]]).buffer(0)
@@ -119,11 +120,10 @@ dash=dict(c='w',lw=1,zorder=2.8);dd=dict(ls=(0,(4,3)),**dash);bl=dict(c='#8a8d55
 def new_map(a):
     ground(a,ROAD,CT,WALK_,lost())
     patch(a,BUSBAY,C['road'],C['redge'],.7,2.02);patch(a,VANBAY,'#fff3b0',C['redge'],.7,2.9)
-    for l in C_X:
-        for s in(1.1,-1.1):a.plot(*l.parallel_offset(abs(s),'left' if s>0 else 'right').xy,c=C['blue'],lw=2.4,ls=(0,(.8,.6)),zorder=3.3)
-    for l in(C_IN,C_OUT):
-        for k in(.65,-.65):a.plot(*l.parallel_offset(abs(k),'left' if k>0 else 'right').xy,c=C['blue'],lw=2,ls=(0,(.8,.6)),zorder=3.3)
-        arrow(a,l,l.length*.42)
+    for l,w in [(l,CYC) for l in C_X]+[(C_IN,2),(C_OUT,2)]:   # blue surface with white dashes, like the track it joins
+        a.fill(*l.buffer(w/2,cap_style=2).exterior.xy,fc='#8fb0ff',ec='none',zorder=3.2)
+        for k in('left','right'):a.plot(*l.parallel_offset(w/2-.15,k).xy,c='w',lw=1.5,ls=(0,(1.3,1)),zorder=3.3)
+        if w==2:arrow(a,l,l.length*.3);arrow(a,l,l.length*.72)
     for P in(B1,B2):   # box where cyclists wait ahead of the traffic
         l=curve(P);d=l.project(Point(-92.5,28));a.fill(*LineString([l.interpolate(d-5.2+.5*i).coords[0] for i in range(10)]).buffer(1.35,cap_style=2).exterior.xy,fc='#c9d8ff',ec='none',zorder=2.6)
     ln=lambda P,k,**q:a.plot(*curve(side(P,k)).xy,**q)
