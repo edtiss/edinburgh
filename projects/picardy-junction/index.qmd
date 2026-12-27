@@ -1,5 +1,5 @@
 ---
-words-version: d40c34316088d07952281589a7cf73f8
+words-version: 17fa0fe45b9cdd7963bd1158f9852b4d
 title: "A simpler Picardy Place could be better for everyone"
 pagetitle: "Picardy Place junction"
 subtitle: "How the junction could look if it were rebuilt around the tram stop."
@@ -31,11 +31,15 @@ say <- words("picardy-junction")
 
 ![](cycle-difficult.png){fig-alt="Two ways to cycle from Leith Street to Leith Walk: across the traffic islands with four sets of lights, and on the road with five"}
 
+## `r say("heading_why")`
+
+`r say("why")`
+
 ## `r say("heading_design")`
 
 `r say("design")`
 
-![](picardy-rebuilt.png){fig-alt="Sketch of a simpler junction, with one cycle track linking York Place, Leith Walk and Leith Street" width=640}
+![](picardy-rebuilt.png){fig-alt="Map of the simpler junction, drawn to scale: two sets of junction lights joined by one short road south of the tram stop, with every lane, crossing and cycle track"}
 
 `r say("design_key")`
 
@@ -60,6 +64,12 @@ say <- words("picardy-junction")
 `r say("every")`
 
 `r say("every_tram")`
+
+### `r say("heading_rebuilt")`
+
+`r say("rebuilt")`
+
+## Maps of the routes today
 
 `r say("every_key")`
 
@@ -120,5 +130,5 @@ say <- words("picardy-junction")
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Streets and crossings: © OpenStreetMap contributors (ODbL)
-- Journeys to work and residents: 2022 Census, National Records of Scotland (OGL)
+- Traffic on Leith Street: road traffic statistics for 2025, Department for Transport (OGL)
 :::

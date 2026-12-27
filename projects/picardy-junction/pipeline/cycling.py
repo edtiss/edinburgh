@@ -119,7 +119,7 @@ def stopset(v,p):
     for x,y in v['stops']:
         r=lambda z:math.dist(XY[z[1]],(x,-y))-(4 if NT[z[1]].get('highway')=='traffic_signals' else 0)
         z=min(c,key=r);o.append((z[0],z[1],math.dist(XY[z[1]],(x,-y))))
-    o.sort();return [(XY[q],g) for _,q,g in o]
+    o.sort();return [(XY[q],g) for _,q,g in o if q!=S1]   # leave out the lights at Greenside Row
 LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-50,-140,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
 WAY={('Leith Street','Leith Walk',1):'across the islands',('Leith Street','Leith Walk',2):'on the road',('Broughton Street','Leith Walk',1):'cycle track',('Broughton Street','Leith Walk',2):'on the road'}
 def panel(a,v):
@@ -139,8 +139,8 @@ def panel(a,v):
     for n,(q,_) in enumerate(o):a.plot(*q,'o',ms=13,c='#1B2127',mec='w',mew=1.1,zorder=8);a.text(*q,str(n+1),color='w',fontsize=8.5,fontweight='bold',ha='center',va='center_baseline',zorder=9)
     w=WAY.get((v['from'],v['to'],v['way']))
     a.set_title(f"To {v['to']}"+(f", {w}" if w else '')+'\n',loc='left',fontsize=12.5,fontweight='bold',pad=4)
-    a.text(0,1.012,f"{len(o)} set"+('s' if len(o)!=1 else '')+' of lights',transform=a.transAxes,fontsize=11,color='#444')
-    print(v['from'],'>',v['to'],v['way'],len(o),'furthest a marked stop moved: %.0f m'%max(g for _,g in o));return len(o)
+    a.text(0,1.012,(f"{len(o)} set"+('s' if len(o)!=1 else '')+' of lights' if o else 'No lights'),transform=a.transAxes,fontsize=11,color='#444')
+    print(v['from'],'>',v['to'],v['way'],len(o),'furthest a marked stop moved: %.0f m'%max([g for _,g in o],default=0));return len(o)
 if __name__=='__main__':
     best={}
     for s in O:

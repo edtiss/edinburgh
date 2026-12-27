@@ -45,7 +45,7 @@ def route(a,P,w,c,off,sq):
     a.plot(*Q[0],'o',ms=8,c=c,mec='w',zorder=8);a.plot(*Q[-1],marker='s',ls='',ms=8,c=c,mec='w',zorder=8)
     for n,(x,y) in enumerate(w):x+=off[0]*3.2;y-=off[1]*3.2;a.plot(x,-y,'o',ms=11.5,c=c,mec='w',mew=1,zorder=9);a.text(x,-y,str(n+1),color='w',fontsize=7.5,fontweight='bold',ha='center',va='center_baseline',zorder=10)
 LAB=[('Leith Walk',86,96,58),('York Place',-122,-19,13),('Leith Street',-26,-125,83),('Broughton St',-119,68,-59),('Omni Centre',62,-34,0)]
-side={('LW','O'):'Omni side',('LW','N'):'north side',('YP','W'):'north side',('YP','C'):'cathedral side',('LS','C'):'St James side',('LS','O'):'Omni side',('BS','N'):'east side',('BS','W'):'west side'}
+side={('LW','O'):'Omni side',('LW','N'):'north side',('YP','W'):'north side',('YP','C'):'south side',('LS','C'):'St James side',('LS','O'):'Omni side',('BS','N'):'east side',('BS','W'):'west side'}
 pl=lambda n:'no lights' if not n else f"{n} set"+('s' if n>1 else '')+' of lights'
 up=lambda s:s[0].upper()+s[1:]
 def head(a,t,L):
