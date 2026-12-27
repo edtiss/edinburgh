@@ -5,16 +5,16 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Hire bikes
 
 @@ subtitle
-A placeholder until Voi shares its data.
+Where people went on Edinburgh's hire bikes from 2018 to 2021.
 
 @@ pending
-For now, the map shows the old Just Eat scheme, which ran from 2018 to 2021.
+This page is a placeholder until Voi shares its data. For now, the map shows the old Just Eat scheme, which ran from 2018 to 2021.
 
 @@ intro
-Data from hire bike schemes is useful for identifying where latent demand for cycling is. Hire bikes remove the cost of buying a bike, the need to store one and the fear of theft.
+Hire bikes remove the cost of buying a bike, the need to store it and the fear of theft. Therefore, data on where people use them can show where there is latent demand for cycling.
 
 @@ map_link
-The old Just Eat scheme: every trip from 2018 to 2021, and one day animated.
+See where people cycled, and watch a day of journeys.
 
 @@ finding_trips
 trips
@@ -26,7 +26,7 @@ trips on a typical day
 minutes for a typical (median) trip, {km} km in a straight line
 
 @@ facts
-The busiest day was {busiest_day}, with {busiest_trips} trips. {station} was the busiest docking station, and the most travelled pair was {pair}, with {pair_trips} trips. {weekend}% of trips were at the weekend.
+The busiest day was {busiest_day}, with {busiest_trips} trips. {station} was the busiest docking station, and the most popular journey was between {pair}, with {pair_trips} trips. Around {weekend}% of trips were at the weekend.
 
 @@ chart_monthly
 Just Eat hire bike trips in Edinburgh, by month
@@ -38,13 +38,15 @@ September 2018 to September 2021; the first and last months are part months
 Voi Bikes
 
 @@ voi
-Voi has run Edinburgh's hire bikes since September 2025. I have asked for its trip data several times, without success. It does not share the data with the council either: the council told me it does not hold it ([Freedom of Information request 62471](../../sources.qmd)). There is a real public interest in knowing how, where and when people use hire bikes in Edinburgh, and I will keep asking for the data.
+Voi has run Edinburgh's hire bikes since September 2025. I have asked for its trip data several times, without success. The council can't help either, because it told me that it does not hold the data ([Freedom of Information request 62471](../../sources.qmd)).
+
+Knowing how, where and when people use hire bikes would show where there is demand for cycling in Edinburgh. There is a real public interest in sharing this data, and I will keep asking for it.
 
 @@ heading_method
 Method
 
 @@ method
-The trip data records where and when each bike was taken and returned, not the route in between. Trips shorter than a minute, longer than three hours, or ending where they started are left out. The map shows the route CycleStreets suggests between the two docking stations, where it found one.
+The data records where and when each bike was taken and returned, but not the route in between. Instead, the map shows the route that CycleStreets suggests, where it found one. I leave out trips that were shorter than a minute, longer than three hours, or ended where they started.
 
 @@ map_intro
-The heat map shows every trip from 2018 to 2021 that has a street route. The live day replays Saturday 20 June 2020.
+The heat map shows every trip from 2018 to 2021 that has a suggested route. The live day replays Saturday 20 June 2020.

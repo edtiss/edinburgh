@@ -8,13 +8,13 @@ Data: 2022 census, adjusted to 2024
 The Powderhall path could carry over 10,000 walking and cycling trips a day
 
 @@ subtitle
-A proposed extension to Edinburgh's excellent path network, following the course of a disused railway.
+How a disused railway could extend Edinburgh's excellent path network.
 
 @@ campaign
-The [Powderhall.Link](https://powderhalllink.wordpress.com/) campaign is pushing for a linear park with a walking and cycling route. For how Edinburgh got its existing path network, read Andy Arthur's [Rails to Trails](https://threadinburgh.scot/2026/06/01/rails-to-trails-the-thread-about-how-north-edinburgh-got-its-cycle-paths/).
+The [Powderhall.Link](https://powderhalllink.wordpress.com/) campaign is pushing for a linear park, with a walking and cycling route along it. To find out how Edinburgh got its existing path network, read Andy Arthur's excellent [Rails to Trails](https://threadinburgh.scot/2026/06/01/rails-to-trails-the-thread-about-how-north-edinburgh-got-its-cycle-paths/).
 
 @@ map_link
-The routes people would take to use the path.
+See the routes people would take.
 
 @@ finding_people
 people live within a five-minute cycle of the path
@@ -23,79 +23,74 @@ people live within a five-minute cycle of the path
 people live within a five-minute walk
 
 @@ intro
-The Powderhall path could run from Restalrig Road to St Mark's Park, behind Meadowbank, with its key links at Leith Walk, Easter Road and Abbeyhill. It would also connect with the existing (and extensive) north Edinburgh path network. 
+A disused railway runs from Restalrig Road to St Mark's Park, and it could become a new walking and cycling path. It would pass behind Meadowbank, with key links at Leith Walk, Easter Road and Abbeyhill, and join up with the existing (and extensive) north Edinburgh path network.
 
-As a cycle route it would be safer and quieter than the road. The council does not yet own the line and has been negotiating with Network Rail for several years. Updated estimates put the cost of converting the line into a path at £10 million to £15 million. 
+The path would be safer and quieter than cycling on the road. However, the council does not own the line yet, and has been negotiating with Network Rail for several years. Converting it into a path is now expected to cost between £10 million and £15 million.
 
 @@ heading_places
 Getting to places
 
 @@ places
-The path would benefit walking and cycling journeys across north Edinburgh, including many commutes. It would also be an excellent location for runners, akin to the Meadows, given the demographics of the neighbouring areas.
+The path would make it easier to get around north Edinburgh, and not only for commuters. I'd also expect it to be popular with runners, like the Meadows, given who lives nearby.
 
-Around {meadowbank} Edinburgh residents within cycling distance (8 km) of Meadowbank Sports Centre would have the path on their best route there, and around {newhaven} for Newhaven Harbour.
+For around {meadowbank} people living within cycling distance (8 km) of Meadowbank Sports Centre, the best route there would use the path. For Newhaven Harbour, it is around {newhaven}.
 
 @@ heading_model
 Method
 
 @@ model
-I adjusted my own version of OpenStreetMap to include the new path along the old railway (the Craigentinny and Powderhall Branch), with 15 entrances and a link from its north-west end to the north Edinburgh path network. Where a street crosses this path, I assume that people can easily get onto the new path. 
+I added the path to my own version of OpenStreetMap, following the old railway (the Craigentinny and Powderhall Branch). It has 15 entrances, and a link to the north Edinburgh path network at its north-west end. I assume that people can easily get onto the path wherever a street crosses it.
 
-I then plotted commutes from the 2022 census twice, with and without the path, and counted everyone whose best route would use it. The model assumes cyclists prioritise speed and safety, avoiding busy roads and favouring cycle lanes and traffic-free paths, while walkers take the shortest route.
+I then found the best route for commutes in the 2022 census, with and without the path, and counted everyone whose best route would use it. I assume that cyclists prefer safer routes, such as cycle lanes and traffic-free paths, and that walkers take the shortest one. For most cyclists the path means little or no detour: at most 300 metres extra on a 3 km journey.
 
-**Hills.** Cycle routes take account of hills, using a Scottish Government laser survey of ground height, with a height every 8 metres. Each climb counts for three times the time it costs, because people who cycle will go further to avoid one: [a GPS study in Portland](https://doi.org/10.1016/j.tra.2012.07.005) found this, and [CycleStreets](https://www.cyclestreets.net/help/journey/routing/) plans routes in a similar way. How much a climb slows people comes from [a study of commuters in Leeds](https://mcstrmi.org/wp-content/uploads/2024/09/Parkin-and-Rotheram-Paper-on-Cycling-Speed-Manuscript.pdf). Walking routes do not count hills. The old railway is almost flat, which makes the path more attractive. Its entrances count as a climb or descent to the street.
+Cyclists will also go out of their way to avoid a hill, so I count each climb as three times the time it takes. This is based on [a GPS study in Portland](https://doi.org/10.1016/j.tra.2012.07.005), and [CycleStreets](https://www.cyclestreets.net/help/journey/routing/) plans routes in a similar way. How much a hill slows people down comes from [a study of commuters in Leeds](https://mcstrmi.org/wp-content/uploads/2024/09/Parkin-and-Rotheram-Paper-on-Cycling-Speed-Manuscript.pdf). The old railway is almost flat, which makes it more attractive.
 
-Drivers are counted as potential walkers if their route is 2.7 km or less, and potential cyclists if it is 6.4 km or less, in line with the 70th percentile of current walking and cycling commutes. 
+I count drivers as potential walkers if their commute is 2.7 km or less, and as potential cyclists if it is 6.4 km or less. Seven in ten people who walk or cycle to work travel no further than that.
 
-Journeys are sampled, as there are far too many combinations of home and workplace to route every commute. Routes run from the 10 most populated census output areas of each neighbourhood to 10 random street junctions in the workplace neighbourhood, giving 100 routes between each pair of neighbourhoods.
-
-For most people who cycle, using the path means little or no detour: at most 300 metres extra on a 3 km journey, while being much safer and more pleasant than the road network. 
+There are far too many commutes to plot every one, so I use a sample of 100 routes between each pair of neighbourhoods.
 
 @@ heading_numbers
 Who would use it
 
 @@ numbers
-Around {cycle_commuters} people who already cycle to work would find the path their safest route, and would use it twice each weekday, there and back.
+Around {cycle_commuters} people who already cycle to work would find that the path is their safest route, and would use it twice each weekday, there and back.
 
-Add in social and leisure trips and the total is around {bikes} trips a day by bike and {foot} on foot. If half the drivers with a short commute near the path switched to walking or cycling, it would be around {switch}.
+Commuting is only part of the picture. Including social and leisure trips, I estimate that there would be around {bikes} trips a day by bike and {foot} on foot. If half of those with a short drive to work nearby switched to walking or cycling, the total would rise to around {switch}.
 
 @@ chart_sections
-Powderhall path, Edinburgh: potential commute trips by section
+Potential commutes on the Powderhall path, by section
 
 @@ chart_sections_sub
-Trips a weekday by today's walking and cycling commuters, plus half the drivers who could switch; west to east
+Trips each weekday, from west to east, including half of the drivers who could switch
 
 @@ heading_roseburn
 Compared with the Roseburn Path
 
 @@ roseburn
-The Powderhall path would probably be busier than the existing Roseburn Path. I estimate around {powderhall} trips a day on foot and by bike, against around {roseburn} on the Roseburn Path.
+The Powderhall path would probably be busier than the Roseburn Path. I estimate that it would carry around {powderhall} trips a day, compared with around {roseburn} on the Roseburn Path.
 
-The main reason is the number of people who live nearby: around {times} times as many people live within 400 metres of each kilometre of the Powderhall line. Today's commuters would make {ph_bike} cycle and {ph_walk} walking trips a weekday on it, compared with {rb_bike} and {rb_walk} on the Roseburn Path, or {commute_times} times as many in all.
+This is mainly because more people live nearby. Around {times} times as many people live within 400 metres of each kilometre of the Powderhall line, and today's commuters would make around {commute_times} times as many walking and cycling trips on it.
 
-Both totals allow for social and leisure cycling in the same way. For people on foot, I assume {rb_ratio} for every cyclist on the Roseburn Path, as counted on the path over Ferry Road, which also follows an old railway. I assume at least three for Powderhall, because I expect it to be popular with runners. With the Roseburn figure, Powderhall would come out at around {same} trips a day, still above the Roseburn Path.
+I also expect Powderhall to be more popular with runners, so I assume at least three people on foot for every cyclist, compared with {rb_ratio} on the Roseburn Path. Using the Roseburn figure for both, Powderhall would still be busier, at around {same} trips a day.
 
 @@ chart_roseburn
-Powderhall and Roseburn paths, Edinburgh: modelled trips a day
+Trips a day on the Powderhall and Roseburn paths
 
 @@ chart_roseburn_sub
-All purposes, by bike and on foot; the Powderhall path is proposed, the Roseburn Path exists
+Estimated walking and cycling trips of all kinds; the Powderhall path is proposed, the Roseburn Path already exists
 
 @@ heading_limits
 Limitations
 
 @@ limits
-Treat these as rough figures. The daily total counts every trip that uses any part of the path; the busiest stretch, where the most people would pass a single point, comes out at around {busy} trips a day, around {busy_bike} of them by bike. For cycling, that would be somewhat below Middle Meadow Walk, where the counter recorded around 1,600 cyclists a day in 2017. There is less to compare walking with: {counted} people were counted over 12 hours on the bridge at the Shore. The walking and running figure is the least certain.
+These are rough figures, and the number of people walking and running is the least certain. The total counts everyone who uses any part of the path. On its busiest stretch there would be around {busy} trips a day, around {busy_bike} of them by bike. For comparison, around 1,600 cyclists a day used Middle Meadow Walk in 2017.
 
-The Roseburn Path figure is not fitted to the automatic counter near Coltbridge. The model puts around {rb_viaduct} cyclists a day there, around twice what the counter recorded in 2023 ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)), so the totals for both paths could be too high.
-
-How much people avoid hills also matters. If climbs counted only for the time they cost, the total would be around 11,000 trips a day. The number of people living within a few minutes of the path is based on distance alone, without hills.
+The totals for both paths could be too high. My model puts around {rb_viaduct} cyclists a day on the Roseburn Path near Coltbridge, around twice as many as the counter there recorded in 2023 ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)).
 
 @@ map_intro
-The proposed Powderhall path, a walking and cycling route along an old railway, is shown in yellow. Blue lines show how people would get to it; the thicker the line, the more people.
+The proposed Powderhall path is shown in yellow. The blue lines show how people would get to it: the thicker the line, the more people.
 
-**Commutes** shows journeys to work, now and if some drivers switched. **Social trips** shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to pick a place.
+**Commutes** shows journeys to work, now and if some drivers switched. **Social trips** shows who could reach places such as Meadowbank Sports Centre: click a yellow dot to choose a place.
 
 @@ scaling
-Commuters are only some of those who use the Edinburgh path network. I multiply the commuter cycle trips by {factor} to allow for social and leisure cycling, and assume at least {ratio} people on foot for every cyclist. These are my own judgement, informed by counts and by the demographics of the people living nearby. On Leith Walk, south of McDonald Road, Cycling Scotland counted 2,372 cyclists a day in September 2025, against around 1,400 commute trips in my model (1.7 times), though that is one site in a busy month; the counter at Picardy Place suggests around 1.1. Counts on nearby paths show between 1.2 and 3.4 people on foot per cyclist. My figure of {ratio} is towards the top of that, because I expect Powderhall to become a popular running route.
-
+The census only covers commuting, so I multiply cycle commutes by {factor} to allow for social and leisure trips. Counts at Picardy Place and on Leith Walk suggest a figure between 1.1 and 1.7. I also assume at least {ratio} people on foot for every cyclist. Counts on nearby paths range from 1.2 to 3.4, and I have chosen a figure towards the top because I expect the path to be popular with runners.

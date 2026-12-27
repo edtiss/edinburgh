@@ -2,66 +2,64 @@ Change any wording you like. Keep anything in {curly brackets}: it is replaced w
 Each piece starts with a line beginning @@ . Leave those lines as they are.
 
 @@ title
-Where a congestion zone might fit in Edinburgh
+Traffic is slowest in the city centre, where most drivers could travel another way
 
 @@ subtitle
-Where traffic is slowest, and where most drivers could travel another way.
+Where a congestion zone might fit in Edinburgh.
 
 @@ data_line
 Data: 2022 census, adjusted to 2024, and December 2026 timetables
 
 @@ warning
-Experimental. The zones on this page are illustrations, not proposals by the council or Lothian Buses.
+Experimental. These zones are my own illustrations, not proposals by the council or Lothian Buses.
 
 @@ map_link
-Slow traffic, avoidable car commutes and the two zones.
+See where a congestion zone might go.
 
 @@ finding_slow
-extra minutes a mile in the evening rush hour, twice as many as elsewhere
+extra minutes to travel a mile in the evening rush hour, twice as many as elsewhere
 
 @@ finding_avoid
-of drivers who work in the core zone could travel another way
+of people who drive to work in the core zone could travel another way
 
 @@ finding_miles
-miles is how far a typical driver with no alternative lives from work
+miles from home to work for a typical driver with no alternative
 
 @@ intro
-Two sets of data point to the same part of Edinburgh. Bus timetables show where traffic is slowest, and the census shows where most drivers could travel another way. I have used them to draw two possible congestion zones: a core zone, and an extended one.
+A congestion zone makes most sense where traffic is slow and most drivers have another way to travel. In Edinburgh, bus timetables and census data both point to the same part of the city. I have used them to draw two possible zones: a small core zone, and a larger extended one.
 
 @@ heading_slow
 Traffic is slowest in the centre
 
 @@ slow
-Buses sit in the same traffic as everyone else, so their timetables show where the roads are slow. In the evening rush hour, a mile in the core zone takes around {pm} minutes longer than it does late at night. Elsewhere it takes around {out} minutes longer.
+Buses sit in the same traffic as everyone else, so their timetables show where the roads are slow. In the evening rush hour, it takes around {pm} minutes longer to travel a mile in the core zone than it does late at night. Elsewhere in the city, it takes around {out} minutes longer.
 
 @@ chart_time
 The centre is slow all day
 
 @@ chart_time_sub
-Extra minutes to travel a mile, compared with late at night, weekdays
+Extra minutes to travel a mile on a weekday, compared with late at night
 
 @@ heading_cars
-Most of these drivers could travel another way
+Most drivers have an alternative
 
 @@ cars
-Around {cars} people drive to work in the core zone. Around {avoid} of them could walk, cycle or take public transport instead. Across the rest of the city, it is around {out}.
+Around {cars} people drive to work in the core zone, and {avoid} of them could walk, cycle or take public transport instead. Across the rest of the city, only {out} could.
 
 @@ chart_cars
-Most people who drive to the centre have another option
+Most people who drive to the centre have an alternative
 
 @@ chart_cars_sub
 Share of car commuters who could walk, cycle or take public transport, by where they work
 
 @@ heading_far
-Those who can't come from far outside the city
+Those without an alternative tend to live far away
 
 @@ far
-Only around {none} drivers to the core zone have no alternative. A typical one lives around {miles} miles away.
-
-Around three in five live beyond even the neighbouring councils. Only around {city} live in Edinburgh.
+Only around {none} people who drive to work in the core zone have no alternative, and they tend to have a long way to travel: a typical one lives around {miles} miles away. Around three in five live beyond even the neighbouring council areas, and only {city} live in Edinburgh.
 
 @@ chart_homes
-Drivers with no alternative mostly come from far away
+Most drivers with no alternative come from far away
 
 @@ chart_homes_sub
 People who drive to work in the core zone, by where they live, 2024
@@ -70,34 +68,31 @@ People who drive to work in the core zone, by where they live, 2024
 Two possible zones
 
 @@ zones
-Both zones cover places where traffic is slow and most drivers could travel another way. The core zone is where at least three quarters of them could. The extended zone lowers that to just over half, and adds Stockbridge, Broughton, Fountainbridge, Marchmont and the Southside.
+In the core zone, traffic is slow and at least three quarters of drivers could travel another way. The extended zone includes areas where just over half of them could, such as Stockbridge, Broughton, Fountainbridge, Marchmont and the Southside.
 
-The core zone turns out to be close to the Low Emission Zone that Edinburgh already has, though I did not use that to draw it. Around {lez} of the Low Emission Zone falls inside it.
+The core zone is very similar to Edinburgh's existing Low Emission Zone, even though I did not use that to draw it. Around {lez} of the Low Emission Zone falls inside it.
 
 @@ heading_method
 Method
 
 @@ method
-**Slow traffic.** For each pair of neighbouring bus stops, I compare the daytime timetable with the usual time for the same two stops late at night, for every weekday Lothian journey. The difference is the extra time the timetable allows, sometimes called padding.
+**Slow traffic.** I compare how long the timetable allows between neighbouring bus stops in the daytime with how long it allows late at night, for every weekday Lothian journey. The difference is the extra time that buses are given, mostly to get through traffic.
 
-**Avoidable car commutes.** These come from the 2022 census, adjusted to 2024. The [commuting page](../commuting/index.html) explains how I decide whether a journey could be made another way. Its city centre is a slightly different area, so its figures differ a little from these.
+**Avoidable car commutes.** These figures come from the 2022 census, adjusted to 2024, and use the same method as the [commuting page](../commuting/index.html). They differ slightly from the ones on that page, because its city centre is a slightly different area. Distances from home to work are in a straight line.
 
-**Drawing the zones.** I split the city into blocks between its main roads. A block counts if at least half of it is in the area with 40% of all bus padding, and if enough drivers who work there could travel another way: 75% for the core zone and 55% for the extended one. I then leave out thin strips and fill in small gaps, so that each zone is a single area with main roads as its edge.
+**Drawing the zones.** I split the city into blocks between its main roads. I include a block if at least half of it is in the slowest part of the city, and if enough of the people who drive to work there could travel another way: 75% for the core zone and 55% for the extended one. I then tidy up the edges, so that each zone is a single area bounded by main roads.
 
-**Low Emission Zone.** I drew this along the streets listed on the [council's page](https://www.edinburgh.gov.uk/low-emission-zone/lez-works/1), so small details may differ from the official boundary.
-
-**How far people live from work.** This is a straight line between census areas. Living far away is part of why someone has no alternative, as they cannot walk or cycle.
+**Low Emission Zone.** I drew this from the streets listed on the [council's page](https://www.edinburgh.gov.uk/low-emission-zone/lez-works/1), so it may differ slightly from the official boundary.
 
 @@ heading_limits
 Limitations
 
 @@ limits
-- This does not estimate what a zone would do to traffic, or whether it would move traffic onto other roads.
+- I have not estimated how a zone would affect traffic, or whether it would push traffic onto other roads.
 - Commuting is only part of the traffic. Deliveries, shopping trips and people driving through are not included.
-- Where buses have their own lane, other traffic may be slower than this.
-- Not all the extra time is down to traffic. Buses also stop for longer when more people get on.
-- The zones depend on where I set the limits. Different ones would move the edges.
+- Some of the extra time is not down to traffic, because buses also stop for longer when more people get on. Where buses have their own lane, other traffic may be even slower.
+- The boundaries depend on the limits I have chosen, and different ones would move them.
 - I have not looked at cost, charges, exemptions, or who would pay.
 
 @@ map_intro
-Switch between where traffic is slow and where car commutes are avoidable, and add the zones to compare them.
+Switch between where traffic is slow and where car commutes are avoidable, then add the zones to compare them.

@@ -2,48 +2,50 @@ Change any wording you like. Keep anything in {curly brackets}: it is replaced w
 Each piece starts with a line beginning @@ . Leave those lines as they are.
 
 @@ title
-A simpler Picardy Place could mean far fewer stops, on foot and by bicycle
+A simpler Picardy Place could mean far fewer stops for pedestrians and cyclists
 
 @@ subtitle
-What would change if the junction were rebuilt around the tram stop.
+How the junction could look if it were rebuilt around the tram stop.
 
 @@ warning
-Experimental. This is my own sketch, not a council proposal, and I have not tested how traffic would cope.
+Experimental. This is my own sketch, not a council proposal, and I have not tested how it would affect traffic.
 
 @@ intro
-Picardy Place is hard to find your way through, above all by bicycle. I drew the routes I can actually ride today, then sketched a simpler junction around the tram stop and compared the two.
+Picardy Place is difficult to navigate, especially by bicycle. I have mapped the routes that it is possible to cycle today, and sketched a simpler junction around the tram stop to see how much difference it could make.
 
 @@ heading_today
-What it is like now
+The junction today
 
 @@ today
-There are 12 ways to ride between Leith Walk, York Place, Leith Street and Broughton Street. I can make ten of them. I have found no usable way to ride into Broughton Street from Leith Walk or from York Place.
+There are 12 possible ways to cycle between Leith Walk, York Place, Leith Street and Broughton Street, but I can only make ten of them. I have found no usable way to cycle into Broughton Street from Leith Walk or York Place.
 
-The ten that work mean stopping 41 times in all if every light is red, or around four times each.
+Even the ten that work involve a lot of stopping. If every light is red, cyclists have to stop around four times on each one.
 
 @@ today_key
-Blue is cycle track, red is on the road and grey is a track not used. Stops are lights, give-ways and tram crossings.
+Blue shows a cycle track, red shows cycling on the road, and grey shows a track that the route doesn't use. Stops include traffic lights, give-ways and tram crossings.
 
 @@ heading_design
 A simpler junction
 
 @@ design
-The sketch keeps the tram tracks and the stop where they are, with no traffic lanes running beside the stop. The road north of the stop goes, and one short road links York Place, Broughton Street and Leith Walk. A single cycle track runs from York Place to the track outside the Omni Centre. Broughton Street is two-way at the bottom.
+The tram stop and tracks would stay where they are, but there would be no traffic lanes beside the stop. The road to the north of it would go, and one short road would link York Place, Broughton Street and Leith Walk.
+
+A single cycle track would run from York Place to the existing one outside the Omni Centre, and Broughton Street would be two-way at the bottom.
 
 @@ design_key
-A simplified drawing. Blue is cycle track, dashed where it crosses a road. B is a bus stop.
+This is a simplified drawing. Blue shows a cycle track, dashed where it crosses a road. B marks a bus stop.
 
 @@ heading_change
 What would change
 
 @@ cycling
-All 12 bicycle journeys become possible. The ten that work today go from 41 places to stop to 11. Weighted by how many people cycle to work each way, that is around 88% fewer stops.
+All 12 cycle journeys would be possible. On the ten that work today, the number of places where cyclists might have to stop would fall from 41 to 11. Taking account of how many people cycle to work each way, that is around 88% fewer stops.
 
 @@ walking
-Walks stay about the same length, but cross fewer roads. People walking to the tram would meet around 68% fewer sets of lights, and people walking to work around 29% fewer.
+Walks would be about the same length, but with fewer roads to cross. People walking to the tram would meet around 68% fewer sets of lights, and people walking to work around 29% fewer.
 
 @@ driving
-Drivers and buses would meet fewer lights too: around 29% fewer for people driving to work, and 24% fewer for buses. That counts lights, not time. With fewer lanes and one main junction, the queues could be longer.
+Drivers and buses would also meet fewer lights: around 29% fewer for people driving to work, and 24% fewer for buses. However, that does not mean their journeys would be quicker. With fewer lanes and only one main junction, the queues could be longer.
 
 @@ table
 | Lights on a typical trip | Today | Rebuilt | Change |
@@ -58,18 +60,16 @@ Drivers and buses would meet fewer lights too: around 29% fewer for people drivi
 Method
 
 @@ method
-**Routes today.** The bicycle routes are ones I drew from riding them, matched to OpenStreetMap. Walks and drives follow the streets and crossings on the map, which I checked against aerial photos.
+The cycle routes are based on my own experience of riding them. Walking and driving routes follow the streets and crossings in OpenStreetMap, which I checked against aerial photos.
 
-**Counting.** I count each place where someone could have to stop, whether or not the light is red. Walks are counted between each pavement and the tram stop.
-
-**Weighting.** Each route counts for more if more people use it. That comes from commuting in the 2022 census, the number of people living near the tram stop, and bus records.
+I count every place where someone might have to stop, whether or not the light is red. The routes that more people use count for more, based on commuting in the 2022 census, the number of people living near the tram stop, and bus records.
 
 @@ heading_limits
 Limitations
 
 @@ limits
-- I have not modelled traffic, signal times or queues. This is the biggest gap.
-- The road to Leith Walk crosses the tram tracks at a shallow angle, which would need proper design.
-- The cycle track may be narrow for the number of people using it.
-- The cycling result depends heavily on one journey, between Leith Walk and Leith Street, which is around 60% of the bicycle commutes.
+- I have not modelled traffic, signal times or queues, which is the biggest gap in this analysis.
+- The road to Leith Walk would cross the tram tracks at a shallow angle, which would need careful design.
+- The cycle track may be too narrow for the number of people using it.
+- The cycling figure depends heavily on one journey, between Leith Walk and Leith Street, which accounts for around 60% of cycle commutes through the junction.
 - I have not looked at cost, underground pipes and cables, or how it would be built.

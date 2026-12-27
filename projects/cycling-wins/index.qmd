@@ -1,11 +1,12 @@
 ---
 words-version: ecbd61e8784809bb39f912993884e188
 title: "Cycling wins"
+pagetitle: "Cycling wins"
 subtitle: "For short trips in central Edinburgh, a bicycle is quicker than the bus."
 date: 2026-12-19
 body-classes: calm
 categories: [Cycling, Buses]
-description: "How a bicycle compares with the bus in central Edinburgh, hour by hour and door to door."
+description: "How cycling compares with the bus in central Edinburgh, hour by hour and door to door."
 ---
 
 ```{r setup}

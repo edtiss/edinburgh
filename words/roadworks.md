@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ status
-**Work in progress.** This page is a draft: the figures may change as I check them.
+**Work in progress.** This page is a draft, and the figures may change as I check them.
 
 @@ option_all
 Last 12 months
@@ -11,61 +11,63 @@ Last 12 months
 Live now
 
 @@ period
-These figures cover {from} to {to}.
+Roadworks from {from} to {to}.
 
 @@ period_live
-These are the jobs still open in the register on {to}.
+Roadworks that were still open on {to}.
 
 @@ finding_jobs
-roadworks jobs
+sets of roadworks
 
 @@ finding_jobs_live
-jobs live now
+sets of roadworks under way
 
 @@ finding_days
-days of works, {share}% of them on traffic sensitive streets
+days of roadworks, {share}% of them on traffic sensitive streets
 
 @@ finding_days_live
-days so far on those jobs, {share}% on traffic sensitive streets
+days of work on them so far, {share}% on traffic sensitive streets
 
 @@ finding_again
-places with works three or more separate times
+places with roadworks on three or more separate occasions
 
 @@ finding_again_live
-places with works now that have already had them at least twice in the last 12 months
+places with roadworks now that have already had them at least twice in the last 12 months
 
 @@ finding_pavement
-jobs in the pavement, against {carr} in the carriageway
+sets of roadworks dug up the pavement, compared with {carr} that dug up the road
 
 @@ finding_sensitive_live
-of the live jobs are on traffic sensitive streets
+of the roadworks under way are on traffic sensitive streets
 
 @@ map_link
-The [map](map.qmd) shows where the works were.
+See where the roadworks were on the [map](map.qmd).
 
 @@ heading_measures
-Jobs, days and repeat works
+Who is responsible for the roadworks
 
 @@ measures
-{lead} The third tab shows repeat works: places where the same organisation came back to dig again. A place only counts if one organisation had works there on two or more separate occasions, so no one is counted for works that somebody else did later.
+{lead}
+
+Sometimes the same organisation comes back to dig up the same place again. The repeat works chart shows how many places this happened to during the year.
 
 @@ lead_same
-{top} had both the most jobs and the most days of works.
+{top} carried out the most roadworks, and they also took up the most days.
 
 @@ lead_differ
-How the sectors compare depends on what is counted. {jobs_top} had the most jobs, but {days_top} had the most days of works.
+{jobs_top} carried out the most roadworks, but those by {days_top} took up the most days.
 
 @@ lead_live_same
-{top} has both the most live jobs and the most days so far on them.
+{top} has the most roadworks under way, and has spent the most days on them so far.
 
 @@ lead_live_differ
-{jobs_top} has the most live jobs, and {days_top} the most days so far on them.
+{jobs_top} has the most roadworks under way, but {days_top} has spent the most days on them so far.
 
 @@ measures_live
-{lead} The third tab shows live works at places where the same organisation has already had works in the last 12 months.
+{lead} The repeat works chart shows places where the same organisation has already had roadworks in the last 12 months.
 
 @@ sensitive
-Traffic sensitive streets, shown in red, are the ones officially classed as where works are likely to cause the most disruption.
+Traffic sensitive streets, shown in red, are those where roadworks are officially expected to cause the most disruption.
 
 @@ tab_jobs
 Jobs
@@ -77,16 +79,16 @@ Days of works
 Repeat works
 
 @@ chart_jobs
-Roadworks jobs by sector
+Number of roadworks by sector
 
 @@ chart_jobs_sub
 Last 12 months
 
 @@ chart_jobs_live
-Live roadworks jobs by sector
+Roadworks under way, by sector
 
 @@ chart_jobs_live_sub
-Jobs open in the register now
+Roadworks still open in the register
 
 @@ chart_days
 Days of roadworks by sector
@@ -95,52 +97,54 @@ Days of roadworks by sector
 Last 12 months
 
 @@ chart_days_live
-Days so far on live roadworks, by sector
+Days spent so far on roadworks under way, by sector
 
 @@ chart_days_live_sub
-Counted from when each job started
+Counted from when each set of roadworks started
 
 @@ chart_again
-Repeat roadworks by sector
+Places dug up more than once by the same organisation, by sector
 
 @@ chart_again_sub
-Places where the same organisation had works on two or more separate occasions in the last 12 months
+Roadworks on two or more separate occasions in the last 12 months
 
 @@ chart_again_live
-Live repeat roadworks by sector
+Roadworks under way where the same organisation has been before, by sector
 
 @@ chart_again_live_sub
-Live works by an organisation that has had works there before in the last 12 months
+Places where it has already had roadworks in the last 12 months
 
 @@ heading_where
-Pavement or carriageway
+Pavement or road
 
 @@ where
-In the last 12 months, where the register records it, {foot} jobs excavated the pavement and {carr} the carriageway. In days of works it was {foot_days} against {carr_days}.
+Roadworks are more likely to dig up the pavement than the road itself (the carriageway). In the last 12 months, {foot} dug up the pavement and {carr} the road. That came to {foot_days} days of roadworks on the pavement, compared with {carr_days} on the road.
+
+These figures leave out the council's own roadworks, because the register does not record which of the two they dug up.
 
 @@ chart_where
-Roadworks jobs in the pavement and carriageway, by sector
+Roadworks on the pavement and the carriageway, by sector
 
 @@ chart_where_sub
-Last 12 months; the register does not record this for Council jobs
+Last 12 months; not recorded for the council
 
 @@ chart_where_days
-Days of roadworks in the pavement and carriageway, by sector
+Days of roadworks on the pavement and the carriageway, by sector
 
 @@ chart_where_days_sub
-Last 12 months; the register does not record this for Council jobs
+Last 12 months; not recorded for the council
 
 @@ heading_method
 Method
 
 @@ method
-The figures come from the Scottish Road Works Register. They cover works that were open at any time in the 12 months and not cancelled, leaving out surveys, permissions and later repair visits. Days of works adds together each job's days within the 12 months.
+The figures come from the Scottish Road Works Register. They cover all roadworks that were open at any time in the last 12 months, unless they were cancelled. I leave out surveys, permissions and later visits to repair the surface.
 
-"Live now" means a job with a start date and no finish date in the latest copy of the register, so some may have finished and not been closed yet. For these jobs the figure is days so far, counted from the start of the job, even if that was more than 12 months ago.
+Roadworks count as live if they have a start date but no finish date, so some may have finished without the register being updated. I count the days from when they started, even if that was more than 12 months ago.
 
-A place is one road within around 150 metres. Jobs that overlap count as one occasion. For the chart of who came back, the occasions have to belong to the same organisation, although they may be separate pieces of work, such as connections to neighbouring buildings.
+Roadworks count as being in the same place if they are on the same road and within around 150 metres of each other. If they overlap, I count them as one occasion. When an organisation comes back it may be for a different reason, such as connecting a neighbouring building.
 
-Whether it was pavement or carriageway comes from the record of each reinstatement of the surface, and a job in both counts in each. The register does not record this for Council jobs. Traffic sensitive streets are those classed that way in the register.
+Roadworks that dug up both the pavement and the road are counted in both.
 
 @@ sources
 Scottish Road Works Register data extract (Open Government Licence v3).

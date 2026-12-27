@@ -5,10 +5,10 @@ Save, then double-click "Publish my words".
 Parking
 
 @@ subtitle
-Parking offences and fines in Edinburgh.
+Where parking problems are reported in Edinburgh, and where the rules are enforced.
 
 @@ status
 Coming soon.
 
 @@ body
-The plan is to analyse parking enforcement in Edinburgh. I have asked the council, under Freedom of Information, where parking reports are made and where enforcement happens, and I am waiting for its reply. The request is listed under [Data sources](../../sources.qmd).
+I plan to compare where people report parking problems in Edinburgh with where enforcement actually happens. I have asked the council for the data under Freedom of Information, and I am waiting for its reply. The request is listed under [Data sources](../../sources.qmd).
