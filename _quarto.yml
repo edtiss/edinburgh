@@ -54,8 +54,6 @@ website:
             href: projects/bounce/index.qmd
           - text: "Powderhall path"
             href: projects/powderhall/index.qmd
-          - text: "Roadworks (draft)"
-            href: projects/roadworks/index.qmd
           - text: "St Mark's footbridge"
             href: projects/stmarks/index.qmd
           - text: "---"
@@ -78,6 +76,8 @@ website:
             href: projects/cycling-wins/index.qmd
           - text: "Flights and trains"
             href: projects/travel/index.qmd
+          - text: "Roadworks"
+            href: projects/roadworks/index.qmd
           - text: "The Picardy pickle"
             href: projects/picardy-junction/index.qmd
           - text: "---"
@@ -106,8 +106,6 @@ website:
             href: projects/bounce/map.qmd
           - text: "Powderhall path"
             href: projects/powderhall/map.qmd
-          - text: "Roadworks"
-            href: projects/roadworks/map.qmd
           - text: "St Mark's footbridge"
             href: projects/stmarks/map.qmd
           - text: "---"
@@ -122,6 +120,8 @@ website:
             href: projects/cycling-wins/map.qmd
           - text: "Flights and trains"
             href: projects/travel/map.qmd
+          - text: "Roadworks"
+            href: projects/roadworks/map.qmd
       - text: "About"
         menu:
           - text: "About this site"

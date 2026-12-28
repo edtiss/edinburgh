@@ -23,7 +23,8 @@ CYCLE=unary_union([g for g,t in AREAS if KIND(t)=='cycleway'])
 # traced from the photo: Broughton Street's west pavement and York Place's north pavement
 BSW=[(-141,96),(-114.5,50),(-105.4,35),(-95.4,20),(-91,11.5),(-91.5,6.5),(-95,4),(-105,1),(-120,-3.5),(-150,-12.3),(-190,-24)]
 BSE=[(-102.5,54),(-109.5,67),(-124.5,94),(-135,112)]   # and its east pavement, further up
-TRACED=unary_union([Polygon(BSW+[(-190,96)]).buffer(0),LineString(BSE).buffer(5,single_sided=True)]).difference(BLD)
+BSC=[(-97,40.5),(-90.7,30),(-84.7,19),(-81.7,14),(-79.6,11),(-70,14),(-70,45)]   # and its east pavement at the corner
+TRACED=unary_union([Polygon(BSW+[(-190,96)]).buffer(0),LineString(BSE).buffer(5,single_sided=True),Polygon(BSC)]).difference(BLD)
 WALKWAY=unary_union([g for g,t in AREAS if KIND(t) in('footway','pedestrian','traffic_island','steps')]+[TRACED])
 RAILS=[l for l,t in LINES if t.get('railway')=='tram'];RAIL=unary_union(RAILS)
 # trams have their own space, except where roads cross and on York Place westbound

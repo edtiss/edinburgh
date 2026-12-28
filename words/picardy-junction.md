@@ -97,7 +97,7 @@ Could it be simpler?
 Possibly. This is only a rough idea, but one short road south of the tram stop could replace the triangle. The road to the north of the tram stop would go, so people could walk from the shops to the tram without crossing a road.
 
 @@ design_key
-Blue shows a cycle track, with white dashes where it crosses a road, and the pale blue box on Broughton Street is where cyclists would wait. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. The kerbs, buildings and cycle tracks are from OpenStreetMap. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
+Pale blue shows a cycle track, and darker blue shows where it crosses a road. The pale blue box on Broughton Street is where cyclists would wait. Black stripes show where pedestrians cross a road, and grey stripes show where they cross the tram tracks. B marks a bus stop, and the red one has moved. The kerbs, buildings and cycle tracks are from OpenStreetMap. White bars show where traffic stops, arrows show the direction of each lane and green dots show existing trees.
 
 @@ cycling
 On paper, there would be fewer lights for everyone, and all 12 cycle journeys would be possible:
@@ -117,7 +117,7 @@ It is also not the design that the council rejected in 2014. That one [took out 
 Method
 
 @@ method
-I drew the cycle routes by hand, then matched them to the roads, cycle tracks and signals in OpenStreetMap. Walking routes are the ones with the fewest crossings, from either side of each street. Bus and car routes follow the one-way streets in OpenStreetMap, and cover every journey that is allowed. I checked the lanes and crossings against aerial photos on Google Maps.
+I drew the cycle routes by hand, then matched them to the roads, cycle tracks and signals in OpenStreetMap. Walking routes are the ones with the fewest crossings, from either side of each street. Bus and car routes follow the one-way streets in OpenStreetMap, and cover every journey that is allowed. I checked the lanes and crossings against aerial photos on Google Maps. I left out one crossing north of the Omni Centre, which OpenStreetMap shows but isn't there.
 
 I count every set of lights on the way, whether or not the light is red. Lights on the same sequence count once. For walking, I count road crossings but not tram tracks. For cycling and driving, I leave out the lights at Greenside Row. The averages treat every journey equally, and where there are two ways to cycle, they use the one with fewer lights.
 
