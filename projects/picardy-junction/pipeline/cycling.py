@@ -1,4 +1,4 @@
-# The cycle routes, drawn by hand (drawn_routes.json; Broughton Street to Leith Street by road was added from a description) and matched here to the roads, cycle tracks and
+# The cycle routes, drawn by hand (drawn_routes.json; the road routes to Broughton Street, and from there to Leith Street, were added later) and matched here to the roads, cycle tracks and
 # signals in OpenStreetMap.  Run from the top folder:
 # python projects/picardy-junction/pipeline/cycling.py
 import sys,itertools,functools,heapq
@@ -61,6 +61,7 @@ def line(v):
     return o
 def match(v):
     ban=(226,265) if (v['from'],v['to'],v['way'])==('Broughton Street','Leith Walk',2) else ()
+    if v['to']=='Broughton Street' and v['from']!='Leith Street':ban={e[2] for e in E if e[3]!='R'}   # there is no way in from the cycle tracks
     P=line(v);prev=None;back=[]
     for n,p in enumerate(P):
         hd=P[min(n+1,len(P)-1)],P[max(n-1,0)];ha=math.atan2(hd[0][1]-hd[1][1],hd[0][0]-hd[1][0]);C={}
@@ -120,7 +121,7 @@ def stopset(v,p):
         z=min(c,key=r);o.append((z[0],z[1],math.dist(XY[z[1]],(x,-y))))
     o.sort();return [(XY[q],g) for _,q,g in o if q!=S1]   # leave out the lights at Greenside Row
 LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-47,-100,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
-WAY={('Leith Street','Leith Walk',1):'across the islands',('Leith Street','Leith Walk',2):'on the road',('Broughton Street','Leith Walk',1):'cycle track',('Broughton Street','Leith Walk',2):'on the road',('Broughton Street','Leith Street',1):'cycle track',('Broughton Street','Leith Street',2):'on the road'}
+WAY={('Leith Street','Leith Walk',1):'across the islands',('Leith Street','Leith Walk',2):'on the road',('Broughton Street','Leith Walk',1):'cycle track',('Broughton Street','Leith Walk',2):'on the road',('Broughton Street','Leith Street',1):'cycle track',('Broughton Street','Leith Street',2):'on the road',('Leith Walk','Broughton Street',1):'on the road',('York Place','Broughton Street',1):'on the road'}
 def panel(a,v):
     if v['none']:   # no legal way to cycle it: a cross at the mouth of Broughton Street
         base(a,(-118,102,-128,102),LAB);a.plot(-91,17,'o',ms=19,c=MA,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f"To {v['to']}",None);return None

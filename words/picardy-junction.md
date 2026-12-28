@@ -11,7 +11,7 @@ How Picardy Place ended up so difficult to get through.
 Experimental: this is based on the number of traffic lights on each route, as I have no data on how long people wait. The simpler junction near the end is only a rough idea of mine.
 
 @@ intro
-Most people in Edinburgh will have waited at the lights at Picardy Place at some point. Getting through the junction can take up to three sets of lights on foot, four by bicycle and five by bus or car, and there is no legal way to cycle into Broughton Street from Leith Walk or York Place without dismounting or performing a U-turn.
+Most people in Edinburgh will have waited at the lights at Picardy Place at some point. Getting through the junction can take up to three sets of lights on foot and five by bicycle, bus or car, and there is no way into Broughton Street from the cycle network if you are coming from Leith Walk or York Place.
 
 @@ heading_today
 How difficult is it?
@@ -23,7 +23,7 @@ To find out just how awkward the junction is, I counted the sets of lights on ev
 |:--|--:|
 | **On foot** | 1.7 |
 | **On foot, to the tram stop** | 1.3 |
-| **By bicycle** | 2.3 |
+| **By bicycle** | 2.7 |
 | **By bus or car** | 3.6 |
 
 @@ modes
@@ -31,13 +31,15 @@ The number of lights on foot varies with the side of the road you start from. Yo
 
 Cycling from Leith Walk to Leith Street is easy, as the cycle track avoids the lights at Picardy Place altogether. Coming back the other way takes three sets of lights if you weave across the islands, or four if you stay on the road. Getting from Broughton Street to York Place also takes four, even though the two streets are almost next to each other. From Broughton Street to Leith Street, following the road round the junction and joining the cycle track by the Omni Centre takes two sets of lights, compared with four on the cycle track.
 
+The painted cycle lane into Broughton Street can only be reached from the road. Cyclists coming from Leith Walk or York Place therefore have to leave the cycle track before the junction and go round the triangle with the traffic, through four or five sets of lights.
+
 Buses and cars go through the most lights, because the one-way triangle often sends them the long way round. Going between Broughton Street and York Place takes five sets of lights in either direction. Drivers from York Place aren't allowed to turn left into Broughton Street, so they have to go almost all the way round the triangle first. Most bus routes run between Leith Walk and Leith Street, which takes three sets of lights in one direction and four in the other. This affects a lot of people: around 3,000 buses a day pass through Picardy Place, carrying more than 100,000 passengers, according to [a council report from 2018](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf).
 
 @@ heading_maps
 Every route through the junction
 
 @@ maps
-The maps show every route, with each set of lights numbered. For cycling, blue is a cycle track or path and yellow is the road. For walking, each route starts at a circle and ends at a square, and the two colours show the two sides of the road. A cross means that there is no legal route.
+The maps show every route, with each set of lights numbered. For cycling, blue is a cycle track or path and yellow is the road. For walking, each route starts at a circle and ends at a square, and the two colours show the two sides of the road.
 
 @@ heading_why
 How did it end up like this?
@@ -61,13 +63,13 @@ One option would be to replace the triangle with a single short road south of th
 Cycle tracks are shown in pale blue, or darker blue where they cross a road, and the pale blue box on Broughton Street is where cyclists would wait. Black stripes are pedestrian crossings, and grey stripes are places to cross the tram tracks. White bars show where traffic stops, and arrows show the direction of each lane. B marks a bus stop, with the one that has moved shown in maroon, and green dots are existing trees. The kerbs, buildings and cycle tracks are from OpenStreetMap.
 
 @@ cycling
-This would mean fewer sets of lights for everyone, and all 12 journeys would be possible by bicycle:
+This would mean fewer sets of lights for everyone, and cyclists could get into Broughton Street from the cycle network:
 
 | Average sets of lights | Today | Simpler junction |
 |:--|--:|--:|
 | **On foot** | 1.7 | 1 |
 | **On foot, to the tram stop** | 1.3 | 0.8 |
-| **By bicycle** | 2.3 | 1.2 |
+| **By bicycle** | 2.7 | 1.2 |
 | **By bus or car** | 3.6 | 1.7 |
 
 However, it may not work in practice. There would be around a quarter less road space, which leaves less room for traffic to queue, and traffic heading from York Place and Broughton Street to Leith Walk would have to cross the tram tracks twice, which it doesn't do at the moment. I haven't modelled the traffic, so I don't know whether buses or trams would be delayed.
@@ -98,16 +100,16 @@ The average for cyclists assumes that they stay on the road from Broughton Stree
 Every journey
 
 @@ every
-This covers every journey through Picardy Place today. For walking, "same side" means staying on the same side of the road and "other side" means crossing over, with the side you start from in brackets (such as the Omni Centre side or the St James Quarter side). A dash means that there is no legal route.
+This covers every journey through Picardy Place today. For walking, "same side" means staying on the same side of the road and "other side" means crossing over, with the side you start from in brackets (such as the Omni Centre side or the St James Quarter side).
 
 | Journey | Bicycle | Bus or car | On foot, same side | On foot, other side |
 |:----|:---|:---|:----|:----|
 | **Leith Walk to York Place** | 2 | 4 | 1 (north)<br>2 (Omni) | 2 (north)<br>3 (Omni) |
 | **Leith Walk to Leith Street** | 0 | 3 | 0 (Omni)<br>2 (north) | 2 (either side) |
-| **Leith Walk to Broughton Street** | – | 4 | 0 (north)<br>3 (Omni) | 1 (north)<br>2 (Omni) |
+| **Leith Walk to Broughton Street** | 4 (on the road) | 4 | 0 (north)<br>3 (Omni) | 1 (north)<br>2 (Omni) |
 | **York Place to Leith Walk** | 2 | 2 | 1 (north)<br>2 (south) | 2 (south)<br>3 (north) |
 | **York Place to Leith Street** | 2 | 4 | 0 (south)<br>3 (north) | 2 (either side) |
-| **York Place to Broughton Street** | – | 5 | 0 (north)<br>2 (south) | 1 (north)<br>2 (south) |
+| **York Place to Broughton Street** | 5 (on the road) | 5 | 0 (north)<br>2 (south) | 1 (north)<br>2 (south) |
 | **Leith Street to Leith Walk** | 3 (across the islands)<br>4 (on the road) | 4 | 0 (Omni)<br>2 (St James) | 2 (either side) |
 | **Leith Street to York Place** | 3 | 3 | 0 (St James)<br>3 (Omni) | 2 (either side) |
 | **Leith Street to Broughton Street** | 3 | 3 | 2 (either side) | 2 (St James)<br>3 (Omni) |
