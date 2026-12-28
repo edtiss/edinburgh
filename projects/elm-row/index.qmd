@@ -1,8 +1,8 @@
 ---
-words-version: 1ee5149e5181ce1d47a48c6e0b5c0a58
+words-version: 020c144ab481852356f98305ab443782
 title: "The Elm Row loophole"
 pagetitle: "The Elm Row loophole"
-subtitle: "How a street in the middle of a paid parking area ended up with free parking and no time limit."
+subtitle: "How a street in the middle of Edinburgh has ended up with free parking (and the highest number of pavement parking fines anywhere in the city), with no loading provision for local businesses and no disabled parking."
 date: 2026-12-28
 body-classes: calm
 categories: [Parking]
@@ -17,17 +17,9 @@ say <- words("elm-row")
 
 `r say("intro")`
 
-## `r say("heading_today")`
-
-`r say("today")`
-
 ## `r say("heading_trail")`
 
 `r say("trail")`
-
-## `r say("heading_knew")`
-
-`r say("knew")`
 
 ## `r say("heading_tickets")`
 
@@ -40,6 +32,10 @@ say <- words("elm-row")
 ## `r say("heading_unknown")`
 
 `r say("unknown")`
+
+## `r say("heading_look")`
+
+`r say("look")`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Sources

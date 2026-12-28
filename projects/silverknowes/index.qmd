@@ -1,5 +1,5 @@
 ---
-words-version: b6ae287444ab07eb1682fa1727e27e6a
+words-version: b6f1716a61e408cb3949bd0692a4fb20
 title: "The Silverknowes vanishing act"
 pagetitle: "The Silverknowes vanishing act"
 subtitle: "How a cycle lane to the beach disappeared, even though the council calls it a key strategic link."
@@ -33,17 +33,9 @@ say <- words("silverknowes")
 
 `r say("years")`
 
-## `r say("heading_questions")`
-
-`r say("questions")`
-
 ## `r say("heading_dates")`
 
 `r say("dates")`
-
-## `r say("heading_unknown")`
-
-`r say("unknown")`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Sources
