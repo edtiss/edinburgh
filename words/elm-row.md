@@ -8,7 +8,7 @@ The Elm Row loophole
 How a street in the middle of Edinburgh ended up with free parking, no loading bays and no disabled parking.
 
 @@ intro
-Parking on Elm Row should cost money. Nearby on-street parking [costs £4.20 an hour on Montgomery Street](https://www.edinburgh.gov.uk/parking-spaces/parking-prices-times), and the Omni Centre £3.90 an hour. The trams have now been running past for more than three years, and parking in the bays is still free.
+Parking on Elm Row should cost £6 an hour, according to [the council's own map](https://streets.appyway.com/edinburgh-city). Nearby on-street parking [costs £4.20 an hour on Montgomery Street](https://www.edinburgh.gov.uk/parking-spaces/parking-prices-times), and the Omni Centre £3.90 an hour. The trams have now been running past for more than three years, and parking in the bays is still free.
 
 Why?
 
@@ -16,11 +16,13 @@ Why?
 Following the paperwork
 
 @@ trail
-A council can only charge for parking, or limit how long people stay, if a traffic order implements such restrictions. As far as I can tell, Elm Row lost its old order when the tram works began, and has never been given a new one.
+A council can only charge for parking, or limit how long people stay, if a traffic order implements such restrictions. On paper, Elm Row has one. The council's map shows two stretches of paid bays between London Road and Montgomery Street, which cost £6 an hour from Monday to Friday, 8.30am to 5.30pm, with a maximum stay of four hours. There are also bays for permit holders and motorcycles. They are all part of the citywide parking order that came into force in January 2025.
+
+So why doesn't anyone pay? I can't find an official explanation, but it seems to go back to the tram works.
 
 The old rules were binned in November 2019 when the council made [a temporary order](https://www.edinburgh.gov.uk/downloads/file/33486/temp-19-210-ongoing) for the tram works. It suspended parking places along the route wherever the works affected them, and Elm Row is on its list of streets. More than seven years later, the council's website [still shows](https://www.edinburgh.gov.uk/roads-pavements/view-comment-traffic-orders-new/2) this order as running "until revoked".
 
-The council then drew up a permanent order for the finished tram route. The [2021 draft](https://www.spokes.org.uk/wp-content/uploads/2022/01/2104-TRO-20_24B_draft_Order-waiting-loading-etc.pdf) bans waiting on Elm Row, apart from two stretches on the north-west side, 28 and 37 metres long. It doesn't say what the rules are in those two gaps. Its list of new parking places covers Leith Walk and Constitution Street, but not Elm Row.
+The council then drew up a permanent order for the finished tram route, which [came into effect in March 2023](https://www.edinburgh.gov.uk/tramstonewhaven/construction-information/leith-walk). The [2021 draft](https://www.spokes.org.uk/wp-content/uploads/2022/01/2104-TRO-20_24B_draft_Order-waiting-loading-etc.pdf) bans waiting on Elm Row, apart from two stretches on the north-west side, 28 and 37 metres long. It doesn't say what the rules are in those two gaps. Its list of new parking places covers Leith Walk and Constitution Street, but not Elm Row.
 
 The council's [final drawings from April 2021](https://www.edinburgh.gov.uk/tramstonewhaven/downloads/file/430/traffic-regulation-order-tro-final-drawings-april-2021-pdf-) (sheets 13 and 14) show the same thing. Parking bays covered by the order are coloured in, and bays to be dealt with separately are hatched, but the angled bays on Elm Row are just outlines.
 
@@ -32,9 +34,9 @@ The gap was no secret locally. In February 2024, a resident asked Leith Central 
 
 In April 2024, a group representing residents and businesses told councillors that unfinished yellow lines and missing signs were "[preventing proper parking enforcement by traffic wardens](https://welm.org.uk/projects/deputation-april-2024/)".
 
-In June, councillors [approved changes](https://opencouncil.network/meetings/13235) to Elm Row and Brunswick Street, at a cost of £550,000. [The council's report](https://democracy.edinburgh.gov.uk/documents/s71627/Item+7.2+-+Review+of+Parking+and+Loading+-+Elm+Row+etc.pdf) shows that the street was still being run under the temporary order, a year after the trams had opened. It asked councillors to let the council make the changes under that order "in the short term", and to start the legal process for a permanent one. It says nothing about charging for parking.
+In June, councillors [approved changes](https://opencouncil.network/meetings/13235) to Elm Row and Brunswick Street, at a cost of £550,000. [The council's report](https://democracy.edinburgh.gov.uk/documents/s71627/Item+7.2+-+Review+of+Parking+and+Loading+-+Elm+Row+etc.pdf) shows that the temporary order was still in use, a year after the trams had opened. It asked councillors to let the council make the changes under that order "in the short term", and to start the legal process for a permanent one. It says nothing about charging for parking.
 
-In November 2025, the local Liberal Democrats [listed what was still to be done](https://www.edinburghlibdems.org/news/article/elm-row-works-update), including a traffic order "to make the parking 'Pay and Display' and introduce a blue badge bay and loading bays". A year later, [the same line](https://www.edinburghlibdems.org/news/article/trams-to-newhaven-leith-walk-elm-row-close-out-delayed-again) was still on the list. The council's final report on the tram project, which was due in November 2026, has been put back to March 2027.
+In November 2025, the local Liberal Democrats [listed what was still to be done](https://www.edinburghlibdems.org/news/article/elm-row-works-update), including a traffic order "to make the parking 'Pay and Display' and introduce a blue badge bay and loading bays". A year later, [the same line](https://www.edinburghlibdems.org/news/article/trams-to-newhaven-leith-walk-elm-row-close-out-delayed-again) was still on the list, so the rules on the map don't seem to be enough to charge for the bays as they are now. The council's final report on the tram project, which was due in November 2026, has been put back to March 2027.
 
 @@ heading_tickets
 Does anyone get a ticket?
@@ -66,9 +68,11 @@ Timeline
 |:-----|:-------------|
 | **November 2019** | Temporary order suspends parking places along the tram route |
 | **April 2021** | Drawings for the permanent order leave the Elm Row bays blank |
+| **March 2023** | Permanent order for the tram route comes into effect |
 | **June 2023** | Trams to Newhaven open |
 | **March 2024** | Community council: "no parking restrictions" |
 | **June 2024** | Councillors approve changes to Elm Row, using the temporary order until a permanent one is made |
+| **January 2025** | New citywide parking order includes paid bays on Elm Row |
 | **November 2025** | Pay and display order still to be made |
 | **November 2026** | Pay and display order still to be made |
 | **March 2027** | Final report on the tram project now due |
@@ -80,11 +84,11 @@ What I don't know
 This is my reading of the documents, and the council may have a different explanation.
 
 - I have only seen the draft of the permanent tram order and its drawings, not the version that was signed.
-- In January 2025, the council replaced its citywide parking order with [a new one](https://publicnoticeportal.uk/notice/traffic-and-roads/67656564aaf1325bdff17329). Under it, parking only costs money where the order's maps say so, and I haven't seen the map for Elm Row.
+- The council's map shows paid bays, but I don't know whether they match the bays that were built, or whether the temporary order from 2019 still suspends them.
 - I don't know whether parking attendants have been given any instructions about the street.
 
 @@ sources
-- Traffic orders and drawings: City of Edinburgh Council
+- Traffic orders, drawings and map of parking rules: City of Edinburgh Council
 - Minutes: Leith Central Community Council
 - Draft tram order: copy published by Spokes
 - Count of people and vehicles: my own, on 26 September 2026

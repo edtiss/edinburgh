@@ -1,7 +1,7 @@
 ---
-words-version: cf655a0c74bdba8201c8e4e74282b38c
-title: "The Picardy pickle"
-pagetitle: "The Picardy pickle"
+words-version: e31bdbbc6a25895ab2ca6024cad6e7b9
+title: "The Picardy muddle"
+pagetitle: "The Picardy muddle"
 subtitle: "How the most notorious junction in Edinburgh ended up being such a pain to navigate."
 date: 2026-12-12
 body-classes: calm

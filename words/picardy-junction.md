@@ -2,7 +2,7 @@ Change any wording you like. Keep anything in {curly brackets}: it is replaced w
 Each piece starts with a line beginning @@ . Leave those lines as they are.
 
 @@ title
-The Picardy pickle
+The Picardy muddle
 
 @@ subtitle
 How the most notorious junction in Edinburgh ended up being such a pain to navigate.
@@ -54,7 +54,9 @@ The maps show every route, with each set of lights numbered. For cycling, blue i
 How did it end up like this?
 
 @@ why
-The layout dates back to the arrival of the trams. In 2007, the council approved a new junction at Picardy Place so that trams could run through it without being delayed, and a three-sided version was [in the plans by 2009](https://www.spokes.org.uk/2017/08/picardy-re-think/). The island in the middle was set aside for a hotel that had to leave the old St James Centre, and it stayed in the design even after the hotel operator took compensation instead. In retrospect, this looks like a serious error.
+Trams have caused a muddle here before. In the early 1900s, Leith had electric trams and Edinburgh still had cable ones, so passengers had to change from one to the other at Pilrig, halfway down Leith Walk. This became known as the [Pilrig Muddle](https://theedinburghreporter.co.uk/2023/06/the-battle-over-the-inauguration-of-the-electric-tramway/), and lasted until 1922.
+
+The layout of Picardy Place dates back to the arrival of the modern trams. In 2007, the council approved a new junction at Picardy Place so that trams could run through it without being delayed, and a three-sided version was [in the plans by 2009](https://www.spokes.org.uk/2017/08/picardy-re-think/). The island in the middle was set aside for a hotel that had to leave the old St James Centre, and it stayed in the design even after the hotel operator took compensation instead. In retrospect, this looks like a serious error.
 
 In 2014, the council considered a simpler Y-shaped junction with more space outside the cathedral, but decided that it would carry less traffic, need much wider roads and delay buses. Two years later, the triangle became part of a deal between the council, the Scottish Government and the developer of the St James Quarter. The deal was worth up to £61.4 million, including around £14 million for Picardy Place.
 
