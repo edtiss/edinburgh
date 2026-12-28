@@ -16,9 +16,9 @@ The lane was supposed to stay when the cars came back, and the council's own rep
 The plan to keep both
 
 @@ plan
-Silverknowes Road is in two parts, which meet at the roundabout on Silverknowes Parkway. The southern part links to the North Edinburgh path network, and the northern part runs down to the promenade. It is the northern part that has lost its cycle lane.
+The lane that disappeared was on the northern part of Silverknowes Road, which runs from the roundabout on Silverknowes Parkway down to the promenade. The southern part links the roundabout to the North Edinburgh Path Network, so the two together connect the path network to the beach.
 
-This part was closed to cars during the pandemic, to give people more space to walk and cycle. That left a two-way cycle lane on one side of the road and a lane for buses on the other.
+The northern part was closed to cars during the pandemic, to give people more space to walk and cycle. That left a two-way cycle lane on one side of the road and a lane for buses on the other.
 
 In June 2023, councillors backed a motion by Cllr Kevin Lang, a Liberal Democrat, asking for options to reopen the road to cars "and install segregated cycling infrastructure". That November, [officers said](https://www.spokes.org.uk/wp-content/uploads/2024/02/231116-7.2-Travelling-Safely-Schemes.pdf) that both would fit if the cycle lane was cut to the "minimum acceptable widths", although they warned that there was no way to prevent more traffic on the road. [Councillors approved the new design](https://www.edinburgh.gov.uk/downloads/file/41199/silverknowes-road-travelling-safely-scheme).
 
@@ -30,9 +30,9 @@ The trial that never happened
 @@ trial
 The council planned to test the new layout under an experimental traffic order, which lets it try out a change for up to 18 months before deciding whether to make it permanent. Its first order, in November 2022, [contained errors](https://www.spokes.org.uk/wp-content/uploads/2023/06/230615-9.1-9.3-ETRO-motions-LibDem-Con.pdf) and had to be advertised again, and the trial of the new layout didn't start until August 2025.
 
-Even then, it only started on the southern part. When work began on the northern part, the council discovered what condition the road was in (perfectly fine for cycling, btw), and rebuilding it took until December 2026.
+Even then, it didn't start on the northern part. When work began there, the council discovered what condition the road was in (perfectly fine for cycling, btw), and rebuilding it took until December 2026.
 
-By then, the council had already made its decision. On [5 November 2026](https://opencouncil.network/meetings/168717), councillors agreed to keep the cycle lanes on the southern part and took the northern part out of the order. [The council's website](https://www.edinburgh.gov.uk/public-transport/travelling-safely/4) puts it like this:
+By then, the council had already made its decision. On [5 November 2026](https://opencouncil.network/meetings/168717), councillors took the northern part out of the order. They agreed to keep the cycle lanes on the southern part, where the trial had gone ahead. [The council's website](https://www.edinburgh.gov.uk/public-transport/travelling-safely/4) puts it like this:
 
 > "As no trial was undertaken of the revised road layout, the protected cycleway cannot be retained."
 
@@ -48,7 +48,7 @@ It might be. The report that councillors approved in November says that because 
 
 A TRO is a permanent traffic order, so the council is proposing to bring back the lane without another trial. That is according to [an extract posted by Spokes](https://bsky.app/profile/spokes.org.uk/post/3n5bbkgn7fc2q). The council's website doesn't mention it, and I couldn't find a date for the new order.
 
-For now, there are protected cycle lanes on the southern part of Silverknowes Road, but they stop at the roundabout before the beach.
+For now, there are protected cycle lanes from the North Edinburgh Path Network as far as the roundabout, but not on the last stretch down to the beach.
 
 @@ heading_dates
 Timeline
@@ -60,9 +60,9 @@ Timeline
 | **November 2022** | First trial order, with mistakes |
 | **June 2023** | Councillors ask for options to reopen the road and keep a cycle lane |
 | **November 2023** | Councillors approve a new layout, with a narrower cycle lane |
-| **August 2025** | Trial of the new layout starts, on the southern part only |
+| **August 2025** | Trial of the new layout starts, but not on the northern part |
 | **2026** | Northern part rebuilt |
-| **5 November 2026** | Cycle lanes kept on the southern part, and northern part taken out of the order |
+| **5 November 2026** | Northern part taken out of the order, and cycle lanes kept on the southern part |
 | **December 2026** | Northern part reopens to cars, with no cycle lane |
 
 @@ sources

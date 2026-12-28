@@ -1,5 +1,5 @@
 ---
-words-version: f294c836a0c2a908f38b79fe9f3e303e
+words-version: b207902286d030202867fdd4d9aa2fd9
 title: "The Silverknowes vanishing act"
 pagetitle: "The Silverknowes vanishing act"
 subtitle: "How a cycle lane to the beach disappeared, even though the council calls it a key strategic link."
