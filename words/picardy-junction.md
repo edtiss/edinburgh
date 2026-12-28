@@ -11,13 +11,13 @@ How Picardy Place ended up so difficult to get through.
 Experimental: this is based on the number of traffic lights on each route, as I have no data on how long people wait. The simpler junction near the end is only a rough idea of mine.
 
 @@ intro
-Picardy Place is where Leith Walk, Leith Street, York Place and Broughton Street meet the tram line. Getting through it can take up to three sets of lights on foot, four by bicycle and five by bus or car, and there is no legal way to cycle into Broughton Street from Leith Walk or York Place.
+Most people in Edinburgh will have waited at the lights at Picardy Place at some point. Getting through the junction can take up to three sets of lights on foot, four by bicycle and five by bus or car, and there is no legal way to cycle into Broughton Street from Leith Walk or York Place without dismounting or performing a U-turn.
 
 @@ heading_today
 How difficult is it?
 
 @@ today
-The junction is a triangle of one-way roads around an island, with the tram stop along its north side. This is how many sets of lights it takes to get across, on average:
+To find out just how awkward the junction is, I counted the sets of lights on every journey between Leith Walk, Leith Street, York Place and Broughton Street, and on the way to the tram stop. This is how many it takes on average:
 
 | | Sets of lights |
 |:--|--:|
@@ -26,54 +26,21 @@ The junction is a triangle of one-way roads around an island, with the tram stop
 | **By bicycle** | 2.5 |
 | **By bus or car** | 3.4 |
 
-The [table](#every-journey) at the end of the page covers every journey, and the [maps](#route-maps) show the routes.
+@@ modes
+The number of lights on foot varies with the side of the road you start from. You can walk from the south side of York Place to the St James side of Leith Street without crossing a road, but getting from the north side of York Place to the Omni Centre takes three sets of lights. There are 11 places where pedestrians have to wait, and some of the crossings stop at an island, so getting across a single street can take two sets of lights.
 
-@@ heading_foot
-On foot
+Cycling from Leith Walk to Leith Street is easy, as the cycle track avoids the lights at Picardy Place altogether. Coming back the other way takes three sets of lights if you weave across the islands, or four if you stay on the road. Getting from Broughton Street to York Place also takes four, even though the two streets are almost next to each other.
 
-@@ foot
-Pedestrians have to wait to cross the road at 11 different places. Some of these crossings stop at an island in the middle, so getting across a single street can take two sets of lights.
+Buses and cars go through the most lights, because the one-way triangle often sends them the long way round. From Broughton Street to York Place, drivers have to go almost all the way round it, through five sets of lights. Most bus routes run between Leith Walk and Leith Street, which takes three sets of lights in one direction and four in the other. This affects a lot of people: around 3,000 buses a day pass through Picardy Place, carrying more than 100,000 passengers, according to [a council report from 2018](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf).
 
-The number of lights also depends on which side of the road you start from. Walking from the south side of York Place to the St James side of Leith Street involves no crossings at all, while getting from the north side of York Place to the Omni Centre side of Leith Street takes three sets of lights.
+@@ heading_maps
+Every route through the junction
 
-@@ heading_bike
-By bicycle
-
-@@ bike
-Cycling from Broughton Street to York Place takes four sets of lights, even though the two streets are almost next to each other. Some of the other journeys are technically possible but really difficult, such as cycling from Leith Street to Leith Walk, which can be done in two ways.
-
-**Across the islands**
-
-1. Cycle north through the traffic lights before Greenside Place.
-2. Get into the right-hand lane and go over the next crossing.
-3. Immediately after that crossing, turn right onto the island.
-4. Turn left across the island.
-5. Cross the road on the toucan crossing.
-6. Cycle across the second island and turn right.
-7. Wait at another toucan crossing.
-8. Turn left onto the cycle track.
-
-@@ hard_routes_road
-**On the road**
-
-1. Cycle north through the traffic lights before Greenside Place.
-2. Get into the right-hand lane and go over the next crossing.
-3. Stay in the traffic lane until the next set of lights.
-4. Turn right onto Picardy Place and keep in the left-hand lane.
-5. Go through another set of lights.
-6. Carry on down Leith Walk to the next set of lights.
-7. Rejoin the cycle lane on the west side of Leith Walk.
-
-@@ heading_bus
-By bus or car
-
-@@ bus
-Around 3,000 buses a day pass through Picardy Place, carrying more than 100,000 passengers, according to [the council](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf). Most bus routes run between Leith Walk and Leith Street, which takes three sets of lights heading towards Leith Street and four towards Leith Walk.
-
-The most awkward journey is from Broughton Street to York Place, where drivers have to go almost all the way round the triangle and through five sets of lights.
+@@ maps
+The maps show every route, with each set of lights numbered. For cycling, blue is a cycle track or path and red is the road. For walking, each route starts at a circle and ends at a square, and the two colours show the two sides of the road. A cross means that there is no legal route.
 
 @@ heading_why
-Why is it like this?
+How did it end up like this?
 
 @@ why
 The layout dates back to the arrival of the trams. In 2007, the council approved a new junction at Picardy Place so that trams could run through it without being delayed, and a three-sided version was [in the plans by 2009](https://www.spokes.org.uk/2017/08/picardy-re-think/). The island in the middle was set aside for a hotel that had to leave the old St James Centre, and it stayed in the design even after the hotel operator took compensation instead.
@@ -82,10 +49,10 @@ In 2014, the council considered a simpler Y-shaped junction with more space outs
 
 This meant that the design was already in a contract when the council asked the public about it in September 2017. Almost 700 people responded, and the council then made the island smaller and improved the crossings and cycle tracks. However, it said that any fundamental change would put the deal at risk, and in January 2018 councillors [voted nine to two](https://theedinburghreporter.co.uk/2018/01/picardy-place-decision-is-not-the-final-word/) against a Green proposal to reconsider.
 
-One of the main arguments for the triangle was that it would keep buses moving, although the council's own modelling found that delays to buses would be similar to before. The council has also said that the layout could be changed in future, for example by removing a traffic lane. Most of this history comes from [its report of January 2018](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf).
+One of the main arguments for the triangle was that it would keep buses moving, although the council's own modelling found that delays to buses would be similar to before. The council has also said that the layout could be changed in future, for example by removing a traffic lane. Most of this history comes from [the same report](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf).
 
 @@ heading_design
-Could it be simpler?
+Time for a re-think?
 
 @@ design
 One option would be to replace the triangle with a single short road south of the tram stop. The road north of the tram stop could then be removed, so that people could walk from the shops to the tram without crossing a road.
@@ -155,6 +122,3 @@ This covers every journey through Picardy Place today. For walking, "same side" 
 | **York Place to the tram stop** | 1 (south)<br>2 (north) |
 | **Leith Street to the tram stop** | 1 (either side) |
 | **Broughton Street to the tram stop** | 1 (east)<br>2 (west) |
-
-@@ every_key
-On the cycling maps, cycle tracks and paths are in blue and cycling on the road is in red. Each set of lights is numbered, and a cross means that there is no legal route. On the walking maps, each route starts at a circle and ends at a square.

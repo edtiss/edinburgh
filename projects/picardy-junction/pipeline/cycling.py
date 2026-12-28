@@ -119,12 +119,12 @@ def stopset(v,p):
         r=lambda z:math.dist(XY[z[1]],(x,-y))-(4 if NT[z[1]].get('highway')=='traffic_signals' else 0)
         z=min(c,key=r);o.append((z[0],z[1],math.dist(XY[z[1]],(x,-y))))
     o.sort();return [(XY[q],g) for _,q,g in o if q!=S1]   # leave out the lights at Greenside Row
-LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-50,-140,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
+LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-47,-100,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
 WAY={('Leith Street','Leith Walk',1):'across the islands',('Leith Street','Leith Walk',2):'on the road',('Broughton Street','Leith Walk',1):'cycle track',('Broughton Street','Leith Walk',2):'on the road'}
 def panel(a,v):
     if v['none']:   # no legal way to cycle it: a cross at the mouth of Broughton Street
-        base(a,(-118,102,-210,102),LAB);a.plot(-91,17,'o',ms=19,c=RE,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f"To {v['to']}",None);return None
-    P,p,k=match(v);o=stopset(v,p);base(a,(-118,102,-210,102),LAB)
+        base(a,(-118,102,-128,102),LAB);a.plot(-91,17,'o',ms=19,c=RE,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f"To {v['to']}",None);return None
+    P,p,k=match(v);o=stopset(v,p);base(a,(-118,102,-128,102),LAB)
     Q=[XY[q] for q in p];kind=['R' if x[1]=='R' else 'T' for x in k]
     drawroute(a,Q,kind,[q for q,_ in o])
     w=WAY.get((v['from'],v['to'],v['way']))
@@ -134,13 +134,10 @@ if __name__=='__main__':
     best={}
     for s in O:
         I=[v for v in D if v['from']==s];r=(len(I)+1)//2
-        f,ax=plt.subplots(r,2,figsize=(8.2,6.35*r),squeeze=False,layout='constrained')
+        f,ax=plt.subplots(r,2,figsize=(8.2,4.85*r),squeeze=False,layout='constrained')
         for a,v in zip(ax.flat,I):
             n=panel(a,v);q=(s,v['to'])
             if n is not None:best[q]=min(n,best.get(q,99))
         for a in ax.flat[len(I):]:a.axis('off')
         f.savefig(f"{OUTDIR}cycle-{s.lower().replace(' ','-')}.png",dpi=170,facecolor='w');plt.close(f)
-    f,ax=plt.subplots(1,2,figsize=(8.2,6.35),layout='constrained')
-    for a,v in zip(ax,[v for v in D if (v['from'],v['to'])==('Leith Street','Leith Walk')]):panel(a,v)
-    f.savefig(OUTDIR+'cycle-difficult.png',dpi=170,facecolor='w')
     print(len(best),'journeys, average sets of lights by the easier way: %.2f'%(sum(best.values())/len(best)))

@@ -34,13 +34,17 @@ if __name__=='__main__':
             p=[xy(q) for q in go(A[s],Z[t])];on=[k for k,v in SETS.items() if any(math.dist(q,c)<1.5 for q in p for c in v)]
             if t=='Broughton Street':on=[k for k in on if k!='Broughton Street']   # same sequence as the lights before it
             tot.append(len(on));print(s,'>',t,len(on),on)
-    LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-50,-140,83),('Broughton St',-80,48,-59),('Omni Centre',56,-24,0)]
-    f,ax=plt.subplots(1,2,figsize=(8.2,6.35),layout='constrained')
-    for a,(s,t) in zip(ax,[('Broughton Street','York Place'),('Leith Street','Leith Walk')]):   # the longest way round, and the busiest for buses
-        p=[xy(q) for q in go(A[s],Z[t])];st=[];seen=set()
-        for q in p:
-            for k,v in SETS.items():
-                if k not in seen and any(math.dist(q,c)<1.5 for c in v):seen.add(k);st.append(q)
-        base(a,(-118,102,-210,102),LAB);drawroute(a,p,['R']*(len(p)-1),st);heading(a,f'{s} to {t}',len(st))
-    f.savefig('projects/picardy-junction/drive-difficult.png',dpi=170,facecolor='w')
+    LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-47,-100,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
+    for s in O:   # a picture for each starting street
+        f,ax=plt.subplots(2,2,figsize=(8.2,9.7),layout='constrained')
+        for a,t in zip(ax.flat,[t for t in O if t!=s]):
+            base(a,(-118,102,-128,102),LAB)
+            if t=='Broughton Street' and s in('Leith Walk','York Place'):   # not allowed: a cross at the mouth of the street
+                a.plot(-91,17,'o',ms=19,c=RE,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f'To {t}',None);continue
+            p=[xy(q) for q in go(A[s],Z[t])];st=[];seen={'Broughton Street'} if t=='Broughton Street' else set()
+            for q in p:
+                for k,v in SETS.items():
+                    if k not in seen and any(math.dist(q,c)<1.5 for c in v):seen.add(k);st.append(q)
+            drawroute(a,p,['R']*(len(p)-1),st);heading(a,f'To {t}',len(st))
+        ax.flat[3].axis('off');f.savefig(f"projects/picardy-junction/drive-{s.lower().replace(' ','-')}.png",dpi=170,facecolor='w');plt.close(f)
     print('average %.2f over %d journeys'%(sum(tot)/len(tot),len(tot)))
