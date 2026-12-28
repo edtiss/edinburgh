@@ -1,5 +1,5 @@
 ---
-words-version: b6f1716a61e408cb3949bd0692a4fb20
+words-version: f294c836a0c2a908f38b79fe9f3e303e
 title: "The Silverknowes vanishing act"
 pagetitle: "The Silverknowes vanishing act"
 subtitle: "How a cycle lane to the beach disappeared, even though the council calls it a key strategic link."
@@ -17,21 +17,17 @@ say <- words("silverknowes")
 
 `r say("intro")`
 
-## `r say("heading_answer")`
+## `r say("heading_plan")`
 
-`r say("answer")`
+`r say("plan")`
 
 ## `r say("heading_trial")`
 
 `r say("trial")`
 
-## `r say("heading_report")`
+## `r say("heading_back")`
 
-`r say("report")`
-
-## `r say("heading_years")`
-
-`r say("years")`
+`r say("back")`
 
 ## `r say("heading_dates")`
 
