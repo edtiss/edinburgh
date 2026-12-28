@@ -78,9 +78,6 @@ a { color: inherit; text-underline-offset: 3px; }
 .seg.open { border-right: 0; }
 .was { position: absolute; top: 0; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top: 9px solid var(--ink); border-bottom: 0; z-index: 4; }
 .key .was { position: static; margin: 0; }
-.delay { position: absolute; top: 2px; height: 9px; border: solid var(--ink); border-width: 3px 3px 0 0; z-index: 4; }
-.key .delay { position: relative; top: 0; width: 40px; margin-left: 6px; }
-.key .delay .was { position: absolute; top: -3px; left: 0; margin-left: -6px; }
 .late { padding: 8px 0; font-size: 17px; font-weight: 700; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .axis .latelab { align-self: end; padding-bottom: 7px; font-size: 14px; line-height: 1; font-weight: 700; }
 .plot .out { position: absolute; top: 10px; margin-left: -10px; z-index: 6; }
@@ -98,15 +95,6 @@ a { color: inherit; text-underline-offset: 3px; }
 #tip { position: fixed; z-index: 20; max-width: 290px; padding: 10px 13px; background: var(--ink); color: var(--page); border-radius: 5px; font-size: 15px; line-height: 1.35; pointer-events: none; }
 #tip b { display: block; }
 
-/* table */
-.tablebox { overflow-x: auto; margin-top: 16px; }
-table { border-collapse: collapse; min-width: 1120px; width: 100%; font-size: 15px; line-height: 1.3; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-top: 1px solid var(--grid); }
-thead th { vertical-align: bottom; border-top: 0; }
-tbody th { font-weight: 600; min-width: 200px; }
-td.none { color: var(--soft); }
-tr.part th { font-weight: 400; padding-left: 16px; }
-td.removed::before { content: "taken out "; color: var(--soft); }
 section { margin-top: 56px; }
 
 @media (max-width: 760px) {
@@ -132,7 +120,7 @@ section { margin-top: 56px; }
 <body>
 <main>
   <h1>How long Edinburgh’s cycling schemes take</h1>
-  <p>The route from the Meadows to the Union Canal was first planned for 2016/17 and is now planned for January 2029. For 19 schemes, or parts of them, I found a first finish date that can be fairly compared with the actual or latest one. None has kept to it.</p>
+  <p>The route from the Meadows to the Union Canal was first planned for 2016/17 and is now planned for January 2029. For 20 schemes, or parts of them, I found a first finish date that can be fairly compared with the actual or latest one. None has kept to it.</p>
   <p>The column on the right shows the delay for those. The schemes are in the order they were first proposed. Pick a name for its dates and where they came from.</p>
 
   <div class="key" aria-label="Key">
@@ -144,18 +132,12 @@ section { margin-top: 56px; }
       <span class="k"><span class="sw finished"></span> finished</span>
       <span class="k"><span class="sw paused"></span> paused</span>
       <span class="k"><span class="out">✕</span> taken out</span>
-      <span class="k"><span class="delay"><span class="was"></span></span> delay, from the council’s first finish date to the actual or latest one</span>
+      <span class="k"><span class="was"></span> council’s first finish date</span>
     </div>
     <ol id="steps"></ol>
   </div>
 
-  <div class="chart" id="chart" role="region" aria-label="Timeline of schemes, 2013 to 2035"></div>
-
-  <section>
-    <h2>All the dates</h2>
-    <p>“Not found” means the step has probably happened but I couldn’t find a date for it. “Not yet” means it hasn’t happened and the council hasn’t given a date. For schemes that were taken out, the last column gives the date they went, or were voted out.</p>
-    <div class="tablebox" tabindex="0" role="region" aria-label="Table of all dates"><table id="table"></table></div>
-  </section>
+  <div class="chart" id="chart" role="region" aria-label="Timeline of schemes, 2010 to 2035"></div>
 
   <section>
     <h2>How to read the dates</h2>
@@ -165,7 +147,7 @@ section { margin-top: 56px; }
     <p>The delay runs from the council’s first finish date to the end of the main building work, using the last part for schemes built in parts. For schemes not finished, it uses the council’s latest date, which could change. Where the council gave a year or a range of years, I counted from the end of it, and years are rounded down. A plus sign means the scheme is paused, so there’s no finish date to count to and I counted to now.</p>
     <p>A gap in the delay column doesn’t mean a scheme is on time. Either I didn’t find a first date, the council says there wasn’t a fixed one, or it was for something different. The first dates were estimates, and many depended on money the council didn’t yet have.</p>
     <p>The building dates come from the <a href="https://www.edinburgh.gov.uk/cycling-walking-projects-1/active-travel-improvements">council’s active travel programme</a> of December 2026. It gives only when building starts and ends, so the other dates come from committee papers, council news, consultation pages and the cycling campaign Spokes.</p>
-    <p>First proposed and first discussed are the earliest I could find, so the real dates may be earlier. Where only a year is known, the number sits in the middle of that year.</p>
+    <p>First proposed and first discussed are the earliest I could find, so the real dates may be earlier. Where only a year is known, the number sits in the middle of that year. “Not found” means the step has probably happened but I couldn’t find a date for it. “Not yet” means it hasn’t happened and the council hasn’t given a date.</p>
     <p>The council rarely says when snagging, the fixing of faults after building, is finished. The tram route along Leith Walk and Picardy Place is the only one with a target, so other schemes shown as finished may still have faults.</p>
     <p>This leaves out small schemes such as single crossings, and most of the 47 the council has paused.</p>
   </section>
@@ -179,7 +161,7 @@ const DONE = [...STEPS.slice(0, 5), "Building started", "Main building ended", "
 const DUE = [...STEPS.slice(0, 3), "Plans due to be completed", "Funding due", "Building due to start", "Main building due to end", "Snagging due to be complete"];
 const STAGE = { proposed: "Proposed", planned: "Confirmed, not started", build: "Construction", faults: "Open, faults being fixed", finished: "Finished", inplace: "In place", paused: "Paused" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const FROM = 2013, TO = 2035, NOW = 2026 + 11.9 / 12;
+const FROM = 2010, TO = 2035, NOW = 2026 + 11.9 / 12;
 const $ = id => document.getElementById(id);
 
 function el(tag, cls, text) {
@@ -250,7 +232,7 @@ function delay(s, p) {
   const from = monthEnd(p.original.date), to = paused ? NOW : monthEnd(ends.date), months = Math.round((to - from) * 12);
   const long = months < 24 ? `${months} months` : `${Math.floor(months / 12)}${paused ? "+" : ""} years`;
   const now = paused ? "Now paused." : `${soon(ends) ? "Now planned for" : "Finished"} ${showStep(ends)}.`;
-  return { from, to, long, text: `First planned for ${p.original.label}. ${now}` };
+  return { long, text: `First planned for ${p.original.label}. ${now}` };
 }
 
 // How far a part has got. The dates are on the chart and in the detail.
@@ -350,11 +332,11 @@ function hover(node, title, text) {
 function draw() {
   const width = lanes.axis.clientWidth, every = width < 600 ? 4 : 2;
   lanes.axis.replaceChildren(at(el("span", "nowlab", "Now"), NOW));
-  for (let y = 2014; y < TO; y += every) lanes.axis.append(at(el("span", "yr", y), y));
+  for (let y = FROM; y < TO; y += every) lanes.axis.append(at(el("span", "yr", y), y));
 
   lanes.forEach(({ s, p, plot }) => {
     plot.replaceChildren(at(el("span", "today"), NOW));
-    for (let y = 2014; y < TO; y += every) plot.append(at(el("span", "grid"), y));
+    for (let y = FROM; y < TO; y += every) plot.append(at(el("span", "grid"), y));
 
     stages(s, p).forEach(g => {
       const seg = at(el("span", `seg ${g.kind === "inplace" ? "finished" : g.kind}${g.to >= TO ? " open" : ""}`), g.from);
@@ -387,12 +369,8 @@ function draw() {
 
     const d = delay(s, p);
     if (d) {
-      const line = at(el("span", "delay"), d.from);
-      line.style.width = pct(d.to) - pct(d.from) + "%";
-      hover(line, `Delay: ${d.long}`, d.text);
-      plot.append(line);
       const was = at(el("span", "was"), monthEnd(p.original.date));
-      hover(was, "Original finish date: " + p.original.label, p.original.note);
+      hover(was, `Delay: ${d.long}`, d.text);
       plot.append(was);
     }
     dated.filter(d => isOut(d.m)).forEach(d => {
@@ -412,27 +390,7 @@ function tip(node, title, text) {
   t.style.top = (r.top - t.offsetHeight - 6 > 0 ? r.top - t.offsetHeight - 6 : r.bottom + 6) + "px";
 }
 
-function buildTable() {
-  const head = el("tr"), thead = el("thead"), body = el("tbody");
-  head.append(el("th", "", "Scheme"));
-  const columns = [1, 2, 3, 4, 5, 6, 7, "was", "late", 8];
-  columns.forEach(n => head.append(el("th", "", n === "was" ? "Original finish date" : n === "late" ? "Delay" : `${n}. ${STEPS[n - 1]}`)));
-  thead.append(head);
-  DATA.forEach(s => s.parts.forEach(p => {
-    const tr = el("tr", p.part ? "part" : ""), th = el("th", "", p.part || s.scheme); th.scope = "row"; tr.append(th);
-    columns.forEach(n => {
-      const m = p.steps[n], o = p.original;
-      if (n === "was") tr.append(el("td", o && o.date ? "" : "none", o ? o.label || "none given" : ""));
-      else if (n === "late") { const d = delay(s, p); tr.append(el("td", "", d ? d.long : "")); }
-      else tr.append(m ? el("td", !m.date ? "none" : isOut(m) ? "removed" : "", showStep(m)) : el("td"));
-    });
-    body.append(tr);
-  }));
-  $("table").append(thead, body);
-}
-
 buildChart();
-buildTable();
 draw();
 let last = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== last) { last = innerWidth; draw(); } });
