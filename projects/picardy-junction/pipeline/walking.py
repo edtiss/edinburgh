@@ -39,18 +39,18 @@ NM={'LW':'Leith Walk','YP':'York Place','LS':'Leith Street','BS':'Broughton Stre
 # left and right pavement when walking in towards the junction, and when walking out of it
 IN={'LW':('O','N'),'YP':('W','C'),'LS':('C','O'),'BS':('N','W')};OUT={k:v[::-1] for k,v in IN.items()}
 PAIR=[('LW','YP'),('LW','LS'),('LW','BS'),('YP','LS'),('YP','BS'),('LS','BS')]
-COL=('#0072BC','#C2185B')
+COL=(BL,YE)
 def route(a,P,w,c,off,sq):
     Q=[(x+off[0],-y+off[1]) for x,y in P];a.plot(*zip(*Q),c='w',lw=5.5,zorder=5);a.plot(*zip(*Q),c=c,lw=3.2,zorder=5.5,solid_joinstyle='round')
     a.plot(*Q[0],'o',ms=8,c=c,mec='w',zorder=8);a.plot(*Q[-1],marker='s',ls='',ms=8,c=c,mec='w',zorder=8)
-    for n,(x,y) in enumerate(w):x+=off[0]*3.2;y-=off[1]*3.2;a.plot(x,-y,'o',ms=11.5,c=c,mec='w',mew=1,zorder=9);a.text(x,-y,str(n+1),color='w',fontsize=7.5,fontweight='bold',ha='center',va='center_baseline',zorder=10)
+    for n,(x,y) in enumerate(w):x+=off[0]*3.2;y-=off[1]*3.2;a.plot(x,-y,'o',ms=11.5,c=c,mec='w',mew=1,zorder=9);a.text(x,-y,str(n+1),color='#1B2127' if c==YE else 'w',fontsize=7.5,fontweight='bold',ha='center',va='center_baseline',zorder=10)
 LAB=[('Leith Walk',86,96,58),('York Place',-122,-19,13),('Leith Street',-26,-125,83),('Broughton St',-119,68,-59),('Omni Centre',62,-34,0)]
 side={('LW','O'):'Omni side',('LW','N'):'north side',('YP','W'):'north side',('YP','C'):'south side',('LS','C'):'St James side',('LS','O'):'Omni side',('BS','N'):'east side',('BS','W'):'west side'}
 pl=lambda n:'no lights' if not n else f"{n} set"+('s' if n>1 else '')+' of lights'
 up=lambda s:s[0].upper()+s[1:]
 def head(a,t,L):
     a.set_title(t+'\n\n',loc='left',fontsize=12.5,fontweight='bold',pad=6)
-    for n,(s,c) in enumerate(L):a.text(0,1.05-n*.037,s,transform=a.transAxes,fontsize=9.6,color=c,fontweight='bold')
+    for n,(s,c) in enumerate(L):a.plot(.014,1.062-n*.037,'o',ms=7,c=c,transform=a.transAxes,clip_on=False);a.text(.04,1.05-n*.037,s,transform=a.transAxes,fontsize=9.6,color='#1B2127',fontweight='bold')
 def tram(A):
     return min((go(A,p) for p in((-41,-2),(7,-13))),key=lambda r:len(r[1])*1000+r[2])
 LIM=(-155,125,-200,155);OFF=((1.2,1.2),(-1.2,-1.2))

@@ -1,12 +1,13 @@
 # Today's junction from OpenStreetMap (projects/picardy-junction/data/osm.json): kerbs, roads, tracks and trees, drawn in
 # OpenStreetMap's own colours. Kerbs it lacks, and the lanes on Broughton Street, are traced from Google's aerial photo.
-import json,math
+import json,math,re
 import numpy as np
 import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
 from matplotlib.path import Path;from matplotlib.patches import PathPatch
 from shapely.geometry import LineString,Polygon,Point,box
 from shapely.ops import unary_union
 plt.rcParams['font.family']=['Inter','DejaVu Sans']
+MA=re.search(r'maroon:"(#\w{6})',open('assets/colours.js').read())[1]   # the site's maroon, for what I've added
 D=json.load(open('projects/picardy-junction/data/osm.json'))
 LINES=[(LineString(l['q']),l['t']) for l in D['lines'] if len(l['q'])>1]
 AREAS=[(unary_union([Polygon(p[0],p[1:]).buffer(0) for p in a['q']]),a['t']) for a in D['areas']]
@@ -67,7 +68,7 @@ def stripes(a,P,c='#1b2127',dots=True,w=1.5):
     l=LineString(P)
     for d in np.arange(.3,l.length,1.15):
         p,q=l.interpolate(d),l.interpolate(min(d+.1,l.length));h=math.atan2(P[-1][1]-P[0][1],P[-1][0]-P[0][0])+math.pi/2;a.plot([p.x-w*math.cos(h),p.x+w*math.cos(h)],[p.y-w*math.sin(h),p.y+w*math.sin(h)],c=c,lw=1.5,zorder=3.6,solid_capstyle='butt')
-    if dots:[a.plot(*p,'o',ms=5,c='#CD4E48',mec='w',mew=.7,zorder=6) for p in(P[0],P[-1])]
+    if dots:[a.plot(*p,'o',ms=5,c=MA,mec='w',mew=.7,zorder=6) for p in(P[0],P[-1])]
 def arrow(a,l,d):
     if d+4.5>l.length:return
     p,q=l.interpolate(d),l.interpolate(d+4.5);a.annotate('',(q.x,q.y),(p.x,p.y),arrowprops=dict(arrowstyle='-|>,head_width=.16,head_length=.28',color='#5b4a2a',lw=.9),zorder=3.4)
@@ -75,7 +76,7 @@ def bar(a,x,y,h,w=1.45):   # where traffic stops; h is the direction of travel i
     h=math.radians(h)+math.pi/2;a.plot([x-w*math.cos(h),x+w*math.cos(h)],[y-w*math.sin(h),y+w*math.sin(h)],c='w',lw=2.6,zorder=3.5,solid_capstyle='butt')
 def finish(a,labels,buses):
     for t,x,y,r in labels:a.text(x,y,t,rotation=r,ha='center',va='center',fontsize=9,zorder=7,color='#1b2127',path_effects=[__import__('matplotlib.patheffects',fromlist=['x']).withStroke(linewidth=2.4,foreground=(1,1,1,.75))])
-    for x,y,m in buses:a.text(x,y,'B',ha='center',va='center_baseline',fontsize=7.5,fontweight='bold',color='w',zorder=8,bbox=dict(boxstyle='round,pad=.25',fc='#CD4E48' if m else '#0092da',ec='w',lw=.8))
+    for x,y,m in buses:a.text(x,y,'B',ha='center',va='center_baseline',fontsize=7.5,fontweight='bold',color='w',zorder=8,bbox=dict(boxstyle='round,pad=.25',fc=MA if m else '#0092da',ec='w',lw=.8))
     a.set_xlim(*VIEW[:2]);a.set_ylim(*VIEW[2:]);a.set_aspect('equal');a.set_xticks([]);a.set_yticks([])
     a.plot([70,90],[-115,-115],c='#1b2127',lw=2,zorder=8);a.text(80,-112.5,'20 metres',ha='center',fontsize=8.5,zorder=8);a.text(VIEW[0]+2,VIEW[2]+2,'© OpenStreetMap contributors',fontsize=7,color='#555',zorder=8)
     for s in a.spines.values():s.set_color('#b9b9c8')

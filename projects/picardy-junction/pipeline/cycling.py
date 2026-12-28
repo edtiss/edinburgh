@@ -1,5 +1,5 @@
-# The cycle routes, drawn by hand from cycling them (drawn_routes.json) and matched here to the roads, cycle tracks and
-# signals in OpenStreetMap. Turn bans are not in the extract. Run from the top folder:
+# The cycle routes, drawn by hand (drawn_routes.json; Broughton Street to Leith Street by road was added from a description) and matched here to the roads, cycle tracks and
+# signals in OpenStreetMap.  Run from the top folder:
 # python projects/picardy-junction/pipeline/cycling.py
 import sys,itertools,functools,heapq
 sys.path.insert(0,'projects/picardy-junction/pipeline')
@@ -120,10 +120,10 @@ def stopset(v,p):
         z=min(c,key=r);o.append((z[0],z[1],math.dist(XY[z[1]],(x,-y))))
     o.sort();return [(XY[q],g) for _,q,g in o if q!=S1]   # leave out the lights at Greenside Row
 LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-47,-100,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
-WAY={('Leith Street','Leith Walk',1):'across the islands',('Leith Street','Leith Walk',2):'on the road',('Broughton Street','Leith Walk',1):'cycle track',('Broughton Street','Leith Walk',2):'on the road'}
+WAY={('Leith Street','Leith Walk',1):'across the islands',('Leith Street','Leith Walk',2):'on the road',('Broughton Street','Leith Walk',1):'cycle track',('Broughton Street','Leith Walk',2):'on the road',('Broughton Street','Leith Street',1):'cycle track',('Broughton Street','Leith Street',2):'on the road'}
 def panel(a,v):
     if v['none']:   # no legal way to cycle it: a cross at the mouth of Broughton Street
-        base(a,(-118,102,-128,102),LAB);a.plot(-91,17,'o',ms=19,c=RE,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f"To {v['to']}",None);return None
+        base(a,(-118,102,-128,102),LAB);a.plot(-91,17,'o',ms=19,c=MA,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f"To {v['to']}",None);return None
     P,p,k=match(v);o=stopset(v,p);base(a,(-118,102,-128,102),LAB)
     Q=[XY[q] for q in p];kind=['R' if x[1]=='R' else 'T' for x in k]
     drawroute(a,Q,kind,[q for q,_ in o])

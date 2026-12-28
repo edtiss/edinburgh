@@ -17,20 +17,24 @@ for e in W:
 nodes=set(G)|{b for v in G.values() for b,_ in v};nr=lambda x,y:min(nodes,key=lambda q:math.dist(xy(q),(x,y)))
 O=['Leith Walk','York Place','Leith Street','Broughton Street']
 A=dict(zip(O,[nr(119,136),nr(-181,-26),nr(-21,-122),nr(-160,130)]));Z=dict(A);Z['Leith Walk']=nr(107,147);Z['York Place']=nr(-153,-30)
+# OpenStreetMap's turn rules at the mouth of Broughton Street (relations 3946925 and 9682739, read on 28 December 2026): traffic from
+# York Place must go straight on into Picardy Place, and traffic from the lane past the cathedral must go into Broughton Street.
+MOUTH,INTO,ON,YP,LANE=nr(-81,4),nr(-83,7),nr(-57,9),nr(-96,-1),nr(-76,-1)
+BAN={(YP,MOUTH,INTO),(LANE,MOUTH,ON)}
 def go(a,b):
-    h=[(0,0,a,[a])];seen=set();n=0
+    h=[(0,0,None,a,[a])];seen=set();n=0
     while h:
-        d,_,u,p=heapq.heappop(h)
+        d,_,w,u,p=heapq.heappop(h)
         if u==b:return p
-        if u in seen:continue
-        seen.add(u)
-        for v,l in G[u]:n+=1;heapq.heappush(h,(d+l,n,v,p+[v]))
+        if (w,u) in seen:continue
+        seen.add((w,u))
+        for v,l in G[u]:
+            if v!=w and (w,u,v) not in BAN:n+=1;heapq.heappush(h,(d+l,n,u,v,p+[v]))
 if __name__=='__main__':
     tot=[]
     for s in O:
         for t in O:
             if s==t:continue
-            if t=='Broughton Street' and s in('Leith Walk','York Place'):print(s,'>',t,'not allowed');continue
             p=[xy(q) for q in go(A[s],Z[t])];on=[k for k,v in SETS.items() if any(math.dist(q,c)<1.5 for q in p for c in v)]
             if t=='Broughton Street':on=[k for k in on if k!='Broughton Street']   # same sequence as the lights before it
             tot.append(len(on));print(s,'>',t,len(on),on)
@@ -39,12 +43,10 @@ if __name__=='__main__':
         f,ax=plt.subplots(2,2,figsize=(8.2,9.7),layout='constrained')
         for a,t in zip(ax.flat,[t for t in O if t!=s]):
             base(a,(-118,102,-128,102),LAB)
-            if t=='Broughton Street' and s in('Leith Walk','York Place'):   # not allowed: a cross at the mouth of the street
-                a.plot(-91,17,'o',ms=19,c=RE,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f'To {t}',None);continue
             p=[xy(q) for q in go(A[s],Z[t])];st=[];seen={'Broughton Street'} if t=='Broughton Street' else set()
             for q in p:
                 for k,v in SETS.items():
                     if k not in seen and any(math.dist(q,c)<1.5 for c in v):seen.add(k);st.append(q)
-            drawroute(a,p,['R']*(len(p)-1),st);heading(a,f'To {t}',len(st))
+            drawroute(a,p,['R']*(len(p)-1),st,MA);heading(a,f'To {t}',len(st))
         ax.flat[3].axis('off');f.savefig(f"projects/picardy-junction/drive-{s.lower().replace(' ','-')}.png",dpi=170,facecolor='w');plt.close(f)
     print('average %.2f over %d journeys'%(sum(tot)/len(tot),len(tot)))
