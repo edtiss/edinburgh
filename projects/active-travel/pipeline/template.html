@@ -46,12 +46,13 @@ a { color: inherit; text-underline-offset: 3px; }
 .planned { background: var(--yellow); }
 .build { background: var(--red); }
 .finished { background: var(--white); }
+.paused { background: var(--wait); }
 .faults { background: repeating-linear-gradient(135deg, var(--red) 0 4px, var(--white) 4px 10px); }
 .seg, .sw { border: 1px solid var(--line); }
 .out { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: var(--page); font-size: 13px; font-weight: 700; line-height: 1; }
 
 /* chart */
-.chart { --label: 262px; margin-top: 30px; }
+.chart { --label: 300px; margin-top: 30px; }
 .axis, .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); }
 .axis { position: sticky; top: 0; z-index: 6; background: var(--page); height: 50px; }
 .plot { position: relative; margin-right: 18px; }
@@ -62,6 +63,11 @@ a { color: inherit; text-underline-offset: 3px; }
 .name { border: 0; background: none; color: inherit; font: inherit; text-align: left; padding: 8px 14px 8px 0; min-height: 54px; cursor: pointer; display: block; width: 100%; }
 .name b { display: block; font-weight: 600; line-height: 1.25; }
 .name small { display: block; font-size: 14px; color: var(--soft); line-height: 1.3; margin-top: 1px; }
+.sub { padding: 7px 14px 7px 18px; line-height: 1.25; }
+.sub span { display: block; font-size: 16px; }
+.sub small { display: block; font-size: 14px; color: var(--soft); line-height: 1.3; }
+.row.part .plot { min-height: 52px; }
+.row.part { border-top: 1px dotted var(--grid); }
 .name:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .name .last { white-space: nowrap; }
 .name .last::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 8px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
@@ -70,7 +76,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); z-index: 3; pointer-events: none; }
 .seg { position: absolute; top: 11px; height: 18px; min-width: 4px; margin-left: -.5px; }
 .seg.open { border-right: 0; }
-.plot .out { position: absolute; top: 10px; margin-left: -10px; z-index: 2; }
+.was { position: absolute; top: 0; width: 0; height: 0; margin-left: -6px; border: 6px solid transparent; border-top: 9px solid var(--ink); border-bottom: 0; z-index: 4; }
+.key .was { position: static; margin: 0; }
+.plot .out { position: absolute; top: 10px; margin-left: -10px; z-index: 6; }
 .num { position: absolute; top: 33px; transform: translateX(-50%); font-size: 13px; line-height: 1; font-weight: 600; white-space: nowrap; background: var(--page); padding: 0 1px; font-variant-numeric: tabular-nums; z-index: 4; }
 
 .detail { padding: 4px 0 22px; }
@@ -79,6 +87,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .detail li { display: grid; grid-template-columns: 24px 190px 170px 1fr; gap: 4px 12px; padding: 7px 0; border-top: 1px solid var(--grid); font-size: 16px; line-height: 1.4; }
 .detail .none { color: var(--soft); }
 .detail h3 { font-size: 16px; margin: 18px 0 6px; }
+.detail ol + h3 { margin-top: 22px; }
 .detail .works li { grid-template-columns: 214px 1fr; }
 
 #tip { position: fixed; z-index: 20; max-width: 290px; padding: 10px 13px; background: var(--ink); color: var(--page); border-radius: 5px; font-size: 15px; line-height: 1.35; pointer-events: none; }
@@ -91,6 +100,7 @@ th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-
 thead th { vertical-align: bottom; border-top: 0; }
 tbody th { font-weight: 600; min-width: 200px; }
 td.none { color: var(--soft); }
+tr.part th { font-weight: 400; padding-left: 16px; }
 td.removed::before { content: "taken out "; color: var(--soft); }
 section { margin-top: 56px; }
 
@@ -105,6 +115,7 @@ section { margin-top: 56px; }
   .name { padding: 10px 0 0; min-height: 44px; }
   .detail li { grid-template-columns: 24px 1fr; }
   .detail li > :nth-child(n+3) { grid-column: 2; }
+  .sub { padding: 8px 0 0; }
   .detail .works li { grid-template-columns: 1fr; }
   .detail .works li > * { grid-column: 1; }
 }
@@ -113,17 +124,19 @@ section { margin-top: 56px; }
 <body>
 <main>
   <h1>How long Edinburgh’s cycling schemes take</h1>
-  <p>Cycle lanes on George Street first went to councillors in October 2013 and are due to be finished in April 2033. Even once a scheme is open there is often more to come: the path from Roseburn to the Union Canal opened in December 2024, but its last stretch isn’t due until February 2030.</p>
+  <p>Cycle lanes on George Street were first due to be finished in 2021, and are now due in April 2033. The route from the Meadows to the Union Canal has gone from 2016/17 to January 2029. The black triangles show the finish date the council first gave, where I could find one, and every scheme with a triangle has missed it or been paused.</p>
   <p>The schemes are in the order they were first proposed. Pick a name for its dates and where they came from.</p>
 
   <div class="key" aria-label="Key">
     <div class="kinds">
       <span class="k"><span class="sw proposed"></span> proposed</span>
-      <span class="k"><span class="sw planned"></span> planned</span>
+      <span class="k"><span class="sw planned"></span> confirmed by council, not started</span>
       <span class="k"><span class="sw build"></span> construction</span>
       <span class="k"><span class="sw faults"></span> open, faults being fixed</span>
       <span class="k"><span class="sw finished"></span> finished</span>
+      <span class="k"><span class="sw paused"></span> paused</span>
       <span class="k"><span class="out">✕</span> taken out</span>
+      <span class="k"><span class="was"></span> original finish date</span>
     </div>
     <ol id="steps"></ol>
   </div>
@@ -138,7 +151,9 @@ section { margin-top: 56px; }
 
   <section>
     <h2>How to read the dates</h2>
-    <p>A scheme turns from proposed to planned when councillors approve it, or approve a programme that includes it. If it has no date for building it stays blue to the end of the chart, as with the Powderhall path and the schemes the council has paused. Yellow between two stretches of red means the next part is planned but not started.</p>
+    <p>A scheme counts as confirmed once councillors have approved it, or approved an investment programme or strategy that includes it. Many still need a final design, traffic orders or money after that. Where a scheme is built in parts, each part has its own line under the scheme’s name.</p>
+    <p>Powderhall and the North Bridge stay blue to the end of the chart because councillors have never confirmed them and there is no date for building.</p>
+    <p>Most of the original finish dates come from the <a href="https://www.spokes.org.uk/wp-content/uploads/2024/12/241220-CEC-Cllr-Booth-delays.pdf">council’s answer to a councillor’s question</a> in December 2024. They are the council’s first estimates, some made before it had approved a design. Years like 2016/17 are financial years, so the triangle sits at the end of that March.</p>
     <p>The building dates come from the <a href="https://www.edinburgh.gov.uk/cycling-walking-projects-1/active-travel-improvements">council’s active travel programme</a> of December 2026. It gives only when building starts and ends, so the other dates come from committee papers, council news, consultation pages and the cycling campaign Spokes.</p>
     <p>First proposed and first discussed are the earliest I could find, so the real dates may be earlier. Where only a year is known, the number sits in the middle of that year.</p>
     <p>The council rarely says when snagging, the fixing of faults after building, is finished. The tram route along Leith Walk and Picardy Place is the only one with a target, so other schemes shown as finished may still have faults.</p>
@@ -149,8 +164,10 @@ section { margin-top: 56px; }
 
 <script>
 const DATA = /*DATA*/[];
-const STEPS = ["First proposed", "First discussed at council", "Approved by council", "Plans completed", "Funding secured", "Building started", "Main building ended", "Snagging complete"];
-const STAGE = { proposed: "Proposed", planned: "Planned", build: "Construction", faults: "Open, faults being fixed", finished: "Finished", inplace: "In place" };
+const STEPS = ["First proposed", "First discussed at council", "Approved by council", "Plans completed", "Funding secured", "Building starts", "Main building ends", "Snagging complete"];
+const DONE = [...STEPS.slice(0, 5), "Building started", "Main building ended", "Snagging complete"];
+const DUE = [...STEPS.slice(0, 3), "Plans due to be completed", "Funding due", "Building due to start", "Main building due to end", "Snagging due to be complete"];
+const STAGE = { proposed: "Proposed", planned: "Confirmed, not started", build: "Construction", faults: "Open, faults being fixed", finished: "Finished", inplace: "In place", paused: "Paused" };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const FROM = 2013, TO = 2035, NOW = 2026 + 11.9 / 12;
 const $ = id => document.getElementById(id);
@@ -172,7 +189,7 @@ function toYear(date) {
 const monthStart = date => { const [y, m] = date.split("-").map(Number); return y + (m - 1) / 12; };
 const monthEnd = date => monthStart(date) + 1 / 12;
 const isOut = m => m.status === "removed";
-const stepName = (m, i) => isOut(m) ? "Taken out" : STEPS[i];
+const stepName = (m, i) => isOut(m) ? "Taken out" : m.status === "planned" ? DUE[i] : m.status === "happened" ? DONE[i] : STEPS[i];
 function show(date) {
   const [y, m, d] = date.split("-");
   return (d ? Number(d) + " " : "") + (m ? MONTHS[m - 1] + " " : "") + y;
@@ -187,23 +204,39 @@ function link(url) {
   return a;
 }
 
-// The coloured stretches of one scheme, in order, each { kind, from, to, text }.
-function stages(s) {
-  const first = Math.min(...s.steps.slice(0, 3).filter(m => m.date).map(m => toYear(m.date)));
-  const work = s.work.map(w => ({ kind: w.kind, from: monthStart(w.start), to: w.end ? monthEnd(w.end) : TO, text: `${range(w)}. ${w.what}.` }));
-  const removed = s.steps.find(isOut);
-  if (!work.length) return [{ kind: "proposed", from: first, to: TO, text: `Since ${showStep(s.steps[0])}. No date for building.` }];
-  const out = [], begins = work[0].from;
-  const approved = s.steps[2].date ? Math.min(toYear(s.steps[2].date), begins) : begins;
-  if (approved > first) out.push({ kind: "proposed", from: first, to: approved, text: `Since ${showStep(s.steps[0])}.` });
-  if (begins > approved) out.push({ kind: "planned", from: Math.max(first, approved), to: begins, text: `Approved ${showStep(s.steps[2])}.` });
+const dateOf = m => m && m.date ? toYear(m.date) : null;
+const soon = m => m && m.status === "planned";
+
+// The coloured stretches of one line, in order, each { kind, from, to, text }.
+// A part starts where its scheme was approved, unless it was proposed on its own.
+function stages(s, p) {
+  const whole = s.parts[0], shared = p !== whole, own = p.steps, top = whole.steps;
+  const work = p.work.map(w => ({ kind: w.kind, from: monthStart(w.start), to: w.end ? monthEnd(w.end) : TO, text: `${range(w)}. ${w.what}.` }));
+  const begins = work.length ? work[0].from : !shared && s.parts.length > 1 ? Math.min(...s.parts.slice(1).map(q => monthStart(q.work[0].start))) : TO;
+  const approval = own[3] ? (own[3].date ? own[3] : null) : top[3];
+  const approved = Math.min(approval ? dateOf(approval) ?? begins : begins, begins);
+  const proposed = [1, 2, 3].map(n => own[n]).filter(m => m && m.date).map(dateOf);
+  const first = shared && !own[1] ? dateOf(top[3]) : Math.min(...proposed);
+  const out = [], removed = Object.values(own).find(isOut);
+  if (approved > first) out.push({ kind: "proposed", from: first, to: approved, text: `Since ${showStep(own[1] || top[1])}.${begins === TO ? " No date for building." : ""}` });
+  if (begins > Math.max(first, approved)) out.push({ kind: "planned", from: Math.max(first, approved), to: begins, text: `Approved ${showStep(approval)}.` });
   work.forEach((w, i) => {
     out.push(w);
     const next = work[i + 1], from = w.to;
     if (next && next.from - from > 0.02 && !removed) out.push({ kind: "planned", from, to: next.from, text: `Next: ${next.text}` });
-    if (!next && from < TO && !removed) out.push({ kind: "finished", from, to: TO, text: `Main building ended ${showStep(s.steps[6])}.` });
+    if (!next && from < TO && !removed) out.push({ kind: "finished", from, to: TO, text: `${stepName(own[7], 6)} ${showStep(own[7])}.` });
   });
   return out;
+}
+
+// "Due Jan 2029, first due 2016/17"
+function dueLine(s, p) {
+  const was = p.original && p.original.date ? p.original.label : "";
+  const ends = p.steps[7] || s.parts.slice(1).map(q => q.steps[7]).sort((a, b) => a.date < b.date ? 1 : -1)[0];
+  if (Object.values(p.steps).some(isOut)) return "";
+  if (p.work.some(w => w.kind === "paused")) return was && "First due " + was;
+  if (!ends.date) return "";
+  return (soon(ends) ? "Due " : p.work.some(w => w.kind === "faults") ? "Opened " : "Finished ") + showStep(ends) + (was ? ", first due " + was : "");
 }
 
 STEPS.forEach((name, i) => {
@@ -212,26 +245,39 @@ STEPS.forEach((name, i) => {
   $("steps").append(li);
 });
 
-function detail(s) {
-  const box = el("div", "detail"), ol = el("ol");
-  box.append(el("p", "", s.summary));
-  s.steps.forEach((m, i) => {
-    const li = el("li"), more = el("span", "", m.note ? m.note + " " : "");
-    if (m.source) more.append(link(m.source));
-    li.append(el("b", "", isOut(m) ? "✕" : i + 1), el("span", "", stepName(m, i)), el("span", m.date ? "" : "none", showStep(m)), more);
+function stepList(p) {
+  const ol = el("ol");
+  const add = (mark, name, when, found, note, source) => {
+    const li = el("li"), more = el("span", "", note ? note + " " : "");
+    if (source) more.append(link(source));
+    li.append(el("b", "", mark), el("span", "", name), el("span", found ? "" : "none", when), more);
     ol.append(li);
+  };
+  Object.entries(p.steps).forEach(([n, m]) => {
+    add(isOut(m) ? "✕" : n, stepName(m, n - 1), showStep(m), m.date, m.note, m.source);
   });
-  box.append(ol);
-  if (s.work.length > 1) {
-    const works = el("ol", "works");
-    s.work.forEach(w => {
-      const li = el("li"), what = el("span", "", w.what + ". ");
-      what.append(link(w.source));
-      li.append(el("span", "", range(w)), what);
-      works.append(li);
-    });
-    box.append(el("h3", "", "Part by part"), works);
-  }
+  const o = p.original;
+  if (o) add("▼", "Original finish date", o.label || "none given", o.date, o.note, o.source);
+  return ol;
+}
+
+function detail(s) {
+  const box = el("div", "detail");
+  box.append(el("p", "", s.summary));
+  s.parts.forEach(p => {
+    if (p.part) box.append(el("h3", "", p.part));
+    box.append(stepList(p));
+    if (p.work.length > 1) {
+      const works = el("ol", "works");
+      p.work.forEach(w => {
+        const li = el("li"), what = el("span", "", w.what + ". ");
+        what.append(link(w.source));
+        li.append(el("span", "", range(w)), what);
+        works.append(li);
+      });
+      box.append(works);
+    }
+  });
   return box;
 }
 
@@ -243,12 +289,12 @@ function buildChart() {
   lanes.axis = scale;
 
   DATA.forEach(s => {
-    const item = el("div", "item"), row = el("div", "row"), name = el("button", "name"), plot = el("div", "plot");
+    const item = el("div", "item"), row = el("div", "row"), name = el("button", "name"), plot = el("div", "plot"), whole = s.parts[0];
     name.type = "button";
     name.setAttribute("aria-expanded", "false");
     const title = el("b"), cut = s.scheme.lastIndexOf(" ") + 1;
     title.append(s.scheme.slice(0, cut), el("span", "last", s.scheme.slice(cut)));   // keeps the arrow with the last word
-    name.append(title, el("small", "", s.state));
+    name.append(title, el("small", "", [s.state, dueLine(s, whole)].filter(Boolean).join(". ")));
     row.append(name, plot); item.append(row); $("chart").append(item);
     const toggle = () => {
       const old = item.querySelector(".detail");
@@ -257,7 +303,14 @@ function buildChart() {
     };
     name.addEventListener("click", toggle);
     plot.addEventListener("click", toggle);
-    lanes.push({ s, plot });
+    lanes.push({ s, p: whole, plot });
+    s.parts.slice(1).forEach(p => {
+      const line = el("div", "row part"), label = el("div", "sub"), bars = el("div", "plot");
+      label.append(el("span", "", p.part), el("small", "", dueLine(s, p) || "Taken out"));
+      line.append(label, bars); item.append(line);
+      bars.addEventListener("click", toggle);
+      lanes.push({ s, p, plot: bars });
+    });
   });
 }
 
@@ -272,18 +325,18 @@ function draw() {
   lanes.axis.replaceChildren(at(el("span", "nowlab", "Now"), NOW));
   for (let y = 2014; y < TO; y += every) lanes.axis.append(at(el("span", "yr", y), y));
 
-  lanes.forEach(({ s, plot }) => {
+  lanes.forEach(({ s, p, plot }) => {
     plot.replaceChildren(at(el("span", "today"), NOW));
     for (let y = 2014; y < TO; y += every) plot.append(at(el("span", "grid"), y));
 
-    stages(s).forEach(g => {
+    stages(s, p).forEach(g => {
       const seg = at(el("span", `seg ${g.kind === "inplace" ? "finished" : g.kind}${g.to >= TO ? " open" : ""}`), g.from);
       seg.style.width = pct(g.to) - pct(g.from) + "%";
       hover(seg, STAGE[g.kind], g.text);
       plot.append(seg);
     });
 
-    const dated = s.steps.map((m, i) => ({ m, i, at: m.date ? toYear(m.date) : null })).filter(d => d.at);
+    const dated = Object.entries(p.steps).map(([n, m]) => ({ m, i: n - 1, at: dateOf(m) })).filter(d => d.at);
     // A year or month on its own shouldn't land after a later step in the same year or month.
     dated.forEach(d => dated.forEach(e => {
       if (e.i > d.i && e.m.date.startsWith(d.m.date)) d.at = Math.min(d.at, e.at);
@@ -301,10 +354,15 @@ function draw() {
     groups.forEach(g => {
       const num = el("span", "num", g.steps.map(d => d.i + 1).join(" "));
       num.style.left = Math.max(g.x, g.steps.length * 5) + "px";
-      hover(num, g.steps.map(d => `${d.i + 1}. ${STEPS[d.i]}: ${showStep(d.m)}`).join("\n"), "");
+      hover(num, g.steps.map(d => `${d.i + 1}. ${stepName(d.m, d.i)}: ${showStep(d.m)}`).join("\n"), "");
       plot.append(num);
     });
 
+    if (p.original && p.original.date) {
+      const was = at(el("span", "was"), monthEnd(p.original.date));
+      hover(was, "Original finish date: " + p.original.label, p.original.note);
+      plot.append(was);
+    }
     dated.filter(d => isOut(d.m)).forEach(d => {
       const x = at(el("span", "out", "✕"), d.at);
       hover(x, "Taken out: " + showStep(d.m), d.m.note);
@@ -325,13 +383,18 @@ function tip(node, title, text) {
 function buildTable() {
   const head = el("tr"), thead = el("thead"), body = el("tbody");
   head.append(el("th", "", "Scheme"));
-  STEPS.forEach((n, i) => head.append(el("th", "", `${i + 1}. ${n}`)));
+  const columns = [1, 2, 3, 4, 5, 6, 7, "was", 8];
+  columns.forEach(n => head.append(el("th", "", n === "was" ? "Original finish date" : `${n}. ${STEPS[n - 1]}`)));
   thead.append(head);
-  DATA.forEach(s => {
-    const tr = el("tr"), th = el("th", "", s.scheme); th.scope = "row"; tr.append(th);
-    s.steps.forEach(m => tr.append(el("td", !m.date ? "none" : isOut(m) ? "removed" : "", showStep(m))));
+  DATA.forEach(s => s.parts.forEach(p => {
+    const tr = el("tr", p.part ? "part" : ""), th = el("th", "", p.part || s.scheme); th.scope = "row"; tr.append(th);
+    columns.forEach(n => {
+      const m = p.steps[n], o = p.original;
+      if (n === "was") tr.append(el("td", o && o.date ? "" : "none", o ? o.label || "none given" : ""));
+      else tr.append(m ? el("td", !m.date ? "none" : isOut(m) ? "removed" : "", showStep(m)) : el("td"));
+    });
     body.append(tr);
-  });
+  }));
   $("table").append(thead, body);
 }
 
