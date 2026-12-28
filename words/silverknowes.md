@@ -10,7 +10,7 @@ How a cycle lane to the beach disappeared, even though the council calls it a ke
 @@ intro
 At the end of 2020, the council gave cyclists a protected lane down Silverknowes Road to the beach. In December 2026, after more than a year of roadworks, the road reopened to cars in both directions, and the cycle lane was gone.
 
-The lane was supposed to stay when the cars came back, and the council's own report calls the route "a key strategic link". It disappeared because the council wanted to try out the new layout before making it permanent, and the road was in such a poor condition that the trial never took place on this stretch.
+The lane was supposed to stay when the cars came back, and the council's own report calls the route "[a key strategic link](https://democracy.edinburgh.gov.uk/documents/s105560/Travelling%20Safely%20Silverknowes%20Road%20ETRO2130C.pdf)". It disappeared because the council wanted to try out the new layout before making it permanent, and the road was in such a poor condition that the trial never took place on this stretch.
 
 @@ heading_plan
 The plan to keep both
@@ -36,19 +36,21 @@ By then, the council had already made its decision. On [5 November 2026](https:/
 
 > "As no trial was undertaken of the revised road layout, the protected cycleway cannot be retained."
 
-The order matters because [a cycle lane needs a parking ban](https://bsky.app/profile/spokes.org.uk/post/3n5bbkgn7fc2q) to keep parked cars out of it. The council's [map of the trial](https://consultation.appyway.com/edinburgh-city/order/3589e7b1-deab-4d3a-b327-4ef16e902cf2) includes around 900 metres of double yellow lines on the way down to the beach. When the northern part was taken out, those lines went too, and so did the lane.
+The trial order for the northern part didn't cover the cycle lane itself. According to [the report that went to councillors](https://democracy.edinburgh.gov.uk/documents/s105560/Travelling%20Safely%20Silverknowes%20Road%20ETRO2130C.pdf), it covered the parking restrictions that would keep cars out of the lane, which come to around 900 metres of double yellow lines on [the council's map](https://consultation.appyway.com/edinburgh-city/order/3589e7b1-deab-4d3a-b327-4ef16e902cf2). Those restrictions were never tried out, so the report recommended removing them from the order.
 
 @@ heading_back
 Is the lane coming back?
 
 @@ back
-It might be. The report that councillors approved in November says that because of "the strategic importance of this active travel link":
+It might be. [The same report](https://democracy.edinburgh.gov.uk/documents/s105560/Travelling%20Safely%20Silverknowes%20Road%20ETRO2130C.pdf) says that, considering "the strategic importance of this active travel link":
 
 > "it is proposed to advertise a new TRO to promote the changes originally planned for this section"
 
-A TRO is a permanent traffic order, so the council is proposing to bring back the lane without another trial. That is according to [an extract posted by Spokes](https://bsky.app/profile/spokes.org.uk/post/3n5bbkgn7fc2q). The council's website doesn't mention it, and I couldn't find a date for the new order.
+A TRO is a permanent traffic order, so the council is proposing to bring back the lane without another trial. But the report doesn't give a date or a cost, and the council's website doesn't mention the new order at all.
 
-For now, there are protected cycle lanes from the North Edinburgh Path Network as far as the roundabout, but not on the last stretch down to the beach.
+It will also have to be advertised to the public, and any order that gets more than six objections goes back to councillors for a decision. The last one got 227, although councillors approved it anyway.
+
+For now, the southern part has protected lanes for some of the way from the North Edinburgh Path Network, then painted lanes as far as the roundabout. After that, there is nothing for cyclists on the last stretch down to the beach.
 
 @@ heading_dates
 Timeline
