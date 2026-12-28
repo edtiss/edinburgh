@@ -62,7 +62,7 @@ cat(say("commute", drivers = r100(e[["drive"]]), drivers_pct = pc(e[["drive"]] /
 ```{r commute}
 o <- w[order(-w$cars), ]
 m <- cbind("Driven to work" = o$drive, "Not driven to work" = o$cars - o$drive); rownames(m) <- o$ward
-edchart_bars(o$ward, m, shares = TRUE, colours = c("Driven to work" = ed_s[3], "Not driven to work" = ed_s[1]), format = n,
+edchart_bars(o$ward, m, shares = TRUE, colours = c("Driven to work" = ed_harm, "Not driven to work" = ed_s[1]), format = sig2,
              key_title = "Cars and vans:", title = say("chart_commute"), subtitle = say("chart_commute_sub"), source = "Scotland's Census 2022")
 ```
 

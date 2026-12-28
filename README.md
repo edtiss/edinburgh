@@ -13,7 +13,7 @@ with the R code behind every chart. Live site: <https://edtiss.github.io/edinbur
 | `R/site.R` | Page furniture shared by project pages: Analysis/Map tabs and the Also-published box |
 | `R/edmap.R` | Interactive maps: `edmap_write()` makes `maps/<name>.json` + `.html`, `edmap_embed()` puts one on a page |
 | `assets/edmap/` | The map engine (JavaScript and CSS), shared by every map |
-| `assets/edtiss.scss` | Site look: Inter, JCO colours |
+| `assets/edtiss.scss` | Site look: JCO colours, set in `R/colours.R` |
 | `fonts/Inter/` | Chart font, loaded by `edtiss_style.R` |
 | `docs/` | The built site. GitHub Pages serves this folder. Don't edit it by hand |
 | `_freeze/` | Saved results of the R code, so pages only re-run when their code changes |

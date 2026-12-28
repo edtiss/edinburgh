@@ -72,7 +72,7 @@ ph <- rose[1, ]; rb <- rose[2, ]
 
 ```{r roseburn-chart}
 edchart_bars(rose$path, cbind(`By bike` = rose$cyclists, `On foot` = rose$on_foot), end = vapply(rose$all_users, fmt, ""),
-             colours = unname(jco_names[c("blue", "yellow")]), format = function(v) fmt(v),
+             colours = ed_s[1:2], format = function(v) fmt(v),
              title = say("chart_roseburn"), subtitle = say("chart_roseburn_sub"), source = "2022 census, OpenStreetMap")
 ```
 
@@ -109,6 +109,7 @@ reach <- function(p, col = "cycle_via_path") fmt(poi[[col]][poi$point == p], 100
 - Roads, paths and the old railway line: © OpenStreetMap contributors (ODbL)
 - Ground heights: Scottish Government laser survey, 8-metre heights (OGL). Crown copyright Scottish Government and Fugro (2021)
 - Counts: Cycling Scotland 48-hour survey of Leith Walk (September 2025); Omni Centre cycle lane counter, Cycling Scotland (via uSmart open data); Middle Meadow Walk counter, [reported by the Walk Wheel Cycle Trust, formerly Sustrans (2017)](https://x.com/WWCTrustScot/status/927475571478749184); Leith Connections 12-month data report (City of Edinburgh Council / AECOM, 2024); NEAT Connections report, count on the path over Ferry Road (City of Edinburgh Council / Sustrans, 2021); [Roseburn Path counter, reported by Spokes (2024)](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)
+- Cost: [council's 2023 feasibility study](https://edinburgh.axlr8.uk/documents/47593/Powderhall%20Stage%201%20-%20Rev%202%20-%20Final%20R.pdf); [council answer, December 2026](https://democracy.edinburgh.gov.uk/documents/b28810/Questions%20and%20Answers%2010th-Dec-2026%2010.00%20City%20of%20Edinburgh%20Council.pdf?T=9)
 - Status of the project: [Edinburgh Inquirer, 19 November 2026](https://www.edinburghinquirer.co.uk/p/the-filth-of-forth-were-home-to-all); [The Edinburgh Reporter, July 2026](https://theedinburghreporter.co.uk/2026/07/powderhall-railway-line-gains-momentum-after-snp-pledge/); [Powderhall.Link](https://powderhalllink.wordpress.com/)
 - Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
 :::

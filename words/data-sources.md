@@ -103,6 +103,59 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Station and line positions | Renewables register and [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) | |
 | Power station details | Power Station Dictionary | |
 
+## Bus speeds, and cycling compared with the bus
+
+| Data | Source | Dates |
+|---|---|---|
+| Live bus and tram positions | City of Edinburgh Council | December 2026 |
+| Bus timetables | [Bus Open Data Service](https://www.bus-data.dft.gov.uk/), Department for Transport (Open Government Licence) | December 2026 |
+| Journeys to work and population | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022 |
+| Roads | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | |
+| Ground heights | [Scottish Government laser survey](https://registry.opendata.aws/scottish-lidar/), 8-metre heights. Crown copyright Scottish Government and Fugro (Open Government Licence) | 2021 |
+| Tram plans | [City of Edinburgh Council](https://www.edinburgh.gov.uk/futuretrams) | |
+
+## Congestion zone
+
+| Data | Source | Dates |
+|---|---|---|
+| Journeys to work | [Scotland's Census 2022](https://www.scotlandscensus.gov.uk/), National Records of Scotland | 2022, adjusted to 2024 |
+| Return to the office | [Transport Scotland](https://www.transport.gov.scot/our-approach/statistics/) | 2024 |
+| Bus timetables | [Bus Open Data Service](https://www.bus-data.dft.gov.uk/), Department for Transport (Open Government Licence) | December 2026 |
+| Roads | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | |
+
+## Picardy Place junction
+
+| Data | Source | Dates |
+|---|---|---|
+| Streets and crossings | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | |
+| Number of buses | [Bus Open Data Service](https://www.bus-data.dft.gov.uk/), Department for Transport (Open Government Licence) | Timetable for 20 January 2027 |
+| Bus delays | Live bus positions, City of Edinburgh Council | December 2026 |
+| Traffic on Leith Street | Road traffic statistics, Department for Transport (Open Government Licence) | 2025 |
+
+## Active travel schemes
+
+| Data | Source | Dates |
+|---|---|---|
+| Building dates | City of Edinburgh Council, active travel programme | December 2026 |
+| First finish dates | Mostly from a [council answer](https://www.spokes.org.uk/wp-content/uploads/2024/12/241220-CEC-Cllr-Booth-delays.pdf), copy published by Spokes | December 2024 |
+| Costs restated to 2026 | [HM Treasury GDP deflators](https://www.gov.uk/government/collections/gdp-deflators-at-market-prices-and-money-gdp) | October 2026 |
+
+Pick a scheme's name on the [timeline](projects/active-travel/index.qmd) for the source of each date.
+
+## Roadworks
+
+| Data | Source | Dates |
+|---|---|---|
+| Roadworks | Scottish Road Works Register data extract (Open Government Licence) | December 2025 to December 2026 |
+
+## Flights and trains
+
+| Data | Source | Dates |
+|---|---|---|
+| Air passengers | Civil Aviation Authority, UK airport data | 2015 to 2025, and April 2024 to March 2026 |
+| Station entries and exits, and journeys between stations | Office of Rail and Road, including the origin and destination matrix from the Rail Data Marketplace | To March 2026 |
+| Station locations | [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) and the Department for Transport's NaPTAN list | |
+
 ## 20-minute neighbourhoods
 
 | Data | Source | Dates |

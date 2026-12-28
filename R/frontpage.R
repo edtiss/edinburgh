@@ -11,11 +11,11 @@ front_page <- function(lead = "powderhall") {
   story <- function(slug, kicker, page = "index", map = FALSE, wards = FALSE, minor = FALSE, soon = FALSE, headline = NULL)
     list(slug = slug, kicker = kicker, page = page, map = map, wards = wards, minor = minor, soon = soon, headline = headline)
   stories <- list(
-    story("picardy", "Transport"),
-    story("hangars", "Transport", map = TRUE),
-    story("powderhall", "Transport", map = TRUE),
-    story("stmarks", "Transport", map = TRUE, minor = TRUE),
-    story("bounce", "Transport", map = TRUE, minor = TRUE),
+    story("picardy", "Cycling"),
+    story("hangars", "Cycling", map = TRUE),
+    story("powderhall", "Walking and cycling", map = TRUE),
+    story("stmarks", "Walking and cycling", map = TRUE, minor = TRUE),
+    story("bounce", "Cycling", map = TRUE, minor = TRUE),
     story("junction-costs", "Road safety", map = TRUE, wards = TRUE),
     story("commuting", "Transport", map = TRUE, wards = TRUE),
     story("neighbourhoods", "Neighbourhoods", map = TRUE, wards = TRUE),
@@ -23,14 +23,14 @@ front_page <- function(lead = "powderhall") {
     story("housing", "Housing", wards = TRUE, minor = TRUE),
     story("energy", "Energy", map = TRUE),
     story("cars", "Transport", minor = TRUE),
-    story("active-travel", "Transport", minor = TRUE),
-    story("bus-speeds", "Transport", map = TRUE, minor = TRUE),
-    story("congestion-zone", "Transport", map = TRUE, minor = TRUE),
-    story("cycling-wins", "Transport", map = TRUE, minor = TRUE, headline = "For short trips in central Edinburgh, cycling is quicker than the bus"),
+    story("active-travel", "Walking and cycling", minor = TRUE),
+    story("bus-speeds", "Buses", map = TRUE, minor = TRUE),
+    story("congestion-zone", "Roads", map = TRUE, minor = TRUE),
+    story("cycling-wins", "Cycling", map = TRUE, minor = TRUE, headline = "For short trips in central Edinburgh, cycling is quicker than the bus"),
     story("travel", "Transport", map = TRUE, minor = TRUE),
-    story("picardy-junction", "Transport", minor = TRUE),
+    story("picardy-junction", "Roads", minor = TRUE),
     story("parking", "Parking", soon = TRUE),
-    story("roadworks", "Transport", map = TRUE, minor = TRUE, headline = "Hundreds of places in Edinburgh had roadworks three or more times in the last year"),
+    story("roadworks", "Roads", map = TRUE, minor = TRUE, headline = "Hundreds of places in Edinburgh had roadworks three or more times in the last year"),
     story("justeat", "Hire bikes", soon = TRUE))
 
   esc <- function(x) gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE)

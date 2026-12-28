@@ -11,7 +11,7 @@
 #   edchart_waffle()   blocks of squares, in panels
 #   edchart_sankey()   flows from one set of boxes to another
 #   edchart_svg()      a drawing made elsewhere (a map), in the same card
-# Colours are the UChicago ones. Styles: assets/edtiss.scss (.edc). @edtiss
+# Colours are the ones in R/colours.R. Styles: assets/edtiss.scss (.edc). @edtiss
 # ==============================================================================
 .edc_esc <- function(x) gsub('"', "&quot;", gsub("<", "&lt;", gsub("&", "&amp;", x, fixed = TRUE), fixed = TRUE), fixed = TRUE)
 .edc_num <- function(x) trimws(format(signif(x, 2), big.mark = ",", scientific = FALSE))   # two significant figures, as in the text

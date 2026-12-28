@@ -19,7 +19,7 @@ In the year to September 2026, demand for spaces in cycle hangars in Edinburgh r
 Demand and supply over time
 
 @@ trend
-The number of spaces has increased only slightly, while demand has grown much faster.
+The number of spaces has grown, but demand has grown much faster.
 
 @@ heading_ward
 Demand by ward

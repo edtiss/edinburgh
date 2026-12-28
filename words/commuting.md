@@ -19,13 +19,13 @@ Commutes to and from every Edinburgh area by method
 @@ intro
 Most people who drive into Edinburgh city centre could get there another way. This analysis looks at how people commute into Edinburgh, and how many car journeys could be avoided. It uses the 2022 census, adjusted for changes in working from home patterns since then.
 
-Of some 87,000 car commutes into Edinburgh, around 41,000 could be made by walking, cycling or public transport. Many could have multiple options available; around 60% of them could be made by bus, 55% by bicycle and 10% by train, and around 7,500 are short enough to walk.
+Of some 87,000 car commutes into Edinburgh, around 41,000 could be made by walking, cycling or public transport. Many could have multiple options available; around 64% of them could be made by bus, 55% by bicycle and 10% by train, and around 7,500 are short enough to walk.
 
 @@ heading_centre
 The city centre
 
 @@ middle
-Around 86% of the 12,000 car commutes into the city centre could already be made another way. Around two in five of these avoidable commutes are made by people who live inside the bypass - surrounding council areas are not the only source of city centre congestion.
+Around 86% of the 12,000 car commutes into the city centre could already be made another way. Nearly half of these avoidable commutes are made by people who live inside the bypass - surrounding council areas are not the only source of city centre congestion.
 
 @@ heading_long
 Commutes with no alternative

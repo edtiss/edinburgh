@@ -7,7 +7,7 @@ from matplotlib.path import Path;from matplotlib.patches import PathPatch
 from shapely.geometry import LineString,Polygon,Point,box
 from shapely.ops import unary_union
 plt.rcParams['font.family']=['Inter','DejaVu Sans']
-MA=re.search(r'maroon:"(#\w{6})',open('assets/colours.js').read())[1]   # the site's maroon, for what I've added
+MA=re.search(r'red:"(#\w{6})',open('assets/colours.js').read())[1]   # the site's red, for what I've added
 D=json.load(open('projects/picardy-junction/data/osm.json'))
 LINES=[(LineString(l['q']),l['t']) for l in D['lines'] if len(l['q'])>1]
 AREAS=[(unary_union([Polygon(p[0],p[1:]).buffer(0) for p in a['q']]),a['t']) for a in D['areas']]

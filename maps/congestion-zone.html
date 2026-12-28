@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../assets/colours.css">
 <style>
   .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
-  :root{--bg:var(--ed-page);--panel:#fff;--fg:var(--ed-ink);--muted:#5d5e55;--line:var(--ed-panel);--red:var(--ed-maroon);--yellow:var(--ed-yellow);--blue:var(--ed-blue);--grey:var(--ed-grey)}
-  body.ui-dark{--bg:var(--ed-page);--panel:var(--ed-panel);--fg:var(--ed-ink);--muted:#A8A8A8;--line:#444;--red:#C8443A;--yellow:var(--ed-yellow);--blue:var(--ed-blue-light);color-scheme:dark}
+  :root{--bg:var(--ed-page);--panel:#fff;--fg:var(--ed-ink);--muted:#5d5e55;--line:var(--ed-panel);--red:var(--ed-harm);--yellow:var(--ed-yellow);--blue:var(--ed-blue);--grey:var(--ed-grey)}
+  body.ui-dark{--bg:var(--ed-page);--panel:var(--ed-panel);--fg:var(--ed-ink);--muted:#A8A8A8;--line:#444;--red:var(--ed-harm);--yellow:var(--ed-yellow);--blue:var(--ed-blue-mid);color-scheme:dark}
   html,body{height:100%;margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--fg);background:var(--bg)}
   #wrap{position:relative;height:100%;min-height:480px}
   #map{position:absolute;inset:0;background:var(--bg);font-family:inherit}
@@ -17,12 +17,12 @@
   .key{display:flex;align-items:center;gap:8px}
   .tabs{display:flex;border-bottom:1px solid var(--line);gap:4px}
   .tabs button{flex:1;font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:2px 0 6px;cursor:pointer}
-  .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--ed-blue)}
+  .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--ed-accent)}
   .tabs button:disabled{opacity:.4;cursor:default}
   .seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
   .seg button{flex:auto;font:inherit;font-size:12px;background:none;border:0;border-left:1px solid var(--line);color:var(--muted);padding:4px 4px;cursor:pointer}
   .seg button:first-child{border-left:0}
-  .seg button[aria-pressed=true]{background:var(--ed-blue);color:#fff;font-weight:600}
+  .seg button[aria-pressed=true]{background:var(--ed-accent);color:#fff;font-weight:600}
   .seg[hidden]{display:none}
   #keys{display:flex;flex-direction:column;gap:7px}
   .sw{width:18px;height:5px;border-radius:3px;flex:none}
@@ -33,6 +33,7 @@
   .leaflet-tooltip::before{display:none}
   .leaflet-bar a{background:var(--panel);color:var(--fg);border-color:var(--line)}
   .leaflet-container .leaflet-control-attribution{background:var(--panel);color:var(--muted);font-size:11px}
+  .leaflet-container .leaflet-control-attribution a{color:inherit}
   @media (max-width:560px){.panel{width:auto;max-width:calc(100% - 24px);font-size:12px;padding:8px 10px;gap:4px}.note{display:none}}
   body.max .panel{top:56px}
   .fold{display:none;font:inherit;font-weight:600;color:var(--fg);background:none;border:1px solid var(--line);border-radius:6px;padding:2px 10px;cursor:pointer}
@@ -68,7 +69,7 @@
   fit(); new ResizeObserver(fit).observe(map.getContainer());
   function key(c, t, round) { return "<div class=\"key\"><span class=\"sw\" style=\"background:" + c + (round ? ";width:10px;height:10px;border-radius:50%;margin:0 8px 0 4px;box-shadow:0 0 0 1px " + (dark ? P.grey : P.blue) : "") + "\"></span>" + t + "</div>"; }
   function draw() {
-    main.clearLayers(); dots.clearLayers(); zones.clearLayers(); var red = dark ? "#C8443A" : P.maroon;
+    main.clearLayers(); dots.clearLayers(); zones.clearLayers(); var red = ED[dark ? "dark" : "light"].harm;
     if (view === "pad") {
       // nested areas in one colour: they overlap, so the middle, where buses lose the most time, comes out darkest
       D.stops.forEach(function (s) { L.circleMarker(s, {renderer: canvas, radius: 1.4, stroke: false, fillColor: dark ? "#9aa3aa" : "#8b9299", fillOpacity: 0.45, interactive: false}).addTo(dots); });
@@ -77,7 +78,7 @@
       $("#keys").innerHTML = "<div style=\"display:flex;align-items:center;gap:8px\"><span>Less</span><span style=\"display:flex;flex:1;height:12px;border-radius:3px;overflow:hidden\">" + [1, 2, 3, 4, 5].map(function (n) { return "<i style=\"flex:1;background:" + red + ";opacity:" + (1 - Math.pow(0.83, n)) + "\"></i>"; }).join("") + "</span><span>Most padding</span></div>";
     } else {
       // one scale from few to many; 55% and 75% are the levels used to draw the two zones
-      var c = dark ? [P.blue, P.blue_light, "#ADC7D4", P.white] : [P.white, "#ADC7D4", P.blue_light, P.blue], cut = [40, 55, 75];
+      var c = dark ? [P.blue, P.blue_mid, P.blue_light, P.white] : [P.white, P.blue_light, P.blue_mid, P.blue], cut = [40, 55, 75];
       D.work.forEach(function (w) { var k = cut.filter(function (x) { return w.share >= x; }).length; L.circleMarker([w.lat, w.lon], {radius: Math.max(3, Math.sqrt(w.drivers) / 4.2), color: dark ? "#222222" : P.blue, weight: 1, fillColor: c[k], fillOpacity: 0.9}).bindTooltip("<b>" + clean(w.name) + "</b><br>" + w.share + "% of around " + w.drivers.toLocaleString() + " drivers could switch", {sticky: true}).addTo(main); });
       $("#what").textContent = "How many of the people who drive to work in each area could walk, cycle or take public transport instead. Bigger circles mean more drivers.";
       $("#keys").innerHTML = ["Under 40%", "40 to 55%", "55 to 75%", "75% or more"].map(function (t, i) { return key(c[i], t, true); }).join("");

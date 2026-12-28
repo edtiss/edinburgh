@@ -94,8 +94,6 @@ Share of a year's journeys lost, against a year of summer days, dry days or calm
 @@ dark
 Cold and darkness are difficult to isolate in the model because they rise and fall together. The hourly counts suggest that darkness works slowly: when the clocks go back and the cycle home suddenly turns dark, evening numbers barely change. It seems to be the prospect of weeks of cold, dark commutes that put people off, rather than any one dark ride.
 
-The winter dip is shrinking, from {season_first}% in 2022-23 to {season_last}% last winter, suggesting that people are less sensitive to the darkness than they were.
-
 @@ best
 On dry weekdays from May to September, {best_lo}% to {best_hi}% more people cycle than on an average weekday. If every day were like that, there would be around {trips_lo} to {trips_hi} more journeys a year past the counter.
 

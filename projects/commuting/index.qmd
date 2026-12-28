@@ -22,10 +22,6 @@ library(readr)
 dir <- "projects/commuting/data"
 ```
 
-```{=html}
-<style>:root{--walk:#0B2E42;--bus:#2E86AB;--train:#A3CDE0;--no-choice:var(--ed-maroon)} body.quarto-dark{--walk:#FFFFFF;--bus:#3F8FB5;--train:#A9CBD9;--no-choice:#C8443A;--ed-harm:#C8443A}</style>
-```
-
 ::: data-line
 `r say("data_line")`
 :::
@@ -34,9 +30,9 @@ dir <- "projects/commuting/data"
 
 ```{r waffle}
 wf <- read_csv(file.path(dir, "commute_waffle.csv"), show_col_types = FALSE)
-modes <- c("Walk" = "var(--walk)", "Cycle" = ed_s[2], "Public transport or cycle" = "var(--bus)",
-           "Bus, tram or subway" = "var(--bus)", "Train" = "var(--train)", "Car" = ed_harm)
-edchart_waffle(wf, c("Now", "Could"), modes, split = list("Public transport or cycle" = c(ed_s[2], "var(--bus)")),
+modes <- c("Walk" = ed_walk, "Cycle" = ed_s[2], "Public transport or cycle" = ed_bus,
+           "Bus, tram or subway" = ed_bus, "Train" = ed_train, "Car" = ed_harm)
+edchart_waffle(wf, c("Now", "Could"), modes, split = list("Public transport or cycle" = c(ed_s[2], ed_bus)),
                title = say("chart_waffle"), subtitle = say("chart_waffle_sub"), source = "census and Transport Scotland")
 ```
 
@@ -56,7 +52,7 @@ edchart_waffle(wf, c("Now", "Could"), modes, split = list("Public transport or c
 ```{r switchmap}
 edchart_svg(file.path(dir, "switch_map.svg"), title = say("chart_map"), subtitle = say("chart_map_sub"), source = "census and Transport Scotland",
             key_title = "Could switch:", key_labels = c("Under 25%", "25 to 50%", "50 to 65%", "65 to 75%", "75 to 90%", "90% or more"),
-            key_colours = c("var(--ed-maroon)", "var(--ed-yellow-dark)", "var(--ed-yellow)", "var(--ed-blue-light)", "var(--ed-blue)", "var(--ed-blue-dark)"))
+            key_colours = paste0("var(--ed-step", 1:6, ")"))
 ```
 
 `r say("zone_link")`
@@ -68,7 +64,7 @@ edchart_svg(file.path(dir, "switch_map.svg"), title = say("chart_map"), subtitle
 ```{r roads}
 rd <- read_csv(file.path(dir, "commute_roads.csv"), show_col_types = FALSE) |> dplyr::arrange(dplyr::desc(avoidable))
 edchart_bars(rd$road, cbind("Could walk, cycle or take public transport" = rd$avoidable, "No alternative" = rd$rest), top = 1, format = function(v) paste0(round(100 * v), "%"),
-             colours = c(ed_s[1], "var(--no-choice)"), end = paste0(round(100 * rd$avoidable), "%"),
+             colours = c(ed_s[1], ed_harm), end = paste0(round(100 * rd$avoidable), "%"),
              title = say("chart_roads"), subtitle = say("chart_roads_sub"),
              source = "census and Transport Scotland")
 ```
@@ -81,7 +77,7 @@ edchart_bars(rd$road, cbind("Could walk, cycle or take public transport" = rd$av
 sk <- read_csv(file.path(dir, "commute_sankey.csv"), show_col_types = FALSE)
 edchart_sankey(sk, left = c("Drive", "Passenger or other", "Train", "Bus, tram or subway", "Cycle", "Walk"),
                right = c("Car", "Train", "Bus, tram or subway", "Cycle", "Walk"),
-               colours = c(modes, "Drive" = modes[["Car"]], "Passenger or other" = "var(--ed-purple)"),
+               colours = c(modes, "Drive" = modes[["Car"]], "Passenger or other" = ed_passenger),
                title = say("chart_sankey"), subtitle = say("chart_sankey_sub"), source = "census and Transport Scotland")
 ```
 

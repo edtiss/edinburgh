@@ -15,5 +15,5 @@ draw <- function(file, page, routes, path, alpha) {
     theme(plot.background = element_rect(fill = page, colour = NA))
   ggsave(file.path("projects/powderhall", file), p, width = 6, height = 3.4, dpi = 150, bg = page)
 }
-draw("thumbnail.png", pal[["white"]], pal[["blue"]], pal[["maroon"]], 0.6)
+draw("thumbnail.png", pal[["white"]], pal[["blue"]], pal[["red"]], 0.6)
 draw("thumbnail-dark.png", ed_colours$dark$page, ed_colours$dark$series[1], ed_colours$dark$highlight, 1)

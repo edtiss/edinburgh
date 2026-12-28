@@ -25,7 +25,7 @@ pl  <- collision_places(dir) |> filter(type == "Junction")
 ```{r map}
 #| output: false
 # JCO colours: on foot red, on a bike yellow, in a vehicle blue
-cols <- list(foot = pal[["maroon"]], bike = pal[["yellow"]], vehicle = pal[["blue"]], vehicle_dk = pal[["blue_light"]])
+cols <- list(foot = pal[["red"]], foot_dk = pal[["red_light"]], bike = pal[["yellow"]], vehicle = pal[["blue"]], vehicle_dk = pal[["blue_mid"]])
 m <- function(x) ifelse(x >= 1e6, sprintf("£%.1fm", x / 1e6), sprintf("£%sk", format(round(x / 1e3), big.mark = ",", trim = TRUE)))
 r_m <- function(v) 0.065 * sqrt(v)          # circle radius in metres
 pl <- pl |> mutate(grp = case_when(pedestrian_hit >= cyclist_hit & pedestrian_hit > 0 ~ "foot", cyclist_hit > pedestrian_hit ~ "bike", TRUE ~ "vehicle"),
@@ -44,10 +44,10 @@ set_for <- function(d, name, rank_title, by) {
   top <- if (by == "cost") arrange(d, desc(cost_raw)) else arrange(d, desc(adjusted), desc(collisions))
   top <- slice_head(top, n = 15)
   list(name = name, rankTitle = rank_title,
-       legend = list(list(colour = cols$foot, label = "Mostly people on foot hurt"),
+       legend = list(list(colour = cols$foot, colourDark = cols$foot_dk, label = "Mostly people on foot hurt"),
                      list(colour = cols$bike, label = "Mostly people on bikes hurt"),
                      list(colour = cols$vehicle, colourDark = cols$vehicle_dk, label = "Mostly people in vehicles hurt")),
-       layers = list(layer("vehicle", cols$vehicle, cols$vehicle_dk), layer("bike", cols$bike), layer("foot", cols$foot)),
+       layers = list(layer("vehicle", cols$vehicle, cols$vehicle_dk), layer("bike", cols$bike), layer("foot", cols$foot, cols$foot_dk)),
        rank = lapply(seq_len(nrow(top)), function(i)
          list(label = top$name[i], sub = paste0(top$collisions[i], " collisions, ", top$serious[i], " deadly or serious"),
               tag = if (by == "cost") m(top$cost_raw[i]) else paste0("#", i), lat = top$lat[i], lon = top$lon[i])))

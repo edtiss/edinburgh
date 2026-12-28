@@ -1,19 +1,16 @@
 /*-- scss:defaults --*/
 // Written by R/colours.R. Do not edit.
-$ed-blue: #155F83;
-$ed-blue-light: #5B8FA8;
-$ed-yellow: #FFA319;
-$ed-maroon: #800000;
+$ed-blue: #003C67;
+$ed-blue-mid: #0073C2;
+$ed-blue-light: #7AA6DC;
+$ed-yellow: #EFC000;
+$ed-red: #A73030;
+$ed-red-light: #CD534C;
 $ed-white: #FFFFFF;
-$ed-grey: #767676;
-$ed-olive: #8A9045;
-$ed-rust: #C16622;
-$ed-purple: #350E20;
-$ed-brick: #8F3931;
-$ed-charcoal: #58593F;
-$ed-blue-dark: #0F425C;
-$ed-yellow-light: #FFB547;
-$ed-yellow-dark: #CC8214;
+$ed-grey: #868686;
+$ed-olive: #8F7700;
+$ed-blue-grey: #4A6990;
+$ed-charcoal: #3B3B3B;
 $ed-light-page: #F0F0EC;
 $ed-light-panel: #D6D6CE;
 $ed-light-text: #1B2127;
@@ -21,5 +18,5 @@ $ed-dark-page: #222222;
 $ed-dark-panel: #2E2E2E;
 $ed-dark-text: #E8ECEF;
 /*-- scss:rules --*/
-:root { --ed-blue: #155F83; --ed-blue-light: #5B8FA8; --ed-yellow: #FFA319; --ed-maroon: #800000; --ed-white: #FFFFFF; --ed-grey: #767676; --ed-olive: #8A9045; --ed-rust: #C16622; --ed-purple: #350E20; --ed-brick: #8F3931; --ed-charcoal: #58593F; --ed-blue-dark: #0F425C; --ed-yellow-light: #FFB547; --ed-yellow-dark: #CC8214; --ed-s1: #155F83; --ed-s2: #FFA319; --ed-s3: #800000; --ed-s4: #5B8FA8; --ed-s5: #8A9045; --ed-s6: #C16622; --ed-s7: #350E20; --ed-highlight: #FFA319; --ed-harm: #800000; --ed-other: #767676; --ed-page: #F0F0EC; --ed-panel: #D6D6CE; --ed-ink: #1B2127; }
-body.quarto-dark, body.ui-dark, .ui-dark { --ed-s1: #5B8FA8; --ed-s2: #FFA319; --ed-s3: #FFFFFF; --ed-s4: #800000; --ed-s5: #8A9045; --ed-s6: #C16622; --ed-s7: #C16622; --ed-highlight: #FFA319; --ed-harm: #800000; --ed-other: #767676; --ed-page: #222222; --ed-panel: #2E2E2E; --ed-ink: #E8ECEF; }
+:root { --ed-blue: #003C67; --ed-blue-mid: #0073C2; --ed-blue-light: #7AA6DC; --ed-yellow: #EFC000; --ed-red: #A73030; --ed-red-light: #CD534C; --ed-white: #FFFFFF; --ed-grey: #868686; --ed-olive: #8F7700; --ed-blue-grey: #4A6990; --ed-charcoal: #3B3B3B; --ed-s1: #003C67; --ed-s2: #EFC000; --ed-s3: #A73030; --ed-s4: #7AA6DC; --ed-s5: #8F7700; --ed-s6: #4A6990; --ed-s7: #3B3B3B; --ed-step1: #A73030; --ed-step2: #CD534C; --ed-step3: #EFC000; --ed-step4: #7AA6DC; --ed-step5: #0073C2; --ed-step6: #003C67; --ed-highlight: #EFC000; --ed-harm: #A73030; --ed-other: #868686; --ed-accent: #003C67; --ed-harm-text: #A73030; --ed-walk: #003C67; --ed-bus: #0073C2; --ed-train: #7AA6DC; --ed-passenger: #8F7700; --ed-page: #F0F0EC; --ed-panel: #D6D6CE; --ed-ink: #1B2127; }
+body.quarto-dark, body.ui-dark, .ui-dark { --ed-s1: #0073C2; --ed-s2: #EFC000; --ed-s3: #FFFFFF; --ed-s4: #CD534C; --ed-s5: #7AA6DC; --ed-s6: #8F7700; --ed-s7: #4A6990; --ed-step1: #A73030; --ed-step2: #CD534C; --ed-step3: #EFC000; --ed-step4: #0073C2; --ed-step5: #7AA6DC; --ed-step6: #FFFFFF; --ed-highlight: #EFC000; --ed-harm: #CD534C; --ed-other: #868686; --ed-accent: #0073C2; --ed-harm-text: #E87C77; --ed-walk: #FFFFFF; --ed-bus: #0073C2; --ed-train: #7AA6DC; --ed-passenger: #8F7700; --ed-page: #222222; --ed-panel: #2E2E2E; --ed-ink: #E8ECEF; }

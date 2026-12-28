@@ -2,7 +2,7 @@
 # colour and every hue is kept, so navy lines turn light blue and red stays red. @edtiss
 local({
   if (!requireNamespace("png", quietly = TRUE)) return(invisible())
-  for (p in c("justeat", "stmarks", "picardy")) {      # powderhall, hangars: their own pipeline/thumbnail.R; commuting, energy: R/map_thumbnails.R
+  for (p in "justeat") {      # powderhall, hangars, picardy: their own pipeline/thumbnail.R; commuting, energy: R/map_thumbnails.R; stmarks: a dark copy is kept
     src <- file.path("projects", p, "thumbnail.png"); out <- file.path("projects", p, "thumbnail-dark.png")
     if (file.exists(out) && file.mtime(out) >= file.mtime(src)) next
     a <- png::readPNG(src)

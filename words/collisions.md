@@ -64,7 +64,7 @@ Most dangerous junctions
 Edinburgh's most dangerous junctions
 
 @@ chart_dangerous_sub
-Number of injury collisions at each junction, 2021 to 2025
+Injury collisions at each junction, 2021 to 2025, ranked by how many were fatal or serious
 
 @@ heading_method
 Method
@@ -82,7 +82,7 @@ The figures show who was involved, not who was at fault. Errors by both drivers 
 Each circle is a junction with a police-reported injury collision between 2021 and 2025, sized by the cost of those collisions.
 
 @@ dangerous_share
-The ten junctions with the most collisions account for only {share}% of the cost of all collisions. Harm is spread across the city, which suggests that citywide measures are likely to achieve more than treating particular junctions one at a time.
+These ten junctions account for only {share}% of the cost of all collisions. Harm is spread across the city, which suggests that citywide measures are likely to achieve more than treating particular junctions one at a time.
 
 @@ wards_title
 Cost of collisions by ward
