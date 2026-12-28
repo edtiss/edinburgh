@@ -1,6 +1,6 @@
 """Build projects/active-travel/timeline.html from the four CSVs in data/.
 
-schemes.csv         one row per scheme, with the chart it goes on and who approves it
+schemes.csv         one row per scheme, with who approves it
 milestones.csv      the eight steps, with a part name where a scheme is built in parts
 work.csv            when each part is built, in place or paused
 original_dates.csv  the finish date the council first gave
