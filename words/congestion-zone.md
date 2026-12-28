@@ -2,10 +2,10 @@ Change any wording you like. Keep anything in {curly brackets}: it is replaced w
 Each piece starts with a line beginning @@ . Leave those lines as they are.
 
 @@ title
-Traffic is slowest in the city centre - which is also where most drivers could take the bus, walk or cycle
+Where a congestion zone could make sense in Edinburgh
 
 @@ subtitle
-Where a congestion zone could make sense in Edinburgh.
+Traffic is slowest in the city centre - which is also where most drivers could take the bus, walk or cycle.
 
 @@ data_line
 Data: 2022 census, adjusted to 2024, and December 2026 timetables

@@ -2,7 +2,7 @@ Change any wording you like. Keep anything in {curly brackets}: it is replaced w
 Each piece starts with a line beginning @@ . Leave those lines as they are.
 
 @@ title
-The Picardy pickle
+The Picardy muddle
 
 @@ subtitle
 How the most notorious junction in Edinburgh ended up being such a pain to navigate.
@@ -54,7 +54,9 @@ The maps show every route, with each set of lights numbered. For cycling, blue i
 How did it end up like this?
 
 @@ why
-The layout dates back to the arrival of the trams. In 2007, the council approved a new junction at Picardy Place so that trams could run through it without being delayed, and a three-sided version was [in the plans by 2009](https://www.spokes.org.uk/2017/08/picardy-re-think/). The island in the middle was set aside for a hotel that had to leave the old St James Centre, and it stayed in the design even after the hotel operator took compensation instead. In retrospect, this looks like a serious error.
+Trams have caused a muddle here before. In the early 1900s, Leith had electric trams and Edinburgh still had cable ones, so passengers had to change from one to the other at Pilrig, halfway down Leith Walk. This became known as the [Pilrig Muddle](https://theedinburghreporter.co.uk/2023/06/the-battle-over-the-inauguration-of-the-electric-tramway/), and lasted until 1922.
+
+The layout of Picardy Place dates back to the arrival of the modern trams. In 2007, the council approved a new junction at Picardy Place so that trams could run through it without being delayed, and a three-sided version was [in the plans by 2009](https://www.spokes.org.uk/2017/08/picardy-re-think/). The island in the middle was set aside for a hotel that had to leave the old St James Centre, and it stayed in the design even after the hotel operator took compensation instead. In retrospect, this looks like a serious error.
 
 In 2014, the council considered a simpler Y-shaped junction with more space outside the cathedral, but decided that it would carry less traffic, need much wider roads and delay buses. Two years later, the triangle became part of a deal between the council, the Scottish Government and the developer of the St James Quarter. The deal was worth up to £61.4 million, including around £14 million for Picardy Place.
 
@@ -99,7 +101,7 @@ The number of buses comes from the [national timetable data](https://data.bus-da
 
 The time that buses lose comes from seven weekdays of live bus positions in December, scaled up to a five-day week. It compares how long buses take between 6.30am and 10pm with how long they take late at night.
 
-The simpler junction is drawn to scale, using the widths in [national guidance for England](https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf): 3.2 metres for each traffic lane and 3 metres for a two-way cycle track.
+The simpler junction is drawn to scale and checked against the council's [Edinburgh Street Design Guidance](https://www.edinburgh.gov.uk/downloads/file/30957/all-factsheets-published-to-date-march-2022). The two-way cycle track is 3 metres wide and the one-way tracks are 2 metres, which is what the guidance suggests for [busy cycle routes](https://www.edinburgh.gov.uk/downloads/file/24958/c4-segregated-cycle-tracks-hard-segregation). The pedestrian crossings are between 10 and 15 metres long, and at that length the guidance prefers people to be able to [cross in one go](https://www.edinburgh.gov.uk/downloads/file/24966/g4-crossings-version-1-2). Each traffic lane is 3.2 metres wide.
 
 @@ heading_limits
 Limitations

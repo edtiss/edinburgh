@@ -2,7 +2,7 @@ Change any wording you like. Keep the words in {curly brackets}: they are replac
 Each piece starts with a line beginning @@ . Leave those lines as they are. Save, then double-click "Publish my words".
 
 @@ title
-Around 7,100 people in Edinburgh want to store their bike in a cycle hangar, but the council provides only 1,700 spaces
+Around 7,100 people in Edinburgh want a cycle hangar space - but there are only 1,700 spaces
 
 @@ subtitle
 Who wants a space, where they live, and how much more demand there could be as hangars spread.

@@ -3,7 +3,7 @@ words-version: d779cfbdb5b37859c4fbd15de9f7e5a7
 title: "edtiss/Edinburgh"
 toc: false
 page-layout: full
-body-classes: about-map front-page # the map behind the page, as on About; the castle by the title: assets/background.css
+body-classes: about-map front-page # the map behind the page, as on About; the title is only in the top bar: assets/background.css
 execute:
   freeze: false
 ---

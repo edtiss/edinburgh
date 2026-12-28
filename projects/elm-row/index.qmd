@@ -1,0 +1,47 @@
+---
+words-version: aa9625a2778628962e5de1e64da8d8a1
+title: "The Elm Row loophole"
+pagetitle: "The Elm Row loophole"
+subtitle: "How a street in the middle of Edinburgh ended up with free parking, no loading bays and no disabled parking."
+date: 2026-12-28
+body-classes: calm
+categories: [Parking]
+description: "Why parking on Elm Row in Edinburgh is free, traced through the council's traffic orders."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("elm-row")
+```
+
+`r say("intro")`
+
+## `r say("heading_trail")`
+
+`r say("trail")`
+
+## `r say("heading_waiting")`
+
+`r say("waiting")`
+
+## `r say("heading_tickets")`
+
+`r say("tickets")`
+
+## `r say("heading_look")`
+
+`r say("look")`
+
+## `r say("heading_dates")`
+
+`r say("dates")`
+
+## `r say("heading_unknown")`
+
+`r say("unknown")`
+
+::: {.callout-note .sources appearance="simple"}
+## Sources
+`r say("sources")`
+:::

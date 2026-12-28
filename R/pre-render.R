@@ -16,7 +16,8 @@ pages <- c(home = "index.qmd", about = "about.qmd", hangars = "projects/hangars/
            clusters = "projects/clusters/map.qmd",
            travel = "projects/travel/index.qmd", `congestion-zone` = "projects/congestion-zone/index.qmd",
            `cycling-wins` = "projects/cycling-wins/index.qmd", `picardy-junction` = "projects/picardy-junction/index.qmd",
-           roadworks = "projects/roadworks/index.qmd")
+           roadworks = "projects/roadworks/index.qmd",
+           `elm-row` = "projects/elm-row/index.qmd", silverknowes = "projects/silverknowes/index.qmd")
 pages <- pages[file.exists(pages) & file.exists(file.path("words", paste0(names(pages), ".md")))]   # skip drafts not in the repository
 for (p in names(pages)) {
   w <- words(p); x <- readLines(pages[[p]], encoding = "UTF-8", warn = FALSE); new <- x

@@ -1,0 +1,39 @@
+---
+words-version: c7244ceb5452a802da150d42604f27a9
+title: "The Silverknowes vanishing act"
+pagetitle: "The Silverknowes vanishing act"
+subtitle: "How a cycle lane to the beach disappeared, even though the council calls it a key strategic link."
+date: 2026-12-28
+body-classes: calm
+categories: [Cycling]
+description: "Why the protected cycle lane on Silverknowes Road North disappeared, and whether it is coming back."
+---
+
+```{r setup}
+#| include: false
+source("R/words.R")
+say <- words("silverknowes")
+```
+
+`r say("intro")`
+
+## `r say("heading_plan")`
+
+`r say("plan")`
+
+## `r say("heading_trial")`
+
+`r say("trial")`
+
+## `r say("heading_back")`
+
+`r say("back")`
+
+## `r say("heading_dates")`
+
+`r say("dates")`
+
+::: {.callout-note .sources appearance="simple"}
+## Sources
+`r say("sources")`
+:::
