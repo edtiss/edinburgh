@@ -1,8 +1,8 @@
 {
-  "hash": "1f46f1dc7ff7d98e245a7e49c42018d1",
+  "hash": "680ef1dd1efa684fe63767884ff09611",
   "result": {
     "engine": "knitr",
-    "markdown": "---\nwords-version: 4b849c16e6642a65c30ca026843b9787\ntitle: \"Roadworks: interactive map\"\ndescription: \"See where Edinburgh's roadworks are now, and where they have been in the last 12 months.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/roadworks.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"roadworks\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
+    "markdown": "---\nwords-version: fd52da4136f05bca19e2a75f74aa9b90\ntitle: \"Roadworks: interactive map\"\ndescription: \"See where Edinburgh's roadworks are now, and where they have been in the last 12 months.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/roadworks.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"roadworks\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",
     "supporting": [
       "map_files"
     ],

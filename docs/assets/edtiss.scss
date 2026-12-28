@@ -1,17 +1,19 @@
 /*-- scss:defaults --*/
-// @edtiss house style for the site: Source Serif headings, Source Sans text, UChicago colours, paper white, no clutter.
+// @edtiss house style for the site: Source Serif headings, Source Sans text, JCO colours, paper white, no clutter.
 $font-family-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 $headings-font-family: "Source Serif 4", Georgia, serif;
 $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap";
 $body-color: $ed-light-text;
 $body-bg: $ed-light-page;                 // paper
-$primary: $ed-blue;          // UChicago blue
-$success: $ed-olive;          // UChicago olive
-$info: $ed-blue-light;             // UChicago light blue
-$secondary: $ed-grey;        // UChicago grey
-$danger: $ed-maroon;           // UChicago red
-$warning: $ed-yellow;          // UChicago yellow
+$primary: $ed-blue;          // JCO blue
+$success: $ed-olive;          // JCO olive
+$info: $ed-blue-light;             // JCO light blue
+$secondary: $ed-grey;        // JCO grey
+$danger: $ed-red;           // JCO red
+$warning: $ed-yellow;          // JCO yellow
 $link-color: $ed-blue;
+$callout-color-note: $ed-blue-mid;
+$callout-color-important: $ed-red;
 $navbar-bg: $ed-light-page;
 $navbar-padding-y: .5rem;      // the same in light and dark, so the bar does not jump
 $navbar-fg: $ed-light-text;
@@ -81,8 +83,8 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .map-cta { display: flex; align-items: center; gap: 16px; border: 1px solid $ed-light-panel; background: #E6E6E0; border-radius: 10px; padding: 12px 16px; margin: 0 0 1.4rem; }
 .map-cta img { width: 150px; border-radius: 6px; flex: none; }
 .map-cta p { margin: 0; }
-.map-cta a.btn { display: inline-block; margin-top: 6px; padding: 7px 16px; border-radius: 8px; background: $ed-blue; color: #fff; font-weight: 600; text-decoration: none; }
-.map-cta a.btn:hover { background: #005a99; }
+.map-cta a.btn { display: inline-block; margin-top: 6px; padding: 7px 16px; border-radius: 8px; background: var(--ed-accent); color: #fff; font-weight: 600; text-decoration: none; }
+.map-cta a.btn:hover { background: $ed-blue-mid; }
 @media (max-width: 600px) { .map-cta { flex-direction: column; align-items: flex-start; } .map-cta img { width: 100%; } }
 
 // Home page project cards: two clear buttons per project
@@ -110,18 +112,18 @@ figure img, .figure img, p > img { border-radius: 4px; }
 // Home page: the evidence finder (R/evidence.R)
 .finder { display: flex; flex-wrap: wrap; gap: 8px; margin: .2rem 0 1.2rem; }
 .finder button { border: 1px solid var(--bs-border-color); background: transparent; color: inherit; border-radius: 999px; padding: 6px 14px; font-weight: 500; font-size: .92rem; }
-.finder button[aria-pressed="true"] { background: $ed-blue; border-color: $ed-blue; color: #fff; }
+.finder button[aria-pressed="true"] { background: var(--ed-accent); border-color: var(--ed-accent); color: #fff; }
 .evidence-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px 32px; margin-bottom: 1.6rem; }
 // key facts: plain cards on the paper, a thin rule above each, like a newspaper fact box
 .evidence { display: flex; flex-direction: column; gap: 6px; border: 0; border-top: 1px solid var(--bs-emphasis-color); border-radius: 0; padding: 10px 0 0; background: transparent; }
 .evidence[hidden] { display: none; }
-.evidence .topic { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: $ed-maroon; }
+.evidence .topic { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: $ed-red; }
 .evidence .figure { font-size: 2rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .evidence p { margin: 0; }
 .evidence .claim { font-weight: 500; }
 .evidence .basis { font-size: .84rem; opacity: .7; }
 .evidence .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: auto; padding-top: 8px; font-size: .9rem; }
-.evidence .copy { background: $ed-blue; color: #fff; border: 0; border-radius: 7px; padding: 5px 9px; font-weight: 600; }
+.evidence .copy { background: var(--ed-accent); color: #fff; border: 0; border-radius: 7px; padding: 5px 9px; font-weight: 600; }
 
 // Chart titles sit outside the images, so every chart uses the same type
 .chart-head { margin: 1.4rem 0 .4rem; }
@@ -193,8 +195,8 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .edc-map { display: block; width: 100%; height: auto; max-width: 760px; margin: 0 auto; }
 .edc-map .land { fill: rgba(128,140,150,.10); stroke: rgba(128,140,150,.28); stroke-width: .6; }
 .edc-map circle { stroke: var(--bs-body-bg); stroke-width: .8; }
-.edc-map .b1 { fill: $ed-maroon; } .edc-map .b2 { fill: $ed-yellow-dark; } .edc-map .b3 { fill: $ed-yellow; }
-.edc-map .b4 { fill: $ed-blue-light; } .edc-map .b5 { fill: $ed-blue; } .edc-map .b6 { fill: $ed-blue-dark; }
+.edc-map .b1 { fill: var(--ed-step1); } .edc-map .b2 { fill: var(--ed-step2); } .edc-map .b3 { fill: var(--ed-step3); }
+.edc-map .b4 { fill: var(--ed-step4); } .edc-map .b5 { fill: var(--ed-step5); } .edc-map .b6 { fill: var(--ed-step6); }
 .edc-map .zone { fill: none; stroke: var(--bs-body-color); stroke-width: 3.2; }
 .edc-map .labels line { stroke: rgba(128,140,150,.9); stroke-width: 1; }
 .edc-map .labels circle.pin { fill: var(--bs-body-color); stroke: none; }
@@ -215,7 +217,7 @@ figure img, .figure img, p > img { border-radius: 4px; }
 
 // maps: full screen button, and the frame covering the window
 .edmap-wrap { display: flex; flex-direction: column; }
-.edmap-full { align-self: flex-end; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: #fff; background: $ed-blue; border: 0; border-radius: 6px; padding: 6px 14px; }
+.edmap-full { align-self: flex-end; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: #fff; background: var(--ed-accent); border: 0; border-radius: 6px; padding: 6px 14px; }
 iframe.edmap-frame.edmap-max { position: fixed; top: 0; left: 0; width: 100vw !important; max-width: none; height: 100vh !important; height: 100dvh !important; z-index: 10000; border-radius: 0 !important; margin: 0 !important; background: #fff; }
 .edmap-close { position: fixed; top: 10px; right: 10px; z-index: 10001; font-size: .85rem; font-weight: 600; color: #fff; background: $ed-light-text; border: 1px solid #fff; border-radius: 6px; padding: 6px 14px; }
 html.edmap-locked, html.edmap-locked body { overflow: hidden; }
@@ -225,7 +227,7 @@ html.edmap-locked #quarto-header { display: none !important; }
 body .thumb-dark { display: none !important; }
 body.quarto-dark .thumb-light { display: none !important; }
 body.quarto-dark .thumb-dark { display: block !important; }
-.edmap-load { align-self: flex-start; font-weight: 600; color: #fff; background: $ed-blue; border: 0; border-radius: 8px; padding: 10px 18px; margin: 0 0 1rem; }
+.edmap-load { align-self: flex-start; font-weight: 600; color: #fff; background: var(--ed-accent); border: 0; border-radius: 8px; padding: 10px 18px; margin: 0 0 1rem; }
 .edmap-full[hidden], iframe.edmap-frame[hidden] { display: none; }
 
 // housing charts are pictures on white: give them a tidy white card in both themes
@@ -398,7 +400,7 @@ body.quarto-dark .quarto-color-scheme-toggle::after { content: "Light"; }
 .front h2 { font-family: "Source Serif 4", Georgia, serif; border: 0; margin: .25rem 0 .4rem; padding: 0; line-height: 1.2; }
 .front h2 a { color: inherit; text-decoration: none; }
 .front h2 a:hover { text-decoration: underline; }
-.front .kicker { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: $ed-maroon; }
+.front .kicker { font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: $ed-red; }
 .front .stand { margin: 0 0 .5rem; color: $ed-charcoal; }
 .front .more { margin: 0; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 4px 14px; }
 .front .more a:first-child { font-weight: 600; }

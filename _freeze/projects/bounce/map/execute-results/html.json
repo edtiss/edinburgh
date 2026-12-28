@@ -1,5 +1,5 @@
 {
-  "hash": "b106392583e06b169b988c6cb29e3a59",
+  "hash": "e45caf84e9ae8285bfa8ebf8a76453ce",
   "result": {
     "engine": "knitr",
     "markdown": "---\nwords-version: ef481626cd64852567344f6b510b768b\ntitle: \"Path comfort: interactive map\"\ndescription: \"See how comfortable Edinburgh's cycle paths are to cycle on, 20 metres at a time.\"\npage-layout: full\ntoc: false\nbody-classes: map-page\n---\n\n\n\nHow comfortable each path is, compared with the high-quality McKelvie Parade. Click a stretch to see which path it belongs to.\n\n\n::: {.cell}\n\n:::\n\n\n\n::: {.cell}\n::: {.cell-output-display}\n\n```{=html}\n<div class=\"edmap-wrap\">\n<button type=\"button\" class=\"edmap-full\">Full screen</button>\n<iframe src=\"../../maps/bounce.html?embed=1&amp;fill=1\" class=\"edmap-frame\" allow=\"fullscreen\" loading=\"lazy\" title=\"bounce\" style=\"height:calc(100vh - 130px);min-height:520px\" data-fill=\"1\"></iframe>\n</div>\n```\n\n:::\n:::\n\n",

@@ -1,5 +1,5 @@
 ---
-words-version: 4a7744b8fff55a44348a8b69e3ce0b29
+words-version: 4900bb6bba4c93a036b3a5c6371f2e55
 title: "Six in seven car commutes into the city centre are avoidable"
 pagetitle: "Commuting"
 subtitle: "Who drives into Edinburgh, who could switch to some other method, and which roads car commuters use."

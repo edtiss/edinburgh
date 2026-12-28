@@ -12,9 +12,9 @@
 .ltn-tag{background:none;border:0}
 .ltn-tag span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;font:500 11px/1.3 var(--font,"Source Sans 3",sans-serif);padding:2px 6px;border-radius:3px;background:rgba(255,255,255,.93);color:#1b2127;border:1px solid #9AA5AD;box-shadow:0 1px 3px rgba(0,0,0,.25)}
 body.ui-dark .ltn-tag span{background:rgba(26,26,26,.92);color:#e8ecef;border-color:var(--ed-charcoal);box-shadow:none}
-.ltn-tag span:hover{border-color:var(--ed-maroon)}
+.ltn-tag span:hover{border-color:var(--ed-harm)}
 body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:#222222}body.embed{padding:0;background:transparent}
-.edmap{--level:var(--ed-blue);--on-level:#fff}
+.edmap{--level:var(--ed-accent);--on-level:#fff}
 .edmap .search{display:flex;gap:6px}
 .edmap .search input,.edmap .search button,.edmap .clear{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:6px 11px;background:var(--panel);color:var(--fg)}
 .edmap .search input{width:13ch;text-transform:uppercase}
@@ -184,7 +184,7 @@ body{margin:0;padding:20px 16px 28px;background:#F0F0EC}body.ui-dark{background:
     var it = nameItems.filter(function (x) { return x.name === a; })[0]; if (!it) return;
     lit.clearLayers(); picked_ = a;
     var w = Math.max(3, Math.min(7, 1.1 * Math.pow(1.45, map.getZoom() - 11.5) + 2));
-    it.lines.forEach(function (l) { L.polyline(l, { color: ED.pal.maroon, weight: w, opacity: 1, interactive: false }).addTo(lit); });
+    it.lines.forEach(function (l) { L.polyline(l, { color: ED[dark ? "dark" : "light"].harm, weight: w, opacity: 1, interactive: false }).addTo(lit); });
     lit.addTo(map);
     L.popup({ closeOnClick: true, autoPan: false }).setLatLng(it.at)
       .setContent("<b>" + esc(a) + "</b><br>" + (it.homes ? num(it.homes) + " households<br>" : "") + "Low traffic (experimental)")

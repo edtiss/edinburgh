@@ -3,7 +3,7 @@
    plain controls above. Used by every map on the site (maps/*.html). */
 .edmap {
   --bg: transparent; --fg: #1b2127; --muted: var(--ed-charcoal); --line: #d9dee3; --panel: #ffffff;
-  --accent: var(--ed-maroon); --cool: var(--ed-blue-light); --stage: #1A1A1A; --stage-fg: #cfd6dd;
+  --accent: var(--ed-harm); --cool: var(--ed-blue-mid); --stage: #1A1A1A; --stage-fg: #cfd6dd;
   --font: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-family: var(--font); font-size: 14px; line-height: 1.5; color: var(--fg); background: var(--bg);
   display: flex; flex-direction: column; gap: 14px; max-width: 1100px; margin: 0 auto;
@@ -21,7 +21,7 @@
 .edmap .seg button { font: inherit; font-size: 13px; color: var(--fg); background: transparent; border: 0; padding: 6px 11px; cursor: pointer; border-right: 1px solid var(--line); }
 .edmap .seg button:last-child { border-right: 0; }
 /* selected options are blue everywhere on the site */
-.edmap .seg button[aria-pressed="true"] { background: var(--ed-blue); color: #fff; }
+.edmap .seg button[aria-pressed="true"] { background: var(--ed-accent); color: #fff; }
 .edmap button:focus-visible, .edmap input:focus-visible { outline: 2px solid var(--cool); outline-offset: 2px; }
 .edmap input[type=range] { width: 150px; accent-color: var(--cool); }
 .edmap .val { font-variant-numeric: tabular-nums; min-width: 5ch; }
@@ -58,7 +58,7 @@
 .edmap .pill.hi { color: var(--accent); border-color: var(--accent); }
 .edmap .pill.lo { color: var(--cool); border-color: var(--cool); }
 .edmap .note { color: var(--muted); font-size: 12px; max-width: 90ch; margin: 0; }
-.edmap .note a { color: var(--fg); }
+.edmap .note a, .edmap .credit a { color: var(--fg); }
 .edmap .credit { color: var(--muted); font-size: 12px; margin: 0; }
 @media (max-width: 820px) { .edmap .main { grid-template-columns: minmax(0, 1fr); } .edmap .stage { height: 440px; } .edmap input[type=range] { width: 120px; } }
 .edmap .pop{font-size:13px;line-height:1.45}.edmap .pop strong{font-weight:600}.edmap .legend>div{margin:2px 0}
@@ -87,7 +87,7 @@ body.embed .edmap { max-width: none; }
 .edmap .edmap-label::before { display: none; }
 .edmap.bm-dark .leaflet-control-zoom a { background: rgba(26,26,26,.92); color: #e1e6ea; border-color: #4A4A4A; }
 .edmap.bm-dark .leaflet-control-attribution { background: rgba(26,26,26,.8); color: #AAB4BB; }
-.edmap.bm-dark .leaflet-control-attribution a { color: #8fbfe8; }
+.edmap.bm-dark .leaflet-control-attribution a { color: var(--ed-blue-light); }
 .edmap.bm-dark .edmap-label { color: #d8dee3; text-shadow: 0 0 3px #1A1A1A, 0 0 3px #1A1A1A, 0 0 3px #1A1A1A; }
 .edmap.bm-dark .zoom button, .edmap.bm-dark .view, .edmap.bm-dark .legend { background: rgba(26,26,26,0.88); color: #e1e6ea; border-color: #4A4A4A; box-shadow: none; }
 .edmap.bm-dark .edmap-tip { background: rgba(7,14,20,.95); color: #e8ecef; border-color: #4A4A4A; }
@@ -130,5 +130,5 @@ body.max .edmap ol.rank { max-height: none; }
 .edmap .levelintro:empty { display: none; }
 
 .edmap .seg button:disabled { opacity: .3; cursor: default; }
-.edmap .group input[type=range] { width: 190px; accent-color: var(--ed-blue); vertical-align: middle; }
+.edmap .group input[type=range] { width: 190px; accent-color: var(--ed-accent); vertical-align: middle; }
 .edmap .group .lab b { display: inline-block; min-width: 2.2em; }
