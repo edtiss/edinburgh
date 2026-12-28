@@ -120,7 +120,7 @@ section { margin-top: 56px; }
 <body>
 <main>
   <h1>How long Edinburgh’s cycling schemes take</h1>
-  <p>The route from the Meadows to the Union Canal was first planned for 2016/17 and is now planned for January 2029. For 20 schemes, or parts of them, I found a first finish date that can be fairly compared with the actual or latest one. None has kept to it.</p>
+  <p>The route from the Meadows to the Union Canal was first planned for 2016/17 and is now planned for January 2029. For 22 schemes, or parts of them, I found a first finish date that can be fairly compared with the actual or latest one. None has kept to it.</p>
   <p>The column on the right shows the delay for those. The schemes are in the order they were first proposed. Pick a name for its dates and where they came from.</p>
 
   <div class="key" aria-label="Key">
@@ -144,11 +144,11 @@ section { margin-top: 56px; }
     <p>A scheme counts as confirmed once councillors have approved it, or approved an investment programme or strategy that includes it. Many still need a final design, traffic orders or money after that. Where a scheme is built in parts, each part has its own line under the scheme’s name.</p>
     <p>Powderhall and the North Bridge stay blue to the end of the chart because councillors have never confirmed them and there is no date for building.</p>
     <p>Most of the original finish dates come from the <a href="https://www.spokes.org.uk/wp-content/uploads/2024/12/241220-CEC-Cllr-Booth-delays.pdf">council’s answer to a councillor’s question</a> in December 2024. They are the council’s first estimates, some made before it had approved a design. Years like 2016/17 are financial years, so the triangle sits at the end of that March.</p>
-    <p>The delay runs from the council’s first finish date to the end of the main building work, using the last part for schemes built in parts. For schemes not finished, it uses the council’s latest date, which could change. Where the council gave a year or a range of years, I counted from the end of it, and years are rounded down. A plus sign means the scheme is paused, so there’s no finish date to count to and I counted to now.</p>
+    <p>The delay runs from the council’s first finish date to when the work is finished, faults included. Only the tram route, along Leith Walk and Picardy Place, has a date for fixing its faults. For the rest I counted to the end of the main building work, so the real delay could be longer. For schemes built in parts I used the last part. For schemes not finished, it uses the council’s latest date, which could change. Where the council gave a year or a range of years, I counted from the end of it, and years are rounded down. A plus sign means the scheme is paused, so there’s no finish date to count to and I counted to now.</p>
     <p>A gap in the delay column doesn’t mean a scheme is on time. Either I didn’t find a first date, the council says there wasn’t a fixed one, or it was for something different. The first dates were estimates, and many depended on money the council didn’t yet have.</p>
     <p>The building dates come from the <a href="https://www.edinburgh.gov.uk/cycling-walking-projects-1/active-travel-improvements">council’s active travel programme</a> of December 2026. It gives only when building starts and ends, so the other dates come from committee papers, council news, consultation pages and the cycling campaign Spokes.</p>
     <p>First proposed and first discussed are the earliest I could find, so the real dates may be earlier. Where only a year is known, the number sits in the middle of that year. “Not found” means the step has probably happened but I couldn’t find a date for it. “Not yet” means it hasn’t happened and the council hasn’t given a date.</p>
-    <p>The council rarely says when snagging, the fixing of faults after building, is finished. The tram route along Leith Walk and Picardy Place is the only one with a target, so other schemes shown as finished may still have faults.</p>
+    <p>The council rarely says when snagging, the fixing of faults after building, is finished. Other schemes shown as finished may still have faults.</p>
     <p>This leaves out small schemes such as single crossings, and most of the 47 the council has paused.</p>
   </section>
 </main>
@@ -221,8 +221,10 @@ function stages(s, p) {
   return out;
 }
 
-// When the whole scheme, or this part of it, finishes. For a scheme in parts that is its last part.
-const finish = (s, p) => p.steps[7] || s.parts.slice(1).map(q => q.steps[7]).sort((a, b) => a.date < b.date ? 1 : -1)[0];
+// When the whole scheme, or this part of it, finishes: the end of snagging if there is a date for it, or of building.
+// For a scheme in parts that is its last part.
+const snagged = p => p.steps[8] && p.steps[8].date && !isOut(p.steps[8]);
+const finish = (s, p) => snagged(p) ? p.steps[8] : p.steps[7] || s.parts.slice(1).map(q => q.steps[7]).sort((a, b) => a.date < b.date ? 1 : -1)[0];
 
 // How far the finish is from the first date the council gave, or null where the two can't be fairly compared.
 // Years are rounded down, so a delay is never overstated. Paused schemes are counted up to now.
@@ -231,7 +233,7 @@ function delay(s, p) {
   const paused = p.work.some(w => w.kind === "paused"), ends = finish(s, p);
   const from = monthEnd(p.original.date), to = paused ? NOW : monthEnd(ends.date), months = Math.round((to - from) * 12);
   const long = months < 24 ? `${months} months` : `${Math.floor(months / 12)}${paused ? "+" : ""} years`;
-  const now = paused ? "Now paused." : `${soon(ends) ? "Now planned for" : "Finished"} ${showStep(ends)}.`;
+  const now = paused ? "Now paused." : snagged(p) ? `Opened ${showStep(p.steps[7])}, with faults ${soon(ends) ? "due to be" : ""} fixed by ${showStep(ends)}.` : `${soon(ends) ? "Now planned for" : "Finished"} ${showStep(ends)}.`;
   return { long, text: `First planned for ${p.original.label}. ${now}` };
 }
 
