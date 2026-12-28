@@ -1,5 +1,5 @@
 ---
-words-version: fc9180d62d4fd67fb87525c818f0a3ad
+words-version: cf655a0c74bdba8201c8e4e74282b38c
 title: "The Picardy pickle"
 pagetitle: "The Picardy pickle"
 subtitle: "How the most notorious junction in Edinburgh ended up being such a pain to navigate."
@@ -145,6 +145,7 @@ say <- words("picardy-junction")
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Streets and crossings: © OpenStreetMap contributors (ODbL)
+- Number of buses: Bus Open Data Service timetables, Department for Transport (Open Government Licence)
 - Bus delays: live bus positions, data provided by City of Edinburgh Council
 - Traffic on Leith Street: road traffic statistics for 2025, Department for Transport (OGL)
 :::

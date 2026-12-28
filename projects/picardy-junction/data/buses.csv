@@ -1,0 +1,11 @@
+from,to,buses,lights_today,lights_simpler
+Leith Walk,Leith Street,705,3,1
+Leith Street,Leith Walk,692,4,1
+York Place,Leith Walk,136,2,2
+Leith Walk,York Place,135,4,2
+Leith Street,Broughton Street,73,3,2
+Broughton Street,Leith Street,73,4,2
+Leith Street,York Place,57,3,2
+York Place,Leith Street,47,4,2
+Leith Walk,Broughton Street,3,4,2
+Broughton Street,Leith Walk,2,2,2
