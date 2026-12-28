@@ -5,7 +5,7 @@ Save, then double-click "Publish my words".
 The Elm Row loophole
 
 @@ subtitle
-How a street in the middle of Edinburgh has ended up with free parking (and the highest number of pavement parking fines anywhere in the city), with no loading provision for local businesses and no disabled parking.
+How a street in the middle of Edinburgh ended up with free parking, no loading bays and no disabled parking.
 
 @@ intro
 Parking on Elm Row should cost money. Nearby on-street parking [costs £4.20 an hour on Montgomery Street](https://www.edinburgh.gov.uk/parking-spaces/parking-prices-times), and the Omni Centre £3.90 an hour. The trams have now been running past for more than three years, and parking in the bays is still free.

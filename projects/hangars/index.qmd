@@ -1,6 +1,6 @@
 ---
-words-version: 3f153b049b5f17a125396a128f3726f0
-title: "Around 7,100 people in Edinburgh want to store their bike in a cycle hangar, but the council provides only 1,700 spaces"
+words-version: 7cc64bc62f1eb826c28f67403840e27e
+title: "Around 7,100 people in Edinburgh want a cycle hangar space - but there are only 1,700 spaces"
 pagetitle: "Cycle hangars"
 subtitle: "Who wants a space, where they live, and how much more demand there could be as hangars spread."
 date: 2026-11-28

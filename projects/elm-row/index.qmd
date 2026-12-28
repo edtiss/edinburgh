@@ -1,8 +1,8 @@
 ---
-words-version: 5cc37f2b5601ea1c72d2b567618174ad
+words-version: 76cec59743c7d689da0d48c17e89c4fd
 title: "The Elm Row loophole"
 pagetitle: "The Elm Row loophole"
-subtitle: "How a street in the middle of Edinburgh has ended up with free parking (and the highest number of pavement parking fines anywhere in the city), with no loading provision for local businesses and no disabled parking."
+subtitle: "How a street in the middle of Edinburgh ended up with free parking, no loading bays and no disabled parking."
 date: 2026-12-28
 body-classes: calm
 categories: [Parking]

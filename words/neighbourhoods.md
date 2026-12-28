@@ -8,7 +8,7 @@ Data: places from OpenStreetMap, households from the 2022 census
 Around half of Edinburgh households can meet their basic needs within a 10-minute walk
 
 @@ subtitle
-20-minute neighbourhoods: everyday services within a short walk or cycle ride, and where people already live on low traffic streets.
+Everyday services within a short walk or cycle ride, and where people already live on low traffic streets.
 
 @@ intro
 In a 20-minute neighbourhood, everyday needs are within a 10-minute trip from home: 20 minutes there and back. The analysis presented here looks at both walking and cycling. An estimated {walk} households in Edinburgh ({walk_pct}%) can meet their basic needs on foot, and {cycle} ({cycle_pct}%) by bike. Therefore, if cycling became more widespread, nearly all of Edinburgh would be a 20-minute neighbourhood.
