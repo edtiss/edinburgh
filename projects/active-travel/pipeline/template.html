@@ -53,7 +53,7 @@ a { color: inherit; text-underline-offset: 3px; }
 
 /* chart */
 .chart { --label: 300px; margin-top: 30px; }
-.axis, .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 108px; }
+.axis, .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 84px; }
 .axis { position: sticky; top: 0; z-index: 6; background: var(--page); height: 50px; }
 .plot { position: relative; margin-right: 18px; }
 .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -81,9 +81,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .delay { position: absolute; top: 2px; height: 9px; border: solid var(--ink); border-width: 3px 3px 0 0; z-index: 4; }
 .key .delay { position: relative; top: 0; width: 40px; margin-left: 6px; }
 .key .delay .was { position: absolute; top: -3px; left: 0; margin-left: -6px; }
-.late { padding: 7px 0; line-height: 1.2; font-variant-numeric: tabular-nums; }
-.late b { display: block; font-size: 17px; font-weight: 700; white-space: nowrap; }
-.late small { display: block; font-size: 14px; color: var(--soft); }
+.late { padding: 8px 0; font-size: 17px; font-weight: 700; line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .axis .latelab { align-self: end; padding-bottom: 7px; font-size: 14px; line-height: 1; font-weight: 700; }
 .plot .out { position: absolute; top: 10px; margin-left: -10px; z-index: 6; }
 .num { position: absolute; top: 33px; transform: translateX(-50%); font-size: 13px; line-height: 1; font-weight: 600; white-space: nowrap; background: var(--page); padding: 0 1px; font-variant-numeric: tabular-nums; z-index: 4; }
@@ -134,8 +132,8 @@ section { margin-top: 56px; }
 <body>
 <main>
   <h1>How long Edinburgh’s cycling schemes take</h1>
-  <p>The route from the Meadows to the Union Canal was first due in 2016/17 and is now due in January 2029, about 12 years late. Cycle lanes on George Street should be about 11 years late. Every scheme where I found an original finish date has missed it, and four of them are now paused.</p>
-  <p>The column on the right shows how late each one is. The schemes are in the order they were first proposed. Pick a name for its dates and where they came from.</p>
+  <p>The route from the Meadows to the Union Canal was first planned for 2016/17 and is now planned for January 2029. For 19 schemes, or parts of them, I found a first finish date that can be fairly compared with the actual or latest one. None has kept to it.</p>
+  <p>The column on the right shows the delay for those. The schemes are in the order they were first proposed. Pick a name for its dates and where they came from.</p>
 
   <div class="key" aria-label="Key">
     <div class="kinds">
@@ -146,7 +144,7 @@ section { margin-top: 56px; }
       <span class="k"><span class="sw finished"></span> finished</span>
       <span class="k"><span class="sw paused"></span> paused</span>
       <span class="k"><span class="out">✕</span> taken out</span>
-      <span class="k"><span class="delay"><span class="was"></span></span> delay, from the original finish date to the actual or current one</span>
+      <span class="k"><span class="delay"><span class="was"></span></span> delay, from the council’s first finish date to the actual or latest one</span>
     </div>
     <ol id="steps"></ol>
   </div>
@@ -164,7 +162,8 @@ section { margin-top: 56px; }
     <p>A scheme counts as confirmed once councillors have approved it, or approved an investment programme or strategy that includes it. Many still need a final design, traffic orders or money after that. Where a scheme is built in parts, each part has its own line under the scheme’s name.</p>
     <p>Powderhall and the North Bridge stay blue to the end of the chart because councillors have never confirmed them and there is no date for building.</p>
     <p>Most of the original finish dates come from the <a href="https://www.spokes.org.uk/wp-content/uploads/2024/12/241220-CEC-Cllr-Booth-delays.pdf">council’s answer to a councillor’s question</a> in December 2024. They are the council’s first estimates, some made before it had approved a design. Years like 2016/17 are financial years, so the triangle sits at the end of that March.</p>
-    <p>The delay runs from the original finish date to the end of the main building work, or to now if the scheme is paused. Where the council gave a year or a range of years, I counted from the end of it, and delays of two years or more are rounded to the nearest year. A gap in the delay column means I didn’t find an original date for that scheme or part.</p>
+    <p>The delay runs from the council’s first finish date to the end of the main building work, using the last part for schemes built in parts. For schemes not finished, it uses the council’s latest date, which could change. Where the council gave a year or a range of years, I counted from the end of it, and years are rounded down. A plus sign means the scheme is paused, so there’s no finish date to count to and I counted to now.</p>
+    <p>A gap in the delay column doesn’t mean a scheme is on time. Either I didn’t find a first date, the council says there wasn’t a fixed one, or it was for something different. The first dates were estimates, and many depended on money the council didn’t yet have.</p>
     <p>The building dates come from the <a href="https://www.edinburgh.gov.uk/cycling-walking-projects-1/active-travel-improvements">council’s active travel programme</a> of December 2026. It gives only when building starts and ends, so the other dates come from committee papers, council news, consultation pages and the cycling campaign Spokes.</p>
     <p>First proposed and first discussed are the earliest I could find, so the real dates may be earlier. Where only a year is known, the number sits in the middle of that year.</p>
     <p>The council rarely says when snagging, the fixing of faults after building, is finished. The tram route along Leith Walk and Picardy Place is the only one with a target, so other schemes shown as finished may still have faults.</p>
@@ -243,22 +242,22 @@ function stages(s, p) {
 // When the whole scheme, or this part of it, finishes. For a scheme in parts that is its last part.
 const finish = (s, p) => p.steps[7] || s.parts.slice(1).map(q => q.steps[7]).sort((a, b) => a.date < b.date ? 1 : -1)[0];
 
-// How far the finish is from the first date the council gave, or null. Paused schemes are counted up to now.
+// How far the finish is from the first date the council gave, or null where the two can't be fairly compared.
+// Years are rounded down, so a delay is never overstated. Paused schemes are counted up to now.
 function delay(s, p) {
-  if (!p.original || !p.original.date) return null;
+  if (!p.original || p.original.compare !== "yes") return null;
   const paused = p.work.some(w => w.kind === "paused"), ends = finish(s, p);
   const from = monthEnd(p.original.date), to = paused ? NOW : monthEnd(ends.date), months = Math.round((to - from) * 12);
-  return { from, to, long: months < 24 ? `${months} months late` : `${Math.round(months / 12)} years late`, state: paused ? "so far, paused" : soon(ends) ? "expected" : "opened" };
+  const long = months < 24 ? `${months} months` : `${Math.floor(months / 12)}${paused ? "+" : ""} years`;
+  const now = paused ? "Now paused." : `${soon(ends) ? "Now planned for" : "Finished"} ${showStep(ends)}.`;
+  return { from, to, long, text: `First planned for ${p.original.label}. ${now}` };
 }
 
-// "Due Jan 2029, first due 2016/17"
-function dueLine(s, p) {
-  const was = p.original && p.original.date ? p.original.label : "";
-  const ends = finish(s, p);
-  if (Object.values(p.steps).some(isOut)) return "";
-  if (p.work.some(w => w.kind === "paused")) return was && "First due " + was;
-  if (!ends.date) return "";
-  return (soon(ends) ? "Due " : p.work.some(w => w.kind === "faults") ? "Opened " : "Finished ") + showStep(ends) + (was ? ", first due " + was : "");
+// How far a part has got. The dates are on the chart and in the detail.
+function progress(p) {
+  if (Object.values(p.steps).some(isOut)) return "Taken out";
+  if (!soon(p.steps[7])) return "Finished";
+  return soon(p.steps[6]) ? "Not started" : p.work.some(w => monthStart(w.start) <= NOW && monthEnd(w.end) > NOW) ? "Being built" : "Partly built";
 }
 
 STEPS.forEach((name, i) => {
@@ -305,7 +304,7 @@ function detail(s) {
 
 function lateCell(s, p) {
   const box = el("div", "late"), d = delay(s, p);
-  if (d) box.append(el("b", "", d.long), el("small", "", d.state));
+  if (d) box.append(d.long);
   return box;
 }
 
@@ -322,7 +321,7 @@ function buildChart() {
     name.setAttribute("aria-expanded", "false");
     const title = el("b"), cut = s.scheme.lastIndexOf(" ") + 1;
     title.append(s.scheme.slice(0, cut), el("span", "last", s.scheme.slice(cut)));   // keeps the arrow with the last word
-    name.append(title, el("small", "", [s.state, dueLine(s, whole)].filter(Boolean).join(". ")));
+    name.append(title, el("small", "", s.state));
     row.append(name, plot, lateCell(s, whole)); item.append(row); $("chart").append(item);
     const toggle = () => {
       const old = item.querySelector(".detail");
@@ -334,7 +333,7 @@ function buildChart() {
     lanes.push({ s, p: whole, plot });
     s.parts.slice(1).forEach(p => {
       const line = el("div", "row part"), label = el("div", "sub"), bars = el("div", "plot");
-      label.append(el("span", "", p.part), el("small", "", dueLine(s, p) || "Taken out"));
+      label.append(el("span", "", p.part), el("small", "", progress(p)));
       line.append(label, bars, lateCell(s, p)); item.append(line);
       bars.addEventListener("click", toggle);
       lanes.push({ s, p, plot: bars });
@@ -390,7 +389,7 @@ function draw() {
     if (d) {
       const line = at(el("span", "delay"), d.from);
       line.style.width = pct(d.to) - pct(d.from) + "%";
-      hover(line, `${d.long}, ${d.state}`, `Original finish date: ${p.original.label}.`);
+      hover(line, `Delay: ${d.long}`, d.text);
       plot.append(line);
       const was = at(el("span", "was"), monthEnd(p.original.date));
       hover(was, "Original finish date: " + p.original.label, p.original.note);
@@ -424,7 +423,7 @@ function buildTable() {
     columns.forEach(n => {
       const m = p.steps[n], o = p.original;
       if (n === "was") tr.append(el("td", o && o.date ? "" : "none", o ? o.label || "none given" : ""));
-      else if (n === "late") { const d = delay(s, p); tr.append(el("td", "", d ? `${d.long}, ${d.state}` : "")); }
+      else if (n === "late") { const d = delay(s, p); tr.append(el("td", "", d ? d.long : "")); }
       else tr.append(m ? el("td", !m.date ? "none" : isOut(m) ? "removed" : "", showStep(m)) : el("td"));
     });
     body.append(tr);
