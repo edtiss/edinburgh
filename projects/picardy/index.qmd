@@ -57,7 +57,7 @@ smooth <- map_dfr(yrs, function(y) {
 ojs_define(picardy_days = transmute(yd, year = as.character(year), d2000 = format(date_2000), date = format(date), count),
            picardy_smooth = smooth,
            picardy_years = as.character(yrs),
-           picardy_cols = unname(jco[seq_along(yrs)]))
+           picardy_cols = unname(pal[c("blue_light", "yellow", "grey", "red_light", "blue_mid", "olive")])[seq_along(yrs)])
 ```
 
 ::: {.ojs-chart}

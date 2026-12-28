@@ -114,10 +114,10 @@ edmap_embed <- function(name, height = 760, fill = FALSE, root = "../..") {
 #   sets = list(
 #     list(name = "2026",
 #          layers = list(
-#            edmap_layer(lat, lon, r_m, fill = "maroon", alpha = .6, html = popup_html),
-#            edmap_layer(lat, lon, r_m2, fill = "maroon", alpha = 1, html = popup_html2)),
+#            edmap_layer(lat, lon, r_m, fill = "red", alpha = .6, html = popup_html),
+#            edmap_layer(lat, lon, r_m2, fill = "red", alpha = 1, html = popup_html2)),
 #          rank = list(list(label = "Street", tag = "120", lat = .., lon = ..)))
-#   ), legend = list(list(colour = "maroon", label = "Total demand")), areas = edmap_areas(wards)
+#   ), legend = list(list(colour = "red", label = "Total demand")), areas = edmap_areas(wards)
 #
 # fill_dark / stroke_dark (and colourDark in a legend item) replace the colours when
 # the reader is in dark mode, so circles stay strong on the dark base map.

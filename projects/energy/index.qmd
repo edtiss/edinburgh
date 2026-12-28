@@ -25,8 +25,8 @@ by_source <- p |> group_by(source) |> summarise(v = sum(percent), .groups = "dro
 share <- function(k) round(by_source$v[by_source$source == k])
 rng <- function(k) paste0(round(min(s[[k]])), " to ", round(max(s[[k]])), "%")
 # the same colours as the interactive map
-fuel_cols <- c("Wind" = ed_s[1], "Nuclear" = ed_s[2], "Gas" = ed_s[3], "Biomass & waste" = "var(--ed-olive)",
-               "Solar" = ed_s[6], "Storage" = "var(--ed-blue-dark)", "Hydro" = ed_s[4], "Other" = ed_other)
+fuel_cols <- c("Wind" = ed_s[1], "Nuclear" = ed_s[2], "Gas" = ed_harm, "Biomass & waste" = "var(--ed-olive)",
+               "Solar" = "var(--solar)", "Storage" = "var(--ed-blue-grey)", "Hydro" = "var(--ed-blue-light)", "Other" = ed_other)
 p$g <- ifelse(p$source %in% names(fuel_cols), p$source, "Other")
 ```
 
@@ -54,6 +54,7 @@ edchart_bars(f$g, m, colours = fuel_cols[f$g], key = "", end = paste0(round(f$v)
 
 ```{=html}
 <style>
+:root { --solar: var(--ed-red-light); } body.quarto-dark { --solar: var(--ed-white); }   /* as on the map */
 /* on a phone each row becomes a short entry: the name, its figures on one line, then the notes */
 @media (max-width: 575.98px) {
   main div.with-notes table, main .with-notes tbody { display: block; overflow: visible; }

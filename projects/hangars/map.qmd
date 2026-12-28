@@ -26,11 +26,11 @@ wards <- st_read(file.path(dir, "wards.geojson"), quiet = TRUE)
 
 ```{r map}
 #| output: false
-# JCO colours (R/edtiss_style.R). Dark mode swaps in lighter JCO shades where the light-mode
-# one would vanish on the dark map (edmap_layer's *_dark): navy -> light blue, dark red -> red.
-cols <- list(demand = pal[["maroon"]], demand_dk = "#FFFFFF", filled = pal[["blue"]], filled_dk = pal[["blue_light"]],
+# JCO colours (R/colours.R). Dark mode swaps in brighter JCO shades where the light-mode
+# one would vanish on the dark map (edmap_layer's *_dark).
+cols <- list(demand = pal[["red"]], demand_dk = pal[["red_light"]], filled = pal[["blue"]], filled_dk = pal[["blue_mid"]],
              edge = "#ffffff", edge_dk = "#1b1d20",
-             req = pal[["yellow"]], reqline = pal[["yellow_dark"]])
+             req = pal[["yellow"]], reqline = pal[["olive"]])
 m_per <- 50 / 12          # metres of circle radius per person
 clean <- function(x) trimws(gsub("\\s+", " ", gsub("\\s*\\(CHP[^)]*\\)", "", x)))
 num <- function(x) format(round(x), big.mark = ",")

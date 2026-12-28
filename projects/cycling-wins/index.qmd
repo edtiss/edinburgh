@@ -45,16 +45,12 @@ data_from <- "Live bus positions, 8 to 18 December 2026"
 [Map of bicycle against bus &rarr;](map.html){.btn}
 :::
 
-```{=html}
-<style>:root{--traffic:var(--ed-maroon)} body.quarto-dark{--traffic:#C8443A}</style>
-```
-
 ```{r hours-chart}
 X <- function(h) sprintf("%.1f", 40 + (h - 6) / 17 * 520); Y <- function(m) sprintf("%.1f", 230 - m / 32 * 210); tk <- c(0, 10, 20, 30)
 grid <- paste0('<line x1="40" x2="560" y1="', Y(tk), '" y2="', Y(tk), '" stroke="currentColor" stroke-opacity=".15"/><text x="32" y="', as.numeric(Y(tk)) + 4, '" text-anchor="end">', tk, '</text>', collapse = "")
 ax <- c(6, 9, 12, 15, 18, 21, 23); axis <- paste0('<text x="', X(ax), '" y="250" text-anchor="middle">', clock(ax), '</text>', collapse = "")
-all <- rbind(data.frame(mode = "bus", hours), data.frame(mode = "bike", hour = 6:23, min3 = f$bike)); cols <- c(bus = "var(--traffic)", bike = ed_s[1]); nm <- c(bus = "Bus, including stops", bike = "Bicycle")
-fill <- paste0('<path d="M', paste(X(hours$hour), Y(pmax(hours$min3, f$bike)), sep = ",", collapse = " L"), " L", X(23), ",", Y(f$bike), " L", X(6), ",", Y(f$bike), 'Z" fill="var(--traffic)" fill-opacity=".12"/>')
+all <- rbind(data.frame(mode = "bus", hours), data.frame(mode = "bike", hour = 6:23, min3 = f$bike)); cols <- c(bus = ed_harm, bike = ed_s[1]); nm <- c(bus = "Bus, including stops", bike = "Bicycle")
+fill <- paste0('<path d="M', paste(X(hours$hour), Y(pmax(hours$min3, f$bike)), sep = ",", collapse = " L"), " L", X(23), ",", Y(f$bike), " L", X(6), ",", Y(f$bike), 'Z" fill="var(--ed-harm)" fill-opacity=".12"/>')
 lines_ <- paste(vapply(names(cols), function(w) { d <- all[all$mode == w, ]
   paste0('<polyline points="', paste(X(d$hour), Y(d$min3), sep = ",", collapse = " "), '" fill="none" stroke="', cols[[w]], '" stroke-width="3" stroke-linejoin="round"/>',
          paste0('<circle cx="', X(d$hour), '" cy="', Y(d$min3), '" r="7" fill="transparent"><title>', nm[[w]], " at ", clock(d$hour), ": ", round(d$min3), ' minutes</title></circle>', collapse = "")) }, ""), collapse = "")
@@ -72,7 +68,7 @@ svg <- paste0('<svg viewBox="0 0 590 258" style="width:100%;height:auto;font-siz
 `r say("door", bus = round(door$bus), bicycle = round(door$bicycle), walk = round(door$walk), wait = round(door$wait), ride = round(door$ride))`
 
 ```{r door-chart}
-edchart_groups(paste(trips$band, ifelse(trips$band == "Under 1", "mile", "miles")), cbind("Bicycle" = trips$bicycle, "Bus, with walking and waiting" = trips$bus), say("chart_door"), say("chart_door_sub"), "census, Bus Open Data Service timetables and OpenStreetMap", colours = c(ed_s[1], "var(--traffic)"), format = function(v) round(v))
+edchart_groups(paste(trips$band, ifelse(trips$band == "Under 1", "mile", "miles")), cbind("Bicycle" = trips$bicycle, "Bus, with walking and waiting" = trips$bus), say("chart_door"), say("chart_door_sub"), "census, Bus Open Data Service timetables and OpenStreetMap", colours = c(ed_s[1], ed_harm), format = function(v) round(v))
 ```
 
 `r say("ride", share = paste0(round(100 * door$ride_only), "%"))`

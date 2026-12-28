@@ -5,9 +5,11 @@ $web-font-path: "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400
 $body-bg: $ed-dark-page;
 $body-color: $ed-dark-text;
 $primary: $ed-blue-light;
-$success: $ed-olive;          // UChicago olive
-$info: $ed-yellow;             // UChicago orange
+$success: $ed-olive;          // JCO olive
+$info: $ed-yellow;             // JCO yellow
 $link-color: $ed-blue-light;
+$callout-color-note: $ed-blue-mid;
+$callout-color-important: $ed-red-light;
 $navbar-bg: $ed-dark-page;
 $navbar-padding-y: .5rem;      // the same in light and dark, so the bar does not jump
 $navbar-fg: $ed-dark-text;
@@ -55,14 +57,14 @@ $code-block-bg: $ed-dark-panel;
 
 // key facts: the rule above each card in a soft grey, not white
 .evidence { border-top-color: #A8A8A8; }
-.evidence .topic { color: #E87C77; }
+.evidence .topic { color: var(--ed-harm-text); }
 
 // grouped menus: each project name is a small heading, with its pages indented under it
 .navbar .dropdown-menu .dropdown-header { font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #A8A8A8; padding: .45rem 1rem .1rem; }
 .navbar .dropdown-menu .dropdown-header ~ li > .dropdown-item { padding-left: 1.75rem; }
 
 // newspaper front page, dark
-.front .kicker { color: #E87C77; }
+.front .kicker { color: var(--ed-harm-text); }
 .front .stand { color: #A8A8A8; }
 .minor-grid .minor-head { color: #A8A8A8; }
 

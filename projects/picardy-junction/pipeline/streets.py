@@ -1,7 +1,7 @@
 # The streets around Picardy Place, from OpenStreetMap (projects/picardy/data/picardy_streets.json), and how to draw them.
 import json,math,collections,re
 PAL=dict(re.findall(r'(\w+):"(#\w{6})"',open('assets/colours.js').read().split('}')[0]))   # the site's colours, set in R/colours.R
-BL,YE,MA=PAL['blue'],PAL['yellow'],PAL['maroon']   # cycle track or path; road; cars, or no legal route
+BL,YE,MA=PAL['blue'],PAL['yellow'],PAL['red']   # cycle track or path; road; cars, or no legal route
 import matplotlib;matplotlib.use('Agg');import matplotlib.pyplot as plt
 plt.rcParams['font.family']=['Inter','DejaVu Sans'];plt.rcParams['figure.constrained_layout.h_pad']=.12
 d=json.load(open('projects/picardy/data/picardy_streets.json'))['elements']

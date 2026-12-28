@@ -47,7 +47,7 @@ timetables <- "Bus Open Data Service timetables, December 2026"; census <- "cens
 :::
 
 ```{=html}
-<style>:root{--mid:var(--ed-blue-light)} body.quarto-dark{--ed-harm:#C8443A;--mid:#A9CBD9} .zone-table table{width:100%}.zone-table td:not(:first-child),.zone-table th:not(:first-child){text-align:right}</style>
+<style>.zone-table table{width:100%}.zone-table td:not(:first-child),.zone-table th:not(:first-child){text-align:right}</style>
 ```
 
 ## `r say("heading_slow")`

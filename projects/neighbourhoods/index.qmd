@@ -61,9 +61,9 @@ toggle <- function(keys, colour, id) {
 ```{=html}
 <style>
 .panel-tabset .nav-item .nav-link { border-bottom: 4px solid var(--tab, transparent); }
-.panel-tabset .nav-item:nth-child(1) { --tab: var(--ed-blue); } .panel-tabset .nav-item:nth-child(2) { --tab: var(--ed-yellow); }
-.panel-tabset .nav-item:nth-child(3) { --tab: var(--ed-maroon); } .panel-tabset .nav-item:nth-child(4) { --tab: var(--ed-olive); }
-.panel-tabset .nav-item:nth-child(5) { --tab: #4A6990; }
+.panel-tabset .nav-item:nth-child(1) { --tab: var(--ed-s1); } .panel-tabset .nav-item:nth-child(2) { --tab: var(--ed-yellow); }
+.panel-tabset .nav-item:nth-child(3) { --tab: var(--ed-s3); } .panel-tabset .nav-item:nth-child(4) { --tab: var(--ed-olive); }
+.panel-tabset .nav-item:nth-child(5) { --tab: var(--ed-blue-grey); }
 .mode-pick { display: flex; gap: .5rem; margin-bottom: .5rem; }
 .mode-pick label { border: 1px solid currentColor; border-radius: 4px; padding: .2rem .8rem; cursor: pointer; opacity: .65; }
 .mode-pick label:has(input:checked) { opacity: 1; font-weight: 600; }

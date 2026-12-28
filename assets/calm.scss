@@ -22,7 +22,7 @@ body.calm {
   // the notice on unfinished work: one line, no box
   .wip { font-size: .9rem; margin: 0 0 1.6rem; }
   .wip p { margin: 0; }
-  .wip-label, .wip strong { color: var(--ed-maroon); font-weight: 600; margin-right: .35em; }
+  .wip-label, .wip strong { color: var(--ed-harm-text); font-weight: 600; margin-right: .35em; }
 
   // "Also published" and similar notes sit at the foot, without its rule
   .elsewhere { border: 0; padding: 0; }
@@ -32,7 +32,7 @@ body.calm {
   .edc-copy { top: 0; right: 0; }
   .panel-tabset > .tab-content { border: 0; padding: 1rem 0 0; }
 }
-body.calm.quarto-dark :is(.wip-label, .wip strong) { color: #E87C77; }
+body.calm.quarto-dark :is(.wip-label, .wip strong) { color: var(--ed-harm-text); }
 // Copy shows when the chart is pointed at or reached by keyboard; touch screens always show it
 @media (hover: hover) {
   body.calm .edc-copy { opacity: 0; transition: opacity .12s; }

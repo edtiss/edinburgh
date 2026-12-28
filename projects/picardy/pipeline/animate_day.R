@@ -37,7 +37,7 @@ if (!clock) { message("No hourly counts; spreading the day evenly."); hourly <- 
 # the hours scaled to the daily total (they normally match exactly)
 hourly <- diff(c(0, round(cumsum(hourly) * day$count / sum(hourly))))
 source("R/colours.R")                                                # the site's colours
-col <- c(counter = pal[["blue"]], york = pal[["yellow"]], road = pal[["maroon"]])
+col <- c(counter = pal[["blue"]], york = pal[["yellow"]], road = pal[["red"]])
 
 pts <- function(p) lapply(p, function(s) matrix(as.numeric(unlist(strsplit(sub("Z$", "", sub("^M", "", s)), "[L ]"))), ncol = 2, byrow = TRUE))
 
@@ -133,12 +133,12 @@ draw_weather <- function(t) {
   if (!nrow(drops)) return(invisible())
   if (snow) {
     r <- move(drops, wx$wind, 28)
-    points(r$x, r$y, pch = 16, cex = 1.5, col = "#5B8FA8AA")
+    points(r$x, r$y, pch = 16, cex = 1.5, col = "#7AA6DCAA")
   } else {
     r <- move(drops, wx$wind * 3, 170)
     vx <- wx$wind * 3 * wind[1]; vy <- wx$wind * 3 * wind[2] + 170; v <- sqrt(vx^2 + vy^2)
     long <- if (wx$sky == "drizzle") 6 else 11
-    segments(r$x, r$y, r$x - long * vx / v, r$y - long * vy / v, col = "#155F8344", lwd = 2.5)
+    segments(r$x, r$y, r$x - long * vx / v, r$y - long * vy / v, col = "#003C6744", lwd = 2.5)
   }
 }
 # ---- design: header and footer on paper, map between them, nothing written over the riders ----
@@ -205,8 +205,8 @@ strokes <- function(p, colour, w) for (m in pts(p)) lines(m, col = colour, lwd =
 rect(0, 0, width, height, col = paper, border = NA)
 # only buildings, streets and cycle lanes: no greenery, pavements or tram lines
 shapes(land, "#EFEFEF")
-strokes(road, "#F4F4F4", 6.5); strokes(lane, "#5B8FA844", 3.4)
-label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 23 / 12, col = "#58593FB0", font = 1, family = sans)
+strokes(road, "#F4F4F4", 6.5); strokes(lane, "#7AA6DC44", 3.4)
+label <- function(lon, lat, t, turn = 0) text(px(lon), py(lat), toupper(t), srt = -turn, cex = 23 / 12, col = "#3B3B3BB0", font = 1, family = sans)
 label(-3.18548, 55.95722, "Leith Walk", -40); label(-3.18786, 55.95650, "York Place", -14)
 label(-3.18712, 55.95574, "Leith Street")
 label(-3.18560, 55.95622, "Omni Centre")

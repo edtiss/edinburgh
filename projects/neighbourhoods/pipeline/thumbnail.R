@@ -4,7 +4,7 @@ local({
   a <- read.csv("projects/neighbourhoods/data/output_areas.csv")
   for (m in c("light", "dark")) {
     dark <- m == "dark"
-    cols <- if (dark) c(pal[["yellow"]], pal[["grey"]], pal[["blue_light"]]) else c(pal[["maroon"]], "#D6D6CE", pal[["blue"]])
+    cols <- if (dark) c(pal[["yellow"]], pal[["grey"]], pal[["blue_light"]]) else c(pal[["red"]], "#D6D6CE", pal[["blue"]])
     both <- rbind(data.frame(a[, c("lon", "lat")], share = a$basic_walking / a$households, mode = "Walking"),
                   data.frame(a[, c("lon", "lat")], share = a$basic_walking_or_cycling / a$households, mode = "Cycling"))
     both$mode <- factor(both$mode, c("Walking", "Cycling"))

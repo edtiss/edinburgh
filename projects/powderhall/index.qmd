@@ -72,7 +72,7 @@ ph <- rose[1, ]; rb <- rose[2, ]
 
 ```{r roseburn-chart}
 edchart_bars(rose$path, cbind(`By bike` = rose$cyclists, `On foot` = rose$on_foot), end = vapply(rose$all_users, fmt, ""),
-             colours = unname(jco_names[c("blue", "yellow")]), format = function(v) fmt(v),
+             colours = ed_s[1:2], format = function(v) fmt(v),
              title = say("chart_roseburn"), subtitle = say("chart_roseburn_sub"), source = "2022 census, OpenStreetMap")
 ```
 
