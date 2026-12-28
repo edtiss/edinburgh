@@ -25,7 +25,7 @@ people live within a five-minute walk
 @@ intro
 A disused railway runs from Restalrig Road to St Mark's Park. As a new walking and cycling route, it would pass behind Meadowbank, with key links at Leith Walk, Easter Road and Abbeyhill, and join up with the existing (and extensive) north Edinburgh path network.
 
-The path would be safer and more pleasant than cycling and walking on the road network. However, the council does not own the line yet, and has been negotiating with Network Rail for several years to obtain it. Converting it into a path is expected to cost between £10 million and £15 million, representing 1% or less of the council's annual budget and lasting for posterity.
+The path would be safer and more pleasant than cycling and walking on the road network. However, the council does not own the line yet, and has been negotiating with Network Rail for several years to obtain it. The council's 2023 study put the cost of converting it into a path at up to £8.4 million. It has since been reported as £10 million to £15 million, although the council says it hasn't made a new estimate. Either way, that is 1% or less of the council's annual budget, and the path would last for posterity.
 
 @@ heading_places
 Getting to places
