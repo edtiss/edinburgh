@@ -101,7 +101,7 @@ The number of buses comes from the [national timetable data](https://data.bus-da
 
 The time that buses lose comes from seven weekdays of live bus positions in December, scaled up to a five-day week. It compares how long buses take between 6.30am and 10pm with how long they take late at night.
 
-The simpler junction is drawn to scale, using the widths in [national guidance for England](https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf): 3.2 metres for each traffic lane and 3 metres for a two-way cycle track.
+The simpler junction is drawn to scale and checked against the council's [Edinburgh Street Design Guidance](https://www.edinburgh.gov.uk/downloads/file/30957/all-factsheets-published-to-date-march-2022). The two-way cycle track is 3 metres wide and the one-way tracks are 2 metres, which is what the guidance suggests for [busy cycle routes](https://www.edinburgh.gov.uk/downloads/file/24958/c4-segregated-cycle-tracks-hard-segregation). The pedestrian crossings are between 10 and 15 metres long, and at that length the guidance prefers people to be able to [cross in one go](https://www.edinburgh.gov.uk/downloads/file/24966/g4-crossings-version-1-2). Each traffic lane is 3.2 metres wide, so two lanes come to 6.4 metres, just short of the 6.5 metres that the guidance asks for where [buses pass each other](https://www.edinburgh.gov.uk/downloads/file/24984/pt-1-designing-for-public-transport). The lanes would need to be around 5 centimetres wider.
 
 @@ heading_limits
 Limitations

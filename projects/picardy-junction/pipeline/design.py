@@ -1,5 +1,5 @@
 # The rebuilt junction, drawn to scale over today's kerbs from OpenStreetMap (osm.py), with checks that it fits.
-# New lanes are 3.2 m and the new two-way cycle track 3 m, from LTN 1/20. No traffic has been modelled. Run from the top folder:
+# New lanes are 3.2 m and the new two-way cycle track 3 m, checked against the Edinburgh Street Design Guidance (C4, G4, PT1). No traffic has been modelled. Run from the top folder:
 # python projects/picardy-junction/pipeline/design.py
 import sys
 sys.path.insert(0,'projects/picardy-junction/pipeline')
