@@ -1,5 +1,5 @@
 ---
-words-version: 934e72ba2489de6312fe8d335d503fc0
+words-version: df3be772b3212b4d82bde091861a13bc
 title: "The Elm Row loophole"
 pagetitle: "The Elm Row loophole"
 subtitle: "How a street in the middle of Edinburgh ended up with free parking, no loading bays and no disabled parking."
