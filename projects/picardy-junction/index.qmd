@@ -1,8 +1,8 @@
 ---
-words-version: ec145d56441015be9b9c73b4106fa8ff
+words-version: fc9180d62d4fd67fb87525c818f0a3ad
 title: "The Picardy pickle"
 pagetitle: "The Picardy pickle"
-subtitle: "How Picardy Place ended up so difficult to get through."
+subtitle: "How the most notorious junction in Edinburgh ended up being such a pain to navigate."
 date: 2026-12-12
 body-classes: calm
 categories: [Cycling, Walking]
@@ -14,10 +14,6 @@ description: "How many sets of lights it takes to get through Picardy Place on f
 source("R/words.R")
 say <- words("picardy-junction")
 ```
-
-::: wip
-[Draft]{.wip-label} `r say("warning")`
-:::
 
 `r say("intro")`
 
@@ -149,5 +145,6 @@ say <- words("picardy-junction")
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Streets and crossings: © OpenStreetMap contributors (ODbL)
+- Bus delays: live bus positions, data provided by City of Edinburgh Council
 - Traffic on Leith Street: road traffic statistics for 2025, Department for Transport (OGL)
 :::

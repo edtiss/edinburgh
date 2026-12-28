@@ -60,6 +60,7 @@ def inset(P,k,d0,d1,w,t):   # a bay beside the road, with sloping ends
     c,o=LineString(side(P,k-w/2 if k>0 else k+w/2)),LineString(side(P,k+w/2 if k>0 else k-w/2));f=lambda l,d:l.interpolate(d).coords[0]
     return Polygon([f(c,d0),*[f(c,d) for d in np.linspace(d0,d1,9)],f(o,d1-t),*[f(o,d) for d in np.linspace(d1-t,d0+t,9)]]).buffer(0)
 BUSBAY=inset(LK,-6.4,9.5,26.5,3.2,2.5)                     # moved about 15 metres from today's stop
+BUSBAY2=inset(LK,9.6,13,30,3.2,2.5)                    # a new stop opposite, on the tram stop side
 VANBAY=inset(NA,3.05,30,44,2.8,2)                       # loading, where the old north road joined Leith Walk
 OLDCYC=CYCLE.difference(Polygon([(-85,-9),(-85,-17),(-60,-30),(-33,-49),(-33,-86),(-11.5,-86),(-8.6,-82),(-7.4,-72),(-8,-52),(13,0),(17,-3),(40,12),(20,32),(-90,25)]))
 TRK=[(C_YP,CYC),(C_X,CYC),(C_IN,2),(C_OUT,2)]
@@ -83,13 +84,13 @@ def lights(a,b):
 IN={'LW':('O','N'),'YP':('W','C'),'LS':('C','O'),'BS':('N','W')}
 NM={'LW':'Leith Walk','YP':'York Place','LS':'Leith Street','BS':'Broughton Street'}
 def checks():
-    v=box(VIEW[0],VIEW[2],VIEW[1],VIEW[3]);a,b=TODAY.intersection(v).area,ROAD.union(BUSBAY).intersection(v).area;z=ZONE.buffer(3)
+    v=box(VIEW[0],VIEW[2],VIEW[1],VIEW[3]);a,b=TODAY.intersection(v).area,ROAD.union(BUSBAY).union(BUSBAY2).intersection(v).area;z=ZONE.buffer(3)
     print('road space in view: today %.0f m2, rebuilt %.0f m2 (%+.0f%%); in the part that changes: %.0f and %.0f m2'%(a,b,100*(b/a-1),TODAY.intersection(z).area,ROAD.union(BUSBAY).intersection(z).area))
     lm=sum(l.intersection(z).length*float(t.get('lanes',1)) for l,t in MAIN);new=unary_union([l.buffer(.05) for l in MV.values()])
     print('lane length today in that part: %.0f m'%lm)
     x=LINESU.difference(ROAD);print('lanes outside the drawn road: %.0f m2'%x.area,[(round(q.centroid.x),round(q.centroid.y),round(q.area)) for q in getattr(x,'geoms',[x]) if q.area>2])
     x=ROAD.difference(ZONE.buffer(3)).difference(TODAY.buffer(.8));print('kerbs moved outside the rebuilt part: %.0f m2'%x.area,[(round(q.centroid.x),round(q.centroid.y),round(q.area)) for q in getattr(x,'geoms',[x]) if q.area>2])
-    for n,g in(('road',ROAD),('cycle track',CT),('bus bay',BUSBAY),('loading bay',VANBAY)):print(' ',n,'over building %.1f m2, over cycle track %.1f m2, to building %.1f m'%(g.intersection(BLD).area,0 if n=='cycle track' else g.intersection(CT).area,g.distance(BLD)))
+    for n,g in(('road',ROAD),('cycle track',CT),('bus bay',BUSBAY),('bus bay opposite',BUSBAY2),('loading bay',VANBAY)):print(' ',n,'over building %.1f m2, over cycle track %.1f m2, to building %.1f m'%(g.intersection(BLD).area,0 if n=='cycle track' else g.intersection(CT).area,g.distance(BLD)))
     x=ROAD.intersection(CT);print('  road/track overlap at',[(round(q.centroid.x),round(q.centroid.y),round(q.area,1)) for q in getattr(x,'geoms',[x]) if q.area>.3])
     print('loading bay inside today\'s road: %.0f%%'%(100*VANBAY.intersection(TODAY).area/VANBAY.area),'length %.0f'%LineString(VANBAY.minimum_rotated_rectangle.exterior.coords[1:3]).length)
     print('new cycle track to building %.1f m, to bus bay %.1f m; short road to tram track %.1f m'%(C_YP.buffer(1.5).distance(BLD),C_YP.buffer(1.5).distance(BUSBAY),LINESU.intersection(box(-57,-40,-22,0)).distance(RAIL.buffer(1.6))))
@@ -102,9 +103,9 @@ def checks():
                 if R<r:r,w=R,q
         print('  %-36s tightest curve %3.0f m at (%d,%d)'%(' to '.join(k),r,*w))
     for P,n in PX:l=LineString(P);print('  crossing: %-46s road to cross %.1f m, end to end %.1f m'%(n,l.intersection(ROAD).length,l.length))
-    print('bus stop moves %.0f m'%math.dist(NEWBUS[-1][:2],(-62,-29)));print('trees in the way:',len(lost()));print('room to queue on the short road, each lane: %.0f m'%(LineString(LK).length-8))
+    print('new stop opposite to tram track %.1f m, to west tram crossing %.1f m'%(BUSBAY2.distance(RAIL.buffer(1.6)),BUSBAY2.distance(LineString(TX[0][0]))));print('bus stop moves %.0f m'%math.dist(NEWBUS[-2][:2],(-62,-29)));print('trees in the way:',len(lost()));print('room to queue on the short road, each lane: %.0f m'%(LineString(LK).length-8))
     for n,g in {'York Place in':(YA,YB),'Broughton Street in':(B1,B2),'short road':(E1,E2,WI,WO),'Leith Walk lights':(L1[6:8],L2[6:8],L3[6:8],NBX[:2]),'Leith Walk out':(NA[5:],NB[5:]),'Leith Street':(N1,N2),'Leith Street out':(S1,S2)}.items():print('  lanes on %-20s %d, closest centres %.1f m'%(n,len(g),min(LineString(x).distance(LineString(y)) for i,x in enumerate(g) for y in g[i+1:])))
-lost=lambda:[t for t in TREES if Point(t).within(unary_union([ROAD,CT,BUSBAY]).buffer(1)) and Point(t).within(ZONE.buffer(6))]
+lost=lambda:[t for t in TREES if Point(t).within(unary_union([ROAD,CT,BUSBAY,BUSBAY2]).buffer(1)) and Point(t).within(ZONE.buffer(6))]
 def counts():
     ev=[];rows=[]
     for s in NM:
@@ -118,7 +119,7 @@ def counts():
     print('driving %.2f'%(sum(car.values())/12),car);print('cycling %.2f'%(sum(bike.values())/12),bike)
     print('waiting points at road crossings:',len(PX))
 BUS=[(*p,0) for p,t in PTS if t.get('highway')=='bus_stop' and VIEW[0]<p[0]<VIEW[1] and VIEW[2]<p[1]<VIEW[3]]
-NEWBUS=[b for b in BUS if math.dist(b[:2],(-62,-29))>6]+[(*LineString(side(LK,-9.3)).interpolate(18).coords[0],1)]
+NEWBUS=[b for b in BUS if math.dist(b[:2],(-62,-29))>6]+[(*LineString(side(LK,-9.3)).interpolate(18).coords[0],1),(*LineString(side(LK,12.6)).interpolate(21.5).coords[0],1)]
 dash=dict(c='w',lw=1,zorder=2.8);dd=dict(ls=(0,(4,3)),**dash);bl=dict(c='#8a8d55',lw=1,zorder=2.8);bd=dict(ls=(0,(4,3)),**bl)   # darker on Broughton Street's pale yellow
 def blue(a,l,w,road):   # where a track crosses a road: blue surface with white dashes, from kerb to kerb
     patch(a,l.buffer(w/2,cap_style=2).intersection(road),'#8fb0ff',z=3.2)
@@ -128,12 +129,10 @@ def blue(a,l,w,road):   # where a track crosses a road: blue surface with white 
             if q.length>1:a.plot(*q.xy,c='w',lw=1.5,ls=(0,(1.3,1)),zorder=3.3)
 def new_map(a):
     ground(a,ROAD,CT,WALK_,lost())
-    patch(a,BUSBAY,C['road'],C['redge'],.7,2.02);patch(a,VANBAY,'#fff3b0',C['redge'],.7,2.9)
+    patch(a,BUSBAY,C['road'],C['redge'],.7,2.02);patch(a,BUSBAY2,C['road'],C['redge'],.7,2.02);patch(a,VANBAY,'#fff3b0',C['redge'],.7,2.9)
     for l,w in TRK[1:]:blue(a,l,w,ROAD)
     for l,D_ in((C_IN,(8,18)),(C_OUT,(7,24,41))):
         for d in D_:arrow(a,l,d)
-    for P in(B1,B2):   # box where cyclists wait ahead of the traffic
-        l=curve(P);d=l.project(Point(-85.4,16.5));a.fill(*LineString([l.interpolate(d-5.2+.5*i).coords[0] for i in range(10)]).buffer(1.35,cap_style=2).exterior.xy,fc='#c9d8ff',ec='none',zorder=2.6)
     ln=lambda P,k,**q:a.plot(*curve(side(P,k)).xy,**q)
     ln(E2,1.6,**dd);ln(WI,1.6,**dash);ln(WO,1.6,**dd);ln(LSN,0,**dd);ln(LSS[1:],0,**dd);ln(LSC[1:],0,**dash);ln(LWC[:8],[0]*5+[.4,.8,.8],**dd);ln(LWC[5:8],[-2.3,-2.4,-2.4],**dd);ln(LWC[5:8],[-5.3,-5.7,-5.7],**dash);ln(YPC,0,**dd);ln(LWM,0,**dd);ln(OS,2.75,**bd);ln(OS,-.3,**bl)
     for P,o,g in[(YA,6,26),(YB,6,26),(YPW,8,26),(B1,18,24),(B2,18,24),(BN,14,26),(L1,46,26),(L2,46,26),(NA[4:],22,26),(NB[4:],22,26),(N1,6,30),(N2,6,30),(S1,17,60),(S2,17,60),(E1,10,14),(E2,10,14),(WI[::-1],6,14),(WO[::-1],6,14)]:
@@ -141,7 +140,7 @@ def new_map(a):
         for d in np.arange(o,l.length-8,g):arrow(a,l,d)
     for P,_ in PX:stripes(a,P)
     for P,_ in TX:stripes(a,P,'#8D9697',False)
-    for P,x,y in[(YA,-104,-1),(YB,-103.4,-4.2),(B1,-87.9,23.2),(B2,-90.3,22),(E1,-20.5,-21.3),(E2,-21.2,-24.5),(WI,-50.4,-21.3),(WO,-51.2,-24.4),(N1,-17.4,-57),(N2,-14.2,-57),(L1,24.5,5),(L2,22.4,7.4),(L3,20.3,9.6)]:
+    for P,x,y in[(YA,-104,-1),(YB,-103.4,-4.2),(B1,-86.3,19.9),(B2,-88.6,18.4),(E1,-20.5,-21.3),(E2,-21.2,-24.5),(WI,-50.4,-21.3),(WO,-51.2,-24.4),(N1,-17.4,-57),(N2,-14.2,-57),(L1,24.5,5),(L2,22.4,7.4),(L3,20.3,9.6)]:
         l=curve(P);d=l.project(Point(x,y));p,q=l.interpolate(d),l.interpolate(d+.1);bar(a,p.x,p.y,math.degrees(math.atan2(q.y-p.y,q.x-p.x)))
     q=VANBAY.centroid;a.text(q.x-19,q.y-1,'Loading\nbay',ha='center',va='center',fontsize=8,zorder=7,color='#1b2127');a.plot([q.x-13,q.x-1],[q.y-.8,q.y],c='#1b2127',lw=.7,zorder=7)
     finish(a,LAB,NEWBUS)

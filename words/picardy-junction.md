@@ -5,16 +5,13 @@ Each piece starts with a line beginning @@ . Leave those lines as they are.
 The Picardy pickle
 
 @@ subtitle
-How Picardy Place ended up so difficult to get through.
-
-@@ warning
-Experimental: this is based on the number of traffic lights on each route, as I have no data on how long people wait. The simpler junction near the end is only a rough idea of mine.
+How the most notorious junction in Edinburgh ended up being such a pain to navigate.
 
 @@ intro
-Most people in Edinburgh will have waited at the lights at Picardy Place at some point. Getting through the junction can take up to three sets of lights on foot and five by bicycle, bus or car, and there is no way into Broughton Street from the cycle network if you are coming from Leith Walk or York Place.
+Getting through Picardy Place can take up to three sets of lights on foot and five by bicycle, bus or car, and there is no way into Broughton Street from the cycle network if you are coming from Leith Walk or York Place.
 
 @@ heading_today
-How difficult is it?
+How awkward is it?
 
 @@ today
 To find out just how awkward the junction is, I counted the sets of lights on every journey between Leith Walk, Leith Street, York Place and Broughton Street, and on the way to the tram stop. This is how many it takes on average:
@@ -33,7 +30,7 @@ Cycling from Leith Walk to Leith Street is easy, as the cycle track avoids the l
 
 The painted cycle lane into Broughton Street can only be reached from the road. Cyclists coming from Leith Walk or York Place therefore have to leave the cycle track before the junction and go round the triangle with the traffic, through four or five sets of lights.
 
-Buses and cars go through the most lights, because the one-way triangle often sends them the long way round. Going between Broughton Street and York Place takes five sets of lights in either direction. Drivers from York Place aren't allowed to turn left into Broughton Street, so they have to go almost all the way round the triangle first. Most bus routes run between Leith Walk and Leith Street, which takes three sets of lights in one direction and four in the other. This affects a lot of people: around 3,000 buses a day pass through Picardy Place, carrying more than 100,000 passengers, according to [a council report from 2018](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf).
+Buses and cars go through the most lights, because the one-way triangle often sends them the long way round. Going between Broughton Street and York Place takes five sets of lights in either direction. Drivers from York Place aren't allowed to turn left into Broughton Street, so they have to go almost all the way round the triangle first. Most bus routes run between Leith Walk and Leith Street, which takes three sets of lights in one direction and four in the other. In total, buses lose around 75 hours a week on Picardy Place compared with late at night, and a further 120 hours on Leith Street, based on [my analysis of live bus data](../bus-speeds/index.qmd).
 
 @@ heading_maps
 Every route through the junction
@@ -45,22 +42,22 @@ The maps show every route, with each set of lights numbered. For cycling, blue i
 How did it end up like this?
 
 @@ why
-The layout dates back to the arrival of the trams. In 2007, the council approved a new junction at Picardy Place so that trams could run through it without being delayed, and a three-sided version was [in the plans by 2009](https://www.spokes.org.uk/2017/08/picardy-re-think/). The island in the middle was set aside for a hotel that had to leave the old St James Centre, and it stayed in the design even after the hotel operator took compensation instead.
+The layout dates back to the arrival of the trams. In 2007, the council approved a new junction at Picardy Place so that trams could run through it without being delayed, and a three-sided version was [in the plans by 2009](https://www.spokes.org.uk/2017/08/picardy-re-think/). The island in the middle was set aside for a hotel that had to leave the old St James Centre, and it stayed in the design even after the hotel operator took compensation instead. In retrospect, this looks like a serious error.
 
 In 2014, the council considered a simpler Y-shaped junction with more space outside the cathedral, but decided that it would carry less traffic, need much wider roads and delay buses. Two years later, the triangle became part of a deal between the council, the Scottish Government and the developer of the St James Quarter. The deal was worth up to £61.4 million, including around £14 million for Picardy Place.
 
 This meant that the design was already in a contract when the council asked the public about it in September 2017. Almost 700 people responded, and the council then made the island smaller and improved the crossings and cycle tracks. However, it said that any fundamental change would put the deal at risk, and in January 2018 councillors [voted nine to two](https://theedinburghreporter.co.uk/2018/01/picardy-place-decision-is-not-the-final-word/) against a Green proposal to reconsider.
 
-One of the main arguments for the triangle was that it would keep buses moving, although the council's own modelling found that delays to buses would be similar to before. The council has also said that the layout could be changed in future, for example by removing a traffic lane. Most of this history comes from [the same report](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf).
+One of the main arguments for the triangle was that it would keep buses moving, although the council's own modelling found that delays to buses would be similar to before. The council has also said that the layout could be changed in future, for example by removing a traffic lane. Most of this history comes from [a council report from January 2018](https://static1.squarespace.com/static/58ee7239b8a79b050d3b8c25/t/5a696824f9619adf795221bb/1516857410917/Item_4.1___Redevelopment_of_Picardy_Place.pdf).
 
 @@ heading_design
 Time for a re-think?
 
 @@ design
-One option would be to replace the triangle with a single short road south of the tram stop. The road north of the tram stop could then be removed, so that people could walk from the shops to the tram without crossing a road.
+One rough idea of mine, which isn't a council proposal, would be to replace the triangle with a single short road south of the tram stop and remove the road to the north, which would make the junction easier to get around however you are travelling.
 
 @@ design_key
-Cycle tracks are shown in pale blue, or darker blue where they cross a road, and the pale blue box on Broughton Street is where cyclists would wait. Black stripes are pedestrian crossings, and grey stripes are places to cross the tram tracks. White bars show where traffic stops, and arrows show the direction of each lane. B marks a bus stop, with the one that has moved shown in maroon, and green dots are existing trees. The kerbs, buildings and cycle tracks are from OpenStreetMap.
+Cycle tracks are shown in pale blue, or darker blue where they cross a road. Black stripes are pedestrian crossings, and grey stripes are places to cross the tram tracks. White bars show where traffic stops, and arrows show the direction of each lane. B marks a bus stop, with new or moved stops shown in maroon, and green dots are existing trees. The kerbs, buildings and cycle tracks are from OpenStreetMap.
 
 @@ cycling
 This would mean fewer sets of lights for everyone, and cyclists could get into Broughton Street from the cycle network:
@@ -83,6 +80,8 @@ Method
 I drew the cycle routes by hand and matched them to the roads, cycle tracks and signals in OpenStreetMap. Walking routes are those with the fewest crossings, starting from either side of each street, and bus and car routes follow the one-way streets and banned turns in OpenStreetMap. I checked the lanes and crossings against aerial photos from Google Maps, and left out a crossing north of the Omni Centre that is in OpenStreetMap but doesn't exist.
 
 Every set of lights on a route is counted, whether or not it is likely to be red, and lights that change together are counted once. Pedestrian crossings over the tram tracks are left out, as are the lights at Greenside Row for cyclists and drivers. Each journey has equal weight in the averages, and where there are two ways to cycle I use the one with fewer lights.
+
+The time that buses lose comes from seven weekdays of live bus positions in December, scaled up to a five-day week. It compares how long buses take between 6.30am and 10pm with how long they take late at night.
 
 The simpler junction is drawn to scale, using the widths in [national guidance for England](https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf): 3.2 metres for each traffic lane and 3 metres for a two-way cycle track.
 
