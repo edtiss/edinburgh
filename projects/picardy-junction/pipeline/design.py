@@ -50,10 +50,10 @@ LINESU=unary_union([l.buffer(LANE/2,cap_style=2) for l in MV.values()])
 KEEP=TODAY.difference(ZONE)
 ROAD=unary_union([LINESU.intersection(ZONE.buffer(3)),KEEP,LineString([(-34,-73),(-19,-74.3)]).buffer(2.4,cap_style=2)]).buffer(1.5).buffer(-2.3).buffer(.8).difference(BLD)
 ROAD=unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>(110 if Polygon(h).within(ZONE.buffer(4)) else 5)]) for q in getattr(ROAD,'geoms',[ROAD]) if q.area>50])
-C_YP=curve([(-88,-14.8),(-83,-14.5),(-77.5,-17),(-72,-22.5),(-65,-29),(-55,-33.8),(-45,-37.2),(-38,-40.8),(-31,-44.6),(-25,-47.6),(-20.5,-48.5)])
+C_YP=curve([(-88,-14.3),(-82.5,-13.7),(-77,-15.9),(-71.5,-21.5),(-65,-29),(-55,-33.8),(-45,-37.2),(-38,-40.8),(-31,-44.6),(-25,-47.6),(-20.5,-48.5)])
 C_X=LineString([(-23,-48.3),(-2.5,-48),(1.8,-47.9)])    # two-way cycle crossing of Leith Street, at the lights
-# into Broughton Street, one way: over York Place beside the pedestrian crossing, round the corner on the pavement, then into the northbound lane
-C_IN=curve([(-90.4,-16.4),(-92,-11),(-94.4,-2.5),(-96.3,4.4),(-96.3,9.5),(-97.6,15.2),(-101,21.6),(-104.6,28),(-106.6,33.5),(-108.6,39.5)])
+# into Broughton Street, one way: over York Place beside the pedestrian crossing and straight into the northbound lane, as the pavement by the church is only about 3 m wide
+C_IN=curve([(-88.6,-16),(-89.4,-10.5),(-90.4,-3),(-90.2,3),(-89.7,8),(-90.6,12.6),(-92,15.4)])
 # out of Broughton Street, one way: along the kerb, beside the new road, square over the tram tracks, then over the road beside the pedestrian crossing
 C_OUT=curve([(-88,17.4),(-84.9,12.9),(-80.6,9.4),(-75,7.2),(-70.3,5),(-67.2,1.8),(-65,-2.4),(-62.6,-6.6),(-59.6,-9.6),(-58,-13.5),(-58.6,-19),(-60,-26),(-60.6,-31.5)])
 def inset(P,k,d0,d1,w,t):   # a bay beside the road, with sloping ends
@@ -132,7 +132,7 @@ def new_map(a):
             e=l.parallel_offset(w/2-.15,k).intersection(ROAD)
             for q in getattr(e,'geoms',[e]):
                 if q.length>1:a.plot(*q.xy,c='w',lw=1.5,ls=(0,(1.3,1)),zorder=3.3)
-    for l,D_ in((C_IN,(8,30,45)),(C_OUT,(12,29,46))):
+    for l,D_ in((C_IN,(8,21)),(C_OUT,(12,29,46))):
         for d in D_:arrow(a,l,d)
     for P in(B1,B2):   # box where cyclists wait ahead of the traffic
         l=curve(P);d=l.project(Point(-89.9,23.7));a.fill(*LineString([l.interpolate(d-5.2+.5*i).coords[0] for i in range(10)]).buffer(1.35,cap_style=2).exterior.xy,fc='#c9d8ff',ec='none',zorder=2.6)
