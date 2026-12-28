@@ -111,7 +111,6 @@ def match(v):
             if path[n]==path[n+2]:del path[n+1:n+3];del kinds[n:n+2];ch=True;break
     if v['to']=='Leith Street' and path[-1]!=S1 and math.dist(XY[path[-1]],XY[S1])<20:path.append(S1);kinds.append((-2,'T',0))
     return P,path,kinds
-BL,RE='#0072BC','#CD4E48'
 def stopset(v,p):
     c=[(n,q) for n,q in enumerate(p) if NT.get(q,{}).get('highway') in('crossing','traffic_signals') or NT.get(q,{}).get('railway') in('tram_level_crossing','tram_crossing')]
     o=[]
@@ -123,30 +122,23 @@ def stopset(v,p):
 LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-50,-140,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
 WAY={('Leith Street','Leith Walk',1):'across the islands',('Leith Street','Leith Walk',2):'on the road',('Broughton Street','Leith Walk',1):'cycle track',('Broughton Street','Leith Walk',2):'on the road'}
 def panel(a,v):
+    if v['none']:   # no legal way to cycle it: a cross at the mouth of Broughton Street
+        base(a,(-118,102,-210,102),LAB);a.plot(-91,17,'o',ms=19,c=RE,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f"To {v['to']}",None);return None
     P,p,k=match(v);o=stopset(v,p);base(a,(-118,102,-210,102),LAB)
-    Q=[XY[q] for q in p];kind=['R' if x[1]=='R' else 'T' for x in k];i=0
-    a.plot(*zip(*Q),c='w',lw=6,zorder=4.8)
-    while i<len(kind):
-        j=i
-        while j<len(kind) and kind[j]==kind[i]:j+=1
-        a.plot(*zip(*Q[i:j+1]),c=BL if kind[i]=='T' else RE,lw=3.8,zorder=5,solid_joinstyle='round',solid_capstyle='round');i=j
-    d=0;nx=10
-    for u,w in zip(Q,Q[1:]):
-        l=math.dist(u,w)
-        while l and nx<=d+l:
-            q=(nx-d)/l;a.plot(u[0]+(w[0]-u[0])*q,u[1]+(w[1]-u[1])*q,marker=(3,0,math.degrees(math.atan2(w[1]-u[1],w[0]-u[0]))-90),ms=4.8,c='w',mec='none',zorder=6);nx+=18
-        d+=l
-    for n,(q,_) in enumerate(o):a.plot(*q,'o',ms=13,c='#1B2127',mec='w',mew=1.1,zorder=8);a.text(*q,str(n+1),color='w',fontsize=8.5,fontweight='bold',ha='center',va='center_baseline',zorder=9)
+    Q=[XY[q] for q in p];kind=['R' if x[1]=='R' else 'T' for x in k]
+    drawroute(a,Q,kind,[q for q,_ in o])
     w=WAY.get((v['from'],v['to'],v['way']))
-    a.set_title(f"To {v['to']}"+(f", {w}" if w else '')+'\n',loc='left',fontsize=12.5,fontweight='bold',pad=4)
-    a.text(0,1.012,(f"{len(o)} set"+('s' if len(o)!=1 else '')+' of lights' if o else 'No lights'),transform=a.transAxes,fontsize=11,color='#444')
+    heading(a,f"To {v['to']}"+(f', {w}' if w else ''),len(o))
     print(v['from'],'>',v['to'],v['way'],len(o),'furthest a marked stop moved: %.0f m'%max([g for _,g in o],default=0));return len(o)
 if __name__=='__main__':
     best={}
     for s in O:
-        I=[v for v in D if v['from']==s and not v['none']];r=(len(I)+1)//2
+        I=[v for v in D if v['from']==s];r=(len(I)+1)//2
         f,ax=plt.subplots(r,2,figsize=(8.2,6.35*r),squeeze=False,layout='constrained')
-        for a,v in zip(ax.flat,I):n=panel(a,v);q=(s,v['to']);best[q]=min(n,best.get(q,99))
+        for a,v in zip(ax.flat,I):
+            n=panel(a,v);q=(s,v['to'])
+            if n is not None:best[q]=min(n,best.get(q,99))
+        for a in ax.flat[len(I):]:a.axis('off')
         f.savefig(f"{OUTDIR}cycle-{s.lower().replace(' ','-')}.png",dpi=170,facecolor='w');plt.close(f)
     f,ax=plt.subplots(1,2,figsize=(8.2,6.35),layout='constrained')
     for a,v in zip(ax,[v for v in D if (v['from'],v['to'])==('Leith Street','Leith Walk')]):panel(a,v)

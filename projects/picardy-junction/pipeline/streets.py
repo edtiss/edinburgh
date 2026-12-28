@@ -23,3 +23,21 @@ def base(a,lim,labels):
     for t,x,y,r in labels:a.text(x,y,t,rotation=r,ha='center',va='center',fontsize=8.5,zorder=4.5,color='#1B2127',bbox=dict(fc='#FCFCF7',ec='none',pad=.6,alpha=.7))
     a.set_xlim(*lim[:2]);a.set_ylim(*lim[2:]);a.set_aspect('equal');a.set_xticks([]);a.set_yticks([])
     for s in a.spines.values():s.set_color('#C9CDC9')
+BL,RE='#0072BC','#CD4E48'   # cycle track or path; road
+def drawroute(a,Q,kind,stops):   # kind: R (road) or T (cycle track) for each leg of the route Q
+    i=0
+    a.plot(*zip(*Q),c='w',lw=6,zorder=4.8)
+    while i<len(kind):
+        j=i
+        while j<len(kind) and kind[j]==kind[i]:j+=1
+        a.plot(*zip(*Q[i:j+1]),c=BL if kind[i]=='T' else RE,lw=3.8,zorder=5,solid_joinstyle='round',solid_capstyle='round');i=j
+    d=0;nx=10
+    for u,w in zip(Q,Q[1:]):
+        l=math.dist(u,w)
+        while l and nx<=d+l:
+            q=(nx-d)/l;a.plot(u[0]+(w[0]-u[0])*q,u[1]+(w[1]-u[1])*q,marker=(3,0,math.degrees(math.atan2(w[1]-u[1],w[0]-u[0]))-90),ms=4.8,c='w',mec='none',zorder=6);nx+=18
+        d+=l
+    for n,q in enumerate(stops):a.plot(*q,'o',ms=13,c='#1B2127',mec='w',mew=1.1,zorder=8);a.text(*q,str(n+1),color='w',fontsize=8.5,fontweight='bold',ha='center',va='center_baseline',zorder=9)
+def heading(a,t,n):   # n: how many sets of lights, or None if the journey can't be made
+    a.set_title(t+'\n',loc='left',fontsize=12.5,fontweight='bold',pad=4)
+    a.text(0,1.012,'No legal route' if n is None else f"{n} set"+('s' if n!=1 else '')+' of lights' if n else 'No lights',transform=a.transAxes,fontsize=11,color='#444')

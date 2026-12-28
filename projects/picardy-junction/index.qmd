@@ -1,12 +1,12 @@
 ---
-words-version: bfbf9e14e64c4c0fcc7ee3880b7b0766
-title: "A simpler Picardy Place could be better for everyone"
-pagetitle: "Picardy Place junction"
-subtitle: "How the junction could look if it were rebuilt around the tram stop."
+words-version: d9491d8c1214d461c6be2660353d25ee
+title: "The Picardy pickle"
+pagetitle: "The Picardy pickle"
+subtitle: "Why Picardy Place is so difficult to get through, and how it ended up like this."
 date: 2026-12-12
 body-classes: calm
 categories: [Cycling, Walking]
-description: "How a simpler Picardy Place could be better for everyone."
+description: "Why Picardy Place is so difficult for pedestrians, cyclists and buses, and how it ended up like this."
 ---
 
 ```{r setup}
@@ -27,11 +27,25 @@ say <- words("picardy-junction")
 
 ![](picardy-today.png){fig-alt="Map of the junction today, from OpenStreetMap, with every lane, crossing, cycle track and bus stop"}
 
-`r say("hard_routes")`
+### `r say("heading_foot")`
+
+`r say("foot")`
+
+![](walk-york-place-leith-street.png){fig-alt="Walking routes between York Place and Leith Street: none to three sets of lights, depending on the side of the road"}
+
+### `r say("heading_bike")`
+
+`r say("bike")`
 
 `r say("hard_routes_road")`
 
 ![](cycle-difficult.png){fig-alt="Two ways to cycle from Leith Street to Leith Walk: across the traffic islands with three sets of lights, and on the road with four"}
+
+### `r say("heading_bus")`
+
+`r say("bus")`
+
+![](drive-difficult.png){fig-alt="Driving from Broughton Street to York Place, almost all the way round the triangle with five sets of lights, and from Leith Street to Leith Walk with four"}
 
 ## `r say("heading_why")`
 
@@ -45,13 +59,7 @@ say <- words("picardy-junction")
 
 `r say("design_key")`
 
-## `r say("heading_change")`
-
 `r say("cycling")`
-
-`r say("walking")`
-
-`r say("driving")`
 
 ## `r say("heading_method")`
 
@@ -67,11 +75,7 @@ say <- words("picardy-junction")
 
 `r say("every_tram")`
 
-### `r say("heading_rebuilt")`
-
-`r say("rebuilt")`
-
-## Maps of the routes today
+## Maps of every route {#route-maps}
 
 `r say("every_key")`
 
