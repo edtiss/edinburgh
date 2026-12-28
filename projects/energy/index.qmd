@@ -54,8 +54,23 @@ edchart_bars(f$g, m, colours = fuel_cols[f$g], key = "", end = paste0(round(f$v)
 
 ```{=html}
 <style>
-/* on a phone the tables slide sideways; keep the notes wide enough to read */
-@media (max-width: 767px) { main .with-notes table :is(th, td):last-child { min-width: 14.5em; } }
+/* on a phone each row becomes a short entry: the name, its figures on one line, then the notes */
+@media (max-width: 575.98px) {
+  main div.with-notes table, main .with-notes tbody { display: block; overflow: visible; }
+  main .with-notes thead { display: none; }
+  main .with-notes tbody tr { display: flex; flex-wrap: wrap; gap: .1rem .9rem; padding: .65rem 0; border-bottom: 1px solid var(--ed-other); }
+  main .with-notes table tbody td { display: block; padding: 0 !important; border: 0; text-align: left !important; background: none; box-shadow: none; }
+  main .with-notes table tbody td:empty { display: none; }
+  main .with-notes table tbody td:first-child { position: static; flex: 0 0 100%; font-weight: 600; font-size: .95rem; }
+  main .with-notes table tbody td:last-child { flex: 0 0 100%; font-size: .9rem; }
+  main .with-notes.stations td:nth-child(3)::after { content: " of power"; }
+  main .with-notes.stations td:nth-child(4)::before { content: "\00a3"; }
+  main .with-notes.stations td:nth-child(4)::after { content: " per MWh"; }
+  main .with-notes.stations td:nth-child(5)::before { content: "Price agreed "; }
+  main .with-notes.upcoming td:nth-child(3)::after { content: " MW"; }
+  main .with-notes.upcoming td:nth-child(5)::before { content: "Grid date "; }
+  main .with-notes.upcoming td:nth-child(6)::before { content: "CfD, \00a3  per MWh: "; }
+}
 </style>
 ```
 
@@ -82,7 +97,7 @@ station_table <- function(d) d |>
 
 `r say("prices")`
 
-::: with-notes
+::: {.with-notes .stations}
 ```{r price-table}
 station_table(bind_rows(main, other))
 ```
@@ -98,7 +113,7 @@ station_table(bind_rows(main, other))
 
 `r say("upcoming")`
 
-::: with-notes
+::: {.with-notes .upcoming}
 ```{r upcoming-table}
 up |> transmute(Project = name, Type = type, MW = sapply(mw, sig2), Stage = stage, `Grid date` = blank(grid_date), `CfD, £ per MWh` = blank(price),
                  Notes = blank(note)) |>

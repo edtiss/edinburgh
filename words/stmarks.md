@@ -28,7 +28,7 @@ Around {walk5} people live within a five-minute walk of the bridge, and {walk15}
 Where the bridge takes people
 
 @@ places
-Around {park} Edinburgh residents could use the bridge to walk or cycle to St Mark's Park.
+Around {park} Edinburgh residents would use the bridge to walk or cycle to St Mark's Park.
 
 The bridge isn't only used to get to the park. Around {tram} people could use it to get to McDonald Road tram stop, {easter} to Easter Road stadium and {fiveways} to the north Edinburgh path network junction at Fiveways.
 
