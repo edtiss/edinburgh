@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edinburgh cycling schemes</title>
+<meta name="claude:search" content="Timeline of Edinburgh's main walking and cycling schemes: a top ten, others planned or delivered, and some that were taken out. Shows when each was first proposed, discussed and approved by the council, designed, funded, built and finished, with sources. Dates as of December 2026.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap">
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #F0F0EC; --panel: #D6D6CE; --ink: #1B2127; --soft: #4F565C; --grid: #D0D0C8;
+  --blue: #155F83; --on-blue: #FFFFFF; --yellow: #FFA319; --wait: #A3A49E;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #222222; --panel: #2E2E2E; --ink: #E8ECEF; --soft: #B4BABF; --grid: #3B3B3B;
+    --blue: #5B8FA8; --on-blue: #14191D; --yellow: #FFA319; --wait: #75777A;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #222222; --panel: #2E2E2E; --ink: #E8ECEF; --soft: #B4BABF; --grid: #3B3B3B;
+  --blue: #5B8FA8; --on-blue: #14191D; --yellow: #FFA319; --wait: #75777A;
+}
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 "Source Sans 3", system-ui, sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; }
+h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(30px, 4.6vw, 46px); max-width: 20ch; }
+h2 { font-size: 25px; }
+p { max-width: 66ch; margin: 14px 0 0; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+.key { margin: 28px 0 0; padding: 18px 20px; background: var(--panel); border-radius: 6px; }
+.key ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 18px; }
+.key li { display: flex; align-items: center; gap: 9px; font-size: 16px; line-height: 1.25; }
+.key .kinds { margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--wait); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; }
+.kinds span.k { display: inline-flex; align-items: center; gap: 8px; }
+.sw { display: inline-block; width: 30px; height: 10px; border-radius: 3px; }
+
+.dot { flex: none; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-size: 13px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; background: var(--blue); color: var(--on-blue); border: 2px solid var(--blue); }
+.dot.planned { background: var(--page); color: var(--ink); }
+.dot.removed { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.dot.plain { background: transparent; color: var(--ink); border-color: var(--ink); }
+.bar.happened, .sw.happened { background: var(--blue); }
+.bar.now, .sw.now { background: var(--yellow); box-shadow: inset 0 0 0 1px var(--ink); }
+.bar.removed { background: var(--wait); }
+.bar.planned, .sw.planned { background: var(--page); box-shadow: inset 0 0 0 2px var(--blue); }
+
+/* chart */
+.scroll { margin-top: 32px; overflow-x: auto; position: relative; }
+.chart { --label: 262px; min-width: 980px; position: relative; }
+.group { padding-top: 6px; }
+.group + .group { margin-top: 34px; }
+.group h2 { position: sticky; left: 0; width: max-content; max-width: var(--view, 100%); padding-bottom: 6px; }
+.axis, .row { display: grid; grid-template-columns: var(--label) 1fr; }
+.axis { height: 28px; }
+.plot { position: relative; margin-right: 22px; }
+.axis .yr { position: absolute; bottom: 4px; transform: translateX(-50%); font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.axis .nowlab { position: absolute; bottom: 4px; transform: translateX(-50%); font-size: 14px; font-weight: 700; background: var(--page); padding: 0 6px; white-space: nowrap; }
+.item { border-top: 1px solid var(--grid); }
+.name { position: sticky; left: 0; z-index: 4; background: var(--page); border: 0; color: inherit; font: inherit; text-align: left; padding: 9px 14px 9px 0; min-height: 52px; cursor: pointer; display: block; width: 100%; }
+.name b { display: block; font-weight: 600; line-height: 1.25; }
+.name small { display: block; font-size: 14px; color: var(--soft); line-height: 1.3; margin-top: 2px; }
+.name:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.name .last { white-space: nowrap; }
+.name .last::after { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 0 3px 8px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.name[aria-expanded="true"] .last::after { transform: rotate(-135deg); margin-bottom: 0; }
+.grid { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+.today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+.wait { position: absolute; height: 2px; background: var(--wait); }
+.stem { position: absolute; width: 2px; margin-left: -1px; background: var(--wait); }
+.bar { position: absolute; height: 12px; border-radius: 3px; }
+.mark { position: absolute; width: 32px; height: 32px; margin: -16px 0 0 -16px; padding: 0; border: 0; background: none; display: grid; place-items: center; cursor: pointer; z-index: 2; font: inherit; }
+.mark .dot { box-shadow: 0 0 0 2px var(--page); }
+.mark:hover, .mark:focus-visible { z-index: 3; }
+.mark:hover .dot { box-shadow: 0 0 0 3px var(--yellow); }
+
+.detail { position: sticky; left: 0; width: var(--view, 100%); padding: 4px 0 22px; }
+.detail p { margin: 0 0 12px; }
+.detail ol { list-style: none; margin: 0; padding: 0; max-width: 940px; }
+.detail li { display: grid; grid-template-columns: 24px 190px 150px 1fr; gap: 4px 12px; padding: 7px 0; border-top: 1px solid var(--grid); font-size: 16px; line-height: 1.4; }
+.detail .none { color: var(--soft); }
+
+#tip { position: fixed; z-index: 20; max-width: 290px; padding: 10px 13px; background: var(--ink); color: var(--page); border-radius: 5px; font-size: 15px; line-height: 1.35; pointer-events: none; }
+#tip b { display: block; }
+
+/* table */
+.tablebox { overflow-x: auto; margin-top: 16px; }
+table { border-collapse: collapse; min-width: 1120px; width: 100%; font-size: 15px; line-height: 1.3; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-top: 1px solid var(--grid); }
+thead th { vertical-align: bottom; border-top: 0; }
+tbody th { font-weight: 600; min-width: 200px; }
+tbody .grp th { padding-top: 22px; font-family: "Source Serif 4", Georgia, serif; font-size: 18px; border-top: 0; }
+td.none { color: var(--soft); }
+td.removed::before { content: "taken out "; color: var(--soft); }
+td.planned::before { content: "due "; color: var(--soft); }
+section { margin-top: 56px; }
+
+@media (max-width: 760px) {
+  main { padding: 26px 16px 48px; }
+  .key { padding: 16px; }
+  .key ol { grid-template-columns: repeat(2, 1fr); gap: 10px 12px; }
+  .axis, .row { grid-template-columns: 1fr; }
+  .chart { min-width: 860px; }
+  .axis > .gap { display: none; }
+  .plot { margin: 0 18px; }
+  .name { width: var(--view, 100%); padding: 10px 0 2px; min-height: 44px; }
+  .detail li { grid-template-columns: 24px 1fr; }
+  .detail li > :nth-child(n+3) { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>How long Edinburgh’s cycling schemes take</h1>
+  <p>Of my top ten cycling schemes, four are open, three are partly built and three haven’t been started. The Roseburn link took nearly nine years to get from the first plan to building work, and George Street, the missing middle of the West East Link, will have taken more than fifteen.</p>
+  <p>Below the top ten are other schemes that are planned or already open, and some that were put in and then taken out. Pick a scheme’s name for its dates and where they came from.</p>
+
+  <div class="key" aria-label="Key">
+    <ol id="steps"></ol>
+    <div class="kinds">
+      <span class="k"><span class="dot">1</span> happened</span>
+      <span class="k"><span class="dot planned">1</span> planned</span>
+      <span class="k"><span class="sw happened"></span> built</span>
+      <span class="k"><span class="sw now"></span> being built now</span>
+      <span class="k"><span class="sw planned"></span> building planned</span>
+      <span class="k"><span class="dot removed">✕</span> taken out</span>
+    </div>
+  </div>
+
+  <div class="scroll" id="scroll" tabindex="0" role="region" aria-label="Timeline of schemes, 2013 to 2035"><div class="chart" id="chart"></div></div>
+
+  <section>
+    <h2>All the dates</h2>
+    <p>“Not found” means the step has probably happened but I couldn’t find a date for it. “Not yet” means it hasn’t happened and the council hasn’t given a date. For schemes that were taken out, the last column gives the date they went, or were voted out.</p>
+    <div class="tablebox" tabindex="0" role="region" aria-label="Table of all dates"><table id="table"></table></div>
+  </section>
+
+  <section>
+    <h2>How to read the dates</h2>
+    <p>The building dates come from the <a href="https://www.edinburgh.gov.uk/cycling-walking-projects-1/active-travel-improvements">council’s active travel programme</a> of December 2026. It gives only when building starts and ends, so the other dates come from committee papers, council news, consultation pages and the cycling campaign Spokes.</p>
+    <p>First proposed and first discussed are the earliest I could find, so the real dates may be earlier. Where only a year is known, the marker sits in the middle of that year. Where a scheme opened before the council closed the project, I used the opening.</p>
+    <p>The council rarely says when snagging, the fixing of faults after building, is finished. I found no such date for any scheme that is open, and only the tram route along Leith Walk and Picardy Place has a target.</p>
+    <p>The top ten is my own pick. I count the West East Link and Leith Connections as one scheme each, but show their parts separately because they are at such different stages. Where a scheme is being built in phases, the bar runs from the start of the first to the end of the last, so there can be gaps in it when nothing is being built.</p>
+  </section>
+</main>
+<div id="tip" role="status" hidden></div>
+
+<script>
+const DATA = /*DATA*/[];
+const STEPS = ["First proposed", "First discussed at council", "Approved by council", "Plans completed", "Funding secured", "Building started", "Main building ended", "Snagging complete"];
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const FROM = 2012.6, TO = 2035, NOW = 2026 + 11.9 / 12;
+const $ = id => document.getElementById(id);
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
+}
+
+// "2024", "2024-03" or "2024-03-20" as a position in years. Vague dates sit mid-year or mid-month.
+function toYear(date) {
+  const [y, m, d] = date.split("-").map(Number);
+  if (!m) return y + 0.5;
+  return y + (m - 1 + (d ? d / 31 : 0.5)) / 12;
+}
+const isOut = m => m.status === "removed";
+const stepName = (m, i) => isOut(m) ? "Taken out" : STEPS[i];
+function show(step) {
+  if (step.label) return step.label;
+  if (!step.date) return step.status;
+  const [y, m, d] = step.date.split("-");
+  return (d ? Number(d) + " " : "") + (m ? MONTHS[m - 1] + " " : "") + y;
+}
+const pct = year => (year - FROM) / (TO - FROM) * 100;
+const host = url => new URL(url).hostname.replace("www.", "");
+
+STEPS.forEach((name, i) => {
+  const li = el("li");
+  li.append(el("span", "dot plain", i + 1), el("span", "", name));
+  $("steps").append(li);
+});
+
+const lanes = [];   // redrawn when the width changes
+function detail(s) {
+  const box = el("div", "detail");
+  box.append(el("p", "", s.summary));
+  const ol = el("ol");
+  s.steps.forEach((m, i) => {
+    const li = el("li"), when = el("span", m.date ? "" : "none", (m.status === "planned" ? "due " : "") + show(m));
+    const more = el("span", "", m.note ? m.note + " " : "");
+    if (m.source) {
+      const a = el("a", "", host(m.source));
+      a.href = m.source; a.target = "_blank"; a.rel = "noopener";
+      more.append(a);
+    }
+    li.append(el("b", "", isOut(m) ? "✕" : i + 1), el("span", "", stepName(m, i)), when, more);
+    ol.append(li);
+  });
+  box.append(ol);
+  return box;
+}
+
+function buildChart() {
+  [...new Set(DATA.map(s => s.group))].forEach(group => {
+    const sec = el("div", "group"), axis = el("div", "axis"), scale = el("div", "plot");
+    for (let y = 2014; y < TO; y += 2) {
+      if (Math.abs(y - NOW) < 1.3) continue;
+      const t = el("span", "yr", y); t.style.left = pct(y) + "%"; scale.append(t);
+    }
+    const now = el("span", "nowlab", "Dec 2026"); now.style.left = pct(NOW) + "%"; scale.append(now);
+    axis.append(el("span", "gap"), scale);
+    sec.append(el("h2", "", group), axis);
+
+    DATA.filter(s => s.group === group).forEach((s, n) => {
+      const item = el("div", "item"), row = el("div", "row"), name = el("button", "name"), plot = el("div", "plot");
+      name.type = "button";
+      name.setAttribute("aria-expanded", "false");
+      const title = el("b"), cut = s.scheme.lastIndexOf(" ") + 1;
+      title.append(s.scheme.slice(0, cut), el("span", "last", s.scheme.slice(cut)));   // keeps the arrow with the last word
+      name.append(title, el("small", "", s.state));
+      row.append(name, plot); item.append(row); sec.append(item);
+      const toggle = open => {
+        const old = item.querySelector(".detail");
+        if (old && !open) old.remove();
+        if (!old && open) item.append(detail(s));
+        name.setAttribute("aria-expanded", String(open));
+      };
+      name.addEventListener("click", () => toggle(!item.querySelector(".detail")));
+      lanes.push({ s, plot, toggle });
+    });
+    $("chart").append(sec);
+  });
+}
+
+function place(node, left, top) { node.style.left = left; node.style.top = top + "px"; return node; }
+
+function draw() {
+  $("chart").style.setProperty("--view", $("scroll").clientWidth + "px");
+  const GAP = 25, TOP = 25, DROP = 25;
+  lanes.forEach(({ s, plot, toggle }) => {
+    plot.replaceChildren();
+    const width = plot.clientWidth;
+    for (let y = 2014; y < TO; y += 2) plot.append(place(el("span", "grid"), pct(y) + "%", 0));
+    plot.append(place(el("span", "today"), pct(NOW) + "%", 0));
+
+    const dated = s.steps.map((m, i) => ({ m, i, at: m.date ? toYear(m.date) : null })).filter(d => d.at);
+    // A year or month on its own shouldn't land after a later step in the same year or month.
+    dated.forEach(d => dated.forEach(e => {
+      if (e.i > d.i && e.m.date.startsWith(d.m.date)) d.at = Math.min(d.at, e.at);
+    }));
+    const start = dated.find(d => d.i === 5), end = dated.find(d => d.i === 6 || isOut(d.m));
+    const first = Math.min(...dated.map(d => d.at)), last = Math.max(...dated.map(d => d.at));
+    const wait = place(el("span", "wait"), pct(first) + "%", TOP - 1);
+    wait.style.width = pct(last) - pct(first) + "%";
+    plot.append(wait);
+
+    if (start) {
+      const until = end ? end.at : start.at;
+      const kind = end && isOut(end.m) ? "removed" : start.m.status === "planned" ? "planned" : until > NOW ? "now" : "happened";
+      const bar = place(el("span", "bar " + kind), pct(start.at) + "%", TOP - 6);
+      bar.style.width = pct(until) - pct(start.at) + "%";
+      if (end) plot.append(bar);
+    }
+
+    // The two ends of the building bar keep the line. Other steps drop below it if they would overlap.
+    const taken = [];
+    const order = [...dated].sort((a, b) => (b.i === 5 || b.i === 6) - (a.i === 5 || a.i === 6) || a.at - b.at || a.i - b.i);
+    let deepest = 0;
+    order.forEach(d => {
+      const x = pct(d.at) / 100 * width;
+      let level = 0;
+      while (taken.some(t => t.level === level && Math.abs(t.x - x) < GAP)) level++;
+      taken.push({ x, level });
+      deepest = Math.max(deepest, level);
+      if (level) {
+        const stem = place(el("span", "stem"), pct(d.at) + "%", TOP);
+        stem.style.height = level * DROP + "px";
+        plot.append(stem);
+      }
+      const mark = place(el("button", "mark"), pct(d.at) + "%", TOP + level * DROP);
+      mark.type = "button";
+      mark.tabIndex = -1;   // the name button gives keyboard users the same dates
+      mark.setAttribute("aria-label", `${s.scheme}: ${stepName(d.m, d.i)}, ${d.m.status === "planned" ? "due " : ""}${show(d.m)}`);
+      mark.append(el("span", "dot " + d.m.status, isOut(d.m) ? "✕" : d.i + 1));
+      mark.addEventListener("pointerenter", () => tip(mark, d));
+      mark.addEventListener("pointerleave", () => { $("tip").hidden = true; });
+      mark.addEventListener("click", () => { $("tip").hidden = true; toggle(true); });
+      plot.append(mark);
+    });
+    plot.style.minHeight = TOP * 2 + deepest * DROP + "px";
+  });
+}
+
+function tip(mark, d) {
+  const t = $("tip"), r = mark.getBoundingClientRect();
+  t.replaceChildren(el("b", "", `${stepName(d.m, d.i)}: ${d.m.status === "planned" ? "due " : ""}${show(d.m)}`), document.createTextNode(d.m.note));
+  t.hidden = false;
+  const left = Math.min(Math.max(8, r.left + r.width / 2 - t.offsetWidth / 2), innerWidth - t.offsetWidth - 8);
+  t.style.left = left + "px";
+  t.style.top = (r.top - t.offsetHeight - 4 > 0 ? r.top - t.offsetHeight - 4 : r.bottom + 4) + "px";
+}
+
+function buildTable() {
+  const head = el("tr"); head.append(el("th", "", "Scheme"));
+  STEPS.forEach((n, i) => head.append(el("th", "", `${i + 1}. ${n}`)));
+  const thead = el("thead"), body = el("tbody"); thead.append(head);
+  let group = "";
+  DATA.forEach(s => {
+    if (s.group !== group) {
+      group = s.group;
+      const g = el("tr", "grp"), th = el("th", "", group); th.colSpan = 9; g.append(th); body.append(g);
+    }
+    const tr = el("tr"), th = el("th", "", s.scheme); th.scope = "row"; tr.append(th);
+    s.steps.forEach(m => tr.append(el("td", m.date ? m.status : "none", show(m))));
+    body.append(tr);
+  });
+  $("table").append(thead, body);
+}
+
+buildChart();
+buildTable();
+draw();
+let last = innerWidth;
+addEventListener("resize", () => { if (innerWidth !== last) { last = innerWidth; draw(); } });
+addEventListener("scroll", () => { $("tip").hidden = true; }, true);
+</script>
+</body>
+</html>
