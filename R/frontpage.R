@@ -23,6 +23,7 @@ front_page <- function(lead = "powderhall") {
     story("housing", "Housing", wards = TRUE, minor = TRUE),
     story("energy", "Energy", map = TRUE),
     story("cars", "Transport", minor = TRUE),
+    story("active-travel", "Transport", minor = TRUE),
     story("bus-speeds", "Transport", map = TRUE, minor = TRUE),
     story("congestion-zone", "Transport", map = TRUE, minor = TRUE),
     story("cycling-wins", "Transport", map = TRUE, minor = TRUE, headline = "For short trips in central Edinburgh, cycling is quicker than the bus"),
