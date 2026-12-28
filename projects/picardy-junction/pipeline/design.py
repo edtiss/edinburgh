@@ -53,9 +53,9 @@ ROAD=unary_union([Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>
 C_YP=curve([(-88,-14.3),(-82.5,-13.7),(-77,-15.9),(-71.5,-21.5),(-65,-29),(-55,-33.8),(-45,-37.2),(-38,-40.8),(-31,-44.6),(-25,-47.6),(-20.5,-48.5)])
 C_X=LineString([(-23,-48.3),(-2.5,-48),(1.8,-47.9)])    # two-way cycle crossing of Leith Street, at the lights
 # into Broughton Street, one way: over York Place beside the pedestrian crossing and straight into the northbound lane, as the pavement by the church is only about 3 m wide
-C_IN=curve([(-88.6,-16),(-89.4,-10.5),(-90.4,-3),(-90.2,3),(-89.7,8),(-90.6,12.6),(-92,15.4)])
+C_IN=curve([(-88.6,-16),(-89.4,-10.5),(-90.4,-3),(-90.3,3),(-89.8,8.6)])
 # out of Broughton Street, one way: along the kerb, beside the new road, square over the tram tracks, then over the road beside the pedestrian crossing
-C_OUT=curve([(-88,17.4),(-84.9,12.9),(-80.6,9.4),(-75,7.2),(-70.3,5),(-67.2,1.8),(-65,-2.4),(-62.6,-6.6),(-59.6,-9.6),(-58,-13.5),(-58.6,-19),(-60,-26),(-60.6,-31.5)])
+C_OUT=curve([(-84.2,12),(-80.8,9.4),(-75,7.2),(-70.3,5),(-67.2,1.8),(-65,-2.4),(-62.6,-6.6),(-59.6,-9.6),(-58,-13.5),(-58.6,-19),(-60,-26),(-60.6,-31.5)])
 def inset(P,k,d0,d1,w,t):   # a bay beside the road, with sloping ends
     c,o=LineString(side(P,k-w/2 if k>0 else k+w/2)),LineString(side(P,k+w/2 if k>0 else k-w/2));f=lambda l,d:l.interpolate(d).coords[0]
     return Polygon([f(c,d0),*[f(c,d) for d in np.linspace(d0,d1,9)],f(o,d1-t),*[f(o,d) for d in np.linspace(d1-t,d0+t,9)]]).buffer(0)
@@ -66,11 +66,8 @@ TRK=[(C_YP,CYC),(C_X,CYC),(C_IN,2),(C_OUT,2)]
 NEWCYC=unary_union([l.buffer(w/2,cap_style=2,join_style=1) for l,w in TRK]+[OLDCYC]).buffer(1.2).buffer(-1.2)      # rounded where tracks meet
 CT=unary_union([q for q in getattr(NEWCYC.difference(ROAD.buffer(.05)),'geoms',[NEWCYC.difference(ROAD.buffer(.05))]) if q.area>2])
 WALK_=unary_union([WALKWAY,ZONE.difference(TRAMS)])
-def square(c,a,b):   # a crossing at c, square to the street from a to b, reaching just past each kerb
-    d=np.subtract(b,a)/math.dist(a,b);n=np.array([-d[1],d[0]]);l=LineString([np.array(c)-n*14,np.array(c)+n*14]).intersection(ROAD)
-    l=min(getattr(l,'geoms',[l]),key=lambda q:q.distance(Point(c)));p,q=(np.array(z) for z in(l.coords[0],l.coords[-1]));u=(q-p)/np.hypot(*(q-p));return [tuple(p-u*.8),tuple(q+u*.8)]
 # pedestrian crossings: line, name
-PX=[([(-100.5,3.6),(-94.6,-17.2)],'York Place'),(square((-91,19.5),OS[-2],OS[-1]),'Broughton Street'),([(-51.2,-11.2),(-55,-26.6)],'Short road'),
+PX=[([(-97.9,5.2),(-92.4,-17)],'York Place'),([(-92,9),(-81.2,14.6)],'Broughton Street'),([(-51.2,-11.2),(-55,-26.6)],'Short road'),
     ([(-21.5,-53.5),(-2,-53.5)],'Leith Street'),([(8.8,9.3),(23,-6.6)],'Leith Walk, by the tram stop')]
 TX=[([(-49.5,9),(-46.3,-6.5)],'west end'),([(10.5,24.5),(12.5,17.2)],'north side'),([(8.6,15),(10.1,9.6)],'south side')]
 TREES=[p for p,t in PTS if t.get('natural')=='tree']
@@ -133,10 +130,10 @@ def new_map(a):
     ground(a,ROAD,CT,WALK_,lost())
     patch(a,BUSBAY,C['road'],C['redge'],.7,2.02);patch(a,VANBAY,'#fff3b0',C['redge'],.7,2.9)
     for l,w in TRK[1:]:blue(a,l,w,ROAD)
-    for l,D_ in((C_IN,(8,21)),(C_OUT,(12,29,46))):
+    for l,D_ in((C_IN,(8,18)),(C_OUT,(7,24,41))):
         for d in D_:arrow(a,l,d)
     for P in(B1,B2):   # box where cyclists wait ahead of the traffic
-        l=curve(P);d=l.project(Point(-89.9,23.7));a.fill(*LineString([l.interpolate(d-5.2+.5*i).coords[0] for i in range(10)]).buffer(1.35,cap_style=2).exterior.xy,fc='#c9d8ff',ec='none',zorder=2.6)
+        l=curve(P);d=l.project(Point(-85.4,16.5));a.fill(*LineString([l.interpolate(d-5.2+.5*i).coords[0] for i in range(10)]).buffer(1.35,cap_style=2).exterior.xy,fc='#c9d8ff',ec='none',zorder=2.6)
     ln=lambda P,k,**q:a.plot(*curve(side(P,k)).xy,**q)
     ln(E2,1.6,**dd);ln(WI,1.6,**dash);ln(WO,1.6,**dd);ln(LSN,0,**dd);ln(LSS[1:],0,**dd);ln(LSC[1:],0,**dash);ln(LWC[:8],[0]*5+[.4,.8,.8],**dd);ln(LWC[5:8],[-2.3,-2.4,-2.4],**dd);ln(LWC[5:8],[-5.3,-5.7,-5.7],**dash);ln(YPC,0,**dd);ln(LWM,0,**dd);ln(OS,2.75,**bd);ln(OS,-.3,**bl)
     for P,o,g in[(YA,6,26),(YB,6,26),(YPW,8,26),(B1,18,24),(B2,18,24),(BN,14,26),(L1,46,26),(L2,46,26),(NA[4:],22,26),(NB[4:],22,26),(N1,6,30),(N2,6,30),(S1,17,60),(S2,17,60),(E1,10,14),(E2,10,14),(WI[::-1],6,14),(WO[::-1],6,14)]:
@@ -144,7 +141,7 @@ def new_map(a):
         for d in np.arange(o,l.length-8,g):arrow(a,l,d)
     for P,_ in PX:stripes(a,P)
     for P,_ in TX:stripes(a,P,'#8D9697',False)
-    for P,x,y in[(YA,-104,-1),(YB,-103.4,-4.2),(B1,-90.8,27.9),(B2,-93.2,26.7),(E1,-20.5,-21.3),(E2,-21.2,-24.5),(WI,-50.4,-21.3),(WO,-51.2,-24.4),(N1,-17.4,-57),(N2,-14.2,-57),(L1,24.5,5),(L2,22.4,7.4),(L3,20.3,9.6)]:
+    for P,x,y in[(YA,-104,-1),(YB,-103.4,-4.2),(B1,-87.9,23.2),(B2,-90.3,22),(E1,-20.5,-21.3),(E2,-21.2,-24.5),(WI,-50.4,-21.3),(WO,-51.2,-24.4),(N1,-17.4,-57),(N2,-14.2,-57),(L1,24.5,5),(L2,22.4,7.4),(L3,20.3,9.6)]:
         l=curve(P);d=l.project(Point(x,y));p,q=l.interpolate(d),l.interpolate(d+.1);bar(a,p.x,p.y,math.degrees(math.atan2(q.y-p.y,q.x-p.x)))
     q=VANBAY.centroid;a.text(q.x-19,q.y-1,'Loading\nbay',ha='center',va='center',fontsize=8,zorder=7,color='#1b2127');a.plot([q.x-13,q.x-1],[q.y-.8,q.y],c='#1b2127',lw=.7,zorder=7)
     finish(a,LAB,NEWBUS)
