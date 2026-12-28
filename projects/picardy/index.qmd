@@ -208,7 +208,6 @@ edchart_bars(c(Mon = "Monday", Tue = "Tuesday", Wed = "Wednesday", Thu = "Thursd
 ```{r weather-data}
 # made by pipeline/weather_page_data.R: rain and wind from the daily model; winter from real counts
 wp <- read_csv(file.path(dir, "weather_page.csv"), show_col_types = FALSE)
-ws <- read_csv(file.path(dir, "weather_seasons.csv"), show_col_types = FALSE)
 ```
 
 `r say("rain", wet = pct(wp$wet_day_pct), rain_days = wp$rain_days_12m, days = wp$days_12m, rain_trips = sig2(wp$rain_year_trips), rain_pct = round(wp$rain_year_pct), wind_pct = round(wp$wind_year_pct), season = round(wp$season_drop_median), season_year = round(wp$season_year_pct))`
@@ -219,7 +218,7 @@ edchart_bars(c("Cold, dark winter months", "Rain", "Wind"), c(wp$season_year_pct
              source = "Cycling Scotland, SEPA, Open-Meteo")
 ```
 
-`r say("dark", dark_hour = pct(hf$dark_hour_pct), season_first = round(first(ws$drop)), season_last = round(last(ws$drop)))`
+`r say("dark", dark_hour = pct(hf$dark_hour_pct))`
 
 `r say("best", best_lo = round(wp$best_lo), best_hi = round(wp$best_hi), trips_lo = sig2(wp$best_trips_lo), trips_hi = sig2(wp$best_trips_hi))`
 

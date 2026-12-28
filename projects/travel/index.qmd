@@ -20,7 +20,7 @@ dir <- "projects/travel/data"
 rd <- function(n) read.csv(file.path(dir, paste0(n, ".csv")))
 air <- rd("airport_years"); st <- rd("station_years"); r <- rd("air_routes"); a <- rd("rail_areas")
 src_air <- "Civil Aviation Authority"; src_rail <- "Office of Rail and Road"; src_both <- paste(src_air, "and", src_rail)
-blue <- "#155F83"; yellow <- "#FFA319"; grey <- "#767676"
+blue <- ed_s[1]; yellow <- ed_s[2]; grey <- ed_other
 mn <- function(v) ifelse(v >= 1e6, paste(sig2(v / 1e6), "million"), sig2(v))
 short <- function(v) vapply(v, function(z) if (z >= 1e6) paste0(sig2(z / 1e6), "m") else if (z >= 1000) paste0(sig2(z / 1000), "k") else sig2(z), "")
 

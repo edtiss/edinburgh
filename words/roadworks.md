@@ -73,7 +73,7 @@ At around eight in ten of the places that had roadworks three or more times, mor
 {lead} In some places, the same organisation has already had roadworks in the last 12 months.
 
 @@ sensitive
-Traffic sensitive streets, shown in red, are those where roadworks are officially expected to cause the most disruption.
+Traffic sensitive streets are those where roadworks are officially expected to cause the most disruption.
 
 @@ tab_jobs
 Jobs

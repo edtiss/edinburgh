@@ -55,6 +55,7 @@ $code-block-bg: $ed-dark-panel;
 
 // key facts: the rule above each card in a soft grey, not white
 .evidence { border-top-color: #A8A8A8; }
+.evidence .topic { color: #E87C77; }
 
 // grouped menus: each project name is a small heading, with its pages indented under it
 .navbar .dropdown-menu .dropdown-header { font-size: .74rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #A8A8A8; padding: .45rem 1rem .1rem; }
