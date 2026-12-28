@@ -1,8 +1,8 @@
 ---
-words-version: 4a04deac904c5da5180ff4b901dda754
+words-version: 894d850ec7b191e95e5d67c4104c8775
 title: "The Picardy pickle"
 pagetitle: "The Picardy pickle"
-subtitle: "Why Picardy Place is so difficult to get through, and how it ended up like this."
+subtitle: "How Picardy Place ended up so difficult to get through."
 date: 2026-12-12
 body-classes: calm
 categories: [Cycling, Walking]
