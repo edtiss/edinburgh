@@ -123,15 +123,16 @@ def counts():
 BUS=[(*p,0) for p,t in PTS if t.get('highway')=='bus_stop' and VIEW[0]<p[0]<VIEW[1] and VIEW[2]<p[1]<VIEW[3]]
 NEWBUS=[b for b in BUS if math.dist(b[:2],(-62,-29))>6]+[(*LineString(side(LK,-9.3)).interpolate(18).coords[0],1)]
 dash=dict(c='w',lw=1,zorder=2.8);dd=dict(ls=(0,(4,3)),**dash);bl=dict(c='#8a8d55',lw=1,zorder=2.8);bd=dict(ls=(0,(4,3)),**bl)   # darker on Broughton Street's pale yellow
+def blue(a,l,w,road):   # where a track crosses a road: blue surface with white dashes, from kerb to kerb
+    patch(a,l.buffer(w/2,cap_style=2).intersection(road),'#8fb0ff',z=3.2)
+    for k in('left','right'):
+        e=l.parallel_offset(w/2-.15,k).intersection(road)
+        for q in getattr(e,'geoms',[e]):
+            if q.length>1:a.plot(*q.xy,c='w',lw=1.5,ls=(0,(1.3,1)),zorder=3.3)
 def new_map(a):
     ground(a,ROAD,CT,WALK_,lost())
     patch(a,BUSBAY,C['road'],C['redge'],.7,2.02);patch(a,VANBAY,'#fff3b0',C['redge'],.7,2.9)
-    for l,w in TRK[1:]:   # where a track crosses a road: blue surface with white dashes, from kerb to kerb
-        patch(a,l.buffer(w/2,cap_style=2).intersection(ROAD),'#8fb0ff',z=3.2)
-        for k in('left','right'):
-            e=l.parallel_offset(w/2-.15,k).intersection(ROAD)
-            for q in getattr(e,'geoms',[e]):
-                if q.length>1:a.plot(*q.xy,c='w',lw=1.5,ls=(0,(1.3,1)),zorder=3.3)
+    for l,w in TRK[1:]:blue(a,l,w,ROAD)
     for l,D_ in((C_IN,(8,21)),(C_OUT,(12,29,46))):
         for d in D_:arrow(a,l,d)
     for P in(B1,B2):   # box where cyclists wait ahead of the traffic
@@ -149,6 +150,13 @@ def new_map(a):
     finish(a,LAB,NEWBUS)
 # today's road crossings, as counted in walking.py
 TODAYX=[[(27.6,41),(26,33.5)],[(11.4,28.6),(13,21.8)],[(14.6,4),(20.6,-4)],[(-57.8,12.6),(-56,3.6)],[(-53.6,-11.4),(-68,-16)],[(-92,9),(-81.2,14.6)],[(-97.6,4.4),(-95.4,-4.5)],[(-85.5,-6),(-83.4,-13.6)],[(-33,-81.5),(-23.5,-82)],[(-17,-83.5),(-6,-84.5)],[(-22.5,-41.5),(-21,-54.5)]]
+# today's cycle crossings and lanes through the junction: line, width. From OpenStreetMap, placed on the red surfacing in the aerial photo where it shows
+TODAYC=[(curve([(-62.5,-11),(-65,-7.5),(-68,-4.4),(-72,-3.2),(-77,-2.6),(-80.3,.4),(-85,6.5)]),1.7),   # past the cathedral into Broughton Street
+ (LineString([(-73,-12.6),(-66,-11),(-53,-7.6)]),2.6),                                             # York Place to the middle
+ (LineString([(-58.1,13.8),(-55.8,2.4)]),4.6),                                                      # north side, shared with pedestrians
+ (curve([(15.5,27.6),(20,27.4),(24.5,26),(28,23),(29.8,19),(30,15),(29.3,11),(29,6)]),1.7),        # north side to the track by the Omni Centre
+ (curve([(9.5,3.6),(12,2.4),(14.6,-.4),(16.2,-3.4),(17.5,-6.5)]),2.6),                             # middle to the Omni Centre
+ (LineString([(-25.2,-41),(-23.6,-58)]),2.4),(LineString([(-32,-76.6),(-22,-76.4)]),2.4),(LineString([(-17,-75.8),(-7,-77.4)]),2.4)]   # over Leith Street
 def old_map(a):
     ground(a,TODAY,CYCLE,WALKWAY)
     for l,t in MAIN:
@@ -161,6 +169,7 @@ def old_map(a):
         if l.length>14:
             for k in range(n):arrow(a,LineString(side(P,(k-(n-1)/2)*3.1)),l.length/2-2)
     for P in(B1,B2,BN):arrow(a,LineString(P),45)
+    for l,w in TODAYC:blue(a,l,w,TODAY)
     for P in TODAYX:stripes(a,P,dots=True)
     finish(a,LAB,BUS)
 if __name__=='__main__':
