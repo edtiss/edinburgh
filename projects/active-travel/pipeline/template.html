@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<base target="_blank">
 <title>The long wait for Edinburgh’s active travel schemes</title>
 <meta name="claude:search" content="Timeline of Edinburgh's main walking and cycling schemes: when each was first proposed, discussed and approved by the council, designed, funded, built and finished, with sources, including some that were taken out. Dates as of December 2026.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -416,6 +417,14 @@ draw();
 let last = innerWidth;
 addEventListener("resize", () => { if (innerWidth !== last) { last = innerWidth; draw(); } });
 addEventListener("scroll", () => { $("tip").hidden = true; }, true);
+
+// On the site this page sits in a frame, and follows the site's light/dark switch (assets/edmap-frames.html).
+if (window.parent !== window) {
+  window.addEventListener("message", e => {
+    if (e.source === window.parent && e.data && ["light", "dark"].includes(e.data.edmapTheme)) document.documentElement.dataset.theme = e.data.edmapTheme;
+  });
+  window.parent.postMessage({ edmapReady: true }, "*");
+}
 </script>
 </body>
 </html>

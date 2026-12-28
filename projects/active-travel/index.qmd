@@ -1,0 +1,19 @@
+---
+title: "The long wait for Edinburgh’s active travel schemes"
+pagetitle: "The long wait for Edinburgh’s active travel schemes"
+subtitle: "When each scheme was proposed, approved, funded and built, what it costs and how late it is."
+date: 2026-12-28
+page-layout: full
+toc: false
+body-classes: map-page
+categories: [Cycling, Walking]
+description: "A timeline of Edinburgh's main walking and cycling schemes, with what each one costs and how late it is."
+resources:
+  - timeline.html
+---
+
+<!-- timeline.html is built from data/ by pipeline/build.py. The edmap-frame class makes it follow the site's light/dark switch. -->
+
+```{=html}
+<iframe src="timeline.html" class="edmap-frame" title="Timeline of Edinburgh's active travel schemes" style="display:block;width:100%;height:calc(100vh - 90px);min-height:520px;border:0"></iframe>
+```
