@@ -1,9 +1,11 @@
-"""Build projects/active-travel/timeline.html from the four CSVs in data/.
+"""Build projects/active-travel/timeline.html from the CSVs in data/.
 
 schemes.csv         one row per scheme, with who approves it
 milestones.csv      the eight steps, with a part name where a scheme is built in parts
 work.csv            when each part is built, in place or paused
 original_dates.csv  the finish date the council first gave
+costs.csv           costs as first given, and the year of those prices
+price_index.csv     the Treasury's GDP deflator (October 2026), used to put costs into 2026 prices
 
 Run from anywhere:  python3 projects/active-travel/pipeline/build.py
 """
@@ -29,7 +31,7 @@ for s in schemes:
 
 def lane(row):
     """The scheme itself, or one of its parts, in the order they first appear."""
-    return by_name[row.pop("scheme")]["parts"].setdefault(row.pop("part"), {"steps": {}, "work": [], "original": None})
+    return by_name[row.pop("scheme")]["parts"].setdefault(row.pop("part"), {"steps": {}, "work": [], "original": None, "cost": None})
 
 
 for m in rows("milestones.csv"):
@@ -38,6 +40,14 @@ for w in rows("work.csv"):
     lane(w)["work"].append(w)
 for o in rows("original_dates.csv"):
     lane(o)["original"] = o
+
+index = {r["year"]: float(r["gdp_deflator_2025_100"]) for r in rows("price_index.csv")}
+for c in rows("costs.csv"):
+    assert c["source"], c
+    where = by_name[c["scheme"]]["parts"][c["part"]]   # fails on a name that isn't in the other files
+    if c["amount"]:
+        c["now"] = float(c["amount"]) * index["2026"] / index[c["price_year"]]
+    where["cost"] = c
 
 for s in schemes:
     parts = s["parts"]

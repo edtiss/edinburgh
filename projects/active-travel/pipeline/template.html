@@ -53,7 +53,7 @@ a { color: inherit; text-underline-offset: 3px; }
 
 /* chart */
 .chart { --label: 300px; margin-top: 30px; }
-.axis, .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 84px; }
+.axis, .row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr) 86px 80px; }
 .axis { position: sticky; top: 0; z-index: 6; background: var(--page); height: 50px; }
 .plot { position: relative; margin-right: 18px; }
 .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -101,7 +101,7 @@ section { margin-top: 56px; }
   main { padding: 26px 16px 48px; }
   .key { padding: 16px; }
   .key ol { grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
-  .axis, .row { grid-template-columns: minmax(0, 1fr) auto; }
+  .axis, .row { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 14px; }
   .axis .latelab { display: none; }
   .plot { grid-column: 1 / -1; order: 1; }
   .late { text-align: right; padding-top: 8px; }
@@ -121,7 +121,7 @@ section { margin-top: 56px; }
 <main>
   <h1>How long Edinburgh’s cycling schemes take</h1>
   <p>The route from the Meadows to the Union Canal was first planned for 2016/17 and is now planned for January 2029. For 22 cycling schemes, or parts of them, I found a first finish date that can be fairly compared with the actual or latest one. None has kept to it.</p>
-  <p>The column on the right shows the delay for those. The schemes are in the order they were first proposed, with the Queensferry Crossing, a road bridge, at the top for comparison. Pick a name for its dates and where they came from.</p>
+  <p>The columns on the right show the cost in 2026 prices and the delay. The schemes are in the order they were first proposed, with the Queensferry Crossing, a road bridge, at the top for comparison. Pick a name for its dates and where they came from.</p>
 
   <div class="key" aria-label="Key">
     <div class="kinds">
@@ -140,9 +140,10 @@ section { margin-top: 56px; }
   <div class="chart" id="chart" role="region" aria-label="Timeline of schemes, 2007 to 2035"></div>
 
   <section>
-    <h2>How to read the dates</h2>
+    <h2>How to read the chart</h2>
     <p>Confirmed means councillors have approved the scheme, or a wider programme that includes it. Many still need a final design or funding arrangements after that.</p>
     <p>The delay is calculated from the council’s first estimated finish date. It runs to when the work was finished, or is now due to finish, and includes snagging where there’s a date for it. Years are rounded down, and a plus sign means the scheme is paused. A gap means I didn’t find a first date I could fairly compare, not that the scheme is on time.</p>
+    <p>Costs are adjusted to 2026 prices with the <a href="https://www.gov.uk/government/statistics/gdp-deflators-at-market-prices-and-money-gdp-october-2026-budget">Treasury’s measure of inflation</a>. For schemes that aren’t finished they are the latest estimates I found. Many date from 2021, and building costs have probably risen faster than that since. A gap means I didn’t find a separate figure.</p>
     <p>Building dates are from the <a href="https://www.edinburgh.gov.uk/cycling-walking-projects-1/active-travel-improvements">council’s December 2026 programme</a>, and most first finish dates are from a <a href="https://www.spokes.org.uk/wp-content/uploads/2024/12/241220-CEC-Cllr-Booth-delays.pdf">council answer in December 2024</a>. The rest are the earliest I could find, so some schemes may go back further.</p>
     <p>Small schemes and most of the council’s paused ones are left out.</p>
   </section>
@@ -260,6 +261,8 @@ function stepList(s, p) {
   });
   const o = p.original;
   if (o) add("▼", "Original finish date", o.label || "none given", o.date, o.note, o.source);
+  const c = p.cost;
+  if (c) add("£", "Cost in 2026 prices", costNow(c) || "no separate figure", costNow(c), costNow(c) ? costText(c) : c.note, c.source);
   return ol;
 }
 
@@ -283,6 +286,25 @@ function detail(s) {
   return box;
 }
 
+// "£1.9bn", "£25m" or "£4.4m", rounded to what the estimates can bear.
+function pounds(n) {
+  const m = n / 1e6;
+  return m >= 1000 ? `£${(m / 1000).toFixed(1)}bn` : m >= 9.95 ? `£${Math.round(m)}m` : `£${Number(m.toFixed(1))}m`;
+}
+const costNow = c => c && c.now ? c.label || pounds(c.now) : null;
+function costText(c) {
+  const then = Number(c.amount), given = then >= 1e9 ? `£${then / 1e9}bn` : then >= 1e6 ? `£${Number((then / 1e6).toFixed(1))}m` : `£${Math.round(then / 1000)},000`;
+  return (c.price_year === "2026" ? "" : `${given} in ${c.price_year} prices. `) + c.note;
+}
+function costCell(p) {
+  const box = el("div", "late cost"), text = costNow(p.cost);
+  if (text) {
+    box.append(text.replace(" to £", "–"));
+    hover(box, `Cost in 2026 prices: ${text}`, costText(p.cost));
+  }
+  return box;
+}
+
 function lateCell(s, p) {
   const box = el("div", "late"), d = delay(s, p);
   if (d) box.append(d.long);
@@ -292,7 +314,7 @@ function lateCell(s, p) {
 const lanes = [];   // the numbers are placed again when the width changes
 function buildChart() {
   const axis = el("div", "axis"), scale = el("div", "plot");
-  axis.append(el("div", "gap"), scale, el("div", "latelab", "Delay"));
+  axis.append(el("div", "gap"), scale, el("div", "latelab", "Cost"), el("div", "latelab", "Delay"));
   $("chart").append(axis);
   lanes.axis = scale;
 
@@ -303,7 +325,7 @@ function buildChart() {
     const title = el("b"), cut = s.scheme.lastIndexOf(" ") + 1;
     title.append(s.scheme.slice(0, cut), el("span", "last", s.scheme.slice(cut)));   // keeps the arrow with the last word
     name.append(title, el("small", "", s.state));
-    row.append(name, plot, lateCell(s, whole)); item.append(row); $("chart").append(item);
+    row.append(name, plot, costCell(whole), lateCell(s, whole)); item.append(row); $("chart").append(item);
     const toggle = () => {
       const old = item.querySelector(".detail");
       if (old) old.remove(); else item.append(detail(s));
@@ -315,7 +337,7 @@ function buildChart() {
     s.parts.slice(1).forEach(p => {
       const line = el("div", "row part"), label = el("div", "sub"), bars = el("div", "plot");
       label.append(el("span", "", p.part), el("small", "", progress(p)));
-      line.append(label, bars, lateCell(s, p)); item.append(line);
+      line.append(label, bars, costCell(p), lateCell(s, p)); item.append(line);
       bars.addEventListener("click", toggle);
       lanes.push({ s, p, plot: bars });
     });
