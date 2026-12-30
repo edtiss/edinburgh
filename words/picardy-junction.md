@@ -71,7 +71,31 @@ Time for a re-think?
 One rough idea of mine, which isn't a council proposal, would be to replace the triangle with a single short road south of the tram stop and remove the road to the north, which would make the junction easier to get around however you are travelling.
 
 @@ design_key
-Cycle tracks are shown in pale blue, or darker blue where they cross a road. Black stripes are pedestrian crossings, and grey stripes are places to cross the tram tracks. White bars show where traffic stops, and arrows show the direction of each lane. B marks a bus stop, with new or moved stops shown in red and dashed yellow lines where the buses would stop, and green dots are existing trees. The kerbs, buildings and cycle tracks are from OpenStreetMap.
+White bars show where traffic stops, and arrows show the direction of each lane. The kerbs, buildings and cycle tracks are from OpenStreetMap.
+
+@@ key_track
+Cycle track
+
+@@ key_cross
+Cycle track crossing a road
+
+@@ key_zebra
+Pedestrian crossing
+
+@@ key_tram
+Place to cross the tram tracks
+
+@@ key_bus
+Bus stop
+
+@@ key_new
+New or moved bus stop
+
+@@ key_box
+Where buses would stop
+
+@@ key_tree
+Existing tree
 
 @@ cycling
 This would mean fewer sets of lights for everyone, and cyclists could get into Broughton Street from the cycle network:

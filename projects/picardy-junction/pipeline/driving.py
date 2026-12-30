@@ -30,23 +30,18 @@ def go(a,b):
         seen.add((w,u))
         for v,l in G[u]:
             if v!=w and (w,u,v) not in BAN:n+=1;heapq.heappush(h,(d+l,n,u,v,p+[v]))
-if __name__=='__main__':
-    tot=[]
+def panels():   # {(from, to): [a map]}
+    tot=[];out={}
     for s in O:
         for t in O:
             if s==t:continue
-            p=[xy(q) for q in go(A[s],Z[t])];on=[k for k,v in SETS.items() if any(math.dist(q,c)<1.5 for q in p for c in v)]
-            if t=='Broughton Street':on=[k for k in on if k!='Broughton Street']   # same sequence as the lights before it
-            tot.append(len(on));print(s,'>',t,len(on),on)
-    LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-47,-100,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
-    for s in O:   # a picture for each starting street
-        f,ax=plt.subplots(2,2,figsize=(8.2,9.7),layout='constrained')
-        for a,t in zip(ax.flat,[t for t in O if t!=s]):
-            base(a,(-118,102,-128,102),LAB)
-            p=[xy(q) for q in go(A[s],Z[t])];st=[];seen={'Broughton Street'} if t=='Broughton Street' else set()
+            p=[xy(q) for q in go(A[s],Z[t])];st=[];on=[];seen={'Broughton Street'} if t=='Broughton Street' else set()   # same sequence as the lights before it
             for q in p:
                 for k,v in SETS.items():
-                    if k not in seen and any(math.dist(q,c)<1.5 for c in v):seen.add(k);st.append(q)
-            drawroute(a,p,['R']*(len(p)-1),st,MA);heading(a,f'To {t}',len(st))
-        ax.flat[3].axis('off');f.savefig(f"projects/picardy-junction/drive-{s.lower().replace(' ','-')}.png",dpi=170,facecolor='w');plt.close(f)
+                    if k not in seen and any(math.dist(q,c)<1.5 for c in v):seen.add(k);on.append(k);st.append(q)
+            tot.append(len(st));print(s,'>',t,len(on),on)
+            m=route();drawroute(m,p,['R']*(len(p)-1),st,'car-way')
+            out[s,t]=[panel_html(f'{s} to {t}',f'<span>{LIGHTS(len(st))}</span>',show(m,f'Bus and car route from {s} to {t}: {LIGHTS(len(st)).lower()}'))]
     print('average %.2f over %d journeys'%(sum(tot)/len(tot),len(tot)))
+    return out
+if __name__=='__main__':panels()

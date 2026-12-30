@@ -124,30 +124,30 @@ def counts():
     print('waiting points at road crossings:',len(PX))
 BUS=[(*p,0) for p,t in PTS if t.get('highway')=='bus_stop' and VIEW[0]<p[0]<VIEW[1] and VIEW[2]<p[1]<VIEW[3]]
 NEWBUS=[b for b in BUS if math.dist(b[:2],(-62,-29))>6]+[(*LineString(side(LK,-7.4)).interpolate(20).coords[0],1),(*LineString(side(LK,10.8)).interpolate(22).coords[0],1)]
-dash=dict(c='w',lw=1,zorder=2.8);dd=dict(ls=(0,(4,3)),**dash);bl=dict(c='#8a8d55',lw=1,zorder=2.8);bd=dict(ls=(0,(4,3)),**bl)   # darker on Broughton Street's pale yellow
-def blue(a,l,w,road):   # where a track crosses a road: blue surface with white dashes, from kerb to kerb
-    patch(a,l.buffer(w/2,cap_style=2).intersection(road),'#8fb0ff',z=3.2)
+dash,dd=dict(c='mark'),dict(c='mark gap')   # solid and dashed lines on the road
+def blue(a,l,w,road):   # where a track crosses a road: darker blue with white dashes, from kerb to kerb
+    a.area(l.buffer(w/2,cap_style=2).intersection(road),'cross',3.2)
     for k in('left','right'):
         e=l.parallel_offset(w/2-.15,k).intersection(road)
         for q in getattr(e,'geoms',[e]):
-            if q.length>1:a.plot(*q.xy,c='w',lw=1.5,ls=(0,(1.3,1)),zorder=3.3)
+            if q.length>1:a.line(q.coords,'edge',3.3)
 def new_map(a):
     ground(a,ROAD,CT,WALK_,lost())
-    patch(a,VANBAY.difference(LINESU).intersection(ROAD.buffer(-.15)),'#fff3b0',z=2.6)
-    for q in(BUSBAY,BUSBAY2):a.plot(*q.exterior.xy,c='#fff3b0',lw=1.3,ls=(0,(2.2,1.2)),zorder=2.8)   # where buses stop
+    a.area(VANBAY.difference(LINESU).intersection(ROAD.buffer(-.15)),'load',2.6)
+    for q in(BUSBAY,BUSBAY2):a.line(q.exterior.coords,'box',2.8)   # where buses stop
     for l,w in TRK[1:]:blue(a,l,w,ROAD)
     for l,D_ in((C_IN,(8,18)),(C_OUT,(7,19,40))):
         for d in D_:arrow(a,l,d)
-    ln=lambda P,k,**q:a.plot(*curve(side(P,k)).xy,**q)
-    ln(E2,1.6,**dd);ln(WI,1.6,**dash);ln(WO,1.6,**dd);ln(LSN,0,**dd);ln(LSS[1:],0,**dd);ln(LSC[1:],0,**dash);ln(LWC[:8],[0]*5+[.4,.8,.8],**dd);ln(LWC[5:8],[-2.3,-2.4,-2.4],**dd);ln(LWC[5:8],[-5.3,-5.7,-5.7],**dash);ln(YPC,0,**dd);ln(LWM,0,**dd);ln(OS,2.75,**bd);ln(OS,-.3,**bl)
+    ln=lambda P,k,**q:a.line(curve(side(P,k)).coords,z=2.8,**q)
+    ln(E2,1.6,**dd);ln(WI,1.6,**dash);ln(WO,1.6,**dd);ln(LSN,0,**dd);ln(LSS[1:],0,**dd);ln(LSC[1:],0,**dash);ln(LWC[:8],[0]*5+[.4,.8,.8],**dd);ln(LWC[5:8],[-2.3,-2.4,-2.4],**dd);ln(LWC[5:8],[-5.3,-5.7,-5.7],**dash);ln(YPC,0,**dd);ln(LWM,0,**dd);ln(OS,2.75,**dd);ln(OS,-.3,**dash)
     for P,o,g in[(YA,6,26),(YB,6,26),(YPW,8,26),(B1,18,24),(B2,18,24),(BN,14,26),(L1,46,26),(L2,46,26),(NA[4:],22,26),(NB[4:],22,26),(N1,6,30),(N2,6,30),(S1,17,60),(S2,17,60),(E1,10,14),(E2,10,14),(WI[::-1],6,14),(WO[::-1],6,14)]:
         l=curve(P)
         for d in np.arange(o,l.length-8,g):arrow(a,l,d)
     for P,_ in PX:stripes(a,P)
-    for P,_ in TX:stripes(a,P,'#8D9697',False)
+    for P,_ in TX:stripes(a,P,'zeb over-tram')
     for P,x,y in[(YA,-104,-1),(YB,-103.4,-4.2),(B1,-86.3,19.9),(B2,-88.6,18.4),(E1,-20.5,-21.3),(E2,-21.2,-24.5),(WI,-50.4,-21.3),(WO,-51.2,-24.4),(N1,-17.4,-57),(N2,-14.2,-57),(L1,24.5,5),(L2,22.4,7.4),(L3,20.3,9.6)]:
         l=curve(P);d=l.project(Point(x,y));p,q=l.interpolate(d),l.interpolate(d+.1);bar(a,p.x,p.y,math.degrees(math.atan2(q.y-p.y,q.x-p.x)))
-    q=VANBAY.centroid;a.text(q.x-19,q.y-1,'Loading\nbay',ha='center',va='center',fontsize=8,zorder=7,color='#1b2127');a.plot([q.x-13,q.x-1],[q.y-.8,q.y],c='#1b2127',lw=.7,zorder=7)
+    q=VANBAY.centroid;a.text((q.x-21,q.y-1),'Loading bay','lab');a.line([(q.x-9.5,q.y-.8),(q.x-1,q.y)],'leader',7)
     finish(a,LAB,NEWBUS)
 # today's road crossings, as counted in walking.py
 TODAYX=[[(27.6,41),(26,33.5)],[(11.4,28.6),(13,21.8)],[(14.6,4),(20.6,-4)],[(-57.8,12.6),(-56,3.6)],[(-53.6,-11.4),(-68,-16)],[(-92,9),(-81.2,14.6)],[(-97.6,4.4),(-95.4,-4.5)],[(-85.5,-6),(-83.4,-13.6)],[(-33,-81.5),(-23.5,-82)],[(-17,-83.5),(-6,-84.5)],[(-22.5,-41.5),(-21,-54.5)]]
@@ -163,17 +163,18 @@ def old_map(a):
     for l,t in MAIN:
         P=list(l.coords)
         if t.get('name')=='Broughton Street':
-            Q=side(OS,2.75);a.plot(*zip(*Q),**bd);a.plot(*zip(*side(OS,-.3)),**bl);continue
+            Q=side(OS,2.75);a.line(Q,z=2.8,**dd);a.line(side(OS,-.3),z=2.8,**dash);continue
         n=int(t.get('lanes',1))
         if t.get('lanes:backward'):n=0
-        for k in range(1,n):a.plot(*zip(*side(P,(k-n/2)*3.1)),**dd)
+        for k in range(1,n):a.line(side(P,(k-n/2)*3.1),z=2.8,**dd)
         if l.length>14:
             for k in range(n):arrow(a,LineString(side(P,(k-(n-1)/2)*3.1)),l.length/2-2)
     for P in(B1,B2,BN):arrow(a,LineString(P),45)
     for l,w in TODAYC:blue(a,l,w,TODAY)
-    for P in TODAYX:stripes(a,P,dots=True)
+    for P in TODAYX:stripes(a,P)
     finish(a,LAB,BUS)
 if __name__=='__main__':
     checks();counts()
-    for n,g in(('today',old_map),('rebuilt',new_map)):
-        f,a=plt.subplots(figsize=(8.4,7.35),layout='constrained');g(a);f.savefig(f'projects/picardy-junction/picardy-{n}.png',dpi=190,facecolor='w');plt.close(f)
+    for n,g,t in(('today',old_map,'Map of the junction today, from OpenStreetMap, with every lane, crossing, cycle track and bus stop'),
+      ('rebuilt',new_map,'Map of the simpler junction, drawn to scale: two sets of junction lights joined by one short road south of the tram stop, with every lane, crossing, cycle track and bus stop, and a loading bay on Leith Walk')):
+        a=Map(VIEW,3.2);g(a);open(f'projects/picardy-junction/picardy-{n}.svg','w').write(a.out(t,'pm-plan')+'\n')

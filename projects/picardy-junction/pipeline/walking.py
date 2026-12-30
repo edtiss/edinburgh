@@ -5,7 +5,6 @@
 import sys,heapq
 sys.path.insert(0,'projects/picardy-junction/pipeline')
 from streets import *
-OUTDIR='projects/picardy-junction/'
 # pavements, traced along the kerbs; x east and y south in metres, as in OpenStreetMap
 KERB=[
  [('LW','N'),(92,-134),(60,-86),(38,-55),(26,-41),(-10,-32),(-58,-18),(-78,-14),(-84,-22),(-105,-56),(-114,-74),('BS','N')],
@@ -39,40 +38,39 @@ NM={'LW':'Leith Walk','YP':'York Place','LS':'Leith Street','BS':'Broughton Stre
 # left and right pavement when walking in towards the junction, and when walking out of it
 IN={'LW':('O','N'),'YP':('W','C'),'LS':('C','O'),'BS':('N','W')};OUT={k:v[::-1] for k,v in IN.items()}
 PAIR=[('LW','YP'),('LW','LS'),('LW','BS'),('YP','LS'),('YP','BS'),('LS','BS')]
-COL=(BL,YE)
-def route(a,P,w,c,off,sq):
-    Q=[(x+off[0],-y+off[1]) for x,y in P];a.plot(*zip(*Q),c='w',lw=5.5,zorder=5);a.plot(*zip(*Q),c=c,lw=3.2,zorder=5.5,solid_joinstyle='round')
-    a.plot(*Q[0],'o',ms=8,c=c,mec='w',zorder=8);a.plot(*Q[-1],marker='s',ls='',ms=8,c=c,mec='w',zorder=8)
-    for n,(x,y) in enumerate(w):x+=off[0]*3.2;y-=off[1]*3.2;a.plot(x,-y,'o',ms=11.5,c=c,mec='w',mew=1,zorder=9);a.text(x,-y,str(n+1),color='#1B2127' if c==YE else 'w',fontsize=7.5,fontweight='bold',ha='center',va='center_baseline',zorder=10)
-LAB=[('Leith Walk',86,96,58),('York Place',-122,-19,13),('Leith Street',-26,-125,83),('Broughton St',-119,68,-59),('Omni Centre',62,-34,0)]
+COL=('one','two')   # the two sides of the road
+from shapely.geometry import LineString,box
+FRAME=box(VIEW[0]+5,VIEW[2]+5,VIEW[1]-5,VIEW[3]-5)
+def draw(m,P,w,c,off):
+    l=LineString([(x+off[0],-y+off[1]) for x,y in P]).intersection(FRAME);l=max(getattr(l,'geoms',[l]),key=lambda g:g.length);Q=[*l.coords]
+    m.line(Q,'halo',5);m.line(Q,'way '+c,5.5);m.dot(Q[0],6,'end '+c);m.square(Q[-1],5.5,'end '+c)
+    for n,(x,y) in enumerate(w):q=(x+off[0]*3.2,-y+off[1]*3.2);m.dot(q,8.5,'end '+c,9);m.text(q,str(n+1),'num '+c,0,10)
 side={('LW','O'):'Omni side',('LW','N'):'north side',('YP','W'):'north side',('YP','C'):'south side',('LS','C'):'St James side',('LS','O'):'Omni side',('BS','N'):'east side',('BS','W'):'west side'}
-pl=lambda n:'no lights' if not n else f"{n} set"+('s' if n>1 else '')+' of lights'
 up=lambda s:s[0].upper()+s[1:]
-def head(a,t,L):
-    a.set_title(t+'\n\n',loc='left',fontsize=12.5,fontweight='bold',pad=6)
-    for n,(s,c) in enumerate(L):a.plot(.014,1.062-n*.037,'o',ms=7,c=c,transform=a.transAxes,clip_on=False);a.text(.04,1.05-n*.037,s,transform=a.transAxes,fontsize=9.6,color='#1B2127',fontweight='bold')
+def note(L):return '<ul>'+''.join(f'<li><i class="{c}"></i>{t}</li>' for t,c in L)+'</ul>'
 def tram(A):
     return min((go(A,p) for p in((-41,-2),(7,-13))),key=lambda r:len(r[1])*1000+r[2])
-LIM=(-155,125,-200,155);OFF=((1.2,1.2),(-1.2,-1.2))
-if __name__=='__main__':
-    every=[]
+OFF=((1.2,1.2),(-1.2,-1.2))
+def panels():   # {(from, to): [same side, other side]}, and {'tram': [a map from each street]}
+    every=[];T=[];out={}
     for s,t in PAIR:
-        fig,ax=plt.subplots(1,2,figsize=(8.2,6),layout='constrained')
-        for k,a in enumerate(ax):
-            base(a,LIM,LAB);L=[]
+        o=out[NM[s],NM[t]]=[]
+        for k in(0,1):
+            m=route();L=[]
             for z in(0,1):
-                A=(s,IN[s][z]);B=(t,OUT[t][z if k==0 else 1-z]);P,w,l=go(A,B);every.append(len(w));route(a,P,w,COL[z],OFF[z],0)
-                L.append((f'{up(side[A])} to {side[B]}: {pl(len(w))}',COL[z]))
-            head(a,('Staying on the same side','Crossing to the other side')[k],L)
-        fig.savefig(f"{OUTDIR}walk-{NM[s]}-{NM[t]}.png".lower().replace(' ','-'),dpi=170,facecolor='w');plt.close(fig)
-    fig,ax=plt.subplots(2,2,figsize=(8.2,12),layout='constrained');T=[]
-    for a,s in zip(ax.flat,NM):
-        base(a,LIM,LAB);L=[]
+                A=(s,IN[s][z]);B=(t,OUT[t][z if k==0 else 1-z]);P,w,l=go(A,B);every.append(len(w));draw(m,P,w,COL[z],OFF[z])
+                L.append((f'{up(side[A])} to {side[B]}: {LIGHTS(len(w)).lower()}',COL[z]))
+            h=('Staying on the same side','Crossing to the other side')[k];o.append(panel_html(h,note(L),show(m,f"Walking from {NM[s]} to {NM[t]}, {h.lower()}. "+'. '.join(x for x,_ in L))))
+    out['tram']=[]
+    for s in NM:
+        m=route();L=[]
         for z in(0,1):
-            P,w,l=tram((s,IN[s][z]));T.append(len(w));route(a,P,w,COL[z],OFF[z],0);L.append((f'{up(side[s,IN[s][z]])}: {pl(len(w))}',COL[z]))
-        head(a,'From '+NM[s],L)
-    fig.savefig(OUTDIR+'walk-tram-stop.png',dpi=170,facecolor='w')
+            P,w,l=tram((s,IN[s][z]));T.append(len(w));draw(m,P,w,COL[z],OFF[z]);L.append((f'{up(side[s,IN[s][z]])}: {LIGHTS(len(w)).lower()}',COL[z]))
+        out['tram'].append(panel_html('From '+NM[s],note(L),show(m,f"Walking from {NM[s]} to the tram stop. "+'. '.join(x for x,_ in L))))
     print('across the junction: %.2f on average over %d walks'%(sum(every)/len(every),len(every)));print('to the tram stop: %.2f on average over %d walks'%(sum(T)/len(T),len(T)))
+    return out
+if __name__=='__main__':
+    panels()
     # table rows, in both directions: each start side, with the sets of lights
     for s in NM:
         for t in NM:
