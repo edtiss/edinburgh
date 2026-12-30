@@ -27,18 +27,22 @@
 :root[data-theme="light"] { color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.5 "Source Sans 3", system-ui, sans-serif; }
-main { max-width: 1240px; margin: 0 auto; padding: 40px 24px 64px; }
+main { max-width: 1240px; margin: 0 auto; padding: 12px 24px 64px; }
 h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(30px, 4.6vw, 46px); max-width: 20ch; }
+h1 { font-size: clamp(28px, 3.5vw, 42px); }
 h2 { font-size: 25px; }
-p { max-width: 66ch; margin: 14px 0 0; }
+p { margin: 14px 0 0; }
+/* text runs in two columns, as wide as the chart */
+.cols { columns: 2; column-gap: 40px; margin-top: 16px; }
+.cols p { margin: 0 0 14px; }
+.intro p { break-inside: avoid; }
 a { color: inherit; text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 
-.key { margin: 28px 0 0; padding: 18px 20px; background: var(--panel); border-radius: 6px; font-size: 16px; line-height: 1.3; }
-.kinds { display: flex; flex-wrap: wrap; gap: 10px 26px; }
-.kinds span.k { display: inline-flex; align-items: center; gap: 9px; }
-.sw { flex: none; display: inline-block; width: 34px; height: 16px; }
+.key { margin: 14px 0 0; padding: 18px 20px; background: var(--panel); border-radius: 6px; font-size: 16px; line-height: 1.3; }
+.kinds { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; }
+.kinds span.k { display: inline-flex; align-items: center; gap: 7px; }
+.sw { flex: none; display: inline-block; width: 28px; height: 16px; }
 .key ol { list-style: none; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid var(--wait); display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px 18px; }
 .key li b { display: inline-block; width: 1.2em; font-variant-numeric: tabular-nums; }
 
@@ -85,7 +89,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .num { position: absolute; top: 33px; transform: translateX(-50%); font-size: 13px; line-height: 1; font-weight: 600; white-space: nowrap; background: var(--page); padding: 0 1px; font-variant-numeric: tabular-nums; z-index: 4; }
 
 .detail { padding: 4px 0 22px; }
-.detail p { margin: 0 0 12px; }
+.detail p { margin: 0 0 12px; max-width: 66ch; }
 .detail ol { list-style: none; margin: 0; padding: 0; max-width: 940px; }
 .detail li { display: grid; grid-template-columns: 24px 190px 170px 1fr; gap: 4px 12px; padding: 7px 0; border-top: 1px solid var(--grid); font-size: 16px; line-height: 1.4; }
 .detail .none { color: var(--soft); }
@@ -98,8 +102,10 @@ a { color: inherit; text-underline-offset: 3px; }
 
 section { margin-top: 56px; }
 
+@media (max-width: 1100px) { .kinds { justify-content: flex-start; column-gap: 26px; } }
 @media (max-width: 760px) {
-  main { padding: 26px 16px 48px; }
+  .cols { columns: 1; }
+  main { padding: 10px 16px 48px; }
   .key { padding: 16px; }
   .key ol { grid-template-columns: repeat(2, 1fr); gap: 8px 12px; }
   .axis, .row { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 14px; }
@@ -121,8 +127,10 @@ section { margin-top: 56px; }
 <body>
 <main>
   <h1>The long wait for Edinburgh’s active travel schemes</h1>
+  <div class="cols intro">
   <p>The route from the Meadows to the Union Canal was first planned for 2016/17 and is now planned for January 2029. For 22 active travel schemes, or parts of them, I found a first finish date that can be fairly compared with the actual or latest one. None has kept to it.</p>
   <p>The columns on the right show the cost in 2026 prices and the delay. The schemes are in the order they were first proposed, with the Queensferry Crossing, a road bridge, at the top for comparison. Pick a name for its dates and where they came from.</p>
+  </div>
 
   <div class="key" aria-label="Key">
     <div class="kinds">
@@ -142,11 +150,13 @@ section { margin-top: 56px; }
 
   <section>
     <h2>How to read the chart</h2>
+    <div class="cols">
     <p>Confirmed means councillors have approved the scheme, or a wider programme that includes it. Many still need a final design or funding arrangements after that.</p>
     <p>The delay is calculated from the council’s first estimated finish date. It runs to when the work was finished, or is now due to finish, and includes snagging where there’s a date for it. Years are rounded down, and a plus sign means the scheme is paused. A gap means I didn’t find a first date I could fairly compare, not that the scheme is on time.</p>
     <p>Costs are adjusted to 2026 prices with the <a href="https://www.gov.uk/government/statistics/gdp-deflators-at-market-prices-and-money-gdp-october-2026-budget">Treasury’s measure of inflation</a>. For schemes that aren’t finished they are the latest estimates I found. Many date from 2021, and building costs have probably risen faster than that since. A gap means I didn’t find a separate figure.</p>
     <p>Building dates are from the <a href="https://www.edinburgh.gov.uk/cycling-walking-projects-1/active-travel-improvements">council’s December 2026 programme</a>, and most first finish dates are from a <a href="https://www.spokes.org.uk/wp-content/uploads/2024/12/241220-CEC-Cllr-Booth-delays.pdf">council answer in December 2024</a>. The rest are the earliest I could find, so some schemes may go back further.</p>
     <p>Small schemes and most of the council’s paused ones are left out.</p>
+    </div>
   </section>
 </main>
 <div id="tip" role="status" hidden></div>
@@ -202,20 +212,20 @@ const soon = m => m && m.status === "planned";
 // A part starts where its scheme was approved, unless it was proposed on its own.
 function stages(s, p) {
   const whole = s.parts[0], shared = p !== whole, own = p.steps, top = whole.steps;
-  const work = p.work.map(w => ({ kind: w.kind, from: monthStart(w.start), to: w.end ? monthEnd(w.end) : TO, text: `${range(w)}. ${w.what}.` }));
-  const begins = work.length ? work[0].from : !shared && s.parts.length > 1 ? Math.min(...s.parts.slice(1).map(q => monthStart(q.work[0].start))) : TO;
+  const work = p.work.map(w => ({ kind: w.kind, from: monthStart(w.start), to: w.end ? monthEnd(w.end) : w.kind === "paused" ? NOW : TO, text: `${range(w)}. ${w.what}.` }));
+  const begins = work.length ? work[0].from : !shared && s.parts.length > 1 ? Math.min(...s.parts.slice(1).map(q => monthStart(q.work[0].start))) : NOW;   // with no date for building, the wait is drawn up to now
   const approval = own[3] ? (own[3].date ? own[3] : null) : top[3];
   const approved = Math.min(approval ? dateOf(approval) ?? begins : begins, begins);
   const proposed = [1, 2, 3].map(n => own[n]).filter(m => m && m.date).map(dateOf);
   const first = shared && !own[1] ? dateOf(top[3]) : Math.min(...proposed);
   const out = [], removed = Object.values(own).find(isOut);
-  if (approved > first) out.push({ kind: "proposed", from: first, to: approved, text: `Since ${showStep(own[1] || top[1])}.${begins === TO ? " No date for building." : ""}` });
+  if (approved > first) out.push({ kind: "proposed", from: first, to: approved, text: `Since ${showStep(own[1] || top[1])}.${begins === NOW ? " No date for building." : ""}` });
   if (begins > Math.max(first, approved)) out.push({ kind: "planned", from: Math.max(first, approved), to: begins, text: `Approved ${showStep(approval)}.` });
   work.forEach((w, i) => {
     out.push(w);
     const next = work[i + 1], from = w.to;
     if (next && next.from - from > 0.02 && !removed) out.push({ kind: "planned", from, to: next.from, text: `Next: ${next.text}` });
-    if (!next && from < TO && !removed) out.push({ kind: "finished", from, to: TO, text: `${stepName(s, own[7], 6)} ${showStep(own[7])}.` });
+    if (!next && from < TO && !removed && w.kind !== "paused") out.push({ kind: "finished", from, to: TO, text: `${stepName(s, own[7], 6)} ${showStep(own[7])}.` });
   });
   return out;
 }
