@@ -213,13 +213,13 @@ const soon = m => m && m.status === "planned";
 function stages(s, p) {
   const whole = s.parts[0], shared = p !== whole, own = p.steps, top = whole.steps;
   const work = p.work.map(w => ({ kind: w.kind, from: monthStart(w.start), to: w.end ? monthEnd(w.end) : TO, text: `${range(w)}. ${w.what}.` }));
-  const begins = work.length ? work[0].from : !shared && s.parts.length > 1 ? Math.min(...s.parts.slice(1).map(q => monthStart(q.work[0].start))) : TO;
+  const begins = work.length ? work[0].from : !shared && s.parts.length > 1 ? Math.min(...s.parts.slice(1).map(q => monthStart(q.work[0].start))) : NOW;   // with no date for building, the wait is drawn up to now
   const approval = own[3] ? (own[3].date ? own[3] : null) : top[3];
   const approved = Math.min(approval ? dateOf(approval) ?? begins : begins, begins);
   const proposed = [1, 2, 3].map(n => own[n]).filter(m => m && m.date).map(dateOf);
   const first = shared && !own[1] ? dateOf(top[3]) : Math.min(...proposed);
   const out = [], removed = Object.values(own).find(isOut);
-  if (approved > first) out.push({ kind: "proposed", from: first, to: approved, text: `Since ${showStep(own[1] || top[1])}.${begins === TO ? " No date for building." : ""}` });
+  if (approved > first) out.push({ kind: "proposed", from: first, to: approved, text: `Since ${showStep(own[1] || top[1])}.${begins === NOW ? " No date for building." : ""}` });
   if (begins > Math.max(first, approved)) out.push({ kind: "planned", from: Math.max(first, approved), to: begins, text: `Approved ${showStep(approval)}.` });
   work.forEach((w, i) => {
     out.push(w);
