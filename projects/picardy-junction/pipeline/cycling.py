@@ -4,7 +4,6 @@
 import sys,itertools,functools,heapq
 sys.path.insert(0,'projects/picardy-junction/pipeline')
 from streets import *
-OUTDIR='projects/picardy-junction/'
 O=['Leith Walk','York Place','Leith Street','Broughton Street']
 D=json.load(open('projects/picardy-junction/pipeline/drawn_routes.json'))
 D.sort(key=lambda v:(O.index(v['from']),O.index(v['to']),v['way']))
@@ -120,25 +119,14 @@ def stopset(v,p):
         r=lambda z:math.dist(XY[z[1]],(x,-y))-(4 if NT[z[1]].get('highway')=='traffic_signals' else 0)
         z=min(c,key=r);o.append((z[0],z[1],math.dist(XY[z[1]],(x,-y))))
     o.sort();return [(XY[q],g) for _,q,g in o if q!=S1]   # leave out the lights at Greenside Row
-LAB=[('Leith Walk',66,72,50),('York Place',-94,-38,13),('Leith Street',-47,-100,83),('Broughton St',-86,48,-59),('Omni Centre',56,-24,0)]
 WAY={('Leith Street','Leith Walk',1):'across the islands',('Leith Street','Leith Walk',2):'on the road',('Broughton Street','Leith Walk',1):'cycle track',('Broughton Street','Leith Walk',2):'on the road',('Broughton Street','Leith Street',1):'cycle track',('Broughton Street','Leith Street',2):'on the road',('Leith Walk','Broughton Street',1):'on the road',('York Place','Broughton Street',1):'on the road'}
-def panel(a,v):
-    if v['none']:   # no legal way to cycle it: a cross at the mouth of Broughton Street
-        base(a,(-118,102,-128,102),LAB);a.plot(-91,17,'o',ms=19,c=MA,mec='w',mew=1.3,zorder=8);a.plot(-91,17,'x',ms=8,c='w',mew=2.6,zorder=9);heading(a,f"To {v['to']}",None);return None
-    P,p,k=match(v);o=stopset(v,p);base(a,(-118,102,-128,102),LAB)
-    Q=[XY[q] for q in p];kind=['R' if x[1]=='R' else 'T' for x in k]
-    drawroute(a,Q,kind,[q for q,_ in o])
-    w=WAY.get((v['from'],v['to'],v['way']))
-    heading(a,f"To {v['to']}"+(f', {w}' if w else ''),len(o))
-    print(v['from'],'>',v['to'],v['way'],len(o),'furthest a marked stop moved: %.0f m'%max([g for _,g in o],default=0));return len(o)
-if __name__=='__main__':
-    best={}
-    for s in O:
-        I=[v for v in D if v['from']==s];r=(len(I)+1)//2
-        f,ax=plt.subplots(r,2,figsize=(8.2,4.85*r),squeeze=False,layout='constrained')
-        for a,v in zip(ax.flat,I):
-            n=panel(a,v);q=(s,v['to'])
-            if n is not None:best[q]=min(n,best.get(q,99))
-        for a in ax.flat[len(I):]:a.axis('off')
-        f.savefig(f"{OUTDIR}cycle-{s.lower().replace(' ','-')}.png",dpi=170,facecolor='w');plt.close(f)
+def panels():   # {(from, to): [a map for each way of cycling it]}
+    out=collections.defaultdict(list);best={}
+    for v in D:
+        P,p,k=match(v);o=stopset(v,p);m=route();q=(v['from'],v['to']);drawroute(m,[XY[q] for q in p],['R' if x[1]=='R' else 'T' for x in k],[q for q,_ in o])
+        w=WAY.get((*q,v['way']));t=f"{q[0]} to {q[1]}"+(f', {w}' if w else '');best[q]=min(len(o),best.get(q,99))
+        out[q].append(panel_html(t,f'<span>{LIGHTS(len(o))}</span>',show(m,f'Cycle route from {t}: {LIGHTS(len(o)).lower()}')))
+        print(*q,v['way'],len(o),'furthest a marked stop moved: %.0f m'%max([g for _,g in o],default=0))
     print(len(best),'journeys, average sets of lights by the easier way: %.2f'%(sum(best.values())/len(best)))
+    return out
+if __name__=='__main__':panels()

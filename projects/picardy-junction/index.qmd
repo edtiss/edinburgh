@@ -13,6 +13,11 @@ description: "How many sets of lights it takes to get through Picardy Place on f
 #| include: false
 source("R/words.R")
 say <- words("picardy-junction")
+# maps drawn by pipeline/routes.py and pipeline/design.py; their colours are in assets/edtiss.scss (.pm-map)
+drawn <- function(f) knitr::raw_html(paste(readLines(file.path("projects/picardy-junction", f), encoding = "UTF-8", warn = FALSE), collapse = "\n"))
+marks <- c("track", "cross", "zebra", "tram", "bus", "new", "box", "tree")
+key <- paste0('<ul class="pm-key">', paste0('<li><i class="', marks, '">', ifelse(marks %in% c("bus", "new"), "B", ""), "</i>",
+                                            vapply(paste0("key_", marks), say, ""), "</li>", collapse = ""), "</ul>")
 ```
 
 `r say("intro")`
@@ -27,83 +32,9 @@ say <- words("picardy-junction")
 
 `r say("maps")`
 
-::::: {.panel-tabset}
-#### On foot
-
-:::: {.panel-tabset}
-##### Leith Walk to York Place
-
-![](walk-leith-walk-york-place.png){fig-alt="Walking routes between Leith Walk and York Place, on the same side and crossing to the other side"}
-
-##### Leith Walk to Leith Street
-
-![](walk-leith-walk-leith-street.png){fig-alt="Walking routes between Leith Walk and Leith Street, on the same side and crossing to the other side"}
-
-##### Leith Walk to Broughton Street
-
-![](walk-leith-walk-broughton-street.png){fig-alt="Walking routes between Leith Walk and Broughton Street, on the same side and crossing to the other side"}
-
-##### York Place to Leith Street
-
-![](walk-york-place-leith-street.png){fig-alt="Walking routes between York Place and Leith Street, on the same side and crossing to the other side"}
-
-##### York Place to Broughton Street
-
-![](walk-york-place-broughton-street.png){fig-alt="Walking routes between York Place and Broughton Street, on the same side and crossing to the other side"}
-
-##### Leith Street to Broughton Street
-
-![](walk-leith-street-broughton-street.png){fig-alt="Walking routes between Leith Street and Broughton Street, on the same side and crossing to the other side"}
-
-##### Tram stop
-
-![](walk-tram-stop.png){fig-alt="Walking routes to the tram stop from both sides of all four streets"}
-
-::::
-
-#### By bicycle
-
-:::: {.panel-tabset}
-##### From Leith Walk
-
-![](cycle-leith-walk.png){fig-alt="Cycle routes from Leith Walk and the sets of lights on each"}
-
-##### From York Place
-
-![](cycle-york-place.png){fig-alt="Cycle routes from York Place and the sets of lights on each"}
-
-##### From Leith Street
-
-![](cycle-leith-street.png){fig-alt="Cycle routes from Leith Street and the sets of lights on each"}
-
-##### From Broughton Street
-
-![](cycle-broughton-street.png){fig-alt="Cycle routes from Broughton Street and the sets of lights on each"}
-
-::::
-
-#### By bus or car
-
-:::: {.panel-tabset}
-##### From Leith Walk
-
-![](drive-leith-walk.png){fig-alt="Bus and car routes from Leith Walk and the sets of lights on each"}
-
-##### From York Place
-
-![](drive-york-place.png){fig-alt="Bus and car routes from York Place and the sets of lights on each"}
-
-##### From Leith Street
-
-![](drive-leith-street.png){fig-alt="Bus and car routes from Leith Street and the sets of lights on each"}
-
-##### From Broughton Street
-
-![](drive-broughton-street.png){fig-alt="Bus and car routes from Broughton Street and the sets of lights on each"}
-
-::::
-
-:::::
+```{r routes}
+drawn("routes.html")
+```
 
 ## `r say("heading_why")`
 
@@ -116,13 +47,19 @@ say <- words("picardy-junction")
 ::: {.panel-tabset}
 #### Simpler junction
 
-![](picardy-rebuilt.png){fig-alt="Map of the simpler junction, drawn to scale: two sets of junction lights joined by one short road south of the tram stop, with every lane, crossing, cycle track and bus stop, and a loading bay on Leith Walk"}
+```{r simpler}
+drawn("picardy-rebuilt.svg")
+```
 
 #### Today
 
-![](picardy-today.png){fig-alt="Map of the junction today, from OpenStreetMap, with every lane, crossing, cycle track and bus stop"}
+```{r today}
+drawn("picardy-today.svg")
+```
 
 :::
+
+`r htmltools::HTML(key)`
 
 `r say("design_key")`
 

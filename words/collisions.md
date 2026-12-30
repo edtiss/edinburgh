@@ -20,7 +20,7 @@ pedestrians injured on the pavement: drivers v cyclists
 Injury costs by vehicle involved
 
 @@ party
-Road collisions cost Edinburgh around £76 million a year. Measured by the cost of injuries, collisions involving drivers account for {drivers}% of the total, and collisions involving cyclists {cyclists}%. Where no other vehicle was involved, the cost is counted against the injured person's own vehicle, so the cyclists' share includes cyclists injured in collisions with no other vehicle involved.
+Road collisions cost Edinburgh around £76 million a year. Measured by the cost of injuries, collisions involving drivers account for {drivers}% of the total, and collisions involving cyclists {cyclists}%. Each person's injuries are counted against the other vehicle in the collision, whoever was at fault. Where no other vehicle was involved, the cost is counted against the injured person's own vehicle, so the cyclists' share includes cyclists injured in collisions with no other vehicle involved.
 
 @@ chart_party
 Edinburgh road injury costs by other party and casualty type
@@ -73,6 +73,13 @@ Method
 The cost of each collision is based on the Department for Transport's estimated value of preventing it, which covers medical care, lost economic output and the human cost of a death or life-changing injury. I use the 2025 values for the severity recorded by police, uprated to 2026 prices using the Treasury's GDP deflator forecast for 2026 (3.0%).
 
 The cost of each collision is divided between the people injured, according to how badly each was hurt. "Drivers" covers cars, vans, lorries, buses and motorbikes.
+
+Each injured person's share is then counted against the other party, without any judgement about fault:
+
+- A pedestrian's injuries count against the vehicle that hit them.
+- Injuries to anyone in or on a vehicle count against the other vehicle. If a car and a van collide and both drivers are hurt, the car driver's injuries count against the van, and the van driver's against the car. If there were several other vehicles, the cost is split equally between them.
+- If there was no other vehicle, such as when a cyclist falls or a bus passenger is hurt when the bus brakes, the cost counts against the vehicle the person was in or on.
+- If a cyclist or driver was hurt in a collision that also injured a pedestrian, and no other vehicle was involved, their cost appears under "Others".
 
 Junction rankings count collisions within 20 metres of a junction, while the headline totals count all collisions. The "most dangerous" ranking treats fatal and serious collisions equally, assuming that whether a serious crash is fatal can come down to chance.
 
