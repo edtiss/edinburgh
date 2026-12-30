@@ -212,7 +212,7 @@ const soon = m => m && m.status === "planned";
 // A part starts where its scheme was approved, unless it was proposed on its own.
 function stages(s, p) {
   const whole = s.parts[0], shared = p !== whole, own = p.steps, top = whole.steps;
-  const work = p.work.map(w => ({ kind: w.kind, from: monthStart(w.start), to: w.end ? monthEnd(w.end) : TO, text: `${range(w)}. ${w.what}.` }));
+  const work = p.work.map(w => ({ kind: w.kind, from: monthStart(w.start), to: w.end ? monthEnd(w.end) : w.kind === "paused" ? NOW : TO, text: `${range(w)}. ${w.what}.` }));
   const begins = work.length ? work[0].from : !shared && s.parts.length > 1 ? Math.min(...s.parts.slice(1).map(q => monthStart(q.work[0].start))) : NOW;   // with no date for building, the wait is drawn up to now
   const approval = own[3] ? (own[3].date ? own[3] : null) : top[3];
   const approved = Math.min(approval ? dateOf(approval) ?? begins : begins, begins);
@@ -225,7 +225,7 @@ function stages(s, p) {
     out.push(w);
     const next = work[i + 1], from = w.to;
     if (next && next.from - from > 0.02 && !removed) out.push({ kind: "planned", from, to: next.from, text: `Next: ${next.text}` });
-    if (!next && from < TO && !removed) out.push({ kind: "finished", from, to: TO, text: `${stepName(s, own[7], 6)} ${showStep(own[7])}.` });
+    if (!next && from < TO && !removed && w.kind !== "paused") out.push({ kind: "finished", from, to: TO, text: `${stepName(s, own[7], 6)} ${showStep(own[7])}.` });
   });
   return out;
 }
