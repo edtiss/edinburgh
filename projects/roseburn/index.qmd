@@ -1,5 +1,5 @@
 ---
-words-version: 7056077b64d551331f6cc482e16c6efe
+words-version: e3a5a97924523023967d277e3bc20259
 title: "How to make the Roseburn tram work for active travel"
 pagetitle: "Roseburn Path"
 subtitle: "The council's design betrays a dismissive attitude to current users of the path - here are some fixes that make it workable."
@@ -7,7 +7,7 @@ date: 2027-01-01
 body-classes: calm
 categories: [Walking, Cycling, Trams, Map]
 image: thumbnail.png
-description: "How much of the Roseburn Path would be left beside the council's tram, and what it would take to do it properly, including a bridge to the Union Canal route."
+description: "How much of the Roseburn Path would be left beside the council's tram, and what it would take to do it properly, including a bridge to the Roseburn link."
 ---
 
 ```{r setup}
@@ -34,13 +34,14 @@ single <- function(v) sec |> filter(view == v, tracks == 1) |> mutate(u = path_m
 bridge <- function(p, col) br[[col]][startsWith(br$name, p)]
 south <- jsonlite::fromJSON("maps/roseburn-south.json", simplifyVector = FALSE)$routes   # the map of the south end
 south <- data.frame(key = sapply(south, `[[`, "key"), m = sapply(south, `[[`, "m"), street = sapply(south, `[[`, "street")); rownames(south) <- south$key
+council_south <- south[c("ground", "art", "map"), ]
 canal <- c(span = 95, ramp = 80, gradient = 0.05)                       # the council's 2015 drawing of the bridge over the railway
 spare <- br$short[br$council_tracks == 1 & br$existing_m - 3.6 >= 5]    # one track takes up 3.6 m at Craigleith Drive
 # the claims in the text
 stopifnot(identical(council, one_track("changed")), br$council < 4, bridge("Telford", "council") < 1.5,
           setequal(br$short[br$council < 2.5], c("Telford Road", "Roseburn Terrace", "Embankment")),
           setequal(spare, c("Queensferry Road", "Ravelston Dykes", "St George's School")), br$changed[br$short %in% spare] == 4,
-          br$changed >= 3, round(bridge("Telford", "council_path_m") + 3.105, 1) == 5.3, south[c("map", "art"), "m"] >= south["today", "m"], south["bridge", "street"] == 0, south["today", "street"] < south["map", "street"], south["map", "street"] < south["art", "street"], bridge("Groathill", "changed_path_m") - bridge("Groathill", "council_path_m") == 0.5)
+          br$changed >= 3, round(bridge("Telford", "council_path_m") + 3.105, 1) == 5.3, council_south$m >= south["today", "m"], south["bridge", "street"] == 0, all(council_south$street > south["today", "street"]), bridge("Groathill", "changed_path_m") - bridge("Groathill", "council_path_m") == 0.5)
 whole <- dv |> filter(stage == "Whole path"); stages <- dv |> filter(stage != "Whole path")
 ```
 
@@ -71,7 +72,7 @@ edchart_bars(br$short, br$council, colours = ed_s[1], format = m1, top = 4,
 edmap_embed("roseburn-south", height = 700)
 ```
 
-`r say("south_bridge", span = canal[["span"]], link_cost = "£17.4", today_m = near(south["today", "m"], 10), bridge_m = near(south["bridge", "m"], 10), street_low = near(south["map", "street"], 10), street_high = near(south["art", "street"], 10))`
+`r say("south_bridge", span = canal[["span"]], link_cost = "£17.4", share = round(100 * 17.4 / 800), today_m = near(south["today", "m"], 10), bridge_m = near(south["bridge", "m"], 10), street_low = near(min(council_south$street), 10), street_high = near(max(council_south$street), 10))`
 
 ## `r say("heading_changes")`
 
@@ -121,8 +122,8 @@ dv |> transmute(Section = stage, Path = paste(near(path_m, 50), "m"), Diversion 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Council's design: [consultation page, August 2025](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5); [bridges](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges); [cross-sections](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf); [route options](https://www.edinburgh.gov.uk/downloads/file/37901/rp07-mcaf-route-options-assessment-edinburth-north-south-tram-revised-final-for-approval-190825-v2)
-- South end: [route map](https://www.edinburgh.gov.uk/downloads/file/37962/roseburn-path-ravelston-dykes-to-russell-road-map-pdf); [artist's impression](https://www.edinburgh.gov.uk/downloads/file/37906/old-murrayfield-railway-station-green-space-artist-impression-); [replies from the council's tram team to Spokes, August 2025](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf)
-- Bridge to the canal route: [council consultation and drawings, 2015](https://consultationhub.edinburgh.gov.uk/sfc/roseburntounioncanal); [City Mobility Plan, delivery actions for active travel](https://www.edinburgh.gov.uk/downloads/file/35655/delivery-actions-for-active-travel-supporting-information); [cost of the canal route](https://www.edinburgh.gov.uk/downloads/file/36866/city-plan-2030-delivery-programme-2025)
+- South end: [options in the landscape report](https://www.edinburgh.gov.uk/downloads/file/37937/rp05a-landscape-streetscape-heritage-report-final-2); [route map](https://www.edinburgh.gov.uk/downloads/file/37962/roseburn-path-ravelston-dykes-to-russell-road-map-pdf); [artist's impression](https://www.edinburgh.gov.uk/downloads/file/37906/old-murrayfield-railway-station-green-space-artist-impression-); [replies from the council's tram team to Spokes, August 2025](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf)
+- Bridge to the Roseburn link: [council consultation and drawings, 2015](https://consultationhub.edinburgh.gov.uk/sfc/roseburntounioncanal); [City Mobility Plan, delivery actions for active travel](https://www.edinburgh.gov.uk/downloads/file/35655/delivery-actions-for-active-travel-supporting-information); [cost of the Roseburn link](https://www.edinburgh.gov.uk/downloads/file/36866/city-plan-2030-delivery-programme-2025)
 - Suggestions: [Spokes, November 2025](http://www.spokes.org.uk/wp-content/uploads/2025/11/2511-CEC-tram-G-B-Spokes-FINAL.pdf) and [January 2024](http://www.spokes.org.uk/2024/01/proposal-to-discourage-or-remove-cycling-from-2km-of-north-edinburgh-network/); [Walk Wheel Cycle Trust](https://www.walkwheelcycletrust.org.uk/our-blog/policy-consultation-submissions/our-response-to-the-city-of-edinburgh-council-s-tram-consultation/); [Murrayfield Community Council](https://murrayfieldcc.org.uk/trams-on-roseburn-path); [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf)
 - Council's response to the consultation, June 2026: [quoted by Spokes](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/)
 - Trees and the council's diversion: [landscape, streetscape and heritage report, 2025](https://www.edinburgh.gov.uk/downloads/file/37937/rp05a-landscape-streetscape-heritage-report-final-2)

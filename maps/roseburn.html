@@ -108,8 +108,8 @@
   function side() {
     var p = D.places.find(function (q) { return q.short === at; }), box = function (h, t, g) { return "<div><h3>" + h + "</h3><p>" + t + "</p>" + (g || "") + "</div>"; };
     if (!p) {
-      el("name").textContent = "The way to the Union Canal route";
-el("cuts").innerHTML = box("Today", "Traffic-free over Roseburn Terrace, down a ramp to Russell Road, under the railway, then up a long ramp.") + box("Council\u2019s design", "Cyclists are sent off the path. One council drawing takes them down to cross Roseburn Terrace at street level. Its map has a hairpin ramp, Balbirnie Place and a new underpass beneath the tram. Both still end with Russell Road and the long ramp.") + box("With the fixes", "Straight on, over the tram and railway lines. The bridge is 4 m wide, with 3 m of usable width between its sides.");
+      el("name").textContent = "The way to the Roseburn link";
+el("cuts").innerHTML = box("Today", "Traffic-free over Roseburn Terrace, down a ramp to Russell Road, under the railway, then up a long ramp.") + box("Council\u2019s design", "Cyclists are sent off the path to cross Roseburn Terrace at street level, or down a hairpin ramp, then along Balbirnie Place and through a new underpass beneath the tram. They still end up on Russell Road, with the long ramp to come.") + box("With the fixes", "Straight on, over the tram and railway lines. The bridge is 4 m wide, with 3 m of usable width between its sides.");
       el("note").textContent = "The council published a drawing of this bridge in 2015, and it is still in the council\u2019s plans for walking and cycling. Spokes and the Walk Wheel Cycle Trust want it built with the tram."; return;
     }
     el("name").textContent = p.name;
@@ -132,7 +132,7 @@ el("cuts").innerHTML = box("Today", "Traffic-free over Roseburn Terrace, down a 
   var was = 0; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - was) > 2) { was = window.innerWidth; draw(); } });
   fetch("roseburn.json").then(function (r) { return r.json(); }).then(function (d) {
     D = d; was = window.innerWidth;
-    rows = d.places.map(function (p) { return {short: p.short, name: p.name, at: p.at, place: p}; }).concat(d.stops.map(function (s) { return {short: s[0] + " stop", at: s[1], stop: true}; }), [{short: "Ferry Road", at: 3195}, {short: "Russell Road", at: 100}, {short: "Union Canal route", name: "The way to the Union Canal route", at: -80, link: true}]).sort(function (a, b) { return b.at - a.at; });
+    rows = d.places.map(function (p) { return {short: p.short, name: p.name, at: p.at, place: p}; }).concat(d.stops.map(function (s) { return {short: s[0] + " stop", at: s[1], stop: true}; }), [{short: "Ferry Road", at: 3195}, {short: "Russell Road", at: 100}, {short: "Roseburn link", name: "The way to the Roseburn link", at: -80, link: true}]).sort(function (a, b) { return b.at - a.at; });
     draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tell);
   }).catch(function () { el("chart").textContent = "The diagram's data did not load. Reload the page to try again."; });
   if (window.parent !== window) window.parent.postMessage({edmapReady: true}, "*");

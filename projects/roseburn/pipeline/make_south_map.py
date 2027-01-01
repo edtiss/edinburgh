@@ -4,7 +4,8 @@
 Today's route is OpenStreetMap (maps/powderhall-flows.json). The council's route map (file 37962) was turned into a 5,000-pixel
 image and lined up with OpenStreetMap at three junctions, which agree to within about 5 m; points marked px() were read off it.
 The bridge follows the council's 2015 drawing: an 80 m ramp, a 95 m span and a 95 m ramp. The artist's impression (file 37906)
-is a picture, not a plan, so that route is only approximate between the path and Russell Road.
+is a picture, not a plan, so the two routes through the green space are approximate as far as Roseburn Terrace. Which streets and
+crossings each one uses comes from the landscape report (file 37937, figure 2.7).
 @edtiss"""
 import json, math
 import networkx as nx
@@ -45,32 +46,42 @@ s = lambda kind, text, pts, new=False: dict(kind=kind, text=text, pts=pts, m=rou
 CORNER = (55.94522, -3.23366)                               # Russell Road at Roseburn Terrace
 green = px((2325, 2100), (2338, 2200), (2322, 2300), (2292, 2385))
 balb = [(x, y) for x, y in px((2640, 2497), (2667, 2563), (2787, 2717), (2833, 2770), (2911, 2851))]
+west = lambda x, y: (2050 + 0.75 * x, 1950 + 0.75 * y)     # read off another enlargement
+ccwel = px((2322, 2300), (2345, 2397), west(590, 594), west(752, 594))
 n_ab, s_ab = (2868, 2953), (2976, 3151)
 routes = [
     dict(key="today", name="Today", steps=[
         s(free, "Over Roseburn Terrace on the old railway bridge, and along the embankment", over + osm(PATH_A8, RAMP_TOP)[1:]),
         s(free, "Down a zigzag ramp to Russell Road", osm(RAMP_TOP, RUSSELL)),
         s(street, "Along Russell Road, under the tram and railway lines", under),
-        s(free, "Up the long ramp to the canal route", longramp)]),
-    dict(key="art", name="Council: artist\u2019s impression", steps=[
+        s(free, "Up the long ramp to the Roseburn link", longramp)]),
+    dict(key="ground", name="Council: street level", steps=[
+        s(free, "Off the path and down through a new green space", [START] + green[:3], True),
+        s(street, "Along Roseburn Terrace on the CCWEL cycle route", ccwel),
+        s(street, "Across Roseburn Terrace, the A8", [ccwel[-1]] + px(west(770, 628))),
+        s(street, "Along Balbirnie Place", px(west(770, 628)) + balb),
+        s(free, "Back through a new underpass beneath the tram", px((2911, 2851), (2820, 2930)), True),
+        s(street, "Along Russell Road, under the tram and railway lines", px((2820, 2930)) + under[3:]),
+        s(free, "Up the long ramp to the Roseburn link", longramp)]),
+    dict(key="art", name="Council: Russell Road", steps=[
         s(free, "Off the path and down through a new green space", [START] + green, True),
         s(street, "Across Roseburn Terrace, the A8, at street level", [green[-1], CORNER]),
         s(street, "Along Russell Road, under the tram and railway lines", osm(CORNER, (55.9436, -3.23), SAUCHIE)),
-        s(free, "Up the long ramp to the canal route", longramp)]),
-    dict(key="map", name="Council: route map", steps=[
+        s(free, "Up the long ramp to the Roseburn link", longramp)]),
+    dict(key="map", name="Council: over the bridge", steps=[
         s(street, "Across the tram tracks at the Roseburn stop", px((2472, 2377), (2503, 2361)), True),
         s(free, "Over Roseburn Terrace on the rebuilt bridge", px((2503, 2361), (2553, 2457), (2608, 2563)), True),
         s(free, "Down a hairpin ramp from the embankment", px((2608, 2563), (2621, 2543), (2627, 2500), (2640, 2497)), True),
         s(street, "Along Balbirnie Place", balb),
         s(free, "Back through a new underpass beneath the tram", px((2911, 2851), (2820, 2930)), True),
         s(street, "Along Russell Road, under the tram and railway lines", px((2820, 2930)) + under[3:]),
-        s(free, "Up the long ramp to the canal route", longramp)]),
+        s(free, "Up the long ramp to the Roseburn link", longramp)]),
     dict(key="bridge", name="With a bridge", steps=[
         s(free, "Over Roseburn Terrace on the rebuilt bridge, and along a wider embankment", over + px((2545, 2510), (2575, 2590), (2640, 2675), (2700, 2742), (2756, 2800)), True),
         s(free, "Up a gentle ramp", px((2756, 2800), (2834, 2890), n_ab), True),
         s(free, "Over the tram and railway lines on a new bridge", px(n_ab, s_ab), True),
-        s(free, "Down to the canal route", px(s_ab, (3042, 3250), (3111, 3332)) + [JOIN], True)])]
-routes[2]["steps"].insert(0, s(free, "Along the path, beside the tram", [START] + px((2375, 2150), (2400, 2223), (2472, 2377))))
+        s(free, "Down to the Roseburn link", px(s_ab, (3042, 3250), (3111, 3332)) + [JOIN], True)])]
+next(r for r in routes if r["key"] == "map")["steps"].insert(0, s(free, "Along the path, beside the tram", [START] + px((2375, 2150), (2400, 2223), (2472, 2377))))
 for r in routes:
     r["m"] = sum(x["m"] for x in r["steps"]); r["street"] = sum(x["m"] for x in r["steps"] if x["kind"] == street)
     print(r["key"], r["m"], "m, on streets", r["street"], [x["m"] for x in r["steps"]])

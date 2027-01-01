@@ -48,10 +48,11 @@
 <script src="../assets/edmap/edmap.js"></script>
 <script>
 (function () {
-  var D, at = "map", el = function (id) { return document.getElementById(id); }, css = function (n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); };
+  var D, at = "ground", el = function (id) { return document.getElementById(id); }, css = function (n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); };
   var NOTE = {
     today: "From OpenStreetMap.",
-    art: "Approximate: the council\u2019s drawing is a picture, not a plan. It doesn\u2019t show what happens after Russell Road, so the rest is today\u2019s route.",
+    ground: "From the council\u2019s landscape report and its artist\u2019s impression of the green space. Approximate as far as Roseburn Terrace.",
+    art: "From the council\u2019s landscape report and its artist\u2019s impression of the green space. Approximate as far as Roseburn Terrace.",
     map: "Traced from the council\u2019s route map. The end of the route is simplified there, so the long ramp is drawn as it is today.",
     bridge: "The bridge and its ramps follow the council\u2019s 2015 drawing, placed by eye. The path to it is beside the new tram tracks, as Spokes suggests."
   };
