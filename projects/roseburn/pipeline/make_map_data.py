@@ -1,4 +1,4 @@
-"""Makes the Roseburn Path page's diversion table, its drawing of the embankment, maps/roseburn.json and maps/roseburn-diversion.json. Run from the repository root:
+"""Makes the Roseburn Path page's diversion table, maps/roseburn.json and maps/roseburn-diversion.json. Run from the repository root:
     python3 projects/roseburn/pipeline/make_map_data.py          (needs networkx, pyproj, shapely)
 
 Streets and paths: maps/powderhall-flows.json, the named OpenStreetMap network behind the Powderhall map.
@@ -53,21 +53,21 @@ for r in (south, north): print([(l["name"], round(l["m"])) for l in legs(r)])
 # Usable width: Cycling by Design 2026, table 3.9, asks for 0.5 m clear of anything over 0.6 m high. A bridge has the tram
 # barrier on one side and a parapet or wall on the other; elsewhere only the barrier is counted.
 CLEAR = 0.5
-VIEWS = ("council", "small")
+VIEWS = ("council", "changed")
 sections = [dict(view=r["view"], a=int(r["from_m"]), b=int(r["to_m"]), tracks=int(r["tracks"]), path=float(r["path_m"]), usable=round(float(r["path_m"]) - CLEAR * int(r["barrier"]), 3), name=r["name"])
             for r in csv.DictReader(open(D + "sections.csv"))]
 ONE_TRACK = 3.6                                                                     # what one track takes up on the council's drawing of Craigleith Drive bridge
 places = []
 for r in csv.DictReader(open(D + "bridges.csv")):
-    lost = CLEAR * int(r["edges"]); split = r["small_separate"] == "1"
-    places.append(dict(name=r["name"], short=r["short"], at=int(r["along_m"]), existing=float(r["existing_m"]), edges=int(r["edges"]), works=r["council_works"], change=r["small_note"], split=split,
+    lost = CLEAR * int(r["edges"]); split = r["changed_separate"] == "1"
+    places.append(dict(name=r["name"], short=r["short"], at=int(r["along_m"]), existing=float(r["existing_m"]), edges=int(r["edges"]), works=r["council_works"], change=r["changed_note"], split=split,
                        total={v: float(r[v + "_total_m"]) for v in VIEWS},
                        **{v: [int(r[v + "_tracks"]), float(r[v + "_path_m"]), round(float(r[v + "_path_m"]) - lost, 3)] for v in VIEWS}))
     for v in VIEWS:                                                                # the trams and the path must fit in the width
         t = int(r[v + "_tracks"]); need = float(r[v + "_path_m"]) + (ONE_TRACK if t == 1 else 2 * 2.95 + 0.155 + 0.3)
-        assert (split and v == "small") or need <= float(r[v + "_total_m"]) + 0.005, (v, r["name"], need)
+        assert (split and v == "changed") or need <= float(r[v + "_total_m"]) + 0.005, (v, r["name"], need)
 tracks = lambda v: [(s["a"], s["b"], s["tracks"]) for s in sections if s["view"] == v and s["tracks"]]
-assert tracks("council") == tracks("small")                                        # the small changes leave the tracks exactly as they are
+assert tracks("council") == tracks("changed")                                        # the changes leave the tracks exactly as they are
 stops = [["Telford Drive", 2750], ["Craigleith", 2000], ["Roseburn", 408]]
 json.dump(dict(sections=sections, places=places, stops=stops), open("maps/roseburn.json", "w"), separators=(",", ":"), ensure_ascii=False)
 ll = lambda g: [[round(v, 5) for v in reversed(to_ll(*p))] for p in g.coords]
@@ -77,27 +77,3 @@ geo = [dict(tracks=s["tracks"], usable=s["usable"], pts=ll(substring(line, s["a"
 tb = next(p for p in places if p["name"].startswith("Telford"))
 geo.append(dict(tracks=2, usable=tb["council"][2], pts=ll(substring(line, 2340, 2400))))
 json.dump(geo, open(D + "council-line.json", "w"), separators=(",", ":"))      # for thumbnail.R
-
-# The slice on the page: the embankment in the council's design above, widened below, to scale (40 units to a metre)
-def slice_svg(rows, k=40, ml=14):
-    W, out, y0 = max(r[1] for r in rows) * k + 2 * ml, [], 0
-    R = lambda x, yy, w, h, f, o="": out.append(f'<rect x="{x:.1f}" y="{yy:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{f}"{o}/>')
-    T = lambda x, yy, s, a="middle", w=600: out.append(f'<text x="{x:.1f}" y="{yy:.1f}" text-anchor="{a}" font-size="15" font-weight="{w}" fill="currentColor">{s}</text>')
-    full = max(r[1] for r in rows)
-    for head, total, path_w, usable, colour, wall in rows:
-        y, x1 = y0 + 26 + 3.6 * k, ml + (full - total) * k
-        T(ml, y0 + 15, head, "start"); R(x1, y, total * k, 8, "var(--ed-other)")
-        if wall: R(x1, y, 9, 44, "var(--ed-other)")
-        R(x1, y - 3, path_w * k, 11, "var(--ed-highlight)"); R(x1, y - 3, usable * k, 11, colour)
-        for f, tall in ((.28, 1.75), (.72, 1.65)):
-            cx = x1 + usable * k * f; out.append(f'<circle cx="{cx:.1f}" cy="{y - 3 - tall * k + 6:.1f}" r="6" fill="currentColor"/>'); R(cx - 7, y - 3 - tall * k + 14, 14, tall * k - 14, "currentColor", ' rx="6"')
-        R(x1 + path_w * k, y - 1.5 * k, 3, 1.5 * k, "currentColor")
-        x = ml + full * k - (2 * 2.95 + .155) * k - 4
-        for i in range(2):
-            R(x + i * 3.105 * k + 4, y - 3.4 * k, 2.95 * k - 8, 3.25 * k, "var(--ed-blue-grey)", ' rx="14"'); R(x + i * 3.105 * k + 16, y - 2.9 * k, 2.95 * k - 32, 1.3 * k, "var(--ed-page)", ' rx="6" opacity=".7"')
-        T(x1 + (16 if wall else 0), y + 26, f"{usable:.1f} m usable of {path_w:.1f} m", "start"); T(ml + full * k - 2.95 * k, y + 26, "two tracks")
-        y0 = y + 56
-    return f'<svg viewBox="0 0 {W:.0f} {y0 - 8:.0f}" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:inherit" aria-hidden="true">' + "".join(out) + "</svg>"
-eb = next(p for p in places if p["name"].startswith("Embankment"))
-open(D + "embankment.svg", "w").write(slice_svg([("The council's design", eb["total"]["council"], eb["council"][1], eb["council"][2], "var(--ed-harm)", False),
-                                                 ("With a wider embankment", eb["total"]["small"], eb["small"][1], eb["small"][2], "var(--ed-s1)", True)]) + "\n")

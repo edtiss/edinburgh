@@ -5,187 +5,131 @@ Each piece starts with a line beginning @@ . Leave those lines as they are. Save
 Data: council tram designs, August 2025 to September 2026
 
 @@ title
-Small changes would make a better path beside the Roseburn tram
+How to make the Roseburn tram work for active travel
 
 @@ subtitle
-The council's design is too narrow in places, and sends cyclists on a detour at the south end. Both can be fixed without moving the tram tracks.
+The council's design betrays a dismissive attitude to current users of the path - here are some fixes that make it workable.
 
 @@ intro
-The Roseburn Path is a former railway that runs from Russell Road to Ferry Road. It is one of the busiest walking and cycling routes in Edinburgh: I estimate that it carries around {trips} trips a day.
+The Roseburn Path is a former railway that carries around {trips} walking and cycling trips a day, and it is one of the council's two routes for a tram to Granton. The council's first report on the route said that cycling would be "[discouraged](http://www.spokes.org.uk/2024/01/proposal-to-discourage-or-remove-cycling-from-2km-of-north-edinburgh-network/)" beside the tram. The design has improved since then, but it still leaves as little as {telford_u} usable metres of path at the narrowest point, and sends cyclists on a convoluted detour at the south end.
 
-It is also one of the two routes that the council has considered for a tram to Granton. In September 2026 councillors [put the line to the BioQuarter first](https://www.edinburgh.gov.uk/news/article/14488/next-phase-of-tram-network-expansion-agreed) and left Granton for a later phase, with more work to be done on the route. That leaves time to improve the design.
+The tram and a good path can share the railway, even with the single and double track exactly where the council has put it. Some of the fixes only need the design to be redrawn. The two that matter most, a bridge to the Union Canal route and a wider embankment leading up to it, are substantial pieces of construction, and would have to be built with the tram.
 
-Many people would rather the tram went somewhere else. In the council's 2025 consultation, [68% opposed the Roseburn route and 23% supported it](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/). This page asks a narrower question: if the tram does come this way, how good could the path be?
-
-The answer is much better than the council's design, even with the same single and double track. Most of the ideas here have already been suggested by others, and I have linked to them.
+There is time to get this right. In September 2026 councillors [put the line to the BioQuarter first](https://www.edinburgh.gov.uk/news/article/14488/next-phase-of-tram-network-expansion-agreed) and left Granton for a later phase. Whether the tram should use the path at all is a separate question: [68% of people who responded to the council's 2025 consultation opposed it](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/), and 23% were in favour.
 
 @@ heading_design
-What the council proposes
-
-@@ schematic
-Compare the path today, the council's design, and the same tram tracks with the small changes described below. Choose a place to see a slice through it. The numbers are the usable width in metres.
+How much room would be left?
 
 @@ design
-The tram would leave the existing line near Russell Road and follow the path to Ferry Road. There would be two tracks, except for around {single_km} km between the Roseburn and Craigleith stops, where there would be one.
+The tram would join the path near Russell Road and follow it to Ferry Road, with two tracks except for {single_km} km of single track between the Roseburn and Craigleith stops. Walkers and cyclists would share what is left, behind a barrier 1.5 metres high. The council gives the width as 3 metres for most of the way, falling to 2 metres on the embankment south of Roseburn Terrace and {telford} metres under Telford Road.
 
-Walkers and cyclists would share a path beside the tram, behind a barrier. It would be around 3 metres wide for most of the way, but 2 metres between Russell Road and Roseburn Terrace, and {telford} metres under Telford Road. Cyclists would be sent a different way at the south end, which is covered below.
+The usable width is less than that, because nobody walks or cycles right up against a wall. [National guidance](https://www.transport.gov.scot/publication/cycling-by-design-2026/cycle-links/) allows half a metre of clearance beside anything more than 60 cm high, which takes half a metre off the path next to the barrier, and a whole metre on bridges, where there is also a parapet. It says that a shared path should be 4 metres wide, and never less than 2.5 metres.
 
-The council estimates that around 1,000 of the 3,100 trees along the route would be lost, and says that it would plant at least two for each one removed.
-
-The design has real strengths. The tram would be quick, would run almost entirely away from traffic, and would cost less to build than the alternative over Dean Bridge: up to £800 million, against £1.2 billion, in the council's 2025 forecasts.
-
-@@ heading_width
-Is the path wide enough?
-
-@@ width
-Not all of a path's width can be used. People keep away from walls and barriers, so [national guidance](https://www.transport.gov.scot/publication/cycling-by-design-2026/cycle-links/) asks for half a metre of clearance beside anything more than 60 cm high.
-
-The council's [drawings](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges) show a barrier 1.5 metres high beside the tram. At the bridges there is a wall or parapet on the other side too, so a metre is lost.
-
-The same guidance says that a path shared by walkers and cyclists should be 4 metres wide, and never less than 2.5 metres. On that basis:
-
-- No part of the council's path beside the tram would reach 4 metres of usable width.
-- Most of it would have around 2.5 metres, the bare minimum.
-- It would fall below the minimum under Telford Road ({telford_u} metres), on the embankment south of Roseburn Terrace ({south_u} metres) and on Roseburn Terrace bridge ({terrace_u} metres).
-
-The council [says](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/) that a 3-metre path would be much the same as today's. But today's path has no barrier beside it. The [Walk Wheel Cycle Trust](https://www.walkwheelcycletrust.org.uk/our-blog/policy-consultation-submissions/our-response-to-the-city-of-edinburgh-council-s-tram-consultation/) (formerly Sustrans) says that 3 metres "should be treated as a pinch point width, not a design specification".
+None of the council's path beside the tram reaches 4 metres on this basis. Most of it is at the minimum of 2.5 metres, and three places fall below it: Telford Road, Roseburn Terrace bridge and the embankment.
 
 @@ chart_bridges
-Usable width of the path, from north to south
+Usable width of the path in the council's design
 
 @@ chart_bridges_sub
-Metres, after allowing for barriers and walls. Guidance is for 4, with a minimum of 2.5
+Metres, from north to south, after allowing for the barrier and walls; the minimum is 2.5
+
+@@ design_after
+The council [says](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/) that a 3-metre path would be much the same as today's, but today's has no barrier to squeeze against. The [Walk Wheel Cycle Trust](https://www.walkwheelcycletrust.org.uk/our-blog/policy-consultation-submissions/our-response-to-the-city-of-edinburgh-council-s-tram-consultation/) (formerly Sustrans) argues that 3 metres "should be treated as a pinch point width, not a design specification".
 
 @@ heading_south
-A bridge to the Union Canal route
+Getting to the canal
 
 @@ south
-Today the Roseburn Path crosses high above the traffic on Roseburn Terrace (the A8), then drops down a ramp to Russell Road. From there, people go under the railway and up a long ramp to the [traffic-free route that opened in December 2024](https://www.spokes.org.uk/2024/12/roseburn-to-almost-canal-opens/). It runs almost as far as the Union Canal. The ramps are a nuisance, but the route is simple, and the only street on it is a short stretch of Russell Road.
+At the moment, the path crosses high above the traffic on Roseburn Terrace (the A8) and then drops down a ramp to Russell Road, where you go under the railway and up a long ramp to the [route towards the Union Canal](https://www.spokes.org.uk/2024/12/roseburn-to-almost-canal-opens/), which opened in December 2024. Going down and up again is a nuisance, but the only street involved is a short stretch of Russell Road.
 
-The council's design would make this much worse for cyclists. Its documents don't agree on how:
+The council would make this far more convoluted for cyclists, and its own documents disagree about how. An [artist's impression](https://www.edinburgh.gov.uk/downloads/file/37906/old-murrayfield-railway-station-green-space-artist-impression-) brings them down off the path before the bridge, to cross Roseburn Terrace at street level. The [route map](https://www.edinburgh.gov.uk/downloads/file/37962/roseburn-path-ravelston-dykes-to-russell-road-map-pdf) has them cross the tram tracks at the Roseburn stop, go over the bridge, take a hairpin ramp down to Balbirnie Place, and double back through a new underpass beneath the tram. Both then leave you at Russell Road, with the railway and the long ramp still to come.
 
-- **Across the main road.** An [artist's impression](https://www.edinburgh.gov.uk/downloads/file/37906/old-murrayfield-railway-station-green-space-artist-impression-) takes cyclists off the path before the bridge. They go down through a new green space, across Roseburn Terrace at street level, and on to Russell Road.
-- **Through a tunnel.** The [route map](https://www.edinburgh.gov.uk/downloads/file/37962/roseburn-path-ravelston-dykes-to-russell-road-map-pdf) crosses the tram tracks at the Roseburn stop and goes over the bridge. It then takes a hairpin ramp down the embankment, follows Balbirnie Place, and doubles back through a new underpass beneath the tram.
-
-Either way, people still have to go under the railway and up the long ramp at the end. The council's tram team [says](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf) that nothing would stop cyclists from staying on the embankment. But that path would be 2 metres wide, and the council's own [cross-section](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf) calls it a "walking and wheeling path", with no mention of cycling. Its [landscape report](https://www.edinburgh.gov.uk/downloads/file/37937/rp05a-landscape-streetscape-heritage-report-final-2) explains that the path can be this narrow because the route has been moved elsewhere.
+Cyclists [wouldn't be banned](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf) from staying on the embankment, but the path there would be 2 metres wide, and the council's [cross-section](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf) labels it a "walking and wheeling path".
 
 @@ south_map
-Choose a route to follow it from the Roseburn Path, just south of Coltbridge, to the route to the canal.
+The map follows each route from just south of Coltbridge to the start of the canal route.
 
 @@ south_bridge
-A bridge over the tram and railway lines would avoid all of this. By my measurements, it would cut the distance from around {today_m} metres to {bridge_m}, with no streets to ride on or cross. In the council's designs, between {street_low} and {street_high} metres would be on streets or crossings, compared with {street_today} today.
+The obvious answer is a bridge straight over the tram and railway lines. I measure the journey at around {bridge_m} metres with a bridge, compared with {today_m} today, and none of it would be on a street. The council's versions are no shorter than today's route, and put between {street_low} and {street_high} metres of it on streets or crossings.
 
-The idea isn't new:
+The council drew this bridge [in 2015](https://consultationhub.edinburgh.gov.uk/sfc/roseburntounioncanal), {span} metres long and 4 metres wide, and left room for a future tram. It is still in the [City Mobility Plan](https://www.edinburgh.gov.uk/downloads/file/35655/delivery-actions-for-active-travel-supporting-information) (page 43), at the top of a list of bridges that could make a big difference. [Spokes](http://www.spokes.org.uk/wp-content/uploads/2025/11/2511-CEC-tram-G-B-Spokes-FINAL.pdf) has sketched how the path, bridge and tram could fit together, and warns that if the bridge isn't built with the tram, it is unlikely to happen for the foreseeable future. The Walk Wheel Cycle Trust wants it too.
 
-- **The council drew it in 2015.** [Its drawings](https://consultationhub.edinburgh.gov.uk/sfc/roseburntounioncanal) show a {span}-metre bridge, 4 metres wide, over the tram and railway lines. They were drawn to fit around a future tram on the Roseburn Path.
-- **It is still in the council's plans.** The [City Mobility Plan](https://www.edinburgh.gov.uk/downloads/file/35655/delivery-actions-for-active-travel-supporting-information) (page 43) lists it first among the new bridges that could make a big difference. It says that the bridge would avoid going down and up again by about 8 metres, and that the ramp at the end of the path is too steep for some people.
-- **[Spokes](http://www.spokes.org.uk/wp-content/uploads/2025/11/2511-CEC-tram-G-B-Spokes-FINAL.pdf) wants it built with the tram.** It has sketched how the two could fit together, with the path on the west side of the tracks. It warns that if the bridge is left out now, it is unlikely to be built for the foreseeable future.
-- **The Walk Wheel Cycle Trust** also [sees the tram as the chance to build it](https://www.walkwheelcycletrust.org.uk/our-blog/policy-consultation-submissions/our-response-to-the-city-of-edinburgh-council-s-tram-consultation/).
+Even so, the council's tram team said in August 2025 that a level route over the railway [hadn't been considered](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf). By June 2026 the council was calling it a "[vital link](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/)" that needed a full feasibility study.
 
-I have argued for it too. For me, it is the test of whether the tram would improve the path or only take space from it.
-
-In August 2025 the council's tram team said that a level path over the railway [had not been considered](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf). By June 2026 the council was [much more positive](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/). It called the bridge a "vital link" with "substantial long-term benefits", but said that it would need a full feasibility study.
-
-@@ south_cost
-It wouldn't be cheap. The council said in 2015 that this bridge would be harder and much more expensive to build than the others on the route. Spokes says that it was left out because of the cost, and because Network Rail has strict rules for bridges over its lines. I haven't found a published price. For scale, the whole route to the canal cost [{link_cost} million](https://www.edinburgh.gov.uk/downloads/file/36866/city-plan-2030-delivery-programme-2025), and the tram to Granton is forecast to cost up to £800 million.
-
-The bridge in the 2015 drawing isn't level. It climbs about {climb} metres from the path, to clear the overhead wires, and comes down again on the other side. That is still around half of the climb on today's ramps, and there are no streets to cross.
-
-@@ heading_embankment
-The embankment
-
-@@ embankment
-A bridge would only work if the path leading to it is wide enough. For {embankment_m} metres south of Roseburn Terrace, the council's design has two tracks on top of the embankment and a path of 2 metres.
-
-Spokes suggests making the top of the embankment wider, with a retaining wall or reinforced earth. This was done beside the West Approach Road for the route to the canal. Another option is to make the new Roseburn Terrace bridge longer, so that it replaces part of the embankment.
-
-The council now says that 3 metres "would not be difficult" here. It should go further: 4 metres would leave {south_new} metres of usable width, and would match the bridge.
-
-@@ chart_south
-On the embankment, with the same two tracks
-
-@@ chart_south_sub
-To scale, looking north. Yellow shows the width lost beside the barrier
+It would be expensive. Network Rail has strict rules about building over its lines, and the council said in 2015 that this would be the hardest and costliest bridge on the route. I can't find a published price, but the whole route to the canal cost [{link_cost} million](https://www.edinburgh.gov.uk/downloads/file/36866/city-plan-2030-delivery-programme-2025), while the tram to Granton is forecast to cost up to £800 million.
 
 @@ heading_changes
-Small changes along the rest of the path
+What would it take?
 
 @@ changes
-None of these would change the tram tracks.
+The bridge would be little use at the end of a 2-metre path. There are around {embankment_m} metres of embankment between Roseburn Terrace and Russell Road, and to fit a 4-metre path beside two tracks, the top would have to be widened with a retaining wall or reinforced earth. Spokes points out that this has already been done beside the West Approach Road, for the route to the canal. The council now says that 3 metres here "would not be difficult".
 
-- **Use the spare width on three bridges.** One track and a 4-metre path don't fill the bridges over Queensferry Road and Ravelston Dykes, or the one at St George's School. On the council's own figures, each has room for a 5-metre path, which would give 4 metres of usable width.
-- **Build the path that has been drawn over Roseburn Terrace.** The council's text says 3 metres, but its [drawing](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges) of the new bridge shows 4.
-- **Make the path 4 metres wide beside the single track.** One track takes up 3.1 metres less than two. The Walk Wheel Cycle Trust asks for 4 metres of usable width, and 4 metres was also the figure raised at a [public meeting in 2024](https://murrayfieldcc.org.uk/trams-on-roseburn-path). Spokes [suggests](http://www.spokes.org.uk/2024/01/proposal-to-discourage-or-remove-cycling-from-2km-of-north-edinburgh-network/) raising the floor of some cuttings and lowering the top of some embankments to make room. More width could mean fewer trees, so it should be decided place by place.
-- **Give the path its own way under Telford Road.** The council wants to reach 3 metres here too, but says that it would be harder. Spokes suggests a separate underpass for the path, next to the bridge. It accepts that this could be costly.
-- **Widen Groathill Road South bridge a little more.** The council would add a 2-metre strip to the side. Another half a metre would give a 4-metre path.
-- **Put the lights in the barrier.** The council's drawings show lamp posts on the other side of the path. Spokes points out that building them into the barrier would save space, and stop trees from growing around them.
-- **Get the crossings and stops right.** Spokes asks for crossings at right angles to the tracks, and for enough space at the Roseburn stop on Murrayfield match days. The Walk Wheel Cycle Trust asks for secure cycle parking and places to rest.
+Further north, some of the fixes are mostly a matter of redrawing. Three of the bridges have more room than the council's design uses, and its drawing of the new Roseburn Terrace bridge already shows a 4-metre path, although the text says 3. Other fixes mean more building, or losing more trees on top of the 1,000 or so (out of 3,100) that the council already expects to fell.
 
-With these changes, every bridge would have at least {bridge_low} metres of usable width. The path would still be at the bare minimum from Craigleith to Telford Road, where there are two tracks.
+The table starts with the simplest and ends with the biggest. None of these fixes moves the tram tracks.
 
-@@ heading_bigger
-What about moving the single track?
+@@ table_changes
+| Where | Usable width | What it would take |
+|:---|:--|:-------|
+| **Ravelston Dykes, Queensferry Road and St George's School bridges** | {spare_from} to {spare_to} m | Using the spare room on the bridges |
+| **Roseburn Terrace bridge** | {terrace_u} to {terrace_new} m | Building the width shown on the council's own drawing |
+| **Groathill Road South bridge** | {groathill_u} to {groathill_new} m | Making the council's extension half a metre wider |
+| **Beside the single track** | {single_u} to {single_new} m | Widening cuttings and embankments, and losing some trees |
+| **Embankment to Russell Road** | {south_u} to {south_new} m | A retaining wall or reinforced earth |
+| **Telford Road** | {telford_u} to {telford_new} m | A separate underpass for the path |
+| **Canal route** | No direct link today | A new bridge over the tram and railway lines |
 
-@@ bigger
-The changes above keep the council's layout. Moving the single track could do more, but it is a bigger decision, because it affects how the trams run.
+@@ changes_after
+The underpass at Telford Road and the wider path beside the single track are both suggestions from Spokes, and the Walk Wheel Cycle Trust also asks for 4 usable metres. The spare room on the bridges and the wider extension at Groathill Road South are my own additions, based on the council's measurements. Spokes also suggests building the lights into the barrier, as the lamp posts in the council's drawings take up space on the other side of the path.
 
-The [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf) suggests a passing loop or a longer double track between Craigleith and Roseburn, to make the trams more reliable. The council says that it may look at passing places. That could allow one track at the pinch points instead, with the same amount of single track overall. Under Telford Road, one track would leave room for a path of around {telford_one} metres without an underpass.
+That would leave one stretch at the bare minimum, between Craigleith and Telford Road, where there are two tracks. The [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf) has suggested a passing loop on the single track, and if the council did rearrange the tracks, one track under Telford Road would leave around {telford_one} metres for the path without an underpass.
+
+@@ schematic
+The diagram compares the path today, the council's design, and the same tracks with all of these fixes. Choose a place to see a slice through it. The numbers are the usable width in metres.
 
 @@ heading_trust
-Why it needs to be settled now
+Why it can't be left until later
 
 @@ trust
-The council's record suggests that good intentions won't be enough.
+Cycling is only in the design because people fought for it. The January 2024 report that wanted to discourage it was followed by a campaign by Spokes and others, and councillors then [insisted](https://www.spokes.org.uk/wp-content/uploads/2024/02/spwkr24.02.24.pdf) that the consultation treat cycling positively. Left to itself, the council was prepared to write off one of the busiest cycling routes in the city.
 
-**It started by leaving cycling out.** In January 2024 the council's first report on this route said that cycling would be ["discouraged"](http://www.spokes.org.uk/2024/01/proposal-to-discourage-or-remove-cycling-from-2km-of-north-edinburgh-network/) on the path beside the tram, and "cannot be provided" for. That changed only after a campaign by Spokes and others, when councillors [insisted](https://www.spokes.org.uk/wp-content/uploads/2024/02/spwkr24.02.24.pdf) that the consultation treat cycling positively. To me, it shows how low a priority the path was. The detour at the south end suggests that not enough has changed.
+The last tram extension isn't reassuring either. The Leith Walk cycle lane was built with [sharp zigzags and lampposts in the middle](https://road.cc/content/news/edinburgh-council-make-changes-zig-zag-cycle-lane-291955), and although it is now well used, Spokes says that [problems remain](https://www.spokes.org.uk/wp-content/uploads/2026/04/B140-pall.pdf). Cycling was removed from Constitution Street to make way for the tram, and the alternative route [still hadn't been built](https://www.spokes.org.uk/wp-content/uploads/2024/02/240129-Spokes-PG-notes-of-1.24.pdf) nearly six months after the trams started running.
 
-**Leith Walk shows what can go wrong.** When the tram was extended to Newhaven, the cycle lane was built with [sharp zigzags and lampposts in the middle](https://road.cc/content/news/edinburgh-council-make-changes-zig-zag-cycle-lane-291955), and some pavements were less than 2 metres wide. The council's transport convener [admitted](https://theedinburghreporter.co.uk/2022/04/demands-will-be-made-to-contractors-to-remedy-defects-on-zig-zag-cycle-path-on-leith-walk/) that there were "clear issues in how the design has been applied", and said that contractors would have to put them right. Spokes says that the lanes [still have problems](https://www.spokes.org.uk/wp-content/uploads/2026/04/B140-pall.pdf), although they are well used, and keep cyclists safely away from the tram tracks.
-
-**The replacement route came late.** Cycling was also removed from Constitution Street for that tram. Nearly six months after trams started running, the alternative [still hadn't been built](https://www.spokes.org.uk/wp-content/uploads/2024/02/240129-Spokes-PG-notes-of-1.24.pdf).
-
-So the bridge, the path widths and the diversion should be fixed in the design before councillors approve it, rather than left to be looked at later.
+If the bridge and the path widths aren't in the design that councillors approve, I wouldn't expect them to be added afterwards.
 
 @@ heading_diversion
-Getting around while it is built
+Getting around during construction
 
 @@ diversion
-The path would have to close during construction. The council has suggested improvements to streets through Murrayfield, and to South Groathill Avenue and Groathill Road South. However, its map shows nothing north of Telford Road.
+The path would have to close while the tram is built. The council suggests improving streets through Murrayfield and around Groathill, but its map shows nothing north of Telford Road, so I have mapped a route for the whole way.
 
-I have mapped a continuous diversion. From Roseburn, it follows Coltbridge Terrace, Garscube Terrace and Craigleith Drive, staying close to the railway. North of Queensferry Road, it follows the council's suggestion to Telford Road, then Groathill Road North and Easter Drylaw Drive to Ferry Road.
-
-The whole diversion is around {div_km} km, compared with {path_km} km on the path. Closing one section at a time would keep the extra distance past each one to around {worst} metres or less, although people who join partway could have to go further.
+It follows Coltbridge Terrace, Garscube Terrace and Craigleith Drive from Roseburn, then South Groathill Avenue, Groathill Road North and Easter Drylaw Drive to Ferry Road. That comes to {div_km} km, compared with {path_km} km on the path. If only one section were closed at a time, the detour would add around {worst} metres at most for anyone travelling the length of that section.
 
 @@ table_diversion
 Length of the path and of the diversion, if each section were closed in turn.
 
 @@ diversion_needs
-It would only work if it were ready before the path closes. Both Spokes and the Walk Wheel Cycle Trust ask for this. At the least, it needs a safe crossing and protected space on Queensferry Road, crossings of Ravelston Dykes and Telford Road, parking removed where the street is narrow, and maps and signs at the main junctions.
+It would need to be ready before the path closes, which Spokes and the Walk Wheel Cycle Trust both ask for. The most important part is a safe crossing and protected space on Queensferry Road. Ravelston Dykes and Telford Road also need crossings, and parking would have to go where the streets are narrow.
 
 @@ heading_method
 Method
 
 @@ method
-The widths come from the council's [drawings of each bridge](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges) and its [cross-sections](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf). To get the usable width, I took off 0.5 metres beside the tram barrier, and another 0.5 metres beside the wall or parapet at bridges. Away from the bridges I only counted the barrier, although the guidance also asks for 0.5 metres beside a slope.
+The widths are from the council's [drawings of each bridge](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges) and its [cross-sections](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf). I took off half a metre beside the tram barrier, and another half beside the wall or parapet at bridges. Away from the bridges I only counted the barrier, although the guidance also asks for clearance beside a slope. To find the spare room on a bridge, I subtracted the 3.6 metres that a single track takes up on the council's drawing of Craigleith Drive bridge.
 
-For Roseburn Terrace bridge in the council's design, I used the 3 metres in its text.
-
-To find the spare width on a bridge, I subtracted the 3.6 metres that a single track takes up on the council's drawing of Craigleith Drive bridge.
-
-I measured the stretches of track from the council's [route maps](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5), and the diversion from OpenStreetMap. For the south end, I lined up the council's route map with the streets at three junctions, which agree to within about 5 metres. The artist's impression isn't a plan, so that route is approximate. I placed the bridge from the 2015 drawing by eye. The climb to the canal bridge comes from the 80-metre ramp, at 1 in 20, on the 2015 drawing. The number of trips is from my [Powderhall analysis](../powderhall/index.qmd).
-
-To find out what people have suggested, I read consultation responses, campaign websites, council papers and local news from 2014 to 2026. I will have missed some, including discussions on cycling forums that I couldn't open.
+For the south end, I lined up the council's route map with the streets, which agree to within about 5 metres. The artist's impression isn't a plan, so that route is approximate, and I placed the bridge from the 2015 drawing by eye. The diversion is measured from OpenStreetMap, and the number of trips comes from my [Powderhall analysis](../powderhall/index.qmd).
 
 @@ heading_limits
 Limitations
 
 @@ limits
-This is a sketch based on published drawings, not an engineering design. None of the changes has been costed here. I don't know how the bridges are built, so strengthening, drainage or cables could take up some of the spare width.
+This is based on published drawings, and isn't an engineering design. Nothing has been costed, and I don't know how the bridges are built, so strengthening, drainage or cables could use up some of the spare room.
 
-The 2015 drawing of the canal bridge is older than the route it would join, so the south end would need to be redrawn.
+The 2015 bridge isn't level either. It climbs about {climb} metres to clear the overhead wires, which is around half the climb on today's ramps, and it was drawn before the route it would join was built.
 
-I haven't surveyed the diversion. Two of its links, beside Ravelston Dykes and at Craigleith Drive, have no street name on the map, and may be narrow or have steps. It is also likely to be hillier than the path.
+I haven't surveyed the diversion. Two of its links, beside Ravelston Dykes and at Craigleith Drive, may be narrow or have steps, and it is likely to be hillier than the path.
 
-My estimate of trips may be too high. My model puts around {viaduct} cyclists a day on the path near Coltbridge, around twice as many as the counter there recorded in 2023 ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)).
+The number of trips may be too high. My model puts around {viaduct} cyclists a day on the path near Coltbridge, around twice as many as the counter there recorded in 2023 ([Spokes](http://www.spokes.org.uk/2024/02/roseburn-path-tramline/)).
 
 @@ map_intro
-The path today, the council's tram design, and the same tracks with small changes, from north to south. Choose a place to see a slice through it, drawn to scale.
+The path today, the council's tram design, and the same tracks with a better path, from north to south. Choose a place to see a slice through it, drawn to scale.

@@ -1,13 +1,13 @@
 ---
-words-version: 9eb7291e5e75edaff7f955b9da8ce44b
-title: "Small changes would make a better path beside the Roseburn tram"
+words-version: 7056077b64d551331f6cc482e16c6efe
+title: "How to make the Roseburn tram work for active travel"
 pagetitle: "Roseburn Path"
-subtitle: "The council's design is too narrow in places, and sends cyclists on a detour at the south end. Both can be fixed without moving the tram tracks."
+subtitle: "The council's design betrays a dismissive attitude to current users of the path - here are some fixes that make it workable."
 date: 2027-01-01
 body-classes: calm
 categories: [Walking, Cycling, Trams, Map]
 image: thumbnail.png
-description: "How the council's tram design for the Roseburn Path could be improved for walking and cycling, with a wider path, a bridge to the Union Canal route and a diversion."
+description: "How much of the Roseburn Path would be left beside the council's tram, and what it would take to do it properly, including a bridge to the Union Canal route."
 ---
 
 ```{r setup}
@@ -21,7 +21,7 @@ source("R/edmap.R")
 library(tidyverse)
 dir <- "projects/roseburn/data"
 br  <- read_csv(file.path(dir, "bridges.csv"), show_col_types = FALSE) |> arrange(desc(along_m)) |>
-  mutate(council = council_path_m - 0.5 * edges, changed = small_path_m - 0.5 * edges)          # usable width: 0.5 m lost beside each barrier or wall
+  mutate(council = council_path_m - 0.5 * edges, changed = changed_path_m - 0.5 * edges)          # usable width: 0.5 m lost beside each barrier or wall
 sec <- read_csv(file.path(dir, "sections.csv"), show_col_types = FALSE)
 dv  <- read_csv(file.path(dir, "diversion.csv"), show_col_types = FALSE)
 use <- read_csv("projects/powderhall/data/roseburn_comparison.csv", show_col_types = FALSE) |> filter(grepl("Roseburn", path))
@@ -30,16 +30,17 @@ near <- function(x, to) format(round(x / to) * to, big.mark = ",", trim = TRUE)
 one_track <- function(v) sec |> filter(view == v, tracks == 1) |> group_by(run = cumsum(from_m != lag(to_m, default = -1))) |> summarise(m = sum(to_m - from_m)) |> pull(m)
 council <- one_track("council")
 emb  <- sec |> filter(view == "council", name == "Embankment") |> mutate(m = to_m - from_m) |> pull(m)
+single <- function(v) sec |> filter(view == v, tracks == 1) |> mutate(u = path_m - 0.5 * barrier) |> pull(u)
 bridge <- function(p, col) br[[col]][startsWith(br$name, p)]
 south <- jsonlite::fromJSON("maps/roseburn-south.json", simplifyVector = FALSE)$routes   # the map of the south end
 south <- data.frame(key = sapply(south, `[[`, "key"), m = sapply(south, `[[`, "m"), street = sapply(south, `[[`, "street")); rownames(south) <- south$key
 canal <- c(span = 95, ramp = 80, gradient = 0.05)                       # the council's 2015 drawing of the bridge over the railway
 spare <- br$short[br$council_tracks == 1 & br$existing_m - 3.6 >= 5]    # one track takes up 3.6 m at Craigleith Drive
 # the claims in the text
-stopifnot(identical(council, one_track("small")), br$council < 4, bridge("Telford", "council") < 1.5,
+stopifnot(identical(council, one_track("changed")), br$council < 4, bridge("Telford", "council") < 1.5,
           setequal(br$short[br$council < 2.5], c("Telford Road", "Roseburn Terrace", "Embankment")),
           setequal(spare, c("Queensferry Road", "Ravelston Dykes", "St George's School")), br$changed[br$short %in% spare] == 4,
-          br$changed >= 3, south["bridge", "street"] == 0, south["today", "street"] < south["map", "street"], south["map", "street"] < south["art", "street"], bridge("Groathill", "small_path_m") - bridge("Groathill", "council_path_m") == 0.5)
+          br$changed >= 3, round(bridge("Telford", "council_path_m") + 3.105, 1) == 5.3, south[c("map", "art"), "m"] >= south["today", "m"], south["bridge", "street"] == 0, south["today", "street"] < south["map", "street"], south["map", "street"] < south["art", "street"], bridge("Groathill", "changed_path_m") - bridge("Groathill", "council_path_m") == 0.5)
 whole <- dv |> filter(stage == "Whole path"); stages <- dv |> filter(stage != "Whole path")
 ```
 
@@ -47,27 +48,18 @@ whole <- dv |> filter(stage == "Whole path"); stages <- dv |> filter(stage != "W
 `r say("data_line")`
 :::
 
-`r say("intro", trips = sig2(use$all_users))`
+`r say("intro", trips = sig2(use$all_users), telford_u = m1(bridge("Telford", "council")))`
 
 ## `r say("heading_design")`
 
 `r say("design", single_km = m1(council / 1000), telford = m1(bridge("Telford", "council_path_m")))`
 
-`r say("schematic")`
-
-```{r schematic}
-edmap_embed("roseburn", height = 1000)
-```
-
-## `r say("heading_width")`
-
-`r say("width", telford_u = m1(bridge("Telford", "council")), south_u = m1(bridge("Embankment", "council")), terrace_u = m1(bridge("Roseburn", "council")))`
-
 ```{r bridges-chart}
-edchart_groups(br$short, cbind(`Council's design` = br$council, `With small changes` = br$changed),
-               colours = ed_s[1:2], format = m1,
-               title = say("chart_bridges"), subtitle = say("chart_bridges_sub"), source = "City of Edinburgh Council drawings; changes by @edtiss")
+edchart_bars(br$short, br$council, colours = ed_s[1], format = m1, top = 4,
+             title = say("chart_bridges"), subtitle = say("chart_bridges_sub"), source = "City of Edinburgh Council drawings")
 ```
+
+`r say("design_after")`
 
 ## `r say("heading_south")`
 
@@ -79,25 +71,25 @@ edchart_groups(br$short, cbind(`Council's design` = br$council, `With small chan
 edmap_embed("roseburn-south", height = 700)
 ```
 
-`r say("south_bridge", span = canal[["span"]], today_m = near(south["today", "m"], 50), bridge_m = near(south["bridge", "m"], 10), street_today = near(south["today", "street"], 10), street_low = near(south["map", "street"], 10), street_high = near(south["art", "street"], 10))`
-
-`r say("south_cost", link_cost = "£17.4", climb = round(canal[["ramp"]] * canal[["gradient"]]))`
-
-## `r say("heading_embankment")`
-
-`r say("embankment", embankment_m = near(emb, 10), south_new = m1(bridge("Embankment", "changed")))`
-
-```{r south-slice}
-edchart_svg(file.path(dir, "embankment.svg"), title = say("chart_south"), subtitle = say("chart_south_sub"), source = "City of Edinburgh Council drawing; wider embankment by @edtiss, after Spokes")
-```
+`r say("south_bridge", span = canal[["span"]], link_cost = "£17.4", today_m = near(south["today", "m"], 10), bridge_m = near(south["bridge", "m"], 10), street_low = near(south["map", "street"], 10), street_high = near(south["art", "street"], 10))`
 
 ## `r say("heading_changes")`
 
-`r say("changes", bridge_low = m1(min(br$changed[br$short != "Embankment"])))`
+`r say("changes", embankment_m = near(emb, 10))`
 
-## `r say("heading_bigger")`
+::: {.changes-table}
+`r say("table_changes", spare_from = m1(min(br$council[br$short %in% spare])), spare_to = m1(4), terrace_u = m1(bridge("Roseburn", "council")), terrace_new = m1(bridge("Roseburn", "changed")),
+       groathill_u = m1(bridge("Groathill", "council")), groathill_new = m1(bridge("Groathill", "changed")), single_u = m1(single("council")), single_new = m1(single("changed")),
+       south_u = m1(bridge("Embankment", "council")), south_new = m1(bridge("Embankment", "changed")), telford_u = m1(bridge("Telford", "council")), telford_new = m1(bridge("Telford", "changed")))`
+:::
 
-`r say("bigger", telford_one = m1(bridge("Telford", "council_path_m") + 2.95 + 0.155))`
+`r say("changes_after", telford_one = m1(bridge("Telford", "council_path_m") + 2.95 + 0.155))`
+
+`r say("schematic")`
+
+```{r schematic}
+edmap_embed("roseburn", height = 1000)
+```
 
 ## `r say("heading_trust")`
 
@@ -124,7 +116,7 @@ dv |> transmute(Section = stage, Path = paste(near(path_m, 50), "m"), Diversion 
 
 ## `r say("heading_limits")`
 
-`r say("limits", viaduct = sig2(use$viaduct_cyclists))`
+`r say("limits", climb = round(canal[["ramp"]] * canal[["gradient"]]), viaduct = sig2(use$viaduct_cyclists))`
 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
