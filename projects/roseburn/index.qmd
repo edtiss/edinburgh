@@ -1,13 +1,13 @@
 ---
-words-version: 41de9c3f39fefe35930f0d3d503d9b15
-title: "A tram and a good path could both fit on the Roseburn Path"
+words-version: b7f38d0ca8f6d9fdffb9cbe0de0ccb12
+title: "Small changes would make a better path beside the Roseburn tram"
 pagetitle: "Roseburn Path"
-subtitle: "The council's design leaves walkers and cyclists as little as 1.2 metres of usable width. Moving the single track would fix that."
+subtitle: "The council's design is too narrow in places and leaves a gap before the Union Canal route. Both can be fixed without moving the tram tracks."
 date: 2027-01-01
 body-classes: calm
 categories: [Walking, Cycling, Trams, Map]
 image: thumbnail.png
-description: "An assessment of the council's tram design for the Roseburn Path, two alternatives with more room for walking and cycling, and a diversion."
+description: "How the council's tram design for the Roseburn Path could be improved for walking and cycling, with a wider path, a bridge to the Union Canal route and a diversion."
 ---
 
 ```{r setup}
@@ -21,23 +21,23 @@ source("R/edmap.R")
 library(tidyverse)
 dir <- "projects/roseburn/data"
 br  <- read_csv(file.path(dir, "bridges.csv"), show_col_types = FALSE) |> arrange(desc(along_m)) |>
-  mutate(council = council_path_m - 0.5 * edges, alt = more_path_m - 0.5 * edges)          # usable width: 0.5 m lost beside each barrier or wall
+  mutate(council = council_path_m - 0.5 * edges, changed = small_path_m - 0.5 * edges)          # usable width: 0.5 m lost beside each barrier or wall
 sec <- read_csv(file.path(dir, "sections.csv"), show_col_types = FALSE)
 dv  <- read_csv(file.path(dir, "diversion.csv"), show_col_types = FALSE)
 use <- read_csv("projects/powderhall/data/roseburn_comparison.csv", show_col_types = FALSE) |> filter(grepl("Roseburn", path))
 m1  <- function(x) format(round(x, 1), nsmall = 1, trim = TRUE)
 near <- function(x, to) format(round(x / to) * to, big.mark = ",", trim = TRUE)
 one_track <- function(v) sec |> filter(view == v, tracks == 1) |> group_by(run = cumsum(from_m != lag(to_m, default = -1))) |> summarise(m = sum(to_m - from_m)) |> pull(m)
-council <- one_track("council"); more <- one_track("more"); moved <- one_track("moved")
-loop <- sec |> filter(view == "moved", name == "Passing place") |> mutate(m = to_m - from_m) |> pull(m)
-hold <- sec |> filter(view == "moved", name == "Beside the junction") |> mutate(m = to_m - from_m) |> pull(m)
+council <- one_track("council")
 emb  <- sec |> filter(view == "council", name == "Embankment") |> mutate(m = to_m - from_m) |> pull(m)
 bridge <- function(p, col) br[[col]][startsWith(br$name, p)]
-mph20 <- 20 * 0.44704                       # metres a second
+canal <- c(span = 95, ramp = 80, gradient = 0.05)                       # the council's 2015 drawing of the bridge over the railway
+spare <- br$short[br$council_tracks == 1 & br$existing_m - 3.6 >= 5]    # one track takes up 3.6 m at Craigleith Drive
 # the claims in the text
-stopifnot(sum(council) == sum(moved), br$more_path_m == br$moved_path_m, max(more) == max(council), council / mph20 > 160, council / mph20 < 180,
-          max(moved) < council / 2, br$council < 4, m1(min(br$council)) == "1.2",   # the subtitle
-           setequal(br$short[br$council < 2.5], c("Telford Road", "Roseburn Terrace", "Embankment")), bridge("Embankment", "alt") >= 4)
+stopifnot(identical(council, one_track("small")), br$council < 4, bridge("Telford", "council") < 1.5,
+          setequal(br$short[br$council < 2.5], c("Telford Road", "Roseburn Terrace", "Embankment")),
+          setequal(spare, c("Queensferry Road", "Ravelston Dykes", "St George's School")), br$changed[br$short %in% spare] == 4,
+          br$changed >= 3, bridge("Groathill", "small_path_m") - bridge("Groathill", "council_path_m") == 0.5)
 whole <- dv |> filter(stage == "Whole path"); stages <- dv |> filter(stage != "Whole path")
 ```
 
@@ -62,30 +62,36 @@ edmap_embed("roseburn", height = 1000)
 `r say("width", telford_u = m1(bridge("Telford", "council")), south_u = m1(bridge("Embankment", "council")), terrace_u = m1(bridge("Roseburn", "council")))`
 
 ```{r bridges-chart}
-edchart_groups(br$short, cbind(`Council's design` = br$council, `Either alternative` = br$alt),
+edchart_groups(br$short, cbind(`Council's design` = br$council, `With small changes` = br$changed),
                colours = ed_s[1:2], format = m1,
-               title = say("chart_bridges"), subtitle = say("chart_bridges_sub"), source = "City of Edinburgh Council drawings; alternatives by @edtiss")
+               title = say("chart_bridges"), subtitle = say("chart_bridges_sub"), source = "City of Edinburgh Council drawings; changes by @edtiss")
 ```
 
 ## `r say("heading_south")`
 
-`r say("south", embankment_m = near(emb, 10), south_u = m1(bridge("Embankment", "council")), south_path = m1(bridge("Embankment", "more_path_m")), terrace_alt = m1(bridge("Roseburn", "more_path_m")), hold_m = hold)`
+`r say("south", span = canal[["span"]])`
+
+```{r canal-bridge}
+edchart_svg(file.path(dir, "canal-bridge.svg"), title = say("chart_canal"), subtitle = say("chart_canal_sub"), source = "City Mobility Plan; City of Edinburgh Council drawing, 2015")
+```
+
+`r say("south_cost", link_cost = "£17.4", climb = round(canal[["ramp"]] * canal[["gradient"]]))`
+
+## `r say("heading_embankment")`
+
+`r say("embankment", embankment_m = near(emb, 10), south_new = m1(bridge("Embankment", "changed")))`
 
 ```{r south-slice}
-edchart_svg(file.path(dir, "embankment.svg"), title = say("chart_south"), subtitle = say("chart_south_sub"), source = "City of Edinburgh Council drawing; alternative by @edtiss")
+edchart_svg(file.path(dir, "embankment.svg"), title = say("chart_south"), subtitle = say("chart_south_sub"), source = "City of Edinburgh Council drawing; wider embankment by @edtiss, after Spokes")
 ```
 
-## `r say("heading_alternative")`
+## `r say("heading_changes")`
 
-`r say("alternative", alt_low = m1(min(br$alt)), single_km = m1(council / 1000), more_km = m1(sum(more) / 1000), loop_m = near(loop, 50), telford_alt_u = m1(bridge("Telford", "alt")), telford_u = m1(bridge("Telford", "council")))`
+`r say("changes", bridge_low = m1(min(br$changed[br$short != "Embankment"])))`
 
-```{r telford-slice}
-edchart_svg(file.path(dir, "telford.svg"), title = say("chart_telford"), subtitle = say("chart_telford_sub"), source = "City of Edinburgh Council drawing; alternative by @edtiss")
-```
+## `r say("heading_bigger")`
 
-## `r say("heading_trams")`
-
-`r say("trams", moved_long = near(max(moved), 50), council_long = near(council, 50), moved_s = near(max(moved) / mph20, 5))`
+`r say("bigger", telford_one = m1(bridge("Telford", "council_path_m") + 2.95 + 0.155))`
 
 ## `r say("heading_diversion")`
 
@@ -114,6 +120,9 @@ dv |> transmute(Section = stage, Path = paste(near(path_m, 50), "m"), Diversion 
 ## Data
 - Council's design: [consultation page, August 2025](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5); [bridges](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges); [cross-sections](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf); [route options](https://www.edinburgh.gov.uk/downloads/file/37901/rp07-mcaf-route-options-assessment-edinburth-north-south-tram-revised-final-for-approval-190825-v2)
 - South end: [replies from the council's tram team to Spokes, August 2025](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf)
+- Bridge to the canal route: [council consultation and drawings, 2015](https://consultationhub.edinburgh.gov.uk/sfc/roseburntounioncanal); [City Mobility Plan, delivery actions for active travel](https://www.edinburgh.gov.uk/downloads/file/35655/delivery-actions-for-active-travel-supporting-information); [cost of the canal route](https://www.edinburgh.gov.uk/downloads/file/36866/city-plan-2030-delivery-programme-2025)
+- Suggestions: [Spokes, November 2025](http://www.spokes.org.uk/wp-content/uploads/2025/11/2511-CEC-tram-G-B-Spokes-FINAL.pdf) and [January 2024](http://www.spokes.org.uk/2024/01/proposal-to-discourage-or-remove-cycling-from-2km-of-north-edinburgh-network/); [Walk Wheel Cycle Trust](https://www.walkwheelcycletrust.org.uk/our-blog/policy-consultation-submissions/our-response-to-the-city-of-edinburgh-council-s-tram-consultation/); [Murrayfield Community Council](https://murrayfieldcc.org.uk/trams-on-roseburn-path); [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf)
+- Council's response to the consultation, June 2026: [quoted by Spokes](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/)
 - Trees and the council's diversion: [landscape, streetscape and heritage report, 2025](https://www.edinburgh.gov.uk/downloads/file/37937/rp05a-landscape-streetscape-heritage-report-final-2)
 - Business case: [technical summary, September 2026](https://www.edinburgh.gov.uk/downloads/file/40800/trams-from-granton-to-edinburgh-bioquarter-and-royal-infirmary-of-edinburgh-and-beyond-technical-summary-report-september-2026); [council decision, 10 September 2026](https://www.edinburgh.gov.uk/news/article/14488/next-phase-of-tram-network-expansion-agreed)
 - Path widths: [Cycling by Design 2026](https://www.transport.gov.scot/publication/cycling-by-design-2026/cycle-links/), Transport Scotland
