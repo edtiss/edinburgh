@@ -1,0 +1,24 @@
+---
+words-version: 192614dbc2ac0edf1f85a45511b38a51
+title: "Roseburn Path: interactive map"
+description: "Compare the Roseburn Path today with the council's tram design, an alternative and a diversion."
+page-layout: full
+toc: false
+body-classes: map-page
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/edmap.R")
+source("R/words.R")
+say <- words("roseburn")
+source("R/site.R")
+```
+
+`r say("map_intro")`
+
+```{r map-embed}
+#| echo: false
+edmap_embed("roseburn", fill = TRUE)
+```

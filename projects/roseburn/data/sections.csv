@@ -1,0 +1,15 @@
+view,from_m,to_m,tracks,path_m,name,note
+council,100,369,2,2.0,Russell Road to Roseburn Terrace,Walking and wheeling only. Cyclists would use Balbirnie Place.
+council,369,441,2,3.0,Roseburn tram stop,The cycling path would run through a new green space beside the stop.
+council,441,1948,1,3.0,Roseburn to Craigleith,"Shared path, around 4 m wide at the bridges."
+council,1948,2357,2,3.0,Craigleith to Telford Road,Shared path.
+council,2357,2381,2,2.172,Under Telford Road,The narrowest point of the council's plan.
+council,2381,3195,2,3.0,Telford Road to Ferry Road,"The main path would run apart from the tram through Drylaw Park and the land north of it, with a 2 m footpath beside the tracks."
+alternative,100,250,2,2.0,Russell Road to the new ramp,"As the council: cyclists use Balbirnie Place, and trams can wait here clear of the airport line."
+alternative,250,375,1,4.0,Over Roseburn Terrace,One track instead of two.
+alternative,375,441,2,3.0,Roseburn tram stop,Trams pass each other here.
+alternative,441,1948,1,3.0,Roseburn to Craigleith,"As the council, around 4 m wide at the bridges."
+alternative,1948,2025,2,3.0,Craigleith tram stop,Trams pass each other here.
+alternative,2025,2700,1,4.0,Craigleith to Telford Drive,"One track instead of two, so the path can be 4 m wide, including under Telford Road."
+alternative,2700,3195,2,3.0,Telford Drive to Ferry Road,As the council.
+today,0,3195,0,3.0,The path today,"A shared path around 3 m wide, lined with trees."

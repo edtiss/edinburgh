@@ -14,6 +14,7 @@ front_page <- function(lead = "powderhall") {
     story("picardy", "Cycling"),
     story("hangars", "Cycling", map = TRUE),
     story("powderhall", "Walking and cycling", map = TRUE),
+    story("roseburn", "Walking and cycling", map = TRUE),
     story("stmarks", "Walking and cycling", map = TRUE, minor = TRUE),
     story("bounce", "Cycling", map = TRUE, minor = TRUE),
     story("junction-costs", "Road safety", map = TRUE, wards = TRUE),

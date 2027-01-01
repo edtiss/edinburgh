@@ -1,0 +1,103 @@
+---
+words-version: 192614dbc2ac0edf1f85a45511b38a51
+title: "A tram and a good path could both fit on the Roseburn Path"
+pagetitle: "Roseburn Path"
+subtitle: "The council's design squeezes walkers and cyclists to 2 metres at its narrowest. More single track would fix that."
+date: 2027-01-01
+body-classes: calm
+categories: [Walking, Cycling, Trams, Map]
+image: thumbnail.png
+description: "An assessment of the council's tram design for the Roseburn Path, an alternative with more room for walking and cycling, and a diversion."
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/site.R")
+source("R/words.R")
+say <- words("roseburn")
+source("R/edchart.R")
+library(tidyverse)
+dir <- "projects/roseburn/data"
+br  <- read_csv(file.path(dir, "bridges.csv"), show_col_types = FALSE)
+sec <- read_csv(file.path(dir, "sections.csv"), show_col_types = FALSE)
+dv  <- read_csv(file.path(dir, "diversion.csv"), show_col_types = FALSE)
+use <- read_csv("projects/powderhall/data/roseburn_comparison.csv", show_col_types = FALSE) |> filter(grepl("Roseburn", path))
+m1  <- function(x) format(round(x, 1), nsmall = 1, trim = TRUE)
+near <- function(x, to) format(round(x / to) * to, big.mark = ",", trim = TRUE)
+one_track <- function(v) sec |> filter(view == v, tracks == 1) |> mutate(m = to_m - from_m)
+council <- one_track("council"); alt <- one_track("alternative")
+north <- alt$m[grepl("Telford Drive", alt$name)]; south <- alt$m[alt$name == "Over Roseburn Terrace"]
+bridge <- function(p, col) br[[col]][startsWith(br$name, p)]
+mph20 <- 20 * 0.44704                       # metres a second
+stopifnot(north / mph20 < council$m / mph20, council$m / mph20 < 180)   # the claims under "Would the trams still run on time?"
+whole <- dv |> filter(stage == "Whole path"); stages <- dv |> filter(stage != "Whole path")
+```
+
+::: data-line
+`r say("data_line")`
+:::
+
+`r say("intro", trips = sig2(use$all_users))`
+
+::: {.map-cta}
+[![](thumbnail.png){.thumb-light fig-alt="Map of the Roseburn Path with the council's tram design"}![](thumbnail-dark.png){.thumb-dark fig-alt="Map of the Roseburn Path with the council's tram design"}](map.html)
+
+`r say("map_link")`<br/>
+[Open the map &rarr;](map.html){.btn}
+:::
+
+## `r say("heading_design")`
+
+`r say("design", single_km = m1(council$m / 1000), telford = m1(bridge("Telford", "council_path_m")))`
+
+## `r say("heading_width")`
+
+`r say("width")`
+
+```{r bridges-chart}
+edchart_groups(sub(" (access )?bridge$", "", br$name), cbind(`Council's design` = br$council_path_m, `Alternative` = br$alt_path_m),
+               colours = ed_s[1:2], format = m1,
+               title = say("chart_bridges"), subtitle = say("chart_bridges_sub"), source = "City of Edinburgh Council drawings; alternative by @edtiss")
+```
+
+## `r say("heading_alternative")`
+
+`r say("alternative", north_m = near(north, 50), south_m = near(south, 5), telford_alt = m1(bridge("Telford", "alt_path_m")), terrace_alt = m1(bridge("Roseburn", "alt_path_m")))`
+
+```{r telford-slice}
+edchart_svg(file.path(dir, "telford.svg"), title = say("chart_telford"), subtitle = say("chart_telford_sub"), source = "City of Edinburgh Council drawing; alternative by @edtiss")
+```
+
+## `r say("heading_trams")`
+
+`r say("trams", north_s = near(north / mph20, 5))`
+
+## `r say("heading_diversion")`
+
+`r say("diversion", div_km = m1(whole$diversion_m / 1000), path_km = m1(whole$path_m / 1000), worst = near(max(stages$diversion_m - stages$path_m), 50))`
+
+```{r diversion-table}
+dv |> transmute(Section = stage, Path = paste(near(path_m, 50), "m"), Diversion = paste(near(diversion_m, 50), "m"), Extra = paste(near(diversion_m - path_m, 50), "m")) |>
+  knitr::kable(align = "lrrr", caption = say("table_diversion"))
+```
+
+`r say("diversion_needs")`
+
+## `r say("heading_method")`
+
+`r say("method")`
+
+## `r say("heading_limits")`
+
+`r say("limits", viaduct = sig2(use$viaduct_cyclists))`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- Council's design: [consultation page, August 2025](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5); [bridges](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges); [cross-sections](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf); [route options](https://www.edinburgh.gov.uk/downloads/file/37901/rp07-mcaf-route-options-assessment-edinburth-north-south-tram-revised-final-for-approval-190825-v2)
+- Trees and the council's diversion: [landscape, streetscape and heritage report, 2025](https://www.edinburgh.gov.uk/downloads/file/37937/rp05a-landscape-streetscape-heritage-report-final-2)
+- Business case: [technical summary, September 2026](https://www.edinburgh.gov.uk/downloads/file/40800/trams-from-granton-to-edinburgh-bioquarter-and-royal-infirmary-of-edinburgh-and-beyond-technical-summary-report-september-2026); [council decision, 10 September 2026](https://www.edinburgh.gov.uk/news/article/14488/next-phase-of-tram-network-expansion-agreed)
+- Path widths: [Cycling by Design 2026](https://www.transport.gov.scot/publication/cycling-by-design-2026/cycle-links/), Transport Scotland
+- Streets and paths: © OpenStreetMap contributors (ODbL)
+- Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
+:::
