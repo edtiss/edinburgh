@@ -7,7 +7,7 @@ local({
              list.files("maps", "\\.html$", full.names = TRUE), list.files("projects", "\\.qmd$", recursive = TRUE, full.names = TRUE),
              "projects/active-travel/timeline.html")
   # not checked: the colour files themselves, Leaflet, and private work
-  files <- files[file.exists(files) & !grepl("assets/colours\\.|R/colours\\.R|assets/leaflet|live_private|_work|maps/roseburn-|street-scars", files)]
+  files <- files[file.exists(files) & !grepl("assets/colours\\.|R/colours\\.R|assets/leaflet|live_private|_work|maps/roseburn-(tram|draw|sheet)|street-scars", files)]
   # pages that can't read colours.js: they may use the palette's own values, and nothing else
   own <- grepl("gate\\.html$|timeline\\.html$", files)
   strong <- function(h) {                       # far from grey, and neither nearly white nor nearly black

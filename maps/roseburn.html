@@ -3,147 +3,130 @@
 <title>Roseburn Path: before and after the tram</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 <link rel="stylesheet" href="../assets/colours.css">
 <style>
-  .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
-  body{--bg:var(--ed-page);--panel:#fff;--fg:var(--ed-ink);--muted:#5d5e55;--line:var(--ed-panel);--low:var(--ed-harm);--mid:var(--ed-blue-light);--ok:var(--ed-blue);--way:var(--ed-yellow);--tram:#3B3B3B;--soil:#D6D6CE}
-  body.ui-dark{--panel:#1A1A1A;--muted:#A8A8A8;--line:#444;--ok:var(--ed-blue-mid);--tram:#D6D6CE;--soil:#4A4A4A;color-scheme:dark}
-  html,body{height:100%;margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--fg);background:var(--bg)}
-  #wrap{position:relative;height:100%;min-height:480px}
-  #map{position:absolute;inset:0;background:var(--bg);font-family:inherit}
-  .panel{position:absolute;z-index:1000;top:12px;left:12px;width:320px;max-height:calc(100% - 24px);overflow:auto;box-sizing:border-box;background:var(--panel);border:1px solid var(--line);
-    border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:13px;line-height:1.35}
-  .tabs{display:flex;border-bottom:1px solid var(--line);gap:2px}
-  .tabs button{flex:auto;font:inherit;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:2px 2px 6px;cursor:pointer}
-  .tabs button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--ed-accent)}
-  #keys{display:flex;flex-wrap:wrap;gap:4px 14px}
-  .key{display:flex;align-items:center;gap:7px}
-  .sw{width:18px;height:5px;border-radius:3px;flex:none}
+  /* a line diagram, not to scale along its length: north at the top, one column for each design */
+  body{--bg:var(--ed-page);--panel:#fff;--fg:var(--ed-ink);--muted:#5d5e55;--line:var(--ed-panel);--low:var(--ed-harm);--mid:var(--ed-blue-light);--ok:var(--ed-blue);--lost:var(--ed-highlight);--tram:#3B3B3B;--soil:#C4C4BC;--on-mid:var(--ed-ink)}
+  body.ui-dark{--panel:#1A1A1A;--muted:#A8A8A8;--line:#444;--ok:var(--ed-blue-mid);--tram:#D6D6CE;--soil:#5A5A5A;--on-mid:#1B2127;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--fg);background:var(--bg);font-size:14px;line-height:1.35}
   p{margin:0}
-  .note{font-size:12px;color:var(--muted)}
-  #cut{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
-  #cut svg{width:100%;height:auto;display:block}
-  #cut text{font:600 13px "Source Sans 3",system-ui,sans-serif;fill:var(--fg)}
-  #pick{font:inherit;font-weight:600;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:3px 6px;width:100%}
-  .leaflet-tooltip{font-family:"Source Sans 3",system-ui,sans-serif;background:var(--panel);color:var(--fg);border-color:var(--line)}
-  .leaflet-tooltip::before{display:none}
-  .stop-name{font-weight:600;border:0;box-shadow:none;padding:1px 5px}
-  .leaflet-bar a{background:var(--panel);color:var(--fg);border-color:var(--line)}
-  .leaflet-container .leaflet-control-attribution{background:var(--panel);color:var(--muted);font-size:11px}
-  .leaflet-container .leaflet-control-attribution a{color:inherit}
-  body.max .panel{top:56px}
-  @media (max-width:560px){.panel{width:auto;right:56px;font-size:12px;padding:8px 10px;gap:5px;max-height:56%}.note{display:none}#cut svg{max-height:112px}}
+  #wrap{max-width:1060px;margin:0 auto;padding:4px 2px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px 28px;align-items:start}
+  @media (min-width:860px){#wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+  #keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-bottom:6px}
+  .key{display:flex;align-items:center;gap:6px}
+  .sw{width:16px;height:8px;border-radius:2px;flex:none}
+  .sw.track{height:3px}
+  #line{display:block;width:100%;height:auto}
+  #line text{font-family:inherit;fill:var(--fg);font-size:13px}
+  #line .head{font-weight:600}
+  #line .stop{font-weight:600}
+  #line .num{font-weight:600;font-size:12.5px;text-anchor:middle}
+  #line .row{cursor:pointer;outline:none}
+  #line .row .hit{fill:transparent}
+  #line .row:hover .hit,#line .row:focus-visible .hit{fill:var(--line);opacity:.5}
+  #line .row.on .hit{fill:var(--line);opacity:.9}
+  #side{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  #side h2{font:600 17px "Source Serif 4",Georgia,serif;margin:0 0 2px}
+  #cuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:8px}
+  @media (min-width:860px){#cuts{grid-template-columns:minmax(0,1fr)}#side{position:sticky;top:8px}}
+  #cuts h3{font-size:13px;font-weight:600;margin:0}
+  #cuts svg{display:block;width:100%;height:auto;max-width:250px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+  body.thumb #side,body.thumb #keys{display:none}
+  body.thumb #wrap{display:block;padding:10px}
 </style></head><body>
-<div id="wrap"><div id="map" role="region" aria-label="Map of the Roseburn Path today, with the council's tram plan, with an alternative, and with a diversion"></div>
-<div class="panel">
-  <div class="tabs" id="views" role="tablist" aria-label="Before and after"><button type="button" role="tab" data-v="today" aria-selected="true">Today</button><button type="button" role="tab" data-v="council" aria-selected="false">Council</button><button type="button" role="tab" data-v="alternative" aria-selected="false">Alternative</button><button type="button" role="tab" data-v="detour" aria-selected="false">Diversion</button></div>
-  <p id="what"></p>
-  <div id="keys"></div>
-  <div id="cut"><select id="pick" aria-label="Bridge to show"></select><div id="pic"></div><p id="says"></p></div>
-  <p class="note" id="note"></p>
-</div></div>
+<div id="wrap">
+  <div><div id="keys"></div><div id="chart"></div></div>
+  <div id="side" aria-live="polite"><h2 id="name"></h2><div id="cuts"></div><p class="note" id="note"></p></div>
+</div>
 <script src="../assets/colours.js"></script>
 <script src="../assets/sun.js"></script>
-<script src="../assets/leaflet/leaflet.js"></script>
-<script src="../assets/edmap/edmap.js"></script>
 <script>
 (function () {
-  if (/[?&]embed=1/.test(location.search)) document.body.classList.add("embed");
-  var thumb = /[?&]thumb=1/.test(location.search);
-  var D, view = (/[?&]view=(\w+)/.exec(location.search) || [0, "today"])[1], at = 8;
-  var el = function (id) { return document.getElementById(id); };
-  var css = function (n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); };
-  var m1 = function (v) { return (Math.round(v * 10) / 10).toString(); };
-  var TRAM = 2.95, GAP = 0.155;
-  var WHAT = {
-    today: "A shared path around 3 metres wide, with no tram.",
-    council: "The council's design: two tram tracks, apart from a single-track stretch between the Roseburn and Craigleith stops.",
-    alternative: "Two more stretches of single track, which leave room for a wider path. Trams pass each other at the stops.",
-    detour: "A way round on existing streets and links while the path is closed for building."
-  };
-  var map = L.map("map", {zoomControl: false, zoomSnap: 0.25}).setView([55.956, -3.238], 14);
-  L.control.zoom({position: "topright"}).addTo(map); map.attributionControl.setPrefix(false);
-  map.attributionControl.addAttribution("Tram design: City of Edinburgh Council, 2025; streets and paths from OpenStreetMap; map by @edtiss");
-  var lines = L.featureGroup().addTo(map), dots = L.featureGroup().addTo(map);
-  var colour = function (w) { return css(w < 2.5 ? "--low" : w < 4 ? "--mid" : "--ok"); };
-  // the same line moved sideways by px on the screen; the path runs north, so a positive number is to the east
-  function shift(pts, px) {
-    var p = pts.map(function (q) { return map.latLngToLayerPoint(q); });
-    return p.map(function (q, i) {
-      var a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)], dx = b.x - a.x, dy = b.y - a.y, n = Math.hypot(dx, dy) || 1;
-      return map.layerPointToLatLng([q.x - dy / n * px, q.y + dx / n * px]);
-    });
+  var Q = location.search, thumb = /[?&]thumb=1/.test(Q), ut = (/[?&]theme=(dark|light)/.exec(Q) || [])[1];
+  if (thumb) document.body.classList.add("thumb");
+  var D, at = "Embankment", el = function (id) { return document.getElementById(id); };
+  var VIEWS = [["today", "Today", "Today"], ["council", "Council\u2019s design", "Council"], ["more", "More single track", "More single"], ["moved", "Single track moved", "Single moved"]];
+  var TRAM = 2.95, GAP = 0.155, HEAD = 30, ROW = 42, rows = [];
+  var m1 = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
+  var tone = function (w) { return w < 2.5 ? "--low" : w < 4 ? "--mid" : "--ok"; };
+  var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+  // metres along the path to a height on the diagram: even steps between the named places
+  function yOf(m) {
+    for (var i = 0; i < rows.length - 1; i++) { var a = rows[i], b = rows[i + 1]; if (m <= a.at && m >= b.at) return HEAD + (i + 0.5 + (a.at - m) / (a.at - b.at)) * ROW; }
+    return m > rows[0].at ? HEAD + ROW / 2 : HEAD + (rows.length - 0.5) * ROW;
   }
-  function draw() {
-    if (!D) return;
-    lines.clearLayers(); dots.clearLayers();
-    var tram = view === "council" || view === "alternative";
-    if (view === "detour") {
-      D.sections.filter(function (s) { return s.view === "today"; }).forEach(function (s) { L.polyline(s.pts, {color: css("--muted"), weight: 3, dashArray: "3 6"}).bindTooltip("The path, closed while the tram is built", {sticky: true}).addTo(lines); });
-      L.polyline(D.detour.map(function (d) { return d.pts; }), {color: css("--fg"), weight: 8, interactive: false}).addTo(lines);
-      D.detour.forEach(function (d) { L.polyline(d.pts, {color: css("--way"), weight: 5}).bindTooltip("<b>" + d.name + "</b><br>" + Math.max(10, Math.round(d.m / 10) * 10) + " metres", {sticky: true}).addTo(lines); });
-    } else D.sections.filter(function (s) { return s.view === view; }).forEach(function (s) {
-      var tip = "<b>" + s.name + "</b><br>" + (tram ? (s.tracks === 2 ? "Two tracks" : "One track") + ", path around " + m1(s.path_m) + " m wide<br>" : "") + s.note;
-      if (tram) for (var t = 0; t < s.tracks; t++) L.polyline(shift(s.pts, 3 + 4 * t), {color: css("--tram"), weight: 2, lineCap: "butt"}).addTo(lines);
-      L.polyline(shift(s.pts, tram ? -3 : 0), {color: colour(s.path_m), weight: 6, lineCap: "butt"}).bindTooltip("<span style='display:block;width:210px;white-space:normal'>" + tip + "</span>", {sticky: true}).addTo(lines);
+  function chart() {
+    var W = Math.max(330, el("chart").clientWidth), small = W < 520, lab = small ? 112 : 160, col = (W - lab) / 4, H = HEAD + rows.length * ROW + 4, o = [];
+    var mid = function (j) { return lab + col * (j + 0.5); };
+    rows.forEach(function (r, i) {
+      var y = HEAD + i * ROW, pick = !!r.place;
+      o.push(pick ? '<g class="row' + (r.short === at ? " on" : "") + '" data-k="' + esc(r.short) + '" tabindex="0" role="button" aria-label="' + esc(r.name) + '">' : "<g>");
+      if (pick) o.push('<rect class="hit" x="0" y="' + (y + 2) + '" width="' + W + '" height="' + (ROW - 4) + '" rx="6"/>');
+      var words = r.short.split(" "), two = small && r.short.length > 15, cut = Math.ceil(words.length / 2);
+      o.push('<text x="4" y="' + (y + ROW / 2 + (two ? -3 : 4)) + '" class="' + (r.stop ? "stop" : "") + '">' + esc(two ? words.slice(0, cut).join(" ") : r.short) + (two ? '<tspan x="4" dy="14">' + esc(words.slice(cut).join(" ")) + "</tspan>" : "") + "</text></g>");
     });
-    if (tram) D.stops.forEach(function (s) { L.circleMarker([s[1], s[2]], {radius: 6, color: css("--tram"), weight: 3, fillColor: css("--panel"), fillOpacity: 1, interactive: false}).bindTooltip(s[0] + " stop", {permanent: true, direction: "right", offset: [8, 0], className: "stop-name"}).addTo(dots); });
-    if (view !== "detour" && !thumb) D.bridges.forEach(function (b, i) {
-      var w = view === "today" ? 3 : b[view][1];
-      L.circleMarker(b.at, {radius: i === at ? 9 : 6, color: css("--fg"), weight: i === at ? 3 : 1.5, fillColor: colour(w), fillOpacity: 1}).bindTooltip(b.name, {direction: "left", offset: [-8, 0]}).on("click", function () { at = i; el("pick").value = i; draw(); }).addTo(dots);
+    VIEWS.forEach(function (v, j) {
+      var x = mid(j), tram = v[0] !== "today", px = x - (tram ? 9 : 0);
+      o.push('<text class="head" text-anchor="middle" x="' + x + '" y="16">' + esc(small ? v[2].split(" ")[0] : v[1]) + "</text>");
+      if (small && v[2].indexOf(" ") > 0) o.push('<text class="head" text-anchor="middle" x="' + x + '" y="29" style="font-size:12px">' + v[2].split(" ")[1] + "</text>");
+      o.push('<g pointer-events="none">');
+      D.sections.filter(function (s) { return s.view === v[0]; }).forEach(function (s) {
+        var y1 = yOf(s.b), y2 = yOf(s.a), w = 3 + s.usable * 2.6;
+        o.push('<rect x="' + (px - w / 2) + '" y="' + y1 + '" width="' + w + '" height="' + (y2 - y1 + 0.5) + '" style="fill:var(' + tone(s.usable) + ')"/>');
+        for (var t = 0; t < s.tracks; t++) o.push('<rect x="' + (px + 17 + (s.tracks === 1 ? 3.5 : 7 * t)) + '" y="' + y1 + '" width="2.6" height="' + (y2 - y1 + 0.5) + '" style="fill:var(--tram)"/>');
+      });
+      rows.forEach(function (r, i) {
+        var y = HEAD + (i + 0.5) * ROW;
+        if (r.stop && tram) o.push('<rect x="' + (px + 13) + '" y="' + (y - 7) + '" width="17" height="14" rx="4" style="fill:var(--bg);stroke:var(--tram);stroke-width:2.4"/>');
+        if (r.place) { var u = tram ? r.place[v[0]][2] : 3, t = tone(u);
+          o.push('<rect x="' + (px - 15) + '" y="' + (y - 10) + '" width="30" height="20" rx="10" style="fill:var(' + t + ');stroke:var(--bg);stroke-width:2"/><text class="num" x="' + px + '" y="' + (y + 4.5) + '" style="fill:' + (t === "--mid" ? "var(--on-mid)" : "#fff") + '">' + m1(u) + "</text>"); }
+      });
+      o.push("</g>");
     });
-    side();
+    el("chart").innerHTML = '<svg id="line" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="group" aria-label="Line diagram of the path from Ferry Road in the north to Russell Road in the south, with usable width in metres for each design">' + o.join("") + "</svg>";
   }
-  // a slice across the bridge, to scale, looking north: path on the left, trams on the right
-  function slice(b) {
-    var S = 29, H = 3.9, two = view === "council" && b.name.indexOf("Roseburn") === 0, add = view === "council" && b.name.indexOf("Groathill") === 0 ? 2 : 0;
-    var full = two ? 11.86 : b.existing + add, k = S * Math.min(1, 9.7 / full), W = full * k, x0 = (290 - W) / 2, y = H * S + 4;
-    var v = view === "today" ? null : b[view], out = [], r = function (x, yy, w, h, f, o) { out.push('<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + f + '"' + (o || "") + "/>"); };
-    var tx = function (x, yy, t) { out.push('<text x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" text-anchor="middle">' + t + "</text>"); };
-    r(x0, y, W, 6, "var(--soil)"); r(x0 - 3, y - 1.1 * k, 3, 1.1 * k + 6, "var(--soil)"); r(x0 + W, y - 1.1 * k, 3, 1.1 * k + 6, "var(--soil)");
-    var pw = v ? v[1] : 3, px = v ? x0 : x0 + (W - pw * k) / 2;
-    r(px, y - 2, pw * k, 8, colour(pw));
-    var who = function (cx, tall) { out.push('<g fill="var(--fg)"><circle cx="' + cx + '" cy="' + (y - 2 - tall * k + 4) + '" r="3.6"/><rect x="' + (cx - 4) + '" y="' + (y - 2 - tall * k + 9) + '" width="8" height="' + (tall * k - 9) + '" rx="3.5"/></g>'); };
-    who(px + pw * k * 0.3, 1.7); who(px + pw * k * 0.7, 1.6);
-    if (v) { r(x0 + pw * k, y - 1.2 * k, 2, 1.2 * k, "var(--fg)");
-      for (var t = 0, x = x0 + W - (v[0] * TRAM + (v[0] - 1) * GAP) * k - 0.12 * k; t < v[0]; t++, x += (TRAM + GAP) * k) {
-        r(x + 2, y - 3.5 * k, TRAM * k - 4, 3.3 * k, "var(--tram)", ' rx="9"'); r(x + 9, y - 2.9 * k, TRAM * k - 18, 1.3 * k, "var(--panel)", ' rx="4" opacity=".55"'); } }
-    tx(px + pw * k / 2, y + 22, (v ? "" : "around ") + m1(pw) + " m path");
-    if (v) tx(x0 + W - (v[0] * TRAM * k) / 2, y + 22, v[0] === 2 ? "two tracks" : "one track");
-    return '<svg viewBox="0 0 290 ' + (y + 28) + '" role="img" aria-label="' + b.name + ": " + m1(pw) + ' metre path">' + out.join("") + "</svg>";
+  // a slice across the path, to scale, looking north: path on the left, trams on the right
+  function slice(p, v) {
+    var ext = v === "council" ? (p.short === "Roseburn Terrace" ? 11.86 : p.short === "Groathill Road South" ? 10.2 : p.existing) : p.existing, big = Math.max(p.existing, p.council[1] + 0.3 + p.council[0] * (TRAM + GAP)), full = Math.max(ext, 1);
+    var k = 236 / Math.max(big, p.short === "Roseburn Terrace" ? 11.86 : p.short === "Groathill Road South" ? 10.2 : 0), W = full * k, x0 = 7, y = 3.7 * k + 4, o = [], d = v === "today" ? [0, 3, 3] : p[v], wall = p.edges === 2;
+    var r = function (x, yy, w, h, f, a) { o.push('<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + h.toFixed(1) + '" style="fill:' + f + '"' + (a || "") + "/>"); };
+    r(x0, y, W, 6, "var(--soil)"); if (wall) { r(x0 - 4, y - 1.5 * k, 4, 1.5 * k + 6, "var(--soil)"); r(x0 + W, y - 1.5 * k, 4, 1.5 * k + 6, "var(--soil)"); }
+    var px = d[0] ? x0 : x0 + (W - 3 * k) / 2, ux = d[0] && wall ? px + 0.5 * k : px;
+    r(px, y - 3, d[1] * k, 9, "var(--lost)"); r(ux, y - 3, d[2] * k, 9, "var(" + tone(d[2]) + ")");
+    [[0.28, 1.75], [0.72, 1.65]].forEach(function (q) { var cx = ux + d[2] * k * q[0], h = q[1] * k, w = 0.34 * k; o.push('<g style="fill:var(--fg)"><circle cx="' + cx.toFixed(1) + '" cy="' + (y - 3 - h + 0.14 * k).toFixed(1) + '" r="' + (0.14 * k).toFixed(1) + '"/></g>'); r(cx - w / 2, y - 3 - h + 0.32 * k, w, h - 0.32 * k, "var(--fg)", ' rx="3"'); });
+    if (d[0]) { r(x0 + d[1] * k, y - 1.5 * k, 2, 1.5 * k, "var(--fg)");
+      for (var t = 0, x = x0 + W - (d[0] * TRAM + (d[0] - 1) * GAP + 0.1) * k; t < d[0]; t++, x += (TRAM + GAP) * k) { r(x + 2, y - 3.5 * k, TRAM * k - 4, 3.35 * k, "var(--tram)", ' rx="7"'); r(x + 7, y - 3 * k, TRAM * k - 14, 1.2 * k, "var(--panel)", ' rx="3" opacity=".55"'); } }
+    return '<svg viewBox="0 0 250 ' + (y + 8).toFixed(0) + '" aria-hidden="true">' + o.join("") + "</svg>";
   }
   function side() {
-    el("what").textContent = WHAT[view];
-    var k = view === "detour" ? [["--way", "Diversion"], ["--muted", "Path closed"]] : view === "today" ? [["--mid", "Path, around 3 m wide"]] :
-      [["--ok", "Path 4 m or wider"], ["--mid", "2.5 to 4 m"], ["--low", "Under 2.5 m"], ["--tram", "Tram tracks"]];
-    el("keys").innerHTML = k.map(function (i) { return '<span class="key"><span class="sw" style="background:var(' + i[0] + ')"></span>' + i[1] + "</span>"; }).join("");
-    el("cut").style.display = view === "detour" ? "none" : "";
-    el("note").textContent = view === "detour" ? "Chosen from a street map, not surveyed. The two unnamed links, by Ravelston Dykes and Craigleith Drive, would need checking for width, steps and lighting." :
-      "National guidance is for a shared path to be 4 m wide, and at least 2.5 m. Click a circle to choose a bridge. Slices are to scale, looking north; the trams are drawn at the 2.95 m width the council allows for each.";
-    if (view === "detour") return;
-    var b = D.bridges[at]; el("pic").innerHTML = slice(b);
-    el("says").textContent = view === "today" ? "The structure is " + m1(b.existing) + " m wide." :
-      view === "council" ? (b.council[0] === 2 ? (b.name.indexOf("Telford") === 0 ? "Two tracks under the existing bridge, which leaves a narrow path for around 24 metres." : "Works to the bridge: " + b.works.charAt(0).toLowerCase() + b.works.slice(1) + ".") : "One track, so the path can be around " + m1(b.council[1]) + " m wide.") :
-      b.council[0] === 2 ? "With one track, the path could be " + m1(b.alternative[1]) + " m wide instead of " + m1(b.council[1]) + " m" + (b.name.indexOf("Telford") === 0 ? "." : ", without widening the bridge.") : "The same as the council's design.";
+    var p = D.places.find(function (q) { return q.short === at; });
+    el("name").textContent = p.name;
+    var same = JSON.stringify(p.more) === JSON.stringify(p.moved);
+    var list = [["today", "Today"], ["council", "Council\u2019s design"]].concat(same ? [["more", "Both alternatives"]] : [["more", "More single track"], ["moved", "Single track moved"]]);
+    el("cuts").innerHTML = list.map(function (v) {
+      var d = v[0] === "today" ? null : p[v[0]];
+      return "<div><h3>" + v[1] + "</h3><p>" + (d ? m1(d[2]) + " m usable of " + m1(d[1]) + " m, " + (d[0] === 2 ? "two tracks" : "one track") : "Around 3 m, no barrier") + "</p>" + slice(p, v[0]) + "</div>";
+    }).join("");
+    el("note").textContent = p.works + " " + p.alt;
   }
-  function home() {
-    var narrow = window.innerWidth < 560, h = document.querySelector(".panel").offsetHeight;
-    map.fitBounds([[55.9425, -3.25], [55.9695, -3.226]], thumb ? {animate: false} : narrow ? {paddingTopLeft: [6, Math.min(h, window.innerHeight * 0.56) + 20], paddingBottomRight: [6, 44], animate: false} : {paddingTopLeft: [340, 16], paddingBottomRight: [40, 16], animate: false});
-  }
-  var ground = EdMap.plainBase(map, map.getContainer());
-  function theme(dark) { document.body.classList.toggle("ui-dark", dark); ground.show(dark ? "dark" : "light"); draw(); }
-  theme((EdMap.urlTheme() || (EdMap.systemDark() ? "dark" : "light")) === "dark");
-  window.addEventListener("message", function (e) { if (e.data && e.data.edmapTheme && !EdMap.urlTheme()) theme(e.data.edmapTheme === "dark"); });
-  function choose(v) { view = v; el("views").querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-selected", o.dataset.v === v); }); draw(); }
-  el("views").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) choose(b.dataset.v); });
-  el("pick").addEventListener("change", function (e) { at = +e.target.value; draw(); });
-  map.on("zoomend", draw);
-  if (thumb) document.querySelector(".panel").style.display = "none";
+  function draw() { if (!D) return; chart(); side(); tell(); }
+  function tell() { if (window.parent !== window) window.parent.postMessage({edmapHeight: Math.ceil(el("wrap").getBoundingClientRect().bottom + window.scrollY) + 4}, "*"); }
+  function choose(g) { at = g.dataset.k; draw(); var n = el("chart").querySelector(".row.on"); if (n) n.focus({preventScroll: true}); }
+  el("chart").addEventListener("click", function (e) { var g = e.target.closest(".row"); if (g) choose(g); });
+  el("chart").addEventListener("keydown", function (e) { var g = e.target.closest(".row"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(g); } });
+  el("keys").innerHTML = [["--ok", "Usable width 4 m or more"], ["--mid", "2.5 to 4 m"], ["--low", "Under 2.5 m"], ["--lost", "Lost beside a barrier or wall"], ["--tram", "Tram track"]].map(function (i) { return '<span class="key"><span class="sw' + (i[0] === "--tram" ? " track" : "") + '" style="background:var(' + i[0] + ')"></span>' + i[1] + "</span>"; }).join("");
+  function theme(dark) { document.body.classList.toggle("ui-dark", dark); }
+  theme(ut ? ut === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches));
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapTheme && !ut) theme(e.data.edmapTheme === "dark"); });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape" && window.parent !== window) window.parent.postMessage({edmapClose: true}, "*"); });
+  var was = 0; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - was) > 2) { was = window.innerWidth; draw(); } });
   fetch("roseburn.json").then(function (r) { return r.json(); }).then(function (d) {
-    D = d; d.bridges.forEach(function (b, i) { var o = document.createElement("option"); o.value = i; o.textContent = b.name; el("pick").appendChild(o); });
-    el("pick").value = at; choose(WHAT[view] ? view : "today"); home();
-  }).catch(function () { el("what").textContent = "The map data did not load. Reload the page to try again."; });
+    D = d; was = window.innerWidth;
+    rows = d.places.map(function (p) { return {short: p.short, name: p.name, at: p.at, place: p}; }).concat(d.stops.map(function (s) { return {short: s[0] + " stop", at: s[1], stop: true}; }), [{short: "Ferry Road", at: 3195}, {short: "Russell Road", at: 100}]).sort(function (a, b) { return b.at - a.at; });
+    draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tell);
+  }).catch(function () { el("chart").textContent = "The diagram's data did not load. Reload the page to try again."; });
   if (window.parent !== window) window.parent.postMessage({edmapReady: true}, "*");
 })();
 </script></body></html>

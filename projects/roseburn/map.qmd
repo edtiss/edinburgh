@@ -1,7 +1,7 @@
 ---
-words-version: 192614dbc2ac0edf1f85a45511b38a51
+words-version: 41de9c3f39fefe35930f0d3d503d9b15
 title: "Roseburn Path: interactive map"
-description: "Compare the Roseburn Path today with the council's tram design, an alternative and a diversion."
+description: "Compare the Roseburn Path today with the council's tram design and two alternatives."
 page-layout: full
 toc: false
 body-classes: map-page
@@ -20,5 +20,5 @@ source("R/site.R")
 
 ```{r map-embed}
 #| echo: false
-edmap_embed("roseburn", fill = TRUE)
+edmap_embed("roseburn", height = 900)
 ```

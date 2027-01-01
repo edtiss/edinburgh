@@ -6,9 +6,8 @@ xy <- function(v) { v <- unlist(v); data.frame(lon = v[c(TRUE, FALSE)], lat = v[
 inside <- function(d) any(d$lon > -3.275 & d$lon < -3.2 & d$lat > 55.94 & d$lat < 55.972)
 st <- lapply(net, function(l) xy(l[[1]])); st <- st[vapply(st, inside, TRUE)]
 st <- do.call(rbind, Map(function(d, i) cbind(d, g = i), st, seq_along(st)))
-d <- jsonlite::fromJSON("maps/roseburn.json", simplifyVector = FALSE)
-se <- Filter(function(s) s$view == "council", d$sections)
-pa <- do.call(rbind, Map(function(s, i) { m <- matrix(unlist(s$pts), ncol = 2, byrow = TRUE); data.frame(lat = m[, 1], lon = m[, 2], g = i, w = s$path_m, tracks = s$tracks) }, se, seq_along(se)))
+se <- jsonlite::fromJSON("projects/roseburn/data/council-line.json", simplifyVector = FALSE)
+pa <- do.call(rbind, Map(function(s, i) { m <- matrix(unlist(s$pts), ncol = 2, byrow = TRUE); data.frame(lat = m[, 1], lon = m[, 2], g = i, w = s$usable, tracks = s$tracks) }, se, seq_along(se)))
 for (m in c("light", "dark")) {
   dark <- m == "dark"; bg <- if (dark) "#222222" else "#FFFFFF"
   cols <- if (dark) c(pal[["red_light"]], pal[["blue_light"]]) else c(pal[["red"]], pal[["blue"]])
