@@ -1,4 +1,4 @@
-"""Makes the Roseburn Path page's diversion table, its two drawings, maps/roseburn.json and maps/roseburn-diversion.json. Run from the repository root:
+"""Makes the Roseburn Path page's diversion table, its drawing of the embankment, maps/roseburn.json and maps/roseburn-diversion.json. Run from the repository root:
     python3 projects/roseburn/pipeline/make_map_data.py          (needs networkx, pyproj, shapely)
 
 Streets and paths: maps/powderhall-flows.json, the named OpenStreetMap network behind the Powderhall map.
@@ -101,24 +101,3 @@ def slice_svg(rows, k=40, ml=14):
 eb = next(p for p in places if p["name"].startswith("Embankment"))
 open(D + "embankment.svg", "w").write(slice_svg([("The council's design", eb["total"]["council"], eb["council"][1], eb["council"][2], "var(--ed-harm)", False),
                                                  ("With a wider embankment", eb["total"]["small"], eb["small"][1], eb["small"][2], "var(--ed-s1)", True)]) + "\n")
-
-# The way from the path to the Union Canal route, seen from the side. Heights only are in proportion: the council gives about 8 m
-# down and up again (Mobility Plan, 2024); its 2015 drawing has an 80 m ramp at 5%, a 95 m bridge and a 90 m ramp at 5%.
-def profile_svg(m=9):
-    o, top = [], 66
-    T = lambda x, y, s, a="middle", w=400: o.append(f'<text x="{x}" y="{y}" text-anchor="{a}" font-size="14" font-weight="{w}" fill="currentColor">{s}</text>')
-    for head, bridge in (("Today, and in the council's tram design", False), ("With a bridge", True)):
-        T(2, top - 50, head, "start", 600); g = top + 8 * m
-        o.append(f'<path d="M0 {top}H84L134 {g}H286L336 {top}H420V{g + 24}H0Z" fill="var(--ed-panel)"/>')
-        for x in (152, 168, 218, 234, 250): o.append(f'<rect x="{x}" y="{g + 5}" width="11" height="4" fill="currentColor"/>')
-        T(165, g + 21, "Tram"); T(239, g + 21, "Railway")
-        if bridge:
-            for x, h in ((118, 9), (302, 9)): o.append(f'<rect x="{x - 3}" y="{top - 4 * m}" width="6" height="{h * m}" fill="var(--ed-other)"/>')
-        d = f"M0 {top}H58L118 {top - 4 * m}H302L362 {top}H420" if bridge else f"M0 {top}H84L134 {g}H286L336 {top}H420"
-        o.append(f'<path d="{d}" fill="none" stroke="{"var(--ed-s1)" if bridge else "var(--ed-harm)"}" stroke-width="5" stroke-linejoin="round"/>')
-        T(2, top + 20, "Roseburn", "start"); T(2, top + 36, "Path", "start"); T(418, top + 20, "Canal", "end"); T(418, top + 36, "route", "end")
-        if bridge: T(210, top - 4 * m + 19, "4 m up, then down")
-        else: T(210, top + 20, "8 m down, then"); T(210, top + 37, "back up")
-        top = g + 100
-    return f'<svg viewBox="0 0 420 {top - 74}" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:inherit" aria-hidden="true">' + "".join(o) + "</svg>"
-open(D + "canal-bridge.svg", "w").write(profile_svg() + "\n")

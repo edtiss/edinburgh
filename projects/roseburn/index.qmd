@@ -1,8 +1,8 @@
 ---
-words-version: b7f38d0ca8f6d9fdffb9cbe0de0ccb12
+words-version: cf931eb167c0db73198d91d086d5a720
 title: "Small changes would make a better path beside the Roseburn tram"
 pagetitle: "Roseburn Path"
-subtitle: "The council's design is too narrow in places and leaves a gap before the Union Canal route. Both can be fixed without moving the tram tracks."
+subtitle: "The council's design is too narrow in places, and sends cyclists on a detour at the south end. Both can be fixed without moving the tram tracks."
 date: 2027-01-01
 body-classes: calm
 categories: [Walking, Cycling, Trams, Map]
@@ -69,11 +69,24 @@ edchart_groups(br$short, cbind(`Council's design` = br$council, `With small chan
 
 ## `r say("heading_south")`
 
-`r say("south", span = canal[["span"]])`
+`r say("south")`
 
-```{r canal-bridge}
-edchart_svg(file.path(dir, "canal-bridge.svg"), title = say("chart_canal"), subtitle = say("chart_canal_sub"), source = "City Mobility Plan; City of Edinburgh Council drawing, 2015")
+```{r canal-steps}
+# one column for each route: "=" marks a traffic-free step, "!" a street, or a road or tram tracks to cross
+dot <- function(street) paste0('<span style="flex:none;width:11px;height:11px;margin-top:.35em;border-radius:', if (street) "2px" else "50%", ";background:", if (street) "var(--ed-harm)" else "var(--ed-s1)", '"></span>')
+steps <- function(key) {
+  l <- strsplit(say(key), "\n")[[1]]
+  rows <- vapply(l[-1], function(x) paste0('<li style="display:flex;gap:8px;margin:0 0 6px;padding:0">', dot(startsWith(x, "!")), "<span>", substring(x, 3), "</span></li>"), "")
+  paste0('<div><div style="font-weight:600;margin-bottom:8px">', l[1], '</div><ol style="list-style:none;margin:0;padding:0">', paste(rows, collapse = ""), "</ol></div>")
+}
+key <- strsplit(say("steps_key"), "\n")[[1]]
+f <- tempfile(fileext = ".html")
+writeLines(paste0('<div style="display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:16px;font-size:.85rem"><span style="display:flex;gap:7px">', dot(FALSE), key[1], '</span><span style="display:flex;gap:7px">', dot(TRUE), key[2], "</span></div>",
+  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 28px;font-size:.95rem;line-height:1.35">', paste(vapply(c("steps_today", "steps_drawing", "steps_map", "steps_bridge"), steps, ""), collapse = ""), "</div>"), f, useBytes = TRUE)
+edchart_svg(f, title = say("chart_canal"), subtitle = say("chart_canal_sub"), source = "City of Edinburgh Council drawings, 2015 and 2025")
 ```
+
+`r say("south_bridge", span = canal[["span"]])`
 
 `r say("south_cost", link_cost = "£17.4", climb = round(canal[["ramp"]] * canal[["gradient"]]))`
 
@@ -92,6 +105,10 @@ edchart_svg(file.path(dir, "embankment.svg"), title = say("chart_south"), subtit
 ## `r say("heading_bigger")`
 
 `r say("bigger", telford_one = m1(bridge("Telford", "council_path_m") + 2.95 + 0.155))`
+
+## `r say("heading_trust")`
+
+`r say("trust")`
 
 ## `r say("heading_diversion")`
 
@@ -119,7 +136,7 @@ dv |> transmute(Section = stage, Path = paste(near(path_m, 50), "m"), Diversion 
 ::: {.callout-note .sources appearance="simple"}
 ## Data
 - Council's design: [consultation page, August 2025](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5); [bridges](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges); [cross-sections](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf); [route options](https://www.edinburgh.gov.uk/downloads/file/37901/rp07-mcaf-route-options-assessment-edinburth-north-south-tram-revised-final-for-approval-190825-v2)
-- South end: [replies from the council's tram team to Spokes, August 2025](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf)
+- South end: [route map](https://www.edinburgh.gov.uk/downloads/file/37962/roseburn-path-ravelston-dykes-to-russell-road-map-pdf); [artist's impression](https://www.edinburgh.gov.uk/downloads/file/37906/old-murrayfield-railway-station-green-space-artist-impression-); [replies from the council's tram team to Spokes, August 2025](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf)
 - Bridge to the canal route: [council consultation and drawings, 2015](https://consultationhub.edinburgh.gov.uk/sfc/roseburntounioncanal); [City Mobility Plan, delivery actions for active travel](https://www.edinburgh.gov.uk/downloads/file/35655/delivery-actions-for-active-travel-supporting-information); [cost of the canal route](https://www.edinburgh.gov.uk/downloads/file/36866/city-plan-2030-delivery-programme-2025)
 - Suggestions: [Spokes, November 2025](http://www.spokes.org.uk/wp-content/uploads/2025/11/2511-CEC-tram-G-B-Spokes-FINAL.pdf) and [January 2024](http://www.spokes.org.uk/2024/01/proposal-to-discourage-or-remove-cycling-from-2km-of-north-edinburgh-network/); [Walk Wheel Cycle Trust](https://www.walkwheelcycletrust.org.uk/our-blog/policy-consultation-submissions/our-response-to-the-city-of-edinburgh-council-s-tram-consultation/); [Murrayfield Community Council](https://murrayfieldcc.org.uk/trams-on-roseburn-path); [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf)
 - Council's response to the consultation, June 2026: [quoted by Spokes](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/)

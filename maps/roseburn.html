@@ -80,7 +80,7 @@
       if (v[0] !== "small") o.push('<path d="M' + px + " " + yOf(100) + "V" + yOf(-80) + '" style="stroke:var(--low);stroke-width:3;stroke-dasharray:3 6;fill:none"/>');
       rows.forEach(function (r, i) {
         var y = HEAD + (i + 0.5) * ROW;
-        if (r.link) { var b = v[0] === "small", bw = b ? 68 : 48; o.push('<rect x="' + (px - bw / 2) + '" y="' + (y - 10) + '" width="' + bw + '" height="20" rx="10" style="fill:var(' + (b ? "--mid" : "--low") + ');stroke:var(--bg);stroke-width:2"/><text class="num" x="' + px + '" y="' + (y + 4.5) + '" style="fill:' + (b ? "var(--on-mid)" : "#fff") + '">' + (b ? "Bridge 3.0" : "Ramps") + "</text>"); }
+        if (r.link) { var b = v[0] === "small", bw = b ? 68 : 50; o.push('<rect x="' + (px - bw / 2) + '" y="' + (y - 10) + '" width="' + bw + '" height="20" rx="10" style="fill:var(' + (b ? "--mid" : "--low") + ');stroke:var(--bg);stroke-width:2"/><text class="num" x="' + px + '" y="' + (y + 4.5) + '" style="fill:' + (b ? "var(--on-mid)" : "#fff") + '">' + (b ? "Bridge 3.0" : v[0] === "today" ? "Ramps" : "Detour") + "</text>"); }
         if (r.stop && tram) o.push('<rect x="' + (px + 13) + '" y="' + (y - 7) + '" width="17" height="14" rx="4" style="fill:var(--bg);stroke:var(--tram);stroke-width:2.4"/>');
         if (r.place) { var u = tram ? r.place[v[0]][2] : 3, t = tone(u);
           o.push('<rect x="' + (px - 15) + '" y="' + (y - 10) + '" width="30" height="20" rx="10" style="fill:var(' + t + ');stroke:var(--bg);stroke-width:2"/><text class="num" x="' + px + '" y="' + (y + 4.5) + '" style="fill:' + (t === "--mid" ? "var(--on-mid)" : "#fff") + '">' + m1(u) + "</text>"); }
@@ -109,7 +109,7 @@
     var p = D.places.find(function (q) { return q.short === at; }), box = function (h, t, g) { return "<div><h3>" + h + "</h3><p>" + t + "</p>" + (g || "") + "</div>"; };
     if (!p) {
       el("name").textContent = "The way to the Union Canal route";
-      el("cuts").innerHTML = box("Today, and in the council\u2019s design", "About 8 m down to Russell Road by ramps, across the road, then back up a long ramp.") + box("With small changes", "A bridge over the tram and railway lines, 4 m wide, with 3 m of usable width between its sides.");
+el("cuts").innerHTML = box("Today", "Traffic-free over Roseburn Terrace, down a ramp to Russell Road, under the railway, then up a long ramp.") + box("Council\u2019s design", "Cyclists are sent off the path. One council drawing takes them down to cross Roseburn Terrace at street level. Its map has a hairpin ramp, Balbirnie Place and a new underpass beneath the tram. Both still end with Russell Road and the long ramp.") + box("With small changes", "Straight on, over the tram and railway lines. The bridge is 4 m wide, with 3 m of usable width between its sides.");
       el("note").textContent = "The council published a drawing of this bridge in 2015, and it is still in the council\u2019s plans for walking and cycling. Spokes and the Walk Wheel Cycle Trust want it built with the tram."; return;
     }
     el("name").textContent = p.name;
