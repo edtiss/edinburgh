@@ -60,7 +60,7 @@ Metres, after allowing for barriers and walls. Guidance is for 4, with a minimum
 A bridge to the Union Canal route
 
 @@ south
-Today the Roseburn Path crosses high above the traffic on Roseburn Terrace (the A8), then drops down a ramp to Russell Road. From there, people go under the railway and up a long ramp to the [traffic-free route that opened in December 2024](https://www.spokes.org.uk/2024/12/roseburn-to-almost-canal-opens/). It runs almost as far as the Union Canal. The ramps are a nuisance, but the route is simple, and the only street on it is Russell Road.
+Today the Roseburn Path crosses high above the traffic on Roseburn Terrace (the A8), then drops down a ramp to Russell Road. From there, people go under the railway and up a long ramp to the [traffic-free route that opened in December 2024](https://www.spokes.org.uk/2024/12/roseburn-to-almost-canal-opens/). It runs almost as far as the Union Canal. The ramps are a nuisance, but the route is simple, and the only street on it is a short stretch of Russell Road.
 
 The council's design would make this much worse for cyclists. Its documents don't agree on how:
 
@@ -69,48 +69,13 @@ The council's design would make this much worse for cyclists. Its documents don'
 
 Either way, people still have to go under the railway and up the long ramp at the end. The council's tram team [says](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf) that nothing would stop cyclists from staying on the embankment. But that path would be 2 metres wide, and the council's own [cross-section](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf) calls it a "walking and wheeling path", with no mention of cycling. Its [landscape report](https://www.edinburgh.gov.uk/downloads/file/37937/rp05a-landscape-streetscape-heritage-report-final-2) explains that the path can be this narrow because the route has been moved elsewhere.
 
-@@ chart_canal
-Cycling from the Roseburn Path to the Union Canal route
-
-@@ chart_canal_sub
-Each step, from north to south
-
-@@ steps_today
-Today
-= Bridge over Roseburn Terrace
-= Ramp down to Russell Road
-! Russell Road, under the railway
-= Long ramp up to the canal route
-
-@@ steps_drawing
-Council's design: artist's impression
-= Down through a new green space
-! Across Roseburn Terrace at street level
-! Russell Road, under the railway
-= Long ramp up to the canal route
-
-@@ steps_map
-Council's design: route map
-! Across the tram tracks
-= Bridge over Roseburn Terrace
-= Hairpin ramp down the embankment
-! Balbirnie Place
-= Underpass beneath the tram
-! Russell Road, under the railway
-= Long ramp up to the canal route
-
-@@ steps_bridge
-With a bridge
-= Bridge over Roseburn Terrace
-= Path along the embankment
-= Bridge over the tram and railway
-
-@@ steps_key
-Traffic-free
-On a street, or across a road or tram tracks
+@@ south_map
+Choose a route to follow it from the Roseburn Path, just south of Coltbridge, to the route to the canal.
 
 @@ south_bridge
-A bridge over the tram and railway lines would avoid all of this. The idea isn't new:
+A bridge over the tram and railway lines would avoid all of this. By my measurements, it would cut the distance from around {today_m} metres to {bridge_m}, with no streets to ride on or cross. In the council's designs, between {street_low} and {street_high} metres would be on streets or crossings, compared with {street_today} today.
+
+The idea isn't new:
 
 - **The council drew it in 2015.** [Its drawings](https://consultationhub.edinburgh.gov.uk/sfc/roseburntounioncanal) show a {span}-metre bridge, 4 metres wide, over the tram and railway lines. They were drawn to fit around a future tram on the Roseburn Path.
 - **It is still in the council's plans.** The [City Mobility Plan](https://www.edinburgh.gov.uk/downloads/file/35655/delivery-actions-for-active-travel-supporting-information) (page 43) lists it first among the new bridges that could make a big difference. It says that the bridge would avoid going down and up again by about 8 metres, and that the ramp at the end of the path is too steep for some people.
@@ -206,7 +171,7 @@ For Roseburn Terrace bridge in the council's design, I used the 3 metres in its 
 
 To find the spare width on a bridge, I subtracted the 3.6 metres that a single track takes up on the council's drawing of Craigleith Drive bridge.
 
-I measured the stretches of track from the council's [route maps](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5), and the diversion from OpenStreetMap. The climb to the canal bridge comes from the 80-metre ramp, at 1 in 20, on the 2015 drawing. The number of trips is from my [Powderhall analysis](../powderhall/index.qmd).
+I measured the stretches of track from the council's [route maps](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5), and the diversion from OpenStreetMap. For the south end, I lined up the council's route map with the streets at three junctions, which agree to within about 5 metres. The artist's impression isn't a plan, so that route is approximate. I placed the bridge from the 2015 drawing by eye. The climb to the canal bridge comes from the 80-metre ramp, at 1 in 20, on the 2015 drawing. The number of trips is from my [Powderhall analysis](../powderhall/index.qmd).
 
 To find out what people have suggested, I read consultation responses, campaign websites, council papers and local news from 2014 to 2026. I will have missed some, including discussions on cycling forums that I couldn't open.
 

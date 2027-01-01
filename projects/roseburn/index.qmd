@@ -1,5 +1,5 @@
 ---
-words-version: cf931eb167c0db73198d91d086d5a720
+words-version: 9eb7291e5e75edaff7f955b9da8ce44b
 title: "Small changes would make a better path beside the Roseburn tram"
 pagetitle: "Roseburn Path"
 subtitle: "The council's design is too narrow in places, and sends cyclists on a detour at the south end. Both can be fixed without moving the tram tracks."
@@ -31,13 +31,15 @@ one_track <- function(v) sec |> filter(view == v, tracks == 1) |> group_by(run =
 council <- one_track("council")
 emb  <- sec |> filter(view == "council", name == "Embankment") |> mutate(m = to_m - from_m) |> pull(m)
 bridge <- function(p, col) br[[col]][startsWith(br$name, p)]
+south <- jsonlite::fromJSON("maps/roseburn-south.json", simplifyVector = FALSE)$routes   # the map of the south end
+south <- data.frame(key = sapply(south, `[[`, "key"), m = sapply(south, `[[`, "m"), street = sapply(south, `[[`, "street")); rownames(south) <- south$key
 canal <- c(span = 95, ramp = 80, gradient = 0.05)                       # the council's 2015 drawing of the bridge over the railway
 spare <- br$short[br$council_tracks == 1 & br$existing_m - 3.6 >= 5]    # one track takes up 3.6 m at Craigleith Drive
 # the claims in the text
 stopifnot(identical(council, one_track("small")), br$council < 4, bridge("Telford", "council") < 1.5,
           setequal(br$short[br$council < 2.5], c("Telford Road", "Roseburn Terrace", "Embankment")),
           setequal(spare, c("Queensferry Road", "Ravelston Dykes", "St George's School")), br$changed[br$short %in% spare] == 4,
-          br$changed >= 3, bridge("Groathill", "small_path_m") - bridge("Groathill", "council_path_m") == 0.5)
+          br$changed >= 3, south["bridge", "street"] == 0, south["today", "street"] < south["map", "street"], south["map", "street"] < south["art", "street"], bridge("Groathill", "small_path_m") - bridge("Groathill", "council_path_m") == 0.5)
 whole <- dv |> filter(stage == "Whole path"); stages <- dv |> filter(stage != "Whole path")
 ```
 
@@ -71,22 +73,13 @@ edchart_groups(br$short, cbind(`Council's design` = br$council, `With small chan
 
 `r say("south")`
 
-```{r canal-steps}
-# one column for each route: "=" marks a traffic-free step, "!" a street, or a road or tram tracks to cross
-dot <- function(street) paste0('<span style="flex:none;width:11px;height:11px;margin-top:.35em;border-radius:', if (street) "2px" else "50%", ";background:", if (street) "var(--ed-harm)" else "var(--ed-s1)", '"></span>')
-steps <- function(key) {
-  l <- strsplit(say(key), "\n")[[1]]
-  rows <- vapply(l[-1], function(x) paste0('<li style="display:flex;gap:8px;margin:0 0 6px;padding:0">', dot(startsWith(x, "!")), "<span>", substring(x, 3), "</span></li>"), "")
-  paste0('<div><div style="font-weight:600;margin-bottom:8px">', l[1], '</div><ol style="list-style:none;margin:0;padding:0">', paste(rows, collapse = ""), "</ol></div>")
-}
-key <- strsplit(say("steps_key"), "\n")[[1]]
-f <- tempfile(fileext = ".html")
-writeLines(paste0('<div style="display:flex;flex-wrap:wrap;gap:4px 18px;margin-bottom:16px;font-size:.85rem"><span style="display:flex;gap:7px">', dot(FALSE), key[1], '</span><span style="display:flex;gap:7px">', dot(TRUE), key[2], "</span></div>",
-  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 28px;font-size:.95rem;line-height:1.35">', paste(vapply(c("steps_today", "steps_drawing", "steps_map", "steps_bridge"), steps, ""), collapse = ""), "</div>"), f, useBytes = TRUE)
-edchart_svg(f, title = say("chart_canal"), subtitle = say("chart_canal_sub"), source = "City of Edinburgh Council drawings, 2015 and 2025")
+`r say("south_map")`
+
+```{r south-map}
+edmap_embed("roseburn-south", height = 700)
 ```
 
-`r say("south_bridge", span = canal[["span"]])`
+`r say("south_bridge", span = canal[["span"]], today_m = near(south["today", "m"], 50), bridge_m = near(south["bridge", "m"], 10), street_today = near(south["today", "street"], 10), street_low = near(south["map", "street"], 10), street_high = near(south["art", "street"], 10))`
 
 `r say("south_cost", link_cost = "£17.4", climb = round(canal[["ramp"]] * canal[["gradient"]]))`
 

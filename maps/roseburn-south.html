@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roseburn Path: the south end</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/leaflet/leaflet.css">
+<link rel="stylesheet" href="../assets/colours.css">
+<style>
+  .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
+  body{--bg:var(--ed-page);--panel:#fff;--fg:var(--ed-ink);--muted:#5d5e55;--line:var(--ed-panel);--free:var(--ed-blue);--street:var(--ed-harm);--tram:#3B3B3B;--rail:#8C8C84}
+  body.ui-dark{--panel:#1A1A1A;--muted:#A8A8A8;--line:#444;--free:var(--ed-blue-mid);--tram:#D6D6CE;--rail:#7A7A74;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--fg);background:var(--bg);font-size:14px;line-height:1.35}
+  #wrap{max-width:1200px;margin:0 auto;padding:2px 0 6px}
+  #tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  #tabs button{font:inherit;font-weight:600;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer}
+  #tabs button[aria-pressed=true]{background:var(--ed-blue);border-color:var(--ed-blue);color:#fff}
+  #cols{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 20px}
+  #map{height:440px;background:var(--bg);font-family:inherit;border-radius:6px;z-index:0}
+  @media (min-width:700px){#cols{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}#map{height:600px}}
+  #keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-bottom:8px}
+  .key{display:flex;align-items:center;gap:6px}
+  .sw{width:18px;height:5px;border-radius:3px;flex:none}
+  h2{font:600 17px "Source Serif 4",Georgia,serif;margin:0 0 2px}
+  p{margin:0}
+  ol{list-style:none;margin:10px 0;padding:0}
+  li{display:flex;gap:8px;margin-bottom:7px}
+  .n{flex:none;width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600}
+  .n.free{background:var(--free)} .n.street{background:var(--street)}
+  .pin{border:2px solid var(--bg);box-sizing:content-box}
+  .note{font-size:12.5px;color:var(--muted)}
+  .name{font-size:12px;font-weight:600;white-space:nowrap;color:var(--fg);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 3px var(--bg)}
+  .leaflet-tooltip{font-family:inherit;background:var(--panel);color:var(--fg);border-color:var(--line)}
+  .leaflet-tooltip::before{display:none}
+  .leaflet-bar a{background:var(--panel);color:var(--fg);border-color:var(--line)}
+  .leaflet-container .leaflet-control-attribution{background:var(--panel);color:var(--muted);font-size:11px}
+  .leaflet-container .leaflet-control-attribution a{color:inherit}
+  body.max #wrap{padding:50px 10px 10px}
+</style></head><body>
+<div id="wrap">
+  <div id="tabs" role="group" aria-label="Choose a route"></div>
+  <div id="cols"><div id="map" role="region" aria-label="Map of the south end of the Roseburn Path"></div>
+  <div aria-live="polite"><h2 id="name"></h2><p id="sum"></p><ol id="steps"></ol><div id="keys"></div><p class="note" id="note"></p></div></div>
+</div>
+<script src="../assets/colours.js"></script>
+<script src="../assets/sun.js"></script>
+<script src="../assets/leaflet/leaflet.js"></script>
+<script src="../assets/edmap/edmap.js"></script>
+<script>
+(function () {
+  var D, at = "map", el = function (id) { return document.getElementById(id); }, css = function (n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); };
+  var NOTE = {
+    today: "From OpenStreetMap.",
+    art: "Approximate: the council\u2019s drawing is a picture, not a plan. It doesn\u2019t show what happens after Russell Road, so the rest is today\u2019s route.",
+    map: "Traced from the council\u2019s route map. The end of the route is simplified there, so the long ramp is drawn as it is today.",
+    bridge: "The bridge and its ramps follow the council\u2019s 2015 drawing, placed by eye. The path to it is beside the new tram tracks, as Spokes suggests."
+  };
+  var map = L.map("map", {zoomControl: false, zoomSnap: 0.25, scrollWheelZoom: false}).setView([55.9441, -3.2295], 16);
+  L.control.zoom({position: "topright"}).addTo(map); map.attributionControl.setPrefix(false);
+  map.attributionControl.addAttribution("Streets and paths from OpenStreetMap; map by @edtiss");
+  var lines = L.featureGroup().addTo(map);
+  var near = function (m) { return Math.round(m / 10) * 10; };
+  function label(p, t, side) { L.marker(p, {interactive: false, keyboard: false, icon: L.divIcon({className: "name", html: t, iconSize: null, iconAnchor: side === "l" ? [t.length * 6.2, 8] : [0, 8]})}).addTo(lines); }
+  function draw() {
+    if (!D) return; lines.clearLayers();
+    var r = D.routes.find(function (q) { return q.key === at; });
+    D.rail.forEach(function (p) { L.polyline(p, {color: css("--rail"), weight: 1.5, interactive: false}).addTo(lines); });
+    L.polyline(D.oldtram, {color: css("--tram"), weight: 2.5, interactive: false}).addTo(lines);
+    if (at !== "today") L.polyline(D.newtram, {color: css("--tram"), weight: 4, dashArray: "1 7", interactive: false}).addTo(lines);
+    L.polyline(r.steps.map(function (s) { return s.pts; }), {color: css("--bg"), weight: 10, interactive: false}).addTo(lines);
+    r.steps.forEach(function (s) { L.polyline(s.pts, {color: css("--" + s.kind), weight: 6}).bindTooltip(s.text + ", about " + Math.max(10, near(s.m)) + " metres", {sticky: true}).addTo(lines); });
+    label([55.94578, -3.22905], "Roseburn Terrace (A8)"); label([55.94425, -3.22945], "Balbirnie Place"); label([55.94402, -3.23225], "Russell Road", "l"); label([55.94318, -3.22745], "Railway"); label([55.9416, -3.22655], "To the canal");
+    r.steps.forEach(function (s, i) {
+      var p = s.pts, half = 0, k = 1, d = p.slice(1).map(function (q, j) { return map.distance(p[j], q); }), sum = d.reduce(function (a, b) { return a + b; }, 0) / 2;
+      while (k < p.length - 1 && half + d[k - 1] < sum) { half += d[k - 1]; k++; }
+      var f = d[k - 1] ? (sum - half) / d[k - 1] : 0, mid = [p[k - 1][0] + (p[k][0] - p[k - 1][0]) * f, p[k - 1][1] + (p[k][1] - p[k - 1][1]) * f];
+      L.marker(mid, {interactive: false, keyboard: false, icon: L.divIcon({className: "", html: '<span class="n pin ' + s.kind + '">' + (i + 1) + "</span>", iconSize: [25, 25]})}).addTo(lines);
+    });
+    el("tabs").innerHTML = D.routes.map(function (q) { return '<button type="button" data-k="' + q.key + '" aria-pressed="' + (q.key === at) + '">' + q.name + "</button>"; }).join("");
+    el("name").textContent = r.name;
+    el("sum").textContent = "About " + near(r.m).toLocaleString("en-GB") + " metres, " + (r.street ? near(r.street) + " of them on streets or crossings" : "all of it traffic-free") + ".";
+    el("steps").innerHTML = r.steps.map(function (s, i) { return '<li><span class="n ' + s.kind + '">' + (i + 1) + "</span><span>" + s.text + "</span></li>"; }).join("");
+    el("keys").innerHTML = [["--free", "Traffic-free"], ["--street", "On a street, or across a road or the tracks"], ["--tram", "Tram line"]].concat(at === "today" ? [] : [["dots", "New tram line"]]).map(function (i) {
+      return '<span class="key"><span class="sw" style="' + (i[0] === "dots" ? "height:4px;border-radius:0;background:repeating-linear-gradient(90deg,var(--tram) 0 4px,transparent 4px 8px)" : "background:var(" + i[0] + ")" + (i[0] === "--tram" ? ";height:3px" : "")) + '"></span>' + i[1] + "</span>"; }).join("");
+    el("note").textContent = NOTE[at]; tell();
+  }
+  function fit() { map.invalidateSize({animate: false}); map.fitBounds(L.latLngBounds(D.routes.reduce(function (a, r) { return a.concat(r.steps.reduce(function (b, s) { return b.concat(s.pts); }, [])); }, [])), {paddingTopLeft: [16, 16], paddingBottomRight: [map.getSize().x < 500 ? 62 : 90, map.getSize().x < 500 ? 42 : 30], animate: false}); }
+  function tell() { if (window.parent !== window) window.parent.postMessage({edmapHeight: Math.ceil(el("wrap").getBoundingClientRect().bottom + window.scrollY) + 4}, "*"); }
+  el("tabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; at = b.dataset.k; draw(); el("tabs").querySelector("[aria-pressed=true]").focus({preventScroll: true}); });
+  var ground = EdMap.plainBase(map, map.getContainer());
+  function theme(dark) { document.body.classList.toggle("ui-dark", dark); ground.show(dark ? "dark" : "light"); draw(); }
+  theme((EdMap.urlTheme() || (EdMap.systemDark() ? "dark" : "light")) === "dark");
+  window.addEventListener("message", function (e) {
+    if (!e.data) return;
+    if (e.data.edmapTheme && !EdMap.urlTheme()) theme(e.data.edmapTheme === "dark");
+    if ("edmapMax" in e.data) { document.body.classList.toggle("max", e.data.edmapMax); setTimeout(function () { if (D) fit(); }, 60); }
+  });
+  var was = window.innerWidth; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - was) > 2) { was = window.innerWidth; fit(); tell(); } });
+  fetch("roseburn-south.json").then(function (r) { return r.json(); }).then(function (d) {
+    D = d; fit(); draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tell);
+  }).catch(function () { el("note").textContent = "The map data did not load. Reload the page to try again."; });
+  if (window.parent !== window) window.parent.postMessage({edmapReady: true}, "*");
+})();
+</script></body></html>
