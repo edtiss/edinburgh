@@ -1,4 +1,5 @@
-"""Makes the Roseburn Path page's diversion table, maps/roseburn.json and maps/roseburn-diversion.json. Run from the repository root:
+"""Makes the Roseburn Path page's diversion table, maps/roseburn.json, maps/roseburn-widths.json and
+maps/roseburn-diversion.json. Run from the repository root:
     python3 projects/roseburn/pipeline/make_map_data.py          (needs networkx, pyproj, shapely)
 
 Streets and paths: maps/powderhall-flows.json, the named OpenStreetMap network behind the Powderhall map.
@@ -80,3 +81,12 @@ geo = [dict(tracks=s["tracks"], usable=s["usable"], pts=ll(substring(line, s["a"
 tb = next(p for p in places if p["name"].startswith("Telford"))
 geo.append(dict(tracks=2, usable=tb["council"][2], pts=ll(substring(line, 2340, 2400))))
 json.dump(geo, open(D + "council-line.json", "w"), separators=(",", ":"))      # for thumbnail.R
+
+# The before and after map: every bridge, and the stretches between them at their narrowest. index.qmd checks these against its own figures.
+bridges = sorted((p for p in places if p["short"] != "Embankment"), key=lambda p: -p["at"])
+ends = [("Ferry Road", 3195)] + [(p["short"], p["at"]) for p in bridges] + [("Russell Road", 100)]
+narrow = lambda v, a, b: min(s["usable"] for s in sections if s["view"] == v and s["tracks"] and min(s["b"], a) - max(s["a"], b) > 20)
+assert line.length > 3150
+spans = [dict(name=f"{m} to {n}", pts=ll(substring(line, b, min(a, line.length))), **{v: narrow(v, a, b) for v in VIEWS}) for (m, a), (n, b) in zip(ends, ends[1:])]
+json.dump(dict(spans=spans, bridges=[dict(name=p["short"], at=ll(substring(line, p["at"], p["at"] + 1))[0], **{v: p[v][2] for v in VIEWS}) for p in bridges]),
+          open("maps/roseburn-widths.json", "w"), separators=(",", ":"), ensure_ascii=False)

@@ -159,7 +159,6 @@ figure img, .figure img, p > img { border-radius: 4px; }
   .edc-columns .edc-val { font-size: .8rem; }
 }
 .edc-bar.thin { height: 13px; width: calc((100% - 4.8em) * var(--w)); }
-.edc-tag { font-weight: 400; opacity: .75; }
 .edc-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .edc-columns i.proj { border: 2px dashed $ed-olive; border-bottom: 0; box-sizing: border-box; }
 .edc-note { font-size: .82rem; opacity: .7; margin: 10px 0 0; }

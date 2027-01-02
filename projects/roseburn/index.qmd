@@ -1,5 +1,5 @@
 ---
-words-version: f7f1c0eaa90d1b818f10aac19b7b9694
+words-version: 74a93dafe10b9b40000917cbb6f67ef5
 title: "How to make the Roseburn tram work for active travel"
 pagetitle: "Roseburn Path"
 subtitle: "The council's design for the new route betrays a dismissive attitude to active travel and does not learn the lessons from Leith Walk - here are some fixes that make it work."
@@ -61,12 +61,13 @@ stopifnot(identical(council, one_track("changed")), br$council < 4, bridge("Telf
 
 `r say("changes")`
 
-```{r widths-chart}
+```{r widths-map}
 full <- widths$name %in% c("Holiday Inn access", "Craigleith Drive")                       # the bridges that the text says can't be improved
-stopifnot(identical(widths$low == widths$low_fixed, full), widths$low_fixed[!widths$bridge] == 4)
-edchart_groups(widths$name, setNames(widths[c("low", "low_fixed")], trimws(strsplit(say("chart_widths_series"), "|", fixed = TRUE)[[1]])), format = m1,
-               bands = list(cuts = c(2.5, 4), labels = trimws(strsplit(say("chart_widths_bands"), "|", fixed = TRUE)[[1]]), colours = c(ed_harm, ed_s[2], ed_s[1])),
-               title = say("chart_widths"), subtitle = say("chart_widths_sub"), source = "City of Edinburgh Council drawings")
+on_map <- jsonlite::fromJSON("maps/roseburn-widths.json")
+on_map <- bind_rows(on_map$spans[c("name", "council", "changed")], on_map$bridges[c("name", "council", "changed")])
+on_map <- on_map[match(widths$name, on_map$name), ]
+stopifnot(identical(widths$low == widths$low_fixed, full), widths$low_fixed[!widths$bridge] == 4, abs(on_map$council - widths$low) < 1e-3, abs(on_map$changed - widths$low_fixed) < 1e-3)
+edmap_embed("roseburn-widths", height = 800)
 ```
 
 `r say("changes_after", short = c("one", "two", "three", "four", "five", "six")[sum(at$changed < 4)], least = round(min(at$changed)), telford_one = m1(bridge("Telford", "council_path_m") + 2.95 + 0.155))`

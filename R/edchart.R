@@ -55,17 +55,15 @@ edchart_bars <- function(label, value, title, subtitle = NULL, source = NULL, co
             paste0(title, ". ", paste0(label, " ", end, collapse = "; ")))
 }
 
-edchart_groups <- function(label, value, title, subtitle = NULL, source = NULL, colours, format = .edc_num, bands = NULL) {
-  # bands = list(cuts, labels, colours): colour every bar by its value instead, and name the series beside each number
-  m <- as.matrix(value); top <- max(m); series <- colnames(m); colours <- if (is.null(bands)) rep_len(unname(colours), ncol(m))
-  fill <- function(i, j) if (is.null(bands)) colours[j] else bands$colours[findInterval(round(m[i, j], 1), bands$cuts) + 1]
+edchart_groups <- function(label, value, title, subtitle = NULL, source = NULL, colours, format = .edc_num) {
+  m <- as.matrix(value); top <- max(m); series <- colnames(m); colours <- rep_len(unname(colours), ncol(m))
   rows <- vapply(seq_along(label), function(i) {
     bars <- paste0(vapply(seq_len(ncol(m)), function(j) paste0(
       '<span class="edc-track" title="', .edc_esc(paste0(label[i], ", ", series[j], ": ", format(m[i, j]))), '"><span class="edc-bar thin" style="--w:',
-      sprintf("%.4f", m[i, j] / top), ";background:", fill(i, j), '"></span><span class="edc-val">', format(m[i, j]), if (!is.null(bands)) paste0(' <span class="edc-tag">', .edc_esc(series[j]), "</span>"), "</span></span>"), ""), collapse = "")
+      sprintf("%.4f", m[i, j] / top), ";background:", colours[j], '"></span><span class="edc-val">', format(m[i, j]), "</span></span>"), ""), collapse = "")
     paste0('<li><span class="edc-lab">', .edc_esc(label[i]), '</span><span class="edc-group">', bars, "</span></li>")
   }, "")
-  .edc_card(title, subtitle, if (is.null(bands)) .edc_key(series, colours) else .edc_key(bands$labels, bands$colours), paste0('<ol class="edc-bars">', paste(rows, collapse = ""), "</ol>"), source,
+  .edc_card(title, subtitle, .edc_key(series, colours), paste0('<ol class="edc-bars">', paste(rows, collapse = ""), "</ol>"), source,
             paste0(title, ". ", paste0(label, ": ", apply(m, 1, function(r) paste(series, r, collapse = ", ")), collapse = "; ")))
 }
 
