@@ -29,16 +29,13 @@ None of the council's path beside the tram reaches 4 metres on this basis. Most 
 How wide the path would really be
 
 @@ chart_widths_sub
-Usable metres at the narrowest point, from north to south, with the bridges in bold; a single number means no change
+Usable metres, from north to south; the minimum is 2.5 and the standard is 4
 
 @@ chart_widths_series
 Council's design | With the fixes
 
-@@ chart_widths_bands
-Below the minimum | Acceptable | Good
-
-@@ chart_widths_marks
-2.5 minimum | 4 good
+@@ chart_widths_rest
+Other stretches between bridges
 
 @@ heading_south
 The plan for the south end of the route
