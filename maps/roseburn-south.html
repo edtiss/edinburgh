@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../assets/colours.css">
 <style>
   .edmap-tiles-grey{filter:grayscale(1) contrast(.85) brightness(1.08)} .edmap-tiles-dark{filter:grayscale(1) invert(1) brightness(.75) contrast(.9)}
-  body{--bg:var(--ed-page);--panel:#fff;--fg:var(--ed-ink);--muted:#5d5e55;--line:var(--ed-panel);--free:var(--ed-blue);--street:var(--ed-harm);--tram:#3B3B3B;--rail:#8C8C84}
-  body.ui-dark{--panel:#1A1A1A;--muted:#A8A8A8;--line:#444;--free:var(--ed-blue-mid);--tram:#D6D6CE;--rail:#7A7A74;color-scheme:dark}
+  body{--bg:var(--ed-page);--panel:#fff;--fg:var(--ed-ink);--muted:#5d5e55;--line:var(--ed-panel);--free:var(--ed-blue);--street:var(--ed-harm);--tram:var(--ed-yellow);--edge:#3B3B3B;--rail:#8C8C84}
+  body.ui-dark{--panel:#1A1A1A;--muted:#A8A8A8;--line:#444;--free:var(--ed-blue-mid);--edge:#101010;--rail:#7A7A74;color-scheme:dark}
   *{box-sizing:border-box}
   body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--fg);background:var(--bg);font-size:14px;line-height:1.35}
   #wrap{max-width:1200px;margin:0 auto;padding:2px 0 6px}
@@ -66,8 +66,8 @@
     if (!D) return; lines.clearLayers();
     var r = D.routes.find(function (q) { return q.key === at; });
     D.rail.forEach(function (p) { L.polyline(p, {color: css("--rail"), weight: 1.5, interactive: false}).addTo(lines); });
-    L.polyline(D.oldtram, {color: css("--tram"), weight: 2.5, interactive: false}).addTo(lines);
-    if (at !== "today") L.polyline(D.newtram, {color: css("--tram"), weight: 4, dashArray: "1 7", interactive: false}).addTo(lines);
+    [["--edge", 6], ["--tram", 3.5]].forEach(function (w) { L.polyline(D.oldtram, {color: css(w[0]), weight: w[1], interactive: false}).addTo(lines); });   // a dark edge, so that the yellow shows on pale streets
+    if (at !== "today") { L.polyline(D.newtram, {color: css("--edge"), weight: 7.5, lineCap: "butt", interactive: false}).addTo(lines); L.polyline(D.newtram, {color: css("--tram"), weight: 4.5, dashArray: "9 5", lineCap: "butt", interactive: false}).addTo(lines); }
     L.polyline(r.steps.map(function (s) { return s.pts; }), {color: css("--bg"), weight: 10, interactive: false}).addTo(lines);
     r.steps.forEach(function (s) { L.polyline(s.pts, {color: css("--" + s.kind), weight: 6}).bindTooltip(s.text + ", about " + Math.max(10, near(s.m)) + " metres", {sticky: true}).addTo(lines); });
     label([55.94578, -3.22905], "Roseburn Terrace (A8)"); label([55.94425, -3.22945], "Balbirnie Place"); label([55.94402, -3.23225], "Russell Road", "l"); label([55.94318, -3.22745], "Railway"); label([55.9416, -3.22655], "To the canal");
@@ -81,8 +81,8 @@
     el("name").textContent = r.name;
     el("sum").textContent = "About " + near(r.m).toLocaleString("en-GB") + " metres, " + (r.street ? near(r.street) + " of them on streets or crossings" : "all of it traffic-free") + ".";
     el("steps").innerHTML = r.steps.map(function (s, i) { return '<li><span class="n ' + s.kind + '">' + (i + 1) + "</span><span>" + s.text + "</span></li>"; }).join("");
-    el("keys").innerHTML = [["--free", "Traffic-free"], ["--street", "On a street, or across a road or the tracks"], ["--tram", "Tram line"]].concat(at === "today" ? [] : [["dots", "New tram line"]]).map(function (i) {
-      return '<span class="key"><span class="sw" style="' + (i[0] === "dots" ? "height:4px;border-radius:0;background:repeating-linear-gradient(90deg,var(--tram) 0 4px,transparent 4px 8px)" : "background:var(" + i[0] + ")" + (i[0] === "--tram" ? ";height:3px" : "")) + '"></span>' + i[1] + "</span>"; }).join("");
+    el("keys").innerHTML = [["--free", "Traffic-free"], ["--street", "On a street, or across a road or the tracks"], ["--tram", at === "today" ? "Tram line" : "Existing tram line"]].concat(at === "today" ? [] : [["dots", "New tram line"]]).map(function (i) {
+      return '<span class="key"><span class="sw" style="' + (i[0] === "dots" ? "height:7px;border-radius:0;border:1.5px solid var(--edge);background:repeating-linear-gradient(90deg,var(--tram) 0 5px,var(--edge) 5px 8px)" : "background:var(" + i[0] + ")" + (i[0] === "--tram" ? ";height:6px;border-radius:0;border:1px solid var(--edge)" : "")) + '"></span>' + i[1] + "</span>"; }).join("");
     el("note").textContent = NOTE[at]; tell();
   }
   function fit() { map.invalidateSize({animate: false}); map.fitBounds(L.latLngBounds(D.routes.reduce(function (a, r) { return a.concat(r.steps.reduce(function (b, s) { return b.concat(s.pts); }, [])); }, [])), {paddingTopLeft: [16, 16], paddingBottomRight: [map.getSize().x < 500 ? 62 : 90, map.getSize().x < 500 ? 42 : 30], animate: false}); }

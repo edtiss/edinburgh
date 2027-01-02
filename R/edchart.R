@@ -67,6 +67,27 @@ edchart_groups <- function(label, value, title, subtitle = NULL, source = NULL, 
             paste0(title, ". ", paste0(label, ": ", apply(m, 1, function(r) paste(series, r, collapse = ", ")), collapse = "; ")))
 }
 
+# Change: one row per place, with an outlined number for `before` and a solid one for `after`, joined by a line; one solid number
+# where nothing changes. Both are coloured by band: red below cuts[1], light blue below cuts[2], dark blue from there up.
+edchart_change <- function(label, before, after, cuts, from, to, series, bands, marks, title, subtitle = NULL, source = NULL,
+                           bold = rep(FALSE, length(label)), format = .edc_num) {
+  x <- function(v) sprintf("%.2f%%", 100 * (v - from) / (to - from))
+  band <- function(v) c("low", "mid", "ok")[findInterval(round(v, 1), cuts) + 1]
+  dot <- function(v, type) paste0('<b class="', type, " ", band(v), '" style="left:', x(v), '">', format(v), "</b>")
+  lines <- paste0('<i class="cut" style="left:', x(cuts), '"></i>', collapse = "")
+  rows <- vapply(seq_along(label), function(i) {
+    same <- format(before[i]) == format(after[i])
+    paste0('<li title="', .edc_esc(paste0(label[i], ": ", series[1], " ", format(before[i]), ", ", series[2], " ", format(after[i]))), '"><span class="edc-lab">',
+           if (bold[i]) "<strong>", .edc_esc(label[i]), if (bold[i]) "</strong>", '</span><span class="edc-change">', lines,
+           if (!same) paste0('<i class="join" style="left:', x(before[i]), ";width:", x(from + after[i] - before[i]), '"></i>', dot(before[i], "was")), dot(after[i], "now"), "</span></li>")
+  }, "")
+  head <- paste0('<li class="edc-marks" aria-hidden="true"><span class="edc-lab"></span><span class="edc-change">', paste0('<em style="left:', x(cuts), '">', .edc_esc(marks), "</em>", collapse = ""), "</span></li>")
+  key <- paste0('<ul class="edc-key edc-change-key">', paste0('<li><i class="', c("was", "now"), '"></i>', .edc_esc(series), "</li>", collapse = ""),
+                paste0('<li><i class="', c("low", "mid", "ok"), '"></i>', .edc_esc(bands), "</li>", collapse = ""), "</ul>")
+  .edc_card(title, subtitle, key, paste0('<ol class="edc-bars edc-changes">', head, paste(rows, collapse = ""), "</ol>"), source,
+            paste0(title, ". ", paste0(label, " ", vapply(before, format, ""), " to ", vapply(after, format, ""), collapse = "; ")))
+}
+
 # `projected`: logical, same length; those columns are drawn in yellow with a dashed edge
 edchart_columns <- function(label, value, title, subtitle = NULL, source = NULL, colour = ed_s[1], format = .edc_num,
                             projected = NULL, projected_label = "Projected", actual_label = "Counted, gaps filled", note = NULL) {

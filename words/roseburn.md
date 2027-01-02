@@ -25,11 +25,20 @@ The council have stated the width of the proposed path along the route. However,
 
 None of the council's path beside the tram reaches 4 metres on this basis. Most of it is at the minimum of 2.5 metres, and three places fall below it: Telford Road, Roseburn Terrace bridge and the embankment. The council's [claim](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/) that the usable width would be the same as today's path is wrong.
 
-@@ chart_bridges
-Usable width of the path in the council's design
+@@ chart_widths
+Usable width of the path: the council's plan and my idea
 
-@@ chart_bridges_sub
-Metres at the narrowest point, from north to south, after allowing for the barrier and walls; the minimum is 2.5
+@@ chart_widths_sub
+Metres at the narrowest point, from north to south, with the bridges in bold; a single number means no change
+
+@@ chart_widths_series
+Council's plan | My idea
+
+@@ chart_widths_bands
+Below the minimum | Acceptable | Good
+
+@@ chart_widths_marks
+2.5 minimum | 4 good
 
 @@ heading_south
 The plan for the south end of the route
@@ -60,44 +69,18 @@ An alternative might be to keep today's route and improve it, with a full-width 
 The fix for the main route
 
 @@ changes
-Some of the fixes are mostly a matter of redrawing. Three of the bridges have more room than the council's design uses, and its drawing of the new Roseburn Terrace bridge already shows a 4-metre path, although the text says 3.
+Some of the fixes are mostly a matter of redrawing. Three of the bridges (Queensferry Road, Ravelston Dykes and St George's School) have more room than the council's design uses, and its drawing of the new Roseburn Terrace bridge already shows a 4-metre path, although the text says 3. The council would also be building a new deck on Coltbridge Viaduct and adding a strip to the side of the Groathill Road South bridge, so it could make the deck a metre wider and the strip half a metre wider while it's at it.
 
-The table gives the usable width in metres from north to south, with the bridges in bold. The tram tracks stay where the council has put them.
+The rest is more serious construction. Telford Road needs a separate underpass for the path. Between the bridges, the cuttings and embankments would have to be widened, with a retaining wall or reinforced earth on the embankment from Roseburn Terrace to Russell Road. North of Telford Road it should be easier, because most of the path there is separate from the tram.
 
-@@ table_heads
-Where | Council's design | With the fixes | What it would take
-
-@@ fix_north
-Making the path a metre wider, as most of it is separate from the tram here
-
-@@ fix_telford
-A separate underpass for the path
-
-@@ fix_groathill
-The council would add a strip to one side, which needs to be half a metre wider
-
-@@ fix_spare
-Using the spare room under or on the bridge
-
-@@ fix_full
-No room for more without rebuilding the bridge, as one track and the path already fill it
-
-@@ fix_viaduct
-Building the council's new deck a metre wider
-
-@@ fix_terrace
-Building the width shown on the council's own drawing
-
-@@ fix_between
-Widening cuttings and embankments
-
-@@ fix_embankment
-A retaining wall or reinforced earth
+The tram tracks stay where the council has put them.
 
 @@ changes_after
 The underpass at Telford Road is a suggestion from Spokes, as is widening the cuttings and embankments to make room for the path. The rest are my own additions, based on the council's measurements.
 
-That would leave {short} bridges with less than 4 usable metres, but nowhere with less than {least}. The [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf) has suggested a passing loop on the single track, and if the council did rearrange the tracks, one track under Telford Road would leave around {telford_one} metres for the path without an underpass.
+That would leave {short} bridges with less than 4 usable metres, but nowhere with less than {least}. Two of them, Holiday Inn access and Craigleith Drive, can't be improved without rebuilding the bridge, as one track and the path already fill it.
+
+The [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf) has suggested a passing loop on the single track, and if the council did rearrange the tracks, one track under Telford Road would leave around {telford_one} metres for the path without an underpass.
 
 @@ heading_trust
 Why it can't be left until later

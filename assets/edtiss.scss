@@ -161,6 +161,25 @@ figure img, .figure img, p > img { border-radius: 4px; }
 .edc-bar.thin { height: 13px; width: calc((100% - 4.8em) * var(--w)); }
 .edc-group { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .edc-columns i.proj { border: 2px dashed $ed-olive; border-bottom: 0; box-sizing: border-box; }
+// change chart (edchart_change): an outlined number, a line, and a solid number, coloured by band
+.edc-changes, .edc-change-key { --low: var(--ed-harm); --mid: var(--ed-blue-light); --ok: var(--ed-blue); }
+body.quarto-dark :is(.edc-changes, .edc-change-key) { --ok: var(--ed-blue-mid); }
+.edc .edc-changes { row-gap: 0; }
+.edc-changes .edc-lab { padding: 5px 0; }
+.edc-change { position: relative; min-height: 30px; margin: 0 18px; }
+.edc-change .cut { position: absolute; top: 0; bottom: 0; border-left: 1px dashed rgba(128,140,150,.6); }
+.edc-change .join { position: absolute; top: 50%; border-top: 2px solid rgba(128,140,150,.7); }
+.edc-change b { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 34px; line-height: 18px; text-align: center; font-size: .82rem; font-weight: 600; border-radius: 11px; border: 2px solid var(--c); }
+.edc-change .was { background: var(--bs-body-bg); }
+.edc-change .now { background: var(--c); color: #fff; }
+.edc-change .now.mid { color: #1B2127; }
+.edc-changes .low { --c: var(--low); } .edc-changes .mid { --c: var(--mid); } .edc-changes .ok { --c: var(--ok); }
+.edc-change em { position: absolute; bottom: 4px; transform: translateX(-50%); font-style: normal; font-size: .8rem; opacity: .75; white-space: nowrap; }
+.edc-change em:last-child { transform: translateX(-70%); }
+.edc-change-key .low { background: var(--low); } .edc-change-key .mid { background: var(--mid); } .edc-change-key .ok { background: var(--ok); }
+.edc-change-key :is(.was, .now) { box-sizing: border-box; width: 22px; height: 13px; border-radius: 7px; border: 2px solid var(--ed-grey); }
+.edc-change-key .now { background: var(--ed-grey); }
+@media (max-width: 575.98px) { .edc .edc-changes .edc-lab { padding: 0; margin-top: 6px; } .edc-changes .edc-marks .edc-lab { display: none; } }
 .edc-note { font-size: .82rem; opacity: .7; margin: 10px 0 0; }
 .edc-lines { padding: 6px 3.6em 0 3.4em; }
 .edc-plot { position: relative; height: 260px; }
