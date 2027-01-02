@@ -1,5 +1,5 @@
 ---
-words-version: 218abbbc8dbe92975f2dfe3dcdbecc7b
+words-version: b167a2ecf8c0d19ae83302b71b6d70c2
 title: "How to make the Roseburn tram work for active travel"
 pagetitle: "Roseburn Path"
 subtitle: "The council's design for the new route betrays a dismissive attitude to active travel and does not learn the lessons from Leith Walk - here are some fixes that make it work."
@@ -32,14 +32,14 @@ bridge <- function(p, col) br[[col]][startsWith(br$name, p)]
 canal_span <- 95                       # metres, on the council's 2015 drawing of the bridge over the railway
 spare <- br$short[br$council_tracks == 1 & br$existing_m - 3.6 >= 5]    # one track takes up 3.6 m at Craigleith Drive
 # every bridge and the stretches between them, from north to south; a stretch whose width changes has a range
-usable <- function(v, from, to) { s <- sec |> filter(view == v, tracks > 0, pmin(to_m, from) - pmax(from_m, to) > 20); list(u = s$path_m - 0.5 * s$barrier, tracks = paste(unique(s$tracks), collapse = "")) }
+usable <- function(v, from, to) { s <- sec |> filter(view == v, tracks > 0, pmin(to_m, from) - pmax(from_m, to) > 20); s$path_m - 0.5 * s$barrier }
 span <- function(u) paste(unique(m1(range(u))), collapse = " to ")
 at <- br |> filter(short != "Embankment")
 gaps <- data.frame(from = c(3195, at$along_m), to = c(at$along_m, 100), a = c("Ferry Road", at$short), b = c(at$short, "Russell Road"))
 widths <- bind_rows(
-  at |> transmute(name = short, bridge = TRUE, at = along_m, m = 0, low = council, council = m1(council), fixed = m1(changed), tracks = ""),
+  at |> transmute(name = short, bridge = TRUE, at = along_m, m = 0, low = council, council = m1(council), fixed = m1(changed)),
   pmap_dfr(gaps, function(from, to, a, b) { o <- usable("council", from, to); n <- usable("changed", from, to)
-    data.frame(name = paste(a, "to", b), bridge = FALSE, at = (from + to) / 2, m = from - to, low = min(o$u), council = span(o$u), fixed = span(n$u), tracks = o$tracks) })) |> arrange(desc(at))
+    data.frame(name = paste(a, "to", b), bridge = FALSE, at = (from + to) / 2, m = from - to, low = min(o), council = span(o), fixed = span(n)) })) |> arrange(desc(at))
 # the claims in the text
 stopifnot(identical(council, one_track("changed")), br$council < 4, bridge("Telford", "council") < 1.5,
           setequal(br$short[br$council < 2.5], c("Telford Road", "Roseburn Terrace", "Embankment")),
@@ -67,13 +67,14 @@ edchart_bars(widths$name, cbind(Bridges = ifelse(widths$bridge, widths$low, NA),
 `r say("changes")`
 
 ```{r widths-table}
-fix <- case_when(widths$name %in% spare ~ "spare", widths$name == "Roseburn Terrace" ~ "terrace", widths$name == "Groathill Road South" ~ "groathill", widths$name == "Telford Road" ~ "telford",
-                 widths$council == widths$fixed ~ "none", grepl("Russell Road", widths$name) ~ "embankment", widths$tracks == "1" ~ "single", TRUE ~ "part")
+fix <- case_when(widths$name %in% spare ~ "spare", widths$name == "Roseburn Terrace" ~ "terrace", widths$name == "Groathill Road South" ~ "groathill", widths$name == "Telford Road" ~ "telford", widths$name == "Coltbridge Viaduct" ~ "viaduct",
+                 widths$bridge ~ "full", grepl("Russell Road", widths$name) ~ "embankment", grepl("Ferry Road", widths$name) ~ "north", TRUE ~ "between")
+stopifnot(widths$council[fix == "full"] == widths$fixed[fix == "full"], widths$council[fix != "full"] != widths$fixed[fix != "full"], widths$fixed[!widths$bridge] == "4.0")
 data.frame(ifelse(widths$bridge, paste0("**", widths$name, "**"), paste0(widths$name, " (", near(widths$m, 10), "\u00a0m)")), widths$council, widths$fixed, vapply(paste0("fix_", fix), say, "")) |>
   knitr::kable(align = "lrrl", col.names = trimws(strsplit(say("table_heads"), "|", fixed = TRUE)[[1]]), row.names = FALSE)
 ```
 
-`r say("changes_after", telford_one = m1(bridge("Telford", "council_path_m") + 2.95 + 0.155))`
+`r say("changes_after", short = c("one", "two", "three", "four", "five", "six")[sum(at$changed < 4)], least = round(min(at$changed)), telford_one = m1(bridge("Telford", "council_path_m") + 2.95 + 0.155))`
 
 ## `r say("heading_south")`
 

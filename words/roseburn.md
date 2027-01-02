@@ -54,7 +54,7 @@ The council drew this bridge [in 2015](https://consultationhub.edinburgh.gov.uk/
 
 Even if this one bridge cost as much as the entire Roseburn link ([{link_cost} million](https://www.edinburgh.gov.uk/downloads/file/36866/city-plan-2030-delivery-programme-2025)), it would come to around {share}% of the £800 million that the tram to Granton could cost.
 
-An alternative might be to keep today's route and improve it, with a 4-metre path on a wider embankment and a gentler ramp down to Russell Road. Cyclists would still have to go down and up again, but they would stay well away from the A8.
+An alternative might be to keep today's route and improve it, with a full-width path on a wider embankment and a gentler ramp down to Russell Road. Cyclists would still have to go down and up again, but they would stay well away from the A8.
 
 @@ heading_changes
 The fix for the main route
@@ -67,34 +67,37 @@ The table gives the usable width in metres from north to south, with the bridges
 @@ table_heads
 Where | Council's design | With the fixes | What it would take
 
-@@ fix_none
-No change
-
-@@ fix_spare
-Using the spare room on the bridge
-
-@@ fix_terrace
-Building the width shown on the council's own drawing
-
-@@ fix_groathill
-The council would add a strip to one side, which needs to be half a metre wider
+@@ fix_north
+Making the path a metre wider, as most of it is separate from the tram here
 
 @@ fix_telford
 A separate underpass for the path
 
-@@ fix_single
-Widening cuttings and embankments
+@@ fix_groathill
+The council would add a strip to one side, which needs to be half a metre wider
 
-@@ fix_part
-Widening cuttings and embankments where there is one track
+@@ fix_spare
+Using the spare room under or on the bridge
+
+@@ fix_full
+No room for more without rebuilding the bridge, as one track and the path already fill it
+
+@@ fix_viaduct
+Building the council's new deck a metre wider
+
+@@ fix_terrace
+Building the width shown on the council's own drawing
+
+@@ fix_between
+Widening cuttings and embankments
 
 @@ fix_embankment
 A retaining wall or reinforced earth
 
 @@ changes_after
-The underpass at Telford Road and the wider path beside the single track are both suggestions from Spokes. The spare room on the bridges and the wider strip at Groathill Road South are my own additions, based on the council's measurements.
+The underpass at Telford Road is a suggestion from Spokes, as is widening the cuttings and embankments to make room for the path. The rest are my own additions, based on the council's measurements.
 
-That would leave one stretch at the bare minimum, between Craigleith and Telford Road, where there are two tracks. The [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf) has suggested a passing loop on the single track, and if the council did rearrange the tracks, one track under Telford Road would leave around {telford_one} metres for the path without an underpass.
+That would leave {short} bridges with less than 4 usable metres, but nowhere with less than {least}. The [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf) has suggested a passing loop on the single track, and if the council did rearrange the tracks, one track under Telford Road would leave around {telford_one} metres for the path without an underpass.
 
 @@ heading_trust
 Why it can't be left until later
