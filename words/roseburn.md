@@ -29,7 +29,7 @@ None of the council's path beside the tram reaches 4 metres on this basis. Most 
 Usable width of the path in the council's design
 
 @@ chart_bridges_sub
-Metres, from north to south, after allowing for the barrier and walls; the minimum is 2.5
+Metres at the narrowest point, from north to south, after allowing for the barrier and walls; the minimum is 2.5
 
 @@ heading_south
 The plan for the south end of the route
@@ -62,17 +62,34 @@ The fix for the main route
 @@ changes
 Some of the fixes are mostly a matter of redrawing. Three of the bridges have more room than the council's design uses, and its drawing of the new Roseburn Terrace bridge already shows a 4-metre path, although the text says 3.
 
-The table starts with the simplest and ends with the biggest. None of these fixes moves the tram tracks.
+The table gives the usable width in metres from north to south, with the bridges in bold. The tram tracks stay where the council has put them.
 
-@@ table_changes
-| Where | Usable width | What it would take |
-|:---|:--|:-------|
-| **Ravelston Dykes, Queensferry Road and St George's School bridges** | {spare_from} to {spare_to} m | Using the spare room on the bridges |
-| **Roseburn Terrace bridge** | {terrace_u} to {terrace_new} m | Building the width shown on the council's own drawing |
-| **Groathill Road South bridge** | {groathill_u} to {groathill_new} m | The council would widen this bridge by adding a strip to one side. The strip needs to be half a metre wider |
-| **Beside the single track** | {single_u} to {single_new} m | Widening cuttings and embankments |
-| **Embankment, from Roseburn Terrace to Russell Road** | {south_u} to {south_new} m | A retaining wall or reinforced earth |
-| **Telford Road** | {telford_u} to {telford_new} m | A separate underpass for the path |
+@@ table_heads
+Where | Council's design | With the fixes | What it would take
+
+@@ fix_none
+No change
+
+@@ fix_spare
+Using the spare room on the bridge
+
+@@ fix_terrace
+Building the width shown on the council's own drawing
+
+@@ fix_groathill
+The council would add a strip to one side, which needs to be half a metre wider
+
+@@ fix_telford
+A separate underpass for the path
+
+@@ fix_single
+Widening cuttings and embankments
+
+@@ fix_part
+Widening cuttings and embankments where there is one track
+
+@@ fix_embankment
+A retaining wall or reinforced earth
 
 @@ changes_after
 The underpass at Telford Road and the wider path beside the single track are both suggestions from Spokes. The spare room on the bridges and the wider strip at Groathill Road South are my own additions, based on the council's measurements.
@@ -95,7 +112,7 @@ Getting around during construction
 @@ diversion
 The path would have to close while the tram is built. The council suggests improving streets through Murrayfield and around Groathill, but its map shows nothing north of Telford Road. Again, this doesn't fill me with confidence.
 
-Here is a bare minimum diversion. It follows Coltbridge Terrace, Garscube Terrace and Craigleith Drive from Roseburn, then South Groathill Avenue, Groathill Road North and Easter Drylaw Drive to Ferry Road. It would require investment in physical segregation and traffic filters.
+Here is a bare minimum diversion. From the Roseburn link, it follows Russell Road, a short stretch of Roseburn Terrace, Coltbridge Terrace, Garscube Terrace and Craigleith Drive, then South Groathill Avenue, Groathill Road North and Easter Drylaw Drive to Ferry Road. It would require investment in physical segregation and traffic filters.
 
 @@ table_diversion
 Length of the path and of the diversion, if each section were closed in turn.

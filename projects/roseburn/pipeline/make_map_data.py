@@ -21,6 +21,7 @@ for l in json.load(open("maps/powderhall-flows.json"))["lines"]:
         if a != b: G.add_edge(a, b, w=math.dist(to_m(*a), to_m(*b)), name=l[3])
 
 RUSSELL, FERRY, MEET = (-3.22994, 55.94368), (-3.23917, 55.96891), (-3.24491, 55.95807)   # MEET: the Blackhall Path junction
+LINK = (-3.22881, 55.94271)                                                         # the foot of the ramp up to the Roseburn link, on Russell Road
 RAVELSTON = (-3.23879, 55.95257)
 is_path = lambda d: bool(re.match("Roseburn Path|Telford Path", d["name"]))
 length = lambda r: sum(G[a][b]["w"] for a, b in zip(r, r[1:]))
@@ -40,15 +41,17 @@ def legs(r):
         if out and out[-1]["name"] == n: out[-1]["m"] += G[a][b]["w"]; out[-1]["pts"].append(b)
         else: out.append({"name": n, "m": G[a][b]["w"], "pts": [a, b]})
     return [l for l in out]
-south, north = nx.shortest_path(H, RUSSELL, MEET, weight="w"), nx.shortest_path(H, MEET, FERRY, weight=quiet)
+south, north = nx.shortest_path(H, LINK, MEET, weight="w"), nx.shortest_path(H, MEET, FERRY, weight=quiet)
 alongpath = lambda a, b: length(nx.shortest_path(G, a, b, weight=lambda x, y, d: d["w"] * (1 if is_path(d) else 4)))
-stages = [("Russell Road to Ravelston Dykes", RUSSELL, RAVELSTON, "w"), ("Ravelston Dykes to Craigleith", RAVELSTON, MEET, "w"), ("Craigleith to Ferry Road", MEET, FERRY, quiet)]
+stages = [("Roseburn link to Ravelston Dykes", LINK, RAVELSTON, "w"), ("Ravelston Dykes to Craigleith", RAVELSTON, MEET, "w"), ("Craigleith to Ferry Road", MEET, FERRY, quiet)]
 rows = [(n, alongpath(a, b), length(nx.shortest_path(H, a, b, weight=w))) for n, a, b, w in stages]
-rows.append(("Whole path", alongpath(RUSSELL, FERRY), length(south) + length(north)))
+while south[-2] == north[1]: south, north = south[:-1], north[1:]                   # the whole diversion passes the Craigleith entrance without turning in to it
+whole = south + north[1:]
+rows.append(("Whole path", alongpath(LINK, FERRY), length(whole)))
 with open(D + "diversion.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["stage", "path_m", "diversion_m"]); w.writerows([(n, round(a), round(b)) for n, a, b in rows])
 for r in rows: print(r)
-for r in (south, north): print([(l["name"], round(l["m"])) for l in legs(r)])
+for r in (whole,): print([(l["name"], round(l["m"])) for l in legs(r)])
 
 # Usable width: Cycling by Design 2026, table 3.9, asks for 0.5 m clear of anything over 0.6 m high. A bridge has the tram
 # barrier on one side and a parapet or wall on the other; elsewhere only the barrier is counted.
@@ -71,7 +74,7 @@ assert tracks("council") == tracks("changed")                                   
 stops = [["Telford Drive", 2750], ["Craigleith", 2000], ["Roseburn", 408]]
 json.dump(dict(sections=sections, places=places, stops=stops), open("maps/roseburn.json", "w"), separators=(",", ":"), ensure_ascii=False)
 ll = lambda g: [[round(v, 5) for v in reversed(to_ll(*p))] for p in g.coords]
-detour = [dict(name=l["name"], m=round(l["m"]), pts=[[p[1], p[0]] for p in l["pts"]]) for r in (south, north) for l in legs(r)]
+detour = [dict(name=l["name"], m=round(l["m"]), pts=[[p[1], p[0]] for p in l["pts"]]) for l in legs(whole)]
 json.dump(dict(path=ll(line), detour=detour), open("maps/roseburn-diversion.json", "w"), separators=(",", ":"), ensure_ascii=False)
 geo = [dict(tracks=s["tracks"], usable=s["usable"], pts=ll(substring(line, s["a"], s["b"]))) for s in sections if s["view"] == "council"]
 tb = next(p for p in places if p["name"].startswith("Telford"))
