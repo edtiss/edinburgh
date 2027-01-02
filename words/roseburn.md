@@ -26,13 +26,13 @@ The council have stated the width of the proposed path along the route. However,
 None of the council's path beside the tram reaches 4 metres on this basis. Most of it is at the minimum of 2.5 metres, and three places fall below it: Telford Road, Roseburn Terrace bridge and the embankment. The council's [claim](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/) that the usable width would be the same as today's path is wrong.
 
 @@ chart_widths
-Usable width of the path: the council's plan and my idea
+How wide the path would really be
 
 @@ chart_widths_sub
-Metres at the narrowest point, from north to south, with the bridges in bold; a single number means no change
+Usable metres at the narrowest point, from north to south, with the bridges in bold; a single number means no change
 
 @@ chart_widths_series
-Council's plan | My idea
+Council's design | With the fixes
 
 @@ chart_widths_bands
 Below the minimum | Acceptable | Good

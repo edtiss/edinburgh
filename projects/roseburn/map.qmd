@@ -1,5 +1,5 @@
 ---
-words-version: 546d35b8f1b238d36f092bc498398d97
+words-version: 10bac3a841e423ccd4999d8741147d0f
 title: "Roseburn Path: interactive map"
 description: "Compare the Roseburn Path today with the council's tram design and the same tracks with a better path."
 page-layout: full

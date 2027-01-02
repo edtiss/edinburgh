@@ -1,5 +1,5 @@
 ---
-words-version: 546d35b8f1b238d36f092bc498398d97
+words-version: 10bac3a841e423ccd4999d8741147d0f
 title: "How to make the Roseburn tram work for active travel"
 pagetitle: "Roseburn Path"
 subtitle: "The council's design for the new route betrays a dismissive attitude to active travel and does not learn the lessons from Leith Walk - here are some fixes that make it work."
