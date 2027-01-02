@@ -61,6 +61,15 @@ Council responses are listed in its [disclosure log](https://www.edinburgh.gov.u
 | Cycle survey, Leith Walk | [Cycling Scotland](https://www.cycling.scot/opendata) 48-hour survey | September 2025 |
 | Walking and cycling counts | Leith Connections 12-month data report, City of Edinburgh Council and AECOM | 2024 |
 
+## Roseburn Path
+
+| Data | Source | Dates |
+|---|---|---|
+| Tram design, bridge widths and trees | [City of Edinburgh Council](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5) | August 2025 to September 2026 |
+| Recommended path widths | [Cycling by Design](https://www.transport.gov.scot/publication/cycling-by-design-2026/cycle-links/), Transport Scotland | 2026 |
+| Streets and paths | [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL) | |
+| Trips on the path | My Powderhall path model, listed above | |
+
 ## St Mark's footbridge
 
 | Data | Source | Dates |

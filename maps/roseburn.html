@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roseburn Path: before and after the tram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/colours.css">
+<style>
+  /* a line diagram, not to scale along its length: north at the top, one column for each design */
+  body{--bg:var(--ed-page);--panel:#fff;--fg:var(--ed-ink);--muted:#5d5e55;--line:var(--ed-panel);--low:var(--ed-harm);--mid:var(--ed-blue-light);--ok:var(--ed-blue);--lost:var(--ed-other);--tram:var(--ed-yellow);--edge:#3B3B3B;--soil:#C4C4BC;--on-mid:var(--ed-ink)}
+  body.ui-dark{--panel:#1A1A1A;--muted:#A8A8A8;--line:#444;--ok:var(--ed-blue-mid);--edge:#101010;--soil:#5A5A5A;--on-mid:#1B2127;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--fg);background:var(--bg);font-size:14px;line-height:1.35}
+  p{margin:0}
+  #wrap{max-width:1060px;margin:0 auto;padding:4px 2px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px 28px;align-items:start}
+  @media (min-width:860px){#wrap{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+  #keys{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin-bottom:6px}
+  .key{display:flex;align-items:center;gap:6px}
+  .sw{width:16px;height:8px;border-radius:2px;flex:none}
+  .sw.track{height:3px}
+  #line{display:block;width:100%;height:auto}
+  #line text{font-family:inherit;fill:var(--fg);font-size:13px}
+  #line .head{font-weight:600}
+  #line .stop{font-weight:600}
+  #line .num{font-weight:600;font-size:12.5px;text-anchor:middle}
+  #line .row{cursor:pointer;outline:none}
+  #line .row .hit{fill:transparent}
+  #line .row:hover .hit,#line .row:focus-visible .hit{fill:var(--line);opacity:.5}
+  #line .row.on .hit{fill:var(--line);opacity:.9}
+  #side{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  #side h2{font:600 17px "Source Serif 4",Georgia,serif;margin:0 0 2px}
+  #cuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin-top:8px}
+  @media (min-width:860px){#cuts{grid-template-columns:minmax(0,1fr)}#side{position:sticky;top:8px}}
+  #cuts h3{font-size:13px;font-weight:600;margin:0}
+  #cuts svg{display:block;width:100%;height:auto;max-width:250px}
+  .note{font-size:12.5px;color:var(--muted);margin-top:8px}
+  body.thumb #side,body.thumb #keys{display:none}
+  body.thumb #wrap{display:block;padding:10px}
+</style></head><body>
+<div id="wrap">
+  <div><div id="keys"></div><div id="chart"></div></div>
+  <div id="side" aria-live="polite"><h2 id="name"></h2><div id="cuts"></div><p class="note" id="note"></p></div>
+</div>
+<script src="../assets/colours.js"></script>
+<script src="../assets/sun.js"></script>
+<script>
+(function () {
+  var Q = location.search, thumb = /[?&]thumb=1/.test(Q), ut = (/[?&]theme=(dark|light)/.exec(Q) || [])[1];
+  if (thumb) document.body.classList.add("thumb");
+  var D, at = "Embankment", el = function (id) { return document.getElementById(id); };
+  var VIEWS = [["today", "Today", "Today"], ["council", "Council\u2019s design", "Council"], ["changed", "With the fixes", "Fixes"]];
+  var TRAM = 2.95, GAP = 0.155, HEAD = 30, ROW = 42, rows = [];
+  var m1 = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };
+  var tone = function (w) { return w < 2.5 ? "--low" : w < 4 ? "--mid" : "--ok"; };
+  var esc = function (t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+  // metres along the path to a height on the diagram: even steps between the named places
+  function yOf(m) {
+    for (var i = 0; i < rows.length - 1; i++) { var a = rows[i], b = rows[i + 1]; if (m <= a.at && m >= b.at) return HEAD + (i + 0.5 + (a.at - m) / (a.at - b.at)) * ROW; }
+    return m > rows[0].at ? HEAD + ROW / 2 : HEAD + (rows.length - 0.5) * ROW;
+  }
+  function chart() {
+    var W = Math.max(330, el("chart").clientWidth), small = W < 520, lab = small ? 118 : 170, col = (W - lab) / 3, H = HEAD + rows.length * ROW + 4, o = [];
+    var mid = function (j) { return lab + col * (j + 0.5); };
+    rows.forEach(function (r, i) {
+      var y = HEAD + i * ROW, pick = !!r.place || r.link;
+      o.push(pick ? '<g class="row' + (r.short === at ? " on" : "") + '" data-k="' + esc(r.short) + '" tabindex="0" role="button" aria-label="' + esc(r.name) + '">' : "<g>");
+      if (pick) o.push('<rect class="hit" x="0" y="' + (y + 2) + '" width="' + W + '" height="' + (ROW - 4) + '" rx="6"/>');
+      var words = r.short.split(" "), two = small && r.short.length > 15, cut = Math.ceil(words.length / 2);
+      o.push('<text x="4" y="' + (y + ROW / 2 + (two ? -3 : 4)) + '" class="' + (r.stop ? "stop" : "") + '">' + esc(two ? words.slice(0, cut).join(" ") : r.short) + (two ? '<tspan x="4" dy="14">' + esc(words.slice(cut).join(" ")) + "</tspan>" : "") + "</text></g>");
+    });
+    VIEWS.forEach(function (v, j) {
+      var x = mid(j), tram = v[0] !== "today", px = x - (tram ? 9 : 0);
+      o.push('<text class="head" text-anchor="middle" x="' + x + '" y="16">' + esc(small ? v[2].split(" ")[0] : v[1]) + "</text>");
+      if (small && v[2].indexOf(" ") > 0) o.push('<text class="head" text-anchor="middle" x="' + x + '" y="29" style="font-size:12px">' + v[2].split(" ")[1] + "</text>");
+      o.push('<g pointer-events="none">');
+      D.sections.filter(function (s) { return s.view === v[0]; }).forEach(function (s) {
+        var y1 = yOf(s.b), y2 = yOf(s.a), w = 3 + s.usable * 3;
+        o.push('<rect x="' + (px - w / 2) + '" y="' + y1 + '" width="' + w + '" height="' + (y2 - y1 + 0.5) + '" style="fill:var(' + tone(s.usable) + ')"/>');
+        for (var t = 0; t < s.tracks; t++) o.push('<rect x="' + (px + 17 + (s.tracks === 1 ? 3.5 : 7 * t)) + '" y="' + y1 + '" width="2.6" height="' + (y2 - y1 + 0.5) + '" style="fill:var(--tram)"/>');
+      });
+      if (v[0] !== "changed") o.push('<path d="M' + px + " " + yOf(100) + "V" + yOf(-80) + '" style="stroke:var(--low);stroke-width:3;stroke-dasharray:3 6;fill:none"/>');
+      rows.forEach(function (r, i) {
+        var y = HEAD + (i + 0.5) * ROW;
+        if (r.link) { var b = v[0] === "changed", bw = b ? 68 : 50; o.push('<rect x="' + (px - bw / 2) + '" y="' + (y - 10) + '" width="' + bw + '" height="20" rx="10" style="fill:var(' + (b ? "--mid" : "--low") + ');stroke:var(--bg);stroke-width:2"/><text class="num" x="' + px + '" y="' + (y + 4.5) + '" style="fill:' + (b ? "var(--on-mid)" : "#fff") + '">' + (b ? "Bridge 3.0" : v[0] === "today" ? "Ramps" : "Detour") + "</text>"); }
+        if (r.stop && tram) o.push('<rect x="' + (px + 13) + '" y="' + (y - 7) + '" width="17" height="14" rx="4" style="fill:var(--bg);stroke:var(--tram);stroke-width:2.4"/>');
+        if (r.place) { var u = tram ? r.place[v[0]][2] : 3, t = tone(u);
+          o.push('<rect x="' + (px - 15) + '" y="' + (y - 10) + '" width="30" height="20" rx="10" style="fill:var(' + t + ');stroke:var(--bg);stroke-width:2"/><text class="num" x="' + px + '" y="' + (y + 4.5) + '" style="fill:' + (t === "--mid" ? "var(--on-mid)" : "#fff") + '">' + m1(u) + "</text>"); }
+      });
+      o.push("</g>");
+    });
+    el("chart").innerHTML = '<svg id="line" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '" role="group" aria-label="Line diagram of the path from Ferry Road in the north to the Union Canal route in the south, with usable width in metres for each design">' + o.join("") + "</svg>";
+  }
+  // a slice across the path, to scale, looking north: path on the left, trams on the right
+  function slice(p, v) {
+    var d = v === "today" ? [0, 3, 3] : p[v], split = v === "changed" && p.split, SP = 1.2;
+    var full = v === "today" ? p.existing : p.total[v] + (split ? d[1] + SP : 0), k = 236 / Math.max(p.existing, p.total.council, p.total.changed + (p.split ? p.changed[1] + SP : 0));
+    var W = full * k, x0 = 7, y = 3.7 * k + 4, o = [], wall = p.edges === 2, f1 = function (n) { return n.toFixed(1); };
+    var r = function (x, yy, w, h, f, a) { o.push('<rect x="' + f1(x) + '" y="' + f1(yy) + '" width="' + f1(Math.max(0, w)) + '" height="' + f1(h) + '" style="fill:' + f + '"' + (a || "") + "/>"); };
+    var ground = function (x, w) { r(x, y, w, 6, "var(--soil)"); if (wall) { r(x - 4, y - 1.5 * k, 4, 1.5 * k + 6, "var(--soil)"); r(x + w, y - 1.5 * k, 4, 1.5 * k + 6, "var(--soil)"); } };
+    if (split) { ground(x0, d[1] * k); ground(x0 + (d[1] + SP) * k, W - (d[1] + SP) * k); } else ground(x0, W);
+    if (v === "changed" && !wall) r(x0, y, 4, 15, "var(--soil)");
+    var px = v === "today" ? x0 + (W - 3 * k) / 2 : x0, ux = v !== "today" && wall ? px + 0.5 * k : px;
+    r(px, y - 3, d[1] * k, 9, "var(--lost)"); r(ux, y - 3, d[2] * k, 9, "var(" + tone(d[2]) + ")");
+    [[0.28, 1.75], [0.72, 1.65]].forEach(function (q) { var cx = ux + d[2] * k * q[0], h = q[1] * k, w = 0.34 * k; o.push('<g style="fill:var(--fg)"><circle cx="' + f1(cx) + '" cy="' + f1(y - 3 - h + 0.14 * k) + '" r="' + f1(0.14 * k) + '"/></g>'); r(cx - w / 2, y - 3 - h + 0.32 * k, w, h - 0.32 * k, "var(--fg)", ' rx="3"'); });
+    if (d[0] && !split) r(x0 + d[1] * k, y - 1.5 * k, 2, 1.5 * k, "var(--fg)");
+    for (var t = 0, x = x0 + W - (d[0] * TRAM + (d[0] - 1) * GAP + 0.1) * k; t < d[0]; t++, x += (TRAM + GAP) * k) { r(x + 2, y - 3.5 * k, TRAM * k - 4, 3.35 * k, "var(--tram)", ' rx="7"'); r(x + 7, y - 3 * k, TRAM * k - 14, 1.2 * k, "var(--panel)", ' rx="3" opacity=".55"'); }
+    return '<svg viewBox="0 0 250 ' + (y + 16).toFixed(0) + '" aria-hidden="true">' + o.join("") + "</svg>";
+  }
+  function side() {
+    var p = D.places.find(function (q) { return q.short === at; }), box = function (h, t, g) { return "<div><h3>" + h + "</h3><p>" + t + "</p>" + (g || "") + "</div>"; };
+    if (!p) {
+      el("name").textContent = "The way to the Roseburn link";
+el("cuts").innerHTML = box("Today", "Traffic-free over Roseburn Terrace, down a ramp to Russell Road, under the railway, then up a long ramp.") + box("Council\u2019s design", "Cyclists are sent off the path to cross Roseburn Terrace at street level, or down a hairpin ramp, then along Balbirnie Place and through a new underpass beneath the tram. They still end up on Russell Road, with the long ramp to come.") + box("With the fixes", "Straight on, over the tram and railway lines. The bridge is 4 m wide, with 3 m of usable width between its sides.");
+      el("note").textContent = "The council published a drawing of this bridge in 2015, and it is still in the council\u2019s plans for walking and cycling. Spokes and the Walk Wheel Cycle Trust want it built with the tram."; return;
+    }
+    el("name").textContent = p.name;
+    el("cuts").innerHTML = VIEWS.map(function (v) {
+      var d = v[0] === "today" ? null : p[v[0]];
+      return box(v[1], d ? m1(d[2]) + " m usable of " + m1(d[1]) + " m, " + (d[0] === 2 ? "two tracks" : "one track") : "Around 3 m, no barrier", slice(p, v[0]));
+    }).join("");
+    el("note").textContent = p.works + " " + p.change;
+  }
+  function draw() { if (!D) return; chart(); side(); tell(); }
+  function tell() { if (window.parent !== window) window.parent.postMessage({edmapHeight: Math.ceil(el("wrap").getBoundingClientRect().bottom + window.scrollY) + 4}, "*"); }
+  function choose(g) { at = g.dataset.k; draw(); var n = el("chart").querySelector(".row.on"); if (n) n.focus({preventScroll: true}); }
+  el("chart").addEventListener("click", function (e) { var g = e.target.closest(".row"); if (g) choose(g); });
+  el("chart").addEventListener("keydown", function (e) { var g = e.target.closest(".row"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(g); } });
+  el("keys").innerHTML = [["--ok", "Usable width 4 m or more"], ["--mid", "2.5 to 4 m"], ["--low", "Under 2.5 m"], ["--lost", "Lost beside a barrier or wall"], ["--tram", "Tram track"]].map(function (i) { return '<span class="key"><span class="sw' + (i[0] === "--tram" ? " track" : "") + '" style="background:var(' + i[0] + ')"></span>' + i[1] + "</span>"; }).join("");
+  function theme(dark) { document.body.classList.toggle("ui-dark", dark); }
+  theme(ut ? ut === "dark" : !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches));
+  window.addEventListener("message", function (e) { if (e.data && e.data.edmapTheme && !ut) theme(e.data.edmapTheme === "dark"); });
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape" && window.parent !== window) window.parent.postMessage({edmapClose: true}, "*"); });
+  var was = 0; window.addEventListener("resize", function () { if (D && Math.abs(window.innerWidth - was) > 2) { was = window.innerWidth; draw(); } });
+  fetch("roseburn.json").then(function (r) { return r.json(); }).then(function (d) {
+    D = d; was = window.innerWidth;
+    rows = d.places.map(function (p) { return {short: p.short, name: p.name, at: p.at, place: p}; }).concat(d.stops.map(function (s) { return {short: s[0] + " stop", at: s[1], stop: true}; }), [{short: "Ferry Road", at: 3195}, {short: "Russell Road", at: 100}, {short: "Roseburn link", name: "The way to the Roseburn link", at: -80, link: true}]).sort(function (a, b) { return b.at - a.at; });
+    draw(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(tell);
+  }).catch(function () { el("chart").textContent = "The diagram's data did not load. Reload the page to try again."; });
+  if (window.parent !== window) window.parent.postMessage({edmapReady: true}, "*");
+})();
+</script></body></html>

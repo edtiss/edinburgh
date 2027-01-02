@@ -1,0 +1,128 @@
+---
+words-version: 74a93dafe10b9b40000917cbb6f67ef5
+title: "How to make the Roseburn tram work for active travel"
+pagetitle: "Roseburn Path"
+subtitle: "The council's design for the new route betrays a dismissive attitude to active travel and does not learn the lessons from Leith Walk - here are some fixes that make it work."
+date: 2027-01-01
+body-classes: calm
+categories: [Walking, Cycling, Trams, Map]
+image: thumbnail.png
+description: "How much of the Roseburn Path would be left beside the council's tram, and what it would take to do it properly, including a bridge to the Roseburn link."
+---
+
+```{r setup}
+#| include: false
+source("R/edtiss_style.R")
+source("R/site.R")
+source("R/words.R")
+say <- words("roseburn")
+source("R/edchart.R")
+source("R/edmap.R")
+library(tidyverse)
+dir <- "projects/roseburn/data"
+br  <- read_csv(file.path(dir, "bridges.csv"), show_col_types = FALSE) |> arrange(desc(along_m)) |>
+  mutate(council = council_path_m - 0.5 * edges, changed = changed_path_m - 0.5 * edges)          # usable width: 0.5 m lost beside each barrier or wall
+sec <- read_csv(file.path(dir, "sections.csv"), show_col_types = FALSE)
+dv  <- read_csv(file.path(dir, "diversion.csv"), show_col_types = FALSE)
+m1  <- function(x) format(round(x, 1), nsmall = 1, trim = TRUE)
+near <- function(x, to) format(round(x / to) * to, big.mark = ",", trim = TRUE)
+one_track <- function(v) sec |> filter(view == v, tracks == 1) |> group_by(run = cumsum(from_m != lag(to_m, default = -1))) |> summarise(m = sum(to_m - from_m)) |> pull(m)
+council <- one_track("council")
+bridge <- function(p, col) br[[col]][startsWith(br$name, p)]
+canal_span <- 95                       # metres, on the council's 2015 drawing of the bridge over the railway
+spare <- br$short[br$council_tracks == 1 & br$existing_m - 3.6 >= 5]    # one track takes up 3.6 m at Craigleith Drive
+# every bridge and the stretches between them, from north to south; a stretch whose width changes has a range
+usable <- function(v, from, to) { s <- sec |> filter(view == v, tracks > 0, pmin(to_m, from) - pmax(from_m, to) > 20); s$path_m - 0.5 * s$barrier }
+span <- function(u) paste(unique(m1(range(u))), collapse = " to ")
+at <- br |> filter(short != "Embankment")
+gaps <- data.frame(from = c(3195, at$along_m), to = c(at$along_m, 100), a = c("Ferry Road", at$short), b = c(at$short, "Russell Road"))
+widths <- bind_rows(
+  at |> transmute(name = short, bridge = TRUE, at = along_m, m = 0, low = council, low_fixed = changed, council = m1(council), fixed = m1(changed)),
+  pmap_dfr(gaps, function(from, to, a, b) { o <- usable("council", from, to); n <- usable("changed", from, to)
+    data.frame(name = paste(a, "to", b), bridge = FALSE, at = (from + to) / 2, m = from - to, low = min(o), low_fixed = min(n), council = span(o), fixed = span(n)) })) |> arrange(desc(at))
+# the claims in the text
+stopifnot(identical(council, one_track("changed")), br$council < 4, bridge("Telford", "council") < 1.5,
+          setequal(br$short[br$council < 2.5], c("Telford Road", "Roseburn Terrace", "Embankment")),
+          setequal(spare, c("Queensferry Road", "Ravelston Dykes", "St George's School")), br$changed[br$short %in% spare] == 4,
+          br$changed >= 3, round(bridge("Telford", "council_path_m") + 3.105, 1) == 5.3, bridge("Groathill", "changed_path_m") - bridge("Groathill", "council_path_m") == 0.5)
+```
+
+::: data-line
+`r say("data_line")`
+:::
+
+`r say("intro", telford_u = m1(bridge("Telford", "council")))`
+
+## `r say("heading_design")`
+
+`r say("design", single_km = m1(council / 1000))`
+
+## `r say("heading_changes")`
+
+`r say("changes")`
+
+```{r widths-map}
+full <- widths$name %in% c("Holiday Inn access", "Craigleith Drive")                       # the bridges that the text says can't be improved
+on_map <- jsonlite::fromJSON("maps/roseburn-widths.json")
+on_map <- bind_rows(on_map$spans[c("name", "council", "changed")], on_map$bridges[c("name", "council", "changed")])
+on_map <- on_map[match(widths$name, on_map$name), ]
+stopifnot(identical(widths$low == widths$low_fixed, full), widths$low_fixed[!widths$bridge] == 4, abs(on_map$council - widths$low) < 1e-3, abs(on_map$changed - widths$low_fixed) < 1e-3)
+edmap_embed("roseburn-widths", height = 800)
+```
+
+`r say("changes_after", short = c("one", "two", "three", "four", "five", "six")[sum(at$changed < 4)], least = round(min(at$changed)), telford_one = m1(bridge("Telford", "council_path_m") + 2.95 + 0.155))`
+
+## `r say("heading_south")`
+
+`r say("south")`
+
+`r say("south_map")`
+
+```{r south-map}
+edmap_embed("roseburn-south", height = 700)
+```
+
+## `r say("heading_bridge")`
+
+`r say("south_bridge", span = canal_span, link_cost = "£17.4", share = round(100 * 17.4 / 800))`
+
+## `r say("heading_trust")`
+
+`r say("trust")`
+
+## `r say("heading_diversion")`
+
+`r say("diversion")`
+
+```{r diversion-map}
+edmap_embed("roseburn-diversion", height = 560)
+```
+
+```{r diversion-table}
+dv |> transmute(Section = stage, Path = paste(near(path_m, 50), "m"), Diversion = paste(near(diversion_m, 50), "m"), Extra = paste(near(diversion_m - path_m, 50), "m")) |>
+  knitr::kable(align = "lrrr", caption = say("table_diversion"))
+```
+
+`r say("diversion_needs")`
+
+## `r say("heading_method")`
+
+`r say("method")`
+
+## `r say("heading_limits")`
+
+`r say("limits")`
+
+::: {.callout-note .sources appearance="simple"}
+## Data
+- Council's design: [consultation page, August 2025](https://www.edinburgh.gov.uk/public-transport/trams-granton-bioquarter-beyond/5); [bridges](https://www.edinburgh.gov.uk/downloads/file/37910/roseburn-path-cross-sections-of-shared-space-at-bridges); [cross-sections](https://www.edinburgh.gov.uk/downloads/file/37941/roseburn-path-cross-sections-11-locations-pdf); [route options](https://www.edinburgh.gov.uk/downloads/file/37901/rp07-mcaf-route-options-assessment-edinburth-north-south-tram-revised-final-for-approval-190825-v2)
+- South end: [options in the landscape report](https://www.edinburgh.gov.uk/downloads/file/37937/rp05a-landscape-streetscape-heritage-report-final-2); [route map](https://www.edinburgh.gov.uk/downloads/file/37962/roseburn-path-ravelston-dykes-to-russell-road-map-pdf); [artist's impression](https://www.edinburgh.gov.uk/downloads/file/37906/old-murrayfield-railway-station-green-space-artist-impression-); [replies from the council's tram team to Spokes, August 2025](https://www.spokes.org.uk/wp-content/uploads/2025/08/2508-Clarifications-re-links-at-Roseburn.pdf)
+- Bridge to the Roseburn link: [council consultation and drawings, 2015](https://consultationhub.edinburgh.gov.uk/sfc/roseburntounioncanal); [City Mobility Plan, delivery actions for active travel](https://www.edinburgh.gov.uk/downloads/file/35655/delivery-actions-for-active-travel-supporting-information); [cost of the Roseburn link](https://www.edinburgh.gov.uk/downloads/file/36866/city-plan-2030-delivery-programme-2025)
+- Suggestions: [Spokes, November 2025](http://www.spokes.org.uk/wp-content/uploads/2025/11/2511-CEC-tram-G-B-Spokes-FINAL.pdf) and [January 2024](http://www.spokes.org.uk/2024/01/proposal-to-discourage-or-remove-cycling-from-2km-of-north-edinburgh-network/); [Scottish Association for Public Transport](https://www.sapt.org.uk/wp-content/uploads/2025/11/EdinburghTramsResponseNovember2025.pdf)
+- Council's response to the consultation, June 2026: [quoted by Spokes](https://www.spokes.org.uk/2026/06/tram-consultation-next-steps/)
+- The council's diversion: [landscape, streetscape and heritage report, 2025](https://www.edinburgh.gov.uk/downloads/file/37937/rp05a-landscape-streetscape-heritage-report-final-2)
+- Business case: [technical summary, September 2026](https://www.edinburgh.gov.uk/downloads/file/40800/trams-from-granton-to-edinburgh-bioquarter-and-royal-infirmary-of-edinburgh-and-beyond-technical-summary-report-september-2026); [council decision, 10 September 2026](https://www.edinburgh.gov.uk/news/article/14488/next-phase-of-tram-network-expansion-agreed)
+- Path widths: [Cycling by Design 2026](https://www.transport.gov.scot/publication/cycling-by-design-2026/cycle-links/), Transport Scotland
+- Streets and paths: © OpenStreetMap contributors (ODbL)
+- Map background: Esri light and dark grey canvas (© Esri, HERE, Garmin, © OpenStreetMap contributors)
+:::

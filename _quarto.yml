@@ -56,6 +56,8 @@ website:
             href: projects/bounce/index.qmd
           - text: "Powderhall path"
             href: projects/powderhall/index.qmd
+          - text: "Roseburn Path"
+            href: projects/roseburn/index.qmd
           - text: "St Mark's footbridge"
             href: projects/stmarks/index.qmd
           - text: "---"
@@ -112,6 +114,8 @@ website:
             href: projects/bounce/map.qmd
           - text: "Powderhall path"
             href: projects/powderhall/map.qmd
+          - text: "Roseburn Path"
+            href: projects/roseburn/map.qmd
           - text: "St Mark's footbridge"
             href: projects/stmarks/map.qmd
           - text: "---"
